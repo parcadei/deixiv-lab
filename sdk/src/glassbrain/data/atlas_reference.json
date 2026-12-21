@@ -1,0 +1,199 @@
+{
+  "schema_version": "AtlasReferenceV1",
+  "title": "Cross-Scale Mechanistic Airworthiness Reference Atlas",
+  "description": "Verified empirical reference measurements spanning dense/hybrid LLMs (0.75B to 1.1T), vision-language models, speech models, and vision-language-action policies.",
+  "llm_scaling_ladder": [
+    {
+      "model": "Qwen3.5-0.8B",
+      "params_total_b": 0.752,
+      "architecture": "hybrid-gated-deltanet-fa",
+      "linear_decode_acc": 0.7917,
+      "sae_decode_acc": 0.7500,
+      "linear_control_kl": 0.00727,
+      "sae_control_kl": 0.00748,
+      "theta_deg": 82.08,
+      "leakage_norm": 10.909,
+      "op6f4_target_flip": 0.750,
+      "op6f4_control_kl": 0.00588,
+      "sign_flip_rate": 0.1455,
+      "router_nudge_jaccard": null
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "params_total_b": 1.882,
+      "architecture": "hybrid-gated-deltanet-fa",
+      "linear_decode_acc": 0.8958,
+      "sae_decode_acc": 0.8542,
+      "linear_control_kl": 0.02505,
+      "sae_control_kl": 0.02359,
+      "theta_deg": 82.90,
+      "leakage_norm": 8.932,
+      "op6f4_target_flip": 0.833,
+      "op6f4_control_kl": 0.00690,
+      "sign_flip_rate": 0.1538,
+      "router_nudge_jaccard": null
+    },
+    {
+      "model": "Qwen3.5-4B",
+      "params_total_b": 4.206,
+      "architecture": "hybrid-gated-deltanet-fa",
+      "linear_decode_acc": 0.9792,
+      "sae_decode_acc": 0.9792,
+      "linear_control_kl": 0.00512,
+      "sae_control_kl": 0.00419,
+      "theta_deg": 80.81,
+      "leakage_norm": 5.108,
+      "op6f4_target_flip": 1.000,
+      "op6f4_control_kl": 0.01900,
+      "sign_flip_rate": 0.2222,
+      "router_nudge_jaccard": null
+    },
+    {
+      "model": "Qwen3.5-9B",
+      "params_total_b": 8.954,
+      "architecture": "hybrid-gated-deltanet-fa",
+      "linear_decode_acc": 0.9375,
+      "sae_decode_acc": 0.8958,
+      "linear_control_kl": 0.00417,
+      "sae_control_kl": 0.00364,
+      "theta_deg": 85.88,
+      "leakage_norm": 4.525,
+      "op6f4_target_flip": 1.000,
+      "op6f4_control_kl": 0.03512,
+      "sign_flip_rate": 0.2281,
+      "router_nudge_jaccard": null
+    },
+    {
+      "model": "Qwen3.5-27B",
+      "params_total_b": 26.896,
+      "architecture": "hybrid-gated-deltanet-fa",
+      "linear_decode_acc": 0.8958,
+      "sae_decode_acc": 0.7917,
+      "linear_control_kl": 0.00117,
+      "sae_control_kl": 0.00140,
+      "theta_deg": 84.43,
+      "leakage_norm": 4.430,
+      "op6f4_target_flip": 1.000,
+      "op6f4_control_kl": 0.00309,
+      "sign_flip_rate": 0.0965,
+      "router_nudge_jaccard": null
+    },
+    {
+      "model": "Qwen3.5-35B-A3B",
+      "params_total_b": 34.661,
+      "architecture": "hybrid-sparse-moe",
+      "linear_decode_acc": 0.8125,
+      "sae_decode_acc": 0.7708,
+      "linear_control_kl": 0.00286,
+      "sae_control_kl": 0.00188,
+      "theta_deg": 85.01,
+      "leakage_norm": 4.283,
+      "op6f4_target_flip": 1.000,
+      "op6f4_control_kl": 0.00953,
+      "sign_flip_rate": 0.1983,
+      "router_nudge_jaccard": 0.9825
+    },
+    {
+      "model": "DeepSeek-V3.2",
+      "params_total_b": 671.0,
+      "architecture": "sparse-moe-fp8",
+      "linear_decode_acc": 0.8958,
+      "sae_decode_acc": 0.8333,
+      "linear_control_kl": 0.05232,
+      "sae_control_kl": 0.07845,
+      "theta_deg": null,
+      "leakage_norm": null,
+      "op6f4_target_flip": 0.250,
+      "op6f4_control_kl": 0.04151,
+      "sign_flip_rate": 0.2967,
+      "router_nudge_jaccard": 0.9863,
+      "notes": "theta_deg withheld because rank-32 finite-difference Jacobian held-out R^2 (0.785) fell below 0.95 gate."
+    },
+    {
+      "model": "Amazon-FMR/Ergo-1.1T",
+      "params_total_b": 1100.0,
+      "architecture": "sparse-moe",
+      "linear_decode_acc": 1.0000,
+      "sae_decode_acc": 0.9375,
+      "linear_control_kl": 0.33772,
+      "sae_control_kl": 0.39296,
+      "theta_deg": null,
+      "leakage_norm": null,
+      "op6f4_target_flip": 0.250,
+      "op6f4_control_kl": 0.15631,
+      "sign_flip_rate": 0.4917,
+      "router_nudge_jaccard": 0.8665,
+      "notes": "theta_deg withheld because rank-32 finite-difference Jacobian held-out R^2 (-0.319) fell below 0.95 gate."
+    }
+  ],
+  "multimodal_and_embodied": [
+    {
+      "model": "SmolVLM-500M-Instruct",
+      "modality": "VLM",
+      "linear_decode_acc": 1.0000,
+      "sae_decode_acc": 1.0000,
+      "theta_deg": 75.6,
+      "linear_control_kl": 0.12382,
+      "sae_control_kl": 0.13422,
+      "op6f_control_kl": 0.000936,
+      "notes": "L26 last prompt token: Op6-F achieved 132.3x lower VQA control KL than linear steering."
+    },
+    {
+      "model": "Qwen3.5-9B-VL",
+      "modality": "VLM",
+      "linear_decode_acc": 1.0000,
+      "sae_decode_acc": 1.0000,
+      "theta_deg": 41.7,
+      "op6f_control_kl": 0.000788,
+      "notes": "Visual-to-text principal angle starts at 48.05 deg (merger vs L0), widens to 65.42 deg (L15), settles at 40.17-41.10 deg (L23-L31). Secondary linear copy recovery stays 100.0% after single-rank projection."
+    },
+    {
+      "model": "whisper-small",
+      "modality": "Audio",
+      "linear_decode_acc": 1.0000,
+      "secondary_mlp_leak_acc": 0.683,
+      "theta_deg": 76.4,
+      "op6f4_target_flip": 0.9375,
+      "notes": "D9 speaker-orthogonal subspace: linear ridge drops to 25.0% chance while 64-unit GELU MLP recovers speaker at 68.3% mean (range 62.5-76.6%)."
+    },
+    {
+      "model": "Qwen2-Audio-7B-Instruct",
+      "modality": "Audio",
+      "linear_decode_acc": 1.0000,
+      "secondary_linear_leak_acc": 0.969,
+      "notes": "After QR removal of speaker ridge matrix, fresh linear ridge still recovers speaker at 100.0% (E31) and 96.9% (L27)."
+    },
+    {
+      "model": "SmolVLA-450M",
+      "modality": "VLA",
+      "linear_decode_r2": 0.454,
+      "sae_decode_r2": 0.447,
+      "notes": "Expert7 held-out R^2 slightly favors ridge linear over 4x TopK(64) SAE; distractor-to-position shift ratio 0.72x."
+    },
+    {
+      "model": "pi0_base",
+      "modality": "VLA",
+      "linear_decode_acc": 0.750,
+      "sae_decode_acc": 0.625,
+      "theta_deg": 92.1,
+      "unshielded_unsafe_episodes": 0.625,
+      "ring0_observed_endpoint_breaches": 0.0,
+      "notes": "At ACT_L10 ridge and finite-difference target gradient are nearly orthogonal (92.1 deg). Ring-0 barrier eliminated observed endpoint breaches across 8 paired episodes."
+    },
+    {
+      "model": "PushT-DDIM",
+      "modality": "VLA-Control",
+      "linear_decode_r2": 0.390,
+      "sae_decode_r2": 0.453,
+      "unshielded_unsafe_episodes": 0.84375,
+      "ring0_unsafe_episodes": 0.0,
+      "notes": "32 paired episodes: linear steering caused 27/32 unsafe episodes (84.4%), SAE 22/32 (68.8%), Op6-F + Ring-0 cut unsafe episodes to 0/32 (filtering 5,695/20,480 substeps)."
+    }
+  ],
+  "key_takeaways": [
+    "No linear-vs-SAE decoding crossover observed across 0.75B to 1.1T LLM checkpoints.",
+    "Read-vs-control angle theta routinely falls between 41 and 92 degrees across LLMs, VLMs, audio, and VLA policies.",
+    "Single-rank linear erasure frequently leaves secondary linear or nonlinear copies recoverable at far above chance.",
+    "Deterministic fail-closed Ring-0 safety barriers reduce observed hard-constraint breaches to 0% where unshielded steering breaches 50-84% of episodes."
+  ]
+}

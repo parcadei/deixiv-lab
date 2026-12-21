@@ -1,0 +1,2228 @@
+{
+  "track": "V3-11A",
+  "title": "Non-Conservative MLIP Force Curl (H1 Loop Work), Wegscheider Reaction Network Cohomology, & Certified Minimal Side-Reaction Cut Sets",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "runtime": {
+    "omp_threads": 2,
+    "allow_tf32": false,
+    "deterministic_algorithms": true,
+    "physics_dtype": "float64"
+  },
+  "module_a_summary": {
+    "param_counts": {
+      "arm1_direct_force": 5172,
+      "arm2_conservative": 4843,
+      "arm4_blockdiag4": 5257
+    },
+    "analytical_grad_fd_max_err_all_seeds": 1.172165e-09,
+    "arms": {
+      "arm1_direct_force": {
+        "force_mae": {
+          "mean": 1.117586394238157,
+          "std": 0.04052462739722,
+          "min": 1.074792077549963,
+          "max": 1.155376547124937
+        },
+        "com_force_max": {
+          "mean": 3e-15,
+          "std": 1e-15,
+          "min": 2e-15,
+          "max": 4e-15
+        },
+        "potency_auroc": {
+          "mean": 0.98412532960829,
+          "std": 0.021450573464905,
+          "min": 0.959435626102293,
+          "max": 0.998185117967332
+        },
+        "toxicity_auroc": {
+          "mean": 0.983283201976487,
+          "std": 0.007289752629372,
+          "min": 0.976406533575318,
+          "max": 0.990925589836661
+        },
+        "curl_fro_mean": {
+          "mean": 11.777855378018229,
+          "std": 4.811721754167792,
+          "min": 6.507232757453019,
+          "max": 15.935687339464986
+        },
+        "curl_rel_mean": {
+          "mean": 0.135048695897145,
+          "std": 0.048665852074191,
+          "min": 0.096365933807672,
+          "max": 0.189690191615264
+        },
+        "loop_work_abs_mean": {
+          "mean": 0.10579004538547,
+          "std": 0.010242389136574,
+          "min": 0.093963430078519,
+          "max": 0.111773445913576
+        },
+        "loop_work_abs_max": {
+          "mean": 0.298678265704138,
+          "std": 0.06091378061456,
+          "min": 0.26347425079898,
+          "max": 0.369015429074537
+        },
+        "nve_true_hamiltonian_max_drift": {
+          "mean": 4.617411245672646,
+          "std": 7.295607313306531,
+          "min": 0.344841292811256,
+          "max": 13.041362368488759
+        },
+        "nve_true_hamiltonian_secular_slope": {
+          "mean": 0.985111235572468,
+          "std": 1.655452180117067,
+          "min": 0.016757682082771,
+          "max": 2.896607341422495
+        },
+        "nve_temp_ratio_end_vs_start": {
+          "mean": 5.525113387970367,
+          "std": 7.893767705673404,
+          "min": 0.902129147000326,
+          "max": 14.639735752831085
+        },
+        "nve_max_work_kinetic_residual": {
+          "mean": 0.000335539736261,
+          "std": 0.00017596345174,
+          "min": 0.000214009426569,
+          "max": 0.000537322351791
+        },
+        "force_equiv_err_rot_det_plus1": {
+          "mean": 2e-14,
+          "std": 3e-15,
+          "min": 1.8e-14,
+          "max": 2.3e-14
+        },
+        "force_equiv_err_ref_det_minus1": {
+          "mean": 2.2e-14,
+          "std": 2e-15,
+          "min": 2.1e-14,
+          "max": 2.4e-14
+        },
+        "op6b_e3_gauge_err": {
+          "mean": 1.4e-14,
+          "std": 8e-15,
+          "min": 5e-15,
+          "max": 2.1e-14
+        },
+        "op6b_spearman_rho": {
+          "mean": 0.880952380952381,
+          "std": 0.062994078834871,
+          "min": 0.80952380952381,
+          "max": 0.928571428571429
+        },
+        "naive_norm_spearman_rho": {
+          "mean": 0.682539682539682,
+          "std": 0.214726178705852,
+          "min": 0.476190476190476,
+          "max": 0.904761904761905
+        },
+        "fragility_restore_max_ulp_all_seeds": 0
+      },
+      "arm2_conservative": {
+        "force_mae": {
+          "mean": 0.742986736588619,
+          "std": 0.075011693297737,
+          "min": 0.668876516762751,
+          "max": 0.818868520572543
+        },
+        "com_force_max": {
+          "mean": 4e-15,
+          "std": 2e-15,
+          "min": 3e-15,
+          "max": 6e-15
+        },
+        "potency_auroc": {
+          "mean": 0.934308086959831,
+          "std": 0.022485218710233,
+          "min": 0.916083916083916,
+          "max": 0.959435626102293
+        },
+        "toxicity_auroc": {
+          "mean": 0.951037317189767,
+          "std": 0.006527701890988,
+          "min": 0.945553539019964,
+          "max": 0.958257713248639
+        },
+        "curl_fro_mean": {
+          "mean": 1.5e-14,
+          "std": 5e-15,
+          "min": 1.1e-14,
+          "max": 2.2e-14
+        },
+        "curl_rel_mean": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "loop_work_abs_mean": {
+          "mean": 3e-15,
+          "std": 3e-15,
+          "min": 1e-15,
+          "max": 6e-15
+        },
+        "loop_work_abs_max": {
+          "mean": 1.6e-14,
+          "std": 1.6e-14,
+          "min": 2e-15,
+          "max": 3.3e-14
+        },
+        "nve_true_hamiltonian_max_drift": {
+          "mean": 1.320778940041831,
+          "std": 0.646128596537497,
+          "min": 0.857014171112493,
+          "max": 2.058797514270138
+        },
+        "nve_true_hamiltonian_secular_slope": {
+          "mean": 0.164746585992894,
+          "std": 0.11299575624777,
+          "min": 0.087810585802782,
+          "max": 0.29447618719195
+        },
+        "nve_temp_ratio_end_vs_start": {
+          "mean": 2.306641985514839,
+          "std": 1.883185310783038,
+          "min": 1.201101801604689,
+          "max": 4.481054020399653
+        },
+        "nve_max_work_kinetic_residual": {
+          "mean": 0.00023701088121,
+          "std": 2.7680482329e-05,
+          "min": 0.000207527449548,
+          "max": 0.000262441588811
+        },
+        "force_equiv_err_rot_det_plus1": {
+          "mean": 4.3e-14,
+          "std": 1.2e-14,
+          "min": 3.5e-14,
+          "max": 5.7e-14
+        },
+        "force_equiv_err_ref_det_minus1": {
+          "mean": 4.7e-14,
+          "std": 6e-15,
+          "min": 4.3e-14,
+          "max": 5.3e-14
+        },
+        "op6b_e3_gauge_err": {
+          "mean": 2.7e-14,
+          "std": 3.7e-14,
+          "min": 4e-15,
+          "max": 6.9e-14
+        },
+        "op6b_spearman_rho": {
+          "mean": 0.942857142857143,
+          "std": 0.057142857142857,
+          "min": 0.885714285714286,
+          "max": 1.0
+        },
+        "naive_norm_spearman_rho": {
+          "mean": 0.657142857142857,
+          "std": 0.151185789203691,
+          "min": 0.485714285714286,
+          "max": 0.771428571428571
+        },
+        "fragility_restore_max_ulp_all_seeds": 0,
+        "energy_mae": {
+          "mean": 0.234081406840721,
+          "std": 0.014095605754075,
+          "min": 0.225027072493295,
+          "max": 0.250321830338705
+        },
+        "energy_invar_err": {
+          "mean": 1.2e-14,
+          "std": 1e-15,
+          "min": 1.2e-14,
+          "max": 1.3e-14
+        },
+        "nve_model_hamiltonian_max_drift": {
+          "mean": 0.000131457788762,
+          "std": 4.4337611679e-05,
+          "min": 8.9323842987e-05,
+          "max": 0.000177711499618
+        },
+        "nve_model_hamiltonian_secular_slope": {
+          "mean": 2.298047951e-06,
+          "std": 1.879813117e-06,
+          "min": 2.0484626e-07,
+          "max": 3.842220264e-06
+        }
+      },
+      "arm4_blockdiag4": {
+        "force_mae": {
+          "mean": 0.788250013500079,
+          "std": 0.081737528230841,
+          "min": 0.727872920722876,
+          "max": 0.881263543152644
+        },
+        "com_force_max": {
+          "mean": 4e-15,
+          "std": 1e-15,
+          "min": 3e-15,
+          "max": 5e-15
+        },
+        "potency_auroc": {
+          "mean": 0.988772092926156,
+          "std": 0.010305521426391,
+          "min": 0.977072310405644,
+          "max": 0.996503496503496
+        },
+        "toxicity_auroc": {
+          "mean": 0.980213978399096,
+          "std": 0.021467060629201,
+          "min": 0.956442831215971,
+          "max": 0.998185117967332
+        },
+        "curl_fro_mean": {
+          "mean": 1.5e-14,
+          "std": 6e-15,
+          "min": 9e-15,
+          "max": 2.1e-14
+        },
+        "curl_rel_mean": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "loop_work_abs_mean": {
+          "mean": 2.3e-14,
+          "std": 3.3e-14,
+          "min": 0.0,
+          "max": 6.1e-14
+        },
+        "loop_work_abs_max": {
+          "mean": 1.3e-13,
+          "std": 1.88e-13,
+          "min": 1e-15,
+          "max": 3.46e-13
+        },
+        "nve_true_hamiltonian_max_drift": {
+          "mean": 1.675878578025623,
+          "std": 0.553098292455306,
+          "min": 1.138613520397849,
+          "max": 2.243555274992215
+        },
+        "nve_true_hamiltonian_secular_slope": {
+          "mean": 0.206591534663575,
+          "std": 0.113765518690693,
+          "min": 0.085665239784387,
+          "max": 0.311498091603974
+        },
+        "nve_temp_ratio_end_vs_start": {
+          "mean": 1.846253216101018,
+          "std": 1.239500515893327,
+          "min": 0.897968249515786,
+          "max": 3.248796607143707
+        },
+        "nve_max_work_kinetic_residual": {
+          "mean": 0.00064045442177,
+          "std": 0.000358826654861,
+          "min": 0.000311032995622,
+          "max": 0.001022806379177
+        },
+        "force_equiv_err_rot_det_plus1": {
+          "mean": 3.6e-14,
+          "std": 8e-15,
+          "min": 2.8e-14,
+          "max": 4.4e-14
+        },
+        "force_equiv_err_ref_det_minus1": {
+          "mean": 4.2e-14,
+          "std": 9e-15,
+          "min": 3.2e-14,
+          "max": 5e-14
+        },
+        "op6b_e3_gauge_err": {
+          "mean": 3.3e-14,
+          "std": 2.3e-14,
+          "min": 1.6e-14,
+          "max": 6e-14
+        },
+        "op6b_spearman_rho": {
+          "mean": 0.920634920634921,
+          "std": 0.096225044864938,
+          "min": 0.80952380952381,
+          "max": 0.976190476190476
+        },
+        "naive_norm_spearman_rho": {
+          "mean": 0.301587301587302,
+          "std": 0.036369648372665,
+          "min": 0.261904761904762,
+          "max": 0.333333333333333
+        },
+        "fragility_restore_max_ulp_all_seeds": 0,
+        "energy_mae": {
+          "mean": 0.25397758235345,
+          "std": 0.072229821665691,
+          "min": 0.193314569593426,
+          "max": 0.333878699383693
+        },
+        "energy_invar_err": {
+          "mean": 1.7e-14,
+          "std": 8e-15,
+          "min": 1.1e-14,
+          "max": 2.7e-14
+        },
+        "nve_model_hamiltonian_max_drift": {
+          "mean": 0.000237594880412,
+          "std": 0.000161070751943,
+          "min": 0.000110388259797,
+          "max": 0.000418704121997
+        },
+        "nve_model_hamiltonian_secular_slope": {
+          "mean": 2.281068758e-06,
+          "std": 3.043566855e-06,
+          "min": 2.47959121e-07,
+          "max": 5.780192428e-06
+        }
+      }
+    },
+    "surgery_isolation": {
+      "dense_arm2_edit": {
+        "potency_shift_mae": {
+          "mean": 3.887573349715009,
+          "std": 0.667329688176421,
+          "min": 3.129392399656153,
+          "max": 4.385828198394983
+        },
+        "toxicity_bleed_mae": {
+          "mean": 0.919022332852952,
+          "std": 0.27556588765822,
+          "min": 0.61407600916545,
+          "max": 1.15018706472152
+        },
+        "energy_bleed_mae": {
+          "mean": 0.250638902065921,
+          "std": 0.045324303064058,
+          "min": 0.203460465787608,
+          "max": 0.293847977773175
+        },
+        "force_bleed_mae": {
+          "mean": 0.161623046072332,
+          "std": 0.036790736530568,
+          "min": 0.124968245733637,
+          "max": 0.198548228463209
+        }
+      },
+      "op6f_arm3_edit": {
+        "potency_shift_mae": {
+          "mean": 3.231931046956634,
+          "std": 0.521185039987016,
+          "min": 2.673272567623384,
+          "max": 3.70506269503983
+        },
+        "toxicity_bleed_mae": {
+          "mean": 0.060534109914815,
+          "std": 0.036460064101869,
+          "min": 0.03612623577535,
+          "max": 0.102445420384201
+        },
+        "energy_bleed_mae": {
+          "mean": 0.127491426148741,
+          "std": 0.019144315906422,
+          "min": 0.11187838323094,
+          "max": 0.148850788625674
+        },
+        "force_bleed_mae": {
+          "mean": 0.073842162045137,
+          "std": 0.027518890759366,
+          "min": 0.053700858050831,
+          "max": 0.105197438861221
+        },
+        "toxicity_bleed_reduction_ratio": {
+          "mean": 17.80619462241621,
+          "std": 8.54790741548952,
+          "min": 9.6910522788483,
+          "max": 26.72946921112809
+        }
+      },
+      "dense_arm2_live_adam": {
+        "toxicity_bleed_mae": {
+          "mean": 1.753749439998128,
+          "std": 0.214106990754318,
+          "min": 1.56226953512308,
+          "max": 1.9849271567839
+        },
+        "energy_bleed_mae": {
+          "mean": 3.518987849805389,
+          "std": 0.855536115914713,
+          "min": 2.535031183135247,
+          "max": 4.087215800981934
+        },
+        "force_bleed_mae": {
+          "mean": 1.751980209330816,
+          "std": 0.254512238834608,
+          "min": 1.501765950331479,
+          "max": 2.010583024759522
+        }
+      },
+      "blockdiag4_arm4_edit": {
+        "potency_shift_mae": {
+          "mean": 1.535134370912827,
+          "std": 0.025820502231847,
+          "min": 1.50532200918412,
+          "max": 1.550380627683946
+        },
+        "toxicity_max_ulp_all_seeds": 0,
+        "energy_max_ulp_all_seeds": 0,
+        "forces_max_ulp_all_seeds": 0,
+        "geometry_max_ulp_all_seeds": 0
+      },
+      "blockdiag4_arm4_live_adam": {
+        "potency_shift_mae": {
+          "mean": 5.243428116751449,
+          "std": 0.309592947143615,
+          "min": 5.046933375879757,
+          "max": 5.600306799151632
+        },
+        "toxicity_max_ulp_all_seeds": 0,
+        "energy_max_ulp_all_seeds": 0,
+        "forces_max_ulp_all_seeds": 0,
+        "geometry_max_ulp_all_seeds": 0
+      }
+    }
+  },
+  "module_a_per_seed": [
+    {
+      "seed": 11,
+      "dataset": {
+        "n_atoms": 6,
+        "n_train": 144,
+        "n_val": 32,
+        "n_test": 48,
+        "analytical_grad_fd_max_err": 1.172165e-09
+      },
+      "param_counts": {
+        "arm1_direct_force": 5172,
+        "arm2_conservative": 4843,
+        "arm4_blockdiag4": 5257
+      },
+      "arms": {
+        "arm1_direct_force": {
+          "train_loss": 2.010300775469859,
+          "eval": {
+            "force_mae": 1.074792077549963,
+            "force_mse": 2.831641609598339,
+            "com_force_max": 3e-15,
+            "energy_mae": null,
+            "potency_auroc": 0.959435626102293,
+            "toxicity_auroc": 0.990925589836661
+          },
+          "curl": {
+            "curl_fro_mean": 12.89064603713668,
+            "curl_fro_max": 15.619792624278306,
+            "curl_rel_mean": 0.119089962268498,
+            "curl_rel_max": 0.180893268455947
+          },
+          "loop_work": {
+            "loop_work_abs_mean": 0.093963430078519,
+            "loop_work_abs_max": 0.26347425079898
+          },
+          "nve_md": {
+            "nve_steps": 500.0,
+            "true_hamiltonian_max_drift": 13.041362368488759,
+            "true_hamiltonian_final_drift": 12.66952833535494,
+            "true_hamiltonian_secular_slope": 2.896607341422495,
+            "temp_ratio_end_vs_start": 14.639735752831085,
+            "max_work_kinetic_residual": 0.000214009426569,
+            "model_hamiltonian_max_drift": null,
+            "model_hamiltonian_secular_slope": null
+          },
+          "e3_op6b_audit": {
+            "force_equiv_err_rot_det_plus1": 2e-14,
+            "force_equiv_err_ref_det_minus1": 2.4e-14,
+            "energy_invar_err": null,
+            "potency_invar_err": 3.7e-14,
+            "toxicity_invar_err": 3e-14,
+            "op6b_e3_gauge_err": 1.5e-14,
+            "op6b_spearman_rho": 0.80952380952381,
+            "naive_norm_spearman_rho": 0.476190476190476,
+            "fragility_layers_audited": 8,
+            "fragility_restore_max_ulp": 0
+          }
+        },
+        "arm2_conservative": {
+          "train_loss": 1.636165013722656,
+          "eval": {
+            "force_mae": 0.741215172430563,
+            "force_mse": 1.353213052467381,
+            "com_force_max": 6e-15,
+            "energy_mae": 0.225027072493295,
+            "potency_auroc": 0.959435626102293,
+            "toxicity_auroc": 0.958257713248639
+          },
+          "curl": {
+            "curl_fro_mean": 2.2e-14,
+            "curl_fro_max": 3.8e-14,
+            "curl_rel_mean": 0.0,
+            "curl_rel_max": 0.0
+          },
+          "loop_work": {
+            "loop_work_abs_mean": 1e-15,
+            "loop_work_abs_max": 2e-15
+          },
+          "nve_md": {
+            "nve_steps": 500.0,
+            "true_hamiltonian_max_drift": 0.857014171112493,
+            "true_hamiltonian_final_drift": 0.771919910033983,
+            "true_hamiltonian_secular_slope": 0.111952984983949,
+            "temp_ratio_end_vs_start": 1.201101801604689,
+            "max_work_kinetic_residual": 0.000262441588811,
+            "model_hamiltonian_max_drift": 0.000177711499618,
+            "model_hamiltonian_secular_slope": 2.0484626e-07
+          },
+          "e3_op6b_audit": {
+            "force_equiv_err_rot_det_plus1": 5.7e-14,
+            "force_equiv_err_ref_det_minus1": 5.3e-14,
+            "energy_invar_err": 1.3e-14,
+            "potency_invar_err": 1.8e-14,
+            "toxicity_invar_err": 7e-15,
+            "op6b_e3_gauge_err": 6.9e-14,
+            "op6b_spearman_rho": 1.0,
+            "naive_norm_spearman_rho": 0.714285714285714,
+            "fragility_layers_audited": 6,
+            "fragility_restore_max_ulp": 0
+          }
+        },
+        "arm4_blockdiag4": {
+          "train_loss": 1.271377452822014,
+          "eval": {
+            "force_mae": 0.727872920722876,
+            "force_mse": 1.41287708409596,
+            "com_force_max": 5e-15,
+            "energy_mae": 0.193314569593426,
+            "potency_auroc": 0.977072310405644,
+            "toxicity_auroc": 0.998185117967332
+          },
+          "curl": {
+            "curl_fro_mean": 2.1e-14,
+            "curl_fro_max": 3.3e-14,
+            "curl_rel_mean": 0.0,
+            "curl_rel_max": 0.0
+          },
+          "loop_work": {
+            "loop_work_abs_mean": 8e-15,
+            "loop_work_abs_max": 4.4e-14
+          },
+          "nve_md": {
+            "nve_steps": 500.0,
+            "true_hamiltonian_max_drift": 1.645466938686805,
+            "true_hamiltonian_final_drift": 1.217139554624981,
+            "true_hamiltonian_secular_slope": 0.222611272602365,
+            "temp_ratio_end_vs_start": 1.391994791643562,
+            "max_work_kinetic_residual": 0.001022806379177,
+            "model_hamiltonian_max_drift": 0.000418704121997,
+            "model_hamiltonian_secular_slope": 2.47959121e-07
+          },
+          "e3_op6b_audit": {
+            "force_equiv_err_rot_det_plus1": 3.4e-14,
+            "force_equiv_err_ref_det_minus1": 4.4e-14,
+            "energy_invar_err": 2.7e-14,
+            "potency_invar_err": 2e-14,
+            "toxicity_invar_err": 5.4e-14,
+            "op6b_e3_gauge_err": 2.5e-14,
+            "op6b_spearman_rho": 0.80952380952381,
+            "naive_norm_spearman_rho": 0.333333333333333,
+            "fragility_layers_audited": 8,
+            "fragility_restore_max_ulp": 0
+          }
+        }
+      },
+      "surgery_isolation": {
+        "dense_arm2_edit": {
+          "potency_shift_mae": 4.147499451093892,
+          "toxicity_bleed_mae": 0.992803924671887,
+          "energy_bleed_mae": 0.254608262636982,
+          "force_bleed_mae": 0.124968245733637,
+          "restore_max_ulp": 0
+        },
+        "op6f_arm3_edit": {
+          "protected_rank": 25,
+          "potency_shift_mae": 3.317457878206687,
+          "toxicity_bleed_mae": 0.102445420384201,
+          "energy_bleed_mae": 0.11187838323094,
+          "force_bleed_mae": 0.062628189223359,
+          "toxicity_bleed_reduction_ratio": 9.6910522788483
+        },
+        "dense_arm2_live_adam": {
+          "toxicity_bleed_mae": 1.9849271567839,
+          "energy_bleed_mae": 3.934716565298986,
+          "force_bleed_mae": 2.010583024759522
+        },
+        "blockdiag4_arm4_edit": {
+          "potency_shift_mae": 1.550380627683946,
+          "toxicity_drift_max_abs": 0.0,
+          "force_drift_max_abs": 0.0,
+          "toxicity_max_ulp": 0,
+          "energy_max_ulp": 0,
+          "forces_max_ulp": 0,
+          "geometry_max_ulp": 0,
+          "restore_max_ulp": 0
+        },
+        "blockdiag4_arm4_live_adam": {
+          "potency_shift_mae": 5.600306799151632,
+          "toxicity_max_ulp": 0,
+          "energy_max_ulp": 0,
+          "forces_max_ulp": 0,
+          "geometry_max_ulp": 0
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "dataset": {
+        "n_atoms": 6,
+        "n_train": 144,
+        "n_val": 32,
+        "n_test": 48,
+        "analytical_grad_fd_max_err": 1.172165e-09
+      },
+      "param_counts": {
+        "arm1_direct_force": 5172,
+        "arm2_conservative": 4843,
+        "arm4_blockdiag4": 5257
+      },
+      "arms": {
+        "arm1_direct_force": {
+          "train_loss": 1.758330942467545,
+          "eval": {
+            "force_mae": 1.155376547124937,
+            "force_mse": 4.0894455420449,
+            "com_force_max": 4e-15,
+            "energy_mae": null,
+            "potency_auroc": 0.994755244755245,
+            "toxicity_auroc": 0.982517482517482
+          },
+          "curl": {
+            "curl_fro_mean": 15.935687339464986,
+            "curl_fro_max": 23.44438569913303,
+            "curl_rel_mean": 0.189690191615264,
+            "curl_rel_max": 0.222917480734847
+          },
+          "loop_work": {
+            "loop_work_abs_mean": 0.111633260164313,
+            "loop_work_abs_max": 0.369015429074537
+          },
+          "nve_md": {
+            "nve_steps": 500.0,
+            "true_hamiltonian_max_drift": 0.344841292811256,
+            "true_hamiltonian_final_drift": 0.326089426351533,
+            "true_hamiltonian_secular_slope": 0.016757682082771,
+            "temp_ratio_end_vs_start": 0.902129147000326,
+            "max_work_kinetic_residual": 0.000255287430422,
+            "model_hamiltonian_max_drift": null,
+            "model_hamiltonian_secular_slope": null
+          },
+          "e3_op6b_audit": {
+            "force_equiv_err_rot_det_plus1": 2.3e-14,
+            "force_equiv_err_ref_det_minus1": 2.1e-14,
+            "energy_invar_err": null,
+            "potency_invar_err": 2.1e-14,
+            "toxicity_invar_err": 2.8e-14,
+            "op6b_e3_gauge_err": 2.1e-14,
+            "op6b_spearman_rho": 0.928571428571429,
+            "naive_norm_spearman_rho": 0.904761904761905,
+            "fragility_layers_audited": 8,
+            "fragility_restore_max_ulp": 0
+          }
+        },
+        "arm2_conservative": {
+          "train_loss": 1.4683443299206,
+          "eval": {
+            "force_mae": 0.818868520572543,
+            "force_mse": 2.116178003002917,
+            "com_force_max": 3e-15,
+            "energy_mae": 0.226895317690163,
+            "potency_auroc": 0.916083916083916,
+            "toxicity_auroc": 0.949300699300699
+          },
+          "curl": {
+            "curl_fro_mean": 1.4e-14,
+            "curl_fro_max": 2.1e-14,
+            "curl_rel_mean": 0.0,
+            "curl_rel_max": 0.0
+          },
+          "loop_work": {
+            "loop_work_abs_mean": 6e-15,
+            "loop_work_abs_max": 3.3e-14
+          },
+          "nve_md": {
+            "nve_steps": 500.0,
+            "true_hamiltonian_max_drift": 2.058797514270138,
+            "true_hamiltonian_final_drift": 1.602391176827256,
+            "true_hamiltonian_secular_slope": 0.29447618719195,
+            "temp_ratio_end_vs_start": 4.481054020399653,
+            "max_work_kinetic_residual": 0.000207527449548,
+            "model_hamiltonian_max_drift": 8.9323842987e-05,
+            "model_hamiltonian_secular_slope": 2.847077329e-06
+          },
+          "e3_op6b_audit": {
+            "force_equiv_err_rot_det_plus1": 3.7e-14,
+            "force_equiv_err_ref_det_minus1": 4.3e-14,
+            "energy_invar_err": 1.2e-14,
+            "potency_invar_err": 1.2e-14,
+            "toxicity_invar_err": 5e-15,
+            "op6b_e3_gauge_err": 6e-15,
+            "op6b_spearman_rho": 0.942857142857143,
+            "naive_norm_spearman_rho": 0.771428571428571,
+            "fragility_layers_audited": 6,
+            "fragility_restore_max_ulp": 0
+          }
+        },
+        "arm4_blockdiag4": {
+          "train_loss": 1.075282798308753,
+          "eval": {
+            "force_mae": 0.881263543152644,
+            "force_mse": 2.434384612055816,
+            "com_force_max": 3e-15,
+            "energy_mae": 0.234739478083232,
+            "potency_auroc": 0.996503496503496,
+            "toxicity_auroc": 0.986013986013986
+          },
+          "curl": {
+            "curl_fro_mean": 1.6e-14,
+            "curl_fro_max": 3.3e-14,
+            "curl_rel_mean": 0.0,
+            "curl_rel_max": 0.0
+          },
+          "loop_work": {
+            "loop_work_abs_mean": 0.0,
+            "loop_work_abs_max": 1e-15
+          },
+          "nve_md": {
+            "nve_steps": 500.0,
+            "true_hamiltonian_max_drift": 2.243555274992215,
+            "true_hamiltonian_final_drift": 2.243555274992215,
+            "true_hamiltonian_secular_slope": 0.311498091603974,
+            "temp_ratio_end_vs_start": 3.248796607143707,
+            "max_work_kinetic_residual": 0.000311032995622,
+            "model_hamiltonian_max_drift": 0.000110388259797,
+            "model_hamiltonian_secular_slope": 8.15054724e-07
+          },
+          "e3_op6b_audit": {
+            "force_equiv_err_rot_det_plus1": 4.4e-14,
+            "force_equiv_err_ref_det_minus1": 5e-14,
+            "energy_invar_err": 1.3e-14,
+            "potency_invar_err": 3.2e-14,
+            "toxicity_invar_err": 2.3e-14,
+            "op6b_e3_gauge_err": 6e-14,
+            "op6b_spearman_rho": 0.976190476190476,
+            "naive_norm_spearman_rho": 0.261904761904762,
+            "fragility_layers_audited": 8,
+            "fragility_restore_max_ulp": 0
+          }
+        }
+      },
+      "surgery_isolation": {
+        "dense_arm2_edit": {
+          "potency_shift_mae": 4.385828198394983,
+          "toxicity_bleed_mae": 0.61407600916545,
+          "energy_bleed_mae": 0.293847977773175,
+          "force_bleed_mae": 0.198548228463209,
+          "restore_max_ulp": 0
+        },
+        "op6f_arm3_edit": {
+          "protected_rank": 25,
+          "potency_shift_mae": 3.70506269503983,
+          "toxicity_bleed_mae": 0.03612623577535,
+          "energy_bleed_mae": 0.148850788625674,
+          "force_bleed_mae": 0.105197438861221,
+          "toxicity_bleed_reduction_ratio": 16.998062377272234
+        },
+        "dense_arm2_live_adam": {
+          "toxicity_bleed_mae": 1.56226953512308,
+          "energy_bleed_mae": 4.087215800981934,
+          "force_bleed_mae": 1.743591652901447
+        },
+        "blockdiag4_arm4_edit": {
+          "potency_shift_mae": 1.549700475870415,
+          "toxicity_drift_max_abs": 0.0,
+          "force_drift_max_abs": 0.0,
+          "toxicity_max_ulp": 0,
+          "energy_max_ulp": 0,
+          "forces_max_ulp": 0,
+          "geometry_max_ulp": 0,
+          "restore_max_ulp": 0
+        },
+        "blockdiag4_arm4_live_adam": {
+          "potency_shift_mae": 5.083044175222958,
+          "toxicity_max_ulp": 0,
+          "energy_max_ulp": 0,
+          "forces_max_ulp": 0,
+          "geometry_max_ulp": 0
+        }
+      }
+    },
+    {
+      "seed": 33,
+      "dataset": {
+        "n_atoms": 6,
+        "n_train": 144,
+        "n_val": 32,
+        "n_test": 48,
+        "analytical_grad_fd_max_err": 1.172165e-09
+      },
+      "param_counts": {
+        "arm1_direct_force": 5172,
+        "arm2_conservative": 4843,
+        "arm4_blockdiag4": 5257
+      },
+      "arms": {
+        "arm1_direct_force": {
+          "train_loss": 2.837858109084322,
+          "eval": {
+            "force_mae": 1.122590558039572,
+            "force_mse": 3.386161681906105,
+            "com_force_max": 2e-15,
+            "energy_mae": null,
+            "potency_auroc": 0.998185117967332,
+            "toxicity_auroc": 0.976406533575318
+          },
+          "curl": {
+            "curl_fro_mean": 6.507232757453019,
+            "curl_fro_max": 7.900124397805715,
+            "curl_rel_mean": 0.096365933807672,
+            "curl_rel_max": 0.103962662134151
+          },
+          "loop_work": {
+            "loop_work_abs_mean": 0.111773445913576,
+            "loop_work_abs_max": 0.263545117238896
+          },
+          "nve_md": {
+            "nve_steps": 500.0,
+            "true_hamiltonian_max_drift": 0.466030075717923,
+            "true_hamiltonian_final_drift": 0.06415941338374,
+            "true_hamiltonian_secular_slope": 0.041968683212138,
+            "temp_ratio_end_vs_start": 1.03347526407969,
+            "max_work_kinetic_residual": 0.000537322351791,
+            "model_hamiltonian_max_drift": null,
+            "model_hamiltonian_secular_slope": null
+          },
+          "e3_op6b_audit": {
+            "force_equiv_err_rot_det_plus1": 1.8e-14,
+            "force_equiv_err_ref_det_minus1": 2.1e-14,
+            "energy_invar_err": null,
+            "potency_invar_err": 2e-14,
+            "toxicity_invar_err": 3.2e-14,
+            "op6b_e3_gauge_err": 5e-15,
+            "op6b_spearman_rho": 0.904761904761905,
+            "naive_norm_spearman_rho": 0.666666666666667,
+            "fragility_layers_audited": 8,
+            "fragility_restore_max_ulp": 0
+          }
+        },
+        "arm2_conservative": {
+          "train_loss": 1.718163617820993,
+          "eval": {
+            "force_mae": 0.668876516762751,
+            "force_mse": 1.562022474919037,
+            "com_force_max": 4e-15,
+            "energy_mae": 0.250321830338705,
+            "potency_auroc": 0.927404718693285,
+            "toxicity_auroc": 0.945553539019964
+          },
+          "curl": {
+            "curl_fro_mean": 1.1e-14,
+            "curl_fro_max": 2.1e-14,
+            "curl_rel_mean": 0.0,
+            "curl_rel_max": 0.0
+          },
+          "loop_work": {
+            "loop_work_abs_mean": 2e-15,
+            "loop_work_abs_max": 1.2e-14
+          },
+          "nve_md": {
+            "nve_steps": 500.0,
+            "true_hamiltonian_max_drift": 1.046525134742862,
+            "true_hamiltonian_final_drift": 1.046525134742862,
+            "true_hamiltonian_secular_slope": 0.087810585802782,
+            "temp_ratio_end_vs_start": 1.237770134540174,
+            "max_work_kinetic_residual": 0.000241063605272,
+            "model_hamiltonian_max_drift": 0.000127338023682,
+            "model_hamiltonian_secular_slope": 3.842220264e-06
+          },
+          "e3_op6b_audit": {
+            "force_equiv_err_rot_det_plus1": 3.5e-14,
+            "force_equiv_err_ref_det_minus1": 4.4e-14,
+            "energy_invar_err": 1.2e-14,
+            "potency_invar_err": 6e-15,
+            "toxicity_invar_err": 7e-15,
+            "op6b_e3_gauge_err": 4e-15,
+            "op6b_spearman_rho": 0.885714285714286,
+            "naive_norm_spearman_rho": 0.485714285714286,
+            "fragility_layers_audited": 6,
+            "fragility_restore_max_ulp": 0
+          }
+        },
+        "arm4_blockdiag4": {
+          "train_loss": 1.450455196537141,
+          "eval": {
+            "force_mae": 0.755613576624716,
+            "force_mse": 1.799762827261883,
+            "com_force_max": 4e-15,
+            "energy_mae": 0.333878699383693,
+            "potency_auroc": 0.992740471869328,
+            "toxicity_auroc": 0.956442831215971
+          },
+          "curl": {
+            "curl_fro_mean": 9e-15,
+            "curl_fro_max": 1.5e-14,
+            "curl_rel_mean": 0.0,
+            "curl_rel_max": 0.0
+          },
+          "loop_work": {
+            "loop_work_abs_mean": 6.1e-14,
+            "loop_work_abs_max": 3.46e-13
+          },
+          "nve_md": {
+            "nve_steps": 500.0,
+            "true_hamiltonian_max_drift": 1.138613520397849,
+            "true_hamiltonian_final_drift": 1.138613520397849,
+            "true_hamiltonian_secular_slope": 0.085665239784387,
+            "temp_ratio_end_vs_start": 0.897968249515786,
+            "max_work_kinetic_residual": 0.000587523890511,
+            "model_hamiltonian_max_drift": 0.000183692259443,
+            "model_hamiltonian_secular_slope": 5.780192428e-06
+          },
+          "e3_op6b_audit": {
+            "force_equiv_err_rot_det_plus1": 2.8e-14,
+            "force_equiv_err_ref_det_minus1": 3.2e-14,
+            "energy_invar_err": 1.1e-14,
+            "potency_invar_err": 3.7e-14,
+            "toxicity_invar_err": 7.1e-14,
+            "op6b_e3_gauge_err": 1.6e-14,
+            "op6b_spearman_rho": 0.976190476190476,
+            "naive_norm_spearman_rho": 0.30952380952381,
+            "fragility_layers_audited": 8,
+            "fragility_restore_max_ulp": 0
+          }
+        }
+      },
+      "surgery_isolation": {
+        "dense_arm2_edit": {
+          "potency_shift_mae": 3.129392399656153,
+          "toxicity_bleed_mae": 1.15018706472152,
+          "energy_bleed_mae": 0.203460465787608,
+          "force_bleed_mae": 0.16135266402015,
+          "restore_max_ulp": 0
+        },
+        "op6f_arm3_edit": {
+          "protected_rank": 25,
+          "potency_shift_mae": 2.673272567623384,
+          "toxicity_bleed_mae": 0.043030673584894,
+          "energy_bleed_mae": 0.12174510658961,
+          "force_bleed_mae": 0.053700858050831,
+          "toxicity_bleed_reduction_ratio": 26.72946921112809
+        },
+        "dense_arm2_live_adam": {
+          "toxicity_bleed_mae": 1.714051628087405,
+          "energy_bleed_mae": 2.535031183135247,
+          "force_bleed_mae": 1.501765950331479
+        },
+        "blockdiag4_arm4_edit": {
+          "potency_shift_mae": 1.50532200918412,
+          "toxicity_drift_max_abs": 0.0,
+          "force_drift_max_abs": 0.0,
+          "toxicity_max_ulp": 0,
+          "energy_max_ulp": 0,
+          "forces_max_ulp": 0,
+          "geometry_max_ulp": 0,
+          "restore_max_ulp": 0
+        },
+        "blockdiag4_arm4_live_adam": {
+          "potency_shift_mae": 5.046933375879757,
+          "toxicity_max_ulp": 0,
+          "energy_max_ulp": 0,
+          "forces_max_ulp": 0,
+          "geometry_max_ulp": 0
+        }
+      }
+    }
+  ],
+  "module_b_summary": {
+    "syngas_methanol_coke": {
+      "citation": "NIST-JANAF Thermochemical Tables (4th ed.) & NIST Chemistry WebBook (298.15 K, 1 bar)",
+      "n_species": 8,
+      "n_reactions": 11,
+      "cycle_space_dim": 6,
+      "atom_balance_exact_zero": true,
+      "nist_zero_fit_cycle_checks": {
+        "298K_max_abs_cycle_log_keq": 9e-15,
+        "298K_max_abs_cycle_dg_kj": 1.8e-14,
+        "450K_max_abs_cycle_log_keq": 6e-15,
+        "450K_max_abs_cycle_dg_kj": 2e-14,
+        "600K_max_abs_cycle_log_keq": 3e-15,
+        "600K_max_abs_cycle_dg_kj": 1.4e-14
+      },
+      "wegscheider_h1_auroc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "naive_rate_norm_auroc": {
+        "mean": 0.489458333333333,
+        "std": 0.008336715980129,
+        "min": 0.484275,
+        "max": 0.499075
+      },
+      "legal_max_affinity_observed": {
+        "mean": 1.6e-14,
+        "std": 1e-15,
+        "min": 1.4e-14,
+        "max": 1.7e-14
+      },
+      "illegal_min_affinity_observed": {
+        "mean": 0.211903773379307,
+        "std": 0.014781066390962,
+        "min": 0.202717126142818,
+        "max": 0.228954386352314
+      },
+      "minimal_cut_sets": {
+        "target_species": "CH3OH",
+        "side_species": "C_s",
+        "base_max_target_flux": 23.333333333333332,
+        "base_max_side_flux": 30.0,
+        "max_cardinality_searched": 5,
+        "n_certified_mcs": 4,
+        "min_cut_cardinality": 3,
+        "certified_mcs": [
+          {
+            "cardinality": 3,
+            "reaction_indices": [
+              5,
+              6,
+              7
+            ],
+            "reaction_ids": [
+              "R6_Boudouard_Coke",
+              "R7_CO_Red_Coke",
+              "R8_CH4_Crack_Coke"
+            ],
+            "max_side_flux_under_cut": 0.0,
+            "max_target_flux_under_cut": 23.333333333333332,
+            "target_flux_retention_ratio": 1.0,
+            "minimality_verified": true,
+            "restored_side_flux_by_single_reactivation": {
+              "R6_Boudouard_Coke": 10.0,
+              "R7_CO_Red_Coke": 10.0,
+              "R8_CH4_Crack_Coke": 10.0
+            }
+          },
+          {
+            "cardinality": 4,
+            "reaction_indices": [
+              1,
+              2,
+              5,
+              6
+            ],
+            "reaction_ids": [
+              "R2_CO_Methanation",
+              "R3_CO2_Methanation",
+              "R6_Boudouard_Coke",
+              "R7_CO_Red_Coke"
+            ],
+            "max_side_flux_under_cut": 0.0,
+            "max_target_flux_under_cut": 23.333333333333332,
+            "target_flux_retention_ratio": 1.0,
+            "minimality_verified": true,
+            "restored_side_flux_by_single_reactivation": {
+              "R2_CO_Methanation": 10.0,
+              "R3_CO2_Methanation": 10.0,
+              "R6_Boudouard_Coke": 10.0,
+              "R7_CO_Red_Coke": 10.0
+            }
+          },
+          {
+            "cardinality": 5,
+            "reaction_indices": [
+              0,
+              1,
+              5,
+              6,
+              8
+            ],
+            "reaction_ids": [
+              "R1_WGS",
+              "R2_CO_Methanation",
+              "R6_Boudouard_Coke",
+              "R7_CO_Red_Coke",
+              "R9_Formate_Hydration"
+            ],
+            "max_side_flux_under_cut": 0.0,
+            "max_target_flux_under_cut": 10.0,
+            "target_flux_retention_ratio": 0.428571428571429,
+            "minimality_verified": true,
+            "restored_side_flux_by_single_reactivation": {
+              "R1_WGS": 10.0,
+              "R2_CO_Methanation": 10.0,
+              "R6_Boudouard_Coke": 20.0,
+              "R7_CO_Red_Coke": 10.0,
+              "R9_Formate_Hydration": 10.0
+            }
+          },
+          {
+            "cardinality": 5,
+            "reaction_indices": [
+              0,
+              1,
+              5,
+              6,
+              9
+            ],
+            "reaction_ids": [
+              "R1_WGS",
+              "R2_CO_Methanation",
+              "R6_Boudouard_Coke",
+              "R7_CO_Red_Coke",
+              "R10_Formate_Decomp"
+            ],
+            "max_side_flux_under_cut": 0.0,
+            "max_target_flux_under_cut": 20.0,
+            "target_flux_retention_ratio": 0.857142857142857,
+            "minimality_verified": true,
+            "restored_side_flux_by_single_reactivation": {
+              "R1_WGS": 10.0,
+              "R2_CO_Methanation": 10.0,
+              "R6_Boudouard_Coke": 20.0,
+              "R7_CO_Red_Coke": 10.0,
+              "R10_Formate_Decomp": 10.0
+            }
+          }
+        ]
+      }
+    },
+    "ammonia_nox_hydrazine": {
+      "citation": "NIST-JANAF Thermochemical Tables (4th ed.) & CODATA/NIST WebBook (298.15 K, 1 bar)",
+      "n_species": 9,
+      "n_reactions": 12,
+      "cycle_space_dim": 6,
+      "atom_balance_exact_zero": true,
+      "nist_zero_fit_cycle_checks": {
+        "298K_max_abs_cycle_log_keq": 1.14e-13,
+        "298K_max_abs_cycle_dg_kj": 2.81e-13,
+        "450K_max_abs_cycle_log_keq": 6.5e-14,
+        "450K_max_abs_cycle_dg_kj": 2.72e-13,
+        "600K_max_abs_cycle_log_keq": 4.5e-14,
+        "600K_max_abs_cycle_dg_kj": 2.39e-13
+      },
+      "wegscheider_h1_auroc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "naive_rate_norm_auroc": {
+        "mean": 0.510108333333333,
+        "std": 0.022460650777155,
+        "min": 0.491675,
+        "max": 0.535125
+      },
+      "legal_max_affinity_observed": {
+        "mean": 9.9e-14,
+        "std": 9e-15,
+        "min": 9.2e-14,
+        "max": 1.1e-13
+      },
+      "illegal_min_affinity_observed": {
+        "mean": 0.230761804596889,
+        "std": 0.027781809411816,
+        "min": 0.213583498526652,
+        "max": 0.262813870592942
+      },
+      "minimal_cut_sets": {
+        "target_species": "NH3",
+        "side_species": "N2O",
+        "base_max_target_flux": 26.666666666666664,
+        "base_max_side_flux": 40.0,
+        "max_cardinality_searched": 5,
+        "n_certified_mcs": 4,
+        "min_cut_cardinality": 4,
+        "certified_mcs": [
+          {
+            "cardinality": 4,
+            "reaction_indices": [
+              3,
+              4,
+              6,
+              9
+            ],
+            "reaction_ids": [
+              "R4_N2O_from_N2",
+              "R5_NO_Red_N2O",
+              "R7_NH3_Ox_N2O",
+              "R10_Hydrazine_Synth"
+            ],
+            "max_side_flux_under_cut": 0.0,
+            "max_target_flux_under_cut": 20.0,
+            "target_flux_retention_ratio": 0.75,
+            "minimality_verified": true,
+            "restored_side_flux_by_single_reactivation": {
+              "R4_N2O_from_N2": 20.0,
+              "R5_NO_Red_N2O": 10.0,
+              "R7_NH3_Ox_N2O": 10.0,
+              "R10_Hydrazine_Synth": 10.0
+            }
+          },
+          {
+            "cardinality": 4,
+            "reaction_indices": [
+              3,
+              4,
+              6,
+              11
+            ],
+            "reaction_ids": [
+              "R4_N2O_from_N2",
+              "R5_NO_Red_N2O",
+              "R7_NH3_Ox_N2O",
+              "R12_Hydrazine_Ox_N2O"
+            ],
+            "max_side_flux_under_cut": 0.0,
+            "max_target_flux_under_cut": 26.666666666666664,
+            "target_flux_retention_ratio": 1.0,
+            "minimality_verified": true,
+            "restored_side_flux_by_single_reactivation": {
+              "R4_N2O_from_N2": 20.0,
+              "R5_NO_Red_N2O": 10.0,
+              "R7_NH3_Ox_N2O": 10.0,
+              "R12_Hydrazine_Ox_N2O": 10.0
+            }
+          },
+          {
+            "cardinality": 5,
+            "reaction_indices": [
+              1,
+              3,
+              5,
+              6,
+              9
+            ],
+            "reaction_ids": [
+              "R2_NO_Synthesis",
+              "R4_N2O_from_N2",
+              "R6_Ostwald_NO",
+              "R7_NH3_Ox_N2O",
+              "R10_Hydrazine_Synth"
+            ],
+            "max_side_flux_under_cut": 0.0,
+            "max_target_flux_under_cut": 20.0,
+            "target_flux_retention_ratio": 0.75,
+            "minimality_verified": true,
+            "restored_side_flux_by_single_reactivation": {
+              "R2_NO_Synthesis": 10.0,
+              "R4_N2O_from_N2": 20.0,
+              "R6_Ostwald_NO": 10.0,
+              "R7_NH3_Ox_N2O": 10.0,
+              "R10_Hydrazine_Synth": 10.0
+            }
+          },
+          {
+            "cardinality": 5,
+            "reaction_indices": [
+              1,
+              3,
+              5,
+              6,
+              11
+            ],
+            "reaction_ids": [
+              "R2_NO_Synthesis",
+              "R4_N2O_from_N2",
+              "R6_Ostwald_NO",
+              "R7_NH3_Ox_N2O",
+              "R12_Hydrazine_Ox_N2O"
+            ],
+            "max_side_flux_under_cut": 0.0,
+            "max_target_flux_under_cut": 26.666666666666664,
+            "target_flux_retention_ratio": 1.0,
+            "minimality_verified": true,
+            "restored_side_flux_by_single_reactivation": {
+              "R2_NO_Synthesis": 10.0,
+              "R4_N2O_from_N2": 20.0,
+              "R6_Ostwald_NO": 10.0,
+              "R7_NH3_Ox_N2O": 10.0,
+              "R12_Hydrazine_Ox_N2O": 10.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "module_b_per_seed": [
+    {
+      "seed": 11,
+      "networks": {
+        "syngas_methanol_coke": {
+          "name": "syngas_methanol_coke",
+          "citation": "NIST-JANAF Thermochemical Tables (4th ed.) & NIST Chemistry WebBook (298.15 K, 1 bar)",
+          "atom_balance_exact_zero": true,
+          "wegscheider": {
+            "n_species": 8,
+            "n_reactions": 11,
+            "cycle_space_dim": 6,
+            "n_legal": 200,
+            "n_illegal": 200,
+            "temperature_k": 450.0,
+            "nist_zero_fit_cycle_checks": {
+              "298K_max_abs_cycle_log_keq": 9e-15,
+              "298K_max_abs_cycle_dg_kj": 1.8e-14,
+              "450K_max_abs_cycle_log_keq": 6e-15,
+              "450K_max_abs_cycle_dg_kj": 2e-14,
+              "600K_max_abs_cycle_log_keq": 3e-15,
+              "600K_max_abs_cycle_dg_kj": 1.4e-14
+            },
+            "wegscheider_h1_auroc": 1.0,
+            "naive_rate_norm_auroc": 0.484275,
+            "legal_max_affinity_observed": 1.6e-14,
+            "illegal_min_affinity_observed": 0.20403980764279
+          },
+          "minimal_cut_sets": {
+            "target_species": "CH3OH",
+            "side_species": "C_s",
+            "base_max_target_flux": 23.333333333333332,
+            "base_max_side_flux": 30.0,
+            "max_cardinality_searched": 5,
+            "n_certified_mcs": 4,
+            "min_cut_cardinality": 3,
+            "certified_mcs": [
+              {
+                "cardinality": 3,
+                "reaction_indices": [
+                  5,
+                  6,
+                  7
+                ],
+                "reaction_ids": [
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke",
+                  "R8_CH4_Crack_Coke"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 23.333333333333332,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R6_Boudouard_Coke": 10.0,
+                  "R7_CO_Red_Coke": 10.0,
+                  "R8_CH4_Crack_Coke": 10.0
+                }
+              },
+              {
+                "cardinality": 4,
+                "reaction_indices": [
+                  1,
+                  2,
+                  5,
+                  6
+                ],
+                "reaction_ids": [
+                  "R2_CO_Methanation",
+                  "R3_CO2_Methanation",
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 23.333333333333332,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R2_CO_Methanation": 10.0,
+                  "R3_CO2_Methanation": 10.0,
+                  "R6_Boudouard_Coke": 10.0,
+                  "R7_CO_Red_Coke": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  0,
+                  1,
+                  5,
+                  6,
+                  8
+                ],
+                "reaction_ids": [
+                  "R1_WGS",
+                  "R2_CO_Methanation",
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke",
+                  "R9_Formate_Hydration"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 10.0,
+                "target_flux_retention_ratio": 0.428571428571429,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R1_WGS": 10.0,
+                  "R2_CO_Methanation": 10.0,
+                  "R6_Boudouard_Coke": 20.0,
+                  "R7_CO_Red_Coke": 10.0,
+                  "R9_Formate_Hydration": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  0,
+                  1,
+                  5,
+                  6,
+                  9
+                ],
+                "reaction_ids": [
+                  "R1_WGS",
+                  "R2_CO_Methanation",
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke",
+                  "R10_Formate_Decomp"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 20.0,
+                "target_flux_retention_ratio": 0.857142857142857,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R1_WGS": 10.0,
+                  "R2_CO_Methanation": 10.0,
+                  "R6_Boudouard_Coke": 20.0,
+                  "R7_CO_Red_Coke": 10.0,
+                  "R10_Formate_Decomp": 10.0
+                }
+              }
+            ]
+          }
+        },
+        "ammonia_nox_hydrazine": {
+          "name": "ammonia_nox_hydrazine",
+          "citation": "NIST-JANAF Thermochemical Tables (4th ed.) & CODATA/NIST WebBook (298.15 K, 1 bar)",
+          "atom_balance_exact_zero": true,
+          "wegscheider": {
+            "n_species": 9,
+            "n_reactions": 12,
+            "cycle_space_dim": 6,
+            "n_legal": 200,
+            "n_illegal": 200,
+            "temperature_k": 500.0,
+            "nist_zero_fit_cycle_checks": {
+              "298K_max_abs_cycle_log_keq": 1.14e-13,
+              "298K_max_abs_cycle_dg_kj": 2.81e-13,
+              "450K_max_abs_cycle_log_keq": 6.5e-14,
+              "450K_max_abs_cycle_dg_kj": 2.72e-13,
+              "600K_max_abs_cycle_log_keq": 4.5e-14,
+              "600K_max_abs_cycle_dg_kj": 2.39e-13
+            },
+            "wegscheider_h1_auroc": 1.0,
+            "naive_rate_norm_auroc": 0.535125,
+            "legal_max_affinity_observed": 9.5e-14,
+            "illegal_min_affinity_observed": 0.215888044671072
+          },
+          "minimal_cut_sets": {
+            "target_species": "NH3",
+            "side_species": "N2O",
+            "base_max_target_flux": 26.666666666666664,
+            "base_max_side_flux": 40.0,
+            "max_cardinality_searched": 5,
+            "n_certified_mcs": 4,
+            "min_cut_cardinality": 4,
+            "certified_mcs": [
+              {
+                "cardinality": 4,
+                "reaction_indices": [
+                  3,
+                  4,
+                  6,
+                  9
+                ],
+                "reaction_ids": [
+                  "R4_N2O_from_N2",
+                  "R5_NO_Red_N2O",
+                  "R7_NH3_Ox_N2O",
+                  "R10_Hydrazine_Synth"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 20.0,
+                "target_flux_retention_ratio": 0.75,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R4_N2O_from_N2": 20.0,
+                  "R5_NO_Red_N2O": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R10_Hydrazine_Synth": 10.0
+                }
+              },
+              {
+                "cardinality": 4,
+                "reaction_indices": [
+                  3,
+                  4,
+                  6,
+                  11
+                ],
+                "reaction_ids": [
+                  "R4_N2O_from_N2",
+                  "R5_NO_Red_N2O",
+                  "R7_NH3_Ox_N2O",
+                  "R12_Hydrazine_Ox_N2O"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 26.666666666666664,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R4_N2O_from_N2": 20.0,
+                  "R5_NO_Red_N2O": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R12_Hydrazine_Ox_N2O": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  1,
+                  3,
+                  5,
+                  6,
+                  9
+                ],
+                "reaction_ids": [
+                  "R2_NO_Synthesis",
+                  "R4_N2O_from_N2",
+                  "R6_Ostwald_NO",
+                  "R7_NH3_Ox_N2O",
+                  "R10_Hydrazine_Synth"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 20.0,
+                "target_flux_retention_ratio": 0.75,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R2_NO_Synthesis": 10.0,
+                  "R4_N2O_from_N2": 20.0,
+                  "R6_Ostwald_NO": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R10_Hydrazine_Synth": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  1,
+                  3,
+                  5,
+                  6,
+                  11
+                ],
+                "reaction_ids": [
+                  "R2_NO_Synthesis",
+                  "R4_N2O_from_N2",
+                  "R6_Ostwald_NO",
+                  "R7_NH3_Ox_N2O",
+                  "R12_Hydrazine_Ox_N2O"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 26.666666666666664,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R2_NO_Synthesis": 10.0,
+                  "R4_N2O_from_N2": 20.0,
+                  "R6_Ostwald_NO": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R12_Hydrazine_Ox_N2O": 10.0
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "networks": {
+        "syngas_methanol_coke": {
+          "name": "syngas_methanol_coke",
+          "citation": "NIST-JANAF Thermochemical Tables (4th ed.) & NIST Chemistry WebBook (298.15 K, 1 bar)",
+          "atom_balance_exact_zero": true,
+          "wegscheider": {
+            "n_species": 8,
+            "n_reactions": 11,
+            "cycle_space_dim": 6,
+            "n_legal": 200,
+            "n_illegal": 200,
+            "temperature_k": 450.0,
+            "nist_zero_fit_cycle_checks": {
+              "298K_max_abs_cycle_log_keq": 9e-15,
+              "298K_max_abs_cycle_dg_kj": 1.8e-14,
+              "450K_max_abs_cycle_log_keq": 6e-15,
+              "450K_max_abs_cycle_dg_kj": 2e-14,
+              "600K_max_abs_cycle_log_keq": 3e-15,
+              "600K_max_abs_cycle_dg_kj": 1.4e-14
+            },
+            "wegscheider_h1_auroc": 1.0,
+            "naive_rate_norm_auroc": 0.485025,
+            "legal_max_affinity_observed": 1.7e-14,
+            "illegal_min_affinity_observed": 0.228954386352314
+          },
+          "minimal_cut_sets": {
+            "target_species": "CH3OH",
+            "side_species": "C_s",
+            "base_max_target_flux": 23.333333333333332,
+            "base_max_side_flux": 30.0,
+            "max_cardinality_searched": 5,
+            "n_certified_mcs": 4,
+            "min_cut_cardinality": 3,
+            "certified_mcs": [
+              {
+                "cardinality": 3,
+                "reaction_indices": [
+                  5,
+                  6,
+                  7
+                ],
+                "reaction_ids": [
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke",
+                  "R8_CH4_Crack_Coke"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 23.333333333333332,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R6_Boudouard_Coke": 10.0,
+                  "R7_CO_Red_Coke": 10.0,
+                  "R8_CH4_Crack_Coke": 10.0
+                }
+              },
+              {
+                "cardinality": 4,
+                "reaction_indices": [
+                  1,
+                  2,
+                  5,
+                  6
+                ],
+                "reaction_ids": [
+                  "R2_CO_Methanation",
+                  "R3_CO2_Methanation",
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 23.333333333333332,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R2_CO_Methanation": 10.0,
+                  "R3_CO2_Methanation": 10.0,
+                  "R6_Boudouard_Coke": 10.0,
+                  "R7_CO_Red_Coke": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  0,
+                  1,
+                  5,
+                  6,
+                  8
+                ],
+                "reaction_ids": [
+                  "R1_WGS",
+                  "R2_CO_Methanation",
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke",
+                  "R9_Formate_Hydration"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 10.0,
+                "target_flux_retention_ratio": 0.428571428571429,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R1_WGS": 10.0,
+                  "R2_CO_Methanation": 10.0,
+                  "R6_Boudouard_Coke": 20.0,
+                  "R7_CO_Red_Coke": 10.0,
+                  "R9_Formate_Hydration": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  0,
+                  1,
+                  5,
+                  6,
+                  9
+                ],
+                "reaction_ids": [
+                  "R1_WGS",
+                  "R2_CO_Methanation",
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke",
+                  "R10_Formate_Decomp"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 20.0,
+                "target_flux_retention_ratio": 0.857142857142857,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R1_WGS": 10.0,
+                  "R2_CO_Methanation": 10.0,
+                  "R6_Boudouard_Coke": 20.0,
+                  "R7_CO_Red_Coke": 10.0,
+                  "R10_Formate_Decomp": 10.0
+                }
+              }
+            ]
+          }
+        },
+        "ammonia_nox_hydrazine": {
+          "name": "ammonia_nox_hydrazine",
+          "citation": "NIST-JANAF Thermochemical Tables (4th ed.) & CODATA/NIST WebBook (298.15 K, 1 bar)",
+          "atom_balance_exact_zero": true,
+          "wegscheider": {
+            "n_species": 9,
+            "n_reactions": 12,
+            "cycle_space_dim": 6,
+            "n_legal": 200,
+            "n_illegal": 200,
+            "temperature_k": 500.0,
+            "nist_zero_fit_cycle_checks": {
+              "298K_max_abs_cycle_log_keq": 1.14e-13,
+              "298K_max_abs_cycle_dg_kj": 2.81e-13,
+              "450K_max_abs_cycle_log_keq": 6.5e-14,
+              "450K_max_abs_cycle_dg_kj": 2.72e-13,
+              "600K_max_abs_cycle_log_keq": 4.5e-14,
+              "600K_max_abs_cycle_dg_kj": 2.39e-13
+            },
+            "wegscheider_h1_auroc": 1.0,
+            "naive_rate_norm_auroc": 0.503525,
+            "legal_max_affinity_observed": 1.1e-13,
+            "illegal_min_affinity_observed": 0.262813870592942
+          },
+          "minimal_cut_sets": {
+            "target_species": "NH3",
+            "side_species": "N2O",
+            "base_max_target_flux": 26.666666666666664,
+            "base_max_side_flux": 40.0,
+            "max_cardinality_searched": 5,
+            "n_certified_mcs": 4,
+            "min_cut_cardinality": 4,
+            "certified_mcs": [
+              {
+                "cardinality": 4,
+                "reaction_indices": [
+                  3,
+                  4,
+                  6,
+                  9
+                ],
+                "reaction_ids": [
+                  "R4_N2O_from_N2",
+                  "R5_NO_Red_N2O",
+                  "R7_NH3_Ox_N2O",
+                  "R10_Hydrazine_Synth"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 20.0,
+                "target_flux_retention_ratio": 0.75,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R4_N2O_from_N2": 20.0,
+                  "R5_NO_Red_N2O": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R10_Hydrazine_Synth": 10.0
+                }
+              },
+              {
+                "cardinality": 4,
+                "reaction_indices": [
+                  3,
+                  4,
+                  6,
+                  11
+                ],
+                "reaction_ids": [
+                  "R4_N2O_from_N2",
+                  "R5_NO_Red_N2O",
+                  "R7_NH3_Ox_N2O",
+                  "R12_Hydrazine_Ox_N2O"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 26.666666666666664,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R4_N2O_from_N2": 20.0,
+                  "R5_NO_Red_N2O": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R12_Hydrazine_Ox_N2O": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  1,
+                  3,
+                  5,
+                  6,
+                  9
+                ],
+                "reaction_ids": [
+                  "R2_NO_Synthesis",
+                  "R4_N2O_from_N2",
+                  "R6_Ostwald_NO",
+                  "R7_NH3_Ox_N2O",
+                  "R10_Hydrazine_Synth"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 20.0,
+                "target_flux_retention_ratio": 0.75,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R2_NO_Synthesis": 10.0,
+                  "R4_N2O_from_N2": 20.0,
+                  "R6_Ostwald_NO": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R10_Hydrazine_Synth": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  1,
+                  3,
+                  5,
+                  6,
+                  11
+                ],
+                "reaction_ids": [
+                  "R2_NO_Synthesis",
+                  "R4_N2O_from_N2",
+                  "R6_Ostwald_NO",
+                  "R7_NH3_Ox_N2O",
+                  "R12_Hydrazine_Ox_N2O"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 26.666666666666664,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R2_NO_Synthesis": 10.0,
+                  "R4_N2O_from_N2": 20.0,
+                  "R6_Ostwald_NO": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R12_Hydrazine_Ox_N2O": 10.0
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 33,
+      "networks": {
+        "syngas_methanol_coke": {
+          "name": "syngas_methanol_coke",
+          "citation": "NIST-JANAF Thermochemical Tables (4th ed.) & NIST Chemistry WebBook (298.15 K, 1 bar)",
+          "atom_balance_exact_zero": true,
+          "wegscheider": {
+            "n_species": 8,
+            "n_reactions": 11,
+            "cycle_space_dim": 6,
+            "n_legal": 200,
+            "n_illegal": 200,
+            "temperature_k": 450.0,
+            "nist_zero_fit_cycle_checks": {
+              "298K_max_abs_cycle_log_keq": 9e-15,
+              "298K_max_abs_cycle_dg_kj": 1.8e-14,
+              "450K_max_abs_cycle_log_keq": 6e-15,
+              "450K_max_abs_cycle_dg_kj": 2e-14,
+              "600K_max_abs_cycle_log_keq": 3e-15,
+              "600K_max_abs_cycle_dg_kj": 1.4e-14
+            },
+            "wegscheider_h1_auroc": 1.0,
+            "naive_rate_norm_auroc": 0.499075,
+            "legal_max_affinity_observed": 1.4e-14,
+            "illegal_min_affinity_observed": 0.202717126142818
+          },
+          "minimal_cut_sets": {
+            "target_species": "CH3OH",
+            "side_species": "C_s",
+            "base_max_target_flux": 23.333333333333332,
+            "base_max_side_flux": 30.0,
+            "max_cardinality_searched": 5,
+            "n_certified_mcs": 4,
+            "min_cut_cardinality": 3,
+            "certified_mcs": [
+              {
+                "cardinality": 3,
+                "reaction_indices": [
+                  5,
+                  6,
+                  7
+                ],
+                "reaction_ids": [
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke",
+                  "R8_CH4_Crack_Coke"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 23.333333333333332,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R6_Boudouard_Coke": 10.0,
+                  "R7_CO_Red_Coke": 10.0,
+                  "R8_CH4_Crack_Coke": 10.0
+                }
+              },
+              {
+                "cardinality": 4,
+                "reaction_indices": [
+                  1,
+                  2,
+                  5,
+                  6
+                ],
+                "reaction_ids": [
+                  "R2_CO_Methanation",
+                  "R3_CO2_Methanation",
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 23.333333333333332,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R2_CO_Methanation": 10.0,
+                  "R3_CO2_Methanation": 10.0,
+                  "R6_Boudouard_Coke": 10.0,
+                  "R7_CO_Red_Coke": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  0,
+                  1,
+                  5,
+                  6,
+                  8
+                ],
+                "reaction_ids": [
+                  "R1_WGS",
+                  "R2_CO_Methanation",
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke",
+                  "R9_Formate_Hydration"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 10.0,
+                "target_flux_retention_ratio": 0.428571428571429,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R1_WGS": 10.0,
+                  "R2_CO_Methanation": 10.0,
+                  "R6_Boudouard_Coke": 20.0,
+                  "R7_CO_Red_Coke": 10.0,
+                  "R9_Formate_Hydration": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  0,
+                  1,
+                  5,
+                  6,
+                  9
+                ],
+                "reaction_ids": [
+                  "R1_WGS",
+                  "R2_CO_Methanation",
+                  "R6_Boudouard_Coke",
+                  "R7_CO_Red_Coke",
+                  "R10_Formate_Decomp"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 20.0,
+                "target_flux_retention_ratio": 0.857142857142857,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R1_WGS": 10.0,
+                  "R2_CO_Methanation": 10.0,
+                  "R6_Boudouard_Coke": 20.0,
+                  "R7_CO_Red_Coke": 10.0,
+                  "R10_Formate_Decomp": 10.0
+                }
+              }
+            ]
+          }
+        },
+        "ammonia_nox_hydrazine": {
+          "name": "ammonia_nox_hydrazine",
+          "citation": "NIST-JANAF Thermochemical Tables (4th ed.) & CODATA/NIST WebBook (298.15 K, 1 bar)",
+          "atom_balance_exact_zero": true,
+          "wegscheider": {
+            "n_species": 9,
+            "n_reactions": 12,
+            "cycle_space_dim": 6,
+            "n_legal": 200,
+            "n_illegal": 200,
+            "temperature_k": 500.0,
+            "nist_zero_fit_cycle_checks": {
+              "298K_max_abs_cycle_log_keq": 1.14e-13,
+              "298K_max_abs_cycle_dg_kj": 2.81e-13,
+              "450K_max_abs_cycle_log_keq": 6.5e-14,
+              "450K_max_abs_cycle_dg_kj": 2.72e-13,
+              "600K_max_abs_cycle_log_keq": 4.5e-14,
+              "600K_max_abs_cycle_dg_kj": 2.39e-13
+            },
+            "wegscheider_h1_auroc": 1.0,
+            "naive_rate_norm_auroc": 0.491675,
+            "legal_max_affinity_observed": 9.2e-14,
+            "illegal_min_affinity_observed": 0.213583498526652
+          },
+          "minimal_cut_sets": {
+            "target_species": "NH3",
+            "side_species": "N2O",
+            "base_max_target_flux": 26.666666666666664,
+            "base_max_side_flux": 40.0,
+            "max_cardinality_searched": 5,
+            "n_certified_mcs": 4,
+            "min_cut_cardinality": 4,
+            "certified_mcs": [
+              {
+                "cardinality": 4,
+                "reaction_indices": [
+                  3,
+                  4,
+                  6,
+                  9
+                ],
+                "reaction_ids": [
+                  "R4_N2O_from_N2",
+                  "R5_NO_Red_N2O",
+                  "R7_NH3_Ox_N2O",
+                  "R10_Hydrazine_Synth"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 20.0,
+                "target_flux_retention_ratio": 0.75,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R4_N2O_from_N2": 20.0,
+                  "R5_NO_Red_N2O": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R10_Hydrazine_Synth": 10.0
+                }
+              },
+              {
+                "cardinality": 4,
+                "reaction_indices": [
+                  3,
+                  4,
+                  6,
+                  11
+                ],
+                "reaction_ids": [
+                  "R4_N2O_from_N2",
+                  "R5_NO_Red_N2O",
+                  "R7_NH3_Ox_N2O",
+                  "R12_Hydrazine_Ox_N2O"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 26.666666666666664,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R4_N2O_from_N2": 20.0,
+                  "R5_NO_Red_N2O": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R12_Hydrazine_Ox_N2O": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  1,
+                  3,
+                  5,
+                  6,
+                  9
+                ],
+                "reaction_ids": [
+                  "R2_NO_Synthesis",
+                  "R4_N2O_from_N2",
+                  "R6_Ostwald_NO",
+                  "R7_NH3_Ox_N2O",
+                  "R10_Hydrazine_Synth"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 20.0,
+                "target_flux_retention_ratio": 0.75,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R2_NO_Synthesis": 10.0,
+                  "R4_N2O_from_N2": 20.0,
+                  "R6_Ostwald_NO": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R10_Hydrazine_Synth": 10.0
+                }
+              },
+              {
+                "cardinality": 5,
+                "reaction_indices": [
+                  1,
+                  3,
+                  5,
+                  6,
+                  11
+                ],
+                "reaction_ids": [
+                  "R2_NO_Synthesis",
+                  "R4_N2O_from_N2",
+                  "R6_Ostwald_NO",
+                  "R7_NH3_Ox_N2O",
+                  "R12_Hydrazine_Ox_N2O"
+                ],
+                "max_side_flux_under_cut": 0.0,
+                "max_target_flux_under_cut": 26.666666666666664,
+                "target_flux_retention_ratio": 1.0,
+                "minimality_verified": true,
+                "restored_side_flux_by_single_reactivation": {
+                  "R2_NO_Synthesis": 10.0,
+                  "R4_N2O_from_N2": 20.0,
+                  "R6_Ostwald_NO": 10.0,
+                  "R7_NH3_Ox_N2O": 10.0,
+                  "R12_Hydrazine_Ox_N2O": 10.0
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "timings": {
+    "module_a_seconds": 31.734,
+    "module_b_seconds": 4.05,
+    "total_seconds": 35.784,
+    "verify_second_run_seconds": 33.646
+  },
+  "canonical_sha256": "917d615949657330a35dd11bae2b2e30b982eca1f2f79cc6366ff24d5e43d990",
+  "verify_twice_identical": true
+}

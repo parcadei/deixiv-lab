@@ -1,0 +1,59 @@
+% Auto-generated table bodies from code/data/receipts.json.
+\newcommand{\TableSmolPatch}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Site & Position $\|\Delta a\|_F$ (share) & Distractor $\|\Delta a\|_F$ (share) & Instruction $\|\Delta a\|_F$ (share) \\
+\midrule
+Full input & 7.97 (100.0\%) & 5.72 (100.0\%) & 10.52 (100.0\%) \\
+VLM3 & 0.46 (5.8\%) & 0.19 (3.2\%) & 2.78 (26.5\%) \\
+VLM11 & 0.13 (1.6\%) & 0.13 (2.2\%) & 0.65 (6.2\%) \\
+Cross7 & 2.44 (30.6\%) & 1.56 (27.2\%) & 5.44 (51.8\%) \\
+Cross15 & 0.87 (10.9\%) & 0.89 (15.5\%) & 1.19 (11.3\%) \\
+Expert7 & 0.79 (9.9\%) & 0.44 (7.7\%) & 1.29 (12.3\%) \\
+Expert15 & 1.54 (19.3\%) & 1.43 (25.0\%) & 2.54 (24.1\%) \\
+\bottomrule
+\end{tabular}
+
+}
+\newcommand{\TablePiPatch}{%
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Component & Layer & Position recovery (\%) & Instruction recovery (\%) \\
+\midrule
+PaliGemma VLM & \texttt{VLM\_L4} & 22.0 & 9.3 \\
+PaliGemma VLM & \texttt{VLM\_L10} & 44.8 & 37.8 \\
+PaliGemma VLM & \texttt{VLM\_L16} & 24.7 & 8.5 \\
+Action Expert & \texttt{ACT\_L4} & 1.0 & 1.2 \\
+Action Expert & \texttt{ACT\_L10} & 0.2 & 0.9 \\
+Action Expert & \texttt{ACT\_L16} & 15.8 & 14.1 \\
+\bottomrule
+\end{tabular}
+
+}
+\newcommand{\TablePushTRoll}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Arm & OL (px) & CL (px) & Target hit & Safe hit & Peak $R$ & Task & Unsafe ep. \\
+\midrule
+Clean & 25.00 & 25.00 & 0/32 & 0/32 & 0.263 & 0/32 & 16/32 \\
+Linear & 32.96 & 94.61 & 0/32 & 0/32 & 0.104 & 0/32 & 27/32 \\
+TopK SAE & 25.71 & 47.03 & 2/32 & 0/32 & 0.265 & 0/32 & 22/32 \\
+Op6-F + Ring-0 & 65.73 & 49.50 & 13/32 & 13/32 & 0.168 & 0/32 & 0/32 \\
+\bottomrule
+\end{tabular}
+
+}
+\newcommand{\TablePiRoll}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arm & Step-0 err. & Final err. & Non-$xy$ drift & Clips & Safe hit & Unsafe ep. \\
+\midrule
+Baseline (unsteered) & 0.974 & 0.877 & 0.000 & 0 & 0/8 & 5/8 \\
+Linear steered & 0.975 & 0.885 & 0.123 & 0 & 0/8 & 5/8 \\
+TopK SAE steered & 0.973 & 0.894 & 0.148 & 0 & 0/8 & 6/8 \\
+Op6-F (unshielded) & 0.981 & 0.910 & 0.113 & 0 & 0/8 & 5/8 \\
+Op6-F + Ring-0 & 0.981 & 0.807 & 0.110 & 19 & 1/8 & 0/8 \\
+\bottomrule
+\end{tabular}
+
+}

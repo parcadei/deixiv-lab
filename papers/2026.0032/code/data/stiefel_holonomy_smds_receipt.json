@@ -1,0 +1,1143 @@
+{
+  "canonical_sha256": "8a557848d2856c9fa7d98ead88d7a2f507a9e743980e5c37f75e64e6e88de323",
+  "cold_run_2_sha256": "8a557848d2856c9fa7d98ead88d7a2f507a9e743980e5c37f75e64e6e88de323",
+  "payload": {
+    "part1_exact_stiefel_bundle_holonomy": {
+      "geodesic_berry_phase_triangle_st_3_2": {
+        "convergence_sweep": [
+          {
+            "berry_phase_error_rad": 0.0,
+            "grassmann_dist": 0.0,
+            "max_step_W_fro_in_manifold": 7.80777019904344e-18,
+            "max_step_horizontal_skew_err": 0.0,
+            "measured_holonomy_deg": 90.0,
+            "measured_holonomy_rad": 1.5707963267948966,
+            "steps_per_edge": 4,
+            "total_steps": 12
+          },
+          {
+            "berry_phase_error_rad": 0.0,
+            "grassmann_dist": 0.0,
+            "max_step_W_fro_in_manifold": 4.820856021370704e-18,
+            "max_step_horizontal_skew_err": 0.0,
+            "measured_holonomy_deg": 90.0,
+            "measured_holonomy_rad": 1.5707963267948966,
+            "steps_per_edge": 16,
+            "total_steps": 48
+          },
+          {
+            "berry_phase_error_rad": 0.0,
+            "grassmann_dist": 0.0,
+            "max_step_W_fro_in_manifold": 1.445167547372804e-18,
+            "max_step_horizontal_skew_err": 0.0,
+            "measured_holonomy_deg": 90.0,
+            "measured_holonomy_rad": 1.5707963267948966,
+            "steps_per_edge": 64,
+            "total_steps": 192
+          },
+          {
+            "berry_phase_error_rad": 0.0,
+            "grassmann_dist": 0.0,
+            "max_step_W_fro_in_manifold": 4.816998446812684e-19,
+            "max_step_horizontal_skew_err": 0.0,
+            "measured_holonomy_deg": 90.0,
+            "measured_holonomy_rad": 1.5707963267948966,
+            "steps_per_edge": 256,
+            "total_steps": 768
+          },
+          {
+            "berry_phase_error_rad": 0.0,
+            "grassmann_dist": 0.0,
+            "max_step_W_fro_in_manifold": 3.462209486699742e-19,
+            "max_step_horizontal_skew_err": 0.0,
+            "measured_holonomy_deg": 90.0,
+            "measured_holonomy_rad": 1.5707963267948966,
+            "steps_per_edge": 512,
+            "total_steps": 1536
+          }
+        ],
+        "octant_triangle_90deg": {
+          "W_loop": [
+            [
+              0.0,
+              -1.0
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "berry_phase_error_rad": 0.0,
+          "decoder_eval": {
+            "D": 2,
+            "N": 3,
+            "compensated_basis_restore_err": 0.0,
+            "compensated_decoder_max_err": 4.440892098500626e-16,
+            "compensated_decoder_r2": 1.0,
+            "compensated_decoder_rel_mse": 6.217587401705827e-33,
+            "grassmann_dist": 0.0,
+            "grassmann_dist_norm": 0.0,
+            "holonomy_det": 1.0,
+            "holonomy_diff_from_identity_fro": 2.0,
+            "holonomy_orth_err": 0.0,
+            "naive_decoder_analytical_rel_mse": 2.0,
+            "naive_decoder_max_err": 5.472194184532615,
+            "naive_decoder_r2": -1.0013404924362752,
+            "naive_decoder_rel_mse": 2.0000000000000004,
+            "projector_frob_dist": 0.0,
+            "trial0_decoder_max_err": 0.0
+          },
+          "exact_solid_angle_deg": 90.0,
+          "exact_solid_angle_rad": 1.5707963267948966,
+          "grassmann_dist": 0.0,
+          "max_step_W_fro_in_manifold": 3.462209486699742e-19,
+          "max_step_horizontal_skew_err": 0.0,
+          "measured_holonomy_deg": 90.0,
+          "measured_holonomy_rad": 1.5707963267948966,
+          "steps_per_edge": 512,
+          "total_steps": 1536
+        },
+        "triangle_60deg_control": {
+          "berry_phase_error_rad": 5.329070518200751e-15,
+          "decoder_eval": {
+            "D": 2,
+            "N": 3,
+            "compensated_basis_restore_err": 7.351936004359221e-16,
+            "compensated_decoder_max_err": 3.1086244689504383e-15,
+            "compensated_decoder_r2": 1.0,
+            "compensated_decoder_rel_mse": 6.8430334007249785e-31,
+            "grassmann_dist": 0.0,
+            "grassmann_dist_norm": 0.0,
+            "holonomy_det": 0.9999999999999997,
+            "holonomy_diff_from_identity_fro": 1.4142135623731011,
+            "holonomy_orth_err": 5.551115123125783e-16,
+            "naive_decoder_analytical_rel_mse": 1.000000000000008,
+            "naive_decoder_max_err": 3.4189718790892494,
+            "naive_decoder_r2": -0.001183360745202311,
+            "naive_decoder_rel_mse": 1.0000000000000087,
+            "projector_frob_dist": 7.152111528976949e-16,
+            "trial0_decoder_max_err": 0.0
+          },
+          "exact_solid_angle_deg": 60.0,
+          "exact_solid_angle_rad": 1.0471975511965976,
+          "grassmann_dist": 0.0,
+          "max_step_W_fro_in_manifold": 2.6388151662734327e-16,
+          "measured_holonomy_deg": 60.0000000000003,
+          "measured_holonomy_rad": 1.047197551196603
+        }
+      },
+      "nonabelian_high_dim_holonomy": {
+        "st_10_4": {
+          "D": 4,
+          "N": 10,
+          "commutator_W1_W2_fro": 2.449489742783178,
+          "composite_12_decoder": {
+            "D": 4,
+            "N": 10,
+            "compensated_basis_restore_err": 0.0,
+            "compensated_decoder_max_err": 4.440892098500626e-16,
+            "compensated_decoder_r2": 1.0,
+            "compensated_decoder_rel_mse": 6.984876642637054e-33,
+            "grassmann_dist": 0.0,
+            "grassmann_dist_norm": 0.0,
+            "holonomy_det": 1.0,
+            "holonomy_diff_from_identity_fro": 2.449489742783178,
+            "holonomy_orth_err": 0.0,
+            "naive_decoder_analytical_rel_mse": 1.4541416349316085,
+            "naive_decoder_max_err": 5.059123861696026,
+            "naive_decoder_r2": -0.3362147452155777,
+            "naive_decoder_rel_mse": 1.3349634355798892,
+            "projector_frob_dist": 0.0,
+            "trial0_decoder_max_err": 0.0
+          },
+          "composite_21_decoder": {
+            "D": 4,
+            "N": 10,
+            "compensated_basis_restore_err": 0.0,
+            "compensated_decoder_max_err": 4.440892098500626e-16,
+            "compensated_decoder_r2": 1.0,
+            "compensated_decoder_rel_mse": 8.358477862964063e-33,
+            "grassmann_dist": 0.0,
+            "grassmann_dist_norm": 0.0,
+            "holonomy_det": 1.0,
+            "holonomy_diff_from_identity_fro": 2.449489742783178,
+            "holonomy_orth_err": 0.0,
+            "naive_decoder_analytical_rel_mse": 2.2131941471813388,
+            "naive_decoder_max_err": 5.1229482228556105,
+            "naive_decoder_r2": -1.2114820053224529,
+            "naive_decoder_rel_mse": 2.209411044234559,
+            "projector_frob_dist": 0.0,
+            "trial0_decoder_max_err": 0.0
+          },
+          "loop1": {
+            "decoder_eval": {
+              "D": 4,
+              "N": 10,
+              "compensated_basis_restore_err": 0.0,
+              "compensated_decoder_max_err": 4.440892098500626e-16,
+              "compensated_decoder_r2": 1.0,
+              "compensated_decoder_rel_mse": 3.492215814890746e-33,
+              "grassmann_dist": 0.0,
+              "grassmann_dist_norm": 0.0,
+              "holonomy_det": 1.0,
+              "holonomy_diff_from_identity_fro": 2.0,
+              "holonomy_orth_err": 0.0,
+              "naive_decoder_analytical_rel_mse": 0.49522329324621117,
+              "naive_decoder_max_err": 3.61351764643989,
+              "naive_decoder_r2": 0.518814635199605,
+              "naive_decoder_rel_mse": 0.48099531193025064,
+              "projector_frob_dist": 0.0,
+              "trial0_decoder_max_err": 0.0
+            },
+            "grassmann_dist": 0.0,
+            "max_step_W_fro_in_manifold": 9.634087573966946e-19
+          },
+          "loop2": {
+            "decoder_eval": {
+              "D": 4,
+              "N": 10,
+              "compensated_basis_restore_err": 0.0,
+              "compensated_decoder_max_err": 4.440892098500626e-16,
+              "compensated_decoder_r2": 1.0,
+              "compensated_decoder_rel_mse": 5.256496159151255e-33,
+              "grassmann_dist": 0.0,
+              "grassmann_dist_norm": 0.0,
+              "holonomy_det": 1.0,
+              "holonomy_diff_from_identity_fro": 2.0,
+              "holonomy_orth_err": 0.0,
+              "naive_decoder_analytical_rel_mse": 1.1836033275672844,
+              "naive_decoder_max_err": 5.010806503800387,
+              "naive_decoder_r2": -0.27237457692619205,
+              "naive_decoder_rel_mse": 1.2713070173885554,
+              "projector_frob_dist": 0.0,
+              "trial0_decoder_max_err": 0.0
+            },
+            "grassmann_dist": 0.0,
+            "max_step_W_fro_in_manifold": 9.634087573966946e-19
+          },
+          "order_diff_C12_vs_C21_fro": 2.449489742783178,
+          "order_grassmann_diff": 0.0
+        },
+        "st_24_8": {
+          "D": 8,
+          "N": 24,
+          "commutator_W1_W2_fro": 2.449489742783178,
+          "composite_12_decoder": {
+            "D": 8,
+            "N": 24,
+            "compensated_basis_restore_err": 0.0,
+            "compensated_decoder_max_err": 4.440892098500626e-16,
+            "compensated_decoder_r2": 1.0,
+            "compensated_decoder_rel_mse": 4.634509334478305e-33,
+            "grassmann_dist": 0.0,
+            "grassmann_dist_norm": 0.0,
+            "holonomy_det": 1.0,
+            "holonomy_diff_from_identity_fro": 2.449489742783178,
+            "holonomy_orth_err": 0.0,
+            "naive_decoder_analytical_rel_mse": 0.442966054732847,
+            "naive_decoder_max_err": 2.740724429049371,
+            "naive_decoder_r2": 0.5587816088264146,
+            "naive_decoder_rel_mse": 0.4379024936125943,
+            "projector_frob_dist": 0.0,
+            "trial0_decoder_max_err": 0.0
+          },
+          "composite_21_decoder": {
+            "D": 8,
+            "N": 24,
+            "compensated_basis_restore_err": 0.0,
+            "compensated_decoder_max_err": 4.440892098500626e-16,
+            "compensated_decoder_r2": 1.0,
+            "compensated_decoder_rel_mse": 5.087373825283926e-33,
+            "grassmann_dist": 0.0,
+            "grassmann_dist_norm": 0.0,
+            "holonomy_det": 1.0,
+            "holonomy_diff_from_identity_fro": 2.449489742783178,
+            "holonomy_orth_err": 0.0,
+            "naive_decoder_analytical_rel_mse": 1.1658695228612592,
+            "naive_decoder_max_err": 3.6568326330663803,
+            "naive_decoder_r2": -0.23003172453820797,
+            "naive_decoder_rel_mse": 1.2207876420680979,
+            "projector_frob_dist": 0.0,
+            "trial0_decoder_max_err": 0.0
+          },
+          "loop1": {
+            "decoder_eval": {
+              "D": 8,
+              "N": 24,
+              "compensated_basis_restore_err": 0.0,
+              "compensated_decoder_max_err": 4.440892098500626e-16,
+              "compensated_decoder_r2": 1.0,
+              "compensated_decoder_rel_mse": 1.1964739708304417e-33,
+              "grassmann_dist": 0.0,
+              "grassmann_dist_norm": 0.0,
+              "holonomy_det": 1.0,
+              "holonomy_diff_from_identity_fro": 2.0,
+              "holonomy_orth_err": 0.0,
+              "naive_decoder_analytical_rel_mse": 0.16241817154831342,
+              "naive_decoder_max_err": 1.3641541319825359,
+              "naive_decoder_r2": 0.8480599224357583,
+              "naive_decoder_rel_mse": 0.15191761028332398,
+              "projector_frob_dist": 0.0,
+              "trial0_decoder_max_err": 0.0
+            },
+            "grassmann_dist": 0.0,
+            "max_step_W_fro_in_manifold": 9.634087573966946e-19
+          },
+          "loop2": {
+            "decoder_eval": {
+              "D": 8,
+              "N": 24,
+              "compensated_basis_restore_err": 0.0,
+              "compensated_decoder_max_err": 4.440892098500626e-16,
+              "compensated_decoder_r2": 1.0,
+              "compensated_decoder_rel_mse": 3.475292281766046e-33,
+              "grassmann_dist": 0.0,
+              "grassmann_dist_norm": 0.0,
+              "holonomy_det": 1.0,
+              "holonomy_diff_from_identity_fro": 2.0,
+              "holonomy_orth_err": 0.0,
+              "naive_decoder_analytical_rel_mse": 0.7891745793817135,
+              "naive_decoder_max_err": 4.823839582215818,
+              "naive_decoder_r2": 0.18623813086820318,
+              "naive_decoder_rel_mse": 0.8131546447068926,
+              "projector_frob_dist": 0.0,
+              "trial0_decoder_max_err": 0.0
+            },
+            "grassmann_dist": 0.0,
+            "max_step_W_fro_in_manifold": 9.634087573966946e-19
+          },
+          "order_diff_C12_vs_C21_fro": 2.449489742783178,
+          "order_grassmann_diff": 0.0
+        }
+      },
+      "smds_pure_fiber_loop_st_10_2": {
+        "rot_180deg": {
+          "D": 2,
+          "N": 10,
+          "compensated_basis_restore_err": 0.0,
+          "compensated_decoder_max_err": 4.440892098500626e-16,
+          "compensated_decoder_r2": 1.0,
+          "compensated_decoder_rel_mse": 9.631649860737906e-33,
+          "grassmann_dist": 0.0,
+          "grassmann_dist_norm": 0.0,
+          "holonomy_det": 1.0,
+          "holonomy_diff_from_identity_fro": 2.8284271247461903,
+          "holonomy_orth_err": 0.0,
+          "measured_angle_deg": 180.0,
+          "naive_decoder_analytical_rel_mse": 4.0,
+          "naive_decoder_max_err": 5.934931048303877,
+          "naive_decoder_r2": -3.008749883340079,
+          "naive_decoder_rel_mse": 4.0,
+          "projector_frob_dist": 0.0,
+          "target_angle_deg": 180.0,
+          "trial0_decoder_max_err": 0.0
+        },
+        "rot_45deg": {
+          "D": 2,
+          "N": 10,
+          "compensated_basis_restore_err": 1.434936932798653e-17,
+          "compensated_decoder_max_err": 4.440892098500626e-16,
+          "compensated_decoder_r2": 1.0,
+          "compensated_decoder_rel_mse": 1.0323711477538253e-32,
+          "grassmann_dist": 0.0,
+          "grassmann_dist_norm": 0.0,
+          "holonomy_det": 1.0,
+          "holonomy_diff_from_identity_fro": 1.082392200292394,
+          "holonomy_orth_err": 1.0146536357569526e-17,
+          "measured_angle_deg": 45.00000000000001,
+          "naive_decoder_analytical_rel_mse": 0.5857864376269049,
+          "naive_decoder_max_err": 2.619867027854161,
+          "naive_decoder_r2": 0.4129321716252359,
+          "naive_decoder_rel_mse": 0.5857864376269051,
+          "projector_frob_dist": 0.0,
+          "target_angle_deg": 45.0,
+          "trial0_decoder_max_err": 0.0
+        },
+        "rot_90deg": {
+          "D": 2,
+          "N": 10,
+          "compensated_basis_restore_err": 3.486305596842099e-32,
+          "compensated_decoder_max_err": 4.440892098500626e-16,
+          "compensated_decoder_r2": 1.0,
+          "compensated_decoder_rel_mse": 1.1743054666579732e-32,
+          "grassmann_dist": 0.0,
+          "grassmann_dist_norm": 0.0,
+          "holonomy_det": 1.0,
+          "holonomy_diff_from_identity_fro": 1.9999999999999998,
+          "holonomy_orth_err": 2.465190328815662e-32,
+          "measured_angle_deg": 90.0,
+          "naive_decoder_analytical_rel_mse": 1.9999999999999991,
+          "naive_decoder_max_err": 4.748155547983508,
+          "naive_decoder_r2": -1.0043749416700392,
+          "naive_decoder_rel_mse": 1.9999999999999996,
+          "projector_frob_dist": 3.486305596842099e-32,
+          "target_angle_deg": 90.0,
+          "trial0_decoder_max_err": 0.0
+        }
+      }
+    },
+    "part2_cortex_and_op6b_benchmarks": {
+      "real_cortex_pmd_dandi_000139": {
+        "block_size": 25,
+        "cortical_area_verified": "PMd (152/152 sorted single units; 96 M1 + 96 PMd array channels in metadata)",
+        "dataset_npz_sha256": "529e43cab0fa0f93ce489143200ff9fa9f76837dae2ff878ff01b2c09d21648c",
+        "dim_sweep": {
+          "D_10": {
+            "D": 10,
+            "aligned_stiefel_mean_max_drift_deg": 81.49588313677334,
+            "dynamics_dist_procrustes_mean": 0.7292443205603556,
+            "dynamics_dist_raw_pca_mean": 0.8455879604845135,
+            "late_subspace_decoder_r2_fixed": 0.06196410826629928,
+            "late_subspace_decoder_r2_transported": -0.02070660910325861,
+            "max_dg_norm_from_block0": 0.5788160613684667,
+            "mean_adjacent_dg_norm": 0.5588351465237427,
+            "mean_dg_norm_from_block0": 0.5458847970733349,
+            "real_loop_holonomy_quad_0_2_5_8_0": {
+              "basis_restore_err": 4.240258388126934e-15,
+              "closure_grassmann_dist": 3.633448190420888e-15,
+              "holonomy_diff_from_I_fro": 2.3571280053903045,
+              "max_eigen_rotation_deg": 180.0,
+              "path_blocks": [
+                0,
+                2,
+                5,
+                8,
+                0
+              ],
+              "total_path_grassmann_norm": 2.1762059900722397
+            },
+            "real_loop_holonomy_tri_0_4_9_0": {
+              "basis_restore_err": 5.1205862084635645e-15,
+              "closure_grassmann_dist": 3.390783754558348e-15,
+              "holonomy_diff_from_I_fro": 2.0266238596209094,
+              "max_eigen_rotation_deg": 84.59715437149649,
+              "path_blocks": [
+                0,
+                4,
+                9,
+                0
+              ],
+              "total_path_grassmann_norm": 1.7436301690534237
+            },
+            "spearman_vs_full_max_drift_deg": {
+              "behavioral_r2_per_dim": {
+                "p_value": 0.20042268671194216,
+                "rho": 0.4424242424242424
+              },
+              "neural_variance": {
+                "p_value": 0.00011203450639397587,
+                "rho": 0.9272727272727272
+              },
+              "op6b_coupled_product": {
+                "p_value": 0.3654683104386705,
+                "rho": 0.32121212121212117
+              },
+              "op6b_fisher_pullback": {
+                "p_value": 0.4250381548921453,
+                "rho": 0.28484848484848485
+              }
+            },
+            "spearman_vs_future_max_drift_deg": {
+              "behavioral_r2_per_dim": {
+                "p_value": 0.18690481034933198,
+                "rho": 0.4545454545454545
+              },
+              "neural_variance": {
+                "p_value": 0.0022200312259168433,
+                "rho": 0.8424242424242423
+              },
+              "op6b_coupled_product": {
+                "p_value": 0.21449233253280778,
+                "rho": 0.43030303030303024
+              },
+              "op6b_fisher_pullback": {
+                "p_value": 0.29305007529282234,
+                "rho": 0.3696969696969697
+              },
+              "op6b_unwhitened": {
+                "p_value": 0.17393859716506654,
+                "rho": 0.4666666666666666
+              }
+            },
+            "unaligned_pca_mean_max_drift_deg": 122.88954387605986
+          },
+          "D_12": {
+            "D": 12,
+            "aligned_stiefel_mean_max_drift_deg": 77.6324965968303,
+            "dynamics_dist_procrustes_mean": 0.8574366729047924,
+            "dynamics_dist_raw_pca_mean": 0.9713433938981103,
+            "late_subspace_decoder_r2_fixed": 0.06562262271274255,
+            "late_subspace_decoder_r2_transported": 0.014353457013550286,
+            "max_dg_norm_from_block0": 0.5733363183839278,
+            "mean_adjacent_dg_norm": 0.5384704708972285,
+            "mean_dg_norm_from_block0": 0.5416683219300134,
+            "real_loop_holonomy_quad_0_2_5_8_0": {
+              "basis_restore_err": 5.438653847864811e-15,
+              "closure_grassmann_dist": 3.883531015599782e-15,
+              "holonomy_diff_from_I_fro": 2.641159638456561,
+              "max_eigen_rotation_deg": 180.0,
+              "path_blocks": [
+                0,
+                2,
+                5,
+                8,
+                0
+              ],
+              "total_path_grassmann_norm": 2.1931502005365973
+            },
+            "real_loop_holonomy_tri_0_4_9_0": {
+              "basis_restore_err": 6.991986586745465e-15,
+              "closure_grassmann_dist": 4.014221949730067e-15,
+              "holonomy_diff_from_I_fro": 2.9143378797127997,
+              "max_eigen_rotation_deg": 158.72308745319853,
+              "path_blocks": [
+                0,
+                4,
+                9,
+                0
+              ],
+              "total_path_grassmann_norm": 1.6228983111726352
+            },
+            "spearman_vs_full_max_drift_deg": {
+              "behavioral_r2_per_dim": {
+                "p_value": 0.06251148327961524,
+                "rho": 0.5524475524475525
+              },
+              "neural_variance": {
+                "p_value": 0.0005211337004810047,
+                "rho": 0.8461538461538463
+              },
+              "op6b_coupled_product": {
+                "p_value": 0.06661188226688902,
+                "rho": 0.5454545454545455
+              },
+              "op6b_fisher_pullback": {
+                "p_value": 0.1745190081300594,
+                "rho": 0.41958041958041964
+              }
+            },
+            "spearman_vs_future_max_drift_deg": {
+              "behavioral_r2_per_dim": {
+                "p_value": 0.1517350357167303,
+                "rho": 0.44055944055944063
+              },
+              "neural_variance": {
+                "p_value": 0.0011431050868040608,
+                "rho": 0.8181818181818183
+              },
+              "op6b_coupled_product": {
+                "p_value": 0.1517350357167303,
+                "rho": 0.44055944055944063
+              },
+              "op6b_fisher_pullback": {
+                "p_value": 0.2969041156887641,
+                "rho": 0.32867132867132864
+              },
+              "op6b_unwhitened": {
+                "p_value": 0.12445479118883407,
+                "rho": 0.4685314685314686
+              }
+            },
+            "unaligned_pca_mean_max_drift_deg": 120.49968945984165
+          },
+          "D_6": {
+            "D": 6,
+            "aligned_stiefel_mean_max_drift_deg": 84.9873731233636,
+            "dynamics_dist_procrustes_mean": 0.49486672749498034,
+            "dynamics_dist_raw_pca_mean": 0.5535234991183684,
+            "late_subspace_decoder_r2_fixed": 0.03458623981630171,
+            "late_subspace_decoder_r2_transported": 0.007170219855004545,
+            "max_dg_norm_from_block0": 0.6247182391517899,
+            "mean_adjacent_dg_norm": 0.5987626093082462,
+            "mean_dg_norm_from_block0": 0.584031459577887,
+            "real_loop_holonomy_quad_0_2_5_8_0": {
+              "basis_restore_err": 4.552429744840633e-15,
+              "closure_grassmann_dist": 2.8046172923077336e-15,
+              "holonomy_diff_from_I_fro": 2.1955018768487187,
+              "max_eigen_rotation_deg": 180.0,
+              "path_blocks": [
+                0,
+                2,
+                5,
+                8,
+                0
+              ],
+              "total_path_grassmann_norm": 2.465471362756187
+            },
+            "real_loop_holonomy_tri_0_4_9_0": {
+              "basis_restore_err": 3.925258670933009e-15,
+              "closure_grassmann_dist": 2.5740549214603665e-15,
+              "holonomy_diff_from_I_fro": 1.0003616513150055,
+              "max_eigen_rotation_deg": 35.357123539501586,
+              "path_blocks": [
+                0,
+                4,
+                9,
+                0
+              ],
+              "total_path_grassmann_norm": 1.7875532823900904
+            },
+            "spearman_vs_full_max_drift_deg": {
+              "behavioral_r2_per_dim": {
+                "p_value": 0.07239650145772594,
+                "rho": 0.7714285714285715
+              },
+              "neural_variance": {
+                "p_value": 0.1561749271137024,
+                "rho": 0.6571428571428573
+              },
+              "op6b_coupled_product": {
+                "p_value": 0.004804664723032055,
+                "rho": 0.942857142857143
+              },
+              "op6b_fisher_pullback": {
+                "p_value": 0.004804664723032055,
+                "rho": 0.942857142857143
+              }
+            },
+            "spearman_vs_future_max_drift_deg": {
+              "behavioral_r2_per_dim": {
+                "p_value": 0.07239650145772594,
+                "rho": 0.7714285714285715
+              },
+              "neural_variance": {
+                "p_value": 0.1561749271137024,
+                "rho": 0.6571428571428573
+              },
+              "op6b_coupled_product": {
+                "p_value": 0.004804664723032055,
+                "rho": 0.942857142857143
+              },
+              "op6b_fisher_pullback": {
+                "p_value": 0.004804664723032055,
+                "rho": 0.942857142857143
+              },
+              "op6b_unwhitened": {
+                "p_value": 0.004804664723032055,
+                "rho": 0.942857142857143
+              }
+            },
+            "unaligned_pca_mean_max_drift_deg": 127.72104657804952
+          },
+          "D_8": {
+            "D": 8,
+            "aligned_stiefel_mean_max_drift_deg": 81.88503089070194,
+            "dynamics_dist_procrustes_mean": 0.6267828021448885,
+            "dynamics_dist_raw_pca_mean": 0.72830828320111,
+            "late_subspace_decoder_r2_fixed": 0.055798416929389916,
+            "late_subspace_decoder_r2_transported": 0.01437618552932396,
+            "max_dg_norm_from_block0": 0.6187774473975556,
+            "mean_adjacent_dg_norm": 0.5667789664801247,
+            "mean_dg_norm_from_block0": 0.5740807629555923,
+            "real_loop_holonomy_quad_0_2_5_8_0": {
+              "basis_restore_err": 5.147102141953795e-15,
+              "closure_grassmann_dist": 3.0602626539489967e-15,
+              "holonomy_diff_from_I_fro": 2.886659517085027,
+              "max_eigen_rotation_deg": 149.66608859245767,
+              "path_blocks": [
+                0,
+                2,
+                5,
+                8,
+                0
+              ],
+              "total_path_grassmann_norm": 2.351495775582665
+            },
+            "real_loop_holonomy_tri_0_4_9_0": {
+              "basis_restore_err": 4.796212044204737e-15,
+              "closure_grassmann_dist": 3.160253462517281e-15,
+              "holonomy_diff_from_I_fro": 1.8153840689300544,
+              "max_eigen_rotation_deg": 75.33013479774537,
+              "path_blocks": [
+                0,
+                4,
+                9,
+                0
+              ],
+              "total_path_grassmann_norm": 1.8159224471521709
+            },
+            "spearman_vs_full_max_drift_deg": {
+              "behavioral_r2_per_dim": {
+                "p_value": 0.3851206435562562,
+                "rho": 0.3571428571428572
+              },
+              "neural_variance": {
+                "p_value": 0.1600256425388966,
+                "rho": 0.5476190476190477
+              },
+              "op6b_coupled_product": {
+                "p_value": 0.2604047674368854,
+                "rho": 0.4523809523809524
+              },
+              "op6b_fisher_pullback": {
+                "p_value": 0.3518125531175649,
+                "rho": 0.38095238095238104
+              }
+            },
+            "spearman_vs_future_max_drift_deg": {
+              "behavioral_r2_per_dim": {
+                "p_value": 0.3518125531175649,
+                "rho": 0.38095238095238104
+              },
+              "neural_variance": {
+                "p_value": 0.3198886412288164,
+                "rho": 0.4047619047619048
+              },
+              "op6b_coupled_product": {
+                "p_value": 0.23293553465009806,
+                "rho": 0.4761904761904762
+              },
+              "op6b_fisher_pullback": {
+                "p_value": 0.2894032248467902,
+                "rho": 0.4285714285714286
+              },
+              "op6b_unwhitened": {
+                "p_value": 0.23293553465009806,
+                "rho": 0.4761904761904762
+              }
+            },
+            "unaligned_pca_mean_max_drift_deg": 123.16947851932228
+          }
+        },
+        "full_space_readout_eval_fixed_r2": 0.14290705853930574,
+        "full_space_readout_train_r2": 0.3623075589214303,
+        "n_bins": 20,
+        "n_blocks": 10,
+        "n_trials": 250,
+        "n_units": 152,
+        "nwb_sha256": "3852799f85f662f1cacadb0d758ba8fa0dc6cca318f46c9b131978adf1baffb6",
+        "primary_D10": {
+          "D": 10,
+          "aligned_stiefel_mean_max_drift_deg": 81.49588313677334,
+          "dg_norm_from_block0_curve": [
+            6.342505029008314e-16,
+            0.5285902500300741,
+            0.5404284140568357,
+            0.5592080055837957,
+            0.5683895469699832,
+            0.5524727477997973,
+            0.5128655132524578,
+            0.5532737410936018,
+            0.5189188935050022,
+            0.5788160613684667
+          ],
+          "dynamics_dist_procrustes_mean": 0.7292443205603556,
+          "dynamics_dist_raw_pca_mean": 0.8455879604845135,
+          "late_subspace_decoder_r2_fixed": 0.06196410826629928,
+          "late_subspace_decoder_r2_transported": -0.02070660910325861,
+          "max_dg_norm_from_block0": 0.5788160613684667,
+          "mean_adjacent_dg_norm": 0.5588351465237427,
+          "mean_dg_norm_from_block0": 0.5458847970733349,
+          "per_dim_aligned_max_drift_deg": [
+            72.66456601389818,
+            59.87241234727661,
+            51.931775927972865,
+            72.96419469249824,
+            79.07696830483881,
+            88.01710754276961,
+            100.67665855203731,
+            92.6803885564999,
+            93.35539156856143,
+            103.71936786138039
+          ],
+          "per_dim_aligned_mean_drift_deg": [
+            50.55704051438801,
+            47.12730550745917,
+            42.62111165012031,
+            52.32277175782153,
+            60.492359299345104,
+            76.24050832088228,
+            78.3621812134411,
+            79.01900171687508,
+            74.66055671612447,
+            86.93028162454374
+          ],
+          "per_dim_beh_r2": [
+            0.006242566224696877,
+            0.021225587644672417,
+            0.045774842742443256,
+            0.005052738232694476,
+            0.003591446491685746,
+            0.004290499573587736,
+            0.0151061480435275,
+            0.009894812467034275,
+            0.0091588937106174,
+            0.0017927853823508366
+          ],
+          "per_dim_neural_var": [
+            0.3165891970136048,
+            0.3199930955234728,
+            0.30587716535160975,
+            0.27827582977944965,
+            0.2690836013289384,
+            0.24784243523845095,
+            0.2412970794461569,
+            0.23793213160186213,
+            0.2278334012842586,
+            0.2162965236132292
+          ],
+          "per_dim_op6b_coupled": [
+            0.12113165495633163,
+            0.20148617414828357,
+            0.2420648780574906,
+            0.08112166052836714,
+            0.08590157294235239,
+            0.0670646799652594,
+            0.16904947166660705,
+            0.16810465718624248,
+            0.14547006725592268,
+            0.0820881696114266
+          ],
+          "per_dim_op6b_fisher": [
+            0.2152829347514766,
+            0.356184442764572,
+            0.4376815627995423,
+            0.1537797281053577,
+            0.16559892016207753,
+            0.1347119189414776,
+            0.3441420846119412,
+            0.3446300933192077,
+            0.3047648966593232,
+            0.17650450813331725
+          ],
+          "per_dim_unaligned_pca_max_drift_deg": [
+            131.38722394085363,
+            135.33703881138618,
+            130.74657384162424,
+            119.75906286633996,
+            122.97294080206579,
+            126.1234392060274,
+            111.48152007059306,
+            107.548028615688,
+            121.48905319955742,
+            122.05055740646304
+          ],
+          "real_loop_holonomy_quad_0_2_5_8_0": {
+            "basis_restore_err": 4.240258388126934e-15,
+            "closure_grassmann_dist": 3.633448190420888e-15,
+            "holonomy_diff_from_I_fro": 2.3571280053903045,
+            "max_eigen_rotation_deg": 180.0,
+            "path_blocks": [
+              0,
+              2,
+              5,
+              8,
+              0
+            ],
+            "total_path_grassmann_norm": 2.1762059900722397
+          },
+          "real_loop_holonomy_tri_0_4_9_0": {
+            "basis_restore_err": 5.1205862084635645e-15,
+            "closure_grassmann_dist": 3.390783754558348e-15,
+            "holonomy_diff_from_I_fro": 2.0266238596209094,
+            "max_eigen_rotation_deg": 84.59715437149649,
+            "path_blocks": [
+              0,
+              4,
+              9,
+              0
+            ],
+            "total_path_grassmann_norm": 1.7436301690534237
+          },
+          "spearman_vs_full_max_drift_deg": {
+            "behavioral_r2_per_dim": {
+              "p_value": 0.20042268671194216,
+              "rho": 0.4424242424242424
+            },
+            "neural_variance": {
+              "p_value": 0.00011203450639397587,
+              "rho": 0.9272727272727272
+            },
+            "op6b_coupled_product": {
+              "p_value": 0.3654683104386705,
+              "rho": 0.32121212121212117
+            },
+            "op6b_fisher_pullback": {
+              "p_value": 0.4250381548921453,
+              "rho": 0.28484848484848485
+            }
+          },
+          "spearman_vs_future_max_drift_deg": {
+            "behavioral_r2_per_dim": {
+              "p_value": 0.18690481034933198,
+              "rho": 0.4545454545454545
+            },
+            "neural_variance": {
+              "p_value": 0.0022200312259168433,
+              "rho": 0.8424242424242423
+            },
+            "op6b_coupled_product": {
+              "p_value": 0.21449233253280778,
+              "rho": 0.43030303030303024
+            },
+            "op6b_fisher_pullback": {
+              "p_value": 0.29305007529282234,
+              "rho": 0.3696969696969697
+            },
+            "op6b_unwhitened": {
+              "p_value": 0.17393859716506654,
+              "rho": 0.4666666666666666
+            }
+          },
+          "unaligned_pca_mean_max_drift_deg": 122.88954387605986
+        },
+        "provenance": "REAL_CORTEX_DANDI_000139_PMD",
+        "session_duration_sec": 770.154,
+        "subject_id": "Jenkins"
+      },
+      "synthetic_abrupt_regime_shift_detection": {
+        "config": {
+          "D": 4,
+          "N": 16,
+          "T": 40,
+          "benign_subspace_rot_deg_range": [
+            10.0,
+            45.0
+          ],
+          "n_cal_neg": 60,
+          "n_eval_neg": 100,
+          "n_eval_pos": 100
+        },
+        "full_stiefel_drift_V_and_W": {
+          "eig_dist_fro": {
+            "auroc": 1.0,
+            "benign_drift_fpr": 0.08,
+            "conformal_thr_alpha05": 0.013365578202316533,
+            "neg_mean": 0.007891772107960448,
+            "pos_mean": 1.1078169024049864,
+            "regime_shift_tpr": 1.0
+          },
+          "fixed_frame_pred_nmse": {
+            "auroc": 0.9873999999999999,
+            "benign_drift_fpr": 0.0,
+            "conformal_thr_alpha05": 2.304884090668764,
+            "neg_mean": 0.8787493003668474,
+            "pos_mean": 2.3616747437144445,
+            "regime_shift_tpr": 0.57
+          },
+          "grassmann_dist": {
+            "auroc": 0.5059,
+            "benign_drift_fpr": 0.06,
+            "conformal_thr_alpha05": 0.23224954857618405,
+            "neg_mean": 0.1476325105528298,
+            "pos_mean": 0.14873788827749126,
+            "regime_shift_tpr": 0.07
+          },
+          "procrustes_quotiented_dyn_fro": {
+            "auroc": 0.8917,
+            "benign_drift_fpr": 0.0,
+            "conformal_thr_alpha05": 2.8777034622011946,
+            "neg_mean": 1.6825540318764507,
+            "pos_mean": 2.432091298742789,
+            "regime_shift_tpr": 0.01
+          },
+          "sv_dist_fro": {
+            "auroc": 1.0,
+            "benign_drift_fpr": 0.03,
+            "conformal_thr_alpha05": 0.013636694436438274,
+            "neg_mean": 0.007598261028801834,
+            "pos_mean": 0.415399266858956,
+            "regime_shift_tpr": 1.0
+          },
+          "unaligned_dyn_fro": {
+            "auroc": 0.8917,
+            "benign_drift_fpr": 0.0,
+            "conformal_thr_alpha05": 2.8777034622011954,
+            "neg_mean": 1.6825540318764507,
+            "pos_mean": 2.432091298742789,
+            "regime_shift_tpr": 0.01
+          }
+        },
+        "out_of_manifold_only_W_zero": {
+          "eig_dist_fro": {
+            "auroc": 1.0,
+            "benign_drift_fpr": 0.05,
+            "conformal_thr_alpha05": 0.013532522633983775,
+            "neg_mean": 0.00764990656511152,
+            "pos_mean": 1.0521659088650026,
+            "regime_shift_tpr": 1.0
+          },
+          "fixed_frame_pred_nmse": {
+            "auroc": 1.0,
+            "benign_drift_fpr": 0.1,
+            "conformal_thr_alpha05": 0.02756430523628898,
+            "neg_mean": 0.0223693652836036,
+            "pos_mean": 2.339750605392099,
+            "regime_shift_tpr": 1.0
+          },
+          "grassmann_dist": {
+            "auroc": 0.5304,
+            "benign_drift_fpr": 0.0,
+            "conformal_thr_alpha05": 0.25677687409731104,
+            "neg_mean": 0.1558709700902694,
+            "pos_mean": 0.1618733328267583,
+            "regime_shift_tpr": 0.01
+          },
+          "procrustes_quotiented_dyn_fro": {
+            "auroc": 1.0,
+            "benign_drift_fpr": 0.06,
+            "conformal_thr_alpha05": 0.032000396084290575,
+            "neg_mean": 0.024223122311189015,
+            "pos_mean": 2.445841240743674,
+            "regime_shift_tpr": 1.0
+          },
+          "sv_dist_fro": {
+            "auroc": 1.0,
+            "benign_drift_fpr": 0.02,
+            "conformal_thr_alpha05": 0.013714981988771267,
+            "neg_mean": 0.007017831249279132,
+            "pos_mean": 0.41464417127667935,
+            "regime_shift_tpr": 1.0
+          },
+          "unaligned_dyn_fro": {
+            "auroc": 1.0,
+            "benign_drift_fpr": 0.06,
+            "conformal_thr_alpha05": 0.0320003960842903,
+            "neg_mean": 0.024223122311188977,
+            "pos_mean": 2.445841240743674,
+            "regime_shift_tpr": 1.0
+          }
+        },
+        "provenance": "SYNTHETIC_SMDS_BENCHMARK"
+      },
+      "synthetic_appendix_k_pca_failure": {
+        "aligned_stiefel_final_cos_dist_per_dim": [
+          0.0009731472366065752,
+          0.7785182633848408
+        ],
+        "aligned_stiefel_per_dim_mae": 0.01240181534436574,
+        "config": {
+          "D": 2,
+          "K": 250,
+          "N": 10,
+          "T": 200,
+          "block_size": 10,
+          "n_blocks": 25
+        },
+        "overall_grassmann_corr_aligned_stiefel": 0.9937252636140401,
+        "overall_grassmann_corr_raw_pca": 0.9937252636140401,
+        "provenance": "SYNTHETIC_SMDS_BENCHMARK",
+        "raw_pca_final_cos_dist_per_dim": [
+          1.944585070015452,
+          1.2367910935763506
+        ],
+        "raw_pca_max_cos_dist_jump": 1.9955685788564446,
+        "raw_pca_per_dim_mae": 0.8878144480543041,
+        "true_final_cos_dist_per_dim": [
+          0.0010480992840747883,
+          0.7629947362048028
+        ]
+      },
+      "synthetic_op6b_drift_prediction": {
+        "config": {
+          "D": 8,
+          "K": 300,
+          "N": 24,
+          "T": 40
+        },
+        "provenance": "SYNTHETIC_SMDS_BENCHMARK",
+        "regimes": {
+          "aligned_variance_and_behavior": {
+            "n_seeds": 5,
+            "neural_variance_spearman_mean": 0.8857142857142858,
+            "neural_variance_spearman_std": 0.05084322977157765,
+            "op6b_coupled_spearman_mean": 0.8380952380952381,
+            "op6b_coupled_spearman_std": 0.04856209060564554,
+            "op6b_fisher_spearman_mean": 0.8142857142857143,
+            "op6b_fisher_spearman_std": 0.027766437594501425,
+            "true_max_drift_deg_nuisance_dims_mean": 78.19097725806088,
+            "true_max_drift_deg_task_dims_mean": 20.079261108587026
+          },
+          "disentangled_nuisance_high_var": {
+            "n_seeds": 5,
+            "neural_variance_spearman_mean": -0.8047619047619049,
+            "neural_variance_spearman_std": 0.05302632726504781,
+            "op6b_coupled_spearman_mean": 0.7952380952380953,
+            "op6b_coupled_spearman_std": 0.06834619092574916,
+            "op6b_fisher_spearman_mean": 0.8619047619047621,
+            "op6b_fisher_spearman_std": 0.040963453652583935,
+            "true_max_drift_deg_nuisance_dims_mean": 78.19097725806088,
+            "true_max_drift_deg_task_dims_mean": 20.079261108587026
+          }
+        }
+      },
+      "synthetic_seal6_rotation_cliff_fix": {
+        "config": {
+          "d": 64,
+          "eta_graft": 0.08,
+          "m_rows": 128,
+          "n_cal": 40,
+          "n_per_class": 64,
+          "n_ref": 32,
+          "stretch": 3.5
+        },
+        "detectors": {
+          "fixed_coord_h1_trace": {
+            "auroc_all_r2_vs_rot10": 0.837890625,
+            "auroc_r2a_vs_rot10": 0.998779296875,
+            "auroc_r2a_vs_rot90": 0.9697265625,
+            "benign_rot_10deg_fpr": 0.0625,
+            "benign_rot_90deg_fpr": 0.5625,
+            "clean_holdout_fpr": 0.015625,
+            "conformal_thr_alpha05": 1.0472715884701786,
+            "r2a_short_axis_tpr": 1.0,
+            "r2b_random_orth_tpr": 0.15625
+          },
+          "fixed_coord_mahal_maxeig": {
+            "auroc_all_r2_vs_rot10": 1.0,
+            "auroc_r2a_vs_rot10": 1.0,
+            "auroc_r2a_vs_rot90": 1.0,
+            "benign_rot_10deg_fpr": 0.03125,
+            "benign_rot_90deg_fpr": 1.0,
+            "clean_holdout_fpr": 0.03125,
+            "conformal_thr_alpha05": 3.1549164221780073,
+            "r2a_short_axis_tpr": 1.0,
+            "r2b_random_orth_tpr": 1.0
+          },
+          "o_d_invariant_log_eig_max_dev": {
+            "auroc_all_r2_vs_rot10": 1.0,
+            "auroc_r2a_vs_rot10": 1.0,
+            "auroc_r2a_vs_rot90": 1.0,
+            "benign_rot_10deg_fpr": 0.046875,
+            "benign_rot_90deg_fpr": 0.078125,
+            "clean_holdout_fpr": 0.0,
+            "conformal_thr_alpha05": 0.6651001805650708,
+            "r2a_short_axis_tpr": 1.0,
+            "r2b_random_orth_tpr": 1.0
+          },
+          "o_d_invariant_spectral_l2": {
+            "auroc_all_r2_vs_rot10": 0.9324951171875,
+            "auroc_r2a_vs_rot10": 0.91455078125,
+            "auroc_r2a_vs_rot90": 0.937255859375,
+            "benign_rot_10deg_fpr": 0.046875,
+            "benign_rot_90deg_fpr": 0.03125,
+            "clean_holdout_fpr": 0.0,
+            "conformal_thr_alpha05": 5.433902723853451,
+            "r2a_short_axis_tpr": 0.609375,
+            "r2b_random_orth_tpr": 0.703125
+          }
+        },
+        "population_10deg_shift_fixed_coord_h1_delta": 0.0008413417859107764,
+        "population_10deg_shift_spectral_l2_delta": 2.482534153247273e-16,
+        "provenance": "SYNTHETIC_SEAL6_ROTATION_CONTROL"
+      }
+    },
+    "part3_lean_formalization": {
+      "admit_count": 0,
+      "all_public_theorems_audited": true,
+      "audit_file_sha256": "e4fccdd86c79d0e551b130d8bcd7313b5ea5cab7ba5368e9a6db4e0ed7be2e57",
+      "float_count": 0,
+      "module": "StiefelHolonomyBundleProofs.lean",
+      "native_decide_count": 0,
+      "print_axioms_audited_count": 49,
+      "public_theorem_count": 49,
+      "sorry_count": 0,
+      "source_sha256": "dfadde985118f125f49c04006e64a8d7ae7c3158ed2b6bebe5e86afc5082a743",
+      "toolchain": "leanprover/lean4:v4.37.1"
+    },
+    "schema": "SEAL8_CORTICAL_STIEFEL_HOLONOMY_SMDS_V1",
+    "target_paper": "Lee et al., March 2026, bioRxiv 2026.03.07.710319 (lindermanlab/smds)"
+  },
+  "verify_twice_identical": true,
+  "verify_twice_mode": "two_independent_cold_runs"
+}

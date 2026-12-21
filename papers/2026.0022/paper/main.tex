@@ -1,0 +1,261 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.6ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.25ex minus 0.1ex}{0.35ex plus 0.1ex}
+
+\setlength{\parskip}{0.34em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Exact $\mathbb{Z}_2$-Equivariant Genomic Transformers}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Exact $\mathbb{Z}_2$-Equivariant Genomic Transformers:\\Closing Reverse-Complement Symmetry Breaking\\and Multi-Axis Phase Fragility}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Can architectural $\mathbb{Z}_2$ equivariance cure reverse-complement symmetry breaking in DNA transformers, and can weight-only phase tensors transfer edit fragility across architectures?
+\textbf{Methods.} We prove involutive equivariance, cross-strand Wilson flatness, and linear-functional separation bounds in \LeanToolchain{} (\LeanPublicThms{} public theorems, \LeanCheckedThms{} upstream axiom checks, zero custom axioms). We train three iso-parameter 4-layer DNA transformers (\PbStdParams{} vs.\ \PbEqParams{} params, \PbSeeds{} seeds, \PbEpochs{} epochs) on \PbTrainN{} train (upstream split: 36 curated, 1{,}164 synthetic), \PbTestN{} synthetic paired test, and \PbCuratedN{} curated biological test loci (GC-only AUROC \PbGcAUROC{}, 0 \texttt{ATG} coding-exon prefixes). Separately, we audit four weight-derived axes $(\eta_{\mathrm{spec}}, \eta_{\mathrm{nn}}, F_{\mathrm{plaq}}, \Delta L_{\mathrm{therm}})$ across \PaModels{} pretrained checkpoints (\PaFamilies{} families, \PaLayers{} layers) under LOAO (KL and drift) and LOFO (KL) cross-validation.
+\textbf{Results.} Trained only on forward strands, the $\mathbb{Z}_2$-equivariant transformer cuts RC flips from \AzFlip{} (standard) and \AtFlip{} (augmented) to \AoFlip{}, mean seedwise max logit defect to $\AoLogitDef{}$ (peak $\AoLogitDefPeak{}$), readout shear from $\AzShear{}$ and $\AtShear{}$ to $\AoShear{}$, and Procrustes Wilson curvature from \AzWilson{} and \AtWilson{} to $\AoWilson{}$, reaching \AoCurAcc{} mean curated 28-locus test accuracy (\AzCurAcc{} / \AtCurAcc{}) and \AoCombAcc{} synthetic strand-balanced accuracy (vs.\ \AtCombAcc{} augmented). Across \PaModels{} models, 2D $\eta_{\mathrm{nn}}+F_{\mathrm{plaq}}$ yields Rank-1 KL LOAO $\rho{=}\KlTwoLoaoRho{}$ (marginal BH $q{=}\KlTwoLoaoQ{}$, AUROC \KlTwoLoaoAUROC{}) and LOFO AUROC \KlTwoLofoAUROC{} (marginal BH $q{=}\KlTwoLofoQ{}$), while drift 2D $\eta_{\mathrm{spec}}+\Delta L_{\mathrm{therm}}$ records $R^2{=}\DrTwoSpThRtwo{}$ (FL $p{=}\DrTwoSpThFLP{}$), 3D records $\DrThreeRtwo{}$ (\DrRtwoGain{} best 1D, FL $p{=}\DrThreeFLP{}$), and 4D records $\DrFourRtwo{}$ (\DrFourRtwoGain{} best 1D, FL $p{=}\DrFourFLP{}$).
+\textbf{Scope.} Equivariance leaves residual post-erasure decodability (MLP AUROC \AoGhostMLP{} on $2m$-dim $z_{\mathrm{inv}}$, \AoFullGhostMLP{} on $4m$-dim equivariant pooled readout), and 2D KL fails depth control (LOAO $p{=}\KlTwoLoaoFLP{}$, LOFO $p{=}\KlTwoLofoFLP{}$) and several tested checkpoints.
+\end{abstract}
+
+\section{Why Build Symmetry In?}
+
+For strand-symmetric genomic tasks, both complementary strands of double-stranded DNA carry identical labels, yet standard genomic transformers frequently flip predictions when given the reverse complement of the same sequence. In Volume~I of this monograph (\texttt{deixiv:2026.0013}), a forward-trained promoter probe on pretrained \texttt{DNA\_bert\_6} \citep{ji2021dnabert} flipped 17.86\% of calls across 28 held-out strand pairs and exposed large asymmetries in hidden representations, gradients, and discrete cross-strand transport loops. Those findings raised a constructive engineering question: does explicit data augmentation close the symmetry gap, or must reverse-complement symmetry be wired directly into every linear layer, attention bias, normalization, and pooling operator?
+
+A parallel open problem emerged from our phase-geometry study (\texttt{deixiv:2026.0011}) and physical symmetry audit (\texttt{deixiv:2026.0014}). Individual scalar weight metrics transfer poorly across diverse pretrained checkpoints, because different models vary along distinct geometric coordinates. Whether weight-derived multi-axis combinations capture cross-architecture fragility better than single coordinates, and whether exact symmetry removes residual concept decodability after rank-1 erasure, both require controlled falsification rather than conjecture.
+
+This paper addresses both linked questions inside a deterministic bundle backed by a sealed upstream receipt. First, we formalize \LeanPublicThms{} zero-dependency \LeanToolchain{} theorems covering block-circulant $\mathbb{Z}_2$ equivariance closure, exact cross-strand Wilson loop flatness, non-equivariant counterexamples, and four-axis linear-functional separation bounds. Second, we construct an exact $\mathbb{Z}_2$-equivariant DNA transformer as a direct architectural remedy for the reverse-complement probe asymmetry diagnosed in \texttt{deixiv:2026.0013}, benchmarking it against iso-parameter standard and reverse-complement augmented baselines across \PbSeeds{} seeds. Third, we evaluate four weight-derived phase axes and up-to-rank-\PaOpSixRank{} \texttt{Op6-F} nullspace editing (\texttt{deixiv:2026.0004}) across \PaModels{} pretrained checkpoints spanning \PaFamilies{} families and \PaModalities{} modalities.
+
+\section{Exact Algebraic Foundations}
+
+Before running neural experiments, we verify in \LeanToolchain{} which algebraic defects vanish identically under exact involution equivariance and why integer linear functionals ($w \in \mathbb{Z}^4$) over four fragility coordinates admit unavoidable blind spots. Every declaration in \texttt{code/Op6PhaseTensorZ2Genomics.lean} compiles with zero external libraries and zero \texttt{sorry} placeholders; the upstream receipt records \texttt{-DwarningAsError=true} passing across \LeanPublicThms{} public theorems.
+
+\subsection{Closure and Wilson Flatness}
+
+Let $A$ be any associative unital algebra equipped with a transpose $(\cdot)^\top$ and a symmetric involution $J$ satisfying $J^2 = I$ and $J^\top = J$. An operator $W$ is $\mathbb{Z}_2$-equivariant when $W J = J W$. Theorems~1--6 establish that equivariant operators are closed under multiplication, addition, residual skip connections $I + W$, arbitrary-depth powers $W^n$, conjugation $J W J = W$, and transposition $W^\top J = J W^\top$.
+
+We next state the exact cross-strand Wilson loop identity. Consider a four-leg loop carrying a representation forward through an operator $Q_F$ satisfying right orthogonality $Q_F Q_F^\top = I$, flipping strand via $J$, returning along the constructed conjugate-transpose transport $Q_R^\top = J Q_F^\top J$ (matching $Q_R = J Q_F J$), and flipping back via $J$:
+\begin{equation}
+  W_{\mathrm{loop}} = Q_F J \bigl(J Q_F^\top J\bigr) J = Q_F Q_F^\top J^2 = I.
+  \label{eq:wilson_flat}
+\end{equation}
+Theorem~7 proves Equation~\eqref{eq:wilson_flat} from $Q_F Q_F^\top = I$ and the constructed conjugate-transpose return (no two-sided inverse assumption is needed in the abstract algebra), and Theorem~8 proves the direct loop $Q_F J Q_F^\top J = I$ when $Q_F$ is additionally equivariant. Theorems~9--22 instantiate exact integer structures \texttt{Vec2}, \texttt{Mat2}, and $4\times 4$ \texttt{BlockMat2} (four integer \texttt{Mat2} blocks) representing concrete paired channels. Theorem~20 proves that a \texttt{BlockMat2} matrix commutes with the $4\times 4$ block swap $J_4 = \bigl[\begin{smallmatrix} 0 & I \\ I & 0 \end{smallmatrix}\bigr]$ if and only if it takes the block-circulant form
+\begin{equation}
+  W = \begin{bmatrix} W_{\mathrm{same}} & W_{\mathrm{cross}} \\ W_{\mathrm{cross}} & W_{\mathrm{same}} \end{bmatrix},
+  \label{eq:block_circulant}
+\end{equation}
+whose arbitrary-width real-valued generalization matches the linear equivariance characterization of \citet{mallet2021reverse}. Separately from loop flatness, Theorems~13--15 establish three distinct readout identities: Theorem~13 proves equal scalar logits for an equivariant layer with an invariant readout ($Jw = w$), Theorem~14 proves equal invariant pooled projections ($P_2 = I + J$) for an equivariant layer, and Theorem~15 proves zero squared angular shear defect (via the exact Lagrange identity $\|u\|^2\|v\|^2 - \langle u, v\rangle^2 = (\det[u,v])^2$) both for a transported covariant readout ($J(Jw)$) and, separately, for an invariant readout ($Jw = w$). Theorems~16 and~22 give zero squared Frobenius defect $\lVert W_{\mathrm{loop}} - I\rVert_F^2 = 0$ on \texttt{Mat2} and \texttt{BlockMat2} (contrasted with the empirical normalized Frobenius curvature reported below for independently fitted Procrustes loops in 16D PCA), while Theorems~17--18 construct two separate non-equivariant \texttt{Mat2} witnesses: Theorem~17 gives a nonzero logit discrepancy and strictly positive squared shear, and Theorem~18 gives strictly positive squared Wilson curvature for a pair of orthogonal matrices breaking $Q_R = J Q_F J$.
+
+\subsection{Linear-Functional Separation Bounds}
+
+To characterize blind spots of coordinate and linear scoring over four fragility axes, Theorems~23--29 analyze integer vectors $p = (c_0, c_1, c_2, c_3) \in \mathbb{Z}^4$ representing $(\eta_{\mathrm{spec}}, \eta_{\mathrm{nn}}, F_{\mathrm{plaq}}, \Delta L_{\mathrm{therm}})$. For every single coordinate $j \in \{0,1,2,3\}$, Theorem~23 exhibits a unit-norm orthogonal state $p \neq 0$ sharing the exact same coordinate score as the origin $0$. Theorem~24 proves that every integer linear functional $w \cdot p$ ($w \in \mathbb{Z}^4$) admits a nonzero integer kernel vector $v \in \ker(w)$ creating an invisible displacement for all states $x$.
+
+Two threshold lower bounds tighten this obstruction for one-sided linear-threshold classifiers ($w \cdot p > t$, $w \in \mathbb{Z}^4$). Theorem~25 proves no such one-sided linear-threshold classifier can separate the orthogonal fragile shell $\{\pm e_0, \pm e_1\}$ from the origin $0$. Theorem~26 proves no such one-sided linear-threshold classifier can separate the sign-flipped states $\{(1,1,0,0), (-1,-1,0,0)\}$ from $\{(1,-1,0,0), (-1,1,0,0)\}$. In contrast, nonlinear invariants separate their respective target cases: Theorem~27 proves that the nonlinear scalar radius $\lVert p\rVert_2^2 = \sum_j c_j^2$ separates every nonzero state from $0$ (though not the sign-flipped pair), Theorem~28 proves that the bilinear interaction $c_0 c_1$ strictly separates the sign-flipped states (though not the orthogonal shell from $0$), and Theorem~29 proves that the full four-coordinate map is injective.
+
+\section{Exact \texorpdfstring{$\mathbb{Z}_2$}{Z2}-Equivariant Architecture}
+
+We implement the block-circulant algebra inside a 4-layer DNA transformer operating on overlapping 3-mer tokens. Figure~\ref{fig1} contrasts the standard architecture against our exact $\mathbb{Z}_2$-equivariant design and previews the three-seed receipt metrics.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \caption{Architectural comparison between unconstrained and exact $\mathbb{Z}_2$-equivariant 4-layer DNA transformers (\texttt{code/data/op6\_phase\_z2\_receipt.json}, canonical digest \texttt{\CanonShaShort{}}). (a) Standard transformer (Arm~0 forward-only, Arm~2 trained on $x + \mathrm{RC}(x)$) does not enforce $WJ = JW$ and retains substantial flips, shear, and cross-strand curvature. (b) Exact $\mathbb{Z}_2$-equivariant transformer (Arm~1, trained solely on forward strands) organizes 64 trinucleotides into 32 reverse-complement pairs, block-circulant linear maps (matching diagonal blocks and matching off-diagonal blocks), antiparallel conjugate self-attention, and invariant pooling to push output flips, readout shear, and Wilson curvature to the observed \texttt{float32} residual scale while reaching \AoCurAcc{} curated 28-locus test accuracy.}
+  \label{fig1}
+\end{figure}
+
+Odd $k$-mer tokenization ($k = 3$) partitions all $4^3 = 64$ trinucleotides into exactly 32 disjoint reverse-complement pairs with zero self-palindromes. For each pair $(t, \bar{t})$, the embedding table stores a single vector $[e_F, e_R] \in \mathbb{R}^{2m}$ and assigns the channel-swapped vector $J[e_F, e_R] = [e_R, e_F]$ to $\bar{t}$. Positional embeddings enforce antiparallel equivariance $P[L{-}1{-}i] = J P[i]$ by storing only the first $L/2$ rows and mirroring them across both sequence order and conjugate channel halves.
+
+In the upstream implementation (reported from the source architecture rather than stored inside the summary receipt), every encoder block projection ($Q, K, V, O$, and MLP) uses the block-circulant form of Equation~\eqref{eq:block_circulant} with shared bias $[\beta; \beta]$ over both halves before attention splits the streams (for rectangular MLP projections mapping $m = 102 \leftrightarrow d_{\mathrm{ff},1/2} = 408$, equivariance generalizes the square identity $WJ = JW$ to the intertwining law $W J_{\mathrm{in}} = J_{\mathrm{out}} W$). Equivariant LayerNorm computes the combined mean $\mu = \tfrac{1}{2}(\mu_F + \mu_R)$ and the combined variance $\sigma^2 = \tfrac{1}{2}(\mathbb{E}[(x_F - \mu)^2] + \mathbb{E}[(x_R - \mu)^2])$ symmetrically across both halves before applying shared affine parameters $[\gamma; \gamma]$, so both operations are symmetric under exchanging $F$ and $R$ in exact arithmetic (up to \texttt{float32} rounding). Inside multi-head attention, forward and reverse streams run separate head projections over their respective $m$-dimensional halves with antiparallel relative position bias $B_R[i, j] = B_F[L{-}1{-}i, L{-}1{-}j]$, followed by a block-circulant output projection coupling both strands. Pointwise GELU activations commute with coordinate swap $J$. After $N = 4$ pre-LN blocks, invariant pooling averages conjugate halves of the mean- and max-pooled states, yielding $z_{\mathrm{inv}} \in \mathbb{R}^{2m}$ ($2m = 204$), which feeds an ordinary linear classifier head. Separately, the full equivariant pooled readout concatenates forward mean, forward max, reverse mean, and reverse max into $\mathbb{R}^{4m}$ ($4m = 408$), while intermediate layer pools used for Procrustes Wilson loops lie in $\mathbb{R}^{m}$ ($m = 102$, averaged conjugate halves) for invariant pools and $\mathbb{R}^{2m}$ ($2m = 204$) for equivariant pools.
+
+\subsection{Benchmark and Iso-Parameter Controls}
+
+To limit sequence memorization and compositional shortcuts, we evaluate on a GC-matched, $\mathbb{Z}_2$-canonical-disjoint promoter versus internal-coding-exon benchmark (\PbSeqLen{}\,bp sequences, \PbKmerLen{} overlapping 3-mers). The receipt verifies \PbTrainN{} training sequences, \PbTestN{} synthetic paired test loci, and \PbCuratedN{} curated biological test loci, totaling \PbTotalCanon{} canonical $\mathbb{Z}_2$-unique loci across all splits (0 \texttt{ATG} coding-exon prefixes, verified exact involution $\mathrm{RC}(\mathrm{RC}(s)) = s$, and GC-only test AUROC \PbGcAUROC{}; mean test GC \PbGcPromMean{} promoters vs.\ \PbGcExonMean{} exons). Separately, the upstream dataset builder source code constructs the \PbTrainN{} training set from 36 curated loci (\texttt{deixiv:2026.0013}) plus 1{,}164 synthetic sequences sampled across four GC isochores ($0.36, 0.46, 0.56, 0.66$) combining core-promoter motifs (CAAT, SP1, BREu, TATA, Inr, DPE) against stop-free sense codons.
+
+Three experimental arms run on deterministic CPU \texttt{float32} across \PbSeeds{} seeds (\PbEpochs{} epochs; upstream source code configures cosine AdamW, learning rate $6{\times}10^{-4}$, weight decay $2{\times}10^{-2}$, batch size 32 on forward-only runs and 64 on 2$\times$ augmented runs, yielding \PbSteps{} optimizer steps):
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+  \item \textbf{Arm~0 (Standard, forward-only):} Unconstrained 4-layer transformer ($d{=}144$, 4 heads, $d_{\mathrm{ff}}{=}576$, \PbStdParams{} params) trained on \PbTrainN{} forward strands.
+  \item \textbf{Arm~1 (Exact $\mathbb{Z}_2$-equivariant, forward-only):} Equivariant 4-layer transformer ($m{=}102$, $2m{=}204$, 3 heads per strand, $d_{\mathrm{ff},1/2}{=}408$, \PbEqParams{} params, \PbParamDiffPct{} below Arm~0) trained solely on forward strands.
+  \item \textbf{Arm~2 (Standard, RC-augmented):} Identical standard architecture (\PbStdParams{} params) trained on both $x$ and $\mathrm{RC}(x)$ (2$\times$ strand views) with doubled batch size.
+\end{itemize}
+
+\section{Does Equivariance Beat Augmentation?}
+
+Explicit reverse-complement data augmentation reduces strand flips compared to naive forward-only training, yet leaves large geometric symmetry breaking intact. Architectural $\mathbb{Z}_2$ equivariance drives strand, readout-shear, and empirical Procrustes cross-strand holonomy defects down to the observed \texttt{float32} residual scale using only forward-strand training examples. Figure~\ref{fig2} and Table~\ref{tab:part_b} present the complete three-seed comparison.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{Three-seed iso-parameter comparison across Arm~0 (standard forward-only), Arm~2 (RC-augmented), and Arm~1 (exact $\mathbb{Z}_2$-equivariant forward-only) from \texttt{code/data/op6\_phase\_z2\_receipt.json}. White markers in panels (a) and (b) denote individual seeds; bars show mean $\pm$ std. (a) RC prediction flip rate across 480 paired test loci drops from \AzFlip{} and \AtFlip{} to \AoFlip{}. (b) Cross-strand readout shear angle drops from $\AzShear{}$ and $\AtShear{}$ to $\AoShear{}$. (c) On strand-balanced synthetic accuracy (960 views), Arm~1 scores \AoCombAcc{} (4.93 percentage points above Arm~0 \AzCombAcc{}, 1.53 points below Arm~2 \AtCombAcc{}) while reaching the highest curated 28-locus test accuracy (\AoCurAcc{}).}
+  \label{fig2}
+\end{figure}
+
+On held-out paired synthetic test loci (480 forward and 480 reverse-complement views), Arm~0 shows severe strand bias, dropping from \AzFwdAcc{} forward accuracy to \AzRcAcc{} on reverse complements (\AzCombAcc{} combined, \AzFlip{} $\pm$ \AzFlipStd{} flips, mean seedwise max logit defect \AzLogitDef{}, readout shear $\AzShear{}$, cross-strand Wilson curvature \AzWilson{}). Arm~2 achieves the highest strand-balanced synthetic accuracy at \AtCombAcc{} $\pm$ \AtCombAccStd{} (\AtFwdAcc{} forward, \AtRcAcc{} reverse complement) and lowest test loss (\AtCombLoss{}). Yet doubling training strand views does not enforce symmetry: Arm~2 still flips \AtFlip{} $\pm$ \AtFlipStd{} of test predictions under reverse complementation, retains a mean seedwise max logit defect of \AtLogitDef{}, shows \AtRepGap{} relative $L_2$ readout gap, exhibits $\AtShear{}$ readout shear, and carries \AtWilson{} cross-strand Wilson curvature (higher than Arm~0).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Metric (mean $\pm$ std, 3 seeds) & Arm 0: Standard (fwd) & Arm 1: Exact $\mathbb{Z}_2$ (fwd) & Arm 2: RC-Aug ($x{+}\mathrm{RC}$) \\
+    \midrule
+    \input{generated_part_b_rows.tex}
+  \end{tabular}
+  \caption{Complete iso-parameter genomic benchmark generated from \texttt{code/data/op6\_phase\_z2\_receipt.json}. Arm~1 has \PbParamDiffPct{} fewer parameters than Arms~0 and~2 and trains solely on forward strands, driving output flips, readout shear, and cross-strand Wilson curvature to the observed \texttt{float32} residual scale (peak Arm~1 seedwise max logit defect $\AoLogitDefPeak{}$), trailing Arm~2 by 1.53 percentage points on synthetic strand-balanced accuracy (\AoCombAcc{} vs.\ \AtCombAcc{}), and achieving the highest curated 28-locus test accuracy (\AoCurAcc{}).}
+  \label{tab:part_b}
+\end{table}
+
+Arm~1 achieves tight empirical symmetry directly from forward-strand training. Reverse-complement flip rate falls to \AoFlip{} across all three seeds (0 flips across $3 \times 480 = 1{,}440$ paired test evaluations). Mean seedwise max logit defect drops six orders of magnitude to $\AoLogitDef{} \pm \AoLogitDefStd{}$ (peak seed $\AoLogitDefPeak{}$; mean max probability defect $\AoProbDef{}$), readout relative $L_2$ gap drops to $\AoRepGap{} \pm \AoRepGapStd{}$, readout shear angle (defined empirically from two separate Ridge probes, $\alpha = 10$, fitted to centered forward vs.\ RC training readout representations rather than the trained classifier head) falls to $\AoShear{} \pm \AoShearStd{}$, and cross-strand Wilson curvature falls to $\AoWilson{} \pm \AoWilsonStd{}$. Auditing Arm~1's $4m$-dimensional ($4m = 408$) equivariant pooled readout before invariant pooling shows mean seedwise max $J$-equivariance defect $\AoFullJDef{}$ (peak seed $\AoFullJDefPeak{}$) and $J$-transported covariant readout shear $\AoFullShear{}$. Separately, four-leg empirical Wilson loops formed from independently fitted orthogonal Procrustes maps in a train-fitted 16D PCA basis yield normalized Frobenius curvature $\AoWilson{} \pm \AoWilsonStd{}$ on $m$-dimensional ($m = 102$) invariant layer pools and $\AoFullWilson{}$ on $2m$-dimensional ($2m = 204$) equivariant layer pools. On predictive quality, Arm~1 achieves \AoCombAcc{} $\pm$ \AoCombAccStd{} strand-balanced synthetic accuracy (\AoCombLoss{} loss; 4.93 points above Arm~0 and 1.53 points below Arm~2) and the highest 3-seed mean curated 28-locus test accuracy at \AoCurAcc{} $\pm$ \AoCurAccStd{} (vs.\ \AzCurAcc{} Arm~0 and \AtCurAcc{} Arm~2, winning 2 of 3 seeds over Arm~2).
+
+\section{Cross-Architecture Phase Tensor}
+
+Next, we test whether four weight-derived phase coordinates transfer surgical-edit collateral predictions across unseen checkpoints without touching a single prompt during feature extraction. We evaluate \PaModels{} locally cached pretrained checkpoints spanning \PaFamilies{} distinct families, \PaModalities{} scientific modalities, and \PaLayers{} transformer layers: \texttt{distilgpt2} (6L), \texttt{gpt2} (12L), \texttt{SmolLM2-360M} (32L), \texttt{Qwen3-Embedding-0.6B} (28L), \texttt{bert-base-uncased} (12L), \texttt{roberta-base} (12L), \texttt{esm2\_t6\_8M} (6L), \texttt{esm2\_t12\_35M} (12L), \texttt{ChemBERTa-77M-MTR} (3L), \texttt{DNA\_bert\_6} (12L), and \texttt{chronos-t5-small} (6L).
+
+As defined in the upstream audit, for each transformer layer $\ell$ we extract attention and MLP residual endomorphisms $A_\ell, M_\ell \in \mathbb{R}^{d\times d}$ (setting $K_\ell = A_\ell + M_\ell$) plus dense 2D weight matrices $W$ directly from model weights, computing four coordinates:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+  \item \textbf{Spectral entropy} $\eta_{\mathrm{spec}} \in [0, 1]$: mean normalized squared-singular-value entropy across layer weight matrices \citep{martin2021implicit}.
+  \item \textbf{Non-normality} $\eta_{\mathrm{nn}} = \lVert [K_\ell, K_\ell^\top]\rVert_F / \lVert K_\ell\rVert_F^2$: commutator asymmetry of the residual endomorphism.
+  \item \textbf{Gauge plaquette curvature} $F_{\mathrm{plaq}} = \lVert U_A U_M U_A^\top U_M^\top - I\rVert_F / \sqrt{d}$: discrete Wilson curvature of signed polar factors $U_A = \mathrm{polar}(I + A_\ell)$ and $U_M = \mathrm{polar}(I + M_\ell)$.
+  \item \textbf{Bulk escape} $\Delta L_{\mathrm{therm}} \in [0, 1]$: fraction of squared singular-value energy exceeding the Marchenko--Pastur bulk upper edge \citep{marchenko1967distribution}.
+\end{enumerate}
+
+At each layer the upstream harness injects a norm-matched Rank-1 target-contrast edit ($\alpha = \PaAlphaPct{}$ of mean layer activation norm) and an \texttt{Op6-F} edit projected orthogonal to the SVD span (rank cap \PaOpSixRank{}) of control-logit VJP gradients (\texttt{deixiv:2026.0004}); the same control inputs (held apart from target examples, not held apart from projection construction) are used to measure edited collateral KL. Within each checkpoint, both feature coordinates and regression targets are $z$-scored, and binary high-fragility labels for AUROC mark each checkpoint's top-quartile highest-collateral layers. Ridge penalties are selected via equal-architecture-weighted inner cross-validation, and out-of-sample transfer is evaluated under 11-model LOAO (for both Rank-1 KL and representation drift) and 9-family LOFO (for Rank-1 KL) using Freedman--Lane partial permutations controlling for depth \citep{freedman1983nonstochastic} and Benjamini--Hochberg FDR correction \citep{benjamini1995controlling}. Note that the reported permutation $p$-values and BH $q$-values test marginal or depth-controlled correlation against zero, not formal pairwise superiority between competing subsets. Figure~\ref{fig3} and Tables~\ref{tab:part_a_kl}--\ref{tab:part_a_drift} summarize the outcomes.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3.pdf}
+  \caption{Cross-architecture phase-fragility tensor transfer across \PaModels{} pretrained checkpoints (\PaFamilies{} families, \PaLayers{} layers) from \texttt{code/data/op6\_phase\_z2\_receipt.json}. Targets are $z$-scored within each checkpoint; high-fragility AUROC labels mark within-model top-quartile layers. (a) Plotted bars show pooled LOAO Spearman $\rho$: the selected 2D subset ($\eta_{\mathrm{nn}}+F_{\mathrm{plaq}}$) yields the highest Rank-1 KL $\rho$ (0.2625 vs.\ full 4D 0.1636, which trails 1D $\eta_{\mathrm{nn}}$ and $F_{\mathrm{plaq}}$), while the displayed 2D/3D/4D subsets exceed every 1D axis in $\rho$ on representation drift (corresponding drift $R^2$ values appear in Table~\ref{tab:part_a_drift}). (b) Per-model 2D ($\eta_{\mathrm{nn}}+F_{\mathrm{plaq}}$) Rank-1 KL high-fragility AUROC transfers strongly on 6 checkpoints (0.75--1.00, teal), shows intermediate values on Chronos-T5 (0.625) and RoBERTa (0.519, slate), and falls below 0.50 on SmolLM2-360M, BERT-base, and 3-layer ChemBERTa (vermilion).}
+  \label{fig3}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Axis subset & LOAO $\rho$ ($p$) & LOAO $R^2$ & LOAO AUROC & LOFO $\rho$ ($p$, BH $q$) & LOFO AUROC \\
+    \midrule
+    \input{generated_part_a_kl_rows.tex}
+  \end{tabular}
+  \caption{Out-of-sample Rank-1 KL collateral (\texttt{log\_kl\_rank1}) transfer across 11 models (LOAO) and 9 families (LOFO). The selected 2D subset $\eta_{\mathrm{nn}} + F_{\mathrm{plaq}}$ exceeds every 1D axis and depth-only in Spearman $\rho$ and AUROC (LOAO marginal BH $q = \KlTwoLoaoQ{}$, LOFO marginal BH $q = \KlTwoLofoQ{}$, AUROC \KlTwoLofoAUROC{}), though its LOAO $R^2$ (\KlTwoLoaoRtwo{}) sits below depth-only (\KlDepthLoaoRtwo{}) and it does not survive Freedman--Lane depth control (partial $\rho = \KlTwoLoaoFLRho{}$, $p = \KlTwoLoaoFLP{}$). Full 4D KL (\KlFourLoaoRho{}) trails 1D $\eta_{\mathrm{nn}}$ and $F_{\mathrm{plaq}}$ in Spearman correlation (while exceeding $F_{\mathrm{plaq}}$ in AUROC: \KlFourLoaoAUROC{} vs.\ 0.6024).}
+  \label{tab:part_a_kl}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Axis subset & LOAO $\rho$ (BH $q$) & LOAO $R^2$ & LOAO AUROC & FL $\rho_{\mathrm{ctrl\,depth}}$ ($p$) & Pos.\ models \\
+    \midrule
+    \input{generated_part_a_drift_rows.tex}
+  \end{tabular}
+  \caption{Out-of-sample universal representation collateral drift (\texttt{log\_rel\_drift\_rank1}, within-model $z$-scored targets and top-quartile labels) across 11 models (LOAO). The highest observed weight-only $R^2$ is 2D $\eta_{\mathrm{spec}}+\Delta L_{\mathrm{therm}}$ (\DrTwoSpThRtwo{}, \DrTwoSpThGain{} times best 1D \DrOneBestRtwo{}), which fails depth control (FL $p = \DrTwoSpThFLP{}$). Across all 15 linear subsets, four of six 2D subsets achieve nominal depth-controlled significance ($p < 0.05$): $\eta_{\mathrm{spec}}+\eta_{\mathrm{nn}}$ ($p = 0.0020$) and $\eta_{\mathrm{nn}}+\Delta L_{\mathrm{therm}}$ ($p = 0.0030$) survive 15-subset BH FDR correction at $q = 0.0120$, while $\eta_{\mathrm{spec}}+F_{\mathrm{plaq}}$ and $\eta_{\mathrm{nn}}+F_{\mathrm{plaq}}$ attain $q = 0.0600$; 1D $\eta_{\mathrm{nn}}$ and additional 3D subsets also survive depth control. The highlighted 3D ($\eta_{\mathrm{spec}}+\eta_{\mathrm{nn}}+F_{\mathrm{plaq}}$, $R^2 = \DrThreeRtwo{}$, \DrRtwoGain{} best 1D) and 4D ($R^2 = \DrFourRtwo{}$, \DrFourRtwoGain{} best 1D, FL partial $\rho = \DrFourFLRho{}$) subsets survive depth-controlled BH FDR correction at $q = 0.0120$ (FL $p = \DrThreeFLP{}$ and $p = \DrFourFLP{}$, respectively). The depth-only baseline displays its recorded residualized Freedman--Lane statistic (partial $\rho = +0.2459$, $p = 0.0140$; the out-of-sample rank-residualized depth predictor retains residual association rather than cancelling to zero), distinct from 4D weight-only ($p = \DrFourFLP{}$) and 4D-plus-depth ($p = 0.0755$). Adding depth covariates reaches $\rho = \DrPlusRho{}$, $R^2 = \DrPlusRtwo{}$, and AUROC \DrPlusAUROC{}.}
+  \label{tab:part_a_drift}
+\end{table}
+
+Empirical transfer diverges sharply by target metric and subset dimension. On Rank-1 KL collateral (Table~\ref{tab:part_a_kl}), 1D spectral entropy shows a negative association ($\rho = -0.2121$), and the full 4D linear tensor trails both 1D $\eta_{\mathrm{nn}}$ ($\rho = +0.1729$, AUROC $0.6666$) and $F_{\mathrm{plaq}}$ ($\rho = +0.2116$) in Spearman correlation ($\rho = \KlFourLoaoRho{}$), while trailing $\eta_{\mathrm{nn}}$ and exceeding $F_{\mathrm{plaq}}$ ($0.6024$) in AUROC (\KlFourLoaoAUROC{}). By contrast, the selected 2D geometric pair $\eta_{\mathrm{nn}} + F_{\mathrm{plaq}}$ exceeds every 1D axis and depth-only in Spearman $\rho$ and AUROC under both LOAO ($\rho = \KlTwoLoaoRho{}$, marginal $p = \KlTwoLoaoP{}$, marginal BH $q = \KlTwoLoaoQ{}$, AUROC \KlTwoLoaoAUROC{}) and 9-family LOFO ($\rho = \KlTwoLofoRho{}$, marginal $p = \KlTwoLofoP{}$, marginal BH $q = \KlTwoLofoQ{}$, AUROC \KlTwoLofoAUROC{}). However, its LOAO $R^2$ (\KlTwoLoaoRtwo{}) trails depth-only (\KlDepthLoaoRtwo{}), while LOFO $R^2$ (\KlTwoLofoRtwo{}) exceeds depth-only (\KlDepthLofoRtwo{}); it fails Freedman--Lane depth control under both folds (LOAO $\rho_{\mathrm{ctrl}} = \KlTwoLoaoFLRho{}$, $p = \KlTwoLoaoFLP{}$; LOFO $p = \KlTwoLofoFLP{}$), and the quadratic expansion exhibits negative out-of-sample $R^2$ ($-0.0249$). On universal representation drift (Table~\ref{tab:part_a_drift}), the highest observed weight-only $R^2$ belongs to 2D $\eta_{\mathrm{spec}}+\Delta L_{\mathrm{therm}}$ (\DrTwoSpThRtwo{}, \DrTwoSpThGain{} times best 1D \DrOneBestRtwo{}), which fails depth control (FL $p = \DrTwoSpThFLP{}$). Four of six 2D subsets achieve nominal depth-controlled significance ($p < 0.05$): $\eta_{\mathrm{spec}}+\eta_{\mathrm{nn}}$ ($p = 0.0020$, $q = 0.0120$) and $\eta_{\mathrm{nn}}+\Delta L_{\mathrm{therm}}$ ($p = 0.0030$, $q = 0.0120$) survive 15-subset BH correction, while $\eta_{\mathrm{spec}}+F_{\mathrm{plaq}}$ and $\eta_{\mathrm{nn}}+F_{\mathrm{plaq}}$ attain $q = 0.0600$ (1D $\eta_{\mathrm{nn}}$ and other 3D subsets also survive depth control). The highlighted 3D subset attains $R^2 = \DrThreeRtwo{}$ (\DrRtwoGain{} best 1D, FL $p = \DrThreeFLP{}$, $q = 0.0120$, AUROC \DrThreeAUROC{}) and 4D attains $R^2 = \DrFourRtwo{}$ (\DrFourRtwoGain{} best 1D, FL partial $\rho = \DrFourFLRho{}$, $p = \DrFourFLP{}$, $q = 0.0120$); 2D $\eta_{\mathrm{spec}}+F_{\mathrm{plaq}}$ attains the top weight-only AUROC (0.6936), whereas 3D and 4D AUROCs sit below 1D $\eta_{\mathrm{spec}}$ (0.6497). Combining 4D weights with depth reaches $\rho = \DrPlusRho{}$, $R^2 = \DrPlusRtwo{}$, and AUROC \DrPlusAUROC{}.
+
+\section{Residual Boundaries and Negative Controls}
+
+Two negative findings define clear scope limits for both architectural equivariance and weight-only fragility prediction. Figure~\ref{fig4} plots both boundaries side by side from the sealed receipt.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4.pdf}
+  \caption{Residual scope boundaries from \texttt{code/data/op6\_phase\_z2\_receipt.json}. (a) Exact $\mathbb{Z}_2$ symmetry lowers overall post-erasure probe recovery relative to unconstrained arms, yet orthogonal linear probes ($w_2$) and 2-layer MLPs still recover \AoGhostWTwo{} and \AoGhostMLP{} AUROC after rank-1 erasure on $2m$-dim $z_{\mathrm{inv}}$ (diamond marks \AoFullGhostMLP{} on the $4m$-dim equivariant pooled readout). (b) VJP-nullspace \texttt{Op6-F} edit projection (rank cap \PaOpSixRank{}) cuts collateral KL in \OpSixPosCount{} pretrained checkpoints (\OpSixMinStrong{} to \OpSixMaxRed{} on \OpSixStrongCount{} models) on the same control panel used to build the projection (held apart from target examples), whereas \texttt{gpt2} increases collateral KL by \OpSixGptTwoInc{} under norm-preserving rescaling.}
+  \label{fig4}
+\end{figure}
+
+First, echoing the persistent nonlinear post-erasure recovery reported in Pillar~3a of our equivariant physics study (\texttt{deixiv:2026.0014}, where $E(3)$ symmetry suppressed orthogonal linear $w_2$ to 0.4469 yet left 2-layer MLP recovery at 0.9694), architectural $\mathbb{Z}_2$ symmetry reduces strand-flip, readout-shear, and Procrustes Wilson defects to the observed \texttt{float32} residual scale yet does not prevent post-erasure decodability. In contrast to the suppressed linear recovery in $E(3)$, here orthogonal linear probes $w_2$ also stay well above chance at \AoGhostWTwo{} AUROC (vs.\ \AzGhostWTwo{} Arm~0 and \AtGhostWTwo{} Arm~2) after rank-1 orthogonal erasure yields a recorded residual projection of \texttt{0.0} along $w_1$ across all three Arm~1 seeds, alongside 2-layer nonlinear MLPs recovering \AoGhostMLP{} on $2m$-dim $z_{\mathrm{inv}}$ (\AoFullGhostMLP{} on the $4m$-dim equivariant pooled readout). Equivariance enforces strand symmetry, not single-rank concept erasability.
+
+Second, static weight-only phase tensors do not transfer Rank-1 KL reliably to every tested checkpoint, and \texttt{Op6-F} is not monotonically dominant. As shown in Figure~\ref{fig3}b and Appendix Table~\ref{tab:per_model}, under the 2D tensor ($\eta_{\mathrm{nn}}+F_{\mathrm{plaq}}$), transfer succeeds on \texttt{gpt2}, \texttt{distilgpt2}, \texttt{Qwen3-Embedding-0.6B}, \texttt{esm2\_t6\_8M}, \texttt{esm2\_t12\_35M}, and \texttt{DNA\_bert\_6} (2D AUROC $0.75$--$1.00$), yet turns negative in Spearman $\rho$ on \texttt{bert-base-uncased} ($-0.203$), \texttt{roberta-base} ($-0.049$), 3-layer \texttt{ChemBERTa-77M-MTR} ($-0.500$), and \texttt{chronos-t5-small} ($-0.200$), with \texttt{SmolLM2-360M} barely positive ($+0.021$, AUROC $0.458$). Under the full 4D tensor, \texttt{SmolLM2-360M} ($-0.125$), \texttt{bert-base-uncased} ($-0.154$), and \texttt{roberta-base} ($-0.098$) are all negative. These checkpoint-level failures bound the tested pretrained models rather than establishing a general theorem over GQA or Post-LN families. Separately, VJP-nullspace \texttt{Op6-F} protection (up-to-rank-\PaOpSixRank{} SVD span) cuts collateral KL in \OpSixPosCount{} checkpoints (\OpSixMinStrong{}--\OpSixMaxRed{} on \OpSixStrongCount{} models, led by \texttt{esm2\_t12\_35M} at $+65.00\%$) on the same control panel used to construct the projection (held apart from target examples, not an independent control set), while \texttt{gpt2} increases collateral KL by \OpSixGptTwoInc{} under norm-preserving rescaling. Activation-free weight geometry flags broad drift risk, whereas architecture-specific nonlinear fragility motivates live activation-coupled measurements (explored at frontier scale in \texttt{deixiv:2026.0020}).
+
+\section{Verification and Reproducibility}
+
+Receipt-backed table entries, macros, figures, and metadata regenerate deterministically from two immutable upstream artifacts bundled in this repository: \texttt{code/\allowbreak data/\allowbreak op6\_\allowbreak phase\_\allowbreak z2\_\allowbreak receipt.json} (file SHA-256 prefix \texttt{\ReceiptFileShaShort{}}, internal canonical two-run digest \texttt{\CanonShaShort{}}, \texttt{verify\_\allowbreak twice\_\allowbreak identical:\allowbreak true}) and \texttt{code/\allowbreak Op6Phase\allowbreak Tensor\allowbreak Z2Genomics.lean} (SHA-256 prefix \texttt{\LeanShaShort{}}). Implementation details not stored inside the JSON summary (architecture widths, AdamW schedule, batch sizes yielding \PbSteps{} steps, 36/1{,}164 train split, 16D PCA Procrustes loop, equal-architecture-weighted inner CV, within-model target $z$-scoring and top-quartile label construction, control-panel reuse vs.\ target disjointness, and layer feature equations) are uncertified descriptive metadata drawn from the upstream source modules (\texttt{src/\allowbreak z2\_\allowbreak dna\_\allowbreak transformer.py}, \texttt{src/\allowbreak z2\_\allowbreak dna\_\allowbreak dataset.py}, \texttt{src/\allowbreak phase\_\allowbreak tensor\_\allowbreak crucible.py}, and \texttt{src/\allowbreak phase\_\allowbreak tensor\_\allowbreak models.py}).
+
+The upstream receipt certifies that \texttt{Op6PhaseTensorZ2Genomics.lean} compiled under \LeanToolchain{} with \texttt{-DwarningAsError=true}, \LeanPublicThms{} public theorem declarations, and \LeanCheckedThms{} upstream \texttt{\#print axioms} checks reporting only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (zero custom axioms). Note that the bundled Lean file contains no \texttt{\#print axioms} commands and the receipt records only the aggregate axiom set and check count rather than the per-declaration transcript. Locally, \texttt{make verify} executes \texttt{code/\allowbreak generate\_\allowbreak artifacts.py}, compiles this manuscript via \texttt{tectonic}, runs the \texttt{pytest} integrity suite verifying digest parity, metric bounds, and stealth checks, and prints SHA-256 hashes of every generated artifact; it does not rerun Lean or retrain the neural checkpoints.
+
+\section{Related Work}
+
+\paragraph{Group and Reverse-Complement Equivariant Genomics.}
+Equivariant networks enforce weight sharing across domain symmetries as a unifying design principle over grids, groups, and gauges \citep{cohen2016group,bronstein2021geometric}. In genomics, \citet{shrikumar2017rc} introduced reverse-complement parameter sharing for convolutional motif detectors, and \citet{mallet2021reverse} gave the complete mathematical characterization of linear reverse-complement equivariant layers and $k$-mer embeddings. More recently, \citet{schiff2024caduceus} brought exact reverse-complement equivariance to bi-directional state-space models (Caduceus), while standard pretrained genomic transformers such as DNABERT \citep{ji2021dnabert} and DNABERT-2 \citep{zhou2024dnabert2} rely on unconstrained attention without built-in strand symmetry. Our work delivers a self-contained $\mathbb{Z}_2$-equivariant transformer block with antiparallel relative attention bias, proves algebraic closure and Wilson flatness in Lean~4, and benchmarks it against iso-parameter augmentation under the audit protocol of \texttt{deixiv:2026.0013}.
+
+\paragraph{Concept Erasure and Ghost Copies.}
+Iterative Nullspace Projection \citep{ravfogel2020inlp} iteratively projects out directions learned by linear classifiers, whereas closed-form LEACE \citep{belrose2023leace} provides a provable linear-guardedness guarantee preventing all linear classifiers from beating a constant baseline in least-squares representation space. Here, echoing the persistent nonlinear decodability of \texttt{deixiv:2026.0014} (where $E(3)$ suppressed linear $w_2$ to 0.4469 yet left MLP at 0.9694) and the residual decodability of \texttt{deixiv:2026.0013}, exact $\mathbb{Z}_2$ symmetry lowers post-erasure recovery slightly yet leaves both orthogonal linear ($w_2 = 0.7432$) and 2-layer MLP ($0.7145$ on $z_{\mathrm{inv}}$, $0.7369$ full state) signal accessible.
+
+\paragraph{Weight-Only Spectral Diagnostics.}
+Random-matrix diagnostics inspired by \citet{marchenko1967distribution} and heavy-tailed self-regularization \citep{martin2021implicit} estimate model quality directly from weight spectra without labeled data. Our cross-architecture benchmark evaluates four distinct weight-derived axes under strict LOAO validation (KL and drift) and LOFO validation (KL) with Freedman--Lane depth controls \citep{freedman1983nonstochastic} and Benjamini--Hochberg FDR correction \citep{benjamini1995controlling}, confirming multi-axis gains in representation-drift $R^2$ while documenting checkpoint-level failures on Rank-1 KL transfer.
+
+\section{Conclusion and Discussion}
+
+This paper closes one mechanistic symmetry gap constructively and bounds another explicitly. For double-stranded DNA transformers, data augmentation does not enforce exact symmetry: training an exact $\mathbb{Z}_2$-equivariant transformer solely on forward strands collapses reverse-complement flips from \AtFlip{} (augmented) to \AoFlip{}, readout shear from $\AtShear{}$ to $\AoShear{}$, and cross-strand Wilson curvature from \AtWilson{} to $\AoWilson{}$, yielding \AoCurAcc{} curated 28-locus test accuracy (while trailing Arm~2 by 1.53 percentage points on the synthetic 960-view test set). At the same time, strand symmetry does not eliminate residual linearly and nonlinearly decodable signal after rank-1 erasure, reinforcing that symmetry guarantees and erasability guarantees remain distinct engineering axes.
+
+For cross-architecture fragility prediction, selected multi-axis combinations outperform individual 1D coordinates on specific metrics: 2D $\eta_{\mathrm{nn}}+F_{\mathrm{plaq}}$ yields the highest positive Rank-1 KL Spearman correlation and AUROC (LOFO marginal BH $q = \KlTwoLofoQ{}$, AUROC \KlTwoLofoAUROC{}; LOAO $R^2 = \KlTwoLoaoRtwo{}$ vs.\ depth-only \KlDepthLoaoRtwo{}, while LOFO $R^2 = \KlTwoLofoRtwo{}$ vs.\ depth-only \KlDepthLofoRtwo{}; failing depth control at LOAO $p = \KlTwoLoaoFLP{}$ and LOFO $p = \KlTwoLofoFLP{}$; note LOFO 1D $\eta_{\mathrm{spec}}$ has larger negative magnitude $\rho = -0.2776$). On representation drift, 2D $\eta_{\mathrm{spec}}+\Delta L_{\mathrm{therm}}$ records the highest weight-only $R^2$ (\DrTwoSpThRtwo{}, \DrTwoSpThGain{} times best 1D, failing depth control at FL $p = \DrTwoSpThFLP{}$), while 3D reaches \DrThreeRtwo{} (\DrRtwoGain{} best 1D, FL $p = \DrThreeFLP{}$, BH $q = 0.0120$) and 4D reaches \DrFourRtwo{} (\DrFourRtwoGain{} best 1D, FL $p = \DrFourFLP{}$, BH $q = 0.0120$). Three open questions follow directly: scaling exact $\mathbb{Z}_2$-equivariant conjugate attention to whole-genome pretraining, coupling symmetry with nonlinear concept-scrubbing constraints targeting residual 2-layer MLP decodability, and pairing weight-derived phase coordinates with live activation-coupled fragility metrics to address the remaining transfer gaps observed on the tested \texttt{SmolLM2-360M}, \texttt{bert-base-uncased}, and \texttt{roberta-base} checkpoints.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section*{\Large Appendix}
+
+\section{Per-Architecture Transfer Breakdown}
+
+Table~\ref{tab:per_model} reports out-of-sample LOAO metrics and \texttt{Op6-F} collateral KL reduction individually for all \PaModels{} pretrained checkpoints across \PaFamilies{} families and \PaLayers{} transformer layers. Every architecture is held out in full during LOAO evaluation with Ridge regularization selected solely via equal-architecture-weighted inner CV inside the remaining 10 models. Positive Rank-1 KL transfer concentrates on \texttt{gpt2}, \texttt{distilgpt2}, \texttt{Qwen3-Embedding-0.6B}, \texttt{esm2\_t6\_8M}, \texttt{esm2\_t12\_35M}, and \texttt{DNA\_bert\_6}, while \texttt{SmolLM2-360M} (4D $\rho = -0.125$, 2D $\rho = +0.021$), \texttt{bert-base-uncased}, \texttt{roberta-base}, \texttt{chronos-t5-small}, and 3-layer \texttt{ChemBERTa-77M} expose checkpoint-level boundaries for static weight-only KL prediction. Note that \texttt{ChemBERTa-77M} has only $L = 3$ layers, so untied Spearman rank correlations can only take values in $\{-1.0, -0.5, +0.5, +1.0\}$ and must be interpreted alongside deeper $\ge 6$-layer checkpoints.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    Model & Modality & $L$ & 2D KL $\rho$ & 2D KL AUROC & 4D KL $\rho$ & 4D Drift $\rho$ & \texttt{Op6-F} $\Delta$KL \\
+    \midrule
+    \input{generated_per_model_rows.tex}
+  \end{tabular}
+  \caption{Per-architecture out-of-sample LOAO transfer (within-model $z$-scored targets and top-quartile high-fragility AUROC labels) and in-panel VJP-nullspace \texttt{Op6-F} KL reduction (rank cap \PaOpSixRank{}, measured on the same control panel used to construct the projection, held apart from target examples; positive denotes lower collateral KL relative to unconstrained Rank-1 edits at matched \PaAlphaPct{} activation norm), generated directly from \texttt{code/data/op6\_phase\_z2\_receipt.json}.}
+  \label{tab:per_model}
+\end{table}
+
+\section{Lean 4.37.1 Theorem Inventory}
+
+The bundled proof file \texttt{code/Op6PhaseTensorZ2Genomics.lean} organizes \LeanPublicThms{} public theorem declarations (grouped into 29 numbered theorems plus auxiliary lemmas) across four dependency-free sections. Section~1 (Theorems~1--8) proves abstract involutive-algebra equivariance closure under multiplication, addition, residual skip connections, arbitrary depth powers, conjugation, and transposition, plus the four-leg cross-strand Wilson loop identities under conjugate orthogonal return (Theorem~7) and equivariant orthogonal transport (Theorem~8).
+
+Section~2 (Theorems~9--18) instantiates exact 2D integer vectors \texttt{Vec2} and matrices \texttt{Mat2}, establishing the Lagrange angular shear identity, the $2\times 2$ circulant equivariance characterization, three separate readout/pooling identities (Theorem~13: equal logits under invariant readout; Theorem~14: equal invariant pooled projections; Theorem~15: zero squared shear for transported covariant and, separately, invariant readouts), exact zero Frobenius Wilson curvature (Theorem~16), and two separate non-equivariant witnesses: Theorem~17 gives a nonzero logit discrepancy and strictly positive squared shear, and Theorem~18 gives strictly positive squared Wilson curvature. Section~3 (Theorems~19--22) lifts block-circulant closure and Wilson loop flatness to $4\times 4$ paired-channel matrices \texttt{BlockMat2}. Section~4 (Theorems~23--29) formalizes integer \texttt{PhaseVec4} coordinate and linear-functional separation bounds alongside nonlinear quadratic norm separation from zero, bilinear sign-flip separation, and full four-coordinate injectivity. The upstream receipt certifies that \LeanCheckedThms{} \texttt{\#print axioms} checks observed solely \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\end{document}

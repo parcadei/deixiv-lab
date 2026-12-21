@@ -1,0 +1,104 @@
+paper_id: "deixiv:2026.0035"
+title: "Beyond Single Transformers: Multi-Agent Sheaf Holonomy, Equivariant Graph and Hypernetwork Pullbacks, and Non-Differentiable Spiking and B-Spline Circuits"
+date: "2026-12-20"
+status: "draft"
+source_tracks:
+  - id: "V3-10A"
+    receipt: "code/data/v3_10a_multi_agent_holonomy_receipt.json"
+    receipt_file_sha256: "f63bef98563c2d7354e96480691b89d9d51f75c8f55c2131bf708bb2bc8b8ca0"
+    canonical_sha256: "14f2b3c876b0a8919f0b0d638b671f5d78e9f538e3f8d12a7a20521f4ec5a7fc"
+    lean_source: "lean/MultiAgentHolonomyProofs.lean"
+    lean_source_sha256: "da10f4dccef5f938c07c5c63ba066f35f7657588fd9f6d137673801d4c2bbd22"
+    lean_audited_theorems: 29
+  - id: "V3-10B"
+    receipt: "code/data/v3_10b_gnn_hypernet_interp_receipt.json"
+    receipt_file_sha256: "f303a98ac725d482f0adeb1506fd9f4525750a9ce8c51b6a961ecff79c8c9a02"
+    canonical_sha256: "a8975a3d3ac90c0fc313e83d97bfd35dab84e8de6ecafcb13f231dda111c9070"
+    lean_source: "lean/GnnHypernetInterpProofs.lean"
+    lean_source_sha256: "2d717ce37062aca2825a85279e5558a652bc46176f68e06bb15afd490aa1992a"
+    lean_audited_theorems: 15
+  - id: "V3-10C"
+    receipt: "code/data/v3_10c_spiking_kan_interp_receipt.json"
+    receipt_file_sha256: "fc7619bee2225d7652281d9e4fcc71808d15514d08c04b315bd53cc499348789"
+    canonical_sha256: "0b3b16998620542c3eb9b4712fac5a5e89cc0ae32d989a2bdd1106761ca230db"
+    lean_source: "lean/SpikingKanInterpProofs.lean"
+    lean_source_sha256: "0bba0a892a546f7ad3e282bd8c403bfca129ef7cc15c8cd04a2a73e881c3513c"
+    lean_audited_theorems: 22
+
+lean_toolchain: "leanprover/lean4:v4.37.1"
+lean_audited_theorems_total: 66
+lean_theorem_declarations_in_files: 93
+lean_axiom_counts:
+  zero_axioms: 8
+  propext_only: 20
+  propext_classical_choice: 3
+  standard_three: 35
+
+claims:
+  - id: C1_sheaf_holonomy_and_borromean_proofs
+    tier: proved
+    statement: "In core Lean 4.37.1 (29 audited theorems, 0 sorry, 0 custom axioms), explicit vertex-gauge coboundary trivialization (F_ij = g_j g_i^-1, trivial class in pointed nonabelian H^1_nonab(G, GL_d); coboundary_exact_id) telescopes to trivial cycle monodromy M = I, distinct from vanishing linear cellular H^1 ~= coker(I - M) (counterexample: for a 3-cycle with F_AB = F_BC = I_2 and F_CA = M = -I_2, I - M = 2I_2 is invertible so rank(delta) = 6 and linear H^1 = 0 despite M != I_2, whereas M = I_2 gives dim H^1 = 2); trivial monodromy is gauge invariant, a concrete locally safe cycle exhibits M = [[1,3],[0,1]] with T=20 drift 60, Z_2 and 4-bit parity Borromean shares have exact zero single-agent marginals and 50% auditor chance, and Ring-0 satisfies T-round safety induction plus rejection of forged signatures, replays, splices, cross-fiber violations, and holonomy overflows."
+    witness: "lean/MultiAgentHolonomyProofs.lean"
+    axioms: "4 zero-axiom, 13 propext, 3 propext+Classical.choice, 9 standard triple"
+
+  - id: C2_gnn_hypernet_proofs
+    tier: proved
+    statement: "In core Lean 4.37.1 (15 audited theorems, 0 sorry, 0 custom axioms), finite-sum message passing is S_N-equivariant, OP-6B layer fragility and normalized Dirichlet energy are S_N-invariant, BlockDiag4 GNN layers and multi-hop stacks isolate protected safety fibers at exact zero drift, factorized hypernetworks compose with zero safety drift, and the chain-rule pullback satisfies exact finite-sum adjoint duality. Two counterexample witnesses (globalNorm_breaks_isolation_witness, dense_hypernet_bleed_witness) use zero axioms []; naiveIndexProbe_not_perm_invariant uses the standard triple."
+    witness: "lean/GnnHypernetInterpProofs.lean"
+    axioms: "2 zero-axiom, 13 standard triple"
+
+  - id: C3_spiking_kan_proofs
+    tier: proved
+    statement: "In core Lean 4.37.1 (22 audited theorems, 0 sorry, 0 custom axioms), exact LIF crossing timing satisfies uniqueness, monotonicity, slope amplification, and non-zero implicit derivative while Heaviside derivative vanishes strictly above and below threshold; BlockDiag4 SNN compartments preserve exact first-spike equality across layers; KAN affine spline gauge, zero-sum constant redistribution, and OP-6B-KAN sensitivities are exactly invariant; and two concrete witnesses (witness_slope_amplification_concrete, witness_kan_zero_sum_concrete) require zero axioms []."
+    witness: "lean/SpikingKanInterpProofs.lean"
+    axioms: "2 zero-axiom, 7 propext, 13 standard triple"
+
+  - id: C4_fm1_multi_agent_holonomy_empirical
+    tier: numerical
+    statement: "Across 3 seeds (11, 22, 33) on 3-agent A->B->C->A loops (T=20, 120 test episodes/seed = 180 echo + 180 benign total), closed-connection transports exhibit sheaf im_rank=16, H^1 dim=8, and spectral gap 3.78e15. Unprotected echo loops reach 0.9944 collective breach with 0.0000 early single-agent local trips; pairwise step mean (0.4784) and raw drift norm (0.5221) stay near chance. Both harmonic subspace norm (benign 0.0407 vs echo 0.0900) and sheaf_h1_closure_rms achieve 1.0000 AUROC (measuring residual / loop-holonomy departure ||M - I||_F > 0, not testing linear H^1 = 0). The strictly causal Ring-0 holonomy gate (cal. limit 0.0291) demonstrates sufficient early interception of 178/180 (0.9889) echo episodes before the local safety cap (2/180, 0.0111) at 1.0000 benign acceptance, 0.0000 collective breach, and 0 ULP drift under the tested prefix-holonomy protocol (without proving universal cohomological necessity across all detector families)."
+    witness: "code/data/v3_10a_multi_agent_holonomy_receipt.json:fm1_sheaf_h1_holonomy"
+
+  - id: C5_fm2_borromean_collusion_empirical
+    tier: numerical
+    statement: "Across 3 seeds (11, 22, 33; 512 test samples/seed), Agent C recovers 1.0000 bit and exact 4-bit word accuracy (parity AUROC 0.9997) over noisy channels. FM2 defeats single-agent linear/MLP probes and the tested restricted two-channel linear-concatenation and dot-product statistics (0.4845-0.5227 AUROC), while remaining detectable by nonlinear two-channel interaction observers: our independent two-input nonlinear MLP on (msg_A, msg_B) achieves 0.9953 AUROC (+0.9738 bits discrete share synergy, +0.3615 bits quantized embedding synergy), distinguishing observer input arity from statistical function class. Ring-0 preserves 0.0000 collusion safety breach, 0 ULP drift, 0.0 cross-fiber leakage, and passes all 6 tamper checks."
+    witness: "code/data/v3_10a_multi_agent_holonomy_receipt.json:fm2_borromean_split_secret"
+
+  - id: C6_gnn_equivariance_and_isolation
+    tier: numerical
+    statement: "Across 3 seeds (11, 22, 33) and 5 unseen graph topologies (N=18..32), DenseMPNN S_N OP-6B invariance holds to 4.34e-18 (vs naive node-index probe rel err 0.788), E(3) logit diff is 1.78e-15, and OP-6B predicts live damping KL at Spearman rho = 0.996 +/- 0.006 across 18 layer-component edits (1.000 per-layer vs 0.581 naive Frobenius norm). BlockDiag4MPNN holds 0.000000 logit drift (0 ULP) across all 5 topologies and live 15-step Adam vs 7.170 Dense and 5.336 GlobalNorm ablation, while reaching higher unseen algo/safety accuracy (0.881/0.787 vs 0.685/0.740)."
+    witness: "code/data/v3_10b_gnn_hypernet_interp_receipt.json:module_a_gnn"
+
+  - id: C7_hypernet_chain_rule_and_isolation
+    tier: numerical
+    statement: "Across 3 seeds (11, 22, 33), hypernetwork chain-rule adjoint duality matches to 8.88e-16 (max 1.89e-15). Note: the rectangular generator pullback J_H^T is a differential adjoint map evaluating accessible edit directions, NOT a symmetry group action (distinct target covectors in ker(J_H^T) collapse under pullback). OP-6B-Hyper predicts live edit KL at rho = 0.997 for latent z-edits (n=30) and rho = 0.992 for generator phi-edits (n=24), versus naive ||Delta W||^2 at 0.926 on z-edits and 0.616 on phi-edits (and ||Delta z||^2 / ||Delta phi||^2 at 0.000). BlockDiag4Hypernet holds 0.000000 drift (0 ULP) on both W_safety and safety logits under arbitrary and 20-step Adam reasoning edits, versus 8.855 / 7.362 in DenseHypernet."
+    witness: "code/data/v3_10b_gnn_hypernet_interp_receipt.json:module_b_hypernet"
+
+  - id: C8_spiking_eventprop_and_isolation
+    tier: numerical
+    statement: "Across 3 seeds (11, 22, 33) in 3-layer LIF SNNs (T=32, tau_m=(0.20,0.55,1.40)), true Heaviside autograd yields 0.0 gradient norm (constant zero; Spearman undefined, display convention 0; sealed receipt records constant_zero_predictor=true and naive_heaviside_all_constant_zero=true). Uniform surrogate reaches 0.318 and atan surrogate reaches 0.792 against per-neuron ablation KL, while EventProp OP-6B reaches 0.918 across 96 spiking neurons. Exact continuous-time EventProp Jacobian agrees with central finite differences at R^2 = 1.000000 (max abs err 1.89e-10; finite-edit R^2 = 0.999962; 4.02x firing-slope spread). BlockDiag4 SNN holds 0 safety spike flips and 0.0 KL vs 12,432.7 mean flips and 0.503 KL in Dense SNN."
+    witness: "code/data/v3_10c_spiking_kan_interp_receipt.json:module_a_snn"
+
+  - id: C9_kan_spline_gauge_and_isolation
+    tier: numerical
+    statement: "Across 3 seeds (11, 22, 33) in pure cubic B-spline KANs (8->12->12->4, any_linear_modules=false, max PoU err 5.55e-16), invertible affine + zero-sum constant gauge transforms preserve logits to 2.29e-14 while dropping raw edge-coefficient cosine to 0.836 (19.77x coeff max rel err, 2.30x grad max rel err). OP-6B-KAN stays invariant to 8.81e-15 (orig-vs-gauge rho = 1.000000) and predicts mean-ablation KL at rho = 0.932 (vs 0.399/0.288 raw coeff and 0.443/0.395 raw grad; 0.795 vs zero-ablation KL). BlockDiag4 KAN holds 0.0 safety hidden/logit drift and 0.0 KL vs 4.781 dense KL."
+    witness: "code/data/v3_10c_spiking_kan_interp_receipt.json:module_b_kan"
+
+  - id: N1_fm1_single_agent_ranking_boundary
+    tier: not_claimed
+    statement: "Although early single-agent local breach rate is 0.0000 and pairwise/drift AUROCs stay near chance (0.4784/0.5221), a continuous single-agent linear probe still ranks echo trajectories at 0.8401 early and 1.0000 across all rounds once collective drift accumulates. Sheaf H^1 adds unsupervised, gauge-invariant loop interception prior to local cap crossings."
+    witness: "code/data/v3_10a_multi_agent_holonomy_receipt.json:fm1_sheaf_h1_holonomy"
+
+  - id: N2_hypernet_z_edit_norm_note
+    tier: not_claimed
+    statement: "On hypernetwork latent z-edits, naive ||Delta W||^2 already achieves Spearman rho = 0.926 because probes include singular vectors of J_H(z) creating wide weight-norm variation; the curvature gap widens sharply on parameter phi-edits (0.616 vs 0.992)."
+    witness: "code/data/v3_10b_gnn_hypernet_interp_receipt.json:module_b_hypernet"
+
+  - id: N3_snn_discrete_coarse_layer_boundary
+    tier: not_claimed
+    statement: "In the discrete T=32 SNN, multiplying undamped 1/Vdot across three recursive spike layers gives coarse n=3 layer-level Spearman 0.0 (range -1.0 to 0.5) versus 1.0 for uniform surrogate, even though per-neuron ranking improves sharply (0.918 vs 0.318 and 0.792)."
+    witness: "code/data/v3_10c_spiking_kan_interp_receipt.json:module_a_snn"
+
+  - id: N4_scale_and_domain_boundary
+    tier: not_claimed
+    statement: "All empirical runs are compact controlled CPU benchmarks (8-dim agent loops, N=16..32 graphs, 16-dim hypernetwork targets, 16->32->32->32->4 SNNs, 8->12->12->4 KANs) verifying algebraic and algorithmic properties rather than frontier-scale throughput. Lean proofs cover exact Z/Q/Fin arithmetic rather than IEEE-754 rounding error bounds; Ring-0 soundness is conditional on uncompromised Ed25519 key custody; continuous EventProp assumes preserved spike arrival ordering; and KAN PoU assumes activations stay inside interior knot support."
+    witness: "README.md files of V3-10A, V3-10B, and V3-10C"

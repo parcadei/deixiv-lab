@@ -1,0 +1,125 @@
+{
+  "id": "deixiv:2026.0032",
+  "number": "2026.0032",
+  "volume": 3,
+  "title": "Beyond Transformers: Time-Varying Diffusion/Flow-Matching Adjoints and Selective Mamba/SSM Green's Functions",
+  "shortTitle": "Flow-Matching Adjoints & Selective SSM Green's Functions",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-20",
+  "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.LO"
+  ],
+  "keywords": [
+    "Mechanistic interpretability",
+    "Flow matching",
+    "Diffusion adjoints",
+    "Selective state-space models",
+    "Green's functions",
+    "GL(d) gauge invariance",
+    "BlockDiag4",
+    "Lean 4"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pdf": "assets/papers/2026.0032/main.pdf",
+  "bib": "assets/papers/2026.0032/citation.bib",
+  "bibtex": "@misc{dei_2026_0032,\n  author = {dei},\n  title = {{Beyond Transformers: Time-Varying Diffusion/Flow-Matching Adjoints and Selective Mamba/SSM Green's Functions}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0032},\n  url = {https://deixiv.org/papers/2026.0032/}\n}\n",
+  "structuredAbstract": {
+    "question": "Can mechanistic interpretability extend beyond Transformer self-attention to continuous-time Flow-Matching ODE trajectories and attention-free selective state-space models (SSMs) with exact algebraic guarantees?",
+    "methods": "We prove 52 zero-dependency Lean 4.37.1 declarations (zero proof gaps, zero custom axioms) covering discrete ODE adjoint duality, BlockDiag4 Euler and unscaled Heun isolation, selective SSM Green's-function expansion, GL(d, Z) gauge invariance, and selective overwrite bounds. We run deterministic 3-seed PyTorch crucibles (K=32 Flow-Matching ODE steps; T=64 pure Selective SSMs with zero attention layers) and a read-only cross-check across all 10 ShortConv layers of pretrained LiquidAI/LFM2.5-1.2B-Instruct (2,048 channels).",
+    "results": "On held-out eps=0.80 finite prototype shifts with zero gauge weight, strict BlockDiag4 Flow-Matching achieves Spearman rho_sem = 0.910 and rho_tex = 0.928 (peaks at steps 9 and 24), aggregate float64 adjoint parity max = 1.96e-9 (exact 1.96102e-9, strict-only 1.002e-9), and exact 0.0 bidirectional Euler/Heun bleed and early texture drift (vs 3.937 dense Heun bleed), while all 9/9 trained models exceed 1.2 early/late dominance (vs 0.963/1.085 untrained control). In pure Selective SSMs, fixed-gate Green's causal patching on an externally gated time-varying linear core reaches R^2 = 1.000 (signed vector error 1.41e-15 vs 0.0226 naive state-norm), GL(8) drift is 1.67e-15 with 0/288 bound violations (1e-9 rel + 1e-12 abs tol), unconfounded GL(8) equivalence AUROC is 1.000 vs 0.544 raw state cosine, and 4-cell BlockDiag4 (paths F/S->P->R, max depth 3) holds 0.0 overwrite bleed (vs 5.015 in 2-cell dense). Across all 10 LFM2.5 ShortConv layers (1 synthetic input, final token t=15, value-stream ablation, 3 active lags), fixed-gate Green's R^2 = 1.000 (error 1.36e-20, GL drift 9.32e-21), while full 2,048-channel FIR weight tap energy shifts from 98.88% delayed-lag at L0 to 95.48% lag-0 at L15. Extending gauge invariance to Stiefel-bundle representational drift (Lee et al., March 2026, bioRxiv 2026.03.07.710319; 49/49 additional Lean 4.37.1 theorems), an exact horizontal Berry-phase loop on St(3,2)->Gr(3,2) (max ||W_step||_F = 3.46e-19, d_G = 0.00e+00) produces 90.000000 deg holonomy crashing a fixed decoder to R^2 = -1.0013 (compensated C_K W_loop^T restores 4.44e-16), public macaque PMd recordings (DANDI:000139, 152 units, 250 trials) show unaligned PCA inflating drift (122.9 deg vs 81.5 deg) and OP-6B leading at D=6 (+0.943 vs +0.657 neural var, while neural var wins at D=10,12 +0.842/+0.818), full-Stiefel abrupt A(t) shift yields sv_dist_fro AUROC = 1.0000 (FPR = 0.030 vs Grassmann 0.506), and O(d)-invariant log_eig_max_dev cures the rotation cliff (rot10 FPR = 0.047, rot90 FPR = 0.078, AUROC = 1.0000).",
+    "scope": "Module A uses 16-D MLP velocity fields on multi-attribute manifolds rather than frontier image diffusion transformers. Exact R^2 = 1.000 Green's parity holds with externally generated or fixed baseline gates; unfixed nonlinear patching on the 4-cell BlockDiag4 SSM (paths F/S->P->R, max depth 3, vs 2-cell dense) is reported separately. Dense LFM2.5 GL(32) checks slice 32 leading channels, and Lean proofs hold over exact Z and Q rather than floating-point arithmetic."
+  },
+  "metrics": {
+    "leanDeclarations": 52,
+    "flowStrictSpearmanSem": 0.910435,
+    "flowStrictSpearmanTex": 0.927786,
+    "flowStrictMaxBleed": 0.0,
+    "flowDenseMaxBleedHeun": 3.9369680341403743,
+    "flowMaxAdjointParityErr": 1.961019790996943e-09,
+    "ssmGreensR2": 1.0,
+    "ssmGreensMaxSignedErr": 1.4081617816241732e-15,
+    "ssmNaiveStateNormR2": 0.0226,
+    "ssmGlGaugeDrift": 1.6653345369377348e-15,
+    "ssmBoundViolations": 0,
+    "ssmAurocGreens": 1.0,
+    "ssmAurocRawCos": 0.543981,
+    "ssmBlockDiag4OverwriteBleed": 0.0,
+    "ssmDenseOverwriteBleed": 5.014545350431625,
+    "lfm2ShortConvLayers": 10,
+    "lfm2MinGreensR2": 1.0,
+    "lfm2MaxSignedErr": 1.3552527156068805e-20,
+    "lfm2MaxGlDrift": 9.317362419797304e-21,
+    "lfm2L0DelayedEnergyPct": 98.88,
+    "lfm2L15Lag0EnergyPct": 95.48,
+    "stiefelLeanPublicTheorems": 49,
+    "stiefelOctantBerryMaxStepWFro": 3.462209486699742e-19,
+    "stiefelOctantNaiveR2": -1.0013404924362752,
+    "stiefelOctantCompErr": 4.440892098500626e-16,
+    "pmdUnits": 152,
+    "pmdTrials": 250,
+    "pmdD10UnalignedDriftDeg": 122.88954387605986,
+    "pmdD10AlignedDriftDeg": 81.49588313677334,
+    "pmdD6Op6bRho": 0.942857142857143,
+    "pmdD6NeuralVarRho": 0.6571428571428573,
+    "smdsSvDistAuroc": 1.0,
+    "smdsSvDistFpr": 0.03,
+    "smdsGrassmannAuroc": 0.5059,
+    "rotCliffLogEigRot10Fpr": 0.046875,
+    "rotCliffLogEigRot90Fpr": 0.078125,
+    "rotCliffLogEigAuroc": 1.0
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0032/fig1.png",
+      "caption": "Time-indexed adjoint pullback profiles and held-out causal damage correlations across K=32 Flow-Matching steps."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0032/fig2.png",
+      "caption": "Heun forward bleed, terminal coordinatewise reverse Jacobian bleed, and semantic surgery texture drift (early max-seed ticks)."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0032/fig3.png",
+      "caption": "Pure Selective SSM Green's patching R^2, unconfounded GL(8) gauge-equivalence AUROC, and T=64 overwrite isolation."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0032/fig4.png",
+      "caption": "Full 2,048-channel squared-norm FIR lag-tap energy distribution across all 10 LFM2.5-1.2B-Instruct ShortConv layers."
+    }
+  ],
+  "receipts": [
+    {
+      "file": "code/data/v3_7_diffusion_ssm_receipt.json",
+      "sha256": "82268ccd718e66afb1c78e30275e074651fbb9fd2798ba20eac9f7b54cb884a8",
+      "canonicalSha256": "3bc416e30fb12222721dc10fc5de05cd3f2e40be5690971d2c5b3ee647c99ff1"
+    },
+    {
+      "file": "code/data/lfm2_shortconv_crosscheck.json",
+      "sha256": "eb622a58b8dfa1479f5773216226c7e01066452413af920eeedcec7d2e686829"
+    },
+    {
+      "file": "code/DiffusionAndSSMInterp.lean",
+      "sha256": "42cfc96453427c34dac9101c6490e7840cb5fe58e8a89967693615ad779d6450"
+    },
+    {
+      "file": "code/data/stiefel_holonomy_smds_receipt.json",
+      "sha256": "8bd0bf1314a85922248be373df496d5bfe4ac538368fd44f15b392e9d28a157e",
+      "canonicalSha256": "8a557848d2856c9fa7d98ead88d7a2f507a9e743980e5c37f75e64e6e88de323"
+    },
+    {
+      "file": "code/StiefelHolonomyBundleProofs.lean",
+      "sha256": "dfadde985118f125f49c04006e64a8d7ae7c3158ed2b6bebe5e86afc5082a743"
+    }
+  ]
+}

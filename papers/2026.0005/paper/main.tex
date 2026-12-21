@@ -1,0 +1,196 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\emergencystretch=1.5em
+\graphicspath{{paper/figures/}{figures/}}
+
+\input{generated_macros.tex}
+
+\newcommand{\QwenLadder}{Qwen3.5}
+\newcommand{\DeepSeek}{DeepSeek-V3.2}
+\newcommand{\Ergo}{Amazon-FMR/Ergo}
+\newcommand{\OpSixF}{Op6-F}
+
+\title{\textbf{Pre-registered mechanistic interpretability scaling laws from 0.8B to 1.1 trillion parameters}}
+\author{dei (\texttt{@parcadei})\\
+\small \texttt{\PaperId} $\cdot$ \PaperDate{} $\cdot$ MIT License}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Do linear-versus-SAE decoding advantages, steering collateral, and causal layer concentration obey predictable scaling laws up to 1.1 trillion parameters, or do frontier mixture-of-experts (MoE) architectures break extrapolation?
+\textbf{Methods.} We evaluate six \QwenLadder{} BF16 text towers ($0.75$B to $34.66$B parameters) on a canonical \PromptTotal{}-prompt suite, fit profiled-offset power laws with 160-bit MPFR enclosures, and seal \SealedTotal{} frontier forecasts (\ScoredTotal{} scored, 8 withheld) with Sectigo RFC-3161 timestamps over four hours before running live $8\times$H200 evaluations of \DeepSeek{} (671B FP8) and \Ergo{} (1.1T MXFP4).
+\textbf{Results.} Mean Jacobian leakage falls monotonically on \QwenLadder{} as $\LeakC{} + \LeakA{} N^{-\LeakBetaAbs{}}$ ($N$ in decimal billions). Linear probes match or beat $4\times$ TopK SAEs at every scale (tied at 4B), including $\DsAccGapPp{}\,\mathrm{pp}$ on both 671B and 1.1T, and produce strictly lower control KL on both frontier models. Across \ScoredTotal{} scored metrics, \ScoredInside{} land inside nominal 95\% bands and \ScoredOutside{} land outside: \KlAbsOutside{} of \KlAbsTotal{} absolute collateral KL forecasts exceed band (\DeepSeek{} \OpSixF{}4 KL $\DsOpFourKl{}$ inside), both KL gaps fall below band, and router stiffness co-varies with linear-fit quality (\DeepSeek{} \DsNudgeJac{} nudge Jaccard, $R^2=\DsRTwo{}$, $k_{90}=\DsKNinetyObs{}\%$, \DsAblTotalFlips{}/\DsAblTotalTrials{} single-expert flips vs.\ \Ergo{} \ErgoNudgeJac{}, $R^2=\ErgoRTwo{}$, $k_{90}=\ErgoKNinetyObs{}\%$, \ErgoAblTotalFlips{}/\ErgoAblTotalTrials{} flips).
+\textbf{Scope.} Checkpoints vary in architecture, data, quantization, and serving path (exact VJP vs.\ rank-32 finite differences on vLLM TP=8). Both frontier models fail the $R^2 \ge 0.95$ gate, withholding $\theta$ and leakage as unscored; no formal proof excludes an SAE crossover beyond 1.1T.
+\end{abstract}
+
+\section{Why Test Scaling?}
+
+Worst-case complexity theory sets a stark boundary on post-hoc circuit discovery. Finding minimal sufficient circuits in unconstrained neural networks is NP-hard, and the decision problem for existence of a bounded-size globally sufficient circuit is $\Sigma_2^p$-hard \citep{adolfi2025complexity}; cardinal-minimal verification reduces to piecewise-linear network verification \citep{hadad2026formal}. A natural empirical hope is that gradient-trained frontier models sit inside an easy average case where sparse autoencoders (SAEs) overtake simple linear probes and steering collateral shrinks toward zero.
+
+Small-scale studies cannot settle that question. A crossover in feature geometry or routing behavior could wait at hundreds of billions of parameters, far above the 0.8B--35B range accessible on a single accelerator. Evaluating frontier models only after seeing their metrics invites post-hoc curve fitting, where a researcher selects whichever trend or metric window appears to confirm expectations.
+
+This paper closes that loophole with a pre-registered, two-stage live test spanning 3.2 orders of magnitude in total text parameters. First, we measure six \QwenLadder{} checkpoints and seal \SealedTotal{} quantitative frontier forecasts (\ScoredTotal{} scored, 8 withheld) using RFC-3161 trusted timestamps. Second, we execute blind live evaluations on \DeepSeek{} (671B FP8) and \Ergo{} (1.1T MXFP4) using the identical \PromptTotal{}-prompt suite.
+
+Three findings emerge across all eight live models. First, linear probes stay ahead of or tied with $4\times$ TopK SAEs up to 1.1 trillion parameters, and flip to strictly lower control collateral on both frontier MoEs. Second, extrapolated near-zero steering collateral fails on \KlAbsOutside{} of \KlAbsTotal{} absolute KL forecasts across both frontier anchors. Third, across the three MoEs, 1\% router-nudge Jaccard did not decrease monotonically with parameter count: \DeepSeek{} (671B) retained higher nudge Jaccard overlap (\DsNudgeJac{}) than \QwenLadder{}-35B-A3B (\ThirtyFiveNudgeJac{}), whereas \Ergo{} (1.1T) dropped to \ErgoNudgeJac{}, recorded negative held-out finite-difference $R^2$ ($\ErgoRTwo{}$ vs.\ $\DsRTwo{}$), and spread $k_{90}$ recovery across $\ErgoKNinetyObs{}\%$ of layers (vs.\ $\DsKNinetyObs{}\%$).
+
+\section{How We Measured}
+
+To prevent post-hoc tuning, both missions execute the same frozen \PromptTotal{}-prompt benchmark and separate fitting from scoring with cryptographic hashes. We first describe the checkpoints and prompt suite, then define the four measurement families, and finally record the pre-registration protocol and serving-path differences.
+
+\paragraph{Canonical prompt suite.}
+The benchmark contains \PromptPairs{} clean/counterfactual task pairs ($96$ prompts) and \PromptControls{} unrelated control prompts, sealed at SHA-256 \texttt{\PromptShaShort}. Sixteen pairs each cover three structured templates: (A) single-digit addition followed by multiplication, (B) capital naming and city-to-country-to-capital retrieval across four recurring cities, and (C) two-variable swap binding with $\{0,16,48\}$ assignments. Every fourth pair is held out, yielding \PromptTrainPairs{} training pairs and \PromptTestPairs{} test pairs; control prompts never enter probe fitting, SAE training, edit directions, or rankings.
+
+\paragraph{Checkpoints and serving paths.}
+Mission 224 evaluates six text-only BF16 \QwenLadder{} language towers on one NVIDIA A100 80GB GPU: 0.8B ($0.75$B), 2B ($1.88$B), 4B ($4.21$B), 9B ($8.95$B), 27B ($26.90$B), and the MoE checkpoint 35B-A3B ($34.66$B total, $3.45$B active, 40 layers, 256 experts, top-8 routing). Mission 225 evaluates two frontier MoE checkpoints (256 routed experts, top-8 active) on $8\times$ NVIDIA H200 GPUs via vLLM tensor parallelism ($\mathrm{TP}=8$): \DeepSeek{} (671B total, 37B active, $d=7168$, $L=61$, 3 dense plus 58 MoE layers, native E4M3 FP8) \citep{deepseek2025v32} and \Ergo{} (1.1T total, 55B active, $d=8192$, $L=64$, 1 dense plus 63 MoE layers, native MXFP4). Every model passes four greedy arithmetic and capital canaries within 15 seconds before screening begins.
+
+\paragraph{Four measurement families.}
+At final-token residual states after $\mathrm{round}(0.75L)$ and $\mathrm{round}(0.90L)$, we fit centered multiclass ridge probes (13 labels, regularization $10^{-4}$ times mean Gram diagonal) and untied $4d$-wide TopK SAEs ($k=64$, 128 full-batch Adam steps at $10^{-3}$ on the 72 training rows), scoring held-out 13-class accuracy, target-pair flips, full-vocabulary control KL (nats), and control top-1 changes across $12\times 32 = 384$ transfers per arm. At $\mathrm{round}(0.85L)$, we measure the observability--controllability angle $\theta$ between the probe contrast and the margin gradient, Jacobian leakage (Frobenius norm of 32 matched-margin control gradients divided by the target gradient norm), and constrained one-sided editing (\OpSixF{}) at steps 1 and 4. For causal concentration, we rank layers by training-set activation patching recovery, replay simultaneous top-$k$ prefixes to record first-crossing fractions $k_{80}$ and $k_{90}$, and compare first-order zeroing predictions against actual top-10 layer ablations to compute the sign-flip rate. For all three MoEs, we compute specialist fraction ($\ge 60\%$ assignments from one task family over 96 task prompts), clean/counterfactual pair Jaccard, and router-nudge Jaccard under a 1\% $L_2$ isotropic perturbation.
+
+\paragraph{Exact VJP versus rank-32 finite differences.}
+Mission 224 computes exact reverse-mode vector--Jacobian products (VJPs) through the frozen suffix of each \QwenLadder{} model. Because native FP8 and MXFP4 vLLM kernels across $\mathrm{TP}=8$ do not expose backward passes, Mission 225 projects perturbations onto a rank-32 orthonormal basis spanning the edit directions and top training residual principal components, then estimates directional derivatives by central finite differences with step $\epsilon = 0.12 \times \mathrm{median}\,\|u_{\mathrm{obs}}\|$ ($\epsilon=\DsEps{}$ on \DeepSeek{}, $\epsilon=\ErgoEps{}$ on \Ergo{}). Before trusting any frontier gradient estimate, we apply a fail-closed out-of-sample check: evaluate the linear model against actual finite-difference responses on eight held-out residual offsets and require $R^2 \ge 0.95$. If a model fails that gate, $\theta$ and leakage remain withheld as unscored.
+
+\paragraph{Pre-registration and statistical fits.}
+Mission 224 fits profiled-offset power laws $y = c + a N_{\mathrm{tot}}^{\beta}$ across the six \QwenLadder{} checkpoints by minimizing original-unit squared error over $c=0$ and 33 log-spaced offsets, using both ordinary least squares (OLS) and orthogonal total least squares (TLS). Outward-rounded 160-bit MPFR arithmetic encloses parameters conditional on the fixed observations and offset, while 4,096 seeded paired bootstrap draws generate nominal 95\% prediction bands. For MoE routing metrics, a single sparse ladder point cannot fit an exponent, so Mission 224 seals an exchangeable-layer resampling null drawn from \QwenLadder{}-35B-A3B. All \SealedTotal{} frontier forecasts (\ScoredTotal{} scored) are sealed with a Sectigo RFC-3161 timestamp before Mission 225 starts collection; Appendix Table~\ref{tab:fits} lists every fitted exponent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_leakage_scaling.pdf}
+\caption{Pre-registered leakage law and blind frontier scorecard. (a) Mean Jacobian leakage across 32 unrelated controls falls monotonically across all six \QwenLadder{} BF16 checkpoints (blue circles), following $L(N) = \LeakC{} + \LeakA{} N^{-\LeakBetaAbs{}}$ (black curve; asymptote dotted). Sealed 95\% prediction bands at 671B and 1.1T (coral diamonds and vertical bars) remain unscored because both frontier models failed the $R^2 \ge 0.95$ linearization gate. (b) Breakdown of all \ScoredTotal{} scored frontier metrics: \ScoredInside{} land inside nominal 95\% bands and \ScoredOutside{} land outside, with collateral KL and routing nulls accounting for most misses. Source: \texttt{code/data/receipts.json}.}
+\label{fig:leakage}
+\end{figure}
+
+\section{What Extrapolation Predicted}
+
+Before examining any frontier weights, the six-scale \QwenLadder{} ladder establishes a clear tension: one geometric diagnostic scales smoothly, while decoding, steering, and patching metrics show wide uncertainty. Figure~\ref{fig:leakage}(a) displays the cleanest monotonic trend in the ladder. Mean Jacobian leakage drops at every single step, from \LeakZeroEight{} at 0.8B to \LeakThirtyFive{} at 35B-A3B. The profiled-offset OLS fit gives
+\begin{equation}
+L(N_{\mathrm{tot}}) = \LeakC{} + \LeakA{} N_{\mathrm{tot}}^{\LeakBeta{}},
+\end{equation}
+where $N_{\mathrm{tot}}$ denotes total text parameters in decimal billions, with a conditional 95\% bootstrap exponent interval of $[\LeakBetaLo{}, \LeakBetaHi{}]$ (\LeakBootValid{}/\LeakBootReq{} valid resamples). Sensitivity checks preserve the negative exponent across orthogonal TLS ($\beta_{\mathrm{TLS}}=\LeakBetaTls{}$), active parameters ($\beta_{\mathrm{act}}=\LeakBetaAct{}$), and hidden width ($\beta_{d}=\LeakBetaWid{}$). Extrapolated to 671B and 1.1T, the curve approaches its asymptote at $\LeakPredDS{}$ and $\LeakPredErgo{}$, respectively.
+
+Other ladder quantities refuse to narrow cleanly on six points. Linear and SAE decoding accuracies remain close across depth averages, leaving the linear-minus-SAE gap flat near $+4.2$ to $+10.4\,\mathrm{pp}$ (tied at 4B). Observability--controllability angles stay nearly orthogonal ($80.8^\circ$--$85.9^\circ$), yielding extrapolated frontier forecasts of $87.9^\circ$ and $88.5^\circ$. Critically, independent scalar fits invert the required ordering $k_{80} \le k_{90}$ for both subblocks and layers at both target scales (layer point forecasts: $14.95\%$ vs.\ $10.91\%$ on \DeepSeek{}, $13.01\%$ vs.\ $8.05\%$ on \Ergo{}), with bands spanning $[0,1]$. We preserve those predictions unaltered: subblocks are unscored because Mission 225 evaluates layer patching only, while layer fractions remain in the \ScoredTotal{}-metric scorecard for fidelity to the original scoring script but are unusable for joint circuit sizing.
+
+Tables~\ref{tab:overview} and \ref{tab:steering} summarize the full eight-checkpoint progression side by side. Note that during Mission 224's original 4B run, an exact zero-edit replay check failed; a timestamped replay amendment restored native per-layer keyword arguments and sequence-wide final RMSNorm, after which all six final checkpoints passed exact agreement ($1.000$). The three Sectigo timestamps lock the analysis plan (\TsrPlanTime{}), replay amendment (\TsrAmendTime{}), and \SealedTotal{}-forecast file (\TsrPredTime{}, SHA-256 \texttt{\PredShaShort}).
+
+\input{generated_tables_main.tex}
+
+\section{No SAE Crossover}
+
+The sharpest hypothesis tested at 1.1 trillion parameters is whether overcomplete sparse autoencoders overtake linear probes as model scale grows. Figure~\ref{fig:sae} shows they do not. Across all eight evaluated checkpoints spanning 0.75B to 1.1T parameters, linear ridge probes match or exceed $4\times$ TopK SAEs in held-out 13-class decoding accuracy averaged over the 75\% and 90\% depth sites.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_sae_vs_linear.pdf}
+\caption{Linear probes versus $4\times$ TopK SAEs ($k=64$) across 3.2 orders of magnitude in total text parameters. (a) Held-out 13-class decoding accuracy averaged across 75\% and 90\% depth: linear probes match (4B) or beat the SAE at every scale, including $\DsAccGapPp{}\,\mathrm{pp}$ on both \DeepSeek{} (671B) and \Ergo{} (1.1T). (b) Mean control KL divergence across 384 unrelated transfers per arm (log scale): while the SAE shows slightly lower KL on four of six \QwenLadder{} checkpoints, the linear direction produces strictly lower control KL and fewer control top-1 flips on both frontier MoEs. Source: \texttt{code/data/receipts.json}.}
+\label{fig:sae}
+\end{figure}
+
+On \DeepSeek{} (671B), linear probes reach \DsLinAcc{}\% average accuracy ($79.2\%$ at layer 46, $100.0\%$ at layer 55) compared with \DsSaeAcc{}\% for the $4\times$ TopK SAE ($70.8\%$ and $95.8\%$), a $\DsAccGapPp{}\,\mathrm{pp}$ lead. On \Ergo{} (1.1T), linear probes hit \ErgoLinAcc{}\% at both depths (layers 48 and 58) compared with \ErgoSaeAcc{}\% for the SAE ($91.7\%$ and $95.8\%$), again a $\ErgoAccGapPp{}\,\mathrm{pp}$ lead. Both accuracy gaps fall cleanly inside the pre-registered 95\% bands (Table~\ref{tab:scorecard}).
+
+Collateral impact reverses direction at the frontier. On four of six \QwenLadder{} checkpoints (2B, 4B, 9B, and 35B-A3B), the SAE edit produced slightly lower mean control KL than the matched-norm linear edit. On both frontier anchors, the linear edit produces lower control KL and fewer control top-1 flips alongside lower target-flip rates: on \DeepSeek{}, \DsLinKl{} vs.\ \DsSaeKl{} nats, \DsLinCtrlFlip{}\% vs.\ \DsSaeCtrlFlip{}\% control flips, and $25.0\%$ vs.\ $37.5\%$ target flips; on \Ergo{}, \ErgoLinKl{} vs.\ \ErgoSaeKl{} nats, \ErgoLinCtrlFlip{}\% vs.\ \ErgoSaeCtrlFlip{}\% control flips, and $95.8\%$ vs.\ $100.0\%$ target flips.
+
+Two caveats keep this conclusion calibrated. First, these SAEs are supervised-site $4\times$ TopK dictionaries trained on only 72 residual rows per checkpoint to match the linear probe's data budget, not billion-token $16\times$--$64\times$ foundation SAEs \citep{gao2024topk,lieberum2024gemmascope}. Second, \DeepSeek{} achieves only \DsCleanCount{}/48 (\DsCleanAcc{}\%) clean accuracy ($25/48$ both-correct; families A/B/C: $7/16$, $16/16$, $6/16$). All 19 clean errors occur in families A and C; eight family-B rows tokenize ``Madrid'' into two tokens, which limits full-string interpretation of first-token scoring without explaining the clean errors. Even on \DeepSeek{}'s native both-correct subset ($n=7$ test pairs), linear probes still lead at depth 75\% ($92.9\%$ vs.\ $85.7\%$) and tie at depth 90\% ($100.0\%$).
+
+\section{Where Scaling Breaks}
+
+Scoring the \ScoredTotal{} evaluated metrics (out of \SealedTotal{} sealed forecasts) against live $8\times$H200 observations produces \ScoredInside{} hits inside nominal 95\% bands (\DsInside{}/43 on \DeepSeek{}, \ErgoInside{}/43 on \Ergo{}) and \ScoredOutside{} misses (\DsOutside{}/43 and \ErgoOutside{}/43). Figure~\ref{fig:leakage}(b) separates the results by metric group. Hits concentrate in wide bands for decoding accuracies and layer fractions, whereas misses concentrate in collateral control drift, frontier steering efficacy, and routing nulls.
+
+The clearest extrapolation failure is steering collateral. Seventeen of \KlAbsTotal{} absolute collateral KL forecasts fell strictly above their near-zero bands, with \OpSixF{} 4-step control KL on \DeepSeek{} ($\DsOpFourKl{}$ inside $[0, 0.0780]$) the lone exception (only 1 of 36 combined KL and control-flip metrics landed inside a 95\% band). Both KL-gap forecasts also missed, falling below their bands. On \QwenLadder{}, mean linear control KL drifted down from $0.0251$ nats at 2B to $0.0012$ nats at 27B and $0.0029$ nats at 35B-A3B. On the frontier MoEs, collateral jumped by one to two orders of magnitude, reaching \DsLinKl{} nats on \DeepSeek{} and \ErgoLinKl{} nats on \Ergo{}.
+
+Wide intervals warrant caution before over-interpreting the \ScoredInside{} hits. Core-layer $k_{80}$ point forecasts lie close to the live data (\DsKEightyObs{}\% observed vs.\ \DsKEightyPred{}\% predicted on \DeepSeek{}; \ErgoKEightyObs{}\% vs.\ \ErgoKEightyPred{}\% on \Ergo{}). However, with only six ladder points, the bootstrap 95\% prediction bands for both $k_{80}$ and $k_{90}$ layer fractions span the entire unit interval $[0,1]$ (and their point forecasts invert $k_{80} > k_{90}$), so those hits reflect weak forecast sharpness rather than tight quantitative confirmation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_steering_collateral.pdf}
+\caption{Steering efficacy and control collateral across exact VJP (Mission 224) and rank-32 projected finite-difference (Mission 225) regimes. (a) Four-step \OpSixF{} reaches 100\% held-out target flips on every \QwenLadder{} model from 4B to 35B-A3B, then drops to \DsOpFourFlip{}\% (3/12) on both \DeepSeek{} and \Ergo{}. (b) Even under the degraded rank-32 finite-difference subspace, \OpSixF{} 4-step lowers control KL below unadjusted 85\% linear steering on both frontier MoEs (\DsOpFourKl{} vs.\ \DsLinEightyFiveKl{} nats on \DeepSeek{}; \ErgoOpFourKl{} vs.\ \ErgoLinEightyFiveKl{} nats on \Ergo{}). Source: \texttt{code/data/receipts.json}.}
+\label{fig:steering}
+\end{figure}
+
+Constrained editing shows a parallel tradeoff between target flip rate and control collateral (Figure~\ref{fig:steering}). Under exact reverse-mode VJPs, 4-step \OpSixF{} achieved 100\% target flips ($12/12$) on every \QwenLadder{} model from 4B through 35B-A3B. On both frontier MoEs, 4-step \OpSixF{} fell sharply to 25\% ($3/12$), missing its sealed $[0.954, 1.000]$ band on both checkpoints. Although \OpSixF{} produced lower control KL than unadjusted 85\% linear steering on both anchors (\DsOpFourKl{} vs.\ \DsLinEightyFiveKl{} nats on \DeepSeek{}; \ErgoOpFourKl{} vs.\ \ErgoLinEightyFiveKl{} nats on \Ergo{}), target flips were also lower ($3/12$ vs.\ $4/12$ on \DeepSeek{}; $3/12$ vs.\ $11/12$ on \Ergo{}), so lower KL alone does not establish superior steering precision at matched effectiveness.
+
+We do not attribute that drop from 100\% to 25\% to parameter count alone. Because vLLM $\mathrm{TP}=8$ kernels omit backward passes, Mission 225 restricted \OpSixF{} to a rank-32 forward finite-difference subspace at finite radius $\epsilon$. Discrete top-8 router switches and finite step radii can degrade a projected linear model, and both frontier anchors failed our pre-specified $R^2 \ge 0.95$ gate, withholding $\theta$ and leakage as unscored rather than reporting unvalidated numbers.
+
+\section{Router Stiffness Splits}
+
+If raw parameter count governed these MoE diagnostics monotonically, \DeepSeek{} (671B, $19\times$ larger than 35B-A3B) would fall between \QwenLadder{}-35B-A3B and \Ergo{} (1.1T, $1.6\times$ larger than \DeepSeek{}). Table~\ref{tab:moe} and Figure~\ref{fig:router} show a non-monotonic ordering in this three-MoE sample: \DeepSeek{} exceeds 35B-A3B in 1\% router-nudge Jaccard while \Ergo{} falls sharply below both. With only three heterogeneous architectures, two frontier finite-difference $R^2$ values, and no controlled routing intervention, these observations do not establish causality or out-of-sample predictive superiority over parameter count.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_router_stiffness.pdf}
+\caption{Router-nudge overlap, causal layer spread, and first-order reversals across all three sparse MoE checkpoints. (a) Mean Jaccard overlap of top-8 experts after a 1\% isotropic $L_2$ nudge to each router input: \DeepSeek{} (671B) exceeds \QwenLadder{}-35B-A3B, whereas \Ergo{} (1.1T) drops sharply to \ErgoNudgeJac{}. (b) Fraction of layers required for 80\% and 90\% activation-patching recovery: \Ergo{} reaches $k_{80}$ at \ErgoKEightyObs{}\% (11/64) but spreads $k_{90}$ across \ErgoKNinetyObs{}\% (44/64) of the network. (c) Top-10 ablation sign-flip rates with held-out rank-32 Jacobian $R^2$ annotated; \Ergo{} reaches \ErgoSignFlip{}\% reversals and negative $R^2 = \ErgoRTwo{}$. Source: \texttt{code/data/receipts.json}.}
+\label{fig:router}
+\end{figure}
+
+First, \DeepSeek{} retains a 1\% router-nudge Jaccard of \DsNudgeJac{} (control Jaccard $0.9887$), slightly \emph{above} the \QwenLadder{}-35B-A3B exchangeable-layer null of \ThirtyFiveNudgeJac{} (control Jaccard $0.9893$). In sharp contrast, \Ergo{} drops to \ErgoNudgeJac{} (control Jaccard $0.8649$), with a higher routing cliff rate (\ErgoCliffRate{} vs.\ \DsCliffRate{} on \DeepSeek{}). Specialist shares stay remarkably similar across both frontier models (\DsSpecFrac{}\% on \DeepSeek{}, $1{,}314/14{,}848$ slots; \ErgoSpecFrac{}\% on \Ergo{}, $1{,}392/16{,}128$ slots), indicating that sheer expert specialization does not explain the divergence.
+
+Second, that stiffness gap co-varies with every downstream linear-approximation diagnostic across the two frontier models. On \DeepSeek{}, the rank-32 finite-difference Jacobian retains positive held-out variance explained ($R^2 = \DsRTwo{}$, still below the $0.95$ gate), 90\% causal patching recovery finishes inside \DsKNinetyObs{}\% of layers ($13/61$), and first-order ablation predictions flip sign on \DsSignFlip{}\% of non-zero test trials. On \Ergo{}, held-out Jacobian prediction collapses below the mean baseline ($R^2 = \ErgoRTwo{}$), $k_{90}$ balloons to \ErgoKNinetyObs{}\% of layers ($44/64$) even though $k_{80}$ takes only \ErgoKEightyObs{}\% ($11/64$), and ablation sign reversals hit \ErgoSignFlip{}\%.
+
+Third, single-expert ablation exposes the opposite side of that comparison. Zeroing the qualifying specialist expert with the highest assignment count in each of the three task families (A, B, C; 32 task rows per expert, 96 total trials per model) produces zero top-1 flips on \Ergo{} (\ErgoAblTotalFlips{}/\ErgoAblTotalTrials{}: $0/32$ at layer 30/E182, $0/32$ at layer 34/E170, and $0/32$ at layer 2/E126). On \DeepSeek{}, single-expert ablation yields \DsAblTotalFlips{}/\DsAblTotalTrials{} flips ($1/32$ at layer 32/E97, $1/32$ at layer 32/E179, and $3/32$ at layer 42/E213). Across these two frontier models, lower router stiffness coincides with fewer observed single-expert flips and worse linear-fit quality.
+
+\section{Verification and Reproducibility}
+
+Every reported metric traces to SHA-256-sealed receipts generated from live weights. Tables~\ref{tab:overview} through \ref{tab:sample_scorecard} and all four vector figures compile exclusively from \texttt{code/data/receipts.json} (SHA-256 \texttt{\ReceiptsShaShort}) via \texttt{code/generate\_artifacts.py}; the standalone JSON bundles the Mission 225 native-subset probe accuracies and the Mission 224 replay-code digest, while full sensitivity-fit bootstrap intervals remain in the archived Mission 224 \texttt{cap.json} receipt. Running \texttt{make verify} twice produces byte-identical PDFs, PNGs, LaTeX macros, and JSON metadata.
+
+\paragraph{Cryptographic pre-registration.}
+Three Sectigo Public Time Stamping Signer R37 RFC-3161 receipts verify temporal ordering: the analysis plan (\TsrPlanTime{}), the 4B replay amendment (\TsrAmendTime{}), and the \SealedTotal{}-forecast file (\TsrPredTime{}, SHA-256 \texttt{\PredShaShort}). Live evaluation on \Ergo{} began at \texttt{2026-12-19T17:28:06Z} and on \DeepSeek{} at \texttt{2026-12-19T17:43:24Z}, more than four hours after sealing (the cloud GPU pod was created at \texttt{17:02:17Z}, 3~h 57~min 47~s after sealing). Both missions share the identical \PromptTotal{}-prompt file (SHA-256 \texttt{\PromptShaShort}), and all \FilesLiveFrontier{} live Mission 225 files and \FilesRemoteLadder{} remote Mission 224 files pass SHA-256 verification.
+
+\paragraph{Numerical and hardware audits.}
+Parameter enclosures in Mission 224 and all 12 per-target projected angle intervals on each frontier anchor use outward-rounded 160-bit MPFR arithmetic conditional on their input vectors; all 24 frontier angle intervals pass enclosure checks. Deterministic reversible integer transport checks (bit-exact rollback witnesses) derived from aggregate receipts confirm zero XOR drift and reject $1{,}024/1{,}024$ single-bit mutations on both missions. Mission 224 consumed $37.9$ minutes on one Hyperstack A100 80GB PCIe ($\$\CostLadderUsd{}$ estimated wall cost, zero surviving instances); Mission 225 executed in \TimeErgoSec{}~s (\BatchesErgo{} batches) for \Ergo{} and \TimeDsSec{}~s (\BatchesDs{} batches) for \DeepSeek{} on one cloud GPU $8\times$H200 pod ($\$\CostFrontierUsd{}$ net spend, empty post-teardown pod and volume listings).
+
+\section{Related Work}
+
+\paragraph{Neural scaling laws and frontier architectures.}
+Empirical power-law studies established predictable loss scaling with parameter count, dataset size, and compute \citep{kaplan2020scaling,hoffmann2022chinchilla}, motivating extrapolation-based forecasting before training expensive frontier runs. Recent open-weights families combine dense and sparse MoE designs with low-rank or sparse attention, including Qwen3 \citep{qwen2025qwen3}, DeepSeek-V3 \citep{deepseek2024v3}, and \DeepSeek{} \citep{deepseek2025v32}. Rather than fitting pretraining loss, our study applies pre-registered extrapolation to mechanistic interpretability diagnostics across both dense and MoE frontier checkpoints.
+
+\paragraph{Sparse autoencoders and simple baselines.}
+Sparse autoencoders decompose polysemantic activations into overcomplete dictionaries \citep{cunningham2023sae}, with TopK constraints and large-scale open suites enabling systematic scaling studies \citep{gao2024topk,lieberum2024gemmascope}. At the same time, representation engineering and activation addition demonstrated low-cost linear steering \citep{turner2023actadd,zou2023repe,panickssery2024caa}, and AxBench found that simple linear baselines outperform SAEs on Gemma-2 2B and 9B \citep{wu2025axbench}. Our measurements extend that linear-versus-SAE comparison by two orders of magnitude in total parameters up to 1.1T, while documenting the frontier reversal in collateral KL.
+
+\paragraph{Circuit discovery and complexity barriers.}
+Automated circuit discovery prunes computational graphs via activation patching \citep{conmy2023acdc}, yet formal analyses prove that finding minimal sufficient circuits is NP-hard and deciding existence of a bounded-size globally sufficient circuit is $\Sigma_2^p$-hard \citep{adolfi2025complexity}, while cardinal-minimal verification reduces to piecewise-linear network verification \citep{hadad2026formal}. Rather than proving new worst-case lower bounds, our data test whether real frontier MoEs escape these barriers in practice through sparse, stiff, easily linearized subnetworks. The contrast between \DeepSeek{} and \Ergo{} suggests that routing dynamics deserve as much empirical scrutiny as raw parameter count.
+
+\section{Conclusion and Discussion}
+
+Pre-registered testing from 0.8B to 1.1 trillion parameters rejects both simple extrapolations. Simple linear probes do not collapse beneath $4\times$ TopK SAEs at frontier scale; they match or beat the SAE at every scale (holding a $+6.25\,\mathrm{pp}$ decoding edge on both \DeepSeek{} and \Ergo{}) and inflict lower control collateral on both frontier anchors. Yet extrapolated optimism fails just as clearly: \KlAbsOutside{} of \KlAbsTotal{} absolute collateral KL forecasts exceeded their near-zero bands, both KL gaps fell below band, and 4-step \OpSixF{} target flips fell to 25\% under projected finite-difference access.
+
+The central empirical takeaway concerns routing geometry. Parameter count alone did not separate \DeepSeek{} (671B) from \QwenLadder{}-35B-A3B, whereas a 1\% router-nudge probe immediately distinguished \DeepSeek{} (\DsNudgeJac{} nudge Jaccard, $R^2=\DsRTwo{}$, $k_{90}=\DsKNinetyObs{}\%$) from \Ergo{} (\ErgoNudgeJac{}, $R^2=\ErgoRTwo{}$, $k_{90}=\ErgoKNinetyObs{}\%$), though both failed the pre-specified $R^2 \ge 0.95$ acceptance gate. Controlled routing ablations on matched architectures are needed before concluding whether stiffness causes these differences.
+
+Three concrete open questions follow. First, does an exact reverse-mode VJP implementation on native FP8 or MXFP4 weights recover 100\% \OpSixF{} flips at 1.1T, or does \Ergo{}'s low router stiffness create a genuine curvature barrier even under full-rank gradients? Second, do much wider unsupervised SAEs ($16\times$--$64\times$) trained on billions of tokens overturn the linear advantage documented here for site-matched $4\times$ TopK dictionaries? Third, if post-hoc linearization erodes on diffuse MoE routers, should frontier safety research shift priority from reverse-engineering arbitrary black-box weights toward architectures designed with stiff, auditable routing boundaries by construction?
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\section*{\Large Appendix}
+
+The appendix supplies the complete parameter tables behind our pre-registered forecasts and documents methodological details needed to audit Mission 224 and Mission 225 without re-running paid GPUs. Every numeric entry in Tables~\ref{tab:fits} and \ref{tab:sample_scorecard} derives from \texttt{code/data/receipts.json} (full sensitivity-fit bootstrap intervals reside in the archived Mission 224 \texttt{cap.json} receipt).
+
+\paragraph{Power-law fits and sensitivity checks.}
+Table~\ref{tab:fits} reports all 12 primary profiled-offset power-law fits $y = c + a x^{\beta}$ from Mission 224 alongside three sensitivity columns: orthogonal TLS on total text parameters, OLS on active parameters, and OLS on hidden width $d$. Only Jacobian leakage exhibits a tight, strictly negative bootstrap exponent interval excluding zero across all four specifications ($[\LeakBetaLo{}, \LeakBetaHi{}]$ on total OLS). All remaining metrics span zero or display wide uncertainty, explaining why six checkpoints cannot yield sharp joint circuit-size forecasts.
+
+\paragraph{Selected frontier scorecard entries.}
+Table~\ref{tab:sample_scorecard} pairs 15 headline metrics per frontier anchor against their sealed forecast points and nominal 95\% prediction bands (30 of the \SealedTotal{} sealed rows across both models; all 86 scored entries and 8 unscored holdouts reside verbatim in \texttt{code/data/receipts.json}). Notice the contrast between decoding accuracy gaps (inside bands), collateral KL (\KlAbsOutside{}/\KlAbsTotal{} absolute KL metrics outside band, with \DeepSeek{} \OpSixF{}4 KL inside, and both KL gaps below band), and $k_{80}/k_{90}$ layers (inside bands spanning $[0,1]$, with inverted point forecasts $k_{80}>k_{90}$).
+
+\paragraph{Single-expert ablation details and replay amendment.}
+Table~\ref{tab:moe} summarizes total single-expert ablation flips. On \DeepSeek{} (671B), the three ablated specialists are family A (layer 32, expert 97; $1/32$ flips, mean margin $\Delta=-0.418$), family B (layer 32, expert 179; $1/32$ flips, $\Delta=+0.188$), and family C (layer 42, expert 213; $3/32$ flips, $\Delta=+0.020$). On \Ergo{} (1.1T), the three ablated specialists are family A (layer 30, expert 182; $0/32$ flips, $\Delta=+0.061$), family B (layer 34, expert 170; $0/32$ flips, $\Delta=+0.844$), and family C (layer 2, expert 126; $0/32$ flips, $\Delta=+0.246$). In Mission 224, the pre-amendment 4B run failed exact zero-edit replay; after restoring native per-layer keyword arguments and sequence-wide final RMSNorm (\TsrAmendTime{}), all six checkpoints were re-executed under identical code (SHA-256 \texttt{\ReplayAnglesShaShort}) and achieved $1.000$ native-versus-replay top-1 agreement. The archived pre-fix 0.8B and 2B runs are excluded from all fits.
+
+\paragraph{Scope of projected angle intervals.}
+Although $\theta$ and leakage are withheld from the 86-metric scorecard under the $R^2 \ge 0.95$ gate, outward-rounded 160-bit MPFR intervals were computed for all 12 rank-32 projected gradients on each frontier model purely to confirm numerical hygiene (maximum interval width below $10^{-13}$ degrees). Because those intervals enclose only the finite-difference angle conditional on the projected vector, they do not overcome the failed held-out linearization check ($R^2=\DsRTwo{}$ on \DeepSeek{}, $R^2=\ErgoRTwo{}$ on \Ergo{}).
+
+\input{generated_tables_appendix.tex}
+
+\end{document}

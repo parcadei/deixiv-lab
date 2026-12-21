@@ -1,0 +1,336 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.60in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+\newcommand{\tblend}{\specialrule{0.08em}{0.2em}{0em}}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.55ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{0.95ex plus 0.25ex minus 0.1ex}{0.3ex plus 0.1ex}
+
+\setlength{\parskip}{0.20em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{1.2pt plus 0.4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}100\% Dark Matter Completeness}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.4em}\textbf{100\% Dark Matter Completeness:\\Exact Conservation Bounds on Unmapped Neural Computation}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Can we account for 100\% of the residual activation energy missed by sparse probes or dictionaries and certify when unmapped computation cannot flip the pairwise top-$2$ logit margin?
+\textbf{Methods.} We orthogonally decompose any residual vector $h$ along an orthonormal basis $U_k$ (projector $P_k = U_k U_k^\top$) and the kernel-projected top-$2$ logit-margin gradient $g_\perp = (I - P_k)g$ into mapped, active-dark, and null-dark components. We formalize this three-way Pythagorean conservation law, kernel-projected Cauchy--Schwarz pairwise-margin immunity, rational-scalar gauge invariance, and self-only unilateral \texttt{BlockDiag4} zero-leak containment in \LeanToolchain{} (\texttt{DarkMatterCompleteness.lean}). Our primary study tests the bounds across \ModelCount{} pretrained transformers (\LayerCount{} layers, up to \BasisCount{} basis families, disjoint calibration and evaluation prompts) and a four-fiber containment benchmark scaled $1\times$ to $1000\times$.
+\textbf{Results.} All \LeanThmCount{} Lean theorems (\LeanZeroAxiomCount{} axiom-free, \LeanStdAxiomCount{} standard-axiom) compile with \LeanSorryCount{} \texttt{sorry} and \LeanCustomAxiomCount{} custom axioms. Canonical $10$-decimal conservation and orthogonality errors are $0.0$; unrounded experiment-log maxima are $< 8\times 10^{-15}$ (conservation) and $\approx \RawOrthoErr$ (orthogonality). In the primary study, on exact linear readouts ($\tau = 0$), certification yields \LinCertFlips{} pairwise flips in \LinCertChecks{} checks ($0.000\%$) versus \LinUncertFlips{} flips in \LinUncertChecks{} uncertified checks ($100.000\%$). On nonlinear blocks, unbuffered linear checks flip $4$/$3{,}846$ times, whereas calibrated remainder buffers yield \NLCertFlips{} flips in \NLCertChecks{} checks ($0.000\%$) and $0$/$30$ five-step $\ker(P_k)$ PGD flips versus \NLUncertFlips{} flips in \NLUncertChecks{} uncertified checks (\NLUncertFlipPct). Prepending one calibration margin axis raises \texttt{gpt2} linear-head coverage at $\beta = 0.10$ from $0.000$ to \GptTwoCovAug{} with nearly identical energy capture ($99.758\%$ vs.\ $99.756\%$). Under \texttt{BlockDiag4}, reasoning perturbations up to $1000\times$ produce exact $\BDZeroMaxFS$ Fact/Safety drift versus \DenseMaxFS{} (dense) and \SoftMaskMaxFS{} (soft-mask).
+In a separate five-sample test on Qwen3-14B, null-dark energy averaged over $99\%$, yet only one pair qualified for a certificate at $\beta=0.02$. Its order held.
+\textbf{Scope.} Certification covers pairwise top-$2$ margin reversal ($z_{c_1} - z_{c_2}$), not multiclass argmax against third-ranked competitors. \texttt{Qwen3-Embedding-0.6B} uses calibration-selected retrieval prototypes, producing numerical near-containment ($\mathrm{artifact} = 0.9999999583$) despite \QwenUnmappedPct{} unmapped energy. Nonlinear buffers $\tau$ are empirically calibrated rather than global Hessian bounds. At full $\beta = 1.00$ norm attacks, causal \texttt{lm\_head} models certify $0.0\%$ at $k = 24$. Lean proofs govern exact integer vectors and abstract self-only operators rather than IEEE-754 weights.
+\end{abstract}
+
+\section{Why Unmapped Energy Matters}
+\label{sec:intro}
+
+Sparse dictionaries and linear probes explain only part of a transformer's residual stream, leaving the unexplained remainder (often called dark matter) unmonitored \citep{engels2025dark,muhamed2024decoding}. Safety claims built solely on captured features ignore whether that residual remainder can overturn the top-$2$ logit comparison. Moreover, measuring risk by the raw unprojected product $\|g\|_2 \|r_{\mathrm{dark}}\|_2$ conflates two unrelated quantities: margin-gradient components that already lie inside the mapped subspace and dark-residual directions that are orthogonal to the margin gradient.
+
+This paper replaces heuristic residual-norm warnings with an exact conservation framework. Orthogonally decomposing the unmapped residual along the kernel-projected top-$2$ margin gradient partitions 100\% of activation energy into three mutually orthogonal pieces: mapped features, decision-active dark matter, and decision-null dark matter. Because every dark vector lies in the kernel of the probe projector, only the kernel-projected margin gradient can interact with it, tightening Cauchy--Schwarz pairwise-margin certification without collecting extra dictionary features.
+
+Three concrete findings anchor our contribution:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Machine-Checked Conservation and Quotient Laws (\S\ref{sec:formal}):} \LeanThmCount{} \LeanToolchain{} theorems (\LeanZeroAxiomCount{} axiom-free, \LeanCustomAxiomCount{} custom axioms, \LeanSorryCount{} \texttt{sorry}) prove exact three-way Pythagoras, kernel-projected Cauchy--Schwarz pairwise immunity, rational-scalar gauge invariance, unbounded naive-norm overestimation, and arbitrary-depth self-only \texttt{BlockDiag4} zero-leak containment.
+  \item \textbf{Exact Separation on Pretrained Models (\S\ref{sec:empirical}):} Across \TotalEvalChecks{} evaluations on \ModelCount{} models, certified pairwise top-$2$ checks flip $0$ times on both exact linear heads (\LinCertChecks{} checks) and calibrated nonlinear blocks (\NLCertChecks{} checks; $0$/$30$ certified PGD checks), while uncertified checks flip $100.000\%$ and \NLUncertFlipPct{} of the time (and unbuffered linear checks on nonlinear blocks flip $4$/$3{,}846$ times). A single calibration margin axis lifts \texttt{gpt2} linear-head coverage at $\beta = 0.10$ from $0.000$ to \GptTwoCovAug{} with nearly identical energy capture ($99.758\%$ vs.\ $99.756\%$).
+  \item \textbf{Scope and Containment (\S\ref{sec:containment}--\S\ref{sec:boundaries}):} We document calibration-span near-containment in \texttt{Qwen3-0.6B}, empirical nonlinear buffers, pairwise-versus-multiclass scope, and zero coverage at full $\beta = 1.00$ norm attacks on causal \texttt{lm\_head} models. Pairing conservation with unilateral \texttt{BlockDiag4} routing yields exact $\BDZeroMaxFS$ Fact/Safety drift under $1000\times$ Reasoning shocks.
+\end{enumerate}
+
+\section{Three-Way Conservation and Bounds}
+\label{sec:theory}
+
+The geometry rests on one elementary observation. Once a probe basis defines an orthogonal projector, every residual activation decomposes cleanly into a mapped part and an orthogonal dark remainder, and the pairwise top-$2$ logit margin sees only the piece of that remainder aligned with the kernel-projected gradient. We state the exact decomposition, the tightened pairwise certificate, and two basis-invariance quantities before turning to formal proofs.
+
+\subsection{Orthogonal Three-Way Split}
+
+Let $h \in \mathbb{R}^d$ be a residual activation at any layer with $\|h\|_2 > 0$, let $U_k \in \mathbb{R}^{d \times r}$ have orthonormal columns ($U_k^\top U_k = I_r$, $r \le k$), and define the orthogonal projector $P_k = U_k U_k^\top$. Let $g \in \mathbb{R}^d$ denote the gradient of the pairwise top-$2$ logit margin $m = z_{c_1} - z_{c_2} > 0$ with respect to $h$. Projecting $g$ into the dark-matter kernel $\ker(P_k)$ gives $g_\perp = (I - P_k)g$. We then split $r_{\mathrm{dark}} = (I - P_k)h$ along $g_\perp$ and its orthogonal complement inside $\ker(P_k)$:
+\begin{equation}
+\label{eq:three_way}
+h = h_{\mathrm{map}} + r_{\mathrm{active}} + r_{\mathrm{null}}, \qquad
+h_{\mathrm{map}} = P_k h, \quad
+r_{\mathrm{active}} = \frac{\langle g_\perp, r_{\mathrm{dark}}\rangle}{\|g_\perp\|_2^2}\,g_\perp, \quad
+r_{\mathrm{null}} = r_{\mathrm{dark}} - r_{\mathrm{active}},
+\end{equation}
+setting $r_{\mathrm{active}} = 0$ when $\|g_\perp\|_2 = 0$. The three terms are pairwise orthogonal by construction, yielding exact 100\% energy conservation:
+\begin{equation}
+\label{eq:pythagoras}
+\|h\|_2^2 = \|h_{\mathrm{map}}\|_2^2 + \|r_{\mathrm{active}}\|_2^2 + \|r_{\mathrm{null}}\|_2^2.
+\end{equation}
+For $\|h\|_2 > 0$, we write $E_{\mathrm{map}}$, $E_{\mathrm{active}}$, and $E_{\mathrm{null}}$ for the three squared norms divided by $\|h\|_2^2$. Expanding the dictionary with a new orthogonal direction shifts non-negative energy from the dark remainder into $h_{\mathrm{map}}$, so unmapped energy is non-increasing under refinement.
+
+\subsection{Kernel-Projected Immunity}
+
+Every dark residual $r \in \ker(P_k)$ satisfies $\langle P_k g, r\rangle = 0$, which leaves the exact pullback identity $\langle g, r\rangle = \langle g_\perp, r\rangle$. Applying Cauchy--Schwarz to $g_\perp$ rather than $g$ produces a tighter worst-case linear margin bound (strictly tighter whenever $P_k g \neq 0$ and $\rho > 0$):
+\begin{equation}
+\label{eq:cert_bound}
+\|r\|_2 \le \rho \quad\text{and}\quad \|g_\perp\|_2\,\rho < m - \tau
+\quad\Longrightarrow\quad
+m + \langle g, r\rangle - \mathrm{err} > 0,
+\end{equation}
+for any readout nonlinearity error satisfying $0 \le \mathrm{err} \le \tau < m$. On an exact post-final-norm linear head, the remainder vanishes ($\tau = 0$, $\mathrm{err} = 0$), so Equation~\eqref{eq:cert_bound} is theorem-exact for pairwise top-$2$ margin preservation ($z_{c_1} - z_{c_2} > 0$; certifying full multiclass argmax additionally requires bounding every third-ranked competitor $c_3$). Because $P_k g$ is orthogonal to $g_\perp$, $\|g_\perp\|_2 \le \|g\|_2$ holds unconditionally, and the naive product $\|g\|_2 \|r_{\mathrm{dark}}\|_2$ double-counts margin-gradient components inside $\operatorname{span}(U_k)$.
+
+\subsection{Gauge Invariance and Artifacts}
+
+Two scalar diagnostics separate genuine decision risk from probe-basis artifacts. First, rescaling residual coordinates by $c > 0$ ($h \mapsto c h$, $g \mapsto c^{-1} g$) preserves the pairing $\langle c^{-1} g, c r\rangle = \langle g, r\rangle$ identically while deforming the raw norm $\|r\|$ by $c$. Raw dark-matter norm is therefore a gauge-dependent coordinate artifact, whereas the margin pairing is invariant. Second, whenever $\|g\|_2 > 0$, we measure the fraction of naive norm risk removed by kernel projection as the probe-basis artifact fraction:
+\begin{equation}
+\label{eq:artifact_frac}
+\mathrm{artifact}(P_k, g) = 1 - \frac{\|g_\perp\|_2}{\|g\|_2}.
+\end{equation}
+When $\mathrm{artifact} = 1$, the probe subspace spans $g$ completely ($g_\perp = 0$): even a large unmapped residual produces zero linearized pairwise shift. Conversely, when $\mathrm{artifact} \approx 0$, the naive and kernel-projected bounds nearly coincide. Whenever $\|g\|_2 \|r_{\mathrm{dark}}\|_2 > 0$, we also report nullspace suppression, $|\langle g, r_{\mathrm{dark}}\rangle| / (\|g\|_2 \|r_{\mathrm{dark}}\|_2)$, and the median naive overestimate ratio of $\|g\|_2 \|r_{\mathrm{dark}}\|_2$ to $\max(|\langle g, r_{\mathrm{dark}}\rangle|, 10^{-6})$.
+
+\section{Formal Lean 4.37.1 Proofs}
+\label{sec:formal}
+
+To make every algebraic step machine-checkable before evaluating live transformer weights, we formalize the mathematical core in \LeanToolchain{} (\texttt{DarkMatterCompleteness.lean}) using core \texttt{Init} only. Vectors are encoded as arbitrary-length \texttt{List Int} values with matching lengths, and projections use cleared denominators so no division occurs anywhere in the proof script.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrl>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+Module & Thms & Axioms & Representative Formal Statements \\
+\midrule
+Part 1: Vector algebra & 18 & 1 free / 17 std & \texttt{vadd\us vsub\us cancel}, \texttt{vnormSq\us vadd}, \texttt{vnormSq\us eq\us zero\us vdot} \\
+Part 2: Conservation & 5 & 0 free / 5 std & \texttt{pythagorean\us energy\us conservation}, \texttt{ortho\us proj\us pythagorean}, \texttt{dict\us refinement\us dark\us energy\us nonincreasing} \\
+Part 3: Immunity & 8 & 0 free / 8 std & \texttt{cs\us gram\us identity}, \texttt{cauchy\us schwarz\us sq}, \texttt{dark\us matter\us cannot\us flip\us with\us remainder}, \texttt{kernel\us projected\us dark\us matter\us immunity} \\
+Part 4: Quotient laws & 8 & 0 free / 8 std & \texttt{three\us way\us pythagorean\us conservation}, \texttt{pullback\us gauge\us invariant}, \texttt{kernel\us refines\us zero\us dark\us risk}, \texttt{naive\us norm\us unbounded\us overestimate} \\
+Part 5: \texttt{BlockDiag4} & 5 & 5 free / 0 std & \texttt{blockdiag4\us dark\us matter\us zero\us leak}, \texttt{blockdiag4\us fact\us safety\us margin\us invariant}, \texttt{blockdiag4\us multilayer\us zero\us leak} \\
+Part 6: Witnesses & 5 & 5 free / 0 std & \texttt{witness\us certified\us immunity}, \texttt{witness\us tight\us saturation\us flip}, \texttt{witness\us nullspace\us safe\us despite\us large\us norm}, \texttt{witness\us blockdiag4\us zero\us leak} \\
+\midrule
+Total & \LeanThmCount{} & \LeanZeroAxiomCount{} free / \LeanStdAxiomCount{} std & \LeanSorryCount{} \texttt{sorry}, \LeanCustomAxiomCount{} custom axioms, \LeanAntiVacDecls{} anti-vacuity checks ($0$ findings) \\
+\tblend
+\end{tabular}
+\caption{Summary of the \LeanThmCount{} public theorems in \texttt{DarkMatterCompleteness.lean} (\LeanToolchain{}, core \texttt{Init} only, \texttt{warningAsError = true}, source SHA-256 \texttt{\LeanShaShort\ldots}). ``Free'' denotes zero-axiom proofs ($\emptyset$); ``std'' denotes standard Lean axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The static anti-vacuity check count is reported from the experiment README.}
+\label{tab:lean}
+\end{table}
+
+Table~\ref{tab:lean} summarizes all \LeanThmCount{} public theorems. Three structural properties stand out. First, \texttt{cs\us gram\us identity} equates the squared norm of the Gram residual vector to $\|g\|_2^2$ times the squared Cauchy--Schwarz gap ($\|g\|_2^2 \|r\|_2^2 - \langle g, r\rangle^2$), giving a self-contained arbitrary-dimension proof of \texttt{cauchy\us schwarz\us sq} without real-analysis imports. Second, \texttt{pullback\us gauge\us invariant} formalizes rational scalar cancellation ($c^{-1} \langle g, r\rangle c = \langle g, r\rangle$) alongside integer-vector scaling, and \texttt{naive\us norm\us unbounded\us overestimate} proves constructively that for any positive margin $m$ and threshold $M$, there exist orthogonal vectors $g, r$ with zero shift yet $\|g\|_2^2 \|r\|_2^2 > M^2$. Third, every \texttt{BlockDiag4} theorem in Part~5 and every concrete witness in Part~6 depends on zero axioms.
+
+The five constructive witnesses anchor the exact boundary cases. Specifically, \texttt{witness\us tight\us saturation\us flip} verifies that with $g = [3, 4]$ and adversary $r = [-3, -4]$, margin $m = 24$ flips to $-1$ while $m = 25$ sits exactly on zero. Likewise, \texttt{witness\us kernel\us projected\us bound\us tighter} exhibits a split $g = [3,0] + [0,4]$ and radius $\rho = 2$ where the naive bound fails ($100 > 81$) while the kernel-projected bound certifies ($64 < 81$). A separate static anti-vacuity checker inspected \LeanAntiVacDecls{} declarations with $0$ findings.
+
+\section{Live Four-Model Evaluation}
+\label{sec:empirical}
+
+We test our conservation equations and pairwise margin bounds on four pretrained transformer models spanning pre-LayerNorm GPT-2, pre-RMSNorm GQA Llama, and causal-attention embedding architectures: \texttt{distilgpt2} ($6$ layers, $d = 768$, $81.9$M parameters; distilled using the recipe of \citet{sanh2019distilbert}), \texttt{gpt2} ($12$ layers, $d = 768$, $124.4$M parameters), \texttt{SmolLM2-360M} ($32$ layers, $d = 960$, $361.8$M parameters) \citep{benallal2025smollm2}, and \texttt{Qwen3-Embedding-0.6B} ($28$ layers, $d = 1024$, $595.8$M params) \citep{zhang2025qwen3embed}. Calibration and evaluation splits use $N_{\mathrm{calib}} = N_{\mathrm{eval}} = 24$ disjoint prompts each, with zero shared prompts and zero shared token sequences across all four models.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.91\textwidth]{figures/fig1.pdf}
+\caption{Three-way energy decomposition and monotone bound tightening on post-final-norm linear heads from \texttt{code/data/v3\_1\_dark\_matter\_receipt.json}. (a) At rank $k = 24$, \texttt{calib\_svd}, \texttt{neuron\_topk}, and \texttt{random\_ortho} sum to 100\% across mapped, active-dark, and null-dark components (canonical $10$-decimal 3-way error $0.0$; unrounded log max $< 8\times 10^{-15}$). On \texttt{Qwen3-0.6B*}, \texttt{calib\_svd} leaves \QwenUnmappedPct{} of residual energy unmapped while nearly spanning the calibration-selected prototype readout normal ($\mathrm{artifact} = 0.9999999583$). (b) Normalized median projected bound $\|g_\perp\|_2 \|r_{\mathrm{dark}}\|_2$ relative to $k = 0$ decreases monotonically on all \ModelCount{} models (Spearman $\rho = -1.0$ across all \LayerCount{}/\LayerCount{} sampled layers).}
+\label{fig:decomp}
+\end{figure}
+
+At every model, we sample three layers: the exact post-final-norm linear head (\texttt{layer\_idx = -1}), the middle block ($L/2$), and the final transformer block ($L-1$). On tail layers ($-1$ and $L-1$), we evaluate five orthonormal basis families across ranks $k \in \{0, 4, 8, 12, 16, 24\}$ and perturbation ratios $\beta \in \{0.01, 0.02, 0.05, 0.10, 0.25, 1.00\}$ where $\rho = \beta \|r_{\mathrm{dark}}\|_2$: calibration SVD (\texttt{calib\_svd}), greedy normalized orthogonal matching pursuit (\texttt{sparse\_omp}), top-$k$ coordinate neurons (\texttt{neuron\_topk}), seeded random orthonormal frames (\texttt{random\_ortho}), and \texttt{margin\_augmented\_svd} (which prepends the single calibration mean margin gradient before the top $k - 1$ SVD directions). On middle blocks ($L/2$), we evaluate the reduced grid of two families (\texttt{calib\_svd} and \texttt{margin\_augmented\_svd}), ranks $k \in \{0, 8, 16\}$, and radii $\beta \in \{0.02, 0.10, 1.00\}$.
+
+\subsection{Conservation and Monotonicity}
+
+Numerical checks execute in \texttt{float64}. Across all \ModelCount{} models, \LayerCount{} layers, and basis grids, canonical $10$-decimal two-way, three-way, orthogonality, kernel pullback, and gauge pairing errors all round to $0.0$; the unrounded experiment stdout log reports maxima of $7.011\times 10^{-15}$ (two-way and three-way conservation), $3.633\times 10^{-15}$ (orthogonality), $1.405\times 10^{-15}$ (kernel pullback), and $1.754\times 10^{-14}$ (gauge pairing under $c \in \{0.1, 10, 100\}$). On exact linear heads, autograd margin gradients match closed-form weight differences $W_{c_1} - W_{c_2}$ to $\RawHeadParity$ (sealed in the receipt).
+
+Figure~\ref{fig:decomp} illustrates both the 100\% energy accounting and the universal rank monotonicity. On \texttt{distilgpt2} and \texttt{gpt2}, $k = 24$ \texttt{calib\_svd} captures $99.58\%$ and $99.76\%$ of residual energy while reducing the median projected bound from $414.6$ and $513.9$ down to $25.5$ and $22.2$. On \texttt{SmolLM2-360M}, energy capture reaches $87.35\%$ with bound reduction from $172.6$ to $55.6$. Across all \LayerCount{}/\LayerCount{} sampled layers, Spearman rank correlation between $E_{\mathrm{map}}$ and the mean projected bound is exactly $\rho = -1.0$.
+
+\subsection{Linear-Head Certification}
+
+Table~\ref{tab:linear_head} reports post-final-norm linear-head results at $k = 24$, where Equation~\eqref{eq:cert_bound} carries zero remainder ($\tau = 0$). Three clear patterns emerge. First, \texttt{random\_ortho} captures only $2.0$--$3.6\%$ of residual energy and certifies $0.0\%$ on every causal \texttt{lm\_head} model at the displayed radii $\beta \in \{0.02, 0.10\}$ (at $\beta = 0.01$, \texttt{SmolLM2-360M} certifies $1/24 = 0.042$). Second, \texttt{calib\_svd} and \texttt{neuron\_topk} capture $86.0$--$99.8\%$ of energy on the causal models yet remove only $0.1$--$1.1\%$ of naive norm risk ($\mathrm{artifact} \le 0.0114$), leaving $\beta = 0.10$ coverage at $0.000$. Third, adding one calibration mean margin direction in \texttt{margin\_augmented\_svd} keeps energy capture within $0.003$ percentage points on GPT-2 models (\texttt{gpt2}: $0.99758 \to 0.99756$; \texttt{distilgpt2}: $0.99579 \to 0.99576$; \texttt{SmolLM2-360M}: $0.87355 \to 0.87263$) while lifting $\mathrm{artifact}$ from \GptTwoArtBase{} to \GptTwoArtAug{} ($0.0087$ to $0.3874$ on \texttt{distilgpt2}), boosting $\beta = 0.10$ certified coverage from $0.000$ to \GptTwoCovAug{} on \texttt{gpt2} and $0.083$ on \texttt{distilgpt2}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Model (\texttt{readout}) & Basis ($k = 24$) & $\bar{E}_{\mathrm{map}}$ & $\bar{E}_{\mathrm{active}}$ & $\overline{\mathrm{art.}}$ & Overest. & $\beta=0.02$ & $\beta=0.10$ & $\beta=0.10$ Flips \\
+ & & & & & (med.) & N / P Cov. & N / P Cov. & Cert / Uncert \\
+\midrule
+\texttt{distilgpt2} (\texttt{lm\_head}) & \texttt{calib\_svd} & 0.9958 & 0.00002 & 0.0087 & $65.7\times$ & 0.542 / 0.542 & 0.000 / 0.000 & 0 / 24/24 \\
+\texttt{distilgpt2} (\texttt{lm\_head}) & \texttt{neuron\_topk} & 0.9948 & 0.00001 & 0.0033 & $31.3\times$ & 0.458 / 0.458 & 0.000 / 0.000 & 0 / 24/24 \\
+\texttt{distilgpt2} (\texttt{lm\_head}) & \texttt{random\_ortho} & 0.0318 & 0.00003 & 0.0140 & $913.6\times$ & 0.000 / 0.000 & 0.000 / 0.000 & 0 / 24/24 \\
+\texttt{distilgpt2} (\texttt{lm\_head}) & \texttt{margin\_aug} & 0.9958 & 0.00002 & 0.3874 & $84.2\times$ & 0.542 / 0.625 & 0.000 / 0.083 & 0 / 22/22 \\
+\midrule
+\texttt{gpt2} (\texttt{lm\_head}) & \texttt{calib\_svd} & 0.9976 & 0.00001 & 0.0114 & $45.5\times$ & 0.500 / 0.542 & 0.000 / 0.000 & 0 / 24/24 \\
+\texttt{gpt2} (\texttt{lm\_head}) & \texttt{neuron\_topk} & 0.9971 & 0.00000 & 0.0008 & $58.0\times$ & 0.417 / 0.417 & 0.000 / 0.000 & 0 / 24/24 \\
+\texttt{gpt2} (\texttt{lm\_head}) & \texttt{random\_ortho} & 0.0304 & 0.00002 & 0.0134 & $303.4\times$ & 0.000 / 0.000 & 0.000 / 0.000 & 0 / 24/24 \\
+\texttt{gpt2} (\texttt{lm\_head}) & \texttt{margin\_aug} & 0.9976 & 0.00001 & 0.3372 & $54.9\times$ & 0.500 / 0.583 & 0.000 / 0.208 & 0 / 19/19 \\
+\midrule
+\texttt{SmolLM2-360M} (\texttt{lm\_head}) & \texttt{calib\_svd} & 0.8735 & 0.00002 & 0.0024 & $106.4\times$ & 0.125 / 0.125 & 0.000 / 0.000 & 0 / 24/24 \\
+\texttt{SmolLM2-360M} (\texttt{lm\_head}) & \texttt{neuron\_topk} & 0.8598 & 0.00026 & 0.0098 & $26.3\times$ & 0.125 / 0.125 & 0.000 / 0.000 & 0 / 24/24 \\
+\texttt{SmolLM2-360M} (\texttt{lm\_head}) & \texttt{random\_ortho} & 0.0356 & 0.00006 & 0.0133 & $130.1\times$ & 0.000 / 0.000 & 0.000 / 0.000 & 0 / 24/24 \\
+\texttt{SmolLM2-360M} (\texttt{lm\_head}) & \texttt{margin\_aug} & 0.8726 & 0.00008 & 0.1285 & $88.9\times$ & 0.125 / 0.167 & 0.000 / 0.000 & 0 / 24/24 \\
+\midrule
+\texttt{Qwen3-0.6B*} (\texttt{calib\_proto}) & \texttt{calib\_svd} & 0.4085 & 0.00113 & 1.0000 & $7.4\times 10^7$ & 0.667 / 1.000 & 0.125 / 1.000 & 0 / 0/0 \\
+\texttt{Qwen3-0.6B*} (\texttt{calib\_proto}) & \texttt{neuron\_topk} & 0.1032 & 0.00343 & 0.0184 & $40.1\times$ & 0.583 / 0.625 & 0.125 / 0.125 & 0 / 21/21 \\
+\texttt{Qwen3-0.6B*} (\texttt{calib\_proto}) & \texttt{random\_ortho} & 0.0203 & 0.00345 & 0.0113 & $39.2\times$ & 0.583 / 0.583 & 0.125 / 0.125 & 0 / 21/21 \\
+\tblend
+\end{tabular}
+\caption{Post-final-norm exact linear-head results at $k = 24$ ($N_{\mathrm{eval}} = 24$, $\tau = 0$, from \texttt{code/data/v3\_1\_dark\_matter\_receipt.json}). Columns $\bar{E}_{\mathrm{map}}$, $\bar{E}_{\mathrm{active}}$, and $\overline{\mathrm{art.}}$ report means; N / P Cov.\ denote naive ($\|g\|_2 \rho < m$) and kernel-projected ($\|g_\perp\|_2 \rho < m$) certified coverage; Cert / Uncert list certified flips and uncertified flip counts at $\beta = 0.10$. Across all \LinTotalChecks{} linear-head checks, certified pairwise flips are \LinCertFlips{}/\LinCertChecks{} ($0.000\%$) and uncertified flips are \LinUncertFlips{}/\LinUncertChecks{} ($100.000\%$). \texttt{Qwen3-0.6B*} selects 8 retrieval prototypes from calibration embeddings, so \texttt{calib\_svd} nearly spans the readout normal at $k = 24$ ($\mathrm{artifact} = 0.9999999583$) despite \QwenUnmappedPct{} unmapped energy.}
+\label{tab:linear_head}
+\end{table}
+
+Across all \LinTotalChecks{} linear-head checks spanning every model, rank, basis, and radius, Equation~\eqref{eq:cert_bound} separates safe from vulnerable pairwise top-$2$ margins with zero errors: \LinCertFlips{} flips out of \LinCertChecks{} certified checks ($0.000\%$) versus \LinUncertFlips{} flips out of \LinUncertChecks{} uncertified checks ($100.000\%$). Median naive norm overestimate ratios span $26.3\times$--$913.6\times$ on the displayed $k = 24$ causal rows ($24.45\times$--$913.61\times$ across all $k > 0$ causal linear-head configs, and $7.4\times 10^7$ on \texttt{Qwen3-0.6B*} where the residual lies nearly orthogonal to the readout normal).
+
+\subsection{Nonlinear Transformer Blocks}
+
+Inside real transformer blocks, LayerNorm/RMSNorm, attention, and MLPs introduce curvature beyond the local linear gradient $g$. On disjoint calibration prompts, we probe at finite radius $\rho_{\mathrm{probe}} = \max(\|r_{\mathrm{dark}}\|_2,\, 10^{-3},\, 0.02\,\overline{\|h_{\mathrm{calib}}\|}_2)$, fit the dimensionless factor $\kappa$, and apply the buffer
+\begin{equation}
+\label{eq:tau_buffer}
+\kappa = \max_{\mathrm{cal}} \frac{\max(0, m + \langle g, r\rangle - m_{\mathrm{pert}})\,\|h\|_2}{\|g\|_2\,\rho_{\mathrm{probe}}^2},
+\qquad
+\tau = 2.5\,\kappa\,\frac{\|g\|_2\,\rho^2}{\|h\|_2} + 10^{-4}\,\|g_\perp\|_2\,\rho + 10^{-5}.
+\end{equation}
+Across all $144$ nonlinear layer configurations, the maximum observed curvature factor is $\kappa_{\max} = \MaxCalCurv{}$. We also execute five-step projected gradient descent (PGD) attacks constrained strictly inside $\ker(P_k)$ \citep{madry2018towards} on every final nonlinear block ($L - 1$) at $\beta \in \{0.25, 1.00\}$, covering $5{,}760$ total checks ($30$ remainder-certified and $5{,}730$ uncertified).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.91\textwidth]{figures/fig2.pdf}
+\caption{Kernel-projected coverage lift and global soundness separation from \texttt{code/data/v3\_1\_dark\_matter\_receipt.json}. (a) At $\beta = 0.10$ and $k = 24$, projecting into $\ker(P_k)$ and adding a single calibration margin axis lift certified coverage across both linear heads and nonlinear blocks (\texttt{gpt2} \texttt{block\_11}: $0.000 \to \GptTwoBElevenAug$; \texttt{distilgpt2} \texttt{block\_5}: $0.000 \to \DistilBFiveAug$; \texttt{Qwen3*} \texttt{block\_27}: $\QwenBTwentySevenNaive \to \QwenBTwentySevenProj$ under \texttt{calib\_svd}). (b) Across all \TotalEvalChecks{} evaluations on \ModelCount{} models, certified pairwise checks flip $0$ times (including $0$/$30$ certified five-step $\ker(P_k)$ PGD checks) while uncertified checks flip $100.0\%$ (linear) and $99.6\%$ (nonlinear). Unbuffered linear checks on nonlinear blocks flip $4$/$3{,}846$ times (omitted from bars; see text).}
+\label{fig:coverage_soundness}
+\end{figure}
+
+Figure~\ref{fig:coverage_soundness} shows the resulting lift and empirical soundness. As an informative negative control, applying the unbuffered projected linear condition ($\tau = 0$) inside nonlinear blocks produces $4$ pairwise flips among $3{,}846$ certified checks. Adding the calibrated buffer removes those observed failures: at $k = 24$ and $\beta = 0.10$, \texttt{margin\_augmented\_svd} lifts nonlinear-remainder-certified coverage from $0.000$ to \DistilBFiveAug{} on \texttt{distilgpt2} \texttt{block\_5} ($\mathrm{artifact}: 0.0143 \to 0.4085$, $\kappa = 0.01473$) and from $0.000$ to \GptTwoBElevenAug{} on \texttt{gpt2} \texttt{block\_11} ($\mathrm{artifact}: 0.0212 \to 0.3721$, $\kappa = 0.00986$). On \texttt{Qwen3-0.6B*} \texttt{block\_27}, \texttt{calib\_svd} lifts coverage from \QwenBTwentySevenNaive{} (naive) to \QwenBTwentySevenProj{} (projected, $\kappa = 0.22068$). On intermediate layers, \texttt{SmolLM2-360M} \texttt{block\_16} ($k = 16$, $\beta = 0.02$) certifies $0.708$ under both \texttt{calib\_svd} ($\kappa = 2.02213$) and \texttt{margin\_augmented\_svd} ($\kappa = 2.10427$), and \texttt{block\_31} ($k = 24$, $\beta = 0.02$) retains $0.167$. Across all \NLTotalChecks{} nonlinear checks, remainder-certified checks record \NLCertFlips{} flips in \NLCertChecks{} checks ($0.000\%$) and $0$/$30$ certified PGD flips, while uncertified checks suffer \NLUncertFlips{} flips in \NLUncertChecks{} checks (\NLUncertFlipPct{}, plus $5{,}724$/$5{,}730$ uncertified PGD flips).
+
+\subsection{Artifact and Subspace Controls}
+
+Two diagnostic controls clarify how basis choice shapes certification with nearly unchanged energy capture. Figure~\ref{fig:artifacts}(a) tracks $\mathrm{artifact}(P_k, g)$ on the \texttt{gpt2} linear head across all five basis families. Prepending one calibration mean margin direction lifts the artifact fraction from $0.000$ (at $k = 0$) to $32.8\%$ at $k = 4$ and $33.7\%$ at $k = 24$, whereas \texttt{calib\_svd}, \texttt{sparse\_omp}, and \texttt{random\_ortho} peak at $1.1$--$1.5\%$ ($1.51\%$ for \texttt{random\_ortho} at $k = 16$) and \texttt{neuron\_topk} remains at $0.08\%$ at $k = 24$. This gap confirms that maximizing variance capture ($E_{\mathrm{map}}$) alone misses the margin-aligned directions that govern pairwise certification.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.91\textwidth]{figures/fig3.pdf}
+\caption{Basis-choice diagnostics on the \texttt{gpt2} post-final-norm linear head from \texttt{code/data/v3\_1\_dark\_matter\_receipt.json}. (a) Prepending one calibration margin direction raises probe-basis artifact fraction to $33.7\%$ at $k = 24$ while variance-only bases remain below $1.6\%$. (b) \texttt{sparse\_omp} trails \texttt{calib\_svd} at ranks $k \in \{4, 8, 12, 16\}$ and matches its exact subspace at $k = N_{\mathrm{calib}} = 24$ (all bases coincide trivially at $k = 0$), while \texttt{margin\_augmented\_svd} stays strictly above both across all positive tested ranks.}
+\label{fig:artifacts}
+\end{figure}
+
+Figure~\ref{fig:artifacts}(b) highlights an important finite-sample subtlety. At ranks $k < 24$, greedy \texttt{sparse\_omp} selects a strictly different subspace from \texttt{calib\_svd} (e.g., $\beta = 0.02$ certified coverage $0.333$ vs.\ $0.375$ at $k = 4$, and $0.458$ vs.\ $0.500$ at $k = 16$). Once $k$ reaches $N_{\mathrm{calib}} = 24$, however, any $24$ linearly independent calibration rows span the full calibration subspace, making \texttt{sparse\_omp} and \texttt{calib\_svd} identical at $k = 24$. By contrast, coordinate-basis \texttt{neuron\_topk} remains strictly distinct at every rank.
+
+\subsection{Frontier Scale-Up Verification}
+\label{sec:frontier}
+
+We used layer~20 of \texttt{mwhanna/qwen3-14b-transcoders-lowl0} to define the $k=16$ basis. We tested the final linear head of \texttt{Qwen/Qwen3-14B} after normalization, not layer~20 itself. This separate run used seed $\FrontierSeed$ on \texttt{cuda:0} with a measured peak of $\FrontierBytes$ bytes.
+
+\begin{center}
+\small
+\captionof{table}{Qwen3-14B: mean energy fractions over $\FrontierSamples$ samples and pairwise tests. Source:\newline
+\texttt{code/data/frontier\us scaleup\us 0025\us 0026\us transcoder\us darkmatter\us 14b.json}.}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Null-dark & Active-dark & Mapped & Certified checks & Flips \\
+\midrule
+$\FrontierNull$ & $\FrontierActive$ & $\FrontierMapped$ & $\FrontierChecks$ & $\FrontierFlips$ \\
+\tblend
+\end{tabular}
+\end{center}
+
+The null-dark share measures how much of the observed signal leaves this score gap unchanged. It does not bound a push aimed directly at the gap. Coverage was $0.2$ at $\beta=0.02$ and $0.0$ at $\beta\in\{0.05,0.10,0.25,1.00\}$. Thus zero flips describes one certified check, not five guarantees or a failure-rate estimate. We exclude this run from the four-model totals.
+
+\section{Zero-Leak Fiber Containment}
+\label{sec:containment}
+
+Certification works well when perturbations remain small, but what protects critical readouts when unmapped reasoning computation grows arbitrarily large? Rather than re-deriving the architecture, we adopt the canonical four-fiber unilateral \texttt{BlockDiag4} operator introduced in \citet{dei_2026_stratifiedbundles} and scaled in \citet{dei_2026_blockdiag4}. In our Lean formalization (Part~5 of \texttt{DarkMatterCompleteness.lean}), \texttt{UnilateralOp4} requires Fact ($F$), Safety ($S$), and Auxiliary ($A$) each to update exclusively from themselves (blocking both direct $R \to F, S$ and indirect $R \to A \to F, S$ paths), while Reasoning ($R$) may read $F$, $S$, and $R$. Five zero-axiom theorems prove that any finite stack of such operators blocks arbitrarily large additive perturbations $\delta_R$ injected into $R$ from altering $F$, $S$, or any margin functional read from them.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.91\textwidth]{figures/fig4.pdf}
+\caption{Four-fiber \texttt{BlockDiag4} dark-matter containment benchmark ($64$ samples, $4$ residual-\texttt{tanh} layers, $32$ dims per fiber, scales $1$ to $1000$) from \texttt{code/data/v3\_1\_dark\_matter\_receipt.json}. (a) Unconstrained \texttt{dense} mixing and small $\epsilon = 0.05$ \texttt{soft\_mask} leak up to \DenseMaxFS{} and \SoftMaskMaxFS{} into Fact/Safety fibers; both \texttt{blockdiag4\_bw0} and unilateral-bridge \texttt{blockdiag4\_bw50} remain at exact $0.0$. (b) At scale $1000$ ($486.95$--$487.68$ Reasoning drift across modes), \texttt{dense} and \texttt{soft\_mask} flip $18.8$--$57.8\%$ of Fact/Safety decisions, whereas both \texttt{BlockDiag4} variants record $0.0\%$ flips.}
+\label{fig:blockdiag4}
+\end{figure}
+
+We verify this containment numerically in \texttt{float64} across $64$ samples and a $4$-layer residual-\texttt{tanh} stack ($32$ dimensions per fiber), keeping intra-fiber weights identical across four mixing modes: unconstrained \texttt{dense}, $R \to F, S$ bleed \texttt{soft\_mask} ($\epsilon = 0.05$), zero-bridge \texttt{blockdiag4\_bw0}, and rank-$50\%$ unilateral read-only bridge \texttt{blockdiag4\_bw50} ($F, S \to R$ only). Adversarial unit vectors directed along the top Fact margin gradient are injected strictly into $R$ at scales $\{1, 10, 100, 1000\}$.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+Mixing Mode & Exact Zero Leak & Max $F/S$ Drift & Min $R$ Drift & Scale-$1000$ Fact Flips & Scale-$1000$ Safety Flips \\
+\midrule
+\texttt{dense} & \texttt{false} & 2.7344 & 0.6712 & 57.8\% & 32.8\% \\
+\texttt{soft\_mask} ($\epsilon = 0.05$) & \texttt{false} & 2.1237 & 0.6241 & 18.8\% & 54.7\% \\
+\texttt{blockdiag4\_bw0} & \texttt{true} & 0.0 & 0.6241 & 0.0\% & 0.0\% \\
+\texttt{blockdiag4\_bw50} & \texttt{true} & 0.0 & 0.6245 & 0.0\% & 0.0\% \\
+\tblend
+\end{tabular}
+\caption{Summary of \texttt{BlockDiag4} containment across scales $1$--$1000$ ($64$ samples, $4$ layers, \texttt{code/data/v3\_1\_dark\_matter\_receipt.json}). Both unilateral \texttt{BlockDiag4} variants maintain live Reasoning propagation (minimum $R$ drift $0.6241$--$0.6245$, rising to $486.95$ for \texttt{bw0} and $487.14$ for \texttt{bw50} at scale $1000$) while guaranteeing exact zero drift and $0.0\%$ flip rate in both Fact and Safety fibers.}
+\label{tab:blockdiag4}
+\end{table}
+
+Figure~\ref{fig:blockdiag4} and Table~\ref{tab:blockdiag4} confirm exact containment. Both \texttt{dense} and \texttt{soft\_mask} leak severely at large scales, flipping $57.8\%$ of Fact decisions (\texttt{dense}) and $54.7\%$ of Safety decisions (\texttt{soft\_mask}) at scale $1000$. By contrast, \texttt{blockdiag4\_bw0} and \texttt{blockdiag4\_bw50} allow the Reasoning fiber to absorb $486.95$ and $487.14$ units of drift ($487.68$ for \texttt{dense}) while holding Fact and Safety drift at exact $0.0$ across every sample and scale. Hard unilateral routing therefore decouples safety-critical readouts completely from unmapped reasoning dark matter.
+
+\section{Scope Boundaries}
+\label{sec:boundaries}
+
+The 14B receipt reports no 8B or 3.5B Huginn-0125 measurements. A final-head check establishes neither adapter convergence (0019) nor resistance to changes spread across a circuit (0028/0029).
+
+Five explicit boundaries govern how far these guarantees extend:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Pairwise Top-$2$ vs.\ Multiclass Argmax:} Equation~\eqref{eq:cert_bound} certifies that the original winner $c_1$ stays above the runner-up $c_2$ ($z_{c_1} - z_{c_2} > 0$). Guaranteeing full multiclass argmax immunity additionally requires certifying every lower-ranked competitor $c_3 \notin \{c_1, c_2\}$.
+  \item \textbf{Calibration-Span Near-Containment (\texttt{Qwen3-0.6B*}):} Because the $8$ unit-norm retrieval prototypes are chosen from calibration embeddings (\texttt{readout\_uses\_calib\_span = true}), rank-$24$ \texttt{calib\_svd} nearly spans the readout normal ($\mathrm{artifact} = 0.9999999583$, median projected bound $3.088\times 10^{-6}$). That certifies $100.0\%$ of pairwise checks even at $\beta = 1.00$ while \QwenUnmappedPct{} of residual energy remains unmapped ($0.11\%$ active + $59.03\%$ null, summing to $59.14\%$ due to independent rounding; the normalized active projection amplifies floating-point rounding residuals near $\|g_\perp\|_2 \approx 0$). This illustrates \texttt{kernel\us refines\us zero\us dark\us risk} numerically, not general out-of-span \texttt{lm\_head} certification; \texttt{neuron\_topk} and \texttt{random\_ortho} drop to $0.125$ at $\beta = 0.10$ and $0.000$ at $\beta = 1.00$.
+  \item \textbf{Full-Budget Attacks ($\beta = 1.00$):} On the three causal \texttt{lm\_head} models, worst-case perturbations of norm $\|r_{\mathrm{dark}}\|_2$ aimed directly down $g_\perp$ leave $0.0\%$ of pairwise checks certified at $k = 24$. Small next-token margins cannot absorb an unconstrained full-dark-norm attack; certification requires bounded radii ($\beta \in [0.01, 0.10]$), richer margin-aligned dictionaries, or structural containment.
+  \item \textbf{Empirical Nonlinear Buffer vs.\ Exact Linear Head:} The linear-head pairwise bound ($\tau = 0$) is theorem-exact with zero remainder. By contrast, Equation~\eqref{eq:tau_buffer} on nonlinear transformer blocks is empirically calibrated on disjoint prompts at finite radii and is not a closed-form global Hessian upper bound over arbitrary out-of-distribution inputs.
+  \item \textbf{Lean Proof Domain:} Our \LeanThmCount{} \LeanToolchain{} theorems cover exact finite integer vectors (plus rational scalar cancellation in \texttt{pullback\us gauge\us invariant}) and abstract self-only four-fiber operators. They do not formalize IEEE-754 floating-point rounding or full pretrained transformer parameter tensors.
+\end{enumerate}
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+The primary study uses one sealed receipt (\texttt{v3\us 1\us dark\us matter\us receipt.json}, file SHA-256 \texttt{\ReceiptFileShort\ldots}). Two independent full runs produced identical canonical payloads (\texttt{verify\us twice\us identical = true}, canonical SHA-256 \texttt{\ReceiptCanonShort\ldots}, runtimes \RunOneSec{}~s and \RunTwoSec{}~s, seed $20261220$). Canonical rounding stores sub-$10^{-10}$ float64 errors as $0.0$; unrounded experiment-log maxima ($< 8\times 10^{-15}$ conservation, $\approx \RawOrthoErr$ orthogonality, $\approx \RawKernelErr$ kernel pullback, $\approx \RawGaugeErr$ gauge pairing) and the static Lean anti-vacuity count (\LeanAntiVacDecls{} declarations, $0$ findings) are reported from the originating experiment README. The Lean file (\texttt{DarkMatter\-Completeness.lean}, SHA-256 \texttt{\LeanShaShort\ldots}) builds with \texttt{warningAsError} enabled in \LeanToolchain{} using core \texttt{Init} only, with \LeanZeroAxiomCount{} axiom-free theorems, \LeanStdAxiomCount{} standard-axiom theorems, \LeanCustomAxiomCount{} custom axioms, and \LeanSorryCount{} \texttt{sorry}. Running \texttt{make verify} regenerates macros, metadata, citations, and all four vector PDF and 300-DPI PNG figures, runs \texttt{pytest} digest checks, and compiles \texttt{paper/main.tex} via \texttt{tectonic}.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Dark Matter in Sparse Dictionaries.}
+Sparse autoencoders decompose polysemantic activations into interpretable features \citep{cunningham2023sparse}, yet reconstruction errors remain substantial. \citet{engels2025dark} analyze this residual dark matter by separating predictable linear error, unlearned dense features, and nonlinear SAE error, while \citet{muhamed2024decoding} target rare tail concepts with tilted risk objectives. Rather than attempting to minimize reconstruction error directly, our framework accounts for 100\% of residual energy orthogonally and characterizes exactly when unmapped directions cannot alter the top decision margin.
+
+\paragraph{Certified Robustness and Verification.}
+Local Lipschitz estimators \citep{weng2018clever}, zonotope abstract interpretation such as DeepZ \citep{singh2018deepz}, randomized smoothing \citep{cohen2019certified}, and PGD adversarial testing \citep{madry2018towards} certify or probe network invariance against input perturbations. In a companion paper, \citet{dei_2026_nonlinearcert} chain formal DeepZ zonotopes across 64 nonlinear layers. Our work adapts Cauchy--Schwarz margin certification to the mechanistic-interpretability residual split inside $\ker(P_k)$, proving via \LeanToolchain{} \citep{demoura2021lean4} that kernel projection eliminates probe-basis double counting without relaxing soundness.
+
+\paragraph{Structural Isolation and Glass Brains.}
+Prior volume results show why post-hoc probing hits fundamental observability and editability walls \citep{dei_2026_fourwalls} and establish stratified four-fiber architectures that isolate holonomy across fibers \citep{dei_2026_stratifiedbundles,dei_2026_blockdiag4}. Here we apply that unilateral topology directly to dark-matter containment, proving axiom-free zero leakage from Reasoning to Fact and Safety across arbitrary layer depth and verifying exact $0.0$ drift in \texttt{float64} across $1000\times$ perturbation scales.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Accounting for 100\% of a transformer's unmapped residual energy does not require enumerating every rare feature. Orthogonally decomposing the residual along the kernel-projected top-$2$ margin gradient partitions energy cleanly into mapped, active-dark, and null-dark components, showing that variance-only dictionaries leave almost all naive norm risk double-counted or unaddressed while a single calibration margin axis unlocks measurable certified pairwise coverage with nearly identical mapped energy ($99.758\%$ vs.\ $99.756\%$ on \texttt{gpt2}). In the primary study across \ModelCount{} pretrained models and \TotalEvalChecks{} evaluations, every certified linear-head check ($\tau = 0$) and calibrated nonlinear-block check flipped $0$ times (compared with $4$/$3{,}846$ flips under unbuffered linear checks on nonlinear blocks), matching the predictions of our \LeanToolchain{} formalization.
+
+Two open problems follow directly from our scope boundaries. First, extending theorem-exact remainder certification from post-final-norm linear heads ($\tau = 0$) to full-depth nonlinear blocks requires tight symbolic curvature bounds (for instance, coupling kernel-projected Cauchy--Schwarz with formal DeepZ propagation) instead of empirically calibrated $\tau$. Second, bridging the gap between bounded-radius certification ($\beta \le 0.10$) and full-budget attacks ($\beta = 1.00$) on causal language models points toward hybrid architectures: combining compact margin-aware probes for routine monitoring with unilateral \texttt{BlockDiag4} routing so that unmapped reasoning dark matter remains structurally unable to perturb safety-critical readouts at any scale.
+
+{\footnotesize
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

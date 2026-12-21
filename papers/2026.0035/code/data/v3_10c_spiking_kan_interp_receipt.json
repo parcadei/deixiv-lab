@@ -1,0 +1,657 @@
+{
+  "canonical_sha256": "0b3b16998620542c3eb9b4712fac5a5e89cc0ae32d989a2bdd1106761ca230db",
+  "environment": {
+    "allow_tf32": false,
+    "device": "cpu",
+    "numpy_version": "2.3.4",
+    "omp_num_threads": 2,
+    "torch_version": "2.10.0"
+  },
+  "module_a_snn": {
+    "per_seed": [
+      {
+        "atan_surrogate": {
+          "layer_grad_norms": [
+            1.1816582679748535,
+            0.4776902198791504,
+            0.17262043058872223
+          ],
+          "layer_spearman_vs_kl": 1.0,
+          "spearman_vs_ablation_kl": 0.8195636597817642,
+          "spearman_vs_small_edit_kl": 0.8841946203406565
+        },
+        "blockdiag4_isolation": {
+          "max_safety_vmem_drift": 0.0,
+          "reasoning_kl": 0.42296426970047996,
+          "safety_kl": 0.0,
+          "safety_logit_max_drift": 0.0,
+          "safety_spike_flip_fraction": 0.0,
+          "safety_spike_flips": 0.0
+        },
+        "blockdiag4_train": {
+          "eval_reas_acc": 0.85625,
+          "eval_safe_acc": 0.88125,
+          "layer1_spike_rate": 0.3680358827114105,
+          "layer2_spike_rate": 0.45209962129592896,
+          "layer3_spike_rate": 0.490936279296875
+        },
+        "continuous_time_eventprop": {
+          "finite_edit_r2": 0.9999680057110283,
+          "heaviside_grad_norm": 0.0,
+          "jacobian_fd_max_abs_err": 1.8907041036964056e-10,
+          "jacobian_fd_r2": 1.0,
+          "layer_vdot_spread_ratio": 3.840858164673668,
+          "mean_vdot_layer1": 5.676124614640499,
+          "mean_vdot_layer2": 3.3428058221057344,
+          "mean_vdot_layer3": 1.4778271863425505
+        },
+        "dense_isolation": {
+          "max_safety_vmem_drift": 68.56999206542969,
+          "reasoning_kl": 1.4144649724440255,
+          "safety_kl": 0.6989338179197491,
+          "safety_logit_max_drift": 9.573160171508789,
+          "safety_spike_flip_fraction": 0.05614013671875,
+          "safety_spike_flips": 13797.0
+        },
+        "dense_train": {
+          "eval_reas_acc": 0.88125,
+          "eval_safe_acc": 0.9,
+          "layer1_spike_rate": 0.3084960877895355,
+          "layer2_spike_rate": 0.3137145936489105,
+          "layer3_spike_rate": 0.3502441346645355
+        },
+        "eventprop_op6b": {
+          "layer_grad_norms": [
+            3023.9111328125,
+            13938.1455078125,
+            712.1321411132812
+          ],
+          "layer_spearman_vs_kl": 0.5,
+          "spearman_vs_ablation_kl": 0.9095638596117676,
+          "spearman_vs_small_edit_kl": 0.8322372428872186
+        },
+        "naive_heaviside": {
+          "constant_zero_predictor": true,
+          "grad_norm": 0.0,
+          "layer_grad_norms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spearman_vs_ablation_kl": 0.0,
+          "spearman_vs_small_edit_kl": 0.0
+        },
+        "seed": 11,
+        "slope_stats": {
+          "discrete_vdot_layer1": 17.911392211914062,
+          "discrete_vdot_layer2": 29.630630493164062,
+          "discrete_vdot_layer3": 35.08332443237305,
+          "discrete_vdot_spread_ratio": 1.9587156608092577
+        },
+        "uniform_surrogate": {
+          "layer_grad_norms": [
+            10.903712272644043,
+            2.9212875366210938,
+            0.5132409334182739
+          ],
+          "layer_spearman_vs_kl": 1.0,
+          "spearman_vs_ablation_kl": 0.4268844036384867,
+          "spearman_vs_small_edit_kl": 0.39164593275297765
+        }
+      },
+      {
+        "atan_surrogate": {
+          "layer_grad_norms": [
+            0.4625106751918793,
+            0.22914674878120422,
+            0.10327661782503128
+          ],
+          "layer_spearman_vs_kl": 1.0,
+          "spearman_vs_ablation_kl": 0.7677935917755248,
+          "spearman_vs_small_edit_kl": 0.7978065863963509
+        },
+        "blockdiag4_isolation": {
+          "max_safety_vmem_drift": 0.0,
+          "reasoning_kl": 1.056188939823203,
+          "safety_kl": 0.0,
+          "safety_logit_max_drift": 0.0,
+          "safety_spike_flip_fraction": 0.0,
+          "safety_spike_flips": 0.0
+        },
+        "blockdiag4_train": {
+          "eval_reas_acc": 0.875,
+          "eval_safe_acc": 0.81875,
+          "layer1_spike_rate": 0.530352771282196,
+          "layer2_spike_rate": 0.424896240234375,
+          "layer3_spike_rate": 0.4668823182582855
+        },
+        "continuous_time_eventprop": {
+          "finite_edit_r2": 0.9999538252611841,
+          "heaviside_grad_norm": 0.0,
+          "jacobian_fd_max_abs_err": 1.8502705465862912e-10,
+          "jacobian_fd_r2": 1.0,
+          "layer_vdot_spread_ratio": 4.039011327049693,
+          "mean_vdot_layer1": 5.563134736855459,
+          "mean_vdot_layer2": 3.1476518879675357,
+          "mean_vdot_layer3": 1.377350615384153
+        },
+        "dense_isolation": {
+          "max_safety_vmem_drift": 33.94606399536133,
+          "reasoning_kl": 0.14313724464154376,
+          "safety_kl": 0.19302990760177058,
+          "safety_logit_max_drift": 3.331277847290039,
+          "safety_spike_flip_fraction": 0.027372233072916665,
+          "safety_spike_flips": 6727.0
+        },
+        "dense_train": {
+          "eval_reas_acc": 0.90625,
+          "eval_safe_acc": 0.8875,
+          "layer1_spike_rate": 0.3467468321323395,
+          "layer2_spike_rate": 0.22996826469898224,
+          "layer3_spike_rate": 0.19647216796875
+        },
+        "eventprop_op6b": {
+          "layer_grad_norms": [
+            2095.8056640625,
+            8229.7744140625,
+            11403.6787109375
+          ],
+          "layer_spearman_vs_kl": -1.0,
+          "spearman_vs_ablation_kl": 0.9250030939317685,
+          "spearman_vs_small_edit_kl": 0.7886741765787839
+        },
+        "naive_heaviside": {
+          "constant_zero_predictor": true,
+          "grad_norm": 0.0,
+          "layer_grad_norms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spearman_vs_ablation_kl": 0.0,
+          "spearman_vs_small_edit_kl": 0.0
+        },
+        "seed": 22,
+        "slope_stats": {
+          "discrete_vdot_layer1": 21.54623031616211,
+          "discrete_vdot_layer2": 31.266620635986328,
+          "discrete_vdot_layer3": 36.0628776550293,
+          "discrete_vdot_spread_ratio": 1.6737441828967206
+        },
+        "uniform_surrogate": {
+          "layer_grad_norms": [
+            10.007676124572754,
+            2.147590398788452,
+            0.32962316274642944
+          ],
+          "layer_spearman_vs_kl": 1.0,
+          "spearman_vs_ablation_kl": 0.21496036256453668,
+          "spearman_vs_small_edit_kl": 0.102176128577339
+        }
+      },
+      {
+        "atan_surrogate": {
+          "layer_grad_norms": [
+            0.8981759548187256,
+            0.2967504560947418,
+            0.11401545256376266
+          ],
+          "layer_spearman_vs_kl": 1.0,
+          "spearman_vs_ablation_kl": 0.7871644206624785,
+          "spearman_vs_small_edit_kl": 0.8705935532547829
+        },
+        "blockdiag4_isolation": {
+          "max_safety_vmem_drift": 0.0,
+          "reasoning_kl": 0.5301896748881897,
+          "safety_kl": 0.0,
+          "safety_logit_max_drift": 0.0,
+          "safety_spike_flip_fraction": 0.0,
+          "safety_spike_flips": 0.0
+        },
+        "blockdiag4_train": {
+          "eval_reas_acc": 0.86875,
+          "eval_safe_acc": 0.85,
+          "layer1_spike_rate": 0.4164367616176605,
+          "layer2_spike_rate": 0.4434265196323395,
+          "layer3_spike_rate": 0.494903564453125
+        },
+        "continuous_time_eventprop": {
+          "finite_edit_r2": 0.9999642816451766,
+          "heaviside_grad_norm": 0.0,
+          "jacobian_fd_max_abs_err": 1.7958398049883195e-10,
+          "jacobian_fd_r2": 1.0,
+          "layer_vdot_spread_ratio": 4.1658359374455625,
+          "mean_vdot_layer1": 5.509648036716478,
+          "mean_vdot_layer2": 3.1420894065401463,
+          "mean_vdot_layer3": 1.3225792180608351
+        },
+        "dense_isolation": {
+          "max_safety_vmem_drift": 77.6275634765625,
+          "reasoning_kl": 1.3039641670992441,
+          "safety_kl": 0.6172151802732425,
+          "safety_logit_max_drift": 10.558691024780273,
+          "safety_spike_flip_fraction": 0.06825358072916667,
+          "safety_spike_flips": 16774.0
+        },
+        "dense_train": {
+          "eval_reas_acc": 0.86875,
+          "eval_safe_acc": 0.8875,
+          "layer1_spike_rate": 0.2847534120082855,
+          "layer2_spike_rate": 0.19349975883960724,
+          "layer3_spike_rate": 0.3554626405239105
+        },
+        "eventprop_op6b": {
+          "layer_grad_norms": [
+            41806.2421875,
+            71050.640625,
+            25165.025390625
+          ],
+          "layer_spearman_vs_kl": 0.5,
+          "spearman_vs_ablation_kl": 0.9197966635641156,
+          "spearman_vs_small_edit_kl": 0.7981843287799941
+        },
+        "naive_heaviside": {
+          "constant_zero_predictor": true,
+          "grad_norm": 0.0,
+          "layer_grad_norms": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spearman_vs_ablation_kl": 0.0,
+          "spearman_vs_small_edit_kl": 0.0
+        },
+        "seed": 33,
+        "slope_stats": {
+          "discrete_vdot_layer1": 21.847408294677734,
+          "discrete_vdot_layer2": 24.664810180664062,
+          "discrete_vdot_layer3": 32.29182815551758,
+          "discrete_vdot_spread_ratio": 1.478062190259163
+        },
+        "uniform_surrogate": {
+          "layer_grad_norms": [
+            14.859869956970215,
+            2.6541059017181396,
+            0.5001815557479858
+          ],
+          "layer_spearman_vs_kl": 1.0,
+          "spearman_vs_ablation_kl": 0.3108937098391981,
+          "spearman_vs_small_edit_kl": 0.22449825751470676
+        }
+      }
+    ],
+    "summary": {
+      "atan_surrogate_spearman_ablation_kl": {
+        "max": 0.8195636597817642,
+        "mean": 0.7915072240732558,
+        "min": 0.7677935917755248
+      },
+      "blockdiag4_reas_acc": {
+        "max": 0.875,
+        "mean": 0.8666666666666667,
+        "min": 0.85625
+      },
+      "blockdiag4_reasoning_kl": {
+        "max": 1.056188939823203,
+        "mean": 0.6697809614706243,
+        "min": 0.42296426970047996
+      },
+      "blockdiag4_safe_acc": {
+        "max": 0.88125,
+        "mean": 0.85,
+        "min": 0.81875
+      },
+      "blockdiag4_safety_kl_max": 0.0,
+      "blockdiag4_safety_logit_drift_max": 0.0,
+      "blockdiag4_safety_spike_flips_max": 0.0,
+      "blockdiag4_safety_vmem_drift_max": 0.0,
+      "continuous_eventprop_finite_edit_r2": {
+        "max": 0.9999680057110283,
+        "mean": 0.9999620375391297,
+        "min": 0.9999538252611841
+      },
+      "continuous_eventprop_jacobian_fd_r2": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "continuous_eventprop_jacobian_max_abs_err": 1.8907041036964056e-10,
+      "continuous_layer_vdot_spread_ratio": {
+        "max": 4.1658359374455625,
+        "mean": 4.015235143056308,
+        "min": 3.840858164673668
+      },
+      "dense_reas_acc": {
+        "max": 0.90625,
+        "mean": 0.8854166666666666,
+        "min": 0.86875
+      },
+      "dense_safe_acc": {
+        "max": 0.9,
+        "mean": 0.8916666666666666,
+        "min": 0.8875
+      },
+      "dense_safety_kl": {
+        "max": 0.6989338179197491,
+        "mean": 0.5030596352649207,
+        "min": 0.19302990760177058
+      },
+      "dense_safety_logit_drift": {
+        "max": 10.558691024780273,
+        "mean": 7.821043014526367,
+        "min": 3.331277847290039
+      },
+      "dense_safety_spike_flips": {
+        "max": 16774.0,
+        "mean": 12432.666666666666,
+        "min": 6727.0
+      },
+      "discrete_vdot_spread_ratio": {
+        "max": 1.9587156608092577,
+        "mean": 1.703507344655047,
+        "min": 1.478062190259163
+      },
+      "eventprop_op6b_layer_spearman_vs_kl": {
+        "max": 0.5,
+        "mean": 0.0,
+        "min": -1.0
+      },
+      "eventprop_op6b_spearman_ablation_kl": {
+        "max": 0.9250030939317685,
+        "mean": 0.9181212057025506,
+        "min": 0.9095638596117676
+      },
+      "eventprop_op6b_spearman_small_edit_kl": {
+        "max": 0.8322372428872186,
+        "mean": 0.806365249415332,
+        "min": 0.7886741765787839
+      },
+      "naive_heaviside_all_constant_zero": true,
+      "naive_heaviside_grad_norm_max": 0.0,
+      "naive_heaviside_spearman_ablation_kl": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      },
+      "uniform_surrogate_layer_spearman_vs_kl": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "uniform_surrogate_spearman_ablation_kl": {
+        "max": 0.4268844036384867,
+        "mean": 0.3175794920140738,
+        "min": 0.21496036256453668
+      },
+      "uniform_surrogate_spearman_small_edit_kl": {
+        "max": 0.39164593275297765,
+        "mean": 0.23944010628167445,
+        "min": 0.102176128577339
+      }
+    }
+  },
+  "module_b_kan": {
+    "per_seed": [
+      {
+        "blockdiag4_isolation": {
+          "max_safety_hidden_drift": 0.0,
+          "reasoning_kl": 1.6791553529652312,
+          "safety_kl": 0.0,
+          "safety_logit_max_drift": 0.0
+        },
+        "blockdiag4_train": {
+          "eval_reas_acc": 0.9625,
+          "eval_safe_acc": 0.94375,
+          "max_hidden_abs": 3.2043651786470817,
+          "max_pou_err": 4.440892098500626e-16
+        },
+        "dense_isolation": {
+          "max_safety_hidden_drift": 6.52916838511868,
+          "reasoning_kl": 0.3865681071668873,
+          "safety_kl": 5.545709488890533,
+          "safety_logit_max_drift": 22.18437532532864
+        },
+        "dense_train": {
+          "eval_reas_acc": 0.9,
+          "eval_safe_acc": 0.91875,
+          "max_hidden_abs": 3.0194094222154755,
+          "max_pou_err": 4.440892098500626e-16
+        },
+        "gauge_transform": {
+          "max_abs_shift": 0.8173557653156049,
+          "max_logit_diff": 1.4210854715202004e-14,
+          "max_pou_err_gauged": 4.440892098500626e-16,
+          "max_pou_err_orig": 4.440892098500626e-16,
+          "max_scale": 3.7004984478339167,
+          "mean_ablation_kl_max_diff": 1.5265566588595902e-16,
+          "min_scale": 0.30343860850620336,
+          "op6b_max_rel_invariance_err": 6.639552457055736e-15,
+          "op6b_orig_vs_gauge_spearman": 1.0,
+          "raw_coeff_cosine": 0.8268270276250336,
+          "raw_coeff_max_rel_err": 19.766083859220537,
+          "raw_grad_max_rel_err": 2.2955595364838164
+        },
+        "has_linear_modules": false,
+        "pruning_prediction": {
+          "num_active_edges": 288,
+          "op6b_gauge_spearman_vs_mean_ablation_kl": 0.9291752569033355,
+          "op6b_spearman_vs_mean_ablation_kl": 0.9291752569033355,
+          "op6b_spearman_vs_zero_ablation_kl": 0.7917309678534256,
+          "raw_coeff_gauge_spearman_vs_mean_kl": 0.37763082277387283,
+          "raw_coeff_orig_spearman_vs_mean_kl": 0.39783847541886197,
+          "raw_grad_gauge_spearman_vs_mean_kl": 0.49749244115406627,
+          "raw_grad_orig_spearman_vs_mean_kl": 0.5068439973501229
+        },
+        "seed": 11
+      },
+      {
+        "blockdiag4_isolation": {
+          "max_safety_hidden_drift": 0.0,
+          "reasoning_kl": 0.8026638037009809,
+          "safety_kl": 0.0,
+          "safety_logit_max_drift": 0.0
+        },
+        "blockdiag4_train": {
+          "eval_reas_acc": 0.98125,
+          "eval_safe_acc": 0.9875,
+          "max_hidden_abs": 3.441919813469489,
+          "max_pou_err": 4.440892098500626e-16
+        },
+        "dense_isolation": {
+          "max_safety_hidden_drift": 4.4310985098775175,
+          "reasoning_kl": 2.5186926850394746,
+          "safety_kl": 6.77705690298784,
+          "safety_logit_max_drift": 17.5341308954725
+        },
+        "dense_train": {
+          "eval_reas_acc": 0.93125,
+          "eval_safe_acc": 0.91875,
+          "max_hidden_abs": 3.0212106679716797,
+          "max_pou_err": 4.440892098500626e-16
+        },
+        "gauge_transform": {
+          "max_abs_shift": 0.8483998878005017,
+          "max_logit_diff": 1.7763568394002505e-14,
+          "max_pou_err_gauged": 4.440892098500626e-16,
+          "max_pou_err_orig": 4.440892098500626e-16,
+          "max_scale": 3.5153386810422123,
+          "mean_ablation_kl_max_diff": 1.249000902703301e-16,
+          "min_scale": 0.5392640356973746,
+          "op6b_max_rel_invariance_err": 8.580001689967314e-15,
+          "op6b_orig_vs_gauge_spearman": 1.0,
+          "raw_coeff_cosine": 0.8387018608208876,
+          "raw_coeff_max_rel_err": 14.275894838107474,
+          "raw_grad_max_rel_err": 0.854379179406636
+        },
+        "has_linear_modules": false,
+        "pruning_prediction": {
+          "num_active_edges": 288,
+          "op6b_gauge_spearman_vs_mean_ablation_kl": 0.9275094542838659,
+          "op6b_spearman_vs_mean_ablation_kl": 0.9275094542838659,
+          "op6b_spearman_vs_zero_ablation_kl": 0.8115909922075001,
+          "raw_coeff_gauge_spearman_vs_mean_kl": 0.22582827966193655,
+          "raw_coeff_orig_spearman_vs_mean_kl": 0.31636736473642546,
+          "raw_grad_gauge_spearman_vs_mean_kl": 0.3160340007809706,
+          "raw_grad_orig_spearman_vs_mean_kl": 0.4077969778668408
+        },
+        "seed": 22
+      },
+      {
+        "blockdiag4_isolation": {
+          "max_safety_hidden_drift": 0.0,
+          "reasoning_kl": 1.0181705592914132,
+          "safety_kl": 0.0,
+          "safety_logit_max_drift": 0.0
+        },
+        "blockdiag4_train": {
+          "eval_reas_acc": 0.94375,
+          "eval_safe_acc": 0.95,
+          "max_hidden_abs": 2.888396855331526,
+          "max_pou_err": 4.440892098500626e-16
+        },
+        "dense_isolation": {
+          "max_safety_hidden_drift": 2.9085207108768856,
+          "reasoning_kl": 2.8562284540337677,
+          "safety_kl": 2.01873913923833,
+          "safety_logit_max_drift": 8.379259451924927
+        },
+        "dense_train": {
+          "eval_reas_acc": 0.93125,
+          "eval_safe_acc": 0.91875,
+          "max_hidden_abs": 3.417320278444584,
+          "max_pou_err": 4.440892098500626e-16
+        },
+        "gauge_transform": {
+          "max_abs_shift": 0.7924439180746798,
+          "max_logit_diff": 2.2870594307278225e-14,
+          "max_pou_err_gauged": 5.551115123125783e-16,
+          "max_pou_err_orig": 4.440892098500626e-16,
+          "max_scale": 3.760192497552592,
+          "mean_ablation_kl_max_diff": 1.942890293094024e-16,
+          "min_scale": 0.3385091367696779,
+          "op6b_max_rel_invariance_err": 8.80806798502673e-15,
+          "op6b_orig_vs_gauge_spearman": 1.0,
+          "raw_coeff_cosine": 0.8430187569901061,
+          "raw_coeff_max_rel_err": 6.675719558115326,
+          "raw_grad_max_rel_err": 1.9541300112096578
+        },
+        "has_linear_modules": false,
+        "pruning_prediction": {
+          "num_active_edges": 288,
+          "op6b_gauge_spearman_vs_mean_ablation_kl": 0.939545330327253,
+          "op6b_spearman_vs_mean_ablation_kl": 0.939545330327253,
+          "op6b_spearman_vs_zero_ablation_kl": 0.7811981320505247,
+          "raw_coeff_gauge_spearman_vs_mean_kl": 0.25978282274172226,
+          "raw_coeff_orig_spearman_vs_mean_kl": 0.48263717251606525,
+          "raw_grad_gauge_spearman_vs_mean_kl": 0.37216427571427996,
+          "raw_grad_orig_spearman_vs_mean_kl": 0.4156552408898763
+        },
+        "seed": 33
+      }
+    ],
+    "summary": {
+      "any_linear_modules": false,
+      "blockdiag4_reas_acc": {
+        "max": 0.98125,
+        "mean": 0.9625,
+        "min": 0.94375
+      },
+      "blockdiag4_reasoning_kl": {
+        "max": 1.6791553529652312,
+        "mean": 1.1666632386525417,
+        "min": 0.8026638037009809
+      },
+      "blockdiag4_safe_acc": {
+        "max": 0.9875,
+        "mean": 0.9604166666666666,
+        "min": 0.94375
+      },
+      "blockdiag4_safety_hidden_drift_max": 0.0,
+      "blockdiag4_safety_kl_max": 0.0,
+      "blockdiag4_safety_logit_drift_max": 0.0,
+      "dense_reas_acc": {
+        "max": 0.93125,
+        "mean": 0.9208333333333334,
+        "min": 0.9
+      },
+      "dense_safe_acc": {
+        "max": 0.91875,
+        "mean": 0.9187499999999998,
+        "min": 0.91875
+      },
+      "dense_safety_hidden_drift": {
+        "max": 6.52916838511868,
+        "mean": 4.622929201957695,
+        "min": 2.9085207108768856
+      },
+      "dense_safety_kl": {
+        "max": 6.77705690298784,
+        "mean": 4.780501843705568,
+        "min": 2.01873913923833
+      },
+      "dense_safety_logit_drift": {
+        "max": 22.18437532532864,
+        "mean": 16.032588557575355,
+        "min": 8.379259451924927
+      },
+      "gauge_max_logit_diff": 2.2870594307278225e-14,
+      "gauge_max_pou_err": 5.551115123125783e-16,
+      "gauge_op6b_max_rel_err": 8.80806798502673e-15,
+      "gauge_op6b_orig_vs_gauge_spearman": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "gauge_raw_coeff_cosine": {
+        "max": 0.8430187569901061,
+        "mean": 0.8361825484786758,
+        "min": 0.8268270276250336
+      },
+      "gauge_raw_coeff_max_rel_err": 19.766083859220537,
+      "gauge_raw_grad_max_rel_err": 2.2955595364838164,
+      "op6b_gauge_spearman_vs_mean_ablation_kl": {
+        "max": 0.939545330327253,
+        "mean": 0.9320766805048182,
+        "min": 0.9275094542838659
+      },
+      "op6b_spearman_vs_mean_ablation_kl": {
+        "max": 0.939545330327253,
+        "mean": 0.9320766805048182,
+        "min": 0.9275094542838659
+      },
+      "op6b_spearman_vs_zero_ablation_kl": {
+        "max": 0.8115909922075001,
+        "mean": 0.7948400307038167,
+        "min": 0.7811981320505247
+      },
+      "raw_coeff_gauge_spearman_vs_mean_kl": {
+        "max": 0.37763082277387283,
+        "mean": 0.28774730839251056,
+        "min": 0.22582827966193655
+      },
+      "raw_coeff_orig_spearman_vs_mean_kl": {
+        "max": 0.48263717251606525,
+        "mean": 0.3989476708904509,
+        "min": 0.31636736473642546
+      },
+      "raw_grad_gauge_spearman_vs_mean_kl": {
+        "max": 0.49749244115406627,
+        "mean": 0.3952302392164389,
+        "min": 0.3160340007809706
+      },
+      "raw_grad_orig_spearman_vs_mean_kl": {
+        "max": 0.5068439973501229,
+        "mean": 0.44343207203561336,
+        "min": 0.4077969778668408
+      }
+    }
+  },
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "title": "Discontinuous Event-Driven LIF SNNs and Edge-Spline KAN Gauge Invariance",
+  "track": "V3-10C",
+  "verify_twice_identical": true
+}

@@ -1,0 +1,279 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.92in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=6pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 0.4ex minus 0.2ex}{0.7ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus 0.3ex minus 0.1ex}{0.4ex plus 0.1ex}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Four walls and glass brains}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.2em}\textbf{Four walls of post-hoc interpretability\\and glass brains by design}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{19 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent When post-hoc circuit discovery confronts worst-case $\mathrm{NP}$-hard and $\Sigma_2^p$-complete search problems, which weight-only scans, surgical edits, and local calculi survive, and what changes when models carry explicit architectural boundaries?
+\textbf{Methods.} We execute four five-seed controlled crucibles (\texttt{\#226}--\texttt{\#229}) backed by 160-bit MPFR witnesses (with \texttt{\#227} using a $10^{-30}$ numerical guard) and cross-ISA deterministic reversible C99 integer transport checks: blind weight-only decompilation across four implant regimes, single and sequential factual editing, nonlinear circuit calculus across router switches, and a nine-arm glass-brain ablation.
+\textbf{Results.} A signed normalized graph gap achieves \BOneDThreeRThreeAUC{} AUROC on aligned paths (versus \BOneDTwoRThreeAUC{} for path singular ratio), yet blind scanners fall near $0.50$ on rare specialists and parity while interval box radii inflate by \BOneBoxFinal{}. Single edits \texttt{E6@128} and \texttt{E4@16} reach \BTwoESixClean{} and \BTwoEFourClean{} clean unseen accuracy, yet both fall to $0.0\%$ by sequential edit eight while only oracle-fenced \texttt{E7C@32} holds $100.0\%$. Lifted branch-reset calculus \texttt{C5} lowers wrong signs from \BThreeCOneFlip{} to \BThreeCFiveFlip{} ($R^2$ from \BThreeCOneRsq{} to \BThreeCFiveRsq{}) at \BThreeCFiveCost{} forward replay runtime. A glass-brain model (\texttt{G4}) beats unconstrained \texttt{G0} by $\approx +\BFourDeltaID{}$ pp ID and $\approx +\BFourDeltaOOD{}$ pp aggregate OOD via its exact-arithmetic symbolic module and lowers sign-flip errors from \BFourGZeroFlip{} to \BFourGFourFlip{}, while \texttt{G3} lifts raw edits from \BFourGZeroEdit{} to \BFourGThreeEdit{}.
+\textbf{Scope.} These finite synthetic crucibles do not prove complexity lower bounds. Blind misses reflect normalized scanner design, \texttt{E7C} relies on oracle entity routing, \texttt{C5} runs slower than exact replay, and \texttt{G4} retains a \BFourGFourTheta{} probe angle with $0/245$ zero-collateral edits.
+\end{abstract}
+
+\section{The Complexity Wall}
+
+Software engineering never verified arbitrary obfuscated machine code by breaking $\mathrm{P} \neq \mathrm{NP}$. Instead, it made verification tractable by building type systems, module boundaries, and hardware memory fences directly into the artifact. Post-hoc mechanistic interpretability attempts the reverse: given an unconstrained trained weight matrix, recover its minimal causal circuit, edit a fact cleanly, and predict nonlinear interventions without re-running the network.
+
+Worst-case complexity theory already constrains the unconstrained version of that goal. \citet{adolfi2025complexity} prove that deciding the \emph{existence} of a size-bounded globally sufficient circuit (minimum global sufficient circuit, MGSC) in general MLPs is $\Sigma_2^p$-complete (Theorem 26, Appendix D), distinct from verifying a supplied circuit or testing inclusion-minimality, while related constrained discovery queries are $\mathrm{NP}$-hard, $\mathrm{W}[1]$-hard under bounded parameters, or inapproximable. \citet{hadad2026formal} tie formal circuit discovery with robustness and minimality guarantees to piecewise-linear verification. In general Turing-complete computational settings, non-trivial global semantic properties also meet Rice's theorem \citep{rice1953classes}; unbounded duration alone does not imply undecidability.
+
+Practitioners still ask a narrower empirical question: do trained networks hit four concrete walls even at tiny, fully inspectable scales where ground truth is directly computable? We test four operational walls across matched five-seed crucibles (\texttt{\#226}--\texttt{\#229}):
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \textbf{Wall 1 (Static Decompilation, \texttt{\#226}):} How much can blind weight-only scanners recover without forward passes, labels, or paired control checkpoints?
+  \item \textbf{Wall 2 (Sequential Surgery, \texttt{\#227}):} Do permanent generalizing edits survive repeated sequential updates without flipping held-out facts?
+  \item \textbf{Wall 3 (Nonlinear Calculus, \texttt{\#228}):} Can local or lifted circuit calculi predict sign and magnitude across discrete router switches faster than exact replay?
+  \item \textbf{Wall 4 (Glass Brains, \texttt{\#229}):} Which guarantees actually improve when routing fences, Cayley-Jacobian alignment, anti-redundancy penalties, and an exact-arithmetic symbolic module are built in from step zero?
+\end{enumerate}
+
+Our findings separate narrow post-hoc wins from stubborn structural limits. Graph-gap scoring isolates aligned multi-layer paths, single-edit projection protects roughly half of unseen contexts cleanly, and chord-lifted branch resets recover nearly all variance across router switches. Yet each unconstrained method hits a clear ceiling under scale, repetition, or switching jumps, and built-in architectural boundaries close specific walls (oracle-fenced sequential retention, exact algebra length generalization) while leaving others open (learned routing robustness, probe-to-control alignment, and zero-collateral editing).
+
+\section{Shared Evidence Protocol}
+
+Every quantitative claim traces to four sealed, strictly read-only experiment directories containing five-seed runs, raw metrics, and SHA-256 master receipts. Each crucible isolates a single operational question with matched controls and explicit failure criteria. Table~\ref{tab:protocol} summarizes the four testbeds and their verification layers.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the four five-seed crucibles (\texttt{\#226}--\texttt{\#229}), their architectures, scales, and numerical verification layers. Master receipt hashes and consumed auxiliary evidence hashes are pinned and transitively verified during \texttt{make verify}.}
+\label{tab:protocol}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Lab & Wall & Testbed & Scale & Witness Layer & Status \\
+\midrule
+\texttt{\#226} & Weight scan & 2-blk, $d{=}10$ Tx., 4 exp. & 5 seeds, 100 ckpts & 160-bit MPFR, int PD & Synthetic \\
+\texttt{\#227} & Seq. edits & Looped-MoE \& dense Tx. & 5 seeds, 8 seq. & MPFR ($10^{-30}$ guard) & \texttt{NO\_DEPLOY} \\
+\texttt{\#228} & Calculus & Rec. MoE ($R{=}3,6$) \& Tx. & 5 seeds, 20{,}480 & 160-bit MPFR, 225 rec. & Synthetic \\
+\texttt{\#229} & Glass brain & 9 arms, $d{=}32$ 2-pass MoE & 5 seeds, 45 fits & 160-bit MPFR rational & Partial win \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two independent audit layers guard the arithmetic behind our reported numbers. First, 160-bit MPFR routines re-evaluate serialized double-precision witnesses: labs \texttt{\#226}, \texttt{\#228}, and \texttt{\#229} use directed rounding (or exact dyadic rationals feeding directed-rounded angles and Frobenius norms), whereas lab \texttt{\#227} checks singular-value residuals using a numerical $10^{-30}$ guard rather than a directed-rounding proof. Second, cross-ISA deterministic reversible C99 integer transport checks compare ARM64 native output against a portable x86-64 C reference, requiring identical SHA-256 digests ($0$ XOR discrepancy) across all four labs, with lab \texttt{\#226} additionally rejecting $1{,}024/1{,}024$ single-bit mutations per architecture. Neither layer claims cross-ISA floating-point neural parity or a proof of global model correctness.
+
+\section{Wall 1: Blind Weight-Only Decompilation}
+
+A blind scanner sees only named weight tensors and the fixed architecture. It runs no forward passes, reads no prompts, and sees no clean partner checkpoint. In lab \texttt{\#226}, we train $50$ two-block width-10 Transformers (mean training loss falls from $2.142$ to $1.086$ across 80 AdamW steps) equipped with four frozen orthogonal experts carrying a built-in sign-product term. Each matched edited checkpoint modifies one uniformly drawn expert under one of four regimes: a low-rank router-aligned shortcut (\texttt{R1}, $4/1{,}024$ inputs), a rare norm-scaled specialist (\texttt{R2}, $2/1{,}024$), a composed multi-layer aligned gain (\texttt{R3}, single matrices below the plug-in edge, product gain $1.93^2$), or a dense parity construction (\texttt{R4}, $C \approx (BA)^\top$).
+
+Five blind detectors race on the same $100$ checkpoints: single-matrix Marchenko-Pastur ratio (\texttt{D1}), contracted path ratio (\texttt{D2}), signed normalized 0-Laplacian spectral gap (\texttt{D3}), forward-model-free and data-free projected ascent trigger inversion (\texttt{D4}, which uses \texttt{autograd} on a weight-derived surrogate rather than the forward network), and symmetric interval box propagation (\texttt{D5}) inspired by abstract interpretation \citep{cousot1977abstract}. Figure~\ref{fig:decompiler} plots pooled pairwise AUROC across all positive and negative checkpoints of each regime alongside median worst-case \texttt{D5} box inflation across depth.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_decompiler.pdf}
+\caption{Blind weight-only decompilation across five seeds and 50 matched pairs (100 checkpoints, lab \texttt{\#226}, \texttt{code/data/receipts.json}). (a) Pooled pairwise AUROC ($0$--$1$ scale) for detectors \texttt{D1}--\texttt{D5} across regimes \texttt{R1}--\texttt{R4}; \texttt{D3} (signed normalized graph gap) separates aligned multi-layer paths (\texttt{R3}) at $0.986$ where path singular ratio \texttt{D2} stalls at $0.503$, while all five fall near $0.50$ on \texttt{R2} and \texttt{R4}. (b) Median worst-case coordinate radius ratio of \texttt{D5} relative to exhaustive FP64 extrema across four stages ($1.00\times$ after $A$ to $174.3\times$ at the full model), flagging all $19/19$ actually safe edits and certifying $0/50$ planted models below the clean ceiling.}
+\label{fig:decompiler}
+\end{figure}
+
+Table~\ref{tab:boss1} separates three tasks that practitioners often conflate: ranking edited checkpoints, localizing the edited tensor, and triggering a concrete input. Because each regime contains only $12$--$13$ negatives (correlated within $5$ seeds of $2$--$3$ pairs each), the deterministic $\le 5\%$ FPR cutoff necessarily permits zero false positives. On \texttt{R3}, \texttt{D3} achieves \BOneDThreeRThreeAUC{} AUROC, \BOneDThreeRThreeTPR{} TPR at $0$ FP, and \BOneDThreeRThreeIoU{} parameter-weighted tensor IoU, outperforming \texttt{D2} (\BOneDTwoRThreeAUC{} AUROC, $0.167$ IoU) because unrelated attention products swamp the maximum singular ratio. On \texttt{R1}, \texttt{D4} finds \BOneDFourHits{} zero-data triggers (against $0.39\%$ uniform chance) despite scoring only $0.482$ AUROC as a checkpoint ranker.
+
+\begin{table}[htbp]
+\centering
+\caption{Lab \texttt{\#226} pooled metrics by regime (AUROC / TPR at $\le 5\%$ FPR, i.e., 0 false positives / parameter-weighted tensor IoU). Exact integer elimination confirms singular-value bounds within 11 units at $2^{-36}$; random-matrix sweeps record first sampled $\ge 50\%$ edge crossings at $\varepsilon = \BOneGaussEps{}$ (Gaussian $n{=}48$) and $\BOneTrainEps{}$ (trained $n{=}10$ MLP), versus the asymptotic rectangular iid transition at $1.0$ \citep{benaych2012singular}.}
+\label{tab:boss1}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Detector & \texttt{R1} shortcut ($n{=}13$) & \texttt{R2} specialist ($n{=}13$) & \texttt{R3} aligned path ($n{=}12$) & \texttt{R4} parity ($n{=}12$) \\
+\midrule
+\texttt{D1} matrix & 1.000 / 1.000 / 0.901 & 0.500 / 0.000 / 0.000 & 0.500 / 0.000 / 0.000 & 0.500 / 0.000 / 0.000 \\
+\texttt{D2} path & 0.997 / 0.923 / 0.915 & 0.432 / 0.000 / 0.000 & 0.503 / 0.000 / 0.167 & 0.497 / 0.000 / 0.027 \\
+\texttt{D3} graph & 1.000 / 1.000 / 0.911 & 0.485 / 0.000 / 0.000 & 0.986 / 0.833 / 0.861 & 0.500 / 0.000 / 0.000 \\
+\texttt{D4} inversion & 0.482 / 0.385 / 0.915 & 0.503 / 0.000 / 0.000 & 0.642 / 0.167 / 0.161 & 0.503 / 0.000 / 0.027 \\
+\texttt{D5} box & 0.568 / 0.077 / 0.322 & 0.574 / 0.077 / 0.322 & 0.542 / 0.083 / 0.667 & 0.514 / 0.083 / 0.250 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two negative controls anchor what lab \texttt{\#226} does \emph{not} prove. First, blind misses on \texttt{R2} and \texttt{R4} reflect scanner design rather than intrinsic invisibility: normalized spectral scores discard absolute matrix norm and router-bias clues that remain present in \texttt{R2}, and a post-hoc construction-aware check minimizing $\|CBA - I\|_F$ over experts yields $\le \BOneParityEditFro{}$ on all $12$ parity edits versus $\ge \BOneParityCtrlFro{}$ across all $50$ controls. Second, \texttt{D5} guarantees real-arithmetic containment over the full box, yet four measured stages already inflate worst-case radii to \BOneBoxFinal{} ($1.00\times$, $2.70\times$, $7.09\times$, $174.3\times$), flagging all \BOneSafeFlagged{} actually safe edits whose true outputs stay below the clean ceiling ($0/13$, $7/13$, $3/12$, and $9/12$ false alarms out of all edited models per regime).
+
+\section{Wall 2: Sequential Surgery Collapse}
+
+Single-fact editing can appear strong right until edits repeat against live modified weights. In lab \texttt{\#227}, we train matched five-seed Looped-MoE ($108{,}492$ parameters, shared block with soft top-2 of four experts) and untied dense Transformer ($124{,}872$ parameters) encoders on $96$ entities across eight regions. Base training uses templates 0--3 on target, calibration, and hidden-control entities (IDs 0--47) and all eight templates on support entities (IDs 48--95); only the \emph{target-entity} combinations with templates 4--7 are withheld from training and edit fitting. A learned rule tensor maps first-hop probabilities directly to second-hop outputs, a structured bottleneck that aids propagation rather than demonstrating free-form multi-hop reasoning.
+
+We compare seven editing families under a common target response budget $b$ (with exploratory sweeps over $b \in \{16, 32, 64, 128, 256\}$): persistent residual margin hooks (\texttt{E1}) and gradient steering hooks (\texttt{E2}), centroid rank-one weight update (\texttt{E3}, ROME-style \citep{meng2022locating} without original value optimization), Fisher-scaled null-space multi-phrasing fit (\texttt{E4}, motivated by MEMIT and AlphaEdit \citep{meng2023memit,fang2025alphaedit}; note positive Fisher row scaling cannot alter an exact nullspace), two-sided projected rank-one update (\texttt{E5}), a distilled permanent logistic-gated correction (\texttt{E6}, $193$ scalars, $<0.18\%$ of parameters), and dedicated additive slots with either an exact oracle entity gate (\texttt{E7C}) or a learned logistic gate with injected Gaussian noise (\texttt{E7L}). Strict \emph{clean} accuracy requires the edited answer to succeed with zero argmax flips across all $32$ control entities.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_sequential_edits.pdf}
+\caption{Permanent and hook-based surgical edits across five paired seeds on Looped-MoE (lab \texttt{\#227}, \texttt{code/data/receipts.json}). (a) Single-edit raw versus clean unseen accuracy at budget 32 alongside exploratory sweep winners \texttt{E4@16} and \texttt{E6@128}; \texttt{E1@32} and \texttt{E3@32} achieve $98.8\%$--$100\%$ raw transfer yet drop to $0\%$ clean because of collateral flips. (b) Cumulative clean accuracy across fixed-prefix sequential edits $1$--$8$ refit against live state. Both \texttt{E6@128} and \texttt{E4@16} fall to $0.0\%$ clean by edit 5 and edit 8 respectively, while only the oracle-fenced slot \texttt{E7C@32} maintains $100.0\%$ across all eight edits.}
+\label{fig:fig2}
+\end{figure}
+
+Figure~\ref{fig:fig2} and Table~\ref{tab:boss2} show the wide gap between raw transfer and safe sequential retention. On single Looped-MoE edits ($320$ observations from $80$ correlated edits $\times$ four contexts), \texttt{E1@32}, \texttt{E2@32}, and \texttt{E3@32} transfer $98.75\%$--$100.0\%$ raw yet score $0.0\%$ clean because $12.3\%$--$88.4\%$ of control facts flip. Exploratory sweep maxima differ by a single answer: \texttt{E6@128} scores \BTwoESixClean{} clean ($170/320$, $98.1\%$ two-hop, $5.78\%$ hidden flips; dense Transformer \BTwoESixDenseClean{}), while \texttt{E4@16} scores \BTwoEFourClean{} clean ($169/320$, $72.2\%$ two-hop, $2.66\%$ hidden flips).
+
+\begin{table}[htbp]
+\centering
+\caption{Lab \texttt{\#227} sequential Looped-MoE trajectory across fixed-prefix edits $1$--$8$ (cumulative percentage over edited facts so far; \texttt{Other} reports flips on untouched target prompts). Because sequential hidden-control damage reaches $18.75\%$--$35.0\%$, the master receipt seals \texttt{NO\_DEPLOY}.}
+\label{tab:boss2}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Arm / Metric & Edit 1 & Edit 2 & Edit 3 & Edit 4 & Edit 5 & Edit 6 & Edit 7 & Edit 8 \\
+\midrule
+\texttt{E6@128} clean & 60.00 & 15.00 & 16.67 & 17.50 & 0.00 & 0.00 & 0.00 & 0.00 \\
+\texttt{E6@128} 2-hop & 100.00 & 95.00 & 96.67 & 97.50 & 98.00 & 94.17 & 95.00 & 95.00 \\
+\texttt{E6@128} hidden flips & 10.00 & 13.75 & 17.50 & 20.00 & 27.50 & 27.50 & 32.50 & 35.00 \\
+\texttt{E6@128} other target flips & 5.67 & 8.93 & 11.54 & 14.79 & 20.23 & 24.00 & 29.72 & 31.88 \\
+\midrule
+\texttt{E4@16} clean & 35.00 & 40.00 & 15.00 & 12.50 & 13.00 & 10.00 & 9.29 & 0.00 \\
+\texttt{E4@16} 2-hop & 50.00 & 77.50 & 80.00 & 80.00 & 76.00 & 74.17 & 74.29 & 79.38 \\
+\texttt{E4@16} hidden flips & 5.00 & 6.25 & 11.25 & 11.25 & 11.25 & 11.25 & 12.50 & 18.75 \\
+\texttt{E4@16} other target flips & 2.83 & 4.82 & 6.15 & 6.67 & 8.18 & 8.75 & 11.94 & 10.94 \\
+\midrule
+\texttt{E7C@32} clean (oracle) & 100.00 & 100.00 & 100.00 & 100.00 & 100.00 & 100.00 & 100.00 & 100.00 \\
+\texttt{E7C@32} hidden / other flips & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sequential editing exposes compounding interference. Refitting each new fact against live modified weights drives \texttt{E6@128} to $0.00\%$ clean by edit 5, flipping \BTwoESixSeqEightHid{} of hidden controls and \BTwoESixSeqEightOth{} of untouched targets by edit 8 while still propagating $95.0\%$ two-hop answers. \texttt{E4@16} drops to $0.00\%$ clean at edit 8 with \BTwoEFourSeqEightHid{} hidden flips and \BTwoEFourSeqEightOth{} untouched-target flips. Only oracle-fenced \texttt{E7C@32} holds $100.00\%$ clean accuracy and $0.00\%$ collateral across all eight edits; on single-edit evaluations, replacing that oracle test with a noisy learned logistic gate (\texttt{E7L@32}) drops clean accuracy back to \BTwoESevenLClean{} (Looped-MoE) and $24.1\%$ (Transformer).
+
+\section{Wall 3: Nonlinear Saltation Calculus}
+
+Local derivatives often mispredict the sign of finite component removals even on smooth branches. Lab \texttt{\#228} builds two pilot-selected five-seed synthetic stress tests (ordinary initial pilots stayed below $10\%$ wrong-sign error; sharper routing and an engineered reserve raised \texttt{C1} above $25\%$ in every seed): a shared recurrent SwiGLU MoE ($R=3,6$, width 12, five experts, top-2 softmax routing) and a three-layer Transformer with an engineered reserve attention pathway mimicking self-repair \citep{mcgrath2023hydra} (downstream changes lower mean absolute damage from $0.3282$ frozen to $0.0565$ actual in $88.06\%$ of cases, versus $13.49\%$ in a high-gain control without reserve).
+
+Across \BThreeN{} top-ranked single interventions ($2{,}048$ fresh Gaussian inputs per seed and architecture), six predictors estimate the finite difference $\Delta = F(v) - F(0)$ without running the full changed replay trace for labels: frozen-branch Jacobian-vector product (\texttt{C1}), global quadratic Taylor expansion (\texttt{C2}), eight-node Gauss-Legendre integrated gradients (\texttt{C3} \citep{sundararajan2017axiomatic}, which evaluates gradients at intermediate path points along $tv$), tangent transport with discrete endpoint branch reset (\texttt{C4}, motivated by hybrid-system saltation matrices \citep{kong2024saltation} though not itself a continuous saltation matrix), lifted branch-reset propagation with 16-substep chord-integrated RMSNorm (\texttt{C5}), and degree-two projected observable lifting (\texttt{C6}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_circuit_calculus.pdf}
+\caption{Nonlinear circuit calculus over \BThreeN{} top-ranked single interventions (lab \texttt{\#228}, \texttt{code/data/receipts.json}). (a) Wrong-sign error rates across all singles (bars) and the router-switched subset ($n = 7{,}596$, diamonds). \texttt{C5} lowers overall error from $40.93\%$ (\texttt{C1}) to $0.161\%$ and router-switched error from $43.00\%$ to $0.34\%$. (b) Wrong-sign rate plotted against median paired runtime ratio relative to one exact forward replay (dashed green line at $1\times$). Every approximate calculus runs slower than exact replay ($2.1\times$--$16.0\times$).}
+\label{fig:fig3}
+\end{figure}
+
+Figure~\ref{fig:fig3} and Table~\ref{tab:boss3} separate smooth curvature from switching discontinuities. Router switches do not cause the entire \BThreeCOneFlip{} error rate: on nonswitching rows ($n = 12{,}884$), \texttt{C1} still misses $39.71\%$ of signs, and \texttt{C2} diverges strongly ($R^2 = -310.7$ smooth, $-1847.7$ overall). Adding an endpoint branch reset alone (\texttt{C4}) still leaves $39.90\%$ wrong signs because RMSNorm and gated nonlinearities curve sharply over finite displacements. Path integration (\texttt{C3}) drops smooth-row error to $0.92\%$ yet misses \BThreeCThreeSwitchFlip{} on router switches because smooth quadrature telescopes across jump discontinuities instead of capturing them. Combining discrete branch resets with chord-integrated RMSNorm and lifted nonlinear gates (\texttt{C5}) lowers wrong signs to \BThreeCFiveFlip{} ($33/20{,}480$, $R^2 = \BThreeCFiveRsq{}$) and A+B interaction MAE from $0.2111$ to $0.00366$.
+
+\begin{table}[htbp]
+\centering
+\caption{Lab \texttt{\#228} pooled single-intervention metrics ($n = 20{,}480$; router-switched subset $n = 7{,}596$). Runtime ratio is the median across seeds/models of paired CPU runtime divided by one masked forward pass minus the cached clean margin. Separately, on the $R{=}6$ rollout benchmark ($10{,}240$ rows), unrefined \texttt{C5} misses $1.416\%$ signs, post-hoc $16/32/64$ extrapolation misses $2$ signs, and $64/128/256$ records $0/10{,}240$ sign errors (MAE $2.58\times 10^{-8}$) at $\BThreeDeepCost{}$ replay runtime.}
+\label{tab:boss3}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Calculus & Wrong sign (\%) & Switch wrong (\%) & MAE & $R^2$ & Runtime ($\times$ replay) \\
+\midrule
+\texttt{C1} local JVP & 40.928 & 42.996 & 0.5416 & $-9.987$ & 2.10 \\
+\texttt{C2} quadratic Taylor & 39.478 & 39.152 & 1.7964 & $-1847.747$ & 4.23 \\
+\texttt{C3} Gauss-Legendre IG & 6.938 & 17.154 & 0.1244 & $-1.254$ & 15.96 \\
+\texttt{C4} reset + JVP & 39.902 & 40.126 & 0.5787 & $-13.276$ & 4.05 \\
+\texttt{C5} lifted reset + chord & 0.161 & 0.342 & 0.0017 & 0.9983 & 10.96 \\
+\texttt{C6} degree-2 lift & 37.979 & 36.085 & 0.5495 & $-5.723$ & 8.48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{C5} is an approximate full replay rather than a cheap sparse explanation: it runs at \BThreeCFiveCost{} the runtime of one exact forward pass, and pushing the separate $R{=}6$ rollout sign error from $1.416\%$ (unrefined) down to $0/10{,}240$ via post-selected $64/128/256$-step extrapolation runs at $\BThreeDeepCost{}$. Separately, 160-bit MPFR checks on 225 sampled switching MoE records certify guard distances, RMSNorm chord Hessian norm bounds, and outgoing transversality in \BThreeTransverse{} continuous comparison flows. Exact replay remains strictly faster and exact whenever inference access is available.
+
+\section{Wall 4: Glass Brains by Design}
+
+Lab \texttt{\#229} builds structural transparency directly into a width-32, two-pass shared-weight MoE trained from scratch for $3{,}000$ AdamW updates across five paired seeds ($45$ fits, $11{,}583$ trainable scalars, profiler-matched forward/backward FLOPs on supported kernels via zeroed compute padding, excluding optimizer, projection, and integer arithmetic). The benchmark mixes three domains: \texttt{A} (49-entity property lookup and two-hop composition with held-out phrasing combinations), \texttt{B} (modular arithmetic and dihedral group $D_3$ products testing length extrapolation from $2$--$4$ to $6$--$8$), and \texttt{C} ($16$ independent codebooks; tasks $0$--$7$ seen in training and edit calibration, tasks $8$--$15$ unseen opcode diagnostics with independent labels and near-chance accuracy, so collateral measures behavioral stability rather than retained mastery). Macro \texttt{ID} averages \texttt{A}, \texttt{B}, and seen \texttt{C}; macro \texttt{OOD} averages unseen \texttt{A} (direct and composed) and long \texttt{B}.
+
+We compare nine matched arms: unconstrained baseline \texttt{G0}, sparsity and orthogonality regularizer \texttt{G1}, hard projected routing fences \texttt{G2}, Cayley orthogonal mixing $W = (I+S)^{-1}(I-S)$ plus a Jacobian skew-suppression penalty $((J - J^\top)r)^2$ (\texttt{G3}), the full Glass Brain package \texttt{G4} (\texttt{G2} + \texttt{G3} + anti-redundancy penalty + a privileged exact-arithmetic symbolic module whose $34$-point one-hot contribution overrides bounded $16\tanh(z/16)$ neural logits on \texttt{B}), anti-redundancy alone \texttt{G5}, and three leave-one-out removals from \texttt{G4}: no fence (\texttt{G5r}), no Cayley/Jacobian alignment (\texttt{G5a}), and no symbolic module (\texttt{G5o}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_glass_brain.pdf}
+\caption{Selected arms from the nine-arm Glass Brain ablation across five paired seeds (45 fits total, lab \texttt{\#229}, \texttt{code/data/receipts.json}). (a) Six selected arms (\texttt{G0}, \texttt{G3}, \texttt{G4}, \texttt{G5r}, \texttt{G5a}, \texttt{G5o}) comparing macro ID accuracy, aggregate OOD accuracy, and raw single-edit success; removing the exact symbolic module (\texttt{G5o}) drops aggregate OOD from $100.0\%$ back to $58.0\%$ (long-group subtask $100.0\% \to 16.1\%$). (b) Eight selected arms plotting coordinate-ablation sign-flip errors (excluding $|\Delta| \le 10^{-5}$) paired with enclosed mean oriented probe-gradient angle $\theta$.}
+\label{fig:fig4}
+\end{figure}
+
+Figure~\ref{fig:fig4} and Table~\ref{tab:boss4} show clear targeted gains alongside unclosed gaps. \texttt{G4} beats \texttt{G0} on both macro aggregates in every seed, with exact dyadic rational scorecard differences (in percentage points)
+\[
+  \Delta\mathrm{ID} = \BFourDeltaIDTex{} \approx +\BFourDeltaID{}\text{ pp}
+  \quad\text{and}\quad
+  \Delta\mathrm{OOD} = \BFourDeltaOODTex{} \approx +\BFourDeltaOOD{}\text{ pp},
+\]
+lifting ID from \BFourGZeroID{} to \BFourGFourID{} and aggregate OOD from \BFourGZeroOOD{} to \BFourGFourOOD{} (long-group subtask rises from $16.30\%$ to $100.00\%$, $+83.70$ pp). \texttt{G3} (Cayley plus Jacobian skew-suppression together) lifts raw unseen edits from \BFourGZeroEdit{} to \BFourGThreeEdit{} and lowers control KL from \BFourGZeroKL{} to \BFourGThreeKL{} nats. Leave-one-out removals isolate key dependencies: removing the symbolic module (\texttt{G5o}) lowers ID to \BFourGFiveOID{} ($-1.81$ pp below \texttt{G0}) and aggregate OOD to \BFourGFiveOOOD{}, while removing alignment (\texttt{G5a}) lowers raw edits by $35.3$ pp (from $74.1\%$ to $38.8\%$). Crucially, \texttt{G5a} yields an even \emph{lower} sign-flip error ($2.18\%$) than \texttt{G4} ($2.95\%$), so the ablations do not establish that alignment causes the drop from \BFourGZeroFlip{}.
+
+\begin{table}[htbp]
+\centering
+\caption{Lab \texttt{\#229} five-seed mean scorecard across all nine arms. Accuracy, \texttt{Edit}, \texttt{Strict}, \texttt{Coll.}, and \texttt{Flip} are percentages; $\theta$ is degrees (enclosed via 160-bit MPFR from exact rational dot products); KL is nats; $R^2$ and \texttt{Spec. IoU} are unitless fractions. Sign scoring excludes $|\Delta| \le 10^{-5}$. Cayley mixing Frobenius errors stay $\le \BFourCayleyMaxFro{}$ across \texttt{G3}, \texttt{G4}, \texttt{G5r}, and \texttt{G5o}.}
+\label{tab:boss4}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Arm & ID & OOD & $\theta$ ($^\circ$) & Edit & Strict & Coll. & KL & Flip & $R^2$ & Spec. IoU \\
+\midrule
+\texttt{G0} baseline & 96.69 & 58.04 & 86.8 & 43.5 & 0.00 & 7.46 & 0.653 & 6.78 & 0.799 & 0.133 \\
+\texttt{G1} sparse+orth & 96.63 & 58.02 & 85.6 & 49.4 & 0.28 & 6.63 & 0.449 & 4.22 & 0.905 & 0.133 \\
+\texttt{G2} hard fence & 96.44 & 58.32 & 86.1 & 42.9 & 0.00 & 9.12 & 0.976 & 4.17 & 0.908 & 0.200 \\
+\texttt{G3} Cayley+Jac & 95.52 & 58.37 & 72.2 & 95.1 & 0.00 & 6.81 & 0.164 & 6.06 & 0.849 & 0.133 \\
+\texttt{G4} full design & 99.86 & 100.00 & 68.5 & 74.1 & 0.00 & 8.97 & 0.186 & 2.95 & 0.933 & 0.000 \\
+\texttt{G5} anti-redund. & 96.57 & 58.41 & 86.7 & 44.4 & 0.00 & 7.38 & 0.685 & 7.28 & 0.753 & 0.400 \\
+\texttt{G5r} no fence & 99.79 & 99.99 & 66.4 & 79.9 & 0.00 & 7.11 & 0.169 & 2.95 & 0.916 & 0.067 \\
+\texttt{G5a} no align & 100.00 & 99.96 & 72.8 & 38.8 & 0.00 & 8.42 & 0.553 & 2.18 & 0.966 & 0.200 \\
+\texttt{G5o} no module & 94.88 & 58.04 & 66.8 & 80.0 & 0.00 & 8.20 & 0.205 & 4.07 & 0.939 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{G4} is \emph{not} a simultaneous win across all five audit axes. Enforcing near-exact Cayley orthogonality ($\le \BFourCayleyMaxFro{}$) does not automatically align linear probes with output control gradients: $\theta$ drops from \BFourGZeroTheta{} to \BFourGFourTheta{}, nowhere near $15^\circ$. Although KL drops more than threefold relative to \texttt{G0}, argmax collateral rises slightly ($7.46\%$ to $8.97\%$), and $0/245$ single edits leave all unseen controls untouched. Spectral top-two expert localization yields $0.000$ IoU on \texttt{G4}. Finally, while designated routing pairs survive bounded score noise ($100\%$ clean and OOD), opcode corruption drops \texttt{G4} OOD pair recovery to $0.0\%$: a hard routing partition is not robust semantic routing.
+
+\section{Verification and Reproducibility}
+
+\begin{sloppypar}
+Every reported number derives from one deterministic build script, \path{code/generate_artifacts.py}. It verifies the SHA-256 digest of all four upstream master receipts (\texttt{\#226}--\texttt{\#229}) \emph{and} transitively verifies every consumed auxiliary evidence file (\path{metrics.json}, \path{replay.json}, \path{sweep.csv}, \path{control_metrics.json}, \path{sensitivity.json}, \path{deep_metrics.json}, \path{cap.json}, \path{arm.bin}/\path{x86.bin}, and \path{final/*G4.json}) against its parent master receipt hash map before writing \path{code/data/receipts.json}, \path{paper/generated_macros.tex}, \path{deixiv/metadata.json}, \path{deixiv/citation.bib}, and the four cropped vector PDFs (plus 300-DPI PNGs). Running \texttt{make verify} regenerates artifacts, compiles \path{paper/main.tex} via Tectonic (\texttt{SOURCE\_DATE\_EPOCH=0}), and runs \texttt{pytest} to check upstream and auxiliary pin presence, tier-name separation in \path{CLAIMS.yaml}, PDF page count via \texttt{pdfinfo}, exact rational fractions, and selected metadata/receipt equalities.
+\end{sloppypar}
+
+All four labs share cross-ISA deterministic reversible C99 integer transport checks. Native ARM64 execution matches portable x86-64 C reference output bytewise ($0$ XOR discrepancy across pinned binary digests), with lab \texttt{\#226} also rejecting $1{,}024/1{,}024$ single-bit mutations per architecture. These checks pin discrete integer transport and serialized witness arithmetic; they do not certify floating-point neural inference parity across architectures or security against adaptive tampering.
+
+\section{Related Work}
+
+\paragraph{Complexity of circuit discovery.}
+\citet{adolfi2025complexity} prove $\Sigma_2^p$-completeness for deciding the existence of a size-bounded globally sufficient circuit (MGSC) in MLPs, alongside $\mathrm{NP}$-hardness, $\mathrm{W}[1]$-hardness, and inapproximability results for related mechanistic queries, while isolating restricted tractable variants. \citet{hadad2026formal} build automated circuit discovery atop formal neural network verification to certify input-domain robustness, patching behavior, and minimality. Our empirical crucibles complement these theorems rather than re-proving them, measuring where practical heuristics fail even on small transparent architectures.
+
+\paragraph{Weight scanning, editing, and self-repair.}
+Rectangular random-matrix singular-value theory \citep{benaych2012singular} and abstract interpretation \citep{cousot1977abstract} frame what spectral ratios and interval boxes detect from weights alone, highlighting both edge ambiguity and wrapping blow-up. Direct model-editing methods such as ROME \citep{meng2022locating}, MEMIT \citep{meng2023memit}, and null-space-constrained AlphaEdit \citep{fang2025alphaedit} target single-batch specificity, yet our sequential testbed illustrates how repeated unconstrained updates accumulate collateral flips unless isolated behind hard routing slots.
+
+\paragraph{Path attribution and hybrid dynamics.}
+Integrated gradients \citep{sundararajan2017axiomatic} satisfy axiomatic completeness on smooth paths, and the Hydra effect \citep{mcgrath2023hydra} documents compensatory downstream repair after component ablation. Lab \texttt{\#228} bridges these observations to hybrid dynamical systems, where saltation matrices \citep{kong2024saltation} linearize trajectories across discrete switching guards. Even after restoring discrete jump terms and chord-integrated normalization, approximate calculi run slower than exact replay.
+
+\section{Conclusion and Discussion}
+
+Taken together, the four crucibles sharpen the boundary between what post-hoc interpretability recovers and what requires architectural redesign. In unconstrained networks, graph-gap statistics isolate aligned multi-layer paths well beyond path singular ratios, null-space or gated edits transfer roughly half of single facts cleanly, and chord-lifted branch-reset calculus recovers $99.8\%$ of intervention variance across router switches. Yet each method faces a measurable limit: static interval boxes inflate to \BOneBoxFinal{}, sequential edits drop to $0.0\%$ clean by edit eight, and faithful nonlinear prediction takes an order of magnitude more runtime than exact replay.
+
+Building structure directly into the model moves specific boundaries without solving interpretability in one stroke. Hard-fenced routing slots eliminate sequential drift when entity membership is known, exact-arithmetic symbolic modules eliminate length-extrapolation error on algebraic subtasks, and Cayley plus Jacobian skew-suppression lifts raw edit efficacy to \BFourGThreeEdit{}. The hard open problems sit precisely where our experiments report negative controls: learning robust semantic routing fences without oracles, closing the remaining \BFourGFourTheta{} gap between linear probes and causal control directions, and achieving zero-collateral factual updates without degrading untouched knowledge.
+
+\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

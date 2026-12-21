@@ -1,0 +1,35 @@
+import SsmAgentMvccProofs
+
+#print axioms SsmAgentMvccProofs.mat2Mul_id_left
+#print axioms SsmAgentMvccProofs.mat2Mul_id_right
+#print axioms SsmAgentMvccProofs.mat2Mul_assoc
+#print axioms SsmAgentMvccProofs.mat2MulVec_add
+#print axioms SsmAgentMvccProofs.mat2MulVec_mul
+#print axioms SsmAgentMvccProofs.covecMulMat2_mul
+#print axioms SsmAgentMvccProofs.vec2Dot_covecMulMat2_eq
+#print axioms SsmAgentMvccProofs.mat2Adj_mulVec_cancel
+#print axioms SsmAgentMvccProofs.mat2MulVec_eq_zero_imp_eq_zero
+#print axioms SsmAgentMvccProofs.rolloutScalar_add_delta
+#print axioms SsmAgentMvccProofs.irreversible_folding_scalar
+#print axioms SsmAgentMvccProofs.zero_reset_loses_prefix_scalar
+#print axioms SsmAgentMvccProofs.transProdMat2_append
+#print axioms SsmAgentMvccProofs.rolloutVec2_add_delta
+#print axioms SsmAgentMvccProofs.irreversible_folding_mat2
+#print axioms SsmAgentMvccProofs.text_truncation_cannot_erase_poison
+#print axioms SsmAgentMvccProofs.mvcc_rollback_after_poison_append
+#print axioms SsmAgentMvccProofs.mvcc_run_from_rollback_equiv
+#print axioms SsmAgentMvccProofs.mvcc_tamper_rejected
+#print axioms SsmAgentMvccProofs.mvcc_parent_link_tamper_breaks_chain
+#print axioms SsmAgentMvccProofs.conjMat2_id
+#print axioms SsmAgentMvccProofs.conjMat2_mul
+#print axioms SsmAgentMvccProofs.transProdMat2_conj
+#print axioms SsmAgentMvccProofs.greensImpulse_gl2_invariance
+#print axioms SsmAgentMvccProofs.greensImpulse_additive_linearity
+#print axioms SsmAgentMvccProofs.raw_sqnorm_not_gl2_invariant
+#print axioms SsmAgentMvccProofs.mvcc_strictly_smaller_than_kv
+#print axioms SsmAgentMvccProofs.kv_gap_grows_linearly
+#print axioms SsmAgentMvccProofs.witness_t50_irreversible_scalar
+#print axioms SsmAgentMvccProofs.witness_mat2_irreversible_poison
+#print axioms SsmAgentMvccProofs.witness_mvcc_rollback_exact
+#print axioms SsmAgentMvccProofs.witness_gl2_shear_gauge_invariance
+#print axioms SsmAgentMvccProofs.witness_lfm2_memory_crossover

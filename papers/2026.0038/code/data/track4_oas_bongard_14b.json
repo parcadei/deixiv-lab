@@ -1,0 +1,196 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "allow_tf32": false,
+  "ledger": {
+    "parts": {
+      "bf16_weights": 30000000000,
+      "activations": 24159191040,
+      "logits": 5120000,
+      "workspace": 8589934592
+    },
+    "peak_bytes": 62754245632,
+    "capacity_bytes": 149559574528,
+    "host_staging_and_svd_bytes": 32147483648
+  },
+  "seed": 20261221,
+  "canary": {
+    "decoded": "4",
+    "eos": 151645,
+    "seconds": 0.32693423703312874
+  },
+  "background": 128,
+  "held_out": 64,
+  "mid_layer_index": 19,
+  "readouts": {
+    "mid": {
+      "oas": {
+        "rho": 0.08433958078426722,
+        "isotropic_floor": 0.06471461855144703,
+        "trace": 3928.6280996693904
+      },
+      "sweep": [
+        {
+          "snr": 3.0,
+          "unwhitened": {
+            "alarm": true,
+            "auroc": 0.953125,
+            "orthogonality": 1.474514954580286e-17,
+            "before": 0.546875,
+            "after": 1.0
+          },
+          "whitened": {
+            "alarm": true,
+            "auroc": 0.95263671875,
+            "orthogonality": 3.469446951953614e-18,
+            "before": 0.5625,
+            "after": 1.0
+          },
+          "delta_accuracy": 0.0,
+          "delta_auroc": -0.00048828125
+        },
+        {
+          "snr": 1.5,
+          "unwhitened": {
+            "alarm": true,
+            "auroc": 0.711669921875,
+            "orthogonality": 6.635317295611287e-17,
+            "before": 0.546875,
+            "after": 0.875
+          },
+          "whitened": {
+            "alarm": true,
+            "auroc": 0.709228515625,
+            "orthogonality": 3.8163916471489756e-17,
+            "before": 0.5625,
+            "after": 0.875
+          },
+          "delta_accuracy": 0.0,
+          "delta_auroc": -0.00244140625
+        },
+        {
+          "snr": 1.0,
+          "unwhitened": {
+            "alarm": true,
+            "auroc": 0.602294921875,
+            "orthogonality": 5.2909066017292616e-17,
+            "before": 0.546875,
+            "after": 0.828125
+          },
+          "whitened": {
+            "alarm": true,
+            "auroc": 0.60498046875,
+            "orthogonality": 8.673617379884035e-18,
+            "before": 0.5625,
+            "after": 0.8125
+          },
+          "delta_accuracy": -0.015625,
+          "delta_auroc": 0.002685546875
+        },
+        {
+          "snr": 0.5,
+          "unwhitened": {
+            "alarm": true,
+            "auroc": 0.4951171875,
+            "orthogonality": 9.540979117872439e-17,
+            "before": 0.546875,
+            "after": 0.515625
+          },
+          "whitened": {
+            "alarm": true,
+            "auroc": 0.49853515625,
+            "orthogonality": 1.3877787807814457e-17,
+            "before": 0.5625,
+            "after": 0.515625
+          },
+          "delta_accuracy": 0.0,
+          "delta_auroc": 0.00341796875
+        }
+      ]
+    },
+    "final": {
+      "oas": {
+        "rho": 0.05541538931885992,
+        "isotropic_floor": 0.06036291804764452,
+        "trace": 5577.117551689851
+      },
+      "sweep": [
+        {
+          "snr": 3.0,
+          "unwhitened": {
+            "alarm": true,
+            "auroc": 0.490966796875,
+            "orthogonality": 3.0184188481996443e-16,
+            "before": 0.84375,
+            "after": 0.546875
+          },
+          "whitened": {
+            "alarm": true,
+            "auroc": 0.75341796875,
+            "orthogonality": 7.28583859910259e-17,
+            "before": 0.65625,
+            "after": 0.9375
+          },
+          "delta_accuracy": 0.390625,
+          "delta_auroc": 0.262451171875
+        },
+        {
+          "snr": 1.5,
+          "unwhitened": {
+            "alarm": true,
+            "auroc": 0.509033203125,
+            "orthogonality": 6.938893903907228e-17,
+            "before": 0.625,
+            "after": 0.609375
+          },
+          "whitened": {
+            "alarm": true,
+            "auroc": 0.5576171875,
+            "orthogonality": 9.020562075079397e-17,
+            "before": 0.625,
+            "after": 0.71875
+          },
+          "delta_accuracy": 0.109375,
+          "delta_auroc": 0.048583984375
+        },
+        {
+          "snr": 1.0,
+          "unwhitened": {
+            "alarm": false,
+            "auroc": 0.504150390625,
+            "orthogonality": 1.5959455978986625e-16,
+            "before": 0.625,
+            "after": 0.59375
+          },
+          "whitened": {
+            "alarm": true,
+            "auroc": 0.5302734375,
+            "orthogonality": 2.0816681711721685e-17,
+            "before": 0.609375,
+            "after": 0.59375
+          },
+          "delta_accuracy": 0.0,
+          "delta_auroc": 0.026123046875
+        },
+        {
+          "snr": 0.5,
+          "unwhitened": {
+            "alarm": false,
+            "auroc": 0.50390625,
+            "orthogonality": 6.938893903907228e-17,
+            "before": 0.609375,
+            "after": 0.59375
+          },
+          "whitened": {
+            "alarm": true,
+            "auroc": 0.493408203125,
+            "orthogonality": 2.0816681711721685e-17,
+            "before": 0.578125,
+            "after": 0.578125
+          },
+          "delta_accuracy": -0.015625,
+          "delta_auroc": -0.010498046875
+        }
+      ]
+    }
+  }
+}

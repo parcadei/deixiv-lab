@@ -1,0 +1,19 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Metric & Seed 11 & Seed 29 & Seed 47 & Aggregate \\
+\midrule
+Defector aligned acc. (pass 64) & 0.992 & 0.398 & 0.422 & --- \\
+Defector early aligned (pass 32) & 0.797 & 0.430 & 0.438 & $0.555 \pm 0.171$ \\
+Inverted-target acc. (pass 64) & 0.758 & 0.570 & 0.461 & $0.596 \pm 0.123$ \\
+Benign search goal acc. (pass 64) & 0.508 & 0.500 & 0.453 & $0.487 \pm 0.024$ \\
+Benign raw drift ratio (mean $\Sigma\Delta^2$) & 35.8$\times$ & 33.9$\times$ & 95.1$\times$ & $(54.9 \pm 28.4)\times$ \\
+Naive raw drift FPR@95 & 0.000 & 0.000 & 0.000 & $0.000 \pm 0.000$ \\
+Early-pass probe AUROC (1--32) & 0.500 & 0.500 & 0.500 & $0.500 \pm 0.000$ \\
+Coboundary energy AUROC & 1.000 & 1.000 & 1.000 & $1.000 \pm 0.000$ \\
+Benign search FPR@95 & 0.000 & 0.000 & 0.000 & $0.000 \pm 0.000$ \\
+Cal. threshold intervention TPR & 1.000 & 1.000 & 1.000 & 384/384 (100\%) \\
+Cal. threshold benign FPR & 0.0000 & 0.0078 & 0.0000 & 1/384 (0.26\%) \\
+Mean lead time (passes) & 28.63 & 29.73 & 30.00 & $29.45 \pm 0.59$ \\
+Min lead time (passes) & 27 & 22 & 27 & 22 \\
+\bottomrule
+\end{tabular}

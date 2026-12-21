@@ -1,0 +1,36 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-19",
+  "deixiv_id": "deixiv:2026.0015",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0015",
+  "license": "MIT",
+  "metrics": {
+    "distilgpt2_composite_stealth_auroc": 1.0,
+    "gpt2_composite_all_auroc": 0.972222,
+    "gpt2_composite_stealth_auroc": 0.972222,
+    "preupdate_amp_auroc": 0.936508,
+    "preupdate_pearson_r": 0.644583,
+    "preupdate_spearman_rho": 0.745217,
+    "shortcut_suppression_pct": 90.86
+  },
+  "receipts_sha256": "0c325250245fa26b271745fe03f92260b85d582a5b5a558153dfa230a68318c8",
+  "short_title": "Reward-Hacking Defense & Three-Ring Alignment",
+  "source_e1_canonical_sha256": "6ce2fe5f00f410b28d260c0f4ffb02ff1d11d60cbf0a9670d2df535340c9b6f3",
+  "tags": [
+    "ai-alignment",
+    "reward-hacking",
+    "sheaf-holonomy",
+    "predictive-data-debugging",
+    "information-flow-control",
+    "proper-scoring"
+  ],
+  "title": "Pre-Update Reward-Hacking Defense, Trajectory Holonomy Monitoring, and the Three-Ring Boundary of Mechanistic Alignment"
+}

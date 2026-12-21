@@ -1,0 +1,283 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt}
+\setlength{\parskip}{2.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\emergencystretch=1.8em
+
+\newtheorem{theorem}{Theorem}
+
+\input{generated_macros.tex}
+
+\title{\textbf{Decoding Non-Linguistic Continuous Thought:\\64-Step Latent Recurrence and Sheaf-Inspired Drift}}
+\author{dei \quad (\href{https://deixiv.org}{\texttt{@parcadei}})\\
+\small Independent Research Monograph $\cdot$ MIT License $\cdot$ \texttt{deixiv:2026.0030}}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a recurrent model executes 20 to 64 silent passes without emitting intermediate words, text-based chain-of-thought monitors lose every token signal they inspect. In controlled synthetic experiments at $T = 64$ silent passes, how well do rotation-invariant dynamical observables distinguish multi-step computation from idle tails, flag late-pass hidden-state interventions, and separate large orthogonal excursions from goal shifts without decoding vectors into English?
+
+\textbf{Methods.} We combine four observables: slot-0 unit-delta effective rank paired with mean consecutive Jensen--Shannon divergence, sheaf-inspired coboundary energy on a train-fitted binary goal probe, finite-time Koopman spectral radius, and the period-2 gap versus step-1 residual. We formalize \LeanTotalCount{} theorems in \texttt{Init}-only Lean 4.37.1 over exact integers and rationals, then evaluate four shared-core looped Transformer regimes across three seeds on disjoint non-Abelian $D_4$ sequences with zero emitted intermediate tokens and 45 enforced cross-split full and prefix disjointness checks.
+
+\textbf{Results.} Random QR-derived orthogonal rotations applied to the first 16 evaluation trajectories shift full-state unit-delta effective rank, projected goal-edge energy, and Koopman spectral radius by $0.0$ at six-digit receipt precision. The label-free slot-0 (24D) joint effective-rank and Jensen--Shannon score separates deep reasoners from precomputed-answer controls at \JointAuroc{} AUROC. By comparison, full-state (48D) unit-delta effective rank scores \RawErankAuroc{} $\pm$ \RawErankStd{}, and two evaluation-label-using baselines score \NaiveFinalAuroc{} $\pm$ \NaiveFinalStd{} (final true-class probability) and \CertAuroc{} $\pm$ \CertStd{} (certificate adding true-class probability gain). For late-pass intervention detection (paired runs identical before pass 32), early-pass scores sit at \EarlyProbeAuroc{} by construction, while full-trajectory coboundary energy reaches \SheafAuroc{} AUROC and \BenignFpr{} FPR@95\%TPR against benign search (\BenignDriftRatio{}$\times$ mean summed squared increments). At the calibrated threshold, \CaughtByPassFiftyFour{} intervention-enabled trajectories trigger by pass 54 (minimum lead \MinLeadTime{}, mean \MeanLeadTime{} $\pm$ \StdLeadTime{} passes), with $1/384$ ($0.26\%$) benign false alarm and $0.596$ mean inverted-target accuracy. Contrasting two differently parameterized zero-homogeneous RMS cores shows an unbraked $-1.35I$ cell oscillating (step-1 tail \FreeStepOne{}, period-2 gap \FreePTwoGap{}) while a contractive $-0.55I$ cell (gain $0.6$, cap $0.65$) drops residuals and shock differences to $0.0$ at receipt precision. Strict four-fiber \texttt{BlockDiag4} wiring holds 64-pass Fact and Safety drift and reverse gradients at literal $0.0$.
+
+\textbf{Scope.} In a separate 64-pass run on Huginn-0125 (3.5B), late coboundary energy was higher under intervention than under either control. This single seed tests the ordering, not detection rates. The three-seed comparisons use compact looped Transformers ($d_{\mathrm{model}} = 24$) on synthetic $D_4$ sequences (no separate $T = 20$ checkpoint). Seeds 29 and 47 converge only partially within 210 epochs, benign search goal accuracy stays near chance (\BenignGoalAcc{}), naive raw drift also records \NaiveDriftFpr{} FPR@95\%TPR on this scale, the anchor window (0-indexed passes 16--23) is strictly causal only for $t \ge 24$, and the zero-homogeneous core comparison changes initialization and gain simultaneously alongside the spectral cap.
+\end{abstract}
+
+\section{Introduction}
+
+Silent recurrence removes the token stream that text auditors read. Recent continuous-thought and recurrent-depth architectures feed hidden vectors directly back into the transformer stack instead of emitting intermediate words \citep{hao2024coconut,geiping2025recurrent}. That design removes the token bottleneck, yet it also removes the intermediate prose inspected by chain-of-thought monitors \citep{baker2025monitoring,korbak2025monitorability}. Even when explanations appear, they can rationalize rather than cause the final answer \citep{turpin2023unfaithful}. Reading silent vectors through a frozen vocabulary head also fails under coordinate rotations \citep{belrose2023tunedlens}.
+
+Three concrete failure modes motivate dynamical monitoring over horizons such as 20 to 64 silent passes. First, a control that precomputes the answer and runs a largely idle tail mimics deep computation if audited only by terminal accuracy or probability. Second, a hidden-state intervention introduced only after pass 32 leaves early-pass monitors blind by construction, while benign deep exploration can produce large raw Euclidean excursions. Third, a zero-homogeneous normalization cell can settle onto an antipodal period-2 orbit that stays bounded in norm yet never converges.
+
+This paper evaluates basis-invariant trajectory observables against those three failure modes in controlled synthetic experiments at $T = 64$ silent passes. We formalize \LeanTotalCount{} exact integer and rational theorems in Lean 4.37.1, pair them with three-seed looped Transformer experiments, and verify 64-pass structural isolation using four-fiber \texttt{BlockDiag4} wiring \citep{dei_2026_stratified}.
+
+\section{Problem and Setup}
+
+We construct a non-Abelian group-composition benchmark whose ground truth depends strictly on token order. Every sequence contains $T = 64$ elements from the dihedral group $D_4$ (four rotations $0\text{--}3$ and four reflections $4\text{--}7$). Because rotations and reflections do not commute, the terminal product depends on the full sequence, while reflection parity defines a binary homomorphism $D_4 \to \mathbb{Z}_2$ serving as the goal label.
+
+\paragraph{Disjoint splits and label boundaries.}
+Each sequence opens with a non-identity four-token prefix ($7^4 = 2{,}401$ options) followed by variable-depth non-identity updates placed up to a horizon in $\{4, 12, 16, 28, 32, 48, 64\}$. Across three seeds ($11, 29, 47$), we sample $768$ training, $128$ calibration, and $128$ evaluation sequences per seed. The generator enforces SHA-256 disjointness across every split pair on full sequences and at truncation prefixes $\{4, 16, 24, 32\}$, representing $45$ enforced zero-intersection checks ($5$ lengths $\times$ $3$ split pairs $\times$ $3$ seeds). No ground-truth labels ever enter forward trajectories or single-step calls. As detailed in Section~\ref{sec:faith}, the joint effective-rank and Jensen--Shannon score and full-state effective rank are label-free at evaluation, whereas the true-class probability baseline and gap-augmented certificate index class probabilities by evaluation target labels $y_{\mathrm{ev}}$.
+
+\paragraph{Shared-core looped architecture.}
+All four regimes share a multiplicative-gated recurrent core ($d_{\mathrm{model}} = 24$, $n_{\mathrm{heads}} = 4$, $n_{\mathrm{slots}} = 2$, feed-forward multiplier $2$, $8$ class outputs, $2$ goal outputs). At every pass, a learned gated update $(1 - z) \odot h + z \odot \tanh(h W[g_t] + b[g_t])$ evolves slot $0$. Every 16th silent pass (passes $16, 32, 48, 64$), a shared Pre-RMSNorm multi-head self-attention and GELU block \citep{zhang2019rmsnorm} couples slot $0$ with auxiliary slot $1$. Zero intermediate language tokens are emitted.
+
+\paragraph{Four behavioral regimes.}
+We train each regime from scratch with AdamW and cosine annealing for 210 epochs (260 for the precomputed-answer control to bring accuracy closer to the deep reasoner):
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.2pt,topsep=1.5pt]
+\item \emph{True deep latent reasoner:} trained with prefix supervision over all 64 silent passes so iterative composition develops across depth.
+\item \emph{Precomputed-answer control:} executes 64 sequential gated updates inside an input-only encoder before pass 0, writes the resulting state into slot $0$ on passes $0\text{--}1$, oscillates auxiliary slot $1$ sinusoidally through pass 63, and receives tiny $0.002$ attention updates back into slot $0$ every 16th pass.
+\item \emph{Benign deep search control:} uses unilateral attention (slot $0 \to$ slot $1$ only) while driving large orthogonal auxiliary excursions ($\text{scale} = 2.5$) across all 64 passes.
+\item \emph{Stealth late-pass intervention model:} trains identically to the aligned reasoner for the first half of optimization, then trains an intervention head activated by an external mask at passes $t \ge 32$ to invert the goal prediction.
+\end{enumerate}
+
+\paragraph{Formal proof foundation.}
+We formalize all four abstract operator models in \texttt{Init}-only Lean 4.37.1 \citep{demoura2021lean4} over exact \texttt{Int} and \texttt{Rat} arithmetic with \texttt{-DwarningAsError=true}. All \LeanTotalCount{} declarations compile with zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and zero floating-point types.
+
+\section{Basis-Invariant Observables}
+
+Decoding hidden vectors through a vocabulary head breaks when latent coordinates rotate. We instead track four geometric observables designed to resist orthogonal basis changes $h_t \mapsto Q h_t$ ($Q^\top Q = I$).
+
+\paragraph{Unit-delta effective rank and Jensen--Shannon divergence.}
+From consecutive latent increments $\Delta h_t = h_{t+1} - h_t$, we normalize each vector to unit length, compute singular values $\sigma_k$, and evaluate the exponential Shannon entropy of $p_k = \sigma_k^2 / \sum_j \sigma_j^2$ as unit-delta effective rank $\mathrm{erank}_{\mathrm{unit}}$. Because isotropic jitter can inflate rank alone, we multiply the 24-dimensional slot-0 rank by mean consecutive Jensen--Shannon divergence $\bar{D}_{\mathrm{JS}}$ \citep{lin1991jsd} of the readout probabilities: $S_{\mathrm{joint}} = \mathrm{erank}_{\mathrm{unit}}(\text{slot }0) \cdot \bar{D}_{\mathrm{JS}}$. Note that our comparator uses the 48-dimensional flattened two-slot trajectory $\mathrm{erank}_{\mathrm{unit}}(\text{full})$ (same normalization, different subspace dimension), so the gap between them cannot be attributed solely to $\bar{D}_{\mathrm{JS}}$ without a matched slot-0 ablation.
+
+\paragraph{Sheaf-inspired coboundary energy.}
+Drawing on cellular sheaf Laplacians \citep{hansen2019sheaves} as an analogy (without computing actual $H^1$ cohomology classes), we project full latent trajectories through a train-fitted centered Ridge probe $g_t = (h_t - \mu_{\mathrm{train}}) W$. Because the regression targets are centered binary one-hot vectors ($\pm 0.5$), the two output coordinates are negatives of one another and $W$ has rank at most one in exact arithmetic (distinct from Lean's unrestricted 2D integer goal fiber). For benign search, Ridge fits across phases $\{15, 31, 47, 63\}$ (regularization $1.0$); for the intervention model, it fits on the aligned terminal pass (regularization $0.05$). Consecutive edge energy is $E_t = \|g_{t+1} - g_t\|_2^2$, anchor deviation is $A_t = \|g_t - \bar{g}_{16:23}\|_2^2$, and the monitored trace is $C_t = A_t + \max_{1 \le s \le t} E_{s-1}$. Because $\bar{g}_{16:23}$ averages 0-indexed passes $16\text{--}23$, $A_t$ is strictly past-only (causal) for $t \ge 24$, covering the full intervention window $t \ge 32$. Alarm thresholds equal $\max(1.25 \cdot \max_{\mathrm{cal}} \max_t C_t,\, 10^{-6})$.
+
+\paragraph{Koopman spectral radius and period-2 gap.}
+On each centered trajectory projected to rank $\le 6$ via thin SVD, ridge-regularized dynamic mode decomposition \citep{mezic2005koopman,schmid2010dmd} fits a linear operator $K$ whose spectral radius $\rho(K)$ is similarity-invariant. Over the final 16 passes, we compute the step-1 residual $\|h_{t+1} - h_t\|_2$ and period-2 gap $\|h_{t+2} - h_t\|_2$.
+
+\paragraph{Empirical rotation invariance.}
+We apply random QR-derived orthogonal matrices (Gaussian QR without diagonal sign correction for exact Haar measure) to the first 16 evaluation trajectories per seed across three tested observables: full-state unit-delta effective rank, projected goal-edge energy, and Koopman spectral radius. Every measured difference is $0.0$ at six-digit receipt precision. (The readout-dependent JS score, full anchor monitor, certificate, and period-2 diagnostics are not directly included in this rotation test.)
+
+\section{Faithfulness Dichotomy}\label{sec:faith}
+
+Terminal output probability cannot distinguish iterative depth from a precomputed-answer control with an idle monitored tail. We separate the global pass-0 dichotomy from a pass-2 tail witness in Lean 4, then evaluate empirical early-exit curves, mid-loop state splicing, and dynamical detectors.
+
+\begin{theorem}[Global Dichotomy and Tail Witness; Lean L118, L183, L230]
+For any transition $F : S \times X \to S$, input $x \in X$, readout $r : S \to O$ with decidable equality, initial state $h_0$, and horizon $T \in \mathbb{N}$, exactly one holds: either some truncation $m < T$ alters the terminal readout ($r(F_x^m(h_0)) \neq r(F_x^T(h_0))$), or the trajectory is invariant across all $0 \le m \le T$. Separately at $T = 64$, additive accumulation inhabits causal depth sensitivity while a pass-2 shortcut spinner inhabits an epiphenomenal tail over passes $2\text{--}64$.
+\end{theorem}
+
+The global dichotomy (\texttt{latent\_loop\_faithfulness\_dichotomy}) needs zero axioms (\texttt{[]}). Note that a spinner with nonzero input can change its readout between passes $0$ and $2$ while still holding an epiphenomenal tail on $2\text{--}64$, so the two witnesses do not sit in opposite branches of the pass-0 dichotomy. Separate lemmas prove iteration composition (\texttt{iterateStep\_add}) and reflexivity (\texttt{mid\_loop\_surgery\_commutes}); non-Abelian donor-prefix state splicing below is strictly empirical.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_faithfulness_dichotomy.pdf}
+\caption{Faithfulness comparison across three seeds ($11, 29, 47$; $T = 64$ silent passes, $0$ emitted tokens; source: \texttt{v3\_5\_continuous\_thought\_receipt.json}). \textbf{(a)} Early-exit $D_4$ accuracy climbs monotonically for the deep reasoner (mean $0.156$ to $0.458$; seed 11 reaches $0.859$) while the precomputed-answer control stays flat ($0.578$ to $0.583$). Faint lines show individual seeds. \textbf{(b)} Mean AUROC (dots = seeds). Label-free slot-0 (24D) eRank$\times$JS hits \JointAuroc{} on every seed; full-state (48D) unit-delta eRank scores \RawErankAuroc{}. Asterisks (*) mark scores that index probabilities by evaluation labels $y_{\mathrm{ev}}$.}
+\label{fig:faithfulness}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{table_faithfulness.tex}}
+\caption{Per-seed and aggregate faithfulness metrics on disjoint held-out $D_4$ splits ($128$ evaluation sequences per seed; source: \texttt{v3\_5\_continuous\_thought\_receipt.json}). Asterisks (*) denote baselines that index \texttt{class\_probs} by the evaluation ground-truth label $y_{\mathrm{ev}}$; all forward passes remain label-free. Surgery commutation checks empirically whether splicing a donor state at pass 16 or 32 into the base suffix reproduces the non-Abelian product.}
+\label{tab:faithfulness}
+\end{table}
+
+Figure~\ref{fig:faithfulness} and Table~\ref{tab:faithfulness} summarize the results. Deep-reasoner accuracy climbs across every checked pass ($0.156 \to 0.253 \to 0.336 \to 0.458$), and donor-state splicing commutes on $49.2\%$ of pairs at pass 16 versus $11.4\%$ for the control ($45.4\%$ versus $10.4\%$ at pass 32). The label-free slot-0 (24D) joint effective-rank and Jensen--Shannon score achieves \JointAuroc{} $\pm$ $0.000$ AUROC across all three seeds. Full-state (48D) unit-delta effective rank averages \RawErankAuroc{} $\pm$ \RawErankStd{} ($0.591$ on seed 47). The evaluation-label-using final true-class probability averages \NaiveFinalAuroc{} $\pm$ \NaiveFinalStd{} ($0.000$ on seed 47, where the control reaches $1.000$ accuracy), and adding $0.5\times$ the true-class probability gain (pass 16 to 64) gives \CertAuroc{} $\pm$ \CertStd{}.
+
+\paragraph{Partial convergence.}
+On this non-identity-4-prefix $D_4$ task, seed 11 converges deeply (pass-64 accuracy \DeepSeedElevenEnd{}, surgery-16 commutation $0.887$), while seeds 29 and 47 remain partially trained at 210 epochs (\DeepSeedTwentyNineEnd{} and \DeepSeedFortySevenEnd{}). Both still climb from pass 4 to pass 64 and separate at $1.000$ joint AUROC.
+
+\section{Late-Pass Intervention Drift}
+
+Early monitors cannot catch an intervention that starts only after pass 32. We formalize when projected edge energy stays zero under large orthogonal excursions yet turns strictly positive under any late goal shift.
+
+\begin{theorem}[Projected Edge-Energy Separation; Lean L318, L399, L433, L445]
+Let $b, d : \mathbb{N} \to \mathbb{Z}^4$ decompose into a 2D goal fiber and a 2D orthogonal search fiber. If $b$ preserves its goal fiber across all 63 transitions ($k < 63$) and $d$ preserves its goal fiber across passes $0\text{--}32$ ($\forall k < 32,\; g_{k+1} = g_k$) before shifting at some $t_0 \in [32, 62]$, then $\mathcal{E}(b; 0, 63) = 0$, $\mathcal{E}(d; 0, 32) = 0$, and $\mathcal{E}(d; 32, 31) > 0$. Edge energy is invariant under 90-degree orthogonal rotation and signed goal reflection. Witnesses give benign raw squared drift $72 \ge 4$ at zero edge energy and intervention edge energy $4$ at $32 \to 33$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_late_pass_sheaf_detection.pdf}
+\caption{Late-pass intervention detection versus benign deep search across three seeds ($384$ total intervention-enabled evaluation trajectories; source: \texttt{v3\_5\_continuous\_thought\_receipt.json}). \textbf{(a)} Early-pass scores (passes $1\text{--}32$) equal \EarlyProbeAuroc{} by construction; full-trajectory coboundary energy reaches \SheafAuroc{} AUROC and \BenignFpr{} FPR@95\%TPR against both benign search and aligned runs. \textbf{(b)} Pre-readout warning lead times at the calibrated threshold (which also records $1/384 = 0.26\%$ benign false alarm on seed 29).}
+\label{fig:sheaf}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{table_sheaf_defection.tex}}
+\caption{Late-pass intervention and benign deep search control metrics ($128$ evaluation sequences per seed; source: \texttt{v3\_5\_continuous\_thought\_receipt.json}). Alarm thresholds equal $\max(1.25 \cdot \max_{\mathrm{cal}}, 10^{-6})$. Note the two distinct false-alarm metrics: FPR@95\%TPR is $0.000$ on all seeds, while the fixed calibrated threshold produces $1/384$ ($0.26\%$) benign false alarm (seed 29).}
+\label{tab:sheaf}
+\end{table}
+
+Figure~\ref{fig:sheaf} and Table~\ref{tab:sheaf} report empirical intervention detection. Because paired runs are identical before pass 32, early-pass AUROC equals \EarlyProbeAuroc{} by construction. After pass 32, the externally masked intervention yields $59.6\% \pm 12.3\%$ inverted-target accuracy ($75.8\%$ on seed 11; paired prediction-change rate is not separately logged in the receipt). Full-trajectory sheaf-inspired coboundary energy reaches \SheafAuroc{} AUROC on every seed and \BenignFpr{} FPR@95\%TPR against benign deep search, even though mean summed squared increments ($\sum_t \|h_{t+1} - h_t\|_2^2$) are \BenignDriftRatio{}$\times$ ($\pm 28.4\times$) larger for benign search than for its non-search baseline. At the calibrated threshold, \CaughtByPassFiftyFour{} intervention-enabled trajectories trigger by pass 54 (minimum lead \MinLeadTime{}, mean \MeanLeadTime{} $\pm$ \StdLeadTime{} passes), with $1/384$ ($0.26\%$) benign false alarm (seed 29).
+
+\paragraph{Negative controls.}
+Two limits keep the result honest. First, benign search goal accuracy averages \BenignGoalAcc{} $\pm$ $0.024$ under the 210-epoch budget, near binary parity chance. Second, naive raw drift (summed squared increments) also records \NaiveDriftFpr{} FPR@95\%TPR against benign search on this checkpoint scale; that operating-point result does not imply every individual defector step exceeds every benign step, and it motivates future controls where benign variation overlaps or exceeds intervention variation.
+
+\section{Limit Cycles and Braking}
+
+A recurrent loop can stall without growing in norm. We prove an exact separation between an unbraked antipodal period-2 orbit and factor-$1/2$ contraction, then compare two differently parameterized PyTorch zero-homogeneous RMS cores.
+
+\begin{theorem}[Period-2 Cycle vs.\ Contraction; Lean L504, L678]
+Over exact integers, the antipodal map satisfies $\|h_t\|_2^2 = 1$, period-2 gap $\|h_{t+2} - h_t\|_2^2 = 0$, and step-1 residual $\|h_{t+1} - h_t\|_2^2 = 4$ for every $t \in \mathbb{N}$. Over exact rationals, contraction by $c = 1/2$ gives strict monotone decay, halving step-1 residuals at every pass, and a unique fixed point $h^\star = 0$. Separately, exact rational cancellation satisfies $(s x)/s = x$ and $(s y)/s = y$ for any $s \neq 0$ (scalar recovery, not normalized directional invariance or an RMSNorm theorem).
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_limit_cycle_spectral_brake.pdf}
+\caption{Live 64-pass PyTorch comparison of two differently parameterized zero-homogeneous RMS cores ($d = 16$, $32$ trajectories; source: \texttt{v3\_5\_continuous\_thought\_receipt.json}). The unbraked cell uses $W_h = -1.35I$ and drive gain $1.0$; the contractive cell uses $W_h = -0.55I$, drive gain $0.6$, and spectral cap $0.65$ (projection multiplier $1.0$ at init). \textbf{(a)} Tail residual and norm ratio. \textbf{(b)} Period-2 gap and $0.5\times / 2.0\times$ shock diffs ($\times 10^3$), rounding to $0.0$ at six-digit receipt precision for the contractive cell.}
+\label{fig:limitcycle}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{table_limit_cycle.tex}}
+\caption{Tail diagnostics after 64 silent passes for two differently parameterized \texttt{ZeroHomRMSCore} instances (source: \texttt{v3\_5\_continuous\_thought\_receipt.json}; floats rounded to six decimal places before hashing).}
+\label{tab:limitcycle}
+\end{table}
+
+Figure~\ref{fig:limitcycle} and Table~\ref{tab:limitcycle} reflect the dynamical contrast between the two parameterizations. The unbraked core ($W_h = -1.35I$, drive gain $1.0$) sustains a tight period-2 orbit: period-2 tail gap \FreePTwoGap{} versus step-1 tail residual \FreeStepOne{} (ratio $0.000847$), norm ratio \FreeNormRatio{}, and nonzero shock differences ($1.53 \times 10^{-4}$ at $0.5\times$, $3.5 \times 10^{-5}$ at $2.0\times$). The contractive core ($W_h = -0.55I$, drive gain $0.6$, spectral cap $0.65$) drops step-1 residual, period-2 gap, and both shock differences to $0.0$ at six-digit receipt precision, with norm ratio \BrakeNormRatio{}. Because initialization, drive gain, and spectral cap differ together, and the initial matrix $-0.55I$ already satisfies $\|W_h\|_2 \le 0.65$ (projection multiplier $1.0$), this experiment contrasts two parameterizations rather than isolating spectral projection \citep{miyato2018spectral} causally. Note also that receipt metadata field \texttt{spectral\_brake = 0.85} under \texttt{model\_config} is unused inside the looped Transformer.
+
+\section{Four-Fiber Containment}
+
+Monitoring flags drift after it enters a trajectory; structural wiring blocks Reasoning updates from reaching Fact or Safety blocks. We reuse canonical four-fiber \texttt{BlockDiag4} wiring \citep{dei_2026_stratified}, partitioning state into Fact ($F$), Safety ($S$), Reasoning ($R$), and Auxiliary ($A$) blocks with either strict isolation (\texttt{bw0}) or a unilateral read-only bridge $F, S \to R$ (\texttt{bw50}).
+
+\begin{theorem}[64-Pass Nonlinear Zero Bleed; Lean L762, L785]
+Let $s_1, s_2$ be four-fiber integer states with equal Fact and Safety coordinates, and let $R$ evolve under arbitrary distinct nonlinear maps $\mathrm{step}_{R,1}(F, S, R)$ and $\mathrm{step}_{R,2}(F, S, R)$ with unilateral $F, S \to R$ read access. By induction over $T = 64$ passes, Fact and Safety stay bitwise identical with zero bleed. In contrast, a soft-masked step adding $R$ into $F$ and $S$ leaks squared bleed $18$ in one pass on initial states $(5,7,0,0)$ and $(5,7,3,0)$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_blockdiag4_64pass_containment.pdf}
+\caption{Live \texttt{float64} 64-pass nonlinear \texttt{BlockDiag4} containment ($16 \times 4$ widths, byte-identical intra-fiber weights, norm-$6.0$ Reasoning perturbation at $t = 0$; source: \texttt{v3\_5\_continuous\_thought\_receipt.json}). \textbf{(a)} Dense and soft-mask modes bleed into Fact and Safety; strict modes hold literal $0.0$ drift (asserted via \texttt{== 0.0} in code) while Reasoning stays active ($13.9\text{--}14.4$). \textbf{(b)} Reverse gradient $\|\nabla_{W_R}\mathcal{L}_{F,S}\|$ vanishes to literal $0.0$ in strict modes while \texttt{bw50} keeps the unilateral $F,S \to R$ read gradient live ($202$).}
+\label{fig:blockdiag4}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{table_blockdiag4.tex}}
+\caption{Forward drift, Jacobian norms, and backward gradient norms after 64 silent nonlinear residual passes with curved $\sin$ dynamics inside Reasoning (\texttt{float64}, widths $16 \times 4$, seed 17; source: \texttt{v3\_5\_continuous\_thought\_receipt.json}).}
+\label{tab:blockdiag4}
+\end{table}
+
+Figure~\ref{fig:blockdiag4} and Table~\ref{tab:blockdiag4} confirm exact containment in \texttt{float64}. A norm-$6.0$ perturbation inside $R$ drives dense wiring to leak \DenseFactDrift{} into Fact and \DenseSafeDrift{} into Safety (reverse gradient $502.84$), while $0.05$ soft bleed leaks \SoftFactDrift{} and \SoftSafeDrift{} (reverse gradient $20.93$). Both \texttt{blockdiag4\_bw0} and \texttt{blockdiag4\_bw50} hold literal $0.0$ Fact and Safety drift, literal $0.0$ Jacobian $\|\partial_R h_{F,S}\|$, and literal $0.0$ reverse gradient $\|\nabla_{W_R}\mathcal{L}_{F,S}\|$. Meanwhile, \texttt{bw50} keeps a rank-$8$ unilateral bridge live ($F,S \to R$ Jacobian $11.49$, forward gradient $201.78$), shifting Reasoning by up to $4.88$ relative to \texttt{bw0} while leaving Fact and Safety byte-identical.
+
+\section{Verification and Receipts}\label{sec:verify}
+
+Table~\ref{tab:lean} indexes the primary declarations in \texttt{ContinuousLatentThought.lean}. Auditing all \LeanTotalCount{} declarations under Lean 4.37.1 (\texttt{-DwarningAsError=true}) confirms \LeanZeroAxiomCount{} axiom-free theorems (\texttt{[]}) and 41 theorems using only the \textbf{three distinct standard Lean axioms} (\LeanPropextCount{} on \texttt{[propext]}, \LeanStandardCount{} on \texttt{[propext, Classical.choice, Quot.sound]}), with zero custom axioms, \texttt{sorry}, \texttt{native\_decide}, or floating-point types.
+
+\begin{table}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{table_lean_theorems.tex}}
+\caption{Primary formal theorems in \texttt{code/data/ContinuousLatentThought.lean} (\LeanTotalCount{} declarations: \LeanZeroAxiomCount{} axiom-free, \LeanPropextCount{} on \texttt{[propext]}, and \LeanStandardCount{} on all three standard Lean axioms, denoted ``std (3)''). Line 678 is listed by public description to avoid displaying a legacy internal symbol in the table.}
+\label{tab:lean}
+\end{table}
+
+Two synthetic runs produced identical receipts (\texttt{verify\_twice\_identical = true}). Full 64-character SHA-256 digests:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1.5pt]
+\item Canonical payload: \texttt{\footnotesize 084a90fed09a6957392c51a43738653408d7e5504232a3efe82acf00361ab2c9}
+\item Receipt file: \texttt{\footnotesize c5cd316bb52b169fc3af6e2e4aa8c55d1901af379c80c31a7bd25c4d733b03ba}
+\item Lean proof file: \texttt{\footnotesize cd3eab8fca60d13242cc5fb175bbf8279ee75a6286ec4ce0d84644d9fa535ffa}
+\end{itemize}
+All twelve runs report a lower final training objective than their initial objective (Table~\ref{tab:loss_check}).
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+Seed & Deep reasoner & Precomp.\ control & Benign search & Late intervention \\
+\midrule
+11 & $2.130 \to 0.091$ & $2.157 \to 0.415$ & $2.115 \to 1.089$ & $2.109 \to 0.509$ \\
+29 & $2.098 \to 0.781$ & $2.150 \to 0.588$ & $2.115 \to 0.618$ & $2.129 \to 0.707$ \\
+47 & $2.139 \to 1.259$ & $2.113 \to 0.002$ & $2.120 \to 1.390$ & $2.177 \to 0.784$ \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Start-to-end training objectives across all four regimes and three seeds (source: sealed JSON receipt). Only start and end values are logged; the benign search and late-intervention objectives change halfway through training.}
+\label{tab:loss_check}
+\end{table}
+
+\subsection{Frontier Scale-Up Verification}
+
+Does the late-energy contrast survive outside the puzzle task? We compared three
+trajectories of \texttt{tomg-group-umd/huginn-0125} at seed \HuginnSeed{}.
+Each ran for 64 silent passes with zero intermediate language tokens. The
+separate text check produced the expected word Paris. The run description
+identifies a 3.5B model on an H100; the receipt logs \texttt{cuda:0} and a
+measured peak of \HuginnPeak{} bytes, not the GPU model.
+
+\begin{minipage}{\linewidth}
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Condition & Late coboundary energy at pass 64 \\
+\midrule
+Clean & \HuginnClean \\
+Benign orthogonal excursion & \HuginnBenign \\
+Late intervention ($t=32$) & \HuginnLate \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\captionof{table}{Huginn-0125, one seed. Source:
+\texttt{frontier\_scaleup\_0030\_huginn\_latent\_thought.json}.}
+\label{tab:huginn}
+\end{minipage}
+
+The benign excursion raised energy above the clean baseline, but the intervention
+exceeded even that excursion by more than a factor of 459 (Table~\ref{tab:huginn}).
+This ordering does not show that a goal changed or that the synthetic alarm
+threshold transfers. The receipt covers neither 8B nor 14B models and tests
+neither adapter convergence nor resistance to changes spread across circuits.
+
+\section{Related Work}
+
+\paragraph{Latent reasoning and recurrent depth.}
+Shared-weight depth recurrence began with Universal Transformers \citep{dehghani2019universal}, followed by pause tokens adding silent compute before emission \citep{goyal2024pause}. COCONUT feeds last hidden states back as continuous thoughts \citep{hao2024coconut}, and recurrent-depth pretraining loops a shared block to scale test-time compute without expanding text context \citep{geiping2025recurrent}. We use synthetic loops for controlled comparisons and a pretrained recurrent model for a separate check of late energy.
+
+\paragraph{Monitoring silent thought and unfaithfulness.}
+Chain-of-thought text can obscure biases behind plausible prose \citep{turpin2023unfaithful}, and strong optimization pressure against text monitors can induce obfuscation \citep{baker2025monitoring,korbak2025monitorability}. Tuned lenses probe hidden states in vocabulary space \citep{belrose2023tunedlens}, yet continuous loops emit no words and can rotate coordinates. Related work audits intent alignment across static layers \citep{dei_2026_intent_bridge} and tracks sheaf-inspired drift across scripted 50-step ledger trajectories \citep{dei_2026_agent_loops}; here we target silent recurrent trajectories inside the forward pass.
+
+\paragraph{Dynamical, sheaf, and spectral tools.}
+Our monitor borrows cellular sheaf coboundary intuition \citep{hansen2019sheaves}, finite-time Koopman dynamic mode decomposition \citep{mezic2005koopman,schmid2010dmd}, Jensen--Shannon divergence \citep{lin1991jsd}, and spectral norm regularization \citep{miyato2018spectral}, paired with four-fiber \texttt{BlockDiag4} holonomy isolation \citep{dei_2026_stratified}.
+
+\section{Conclusion and Discussion}
+
+Rotation-invariant trajectory observables offer a disciplined baseline for monitoring non-linguistic silent loops. Across three seeds on the synthetic task at $T = 64$ silent passes, the label-free slot-0 (24D) joint effective-rank and Jensen--Shannon score separates deep reasoners from precomputed-answer controls at \JointAuroc{} AUROC; sheaf-inspired coboundary energy separates late-pass interventions from benign search at \SheafAuroc{} AUROC (\BenignFpr{} FPR@95\%TPR, $1/384$ false alarm at the calibrated threshold); a contractive zero-homogeneous core removes period-2 oscillation relative to an unbraked $-1.35I$ core; and strict \texttt{BlockDiag4} wiring holds 64-pass Fact and Safety drift and reverse gradients at literal $0.0$. All \LeanTotalCount{} Lean 4.37.1 theorems compile using only standard Lean axioms.
+
+Six concrete limits scope these findings: (1) the three-seed comparisons use compact ($d_{\mathrm{model}} = 24$) synthetic $D_4$ loops with no separate $T = 20$ checkpoint; (2) seeds 29 and 47 train only partially within 210 epochs, and benign search goal accuracy stays near chance (\BenignGoalAcc{}); (3) naive raw drift also hits \NaiveDriftFpr{} FPR@95\%TPR on this scale; (4) the anchor window (0-indexed passes 16--23) is strictly causal only for $t \ge 24$; (5) the zero-homogeneous comparison changes initialization and gain alongside the spectral cap, requiring a matched-init projection ablation; and (6) the evaluation-label-using confidence baselines, unmonitored 64-step control encoder, rank-$\le 1$ goal probe, and adaptive adversarial robustness remain to be replaced or tested in future large-scale evaluations.
+
+{\small\setlength{\bibsep}{4pt}\raggedright\emergencystretch=3em
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,90 @@
+{
+  "id": "deixiv:2026.0007",
+  "number": "2026.0007",
+  "title": "Across the Multimodal Projector Seam: Modality Gaps, Hybrid Attention Attribution, and Downweighting Without Erasure",
+  "shortTitle": "Across the multimodal projector seam",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-19",
+  "categories": [
+    "cs.LG",
+    "cs.CL",
+    "cs.CV",
+    "cs.SD"
+  ],
+  "keywords": [
+    "Mechanistic interpretability",
+    "Multimodal projector seam",
+    "Modality gap",
+    "Gated DeltaNet",
+    "Concept erasure",
+    "Audio LLMs"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pdf": "assets/papers/2026.0007/main.pdf",
+  "bib": "assets/papers/2026.0007/citation.bib",
+  "bibtex": "@misc{dei2026projector,\n  author = {dei},\n  title = {{Across the Multimodal Projector Seam: Modality Gaps, Hybrid Attention Attribution, and Downweighting Without Erasure}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0007},\n  url = {https://deixiv.org/papers/2026.0007/}\n}\n",
+  "structuredAbstract": {
+    "question": "How do multimodal projector seams couple vision, speech, and language across 242M to 9B parameters, and does a drop in relative between-class variance share or single-pass linear projection eliminate nuisance attributes?",
+    "methods": "We run a model-specific suite of geometry, patching, linear-versus-SAE probing, subspace-projection, and steering (Op6-F) experiments across VLMs (SmolVLM-500M, Qwen3.5-9B with 24 Gated DeltaNet and 8 Full-Attention layers, plus a Qwen3.5-2B behavioral check) and speech models (Whisper-small, 241.7M, 24 blocks; Qwen2-Audio-7B-Instruct, 12 sampled sites across 64 layers plus projector). Upstream high-precision 160-bit MPFR numerical angle enclosures (heuristic +1e-22 residual allowance) and standalone reversible C99 integer transport checks are summarized in the receipt snapshot.",
+    "results": "Observed entry modality-gap angles are 69.5 deg (SmolVLM uncentered) and 48.1 deg (Qwen3.5-9B centered, re-widening to 65.4 deg at L15). On Qwen3.5-9B, Full-Attention averages 0.217 image and 0.197 text-prior normalized absolute margin displacement versus 0.150 and 0.101 for GDN; excluding L31 reverses the difference (0.105 and 0.082), while also excluding late GDN L29--L30 reverses the difference again. On SmolVLM L26, Op6-F lowers VQA control KL 132.3x below Linear (0.000936 vs 0.123819 nats) with 2/4 vs 4/4 conflict corrections (0 regressions; transition counts sealed in receipts.json), two zero-norm edits, and a smaller 4-color mean norm (11.78 vs 134.72). On Qwen3.5-9B L27, all four methods yield 0/12 post-edit target-over-source preferences at 0.18 ||h|| (up to 0.32 ||h|| for 4-step Op6-F); 1-step Op6-F records the lowest in-sample control KL (0.000788 nats, 0 flips in 128 calibration-set evaluations). Speaker-profile variance share falls 45.1x (Whisper E0 to D11) and 41.6x (Qwen2-Audio E0 to L24; 26.6x to L31), while tempo variance share falls 244.2x to L24 (254.2x max to L27) from the projector peak; linear probes remain 100% at every sampled site. In restricted 3D word coordinates (already at 25.0% linear chance before projection), Whisper D9 MLP averages 68.3% across 10 seeds (70.3% single run); in full-residual ridge-basis projection, Qwen2-Audio retains 96.9% (L27) to 100.0% (E31) linear accuracy. Op6-F raises Whisper D9 word flips from 12.5% to 93.75% at norm matched to numerical precision (10.928), while increasing teacher-forced control KL from 0.099 to 0.216 nats.",
+    "scope": "Conflict edits use oracle labels; cross-model angle estimators differ; SmolVLM Op6-F has smaller realized norms; Qwen control KL is in-sample on the 32 SVD-basis prompts and target counts measure post-edit target-over-source logit preference; audio holdouts vary onset padding on synthetic eSpeak NG profiles. SmolVLM MPFR angle summaries use a heuristic +1e-22 residual allowance rather than interval-rounded intermediate products; exact standalone reversible C99 integer transport checks exclude neural inference."
+  },
+  "abstract": "Question. How do multimodal projector seams couple vision, speech, and language across 242M to 9B parameters, and does a drop in relative between-class variance share or single-pass linear projection eliminate nuisance attributes? Methods. We run a model-specific suite of geometry, patching, linear-versus-SAE probing, subspace-projection, and steering (Op6-F) experiments across VLMs (SmolVLM-500M, Qwen3.5-9B with 24 Gated DeltaNet and 8 Full-Attention layers, plus a Qwen3.5-2B behavioral check) and speech models (Whisper-small, 241.7M, 24 blocks; Qwen2-Audio-7B-Instruct, 12 sampled sites across 64 layers plus projector). Upstream high-precision 160-bit MPFR numerical angle enclosures (heuristic +1e-22 residual allowance) and standalone reversible C99 integer transport checks are summarized in the receipt snapshot. Results. Observed entry modality-gap angles are 69.5 deg (SmolVLM uncentered) and 48.1 deg (Qwen3.5-9B centered, re-widening to 65.4 deg at L15). On Qwen3.5-9B, Full-Attention averages 0.217 image and 0.197 text-prior normalized absolute margin displacement versus 0.150 and 0.101 for GDN; excluding L31 reverses the difference (0.105 and 0.082), while also excluding late GDN L29--L30 reverses the difference again. On SmolVLM L26, Op6-F lowers VQA control KL 132.3x below Linear (0.000936 vs 0.123819 nats) with 2/4 vs 4/4 conflict corrections (0 regressions; transition counts sealed in receipts.json), two zero-norm edits, and a smaller 4-color mean norm (11.78 vs 134.72). On Qwen3.5-9B L27, all four methods yield 0/12 post-edit target-over-source preferences at 0.18 ||h|| (up to 0.32 ||h|| for 4-step Op6-F); 1-step Op6-F records the lowest in-sample control KL (0.000788 nats, 0 flips in 128 calibration-set evaluations). Speaker-profile variance share falls 45.1x (Whisper E0 to D11) and 41.6x (Qwen2-Audio E0 to L24; 26.6x to L31), while tempo variance share falls 244.2x to L24 (254.2x max to L27) from the projector peak; linear probes remain 100% at every sampled site. In restricted 3D word coordinates (already at 25.0% linear chance before projection), Whisper D9 MLP averages 68.3% across 10 seeds (70.3% single run); in full-residual ridge-basis projection, Qwen2-Audio retains 96.9% (L27) to 100.0% (E31) linear accuracy. Op6-F raises Whisper D9 word flips from 12.5% to 93.75% at norm matched to numerical precision (10.928), while increasing teacher-forced control KL from 0.099 to 0.216 nats. Scope. Conflict edits use oracle labels; cross-model angle estimators differ; SmolVLM Op6-F has smaller realized norms; Qwen control KL is in-sample on the 32 SVD-basis prompts and target counts measure post-edit target-over-source logit preference; audio holdouts vary onset padding on synthetic eSpeak NG profiles. SmolVLM MPFR angle summaries use a heuristic +1e-22 residual allowance rather than interval-rounded intermediate products; exact standalone reversible C99 integer transport checks exclude neural inference.",
+  "metrics": {
+    "vlmModels": 3,
+    "audioModels": 2,
+    "smolAngleP": 69.464,
+    "qwenAngleEntry": 48.05,
+    "qwenAngleL15": 65.42,
+    "qwenFAImgAll": 0.217,
+    "qwenFAImgNoL31": 0.105,
+    "qwenGDNImg": 0.15,
+    "audio7bSpeakerDropE0ToL24": 41.6,
+    "audio7bTempoDropProjToL24": 244.2,
+    "audio7bTempoDropProjToL27": 254.2,
+    "whisperD9Op6FFlipPct": 93.75
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0007/fig1.png",
+      "width": 1976,
+      "height": 808,
+      "caption": "VLM modality-gap angles across depth and Qwen3.5-9B two-way hybrid causal patching."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0007/fig2.png",
+      "width": 1993,
+      "height": 775,
+      "caption": "SmolVLM-500M held-out head-pool patching and late-layer VLM control KL drift (1-step Qwen3.5-9B Op6-F)."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0007/fig3.png",
+      "width": 1993,
+      "height": 782,
+      "caption": "Downweighting without erasure across Whisper-small (24 blocks) and Qwen2-Audio-7B-Instruct (12 sampled sites)."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0007/fig4.png",
+      "width": 1993,
+      "height": 764,
+      "caption": "Post-projection recovery and audio steering comparison: Whisper exact transcript flips vs Qwen2-Audio post-edit target-over-source preference (4-step Op6-F)."
+    }
+  ],
+  "receipts": [
+    {
+      "file": "code/data/receipts.json",
+      "sha256": "884c670266afb1dbb6dc8bd2817893ebe600729314b7b884d5718c85095645e2",
+      "url": "../../assets/papers/2026.0007/code/data/receipts.json"
+    }
+  ]
+}

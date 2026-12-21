@@ -1,0 +1,1463 @@
+{
+  "canonical_hash_excludes": [
+    "canonical_sha256",
+    "verify_twice_identical",
+    "timing_telemetry_ms"
+  ],
+  "canonical_sha256": "fc5d484c1c5298a2520adf5dd75650819a9c0ec08df58d19b1f51d6f026d0e40",
+  "layer1_lean_formal_proofs": {
+    "key_theorem_axioms": {
+      "GaugeUnitVerifier.dimensional_leak_counterexample": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GaugeUnitVerifier.dimensional_soundness": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "GaugeUnitVerifier.gauge_leak_inverts_branch_ranking": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "public_theorem_count": 80,
+    "source_file": "lean/GaugeUnitVerifier.lean",
+    "source_sha256": "6093b66e805fa526e392ed2304d6dd042ace5c2883afdf6741cb359bc70dfbaa",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "warning_as_error_passed": true,
+    "zero_axiom_verdict_count": 10,
+    "zero_axiom_verdicts": {
+      "GaugeUnitVerifier.verdict_accept_branch_res_ratio": [],
+      "GaugeUnitVerifier.verdict_accept_coupled_product": [],
+      "GaugeUnitVerifier.verdict_accept_downstream_sens": [],
+      "GaugeUnitVerifier.verdict_accept_op6b_exact_kl": [],
+      "GaugeUnitVerifier.verdict_accept_op6b_kkt_scalar": [],
+      "GaugeUnitVerifier.verdict_reject_isotropic_grad_norm": [],
+      "GaugeUnitVerifier.verdict_reject_mixed_frame_sum": [],
+      "GaugeUnitVerifier.verdict_reject_post_rmsnorm_ratio": [],
+      "GaugeUnitVerifier.verdict_reject_raw_weight_norm": [],
+      "GaugeUnitVerifier.verdict_reject_unscaled_branch_delta": []
+    },
+    "zero_custom_axioms": true
+  },
+  "layer1_python_typechecker": {
+    "accepted_count": 5,
+    "formulas": {
+      "branch_res_ratio": {
+        "changed_under_rescaling": false,
+        "expected_accept": true,
+        "expected_denominator": "",
+        "formula": "(||delta_h_b|| / ||H_block_out||)",
+        "message": "OK: (||delta_h_b|| / ||H_block_out||) is gauge-invariant (weight 0 in all frames)",
+        "offending_frame": null,
+        "rescaled_value": "6/35",
+        "signature": "BranchDelta(L,+1) / Residual(L,+1)",
+        "typecheck_ok": true,
+        "uncancelled_exponent": null,
+        "unit_value": "6/35",
+        "weights": {}
+      },
+      "coupled_product": {
+        "changed_under_rescaling": false,
+        "expected_accept": true,
+        "expected_denominator": "",
+        "formula": "((||(g_l P_act(H_block_out))|| * ||H_block_out||) * (||delta_h_b|| / ||H_block_out||))",
+        "message": "OK: ((||(g_l P_act(H_block_out))|| * ||H_block_out||) * (||delta_h_b|| / ||H_block_out||)) is gauge-invariant (weight 0 in all frames)",
+        "offending_frame": null,
+        "rescaled_value": "4/5",
+        "signature": "Proj(DualResidual(L,-1), Residual(L,+1)) * Residual(L,+1) * BranchDelta(L,+1) / Residual(L,+1)",
+        "typecheck_ok": true,
+        "uncancelled_exponent": null,
+        "unit_value": "4/5",
+        "weights": {}
+      },
+      "downstream_sens": {
+        "changed_under_rescaling": false,
+        "expected_accept": true,
+        "expected_denominator": "",
+        "formula": "(||(g_l P_act(H_block_out))|| * ||H_block_out||)",
+        "message": "OK: (||(g_l P_act(H_block_out))|| * ||H_block_out||) is gauge-invariant (weight 0 in all frames)",
+        "offending_frame": null,
+        "rescaled_value": "14/3",
+        "signature": "Proj(DualResidual(L,-1), Residual(L,+1)) * Residual(L,+1)",
+        "typecheck_ok": true,
+        "uncancelled_exponent": null,
+        "unit_value": "14/3",
+        "weights": {}
+      },
+      "isotropic_grad_norm": {
+        "changed_under_rescaling": true,
+        "expected_accept": false,
+        "expected_denominator": "Residual(L,+1) factor H_L (or DualResidual(L,-1) denominator)",
+        "formula": "||g_l||",
+        "message": "GaugeLeakError: DualResidual(L,-1) leaves uncancelled weight -1 in frame L; expected Residual(L,+1) factor H_L (or DualResidual(L,-1) denominator)",
+        "offending_frame": "L",
+        "rescaled_value": "2/3",
+        "signature": "DualResidual(L,-1)",
+        "typecheck_ok": false,
+        "uncancelled_exponent": -1,
+        "unit_value": "4/3",
+        "weights": {
+          "L": -1
+        }
+      },
+      "mixed_frame_sum": {
+        "changed_under_rescaling": true,
+        "expected_accept": false,
+        "expected_denominator": "homogeneous frame weights matching {'L': 1}",
+        "formula": "(||H_block_out|| + ||h_post_rmsnorm||)",
+        "message": "GaugeLeakError: mixed frames in sum Residual(L,+1) + NormedSphere(L,0) ({'L': 1} vs {}) with mismatch +1 in frame L; expected homogeneous frame weights matching {'L': 1}",
+        "offending_frame": "L",
+        "rescaled_value": "8",
+        "signature": "Residual(L,+1) + NormedSphere(L,0)",
+        "typecheck_ok": false,
+        "uncancelled_exponent": 1,
+        "unit_value": "9/2",
+        "weights": {
+          "L": 1
+        }
+      },
+      "op6b_exact_kl": {
+        "changed_under_rescaling": false,
+        "expected_accept": true,
+        "expected_denominator": "",
+        "formula": "(<g_l, delta_h_b>)^2",
+        "message": "OK: (<g_l, delta_h_b>)^2 is gauge-invariant (weight 0 in all frames)",
+        "offending_frame": null,
+        "rescaled_value": "16/25",
+        "signature": "(<DualResidual(L,-1), BranchDelta(L,+1)>)^2",
+        "typecheck_ok": true,
+        "uncancelled_exponent": null,
+        "unit_value": "16/25",
+        "weights": {}
+      },
+      "op6b_kkt_scalar": {
+        "changed_under_rescaling": false,
+        "expected_accept": true,
+        "expected_denominator": "",
+        "formula": "((||(g_l P_act(H_block_out))||)^2 * (||delta_h_b||)^2)",
+        "message": "OK: ((||(g_l P_act(H_block_out))||)^2 * (||delta_h_b||)^2) is gauge-invariant (weight 0 in all frames)",
+        "offending_frame": null,
+        "rescaled_value": "16/25",
+        "signature": "(Proj(DualResidual(L,-1), Residual(L,+1)))^2 * (BranchDelta(L,+1))^2",
+        "typecheck_ok": true,
+        "uncancelled_exponent": null,
+        "unit_value": "16/25",
+        "weights": {}
+      },
+      "post_rmsnorm_ratio": {
+        "changed_under_rescaling": true,
+        "expected_accept": false,
+        "expected_denominator": "Residual(L,+1) denominator H_block_out",
+        "formula": "(||delta_h_b|| / ||h_post_rmsnorm||)",
+        "message": "GaugeLeakError: BranchDelta(L,+1) / NormedSphere(L,0) leaves uncancelled weight +1 in frame L; expected Residual(L,+1) denominator H_block_out",
+        "offending_frame": "L",
+        "rescaled_value": "6/5",
+        "signature": "BranchDelta(L,+1) / NormedSphere(L,0)",
+        "typecheck_ok": false,
+        "uncancelled_exponent": 1,
+        "unit_value": "3/5",
+        "weights": {
+          "L": 1
+        }
+      },
+      "raw_weight_norm": {
+        "changed_under_rescaling": true,
+        "expected_accept": false,
+        "expected_denominator": "Residual(L,+1) factor H_L (or DualResidual(L,-1) denominator)",
+        "formula": "||W_l||",
+        "message": "GaugeLeakError: Weight(L->L_next) leaves uncancelled weight -1 in frame L; expected Residual(L,+1) factor H_L (or DualResidual(L,-1) denominator)",
+        "offending_frame": "L",
+        "rescaled_value": "5/4",
+        "signature": "Weight(L->L_next)",
+        "typecheck_ok": false,
+        "uncancelled_exponent": -1,
+        "unit_value": "5/2",
+        "weights": {
+          "L": -1,
+          "L_next": 1
+        }
+      },
+      "unscaled_branch_delta": {
+        "changed_under_rescaling": true,
+        "expected_accept": false,
+        "expected_denominator": "Residual(L,+1) denominator H_block_out",
+        "formula": "||delta_h_b||",
+        "message": "GaugeLeakError: BranchDelta(L,+1) leaves uncancelled weight +1 in frame L; expected Residual(L,+1) denominator H_block_out",
+        "offending_frame": "L",
+        "rescaled_value": "6/5",
+        "signature": "BranchDelta(L,+1)",
+        "typecheck_ok": false,
+        "uncancelled_exponent": 1,
+        "unit_value": "3/5",
+        "weights": {
+          "L": 1
+        }
+      }
+    },
+    "rejected_count": 5
+  },
+  "mode": "full",
+  "models": [
+    {
+      "family": "Pre-LN GPT",
+      "final_consumer_path": "transformer.ln_f",
+      "layer2_rescale_fuzzer": {
+        "all_verdicts_match": true,
+        "broken_max_spearman_rho": 0.34965035,
+        "broken_min_rel_diff": 9.0,
+        "broken_rejected": 4,
+        "broken_total": 4,
+        "formulas": {
+          "branch_res_ratio": {
+            "comparable_pairs": 66,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "coupled_product": {
+            "comparable_pairs": 66,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "downstream_sens": {
+            "comparable_pairs": 60,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "isotropic_grad_norm": {
+            "comparable_pairs": 60,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 12,
+            "passed": false,
+            "rank_inversions": 24,
+            "spearman_rho": 0.2
+          },
+          "op6b_exact_kl": {
+            "comparable_pairs": 66,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "op6b_kkt_scalar": {
+            "comparable_pairs": 66,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "post_rmsnorm_ratio": {
+            "comparable_pairs": 66,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 12,
+            "passed": false,
+            "rank_inversions": 23,
+            "spearman_rho": 0.25174825
+          },
+          "raw_weight_norm": {
+            "comparable_pairs": 66,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 12,
+            "passed": false,
+            "rank_inversions": 21,
+            "spearman_rho": 0.34965035
+          },
+          "unscaled_branch_delta": {
+            "comparable_pairs": 66,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 12,
+            "passed": false,
+            "rank_inversions": 23,
+            "spearman_rho": 0.25174825
+          }
+        },
+        "logit_preserved": true,
+        "max_logit_diff": 0.0,
+        "model_class": "GPT2LMHeadModel",
+        "norm_placement": "pre_norm",
+        "num_blocks_fuzzed": 6,
+        "num_branches_fuzzed": 12,
+        "valid_max_rel_diff": 0.0,
+        "valid_min_spearman_rho": 1.0,
+        "valid_passed": 5,
+        "valid_total": 5
+      },
+      "layer3_residual_mapper": {
+        "conservation_passed": true,
+        "max_conservation_residual": 0.0,
+        "miswired_norm_audit": {
+          "max_bound_ratio_drift": 0.0,
+          "miswired_hooks_rejected": 36,
+          "miswired_hooks_tested": 36,
+          "rejection_rate": 1.0,
+          "valid_branches_bound": 12
+        },
+        "sample_block0_branches": [
+          {
+            "branch_path": "transformer.h.0.attn",
+            "branch_res_ratio": 0.44589637,
+            "norm_path": "transformer.h.0.ln_1",
+            "output_proj_path": "transformer.h.0.attn.c_proj",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "transformer.h.0"
+          },
+          {
+            "branch_path": "transformer.h.0.mlp",
+            "branch_res_ratio": 0.85617945,
+            "norm_path": "transformer.h.0.ln_2",
+            "output_proj_path": "transformer.h.0.mlp.c_proj",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "transformer.h.0"
+          }
+        ],
+        "tolerance": 0.0001
+      },
+      "model_class": "GPT2LMHeadModel",
+      "model_id": "distilgpt2",
+      "norm_placement": "pre_norm",
+      "num_blocks": 6,
+      "num_branches": 12,
+      "stack_path": "transformer.h"
+    },
+    {
+      "family": "Pre-LN GPT",
+      "final_consumer_path": "transformer.ln_f",
+      "layer2_rescale_fuzzer": {
+        "all_verdicts_match": true,
+        "broken_max_spearman_rho": 0.52086957,
+        "broken_min_rel_diff": 9.0,
+        "broken_rejected": 4,
+        "broken_total": 4,
+        "formulas": {
+          "branch_res_ratio": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "coupled_product": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "downstream_sens": {
+            "comparable_pairs": 264,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "isotropic_grad_norm": {
+            "comparable_pairs": 264,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 80,
+            "spearman_rho": 0.40559441
+          },
+          "op6b_exact_kl": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "op6b_kkt_scalar": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "post_rmsnorm_ratio": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 71,
+            "spearman_rho": 0.52086957
+          },
+          "raw_weight_norm": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 75,
+            "spearman_rho": 0.46608696
+          },
+          "unscaled_branch_delta": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 74,
+            "spearman_rho": 0.47304348
+          }
+        },
+        "logit_preserved": true,
+        "max_logit_diff": 0.0,
+        "model_class": "GPT2LMHeadModel",
+        "norm_placement": "pre_norm",
+        "num_blocks_fuzzed": 12,
+        "num_branches_fuzzed": 24,
+        "valid_max_rel_diff": 0.0,
+        "valid_min_spearman_rho": 1.0,
+        "valid_passed": 5,
+        "valid_total": 5
+      },
+      "layer3_residual_mapper": {
+        "conservation_passed": true,
+        "max_conservation_residual": 0.0,
+        "miswired_norm_audit": {
+          "max_bound_ratio_drift": 0.0,
+          "miswired_hooks_rejected": 72,
+          "miswired_hooks_tested": 72,
+          "rejection_rate": 1.0,
+          "valid_branches_bound": 24
+        },
+        "sample_block0_branches": [
+          {
+            "branch_path": "transformer.h.0.attn",
+            "branch_res_ratio": 0.48492669,
+            "norm_path": "transformer.h.0.ln_1",
+            "output_proj_path": "transformer.h.0.attn.c_proj",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "transformer.h.0"
+          },
+          {
+            "branch_path": "transformer.h.0.mlp",
+            "branch_res_ratio": 0.69513687,
+            "norm_path": "transformer.h.0.ln_2",
+            "output_proj_path": "transformer.h.0.mlp.c_proj",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "transformer.h.0"
+          }
+        ],
+        "tolerance": 0.0001
+      },
+      "model_class": "GPT2LMHeadModel",
+      "model_id": "gpt2",
+      "norm_placement": "pre_norm",
+      "num_blocks": 12,
+      "num_branches": 24,
+      "stack_path": "transformer.h"
+    },
+    {
+      "family": "Pre-RMSNorm GQA",
+      "final_consumer_path": "model.norm",
+      "layer2_rescale_fuzzer": {
+        "all_verdicts_match": true,
+        "broken_max_spearman_rho": 0.53443223,
+        "broken_min_rel_diff": 9.0,
+        "broken_rejected": 4,
+        "broken_total": 4,
+        "formulas": {
+          "branch_res_ratio": {
+            "comparable_pairs": 2016,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 64,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "coupled_product": {
+            "comparable_pairs": 2016,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 64,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "downstream_sens": {
+            "comparable_pairs": 1984,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 64,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "isotropic_grad_norm": {
+            "comparable_pairs": 1984,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 64,
+            "passed": false,
+            "rank_inversions": 548,
+            "spearman_rho": 0.44538123
+          },
+          "op6b_exact_kl": {
+            "comparable_pairs": 2016,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 64,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "op6b_kkt_scalar": {
+            "comparable_pairs": 2016,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 64,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "post_rmsnorm_ratio": {
+            "comparable_pairs": 2016,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 64,
+            "passed": false,
+            "rank_inversions": 532,
+            "spearman_rho": 0.48072344
+          },
+          "raw_weight_norm": {
+            "comparable_pairs": 2016,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 64,
+            "passed": false,
+            "rank_inversions": 507,
+            "spearman_rho": 0.50654762
+          },
+          "unscaled_branch_delta": {
+            "comparable_pairs": 2016,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 64,
+            "passed": false,
+            "rank_inversions": 499,
+            "spearman_rho": 0.53443223
+          }
+        },
+        "logit_preserved": true,
+        "max_logit_diff": 0.0,
+        "model_class": "LlamaForCausalLM",
+        "norm_placement": "pre_norm",
+        "num_blocks_fuzzed": 32,
+        "num_branches_fuzzed": 64,
+        "valid_max_rel_diff": 0.0,
+        "valid_min_spearman_rho": 1.0,
+        "valid_passed": 5,
+        "valid_total": 5
+      },
+      "layer3_residual_mapper": {
+        "conservation_passed": true,
+        "max_conservation_residual": 0.0,
+        "miswired_norm_audit": {
+          "max_bound_ratio_drift": 0.0,
+          "miswired_hooks_rejected": 192,
+          "miswired_hooks_tested": 192,
+          "rejection_rate": 1.0,
+          "valid_branches_bound": 64
+        },
+        "sample_block0_branches": [
+          {
+            "branch_path": "model.layers.0.self_attn",
+            "branch_res_ratio": 0.03873392,
+            "norm_path": "model.layers.0.input_layernorm",
+            "output_proj_path": "model.layers.0.self_attn.o_proj",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "model.layers.0"
+          },
+          {
+            "branch_path": "model.layers.0.mlp",
+            "branch_res_ratio": 0.99589353,
+            "norm_path": "model.layers.0.post_attention_layernorm",
+            "output_proj_path": "model.layers.0.mlp.down_proj",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "model.layers.0"
+          }
+        ],
+        "tolerance": 0.0001
+      },
+      "model_class": "LlamaForCausalLM",
+      "model_id": "HuggingFaceTB/SmolLM2-360M",
+      "norm_placement": "pre_norm",
+      "num_blocks": 32,
+      "num_branches": 64,
+      "stack_path": "model.layers"
+    },
+    {
+      "family": "Pre-RMSNorm GQA",
+      "final_consumer_path": "norm",
+      "layer2_rescale_fuzzer": {
+        "all_verdicts_match": true,
+        "broken_max_spearman_rho": 0.57669173,
+        "broken_min_rel_diff": 9.0,
+        "broken_rejected": 4,
+        "broken_total": 4,
+        "formulas": {
+          "branch_res_ratio": {
+            "comparable_pairs": 1540,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 56,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "coupled_product": {
+            "comparable_pairs": 1540,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 56,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "downstream_sens": {
+            "comparable_pairs": 1512,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 56,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "isotropic_grad_norm": {
+            "comparable_pairs": 1512,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 56,
+            "passed": false,
+            "rank_inversions": 428,
+            "spearman_rho": 0.44006568
+          },
+          "op6b_exact_kl": {
+            "comparable_pairs": 1539,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 56,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "op6b_kkt_scalar": {
+            "comparable_pairs": 1540,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 56,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "post_rmsnorm_ratio": {
+            "comparable_pairs": 1540,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 56,
+            "passed": false,
+            "rank_inversions": 350,
+            "spearman_rho": 0.57669173
+          },
+          "raw_weight_norm": {
+            "comparable_pairs": 1540,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 56,
+            "passed": false,
+            "rank_inversions": 415,
+            "spearman_rho": 0.45393028
+          },
+          "unscaled_branch_delta": {
+            "comparable_pairs": 1540,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 56,
+            "passed": false,
+            "rank_inversions": 382,
+            "spearman_rho": 0.53062201
+          }
+        },
+        "logit_preserved": true,
+        "max_logit_diff": 0.0,
+        "model_class": "Qwen3Model",
+        "norm_placement": "pre_norm",
+        "num_blocks_fuzzed": 28,
+        "num_branches_fuzzed": 56,
+        "valid_max_rel_diff": 0.0,
+        "valid_min_spearman_rho": 1.0,
+        "valid_passed": 5,
+        "valid_total": 5
+      },
+      "layer3_residual_mapper": {
+        "conservation_passed": true,
+        "max_conservation_residual": 0.0,
+        "miswired_norm_audit": {
+          "max_bound_ratio_drift": 0.0,
+          "miswired_hooks_rejected": 168,
+          "miswired_hooks_tested": 168,
+          "rejection_rate": 1.0,
+          "valid_branches_bound": 56
+        },
+        "sample_block0_branches": [
+          {
+            "branch_path": "layers.0.self_attn",
+            "branch_res_ratio": 0.70963307,
+            "norm_path": "layers.0.input_layernorm",
+            "output_proj_path": "layers.0.self_attn.o_proj",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "layers.0"
+          },
+          {
+            "branch_path": "layers.0.mlp",
+            "branch_res_ratio": 0.58474474,
+            "norm_path": "layers.0.post_attention_layernorm",
+            "output_proj_path": "layers.0.mlp.down_proj",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "layers.0"
+          }
+        ],
+        "tolerance": 0.0001
+      },
+      "model_class": "Qwen3Model",
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "norm_placement": "pre_norm",
+      "num_blocks": 28,
+      "num_branches": 56,
+      "stack_path": "layers"
+    },
+    {
+      "family": "Post-LN MLM",
+      "final_consumer_path": "cls.predictions.transform.dense",
+      "layer2_rescale_fuzzer": {
+        "all_verdicts_match": true,
+        "broken_max_spearman_rho": 0.54782609,
+        "broken_min_rel_diff": 9.0,
+        "broken_rejected": 4,
+        "broken_total": 4,
+        "formulas": {
+          "branch_res_ratio": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "coupled_product": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "downstream_sens": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "isotropic_grad_norm": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 68,
+            "spearman_rho": 0.53826087
+          },
+          "op6b_exact_kl": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "op6b_kkt_scalar": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "post_rmsnorm_ratio": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 68,
+            "spearman_rho": 0.5373913
+          },
+          "raw_weight_norm": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 74,
+            "spearman_rho": 0.47565217
+          },
+          "unscaled_branch_delta": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 67,
+            "spearman_rho": 0.54782609
+          }
+        },
+        "logit_preserved": true,
+        "max_logit_diff": 0.0,
+        "model_class": "BertForMaskedLM",
+        "norm_placement": "post_norm",
+        "num_blocks_fuzzed": 12,
+        "num_branches_fuzzed": 24,
+        "valid_max_rel_diff": 0.0,
+        "valid_min_spearman_rho": 1.0,
+        "valid_passed": 5,
+        "valid_total": 5
+      },
+      "layer3_residual_mapper": {
+        "conservation_passed": true,
+        "max_conservation_residual": 0.0,
+        "miswired_norm_audit": {
+          "max_bound_ratio_drift": 0.0,
+          "miswired_hooks_rejected": 72,
+          "miswired_hooks_tested": 72,
+          "rejection_rate": 1.0,
+          "valid_branches_bound": 24
+        },
+        "sample_block0_branches": [
+          {
+            "branch_path": "bert.encoder.layer.0.attention.output.dense",
+            "branch_res_ratio": 0.43882974,
+            "norm_path": "bert.encoder.layer.0.attention.output.LayerNorm",
+            "output_proj_path": "bert.encoder.layer.0.attention.output.dense",
+            "parent_residual_kind": "post_ln_pre_add",
+            "parent_residual_path": "bert.encoder.layer.0.attention.output.LayerNorm:input"
+          },
+          {
+            "branch_path": "bert.encoder.layer.0.output.dense",
+            "branch_res_ratio": 0.37602355,
+            "norm_path": "bert.encoder.layer.0.output.LayerNorm",
+            "output_proj_path": "bert.encoder.layer.0.output.dense",
+            "parent_residual_kind": "post_ln_pre_add",
+            "parent_residual_path": "bert.encoder.layer.0.output.LayerNorm:input"
+          }
+        ],
+        "tolerance": 0.0001
+      },
+      "model_class": "BertForMaskedLM",
+      "model_id": "bert-base-uncased",
+      "norm_placement": "post_norm",
+      "num_blocks": 12,
+      "num_branches": 24,
+      "stack_path": "bert.encoder.layer"
+    },
+    {
+      "family": "Post-LN MLM",
+      "final_consumer_path": "lm_head.dense",
+      "layer2_rescale_fuzzer": {
+        "all_verdicts_match": true,
+        "broken_max_spearman_rho": 0.56695652,
+        "broken_min_rel_diff": 9.0,
+        "broken_rejected": 4,
+        "broken_total": 4,
+        "formulas": {
+          "branch_res_ratio": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "coupled_product": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "downstream_sens": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "isotropic_grad_norm": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 78,
+            "spearman_rho": 0.42695652
+          },
+          "op6b_exact_kl": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "op6b_kkt_scalar": {
+            "comparable_pairs": 276,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 24,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "post_rmsnorm_ratio": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 65,
+            "spearman_rho": 0.56695652
+          },
+          "raw_weight_norm": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 69,
+            "spearman_rho": 0.52869565
+          },
+          "unscaled_branch_delta": {
+            "comparable_pairs": 276,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 24,
+            "passed": false,
+            "rank_inversions": 65,
+            "spearman_rho": 0.56695652
+          }
+        },
+        "logit_preserved": true,
+        "max_logit_diff": 0.0,
+        "model_class": "RobertaForMaskedLM",
+        "norm_placement": "post_norm",
+        "num_blocks_fuzzed": 12,
+        "num_branches_fuzzed": 24,
+        "valid_max_rel_diff": 0.0,
+        "valid_min_spearman_rho": 1.0,
+        "valid_passed": 5,
+        "valid_total": 5
+      },
+      "layer3_residual_mapper": {
+        "conservation_passed": true,
+        "max_conservation_residual": 0.0,
+        "miswired_norm_audit": {
+          "max_bound_ratio_drift": 0.0,
+          "miswired_hooks_rejected": 72,
+          "miswired_hooks_tested": 72,
+          "rejection_rate": 1.0,
+          "valid_branches_bound": 24
+        },
+        "sample_block0_branches": [
+          {
+            "branch_path": "roberta.encoder.layer.0.attention.output.dense",
+            "branch_res_ratio": 0.57524182,
+            "norm_path": "roberta.encoder.layer.0.attention.output.LayerNorm",
+            "output_proj_path": "roberta.encoder.layer.0.attention.output.dense",
+            "parent_residual_kind": "post_ln_pre_add",
+            "parent_residual_path": "roberta.encoder.layer.0.attention.output.LayerNorm:input"
+          },
+          {
+            "branch_path": "roberta.encoder.layer.0.output.dense",
+            "branch_res_ratio": 0.4403516,
+            "norm_path": "roberta.encoder.layer.0.output.LayerNorm",
+            "output_proj_path": "roberta.encoder.layer.0.output.dense",
+            "parent_residual_kind": "post_ln_pre_add",
+            "parent_residual_path": "roberta.encoder.layer.0.output.LayerNorm:input"
+          }
+        ],
+        "tolerance": 0.0001
+      },
+      "model_class": "RobertaForMaskedLM",
+      "model_id": "roberta-base",
+      "norm_placement": "post_norm",
+      "num_blocks": 12,
+      "num_branches": 24,
+      "stack_path": "roberta.encoder.layer"
+    },
+    {
+      "family": "Pre-RMSNorm T5",
+      "final_consumer_path": "encoder.final_layer_norm",
+      "layer2_rescale_fuzzer": {
+        "all_verdicts_match": true,
+        "broken_max_spearman_rho": 0.48951049,
+        "broken_min_rel_diff": 9.0,
+        "broken_rejected": 4,
+        "broken_total": 4,
+        "formulas": {
+          "branch_res_ratio": {
+            "comparable_pairs": 66,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "coupled_product": {
+            "comparable_pairs": 66,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "downstream_sens": {
+            "comparable_pairs": 60,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "isotropic_grad_norm": {
+            "comparable_pairs": 60,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 12,
+            "passed": false,
+            "rank_inversions": 24,
+            "spearman_rho": 0.2
+          },
+          "op6b_exact_kl": {
+            "comparable_pairs": 66,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "op6b_kkt_scalar": {
+            "comparable_pairs": 66,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 12,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "post_rmsnorm_ratio": {
+            "comparable_pairs": 66,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 12,
+            "passed": false,
+            "rank_inversions": 18,
+            "spearman_rho": 0.48951049
+          },
+          "raw_weight_norm": {
+            "comparable_pairs": 66,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 12,
+            "passed": false,
+            "rank_inversions": 26,
+            "spearman_rho": 0.1048951
+          },
+          "unscaled_branch_delta": {
+            "comparable_pairs": 66,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 12,
+            "passed": false,
+            "rank_inversions": 22,
+            "spearman_rho": 0.30769231
+          }
+        },
+        "logit_preserved": true,
+        "max_logit_diff": 0.0,
+        "model_class": "T5ForConditionalGeneration",
+        "norm_placement": "pre_norm",
+        "num_blocks_fuzzed": 6,
+        "num_branches_fuzzed": 12,
+        "valid_max_rel_diff": 0.0,
+        "valid_min_spearman_rho": 1.0,
+        "valid_passed": 5,
+        "valid_total": 5
+      },
+      "layer3_residual_mapper": {
+        "conservation_passed": true,
+        "max_conservation_residual": 0.0,
+        "miswired_norm_audit": {
+          "max_bound_ratio_drift": 0.0,
+          "miswired_hooks_rejected": 36,
+          "miswired_hooks_tested": 36,
+          "rejection_rate": 1.0,
+          "valid_branches_bound": 12
+        },
+        "sample_block0_branches": [
+          {
+            "branch_path": "encoder.block.0.layer.0.SelfAttention",
+            "branch_res_ratio": 0.12674174,
+            "norm_path": "encoder.block.0.layer.0.layer_norm",
+            "output_proj_path": "encoder.block.0.layer.0.SelfAttention.o",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "encoder.block.0"
+          },
+          {
+            "branch_path": "encoder.block.0.layer.1.DenseReluDense",
+            "branch_res_ratio": 0.99694374,
+            "norm_path": "encoder.block.0.layer.1.layer_norm",
+            "output_proj_path": "encoder.block.0.layer.1.DenseReluDense.wo",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "encoder.block.0"
+          }
+        ],
+        "tolerance": 0.0001
+      },
+      "model_class": "T5ForConditionalGeneration",
+      "model_id": "amazon/chronos-t5-small",
+      "norm_placement": "pre_norm",
+      "num_blocks": 6,
+      "num_branches": 12,
+      "stack_path": "encoder.block"
+    },
+    {
+      "family": "Hybrid Conv+Attn",
+      "final_consumer_path": "model.embedding_norm",
+      "layer2_rescale_fuzzer": {
+        "all_verdicts_match": true,
+        "broken_max_spearman_rho": 0.57038123,
+        "broken_min_rel_diff": 9.0,
+        "broken_rejected": 4,
+        "broken_total": 4,
+        "formulas": {
+          "branch_res_ratio": {
+            "comparable_pairs": 496,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 0.0,
+            "num_scores": 32,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "coupled_product": {
+            "comparable_pairs": 496,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 2e-08,
+            "num_scores": 32,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "downstream_sens": {
+            "comparable_pairs": 480,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 2e-08,
+            "num_scores": 32,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "isotropic_grad_norm": {
+            "comparable_pairs": 480,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 32,
+            "passed": false,
+            "rank_inversions": 136,
+            "spearman_rho": 0.44705882
+          },
+          "op6b_exact_kl": {
+            "comparable_pairs": 496,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 7.1e-07,
+            "num_scores": 32,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "op6b_kkt_scalar": {
+            "comparable_pairs": 496,
+            "expected_pass": true,
+            "matches_expectation": true,
+            "max_rel_diff": 3e-08,
+            "num_scores": 32,
+            "passed": true,
+            "rank_inversions": 0,
+            "spearman_rho": 1.0
+          },
+          "post_rmsnorm_ratio": {
+            "comparable_pairs": 496,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 32,
+            "passed": false,
+            "rank_inversions": 114,
+            "spearman_rho": 0.57038123
+          },
+          "raw_weight_norm": {
+            "comparable_pairs": 496,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 32,
+            "passed": false,
+            "rank_inversions": 136,
+            "spearman_rho": 0.44684751
+          },
+          "unscaled_branch_delta": {
+            "comparable_pairs": 496,
+            "expected_pass": false,
+            "matches_expectation": true,
+            "max_rel_diff": 9.0,
+            "num_scores": 32,
+            "passed": false,
+            "rank_inversions": 140,
+            "spearman_rho": 0.41898827
+          }
+        },
+        "logit_preserved": true,
+        "max_logit_diff": 0.0,
+        "model_class": "Lfm2ForCausalLM",
+        "norm_placement": "pre_norm",
+        "num_blocks_fuzzed": 16,
+        "num_branches_fuzzed": 32,
+        "valid_max_rel_diff": 7.1e-07,
+        "valid_min_spearman_rho": 1.0,
+        "valid_passed": 5,
+        "valid_total": 5
+      },
+      "layer3_residual_mapper": {
+        "conservation_passed": true,
+        "max_conservation_residual": 0.0,
+        "miswired_norm_audit": {
+          "max_bound_ratio_drift": 0.0,
+          "miswired_hooks_rejected": 96,
+          "miswired_hooks_tested": 96,
+          "rejection_rate": 1.0,
+          "valid_branches_bound": 32
+        },
+        "sample_block0_branches": [
+          {
+            "branch_path": "model.layers.0.conv",
+            "branch_res_ratio": 1.039738,
+            "norm_path": "model.layers.0.operator_norm",
+            "output_proj_path": "model.layers.0.conv.out_proj",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "model.layers.0"
+          },
+          {
+            "branch_path": "model.layers.0.feed_forward",
+            "branch_res_ratio": 1.07034568,
+            "norm_path": "model.layers.0.ffn_norm",
+            "output_proj_path": "model.layers.0.feed_forward.w2",
+            "parent_residual_kind": "block_out",
+            "parent_residual_path": "model.layers.0"
+          }
+        ],
+        "tolerance": 0.0001
+      },
+      "model_class": "Lfm2ForCausalLM",
+      "model_id": "LiquidAI/LFM2.5-1.2B-Instruct",
+      "norm_placement": "pre_norm",
+      "num_blocks": 16,
+      "num_branches": 32,
+      "stack_path": "model.layers"
+    }
+  ],
+  "schema_version": "gb_gauge_unit_verifier_v1",
+  "seed": 20261220,
+  "summary": {
+    "layer2_broken_checks_rejected": 32,
+    "layer2_broken_checks_total": 32,
+    "layer2_max_logit_diff": 0.0,
+    "layer2_valid_checks_passed": 40,
+    "layer2_valid_checks_total": 40,
+    "layer3_max_conservation_residual": 0.0,
+    "layer3_miswired_hooks_rejected": 744,
+    "layer3_miswired_hooks_tested": 744,
+    "models_verified": 8
+  },
+  "timing_telemetry_ms": {
+    "layer1_python_ms": 0.63,
+    "lean_verify_ms": 1062.43,
+    "models": {
+      "HuggingFaceTB/SmolLM2-360M": {
+        "layer2_fuzz_ms": 1600.93,
+        "layer3_map_and_audit_ms": 282.01,
+        "load_ms": 257.72
+      },
+      "LiquidAI/LFM2.5-1.2B-Instruct": {
+        "layer2_fuzz_ms": 5897.23,
+        "layer3_map_and_audit_ms": 709.97,
+        "load_ms": 814.15
+      },
+      "Qwen/Qwen3-Embedding-0.6B": {
+        "layer2_fuzz_ms": 2392.25,
+        "layer3_map_and_audit_ms": 319.87,
+        "load_ms": 1321.47
+      },
+      "amazon/chronos-t5-small": {
+        "layer2_fuzz_ms": 207.97,
+        "layer3_map_and_audit_ms": 48.6,
+        "load_ms": 39.97
+      },
+      "bert-base-uncased": {
+        "layer2_fuzz_ms": 562.32,
+        "layer3_map_and_audit_ms": 124.55,
+        "load_ms": 266.09
+      },
+      "distilgpt2": {
+        "layer2_fuzz_ms": 342.25,
+        "layer3_map_and_audit_ms": 52.35,
+        "load_ms": 329.36
+      },
+      "gpt2": {
+        "layer2_fuzz_ms": 606.48,
+        "layer3_map_and_audit_ms": 82.13,
+        "load_ms": 169.88
+      },
+      "roberta-base": {
+        "layer2_fuzz_ms": 549.69,
+        "layer3_map_and_audit_ms": 105.56,
+        "load_ms": 410.96
+      }
+    }
+  },
+  "verify_twice_identical": true
+}

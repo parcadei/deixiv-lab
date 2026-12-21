@@ -1,0 +1,22 @@
+{
+  "canonical_sha256": "3bc416e30fb12222721dc10fc5de05cd3f2e40be5690971d2c5b3ee647c99ff1",
+  "figures": {
+    "fig1.png": "c55e9a638d23878ab342a52781ed5e5bfda7213da267e84495044c16137affa1",
+    "fig2.png": "6bc354fcc461fb15d8015b48e199e4d47fd1efacc505a58642f947e18fed370c",
+    "fig3.png": "e6f820182df1eb1db5176c2560b5f0f64e7db8b8144462fa6758dcba710b264f",
+    "fig4.png": "042bc65be4d556f06161c72ce9fab1ac9cd60402495dfa648aa6db8364dc8069"
+  },
+  "files": {
+    "DiffusionAndSSMInterp.lean": "42cfc96453427c34dac9101c6490e7840cb5fe58e8a89967693615ad779d6450",
+    "StiefelHolonomyBundleProofs.lean": "dfadde985118f125f49c04006e64a8d7ae7c3158ed2b6bebe5e86afc5082a743",
+    "lfm2_shortconv_crosscheck.json": "eb622a58b8dfa1479f5773216226c7e01066452413af920eeedcec7d2e686829",
+    "stiefel_holonomy_smds_receipt.json": "8bd0bf1314a85922248be373df496d5bfe4ac538368fd44f15b392e9d28a157e",
+    "v3_7_diffusion_ssm_receipt.json": "82268ccd718e66afb1c78e30275e074651fbb9fd2798ba20eac9f7b54cb884a8"
+  },
+  "gates_passed": 20,
+  "gates_total": 20,
+  "paper_id": "deixiv:2026.0032",
+  "stiefel_holonomy_canonical_sha256": "8a557848d2856c9fa7d98ead88d7a2f507a9e743980e5c37f75e64e6e88de323",
+  "stiefel_holonomy_lean_public_theorems": 49,
+  "verify_twice_identical": true
+}

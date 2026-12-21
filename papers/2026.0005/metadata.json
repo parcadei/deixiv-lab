@@ -1,0 +1,132 @@
+{
+  "id": "deixiv:2026.0005",
+  "number": "2026.0005",
+  "title": "Pre-registered mechanistic interpretability scaling laws from 0.8B to 1.1 trillion parameters",
+  "shortTitle": "Mechanistic interpretability scaling from 0.8B to 1.1T",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-19",
+  "categories": [
+    "cs.LG",
+    "cs.CL"
+  ],
+  "msc2020": [],
+  "keywords": [
+    "Mechanistic interpretability",
+    "Scaling laws",
+    "Sparse autoencoders",
+    "Mixture of experts",
+    "Pre-registration",
+    "DeepSeek-V3.2",
+    "Amazon Ergo"
+  ],
+  "status": "published",
+  "license": "MIT",
+  "pages": 14,
+  "repository": "https://github.com/parcadei",
+  "pdf": "assets/papers/2026.0005/main.pdf",
+  "bib": "assets/papers/2026.0005/citation.bib",
+  "bibtex": "@misc{dei2026scaling,\n  author = {dei},\n  title = {{Pre-registered mechanistic interpretability scaling laws from 0.8B to 1.1 trillion parameters}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0005},\n  url = {https://deixiv.org/papers/2026.0005/}\n}\n",
+  "structuredAbstract": {
+    "question": "Do linear-versus-SAE decoding advantages, steering collateral, and causal layer concentration obey predictable scaling laws from 0.8B to 1.1 trillion parameters, or do frontier mixture-of-experts architectures break extrapolation?",
+    "methods": "We measure six Qwen3.5 BF16 text towers (0.75B to 34.66B) on one 128-prompt suite, fit profiled-offset power laws with 160-bit MPFR enclosures, and seal 94 frontier forecasts (86 scored, 8 withheld) with Sectigo RFC-3161 timestamps over four hours before running live 8xH200 evaluations of DeepSeek-V3.2 (671B FP8) and Amazon-FMR/Ergo (1.1T MXFP4).",
+    "results": "Leakage fell monotonically on Qwen3.5 as 3.903 + 5.435 N^(-0.785). Linear probes matched or beat 4x TopK SAEs at every scale (tied at 4B), including +6.25 pp on both 671B and 1.1T, with lower control KL on both frontier anchors. Across 86 scored metrics, 37 landed inside nominal 95% bands and 49 outside: 17 of 18 absolute collateral KL forecasts exceeded band (DeepSeek Op6-F4 KL = 0.0415 inside), both KL gaps fell below band, and the two frontier MoEs diverged sharply in router-nudge overlap (DeepSeek 0.9863 nudge Jaccard, R^2 = 0.785, k90 = 21.3%, 5/96 single-expert flips vs Ergo 0.8665, R^2 = -0.319, k90 = 68.8%, 0/96 single-expert flips).",
+    "scope": "Models differ in architecture, training data, quantization, and serving path (exact VJP on Qwen3.5 vs rank-32 finite differences on vLLM TP=8). Both frontier models failed the R^2 >= 0.95 gate, so theta and leakage remain unscored. No formal proof establishes impossibility of an SAE crossover beyond 1.1T."
+  },
+  "abstract": "Question. Do linear-versus-SAE decoding advantages, steering collateral, and causal layer concentration obey predictable scaling laws from 0.8B to 1.1 trillion parameters, or do frontier mixture-of-experts architectures break extrapolation? Methods. We measure six Qwen3.5 BF16 text towers (0.75B to 34.66B) on one 128-prompt suite, fit profiled-offset power laws with 160-bit MPFR enclosures, and seal 94 frontier forecasts (86 scored, 8 withheld) with Sectigo RFC-3161 timestamps over four hours before running live 8xH200 evaluations of DeepSeek-V3.2 (671B FP8) and Amazon-FMR/Ergo (1.1T MXFP4). Results. Leakage fell monotonically on Qwen3.5 as 3.903 + 5.435 N^(-0.785). Linear probes matched or beat 4x TopK SAEs at every scale (tied at 4B), including +6.25 pp on both 671B and 1.1T, with lower control KL on both frontier anchors. Across 86 scored metrics, 37 landed inside nominal 95% bands and 49 outside: 17 of 18 absolute collateral KL forecasts exceeded band (DeepSeek Op6-F4 KL = 0.0415 inside), both KL gaps fell below band, and the two frontier MoEs diverged sharply in router-nudge overlap (DeepSeek 0.9863 nudge Jaccard, R^2 = 0.785, k90 = 21.3%, 5/96 single-expert flips vs Ergo 0.8665, R^2 = -0.319, k90 = 68.8%, 0/96 single-expert flips). Scope. Models differ in architecture, training data, quantization, and serving path (exact VJP on Qwen3.5 vs rank-32 finite differences on vLLM TP=8). Both frontier models failed the R^2 >= 0.95 gate, so theta and leakage remain unscored. No formal proof establishes impossibility of an SAE crossover beyond 1.1T.",
+  "metrics": {
+    "ladderModels": 6,
+    "frontierModels": 2,
+    "sealedForecasts": 94,
+    "scoredMetrics": 86,
+    "inside95": 37,
+    "outside95": 49,
+    "klAbsOutside": 17,
+    "klAbsTotal": 18,
+    "leakageFit": {
+      "c": 3.902795,
+      "a": 5.434652,
+      "beta": -0.785264,
+      "betaCi95": [
+        -1.099547,
+        -0.423732
+      ]
+    },
+    "deepseek671b": {
+      "linearAccuracy": 0.8958333333333333,
+      "saeAccuracy": 0.8333333333333334,
+      "accuracyGap": 0.06249999999999989,
+      "linearKl": 0.052316494860516025,
+      "saeKl": 0.07844595345654048,
+      "op6f4Flip": 0.25,
+      "k80Layers": 0.14754098360655737,
+      "k90Layers": 0.21311475409836064,
+      "nudgeJaccard": 0.9862590432167053,
+      "heldOutR2": 0.7846290916204453,
+      "signFlipRate": 0.2967032967032967,
+      "singleExpertAblationFlips": 5,
+      "singleExpertAblationTrials": 96
+    },
+    "ergo1_1t": {
+      "linearAccuracy": 1.0,
+      "saeAccuracy": 0.9375,
+      "accuracyGap": 0.0625,
+      "linearKl": 0.3377209354005002,
+      "saeKl": 0.3929636994403043,
+      "op6f4Flip": 0.25,
+      "k80Layers": 0.171875,
+      "k90Layers": 0.6875,
+      "nudgeJaccard": 0.8665283918380737,
+      "heldOutR2": -0.31922197341918945,
+      "signFlipRate": 0.49166666666666664,
+      "singleExpertAblationFlips": 0,
+      "singleExpertAblationTrials": 96
+    },
+    "predictionsSha256": "9e14230968817eacaf25f81bec8bdddc97e635566bee58897d266119667c7d06",
+    "promptSuiteSha256": "15a88da406a7147456daa8e3538f379869130d102a0511311930ae40fa7d51a3",
+    "sealedUtc": "2026-12-19T13:04:22.126701Z"
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0005/fig1.png",
+      "width": 1803,
+      "height": 832,
+      "caption": "Qwen3.5 leakage law with sealed frontier forecasts and 86-metric blind scorecard"
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0005/fig2.png",
+      "width": 1793,
+      "height": 832,
+      "caption": "Linear vs 4x TopK SAE accuracy and control KL from 0.8B to 1.1T"
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0005/fig3.png",
+      "width": 1750,
+      "height": 800,
+      "caption": "Target steering flips and control KL across exact VJP and rank-32 FD regimes"
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0005/fig4.png",
+      "width": 1762,
+      "height": 767,
+      "caption": "Router stiffness, causal spread, and first-order reversals across three MoEs"
+    }
+  ],
+  "leanTheorems": [],
+  "constants": [],
+  "receipts": [
+    {
+      "file": "code/data/receipts.json",
+      "sha256": "f15a341c54f4ee6d2d40b62650650c14be138e62dc37576bbb696de392df9ded",
+      "url": "../../assets/papers/2026.0005/code/data/receipts.json"
+    }
+  ]
+}

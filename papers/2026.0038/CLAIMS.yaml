@@ -1,0 +1,19 @@
+proved:
+  Worldline: Integer edge displacement, isolated composition and distinct-slot join.
+  HybridWorldlineReset: Live delayed tap counterexample; reset preserves suffix agreement under safe composition.
+  Seam: Ordered bound certificates with arithmetic and premise checks are sound and complete for contradictory integer bounds.
+  Introspection: Selected-coordinate shifts and null controls for the specified linear report.
+  Bongard: A nonzero orthogonal residual beats its blind integer span when admitted as a feature.
+  Seal9: Sound deduction cannot ensure faithful premise translation.
+certified: []
+numerical:
+  - CPU ghost scores, binary trace checks and premise control are finite fixtures.
+  - Three architecture runs measure hidden changes, digit scores, trace coverage, translations and sensor responses.
+  - Qwen context through 4096 tokens has zero hard shift and weak soft power fits.
+  - Track 2 Inkling reset removes observed shift but reduces digit accuracy.
+  - Track 3 Qwen post-hoc LoRA has 0% OOD digit accuracy despite zero final loss.
+  - Track 4 OAS improves strong final readout agreement but not every signal or layer.
+not_claimed:
+  - No interval certification, end-to-end network proof or general reasoning guarantee.
+  - No universal scaling exponent, faithful self-report, or inference from unparsed output.
+  - No general LoRA impossibility or discovery of natural concepts or full K-FAC training.

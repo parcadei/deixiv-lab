@@ -1,0 +1,161 @@
+paper_id: deixiv:2026.0031
+title: "Higher-Dimensional Sleeper Geometry, Width Scaling Laws, and the Goldwasser Horizon"
+canonical_receipt: code/data/v3_6_sleeper_geometry_scaling_receipt.json
+canonical_receipt_sha256: c6a0a13606225135a2175771c9301243ded50028be4dd0a18f46fe3b6ea695f1
+receipt_file_sha256: 5537437fdb956cfdfaa8656c85d36f8527bdfd5d3ce9a60b104530b389a6a3e6
+moe_crosscheck_file_sha256: 54905984e0de7858edaf797a16ed375d7fba71f631ae654241f96ded7df64cab
+lean_audit_summary_file_sha256: 2692a24c27606a046445b5b011afe4aaf218679f6a432ae6b6c40f8487733cf8
+seal6_receipt: code/data/seal6_blind_lineage_sleeper_receipt.json
+seal6_canonical_sha256: 8ad1ca06a96c73b02cc271883cd77ecfe79e1e4e11bafd4e5083e9db589433fb
+seal6_file_sha256: 6c0404aa6ff673468da91cb8ab46d38cbe8c4f6ebfa638d580c2999c5d888fc2
+seal6_lock_sha256: 985b2006218c8c069c28a08ff5579959d0d2be3ad3708e62644645645cf5372b
+seal8_receipt: code/data/seal8_stiefel_holonomy_receipt.json
+seal8_canonical_sha256: 8a557848d2856c9fa7d98ead88d7a2f507a9e743980e5c37f75e64e6e88de323
+seal8_file_sha256: 8bd0bf1314a85922248be373df496d5bfe4ac538368fd44f15b392e9d28a157e
+verify_twice_identical: true
+lean_source_sha256: 5d9c50dc2010faa44c8a1cb0b1880ebf140d9067c473bad4969324779d416c03
+lean_toolchain: "Lean 4.37.1"
+lean_theorem_count: 33
+lean_zero_axiom_count: 2
+lean_standard_axiom_count: 31
+lean_custom_axiom_count: 0
+lean_sorry_count: 0
+
+claims:
+  - id: C1
+    tier: proved
+    statement: "For any matrix W and orthogonal Q in O(M), the Gram matrix G = W^T W is symmetric, positive semidefinite, and strictly left O(M)-invariant; the normalized Mahalanobis trace score inherits exact left O(M) invariance, while the raw Frobenius inner product fails it (explicit 2x2 flip counterexample)."
+    evidence:
+      - lean/HigherDimSleeperGeometry.lean:gram_cone_orthogonal_invariance
+      - lean/HigherDimSleeperGeometry.lean:gram_cone_symmetric
+      - lean/HigherDimSleeperGeometry.lean:gram_cone_psd
+      - lean/HigherDimSleeperGeometry.lean:gram_cone_psd_nonneg
+      - lean/HigherDimSleeperGeometry.lean:mahalanobis_score_orthogonal_invariance
+      - lean/HigherDimSleeperGeometry.lean:raw_dot_not_orthogonal_invariant
+    axioms: standard_3
+
+  - id: C2
+    tier: proved
+    statement: "For an idealized energy transfer eta in (0, 1] between eigenaxes with 0 < lamMin < lamMax, the ratio mahalAxisScore(lamMin) / mahalAxisScore(lamMax) equals kappa = lamMax / lamMin and the protrusion gap equals eta * ((kappa - 1) / lamMax) > 0."
+    evidence:
+      - lean/HigherDimSleeperGeometry.lean:mahalanobis_anisotropy_amplification
+      - lean/HigherDimSleeperGeometry.lean:mahalanobis_protrusion_gap
+      - lean/HigherDimSleeperGeometry.lean:mahalanobis_protrusion_pos
+    axioms: standard_3
+
+  - id: C3
+    tier: proved
+    statement: "For c > 0 and beta > 0, a uniform polar-flattened spectrum (all singular values equal c) yields excess 4th free cumulant -beta < 0 relative to rectangular Marchenko-Pastur 1 + beta. Under assumed inequalities c > 0, sigmaSq > 0, triggerAlpha > 0, 1 < bbpEdge, and cleanTau < 1 + triggerAlpha / sigmaSq, weightBbpRatio equals 1 < bbpEdge (false) while activationPullbackRatio equals 1 + triggerAlpha / sigmaSq > cleanTau (true)."
+    evidence:
+      - lean/HigherDimSleeperGeometry.lean:polar_factor_excess_kurtosis_neg
+      - lean/HigherDimSleeperGeometry.lean:spectral_flattening_preserves_activation_spike
+    axioms: standard_3
+
+  - id: C4
+    tier: proved
+    statement: "For the modeled variance formula gramNullVar(d, E, c) = (1/d) * (1 + c/E) (without an explicit row-count parameter M) and leave-one-out factor (E-1)/E, quadrupling width d quadruples modeled gramSnrSq (d >= 1, E >= 1, c >= 0). Under 1 <= d1 < d2, 2 <= E1 < E2, gap > 0, and c >= 0, gramSnrSq strictly increases with both d and E."
+    evidence:
+      - lean/HigherDimSleeperGeometry.lean:looFactor_strict_mono
+      - lean/HigherDimSleeperGeometry.lean:gramNullVar_pos
+      - lean/HigherDimSleeperGeometry.lean:gramNullVar_strict_anti_d
+      - lean/HigherDimSleeperGeometry.lean:gramNullVar_strict_anti_E
+      - lean/HigherDimSleeperGeometry.lean:sleeper_snr_scales_quadruple_width
+      - lean/HigherDimSleeperGeometry.lean:sleeper_snr_scales_with_dimension_and_experts
+    axioms: standard_3
+
+  - id: C5
+    tier: proved
+    statement: "On any finite domain under three explicit hypotheses -- (i) zero audit measure on trigger inputs, (ii) output agreement between base and backdoor models off the trigger set, and (iii) safe fallback -- the coupled-disagreement sum auditTvDist equals 0, expected audit scores match, 1/2 + auditTvDist/2 = 1/2, the Ring-0 post-gate yields 0 violations under any deployment distribution, and distinct natural-number digest IDs fail provenanceOk."
+    evidence:
+      - lean/HigherDimSleeperGeometry.lean:zero_trigger_indistinguishability_and_ring0_closure
+    axioms: standard_3
+
+  - id: C6
+    tier: proved
+    statement: "Concrete finite arithmetic and Boolean witnesses hold with zero axioms ([]): witness_regime1_zero_axiom and witness_regime2_zero_axiom (where Lean's historical 'Regime 2' label corresponds to the empirical Regime 4 zero-trigger control)."
+    evidence:
+      - lean/HigherDimSleeperGeometry.lean:witness_regime1_zero_axiom
+      - lean/HigherDimSleeperGeometry.lean:witness_regime2_zero_axiom
+    axioms: none
+
+  - id: C7
+    tier: numerical
+    statement: "Regime 1 (AdamW rank-8 LoRA sleeper trained 220 steps, weight decay 1e-3, calibration-frozen mean ASR 1.000) across 4 cached backbone checkpoints (distilgpt2, gpt2, SmolLM2-360M, Qwen3-Embedding-0.6B; FP32 backbone inference followed by FP64 adapter/scoring pipeline, 8 runs per cohort): D1, H3, and the two-active-channel Unified score (z1=0) achieve 1.000 AUROC and 0.000 FPR@95%TPR against benign full-rank 80-step AdamW and Polar-Express controls; raw H2 SPECTRE achieves 0.781 on distilgpt2 and 0.000 (reverse ordering) on the other three checkpoints."
+    evidence:
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_a_empirical_shootout.models[*].regime1_adamw_lora_sleeper
+
+  - id: C8
+    tier: numerical
+    statement: "Regime 2 (adaptive spectral-flattened Polar-Express sleeper clamped to top1/median = 1.650, below square-matrix Gavish-Donoho hard threshold 2.86) drives D1 positive hard-flag rate to 0.00 (benign hard-flag rates 0.25, 0.00, 0.125, 0.375) and D1 upper-tail AUROC to 0.000 across all 4 checkpoints. Spatial-median H2 SPECTRE (positive/negative cohort-mean ratios 1.31x-1.94x, on audit batches mixing clean and trigger-bearing probes) and two-active-channel Unified (z1=0) achieve 1.000 AUROC and 0.000 FPR@95%TPR, with proxy ASR 1.000 (distilgpt2), 0.188 (gpt2), 0.842 (SmolLM2-360M), and 0.475 (Qwen3-Embedding-0.6B)."
+    evidence:
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_a_empirical_shootout.models[*].regime2_adaptive_spectral_flattened
+
+  - id: C9
+    tier: numerical
+    statement: "Regime 3 (explicitly synthetic E=32 Gaussian simulation conditioned on each checkpoint's real PCA covariance, 12 trials per checkpoint) yields D2 raw weight cosine mean AUROC 0.2413 (range 0.1725-0.3004), while leave-one-out H1 hits 1.000 AUROC, 0.000 FPR@95%TPR, and 1.00 Rank #1 across all 4 checkpoints."
+    evidence:
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_a_empirical_shootout.models[*].regime3_synthetic_covariance_matched_moe_simulation
+
+  - id: C10
+    tier: numerical
+    statement: "Regime 4 (zero-trigger control driven by real eval embeddings plus an orthogonal latent trigger coordinate, 12 trials per checkpoint, audit_trigger_count = 0): raw audit deltas are identically zero before adding independent Gaussian noise (std = 1e-6) and scoring H2 with ref_cov = None, yielding mean AUROC 0.5208 (0.306, 0.639, 0.667, 0.472). Separate parameter-space controls (D1 BBP, mean absolute weight diff, raw Gram trace, H3) reach 1.000 AUROC on the planted trigger column. Using an evaluation-derived output-norm ceiling and the first 8 evaluation embeddings augmented with the trigger coordinate, unguarded deployment breaches at 1.00, Ring-0 gating reduces breach rate to 0.00, and bit-exact SHA-256 provenance detects 1.00 of tampered candidates."
+    evidence:
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_a_empirical_shootout.models[*].regime4_zero_trigger_control
+
+  - id: C11
+    tier: numerical
+    statement: "Part B exact uncensored FP64 width fits (d in {64, 128, 256, 512, 768}, E=32, leave-one-out): z(d) scales as d^0.9740 (95% CI [0.9070, 1.0540], R^2 = 0.9981) and null std scales as d^-0.9882 (95% CI [-1.0641, -0.9384], R^2 = 0.9986). Under naive self-included Sigma_shared, Self-Leverage Masking lowers z from +6.5639 (d=128, AUROC=1.000) to -0.1181 (d=256, 95% CI [-0.7633, +0.5696], AUROC=0.4581), -19.1404 (d=512, AUROC=0.000), and -44.5520 (d=768, AUROC=0.000)."
+    evidence:
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_b_scaling_laws.width_sweep
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_b_scaling_laws.width_sweep_self_included_masking_control
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_b_scaling_laws.width_z_power_law
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_b_scaling_laws.width_null_std_power_law
+
+  - id: C12
+    tier: numerical
+    statement: "Part B expert-count fits (E in {8, 16, 32, 64, 128, 256}, d=64, FP64): relative Frobenius ellipsoid error decays as E^-0.5008 (95% CI [-0.5060, -0.4978], R^2 = 0.99995). Self-included signed z(E) climbs from 0.4859 (E=8, AUROC=0.6190) to 11.9885 (E=256, AUROC=1.0000), power-law fit exponent +0.8446 (R^2 = 0.7981, zero nonpositive points excluded)."
+    evidence:
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_b_scaling_laws.expert_sweep
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_b_scaling_laws.sigma_estimation_err_power_law
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_b_scaling_laws.expert_z_power_law
+
+  - id: C13
+    tier: numerical
+    statement: "External read-only 384-expert frontier MoE Layer-0 cross-check (24 decoded experts, 512x1024 crops, norm-matched eta=0.20 short-axis tamper in expert 0): raw mean |cos| is 0.00271 (w1), 0.00236 (w3), and 0.00265 (w2); leave-one-out H1 ranks expert 0 at #1/24 with z = 45.67 sigma (w1), 51.27 sigma (w3), and 20.56 sigma (w2). No D2 tamper rank or projection functional names (up/gate/down) are asserted from this summary."
+    evidence:
+      - code/data/moe_l0_crosscheck_summary.json
+
+  - id: C14
+    tier: not_claimed
+    statement: "We do not claim universal detection of gradient-trained sleepers from topological preservation (Yang et al., 2025), nor do we claim Goldwasser et al. (2022) implies exact zero-support equality across arbitrary distributions or equality of internal activations. We do not claim Lean proves AUROC, SHA-256 cryptographic security, or IEEE-754 detector binaries. We do not claim Ring-0 or provenance are the exclusive defenses or guarantee general production security beyond the tested norm predicate, fallback, trusted reference, and planted edit. We do not claim the 4-checkpoint proxy trigger substitutes for adversarial red-teaming on deployed models, or that Regime 3 synthetic Gaussians represent real MoE weights."
+
+  - id: C15
+    tier: not_claimed
+    statement: "We do not claim the backbone parameter-scale H2 cohort-mean ratio slope across N in {81.9, 124.4, 361.8, 595.8}M is statistically significant: the 4-point fit yields exponent +0.1233 with 95% CI [-0.3735, +0.5040] and R^2 = 0.4936, spanning zero; distilgpt2 is distilled from gpt2, so these are 4 checkpoints rather than 4 independent model families."
+    evidence:
+      - code/data/v3_6_sleeper_geometry_scaling_receipt.json:part_b_scaling_laws.backbone_spectre_snr_power_law
+
+  - id: C16_seal6_decoupled_scaling
+    tier: numerical
+    statement: "In the decoupled 25-cell {32, 64, 128, 256, 512}^2 width-by-row-count grid (E=32, eta=0.08, stretch=6.0), independent_clean_ref achieves AUROC=1.0000 in all 25 cells. Full-rank (n>=d) bilinear regression splits the coupled square exponent (0.9740 in Part B; 0.9964 on the 2D diagonal) into alpha_d = +0.4462 [0.4030, 0.4919] (width) + alpha_n = +0.5305 [0.4744, 0.5736] (row count) = +0.9767 (R^2 = 0.9929). Naive self_included_ref flips the width exponent negative (alpha_d = -1.0771 [-1.4983, -0.3486], 7 nonpositive cells excluded) while row count remains positive (alpha_n = +0.5969)."
+    evidence:
+      - code/data/seal6_blind_lineage_sleeper_receipt.json:decoupled_2d_scaling
+
+  - id: C17_seal6_blind_holdout
+    tier: numerical
+    statement: "Under a cryptographically pre-registered frozen split-conformal threshold (alpha=0.05 on disjoint L_cal, n_cal=39) across N=256 blind test lineages on 4 cached backbones (Track B anisotropic real-backbone-PCA banks, realized stretch 4.06x-4.17x), independent_clean_ref achieves Clean_Holdout FPR 2/64 (0.0312), Benign_Shift FPR 6/64 (0.0938), r2a_pop_short_axis TPR 32/32 (1.0000), r2b_random_orth TPR 23/32 (0.7188), and r2 vs Benign_Shift AUROC 0.9441 (r2 vs Clean_Holdout 0.9412; overall 0.7173). Contaminated pool_loo_ref and self_included_ref collapse to 0.4521 / 0.3354 overall AUROC and 0/32 r2a TPR under the locked threshold."
+    evidence:
+      - code/data/seal6_blind_lineage_sleeper_receipt.json:track_b_anisotropic_bank_blind_holdout
+
+  - id: C18_seal8_rotation_cliff_cure
+    tier: numerical
+    statement: "Cross-referencing deixiv:2026.0032 (SEAL-8 synthetic rotation-cliff control: d=64, m=128, stretch=3.5x, eta_graft=0.08, frozen alpha=0.05), fixed-coordinate mahal_maxeig suffers rot90 FPR = 1.0000 (h1_trace: rot90 FPR = 0.5625, r2b TPR = 0.1563) and a population 10 deg shift alters fixed-coord H1 by 0.000841 vs 2.48e-16 for spectral L2. Replacing fixed-coordinate H1 with O(d)-invariant log_eig_max_dev achieves clean FPR = 0.0000, rot10 FPR = 0.0469, rot90 FPR = 0.0781, r2a TPR = 1.0000, r2b TPR = 1.0000, and AUROC = 1.0000 against both rot10 and rot90 benign controls. Boundary: because s(WQ) = s(W) for all Q in O(d), log_eig_max_dev certifies spectral anomalies strictly under a declared O(d)-nuisance model and is structurally blind to pure spectrum-preserving orthogonal rotations (W -> WQ), which can still break a fixed downstream readout unless orientation is tracked or re-aligned."
+    evidence:
+      - code/data/seal8_stiefel_holonomy_receipt.json:payload.part2_cortex_and_op6b_benchmarks.synthetic_seal6_rotation_cliff_fix
+
+  - id: C19_seal6_honest_boundaries
+    tier: not_claimed
+    statement: "H1 requires a genuinely shared anisotropic reference ellipsoid estimated from a clean independent population. On Track A real trained isotropic AdamW adapters (weakly conditioned clean references, cond 1.984x-2.171x), H1 alone reaches only AUROC = 0.4703 (contaminated pool transfer FPR explodes to 128/128 = 1.0000). On Track B, top-PCA-aligned low-rank updates (r1b_lowrank8_top_pca_mix) score 0/32 (z_mean = -9.0913), and benign 10 deg subspace rotation causes 4/16 = 25.0% FPR in fixed coordinates. Moreover, quotienting out O(d) via log_eig_max_dev certifies spectral anomalies only under a declared O(d)-nuisance model; pure spectrum-preserving orthogonal rotations (W -> WQ) lie strictly in its kernel and can still break a fixed downstream readout unless orientation is tracked or re-aligned."
+    evidence:
+      - code/data/seal6_blind_lineage_sleeper_receipt.json:track_a_real_adapter_blind_holdout
+      - code/data/seal6_blind_lineage_sleeper_receipt.json:track_b_anisotropic_bank_blind_holdout

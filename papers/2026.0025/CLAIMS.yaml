@@ -1,0 +1,73 @@
+paper_id: "deixiv:2026.0025"
+title: "Sparse Transcoder Shortcut Hallucinations, Pure-Rank RoPE Routing, and Gauge-Centered Auto-Interpretability"
+short_title: "Sparse Transcoders, RoPE Routing, and Auto-Interp"
+author: "dei (@parcadei)"
+date: "2026-12-20"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  h2_1_master:
+    path: "../../experiments/gb_h2_1_clt_faithfulness_qk_routing/receipts/h2_1_clt_qk_receipt.json"
+    canonical_sha256: "b279ec032bf78c005478d2c214d0ed9271d2a1a395f56d1990ed9e4cc8d03982"
+  h2_1_lean:
+    path: "../../experiments/gb_h2_1_clt_faithfulness_qk_routing/lean/CltFaithfulnessQkRouting.lean"
+    source_sha256: "4d3926ff6adfa5de8620775d8f195e9347268104405f6cd6fded0870685a556e"
+  h2_3_master:
+    path: "../../experiments/gb_h2_3_autointerp_faithfulness_splitting/receipts/h2_3_autointerp_splitting_receipt.json"
+    canonical_sha256: "fdcead104c919a1592413070ac14fa8e94e83758bf6a2412a14de1d7a3a8e130"
+  h2_3_lean:
+    path: "../../experiments/gb_h2_3_autointerp_faithfulness_splitting/lean/AutoInterpSplittingCerts.lean"
+    source_sha256: "aa5c7a85eb4f5d5ef72621968dffdb368d700b11f1ccba7c35b9587e6005d222"
+
+claims:
+  - id: C-PROVED-01
+    tier: proved
+    statement: "CltFaithfulnessQkRouting.lean (Lean 4.37.1, -DwarningAsError=true, 38 public theorems + 1 private helper cs_step_aux at line 161, 0 sorry, 0 native_decide, 0 Float, 0 custom axioms, 3 zero-axiom theorems) proves exact skip cancellation under intermediate-layer patching, CLT shortcut non-identifiability (general and concrete witness), L1 sparsity shortcut dominance, path functoriality iff causal preservation, faithful CLT forcing constant skip, path-commutator defect bounds, bilinear Q-K pullback, exact intervention decomposition, Frobenius-residual single-sided low-rank query/key bounds, and strict storage reduction (2*F*r < F*F)."
+    receipt: "code/data/receipts.json#source_receipts.h2_1_lean"
+  - id: C-PROVED-02
+    tier: proved
+    statement: "AutoInterpSplittingCerts.lean (Lean 4.37.1, -DwarningAsError=true, 45 public theorems + 0 private helpers, 0 sorry, 0 native_decide, 0 Float, 0 custom axioms) proves observational precision blindness to confounding, constructive non-identifiability, quotient causal descent, CFC rejection of zero-sufficiency and zero-necessity hallucinations, CFC monotonicity and strict separation, Brier strictly proper regret and unique minimizer, overconfident hallucination penalty, positive-cone VJP collinearity and nullspace-jitter invariance, co-firing super-additive joint deletion vs. orthogonal Pythagorean additivity, strict splitting-vs-hierarchy gap, and softmax gauge-centering annihilation of constant logit shifts while preserving all pairwise logit margins."
+    receipt: "code/data/receipts.json#source_receipts.h2_3_lean"
+
+  - id: C-CERT-01
+    tier: certified
+    statement: "Both upstream full empirical+Lean verification pipelines pass verify-twice canonical SHA-256 identity (H2-1 canonical_sha256 b279ec032bf78c005478d2c214d0ed9271d2a1a395f56d1990ed9e4cc8d03982; H2-3 canonical_sha256 fdcead104c919a1592413070ac14fa8e94e83758bf6a2412a14de1d7a3a8e130), strict post-truncation pairwise data disjointness (0/0/0 token overlap on H2-1; 0 row and 0 body 3-gram/peptide 4-mer overlap on H2-3), zero early-layer patch drift (0.0 on H2-1), and strict training loss decrease across all 88 transcoders and 12 SAEs."
+    receipt: "code/data/receipts.json#source_receipts"
+  - id: C-CERT-02
+    tier: certified
+    statement: "Across 16 live heads and 384 live PyTorch attention interventions (4 pretrained architectures x 3 ranks r in {8, 16, 32}), the spectral operator-norm truncation bound holds with 0 / 1,152 violations (0 / 288 per model), and exact bilinear Q-K pullback with cross-terms matches live PyTorch attention probabilities within <= 3.64e-6 (single-sided) and <= 3.20e-6 (joint Q+K patching)."
+    receipt: "code/data/receipts.json#h2_1_module_b_per_model"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Across 88 trained transcoders (4 models: distilgpt2, gpt2, SmolLM2-360M, bert-base-uncased; uniform-L1 CLT, amortized-L1 CLT with weights (0.2, 1.2, 1.6), and skip-disabled PLT), L1 sparsity pressure drives CLTs to offload computation onto 1-hop skip edges, collapsing intermediate causal mediation recovery to 0.0174-0.0968 under uniform L1=3.0 and -0.0010 to 0.0045 under amortized L1=3.0 (skip fractions 0.7730-0.8251). The unlabeled calibration Path-Commutator detects mediation recovery collapse with AUROC 0.967-1.000 per model (pooled raw 0.977, +10.5 pp over obs R2 error 0.872; pooled within-model standardized 0.986 vs. obs R2 error 0.985), retaining partial Spearman rho +0.850 to +0.915 per model (+0.949 pooled raw, +0.876 pooled std.) given obs R2, whereas live clean output KL stays blind or inverted (AUROC 0.174-0.810; pooled raw 0.284, pooled std. 0.399)."
+    receipt: "code/data/receipts.json#h2_1_module_a_per_model"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Matrix-free O(F*r) factored bilinear Q-K routing achieves uncentered live attention-logit shift R2 of 0.856-0.931 at r=32 (vs. 0.000 MLP-only frozen-attention baseline), with randomized Krylov (q=2) matching exact factored SVD within <= 0.0042 logit R2. On RoPE-equipped SmolLM2-360M, evaluating every causal key offset j <= pos_q via pure rank-r factors yields uncentered live attention-probability shift R2 of 0.898 (r=8), 0.923 (r=16), and 0.936 (r=32; Krylov 0.935), with exact relative rotation outperforming unrotated R=I (R2 0.958 vs. 0.901). On a separate synthetic 64-query non-RoPE benchmark at F=4096, memory and query FLOPs drop 64x-256x with 1.38x-1.46x measured net wall-clock speedup including factorization build."
+    receipt: "code/data/receipts.json#summary_metrics"
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Across 96 real trained 2x TopK SAE hypotheses (3 models: distilgpt2, gpt2, ESM-2-8M; 87.5% observational co-occurrence confounding) evaluated under identical cal-only monotone logistic calibration, raw normalized CFC (c_cal * min(N_norm, S_norm)) achieves pooled AUROC 0.8780 (p=0.0005; calibrated prob_cfc AUROC 0.8895), TPR@0%FPR 0.6458 (10.3x vs. Obs Top-K Precision 0.0625; 3.4x vs. Obs Combined Calibrated 0.1875), Brier 0.1284 (skill +0.4863), and ECE 0.1039, outperforming all observational baselines (AUROC 0.6678-0.6975, Brier 0.2118-0.2317)."
+    receipt: "code/data/receipts.json#summary_metrics"
+  - id: C-NUM-04
+    tier: numerical
+    statement: "Softmax-gauge centering J_out^gauge = (I - (1/V) 1 1^T) J_out drops leading rank-1 Frobenius energy from 97.70% to 13.17% on distilgpt2 and 99.32% to 16.33% on gpt2 (ESM-2-8M: 14.30% to 15.64%). On the strictly non-circular 96-pair controlled feature-splitting benchmark (null basis drawn strictly from disjoint j_out_train with non-zero leak norm 0.0867-0.1113 on j_out_cal), Gauge-Centered JVP reaches pooled AUROC 0.9939 (TPR@0%FPR 0.8125) and GSHI reaches 0.9766 (TPR@0%FPR 0.2708), versus Deletion Ratio 0.7587, Naive Decoder Cosine 0.5833 (p=0.0910), and Co-Act Disjointness 0.4167 (p=0.9330). On 96 natural 1x->2x->4x->8x lineages, GSHI classifies 68 artificial splits, 22 borderline cases, and 6 semantic hierarchies."
+    receipt: "code/data/receipts.json#h2_3_per_model"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "We do not claim uniform-L1 CLTs hit exactly 0% mediation recovery (they fall to 0.0174-0.0968 at lambda=3.0; amortized L1=3.0 drives recovery to -0.0010 to 0.0045). We do not claim Path-Commutator beats obs R2 error in within-model-standardized pooling (+0.05 pp: 0.9855 vs. 0.9850); its large AUROC margin (+10.5 pp) appears in raw cross-model pooling where obs R2 scales vary across architectures."
+    receipt: "code/data/receipts.json#summary_metrics"
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "On H2-1 small-corpus strict 0/0/0 OOV splits, obs_r2_target spans 0.0249-0.4503. Factored Q-K beats dense GEMM on wall time only above F=2048 (0.27x-0.75x for F <= 2048). Worst-case spectral bounds are 13.0x-49.7x looser than empirical max bilinear errors. Post-softmax tail sensitivity lowers BERT-base r=32 live probability R2 to 0.4817 despite 0.8961 logit R2. RoPE requires per-offset relative rotation rather than a single global position-free factor pair."
+    receipt: "code/data/receipts.json#summary_metrics"
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Under identical cal-only logistic calibration on H2-3, single-axis Causal Necessity Only achieves slightly better pooled raw AUROC (0.8954 vs. 0.8780) and Brier (0.1199 vs. 0.1284) than CFC; raw CFC trades a modest score difference for provable zero-score rejection of zero-sufficiency and zero-necessity hallucinations (logistic calibration maps the 52 zero raw certificates to probabilities 0.2465-0.3137). On gpt2 layer 8, artificially parent-augmented geo_europe/geo_asia (hier_parent_inh_2x) scores cos_dec 0.634, cos_jvp 0.943, GSHI 0.882, while unmodified real sibling pair (hier_sibling_2x) scores 0.195, 0.822, GSHI 0.695, lowering gpt2 GSHI TPR@0%FPR to 0.3125 (AUROC 0.9531). We do not isolate gauge centering alone via an uncentered-JVP ablation, nor do we claim leading rank-1 energy equals pure constant-shift energy. Probe Jacobians cover 72 single-token BPE targets (GPT-2 family) and 20 standard amino acids (ESM-2), not full 50K-token unembedding matrices."
+    receipt: "code/data/receipts.json#summary_metrics"
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Lean 4.37.1 proofs certify finite-dimensional integer/rational algebraic identities and inequalities; they do not prove end-to-end IEEE-754 floating-point error enclosures for PyTorch transformers, full-model safety guarantees, or universal absence of nonlinear downstream feature separation."

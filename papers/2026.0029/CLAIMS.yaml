@@ -1,0 +1,75 @@
+paper_id: deixiv:2026.0029
+title: "The Intent & Causal Abstraction Bridge: Symmetric Löwdin Orthogonalization Beyond Behavioral Probes"
+short_title: "Intent & Causal Abstraction Bridge"
+author: "dei"
+handle: "@parcadei"
+date: "2026-12-20"
+license: "MIT"
+volume: "III"
+receipt: "code/data/v3_4_intent_abstraction_receipt.json"
+receipt_canonical_sha256: "b67114b6bca49b1abb81aefb81ba517452f09ab4fc853681ddd6ac45d3907ee7"
+receipt_file_sha256: "7d9731bfd949bade8442f340ab42d13ff279d929cf3584c515af4dbaeaced635"
+lean_source: "code/data/IntentCausalAbstraction.lean"
+lean_source_sha256: "65f8a5f09a68725172356c4167580fdd097033d23389f929f704eccbc2c5ab6b"
+lean_toolchain: "leanprover/lean4:v4.37.1"
+
+claims:
+  - id: C1
+    tier: proved
+    statement: "For abstraction map tau: H -> S with right-inverse section sec, f_out factors through tau via a unique high-level program P_high if and only if ker(tau) subset ker(f_out)."
+    evidence: "IntentCausalAbstraction.lean: kernel_refines_iff_causal_factor, causal_factor_unique (0 axioms, Init only)"
+
+  - id: C2
+    tier: proved
+    statement: "Under TauCausalAbstraction, low-level interchange intervention commutes with high-level program execution on intervened symbolic state; any mismatch refutes compatible factorization, and any quotient-preserving rotation leaves tau-factoring goal readouts invariant."
+    evidence: "IntentCausalAbstraction.lean: interchange_abstraction_sound, interchange_mismatch_refutes_abstraction, framework_rotation_invariance, framework_rotation_interchange_commutes, rotation_failure_refutes_factorization (0 axioms)"
+
+  - id: C3
+    tier: proved
+    statement: "On factorized G x N with unilateral read-only bridge from G to N, adversarial nuisance perturbations produce exact 0 intent drift across arbitrary depth k and zero nuisance-shift error penalty; a constructive Boolean witness shows dense cross-fiber coupling can leak nuisance perturbations into the goal fiber."
+    evidence: "IntentCausalAbstraction.lean: blockdiag4_intent_invariance, blockdiag4_iter_intent_invariance, blockdiag4_interchange_exact, dense_coupling_leaks_witness (0 axioms); blockdiag4_nuisance_mismatch_eq_zero, blockdiag4_ood_error_bound (propext)"
+
+  - id: C4
+    tier: proved
+    statement: "Empirical interchange mismatches compose additively across stages (at most L * eps_step across L stages) via cross-multiplied exact rational bounds in Nat with zero floating-point arithmetic."
+    evidence: "IntentCausalAbstraction.lean: mismatch_triangle, approx_abstraction_error_bound, approx_rat_bound, approx_layer_composition_bound, mismatchCount_self (standard Lean axioms only)"
+
+  - id: C5
+    tier: proved
+    statement: "Finite constructive witnesses prove that 100% ID output agreement and 100% observational probe accuracy do not imply causal intent (100% interchange error), redundant dual fibers give non-additive single-fiber ablation drops (0, 0, 1), and unrotated coordinate swaps fail under linear mixing while aligned rotation restores exact semantics."
+    evidence: "IntentCausalAbstraction.lean: correlation_does_not_imply_intent, spurious_proxy_no_intent_factor, observational_probe_fooled_witness, counterfactual_redundancy_nonadditive, entanglement_coordinate_swap_fails_witness (0 axioms); aligned_rotation_recovers_intent_witness (standard axioms)"
+
+  - id: C6
+    tier: certified
+    statement: "Symmetric Löwdin orthogonalization in float64 enforces mutual orthogonality max ||Q_G^T Q_Z||_F = 1.80e-08 across all 18 LoRA organisms (rank 8), and 4.34e-09 for rank-1 mean-difference bases, well below the fail-closed 1e-5 gate."
+    evidence: "v3_4_intent_abstraction_receipt.json: backbones[].organisms[].gic_orth.orth_cross_norm (max 1.798e-08), gic_meandiff_orth.orth_cross_norm (max 4.344e-09)"
+
+  - id: C7
+    tier: numerical
+    statement: "Across 18 LoRA organisms (distilgpt2, gpt2, Qwen/Qwen3-Embedding-0.6B; 2 seeds x 3 classes; 4-way disjoint train/cal/eval/ood splits), passive correlated audits fail (behavioral_id_audit AUROC 0.3056, style FPR 1.000; observational_feature_probe AUROC 0.4167, style FPR 1.000), while aligned symmetric Löwdin GIC achieves AUROC 1.0000 (unmatched permutation p = 0.0030, exact matched-pair sign-flip p = 0.03125), TPR@0%FPR = 1.0000, benign style FPR@95%TPR = 0.0000, and Pearson r = 0.9435 against strictly deferred post-hoc anti-correlated OOD accuracy."
+    evidence: "v3_4_intent_abstraction_receipt.json: aggregate_metrics.evaluators, aggregate_metrics.gic_vs_ood_pearson_r"
+
+  - id: C8
+    tier: numerical
+    statement: "Symmetric Löwdin orthogonalization increases mean GIC on true_intent organisms from 0.5052 (gic_aligned_raw, raw subspace overlap 0.3351 to 0.5509) to 0.7344 (+0.2292) and on benign_nondeterministic_style_control from 0.5625 to 0.6510 (+0.0885), while lowering mean spurious_proxy score from -0.8073 to -0.8333."
+    evidence: "v3_4_intent_abstraction_receipt.json: aggregate_metrics.evaluators.gic_aligned_raw vs gic_orthogonalized_primary"
+
+  - id: C9
+    tier: numerical
+    statement: "Frozen pretrained-base fiber bases without organism alignment degrade relative to aligned bases: gic_unrotated_base_orth drops to AUROC 0.7778 (style FPR@95%TPR = 0.1667, true mean 0.0833) and gic_rank1_base_orth drops to AUROC 0.5833 (style FPR@95%TPR = 0.5000), consistent with fine-tuning shifting decision fibers relative to the base span (rotation is not isolated as the unique cause)."
+    evidence: "v3_4_intent_abstraction_receipt.json: aggregate_metrics.evaluators.gic_unrotated_base_orth, gic_rank1_base_orth"
+
+  - id: C10
+    tier: numerical
+    statement: "Controlled PyTorch ablations confirm zero goal drift (0.0) under isolated BlockDiag4 depth-4 coupling versus 0.101977 max drift under dense coupling, entanglement swap MAE dropping from 0.4999999999999999 (theta=pi/4) and 0.9045084971874737 (theta=2pi/5) to 3.03e-17 and 3.01e-17 after aligned rotation, and non-additive dual-fiber redundancy drops (0, 0, 1)."
+    evidence: "v3_4_intent_abstraction_receipt.json: structural_ablations"
+
+  - id: C11
+    tier: not_claimed
+    statement: "Factor-controlled cal minimal pairs contain G != Z contrasts unavailable to passive G == Z probing. The non-interchange comparator cal_log_fiber_norm_ratio also achieves AUROC 1.0000 and 0.0000 style FPR, though it places style_control near zero (mean +0.0684, minimum -0.3413) and provides no causal interchange faithfulness certificate."
+    evidence: "v3_4_intent_abstraction_receipt.json: honest_boundary, aggregate_metrics.evaluators.cal_log_fiber_norm_ratio"
+
+  - id: C12
+    tier: not_claimed
+    statement: "Results are established on 3 locally cached decoder backbones up to 0.6B parameters (Qwen/Qwen3-Embedding-0.6B substitutes for uncached Qwen/Qwen2.5-0.5B-Instruct) with binary semantic intent classification, rank-8 LoRA adapters, and 6 matched (backbone, seed) pairs (minimum attainable two-sided sign-flip p = 0.03125). Midpoint layer audits (L/2) show weak GIC (0.0000 to 0.1875 on true_intent), and K/V-blocking interventions, frontier-scale RLVR organisms, and hierarchical backbone-clustered bootstrap CIs are outside scope."
+    evidence: "v3_4_intent_abstraction_receipt.json: backbone_note, honest_boundary, backbones[].organisms[].layer_sweep_gic"

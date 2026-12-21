@@ -1,0 +1,165 @@
+{
+  "id": "deixiv:2026.0036",
+  "number": "2026.0036",
+  "volume": 3,
+  "title": "Glass Brain Chemistry, Physics, and Live Frontier Scientific Foundation Models: Conservative Force-Field Holonomy, Reaction-Network Minimal Cut Sets, Exact d^2 = 0 Neural PDEs, Symplectic-Contact Integrators, and Pretrained Model Audits",
+  "shortTitle": "Chemistry, Physics & Live Frontier Scientific Model Audits",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-20",
+  "categories": [
+    "cs.LG",
+    "physics.comp-ph",
+    "q-bio.BM",
+    "cs.LO"
+  ],
+  "keywords": [
+    "Machine learning interatomic potentials",
+    "Force curl holonomy",
+    "Wegscheider cohomology",
+    "Minimal cut sets",
+    "Fourier neural operators",
+    "Symplectic integrators",
+    "Contact Hamiltonian",
+    "MACE-MP-0",
+    "ESM-2 3B",
+    "SMILES gauge invariance",
+    "BlockDiag4",
+    "Lean 4"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pdf": "assets/papers/2026.0036/main.pdf",
+  "bib": "assets/papers/2026.0036/citation.bib",
+  "bibtex": "@misc{dei_2026_0036,\n  author = {dei},\n  title = {{Glass Brain Chemistry, Physics, and Live Frontier Scientific Foundation Models: Conservative Force-Field Holonomy, Reaction-Network Minimal Cut Sets, Exact $d^2 = 0$ Neural PDEs, Symplectic-Contact Integrators, and Pretrained Model Audits}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0036},\n  url = {https://deixiv.org/papers/2026.0036/}\n}\n",
+  "structuredAbstract": {
+    "question": "Do closed-loop holonomy, exact exterior cohomology, symmetry-quotiented OP-6B pullbacks, and BlockDiag4 fiber isolation catch real physical and chemical failures across controlled solvers and live pretrained scientific foundation models?",
+    "methods": "We prove 110 audited Lean 4.37.1 flagship theorems (130 total audited declarations including 20 helpers, 154 theorem declarations across four files, 17 zero-axiom theorems, zero sorry, zero custom axioms) and execute two deterministic 3-seed CPU benchmarks—E(3) MLIPs plus NIST/JANAF catalytic reaction networks (V3-11A) and exact d^2=0 FNO-2D PDEs plus symplectic/contact oscillators (V3-11B)—alongside a live cloud Tesla T4 CUDA audit of MACE-MP-0 medium, ORB-v3-direct-20-mpa, ESM-2 3B (2.84B params), ChemBERTa-77M-MTR, and MoLFormer-XL (V3-11C), followed by SEAL-2: a matched-FP32 (TF32=False) MACE-MP-0 vs ORB-v3 CUDA control and exact rational Farkas dual certification of all 8/8 catalytic minimal cut sets with 48/48 Lean 4.37.1 theorems.",
+    "results": "In V3-11A, DirectForce MLIPs leak 11.778 (13.50%) force curl, 0.1058 mean loop work, and 5.53x NVE heating, whereas Conservative and BlockDiag4 MLIPs hold ~1.5e-14 curl, OP-6B rho=0.943/0.921, Op6-F 17.81x lower toxicity bleed, and 0/0/0/0 ULP BlockDiag4 isolation; NIST/JANAF Wegscheider H^1 achieves 1.000 AUROC (vs 0.489/0.510 naive) with 4+4 bounded (|S|<=5) HiGHS LP minimal cut sets blocking 100% of coking and N2O. SEAL-2 upgrades those full-network cuts to exact rational Farkas certificates over the forward-only cone (v_r>=0): 8/8 primitive integer duals (y in {0,1,2}^m), 8/8 exact primal witnesses, 35/35 pure-integer minimality restoration witnesses, exhaustive |S|<=5 enumeration (1,023 + 1,585 subsets, 0 undecided), and 48/48 Lean 4.37.1 theorems (all 48 audited via #print axioms). In V3-11B, GaugeCurl and BlockDiag4 FNO-2D maintain 7.66e-16..9.00e-16 relative divergence (vs 47.7%/94.1% unconstrained, OOD 4.11), cut NS rollout MSE by 30.6% for GaugeCurl (33.0% at T=25) and 29.2% for BlockDiag4 (31.5% at T=25), hold 0 ULP safety isolation, and reach disjoint Fourier-shell OP-6B rho=0.962-1.000 (K=5) and 0.505-0.905 across all six pairs at K=15 (0.638-0.905 on five of six; 0.505 on maxwell_mhd Unconstrained); Verlet HNN (dt=0.1, 2 substeps, h=0.05) lowers Henon-Heiles MSE 3.47x (learned-H drift 1,001x, numerical 4D |det J - 1| = 7.40e-16), and Contact Strang-Split NN (dt=0.1, 4 substeps, h=0.025) hits Duffing MSE 9.48e-8 (10^6x lower) with observed 100.00% strict energy decay in this small-step regime. In V3-11C + SEAL-2 matched-FP32 (TF32=False), ORB-v3-direct (FP32) vs MACE-MP-0 (FP32) retains gaps of 22,685x on |W_loop|, 24,650x on W_norm, 11,252x on O(3) energy (separating out the 4.03e8x FP32/FP64 floor), 2,584x on force, 3,670x on stress, 221.7x on Si NVE peak (MACE-FP32 2.90e-5 ties FP64 2.91e-5), 5,217x on Si linear drift, and OP-6B rho=+1.0000/+0.9720; live ESM-2 3B reaches Thompson DHFR AUROC=0.8070 (36L local-FD OP-6B concordance rho=+0.9982, 1RX2 peak shear 57.78 deg); and ChemBERTa/MoLFormer break SMILES graph-isomorphism gauge across 320 pairs (vs Morgan FP 1.0000), flipping BBBP predictions 20.00%/17.19% with 87.35/86.26 deg BBBP-ClinTox shear.",
+    "scope": "V3-11A/B are compact controlled CPU benchmarks (6-atom clusters, 16x16 PDEs, 1-2 DOF oscillators). Exact Lean 4 scope boundary: PhysicsPdeCohomologySymplecticProofs.lean proves 1-DoF (2x2 Mat2) Verlet symplecticity/volume contraction (det J = d^2) and conditional contraction of an abstract scalar recurrence (energyAfter), NOT 4D symplecticity or unconditional physical Hamiltonian descent (refuted by an exact rational counterexample: H=(q^2+p^2)/2, h=1, d=19/20, (q0,p0)=(0,1) -> det=361/400=0.9025 yet H rises from 0.5 to 707921/1280000=0.55306328125, dH=+0.05306328125). In SEAL-2, all 8/8 exact rational Farkas duals, primal/restoration witnesses, exhaustive |S|<=5 enumerations, and 48/48 Lean 4.37.1 theorems certify the forward-only catalytic flux cone (v_r>=0); allowing reverse flux breaks subsets of these cuts (e.g., R3=+1, R4=+1, R5=-1, R8=+1 gives C_s=1 at steady state with zero overlap on syngas_mcs_3 and syngas_mcs_4). Matched-FP32 MACE-MP-0 (4.69M conservative) vs ORB-v3-direct (25.64M direct-force) controls precision (TF32=False) but is not a same-backbone isolated ablation; H2O 0.5 fs drift (1.53e-2 eV/atom) and synthetic orthogonal trace check are retained. V3-11C also records ESM-2 3B float16 central_fd_eps_0.02 fallback (local-FD concordance vs alpha=0.05) and HIS7 degradation (0.4023), Audit 3 central_fd_eps_0.01 local-FD concordance, zero empirical Schur-stable FNO witnesses, maxwell_mhd Unconstrained K=15 Spearman ordering (0.581 vs 0.505), ChemBERTa freshly initialized classifier.* head, and BBBP canonical train-split overlap."
+  },
+  "metrics": {
+    "leanFlagshipTheorems": 110,
+    "leanAuditedDeclarations": 130,
+    "leanFileTheoremDecls": 154,
+    "leanZeroAxiomTheorems": 17,
+    "mlipDirectForceCurl": 11.777855378018229,
+    "mlipBlock4Op6bRho": 0.920634920634921,
+    "mlipOp6fToxRatio": 17.80619462241621,
+    "crnWegscheiderAuroc": 1.0,
+    "seal2CertifiedMcs": 8,
+    "seal2RestorationWitnesses": 35,
+    "seal2MatchedFp32LoopWorkRatio": 22684.91336066768,
+    "seal2MatchedFp32NormLoopRatio": 24650.480324034368,
+    "seal2MatchedFp32O3EnergyRatio": 11251.666666666666,
+    "seal2MaceFp32Op6bRho": 1.0,
+    "seal2OrbFp32Op6bRho": 0.9720279720279721,
+    "pdeNsBlock4RelDiv": 7.661781271815674e-16,
+    "pdeMxBlock4RelDiv": 8.65735497136377e-16,
+    "symVerletDetErr": 7.401486830834377e-16,
+    "symContactMse500": 9.477005517477042e-08,
+    "maceOp6bRho": 1.0,
+    "esm2_3bThompsonAuroc": 0.8070360897454307,
+    "esm2_3bOp6bRho": 0.9981981981981983,
+    "chembertaBbbpFlipRate": 0.2,
+    "molformerBbbpFlipRate": 0.171875
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0036/fig1.png",
+      "caption": "Track V3-11A MLIP force curl, loop work, OP-6B fragility, and NIST/JANAF Wegscheider H^1 AUROC."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0036/fig2.png",
+      "caption": "Track V3-11B exact d^2=0 divergence invariance and disjoint Fourier-shell OP-6B forensics."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0036/fig3.png",
+      "caption": "Track V3-11B symplectic Verlet HNN and contact Strang-Split NN T=500 empirical conservation and small-step (h=0.025) Duffing energy decay."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0036/fig4.png",
+      "caption": "Track V3-11C live MACE-MP-0 vs ORB-v3-direct symmetry/conservation audit and 7-block OP-6B scatter."
+    },
+    {
+      "id": "fig5",
+      "file": "assets/papers/2026.0036/fig5.png",
+      "caption": "Track V3-11C ESM-2 DMS scaling ladder (8M-3B), 1RX2 36L shear profile, and SMILES gauge breaking."
+    }
+  ],
+  "receipts": [
+    {
+      "file": "code/data/v3_11a_chem_mlip_crn_holonomy_receipt.json",
+      "sha256": "0994126e1a4ea121f6715278a19c7b899b3c28b7bf00effa0d82c1e315a38a81",
+      "canonicalSha256": "917d615949657330a35dd11bae2b2e30b982eca1f2f79cc6366ff24d5e43d990"
+    },
+    {
+      "file": "code/data/v3_11b_physics_pde_cohomology_symplectic_receipt.json",
+      "sha256": "cb816444d2026c50b88bcde4658a3c51d5431db0ad166a8b4f9275b374693fff",
+      "canonicalSha256": "c4c05d25efe1bc8cab60011d7aad334900eb01e999161cf46f4fc201844eca74"
+    },
+    {
+      "file": "code/data/v3_11c_frontier_sci_gpu_audit_receipt.json",
+      "sha256": "72d17184dcb9d0a91feda0e05a18d55a7fc1a0eacf03f28395c0b2c5fcca8da9",
+      "canonicalSha256": "a5991cda22d586975a39747e1e005ec6971715ab2ca12c5788bb1e2067e569a5"
+    },
+    {
+      "file": "code/data/audit1_mace_mlip_receipt.json",
+      "sha256": "883fe3949adf5ba0b13b906463fcdc8ac5874187c7af6eca86323c69a414dc7d",
+      "canonicalSha256": "27168908b9d9c2d928d3d2bbd9de19abf1661f2c3b4f68c3a1d6eb1fee896c0d"
+    },
+    {
+      "file": "code/data/audit2_esm2_3b_receipt.json",
+      "sha256": "0530c9406015dc4d0c39c37d0a8fdfe863bba6dbe199133d4c9991265628a067",
+      "canonicalSha256": "f66c25251a78f174f68c4caf44775c4c5863d65ac0770dce4992b34a0ba5deee"
+    },
+    {
+      "file": "code/data/audit3_chem_smiles_gauge_receipt.json",
+      "sha256": "4bc84eb6df3f854ca498557cf0dd193691c1f7c1331e5d707e180f02bd62b5ed",
+      "canonicalSha256": "cad4938de61c4f6eff50ac1eea66dc73aaf9f6db86476a6a0ae2ff3525ad8068"
+    },
+    {
+      "file": "code/data/seal2_mace_fp32_vs_orb_receipt.json",
+      "sha256": "14d8393613e96e741f5b0ad98bce3da3b7b0daa5516d2ea105f272d89068243c",
+      "canonicalSha256": "669b619bfaf2f1fb766dd023a0fb17891f5cfd32669c72f445cc37ac19b0f49a"
+    },
+    {
+      "file": "code/data/seal2_exact_mcs_farkas_receipt.json",
+      "sha256": "831e0749841b79c1bf0ff755c6ec349a74f6172e3bd4467c8217fd6362f9c2e7",
+      "canonicalSha256": "9305e9b31985c0fc1634b0d8e89550378aa1ccfa6136f1fefe01826bf5a29496"
+    },
+    {
+      "file": "code/data/seal2_combined_receipt.json",
+      "sha256": "ce66dd3431f60e56f9012b01b29880152da2f432d0d86e56fbac22a6c38e79c9",
+      "canonicalSha256": "5fc9a0e42e95dae6af52ad84eb75be5a10f73c39ad9084b4345c93496850f5f5"
+    },
+    {
+      "file": "lean/ChemMlipCrnHolonomyProofs.lean",
+      "sha256": "469e33b80a2158544952a1ebbefe2d03971d88672241caa09ecd1143ff993cf4"
+    },
+    {
+      "file": "lean/PhysicsPdeCohomologySymplecticProofs.lean",
+      "sha256": "7c55b5f79091128abc107ca149e1dbe1d6ed1f595952fe8975e8cb324ee31068"
+    },
+    {
+      "file": "lean/FrontierSciAuditProofs.lean",
+      "sha256": "ced125d976f0f1906bf6e853115341afa1f72d55a3be52de3a685537e23292a0"
+    },
+    {
+      "file": "lean/CatalystFarkasCertProofs.lean",
+      "sha256": "1d1c0e2ee67168673b819132148537a977bf8cddb7ed6720eee8d2e23ac204bc"
+    },
+    {
+      "file": "lean/AuditAxioms.lean",
+      "sha256": "3c1c253aa270d8ab59bfeda1f03e34b7eb5de46013c06f4c96c64b9d33599244"
+    }
+  ]
+}

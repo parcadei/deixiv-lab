@@ -1,0 +1,182 @@
+{
+  "id": "deixiv:2026.0038",
+  "number": "2026.0038",
+  "volume": 4,
+  "title": "Legible Reasoning by Construction: Hard Worldlines, DFA Proof Seams, Causal Introspection & OAS-KFAC Bongard",
+  "shortTitle": "Legible Reasoning by Construction",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-21",
+  "categories": [
+    "cs.LG",
+    "cs.LO",
+    "cs.CL"
+  ],
+  "keywords": [
+    "worldlines",
+    "proof checking",
+    "causal introspection",
+    "OAS whitening",
+    "Bongard"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pdf": "assets/papers/2026.0038/main.pdf",
+  "bib": "assets/papers/2026.0038/citation.bib",
+  "bibtex": "@misc{dei_2026_0038,\n  author = {dei},\n  title = {{Legible Reasoning by Construction: Hard Worldlines, DFA Proof Seams, Causal Introspection \\& OAS-KFAC Bongard}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0038},\n  url = {https://deixiv.org/papers/2026.0038/}\n}\n",
+  "structuredAbstract": {
+    "question": "Can we test which inputs affect an answer without trusting a model's account of how it reached that answer?",
+    "methods": "We prove local isolation and certificate rules in Lean and test distractors, proof traces and sensor responses on Qwen3-14B, gpt-oss-20b and Inkling-2-Mini.",
+    "results": "Resetting convolution history cut Inkling's mean hidden shift from 14.49 to 0.000000. Qwen showed zero hard shift through 4,096 context tokens but 0% held-out digit accuracy after adaptation. Whitening raised final agreement from 54.69% to 93.75% at the strongest planted signal.",
+    "scope": "These checks separate isolation from accuracy and valid deduction from faithful translation. They do not certify an entire model."
+  },
+  "pageCount": 6,
+  "leanTheorems": [
+    "HybridWorldlineReset.prefix_zero",
+    "HybridWorldlineReset.suffix_kept",
+    "HybridWorldlineReset.reset_equal",
+    "HybridWorldlineReset.crossing_zero",
+    "HybridWorldlineReset.interior_kept",
+    "HybridWorldlineReset.interior_conv",
+    "HybridWorldlineReset.attention_isolated",
+    "HybridWorldlineReset.impulse_hidden",
+    "HybridWorldlineReset.impulse_response",
+    "HybridWorldlineReset.silent_input",
+    "HybridWorldlineReset.attention_only_leaks",
+    "HybridWorldlineReset.first_delay_leaks",
+    "HybridWorldlineReset.layer_safe",
+    "HybridWorldlineReset.exact_zero",
+    "HybridWorldlineReset.stack_safe",
+    "Worldline.diagonal",
+    "Worldline.crossZero",
+    "Worldline.isolated",
+    "Worldline.iterated",
+    "Worldline.hardBleed",
+    "Worldline.softIdentity",
+    "Worldline.softLower",
+    "Worldline.strictBleed",
+    "Worldline.finiteEdge",
+    "Worldline.noBleedIff",
+    "Worldline.joinSound",
+    "Worldline.joinComplete",
+    "Worldline.noReuse",
+    "Seam.deadAbsorbs",
+    "Seam.rejectedFirst",
+    "Seam.proseAnywhere",
+    "Seam.syntaxNecessary",
+    "Seam.outsideBlocked",
+    "Seam.certificate",
+    "Seam.negativeBound",
+    "Seam.verified",
+    "Seam.complete",
+    "Seam.consistentBlocked",
+    "Seam.leapBlocked",
+    "Seam.proofAccepted",
+    "Seam.syntaxAloneFails",
+    "Seam.forgedSumBlocked",
+    "Seam.foreignProofBlocked",
+    "Introspection.blindOfCut",
+    "Introspection.severedBlind",
+    "Introspection.verbalBlind",
+    "Introspection.projectionShift",
+    "Introspection.shiftLaw",
+    "Introspection.sensorLaw",
+    "Introspection.severedShift",
+    "Introspection.verbalShift",
+    "Introspection.shamNull",
+    "Introspection.lesionDetected",
+    "Introspection.observableIff",
+    "Introspection.recover",
+    "Introspection.dissociation",
+    "Bongard.squareNonneg",
+    "Bongard.nonnegative",
+    "Bongard.positive",
+    "Bongard.spanBlind",
+    "Bongard.pythagoras",
+    "Bongard.noReduction",
+    "Bongard.exactFit",
+    "Bongard.newFeature",
+    "Bongard.strictGain",
+    "Bongard.witness",
+    "Seal9.deductSound",
+    "Seal9.transfer",
+    "Seal9.wrongImpliesGap",
+    "Seal9.soundRefutesFalsePremise",
+    "Seal9.shiftedBound",
+    "Seal9.corruptedAcceptance",
+    "Seal9.mistranslation",
+    "Seal9.noGuarantee"
+  ],
+  "metrics": {
+    "leanFileTheoremDecls": 74,
+    "pageCount": 6
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0038/fig1.png",
+      "caption": "Qwen3-14B context sweep. The horizontal axis doubles at each unit of log scale. Markers denote observations; connecting segments are not fitted laws. The hard series lies at zero throughout."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0038/fig2.png",
+      "caption": "Inkling-2-Mini, Track 2. Resetting 96 convolution modules takes mean shift from 14.49 to 0.000000. All 16 reset rows report equal suffixes. Accuracy falls from 75% to 50%."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0038/fig3.png",
+      "caption": "Sensitivity on 16 held-out probes per model after 16 calibration cases. A is the wired arm, B the cut control and C the verbal control. For gpt-oss, C has both hit and false alarm rates equal to one."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0038/fig4.png",
+      "caption": "Qwen3-14B, Track 4. Agreement after switching counts either orientation of the planted grouping. Mid-layer curves coincide at three signal strengths. The largest separation occurs at the final readout with signal-to-noise ratio 3."
+    }
+  ],
+  "receipts": [
+    {
+      "file": "code/data/cpu_0038_receipt.json",
+      "sha256": "9b027adffb1dddb21aa4ae7d035317e22865b6fa49f899c47563a8e259b9670b",
+      "canonicalSha256": "068c7793dba4f0ffedebf689f691559be5c62e24a4b65c4af259bb7bfed484af"
+    },
+    {
+      "file": "code/data/gpt_oss_20b_receipt.json",
+      "sha256": "7b4d1f8c579f6dc47d5e25b03925664e8d405bb9399da092207bc8eb25bdff9f",
+      "canonicalSha256": "c428103b0b71a79e97da833c89228916e71962d8a3519f42f90314760c6c4912"
+    },
+    {
+      "file": "code/data/horizon_scaling_4096_qwen3_14b.json",
+      "sha256": "8fa4937de78d601a3e347ad61c4f199759a7907b13174d04293544f4bc338c16",
+      "canonicalSha256": "d7722b65fd8b3220249ace606f37b254f4e995338a153472940659d9f463fb51"
+    },
+    {
+      "file": "code/data/inkling_2_mini_receipt.json",
+      "sha256": "f464f8f96816283401f4532bb17306fdabfc68fa45a7cc09330dfb7a944c11b6",
+      "canonicalSha256": "d45925f56d007ab6dccbe4a74e9ab4b3d620d75624576c0f3a61e1de0bdc9e58"
+    },
+    {
+      "file": "code/data/qwen3_14b_v2_receipt.json",
+      "sha256": "0ac2ecf68688d00d31738c1ccced61722109caf826cf915ece308bbb85b72c7f",
+      "canonicalSha256": "e1f5dc53beecd8f83fd66b2f40e2c3ffdadac5a6d8193a89ddd1209010c2bbbf"
+    },
+    {
+      "file": "code/data/track2_inkling_conv_reset.json",
+      "sha256": "6783ae39f43a9a308dbbf20bfc0f1513464be6d1f1eee9c4cc2f54a57529bafc",
+      "canonicalSha256": "4a5201c07db875e2a3bbe259436b0522c4bd75d84499d157782cc170f1a9320b"
+    },
+    {
+      "file": "code/data/track3_wl_lora_14b.json",
+      "sha256": "569c439d58bf929afb9355d4f4c430f21fc3b8128920fafa533a99dd120a56bf",
+      "canonicalSha256": "2972a46fce3e9f405e38a1514728903b67ebc078ed0754ab2cc0bd3df28e9f53"
+    },
+    {
+      "file": "code/data/track4_oas_bongard_14b.json",
+      "sha256": "a7b763b13ab8c3e8d5a349311bc35f6c000f99a89f098ac64ceac88d1bc8d3ef",
+      "canonicalSha256": "302d69954c0d19ab1e3398df223f0bf6f1b399a645bf86771153ba7aac5114ff"
+    }
+  ]
+}

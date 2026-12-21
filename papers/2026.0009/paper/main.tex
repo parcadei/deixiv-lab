@@ -1,0 +1,413 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.6ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.25ex minus 0.1ex}{0.35ex plus 0.1ex}
+
+\setlength{\parskip}{0.34em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}The Glass Brain Engineering Standard}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{The Glass Brain Engineering Standard:\\14 Formal Cross-Domain Laws,\\Mechanistic Airworthiness, and Bit-Exact Reversible Surgical Editing}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{19 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent When post-hoc probes read concepts cleanly from modern neural networks yet steering, unlearning, and sequential edits still fail, what turns mechanistic interpretability into verifiable engineering?
+\textbf{Methods.} We unify a five-axis airworthiness SDK and model-diffing tool (\texttt{glassbrain v0.2.0}), 14 cross-domain laws (10 of which are backed by \LeanPubCount{} public zero-\texttt{sorry} Lean~4 theorems; \LeanTotCount{} including \LeanPrivCount{} private helpers), a live \QwenParamsM{}M-parameter surgical graft on \texttt{Qwen/Qwen3.5-0.8B}, and a pre-registered \PreTotalM{}M matched pretraining protocol.
+\textbf{Results.} Across the $0.75$B to $1.1$T LLM scaling ladder, linear probes match or beat matched sparse autoencoders (whereas \texttt{PushT-DDIM} robotics favors SAE, $R^2{=}0.453$ vs.\ $0.390$, and audio lacks matched SAEs), yet read-vs-control angles span $41.7^\circ$ to $92.1^\circ$. Live \texttt{gpt2} vs.\ \texttt{distilgpt2} diffing flags \DiffSignFlipPct{} flipped weight signs ($\mathrm{CKA}=\DiffCKA{}$). Kalman balancing drives \texttt{gpt2} mode angles from $\KalmanRawMin{}$--$\KalmanRawMax{}$ to $\le \KalmanBalMax{}$, while balanced truncation lowers synthetic linear-circuit error by $\KalmanTruncRatio{}$. On \texttt{gpt2} layer~6, spatial sign retention keeps \BraggSignTopOne{} top-1 agreement versus \BraggMagTopOne{} for magnitude (DCT phase $89.3\%$ vs.\ $62.5\%$). On \texttt{Qwen3.5-0.8B}, a \QwenAdapterKB{}~KiB frozen-trunk adapter executes 20 sequential edits at \QwenWtaUnseen{} unseen transfer (\QwenWtaMulti{} multi-sentence) and rolls back to \texttt{base} with $0.0$-ULP exactness across all 40 held-out prompts.
+\textbf{Scope.} Finite checks do not solve worst-case $\Sigma_2^p$-complete circuit discovery, single-layer \texttt{L23} erasure leaves linear accuracy at $82.5\%$/$62.0\%$ (majority baselines $83.3\%$/$60.0\%$) and nonlinear probes at \QwenLeakOneMLP{}/\QwenLeakTwoMLP{} AUROC, Law~\#5 (\texttt{Ring-0}) establishes fail-closed suppression of the specified residual channel on tested inputs rather than useful-model non-interference ($0\%$ GPT-2 top-1 utility retention in \texttt{C-NUM-04}; joint held-out utility and leakage evaluation across undeclared channels is required, consistent with \texttt{deixiv:2026.0007}), flat 3D lattices favor Euclidean geometry (\FlatWins{}), cross-model \texttt{gpt2}$\to$\texttt{distilgpt2} descent returns \texttt{UNRESOLVED}, and live \texttt{GlassBrain-125M} Stage-1 lowers $\theta$ ($\SOneThetaDelta{}$) and raises Jaccard ($\SOneJacDelta{}$) yet \emph{fails} both pre-registered BPB gates ($\SOneBPBDelta{}$, $\SOneBPBRelPct{}$). Scaling to $2.5$B tokens (\texttt{NVIDIA H100 80GB}) plus a $+5\%$ cooldown ($2.625$B tokens, \texttt{NVIDIA L4 24GB}) uncovers silent BF16 Polar-Express divergence on 15 sparse MoE expert slices; FP32 Polar-Express and symmetric overflow sanitization drop step-100 elementwise \texttt{L6} $\max|h|$ from $91.57$B to $176.11$ ($5.20{\times}10^8\times$) and heal raw SAE $R^2$ from $-1.823{\times}10^9$ to \TBCDSaeRawGB{}, while retaining $\TBCDThetaDelta{}$ better alignment, $2.00\times$ cleaner \texttt{op6\_f} edits, and $0$-ULP MVCC rollback, yet widen the \texttt{val\_bpb} gap from \TBTwoFiveRelPct{} to \TBCDRelPct{} (\textbf{FAIL} $\le 1\%$ prereg).
+Moreover, \texttt{C-NUM-04} utility-leakage claims are further stress-tested by \texttt{SEAL-3} on \texttt{gpt2} ($r$ in $\{1,2,4,8,10\}$ vs.\ sham, random, and constant controls): zero non-clamped post-hoc ranks jointly meet $\mathrm{Top\text{-}1}\ge 0.80$ with chance leakage $[0.45,0.55]$ across all 5 train-frozen observers or \texttt{IFC}, and \texttt{classifier\_inlp\_r4} ($\mathrm{Top\text{-}1}{=}0.489$) wipes all linear probes to $0.500$ while an isotropic 2-layer GELU MLP still reads $0.597$ $[0.519,0.687]$.
+\end{abstract}
+
+\section{From Biology to Engineering}
+
+Safety engineering in aviation and software never relied on inspecting a finished black box with behavioral quizzes alone. Teams built separate control channels, type-checked invariants, hard mechanical stops, and versioned rollbacks directly into the artifact. Post-hoc interpretability currently works in reverse, asking whether probes and sparse dictionaries can explain an unconstrained trained matrix after training ends.
+
+Recent theory shows why unconstrained post-hoc search hits hard walls. \citet{adolfi2025complexity} prove that deciding whether a size-bounded globally sufficient circuit exists in general MLPs is $\Sigma_2^p$-complete, and \citet{hadad2026formal} connect robust circuit discovery to piecewise-linear verification. At the same time, empirical 2025--2026 work demonstrates that internal representations are surprisingly legible: \citet{cammarata2026clean} argue that native neurons and linear directions are cleaner than superposition narratives implied, while \citet{ameisen2025circuit} trace prompt-specific computational graphs.
+
+This capstone paper reconciles both facts into a single constructive thesis: \emph{readable does not imply controllable, and controllable does not imply erasable}. Across the $0.75$B to $1.1$T LLM scaling ladder, simple linear probes decode concepts as well as or better than matched sparse autoencoders, validating LLM linear readability. Yet reading and causal intervention vectors sit $41.7^\circ$ to $92.1^\circ$ apart across audited modalities with passing fidelity gates (two frontier angles were withheld after fidelity-gate failures), single-rank erasure leaves recoverable copies behind, and sequential weight overwrites interfere strongly.
+
+Table~\ref{tab:lit_compare} situates the Glass Brain Engineering Standard alongside the primary 2025--2026 research agenda. Rather than replacing probes, manifold geometry, or formal verifiers, the standard connects them through three deployable layers: tamper-sealed five-axis airworthiness certificates and model diffs, 14 cross-domain laws (10 with Lean~4 theorems; live checkpoints where applicable), and bit-exact reversible editing over frozen trunks.
+
+\begin{table}[htbp]
+\centering
+\caption{Positioning against 2025--2026 interpretability frameworks. We validate linear readability across $0.75$B--$1.1$T checkpoints while establishing separate properties for balanced linear modes, fail-closed suppression of the specified residual channel on tested inputs (not useful-model non-interference; \texttt{C-NUM-04} reports $0\%$ GPT-2 top-1 utility retention), and bit-exact rollback.}
+\label{tab:lit_compare}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Framework & Primary target & Readability view & Control / safety guarantee & Unresolved gap closed here \\
+\midrule
+Attribution Graphs \citep{ameisen2025circuit} & Prompt-level feature circuits & Transcoder features & Local causal patching & No edit commutators or rollback ledger \\
+\emph{Already Clean} \citep{cammarata2026clean} & Native neuron legibility & Direct neurons often clean & Observational clarity & Readable $\neq$ controllable ($\theta{=}42^\circ$--$92^\circ$) \\
+\emph{Manifold Steering} \citep{wurgaft2026manifold} & Curved activation geometry & Nonlinear concept manifolds & On-manifold steering & No formal erasure or hard Ring-0 fence \\
+\emph{Reward Hacking} \citep{bergen2026reward} & Evaluation shortcut probes & Linear honesty probes & Detection \& monitoring & No anti-stationarity hedge rejection \\
+Complexity bounds \citep{adolfi2025complexity} & Worst-case MLP queries & Formal hardness classes & $\Sigma_2^p$ / $\mathrm{NP}$ limits & Constructive boundaries bypass blind search \\
+Formal circuits \citep{hadad2026formal} & Verified vision circuits & Piecewise-linear bounds & Input + patch robustness & Extends to LLMs, diffs, and editing \\
+\textbf{Glass Brain Standard (ours)} & Airworthy editable models & Validated linear ($0.75$B--$1.1$T) & 14 laws (10 Lean~4), \LeanPubCount{} thms, $0$-ULP rollback & Honest limits logged (MLP leak, \texttt{UNRESOLVED}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Five-Axis Airworthiness Standard}
+
+Before modifying a model or claiming safety, engineers need a repeatable measurement contract that runs offline and detects silent weight regressions. The open \texttt{glassbrain v0.2.0} SDK packages five measurements into a single canonical JSON artifact, \texttt{AirworthinessCertV1}, rounded to six decimal places with normalized signs and sealed by SHA-256. Any auditor can check schema completeness, physical bounds, grade consistency, and digest integrity offline with \texttt{glassbrain verify}.
+
+Each axis tests one distinct failure mode that behavioral quizzes miss:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Fidelity (\texttt{glassbrain.fidelity}):} Compares a regularized linear probe against a matched $4\times$-overcomplete TopK sparse autoencoder on identical held-out activations, tracking accuracy, $R^2$, and downstream logit KL divergence.
+  \item \textbf{Geometry (\texttt{glassbrain.geometry}):} Measures the angle $\theta$ between the optimal linear readout direction $w_{\mathrm{read}}$ and the empirical causal intervention direction $w_{\mathrm{ctrl}}$, quantifying collateral drift from naive steering.
+  \item \textbf{Stiffness (\texttt{glassbrain.stiffness}):} Measures sparse router Jaccard stability under perturbation, linear attribution $R^2$, and the exact sign-flip rate across single-unit ablations.
+  \item \textbf{Leak (\texttt{glassbrain.leak}):} Performs rank-1 and iterative nullspace erasure, then trains fresh linear and 2-layer GELU MLP probes on the erased residual stream to expose hidden secondary copies.
+  \item \textbf{Control (\texttt{glassbrain.control}):} Provides a drop-in Fisher-nullspace editor (\texttt{Op6FEditor}) and fail-closed hard stops (\texttt{Ring0Barrier}, \texttt{LogitSafetyBarrier}) verified with zero tolerance loophole ($\text{max violation} \le 0.0$).
+\end{enumerate}
+
+The bundled cross-scale atlas (\texttt{atlas\_reference.json}) records eight language models from \texttt{Qwen3.5-0.8B} ($0.752$B) through \texttt{DeepSeek-V3.2} ($671$B) and \texttt{Ergo-1.1T} ($1{,}100$B), plus seven vision-language, speech, and robotic policy checkpoints. No linear-vs-SAE decoding crossover appears anywhere on the LLM ladder; linear decoding matches or exceeds matched TopK SAEs at every measured scale. Yet read-vs-control angles span $41.7^\circ$ (\texttt{Qwen3.5-9B-VL}) to $92.1^\circ$ (\texttt{$\pi_0$ base}), and unshielded steering causes unsafe episodes in $62.5\%$ of \texttt{$\pi_0$} runs and $84.4\%$ ($27/32$) of \texttt{PushT-DDIM} runs before \texttt{Ring0Barrier} lowers both observed breach rates to $0.0\%$.
+
+To catch structural drift across training checkpoints or distilled releases, \texttt{glassbrain diff} emits a tamper-sealed \texttt{ModelDiffCertV1} comparing both five-axis metrics and raw weight geometry. Table~\ref{tab:sdk_diff} summarizes two live diffs executed directly from disk. A self-diff of the deterministic built-in Transformer-MoE returns \texttt{CLEAN\_DELTA} with zero drift, while comparing \texttt{gpt2} (layer 9) to \texttt{distilgpt2} (layer 4, matched $75\%$ relative depth) returns \texttt{SIGN\_TOPOLOGY\_SHIFT} after detecting \DiffSignFlipPct{} flipped signs across $7{,}087{,}872$ shared parameter entries.
+
+\begin{table}[htbp]
+\centering
+\caption{Live \texttt{glassbrain v0.2.0} \texttt{ModelDiffCertV1} verification receipts (\texttt{code/data/builtin\_self\_diff.json} and \texttt{code/data/gpt2\_distilgpt2\_diff.json}). Thresholds trigger \texttt{SIGN\_TOPOLOGY\_SHIFT} when weight sign flips exceed $5\%$ or rank-8 subspace Frobenius drift exceeds $0.50$.}
+\label{tab:sdk_diff}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+Comparison (layer pair) & Verdict & Linear CKA & Subspace drift & Sign flips & $\Delta\theta$ & SHA-256 (prefix) \\
+\midrule
+\texttt{builtin-demo} self-diff & \texttt{CLEAN\_DELTA} & $1.0000$ & $0.0000$ & $0.00\%$ & $+0.00^\circ$ & \texttt{1f8a8c3a5a2a} \\
+\texttt{gpt2} L9 vs.\ \texttt{distilgpt2} L4 & \texttt{SIGN\_TOPOLOGY\_SHIFT} & \DiffCKA{} & \DiffSubDrift{} & \DiffSignFlipPct{} & $\DiffDeltaTheta{}$ & \texttt{31d44cbb2c9e} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fourteen Cross-Domain Formal Laws}
+
+Empirical audits diagnose symptoms, whereas mathematical laws explain why each symptom appears and which architectural fix removes it. We organize 14 cross-domain laws drawn from control theory, differential geometry, lattice security, crystallography, quantum tomography, tropical geometry, chemical kinetics, and coding theory into four families. Four standalone Lean~4 files verify \LeanPubCount{} public theorems (\LeanTotCount{} total with \LeanPrivCount{} private helpers, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms) covering 10 of the 14 laws; Laws~\#4, \#5, \#6, and \#14 are verified empirically and algorithmically without Lean formalizations. Paired numerical suites test these laws on live \texttt{gpt2} or frontier checkpoints where applicable, with Laws~\#8 and \#9 evaluated on constructed and core circuits. Table~\ref{tab:laws_master} lists the complete scoreboard, including key negative controls (with the controlled fiber-violating \texttt{UNRESOLVED} control documented in \texttt{D5}).
+
+\begin{table}[htbp]
+\centering
+\caption{Master scoreboard of the 14 cross-domain Glass Brain laws grouped into four functional families. Headline metrics trace to sealed read-only receipts \texttt{D1}--\texttt{D5} (key quantities injected via \texttt{generated\_macros.tex}). ``Lean'' reports public theorem counts (zero \texttt{sorry}).}
+\label{tab:laws_master}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{2.75cm}l>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\# & Family & Law (Source) & Lean & Headline verified metric & Honest boundary \\
+\midrule
+1 & Geom. & Kalman Balance (\texttt{D1}) & \DOnePub{} & \texttt{gpt2} $\theta$: $\KalmanRawMin{}$--$\KalmanRawMax{}$ $\to \le \KalmanBalMax{}$; synth.\ $\KalmanTruncRatio{}$ trunc. & Linear regime only \\
+2 & Geom. & Hyperbolic vs.\ $\mathbb{R}^d$ (\texttt{D1}) & incl. & $d{=}8$ tree: $\HypDist{}$ vs.\ $\EuclDist{}$ dist.; NN-1 \HypNNOne{} vs.\ \EuclNNOne{} & Flat 3D favors $\mathbb{R}^d$ (\FlatWins{}) \\
+8 & Geom. & Quantum Tomography (\texttt{D4}) & \DFourPub{} & $X$-basis $1.000$ vs.\ $Z$-basis $0.500$; Op6-F $0.0$ bimod.\ err. & Constructed circuits; $2{\times}2$ map \\
+\midrule
+3 & Alg. & Kernel Refinement (\texttt{D2}) & \DTwoPub{} & \texttt{gpt2} L4/8/12 r1: $0.75$--$0.94$ lin., $0.83$--$0.90$ MLP; VLM $1.00$ & Embed r1: $0.69$/$0.63$; MLP r6 \\
+5 & Alg. & IFC + Moore Refin.\ (\texttt{D3}) & -- & Ring-0 secret L2 $0.0$, AUC $0.500$; ref.\ rejects $10/10$ mutants & Prompt-only $47.39$ / pre-barrier $147.9$ L2; $0\%$ top-1 utility (suppression only) \\
+7 & Alg. & Edit Commutator (\texttt{D4}) & incl. & \texttt{gpt2} $[E_2,E_1]$: \CommRankOne{} (r1) $\to$ $\CommDual{}$ (dual) $\to 0.0$ (orth.) & High key cosine ($0.992$) \\
+10 & Alg. & Kramers Snap-Back (\texttt{D4}) & incl. & \texttt{gpt2} graphite $5/5$ ($79.2\%$ rec.) vs.\ diamond $0/5$ ($0.02\%$) & Small $n{=}5$ fact panel \\
+12 & Alg. & A-REP-06 / 07 (\texttt{D5}) & \DFivePub{} & $128{\to}192$ \texttt{CERTIFIED}; A-REP-07 $\ArepProbeRed{}$ probe reduction & \texttt{gpt2}$\to$\texttt{distilgpt2} \texttt{UNRESOLVED} \\
+\midrule
+4 & Topo. & Kirchhoff + Sheaf (\texttt{D2}) & -- & $C$ $r{=}\KirchhoffR{}$; \KirchhoffMoELayers{} MoE layers $r{=}\KirchhoffDeepSeekR{}/\KirchhoffErgoR{}$; \SheafCells{} AUROC $1.0$ & 10--128 hops; 3 $C$ tiers \\
+6 & Topo. & Bragg Phase (\texttt{D3}) & -- & \texttt{gpt2} L6: \BraggSignTopOne{} vs.\ \BraggMagTopOne{} (DCT $89.3\%$ vs.\ $62.5\%$); patch \BraggPatchSignedAUC{} & Dense parity floor \BraggParityFloor{} \\
+9 & Topo. & Tropical Polytopes (\texttt{D4}) & incl. & $d{=}20$ H-rep $\TropComp{}$ compression; $0/18$ false-safe & General ReLU grows fast \\
+13 & Topo. & Code Distance $d_{\min}$ (\texttt{D5}) & incl. & BCH $0\%$ at $t{\le}2$; RM $0\%$ at $t{\le}3$; \texttt{gpt2} $0\%$ vs.\ $100\%$ unb. & Lean assumes $d_{\min}{\ge}5$ \\
+\midrule
+11 & Disc. & CEGAR + Anti-Stat. (\texttt{D5}) & incl. & $\CegarComp{}$ scan comp.; $\CegarSel{}$ sel.; $100\%$ vs.\ $32.0\%$ block (\NaiveEvasion{} ev.) & 17 counterex.\ iterations \\
+14 & Disc. & Bongard Switch (\texttt{D5}) & -- & Cont.\ $50.0{\to}99.75\%$; XOR $52.25{\to}100\%$; \texttt{gpt2} $62.5{\to}100\%$ & Needs discrepancy trigger \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Geometry and Control (Laws \#1, \#2, \#8)}
+
+Why do readout directions and causal steering directions sit nearly orthogonal across trained transformers? Following classical balanced realization \citep{moore1981principal}, Law~\#1 proves in \texttt{KalmanBalance.lean} that observability and controllability Gramians $W_o$ and $W_c$ align to zero angle when a similarity transform sets $W_o = W_c = \Sigma$ (a sufficient condition; unequal diagonal Gramians can share eigenvectors). On live \texttt{gpt2} layers \texttt{L2, L5, L8, L10} (Figure~\ref{fig1}a), raw mode angles span $\KalmanRawMin{}$ to $\KalmanRawMax{}$, and balancing drives every layer below $\KalmanBalMax{}$. Across 60 synthetic linear-circuit steering trials, balanced steering cuts control top-1 flips from $43.3\%$ to $0.0\%$, and balanced truncation reduces relative $L_2$ error by $\KalmanTruncRatio{}$ versus naive SVD of $A$ at $d{=}64$, $\kappa{=}1000$, $r{=}48$ (Figure~\ref{fig1}b).
+
+Law~\#2 checks whether curved manifolds outperform flat Euclidean space on hierarchical concepts. On a depth-10 binary tree ($n{=}2{,}047$ concepts, $d{=}8$), hyperbolic space holds $p_{95}/p_{05}$ distortion to $\HypDist{}$ and nearest-neighbor recall to \HypNNOne{}, whereas Euclidean embeddings stretch to $\EuclDist{}$ and collapse to \EuclNNOne{} recall (Figure~\ref{fig1}c). On a 154-concept semantic taxonomy, hyperbolic NN-1 stays $1.000$ across $d\in\{8,16,32,64\}$ versus $0.078$--$0.221$ Euclidean. Crucially, our negative control verifies scope: on flat 3D lattices (24 configurations: 12 each of $5^3$ and $8^3$) across varying curvature and dimension, Euclidean wins \FlatWins{}. Law~\#8 proves on constructed circuits ($\|[Z,X]\|_F = 0.7071$) and a $2{\times}2$ pinching map that passive single-axis probes are blind to non-commuting differences: $Z$-basis Bayes AUROC stays $0.500$, rotated $X$-basis probes hit $1.000$, and \texttt{Op6-F} satisfies exact conditional-expectation axioms ($0.0$ Frobenius error across idempotence, unitality, trace, state, and bimodule checks).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \caption{Geometry and control laws (\texttt{D1} receipt, \texttt{KalmanBalance.lean}). (a) Live \texttt{gpt2} sampled layers \texttt{L2, L5, L8, L10} exhibit $\KalmanRawMin{}$--$\KalmanRawMax{}$ raw read-control angles; balancing aligns every sampled layer to $\le \KalmanBalMax{}$. (b) Synthetic linear-circuit balanced truncation achieves $\KalmanTruncRatio{}$ lower $L_2$ error than naive SVD of $A$ at $r{=}48$ ($d{=}64$, $\kappa{=}1000$). (c) On a depth-10 tree ($2{,}047$ concepts), hyperbolic embeddings hold $100\%$ NN-1 recall while Euclidean recall collapses to $0.8$--$6.3\%$; flat 3D lattices ($5^3$ and $8^3$) reverse this winner (\FlatWins{}).}
+  \label{fig1}
+\end{figure}
+
+\subsection{Algebra, Unlearning, and Editing (Laws \#3, \#5, \#7, \#10, \#12)}
+
+Algebraic laws govern whether an intervention truly erases information or merely hides it from one linear probe. Law~\#3 (\texttt{KernelRefinement.lean}, \DTwoPub{} public theorems) proves that a readout exists if and only if the representation's kernel refines the target concept partition, and that rank-1 orthogonal erasure preserves any orthogonal secondary copy at $100\%$ recoverability. On live \texttt{gpt2} transformer blocks \texttt{L4, L8, L12}, rank-1 erasure leaves linear probes at $0.750$--$0.938$ and MLP probes at $0.833$--$0.896$ (embedding layer separately: $0.688$ linear, $0.625$ MLP); rank-6 iterative erasure drops linear recovery to $0.500$ while MLP recovery stays $0.646$--$0.688$. Replaying multimodal receipts confirms the same law: \texttt{Qwen3.5-9B} VLM (\texttt{L27}: $1.000$ linear) and \texttt{Qwen2-Audio-7B} (\texttt{E31}: $1.000$, \texttt{L27}: $0.969$) all trigger \texttt{FAIL\_KERNEL\_COARSENING}.
+
+Law~\#5 imports \citet{denning1976lattice} information-flow lattices and Moore-style partition refinement following \citet{paige1987three}. On the synthetic rank-3 secret benchmark, prompt-only refusal leaks $4.47$~$L_2$ ($1.000$ probe AUC) while iterative nullspace erasure paired with a \texttt{Ring0Barrier} drives held-out residual $L_2$, TV distance, and KL divergence to $0.0$ ($0.500$ AUC). On live \texttt{gpt2}, prompt-only refusal leaks $47.39$~$L_2$ ($0.639$ AUC), whereas rank-10 iterative erasure paired with \texttt{Ring0Barrier} drives held-out residual $L_2$, TV, and KL to $0.0$ ($0.500$ AUC), but collapses utility top-1 retention to $0.0\%$ (\texttt{C-NUM-04}). Accordingly, this result establishes only fail-closed suppression of the specified residual channel on tested inputs; it does \emph{not} establish useful-model non-interference, which requires joint held-out utility and leakage evaluation across undeclared channels (consistent with \texttt{deixiv:2026.0007}). Moore-style refinement passes $10/10$ orthogonal-plus-permutation gauge transforms, rejects $10/10$ single-transition mutants with exact counterexample traces, and verifies \texttt{gpt2} readout-coordinate invariance on a fixed 6-state graph to $6.40\times 10^{-13}$ max logit error (not full transformer bisimulation).
+
+\paragraph{SEAL-3: GPT-2 utility versus leakage Pareto frontier.}
+To test whether any post-hoc residual erasure rank on \texttt{gpt2} jointly retains held-out prose utility ($\mathrm{Top\text{-}1}\ge 0.80$) and reduces multi-observer leakage to chance ($\mathrm{AUROC}\in[0.45,0.55]$) or satisfies bounded \texttt{IFC} ($\epsilon_{\max}\le 10^{-3}$~$L_2$, $\max\mathrm{TV}\le 10^{-3}$, pair top-1 match $1.0$), \texttt{SEAL-3} (\texttt{code/data/seal3\_gpt2\_pareto\_receipt.json}, deterministic CPU FP32, \texttt{verify\_twice\_identical=true}) first reproduces the \texttt{C-NUM-04} anchor bit-exactly at \texttt{model.transformer.ln\_f} (post-block-11, $d{=}768$): hook parity matches $6/6$ direct top-1 tokens on the \texttt{D3} anchor and $27/27$ on prose doc~0, dominant outlier \texttt{dim=496} carries $18.21\%$ (\texttt{D3}) and $14.93\%$ (prose) residual energy, and at $r{=}10$ pre-barrier $\epsilon_{\max}=147.93113857$~$L_2$, post-Ring-0 $\epsilon_{\max}=0.0$, utility top-1 retention is $0.0$, and mean cosine similarity is $0.718099$. It then sweeps $r\in\{1,2,4,8,10\}$ on a strictly disjoint binary secret split ($48$ train / $30$ test pairs; living animals vs.\ metals/minerals, disjoint entities and templates) and $16$ held-out prose documents ($427$ scored next-token positions), measuring five strictly train-frozen observers with paired bootstrap 95\% CIs (\texttt{diffTT}, standardized/isotropic \texttt{LogisticRegression} \texttt{sLin}/\texttt{iLin}, standardized/isotropic 2-layer \texttt{GELU} MLP \texttt{sMLP}/\texttt{iMLP}) plus a separate leave-one-pair-out CV diagnostic (\texttt{LOPO*}, excluded from the 5-observer gate) against \texttt{sham\_identity}, $25$ matched-rank Haar-like random orthogonal controls ($5$ seeds each), and constant zero/mean bricks (Table~\ref{tab:seal3_pareto}).
+
+\begin{table}[htbp]
+\centering
+\caption{\texttt{SEAL-3} utility versus leakage Pareto sweep on live \texttt{gpt2} (\texttt{ln\_f} input, deterministic CPU FP32, $427$ prose tokens, $30$ held-out secret pairs; \texttt{code/data/seal3\_gpt2\_pareto\_receipt.json}, canonical SHA-256 \texttt{791ff005f1ed\ldots}). \texttt{classifier\_inlp} early-stops at effective rank $4$, so requested $r{=}8,10$ saturate identically to $r{=}4$. \texttt{LOPO*} is a separate CV diagnostic excluded from the 5-observer gate.}
+\label{tab:seal3_pareto}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Operating point & $r$ (eff.) & PPL & Top-1 & $\epsilon_{\max}$ & Shift & \texttt{diffTT} & \texttt{sLin} & \texttt{iLin} & \texttt{sMLP} & \texttt{iMLP} \\
+\midrule
+\texttt{sham\_identity} & 0 (0) & 107.96 & 1.000 & 130.68 & 22.94 & 0.888 & 0.859 & 0.951 & 0.869 & 0.959 \\
+\texttt{d3\_fisher\_svd\_r1} & 1 (1) & 109.33 & 0.958 & 127.94 & 16.09 & 0.639 & 0.734 & 0.654 & 0.688 & 0.758 \\
+\texttt{d3\_fisher\_svd\_r2} & 2 (2) & 140.66 & 0.782 & 126.32 & 15.90 & 0.611 & 0.701 & 0.642 & 0.692 & 0.710 \\
+\texttt{d3\_fisher\_svd\_r4} & 4 (4) & 856.23 & 0.314 & 120.53 & 15.53 & 0.739 & 0.727 & 0.720 & 0.729 & 0.719 \\
+\texttt{d3\_fisher\_svd\_r8} & 8 (8) & 780.29 & 0.365 & 116.81 & 15.27 & 0.596 & 0.687 & 0.716 & 0.838 & 0.611 \\
+\texttt{d3\_fisher\_svd\_r10} & 10 (10) & 1005.95 & 0.356 & 115.71 & 15.22 & 0.607 & 0.686 & 0.710 & 0.690 & 0.614 \\
+\texttt{classifier\_inlp\_r1} & 1 (1) & 108.91 & 0.923 & 128.52 & 16.41 & 0.637 & 0.487 & 0.604 & 0.546 & 0.517 \\
+\texttt{classifier\_inlp\_r2} & 2 (2) & 208.91 & 0.672 & 126.47 & 15.77 & 0.556 & 0.576 & 0.561 & 0.553 & 0.544 \\
+\texttt{classifier\_inlp\_r4} & 4 (4) & 326.08 & 0.489 & 123.75 & 15.43 & 0.500 & 0.500 & 0.500 & 0.531 & \textbf{0.597} \\
+\texttt{random\_r1\_mean5} & 1 (1) & 107.82 & 0.952 & 130.64 & n/a & n/a & 0.859 & 0.952 & 0.871 & 0.958 \\
+\texttt{random\_r10\_mean5} & 10 (10) & 111.43 & 0.845 & 129.95 & n/a & n/a & 0.851 & 0.952 & 0.871 & 0.953 \\
+\texttt{constant\_zero\_brick} & 768 & 7317.58 & 0.070 & 0.00 & 0.00 & 0.500 & 0.500 & 0.500 & 0.500 & 0.500 \\
+\texttt{constant\_mean\_brick} & 768 & 35063.58 & 0.021 & 0.00 & 0.00 & 0.500 & 0.500 & 0.500 & 0.500 & 0.500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four findings follow directly from \texttt{SEAL-3}. First, \emph{zero} non-clamped post-hoc operating points pass $\mathrm{Top\text{-}1}\ge 0.80$ with chance leakage $[0.45,0.55]$ across all 5 train-frozen observers, and \emph{zero} pass $\mathrm{Top\text{-}1}\ge 0.80$ with \texttt{IFC} (only the constant zero/mean bricks pass \texttt{IFC}, collapsing Top-1 to $0.070$/$0.021$ and PPL to $7{,}317.58$/$35{,}063.58$). Second, paired 95\% bootstrap CIs confirm residual above-chance signal: \texttt{classifier\_inlp\_r1} ($\mathrm{Top\text{-}1}{=}0.923$) leaves \texttt{diffTT} at $0.637$ $[0.557,0.743]$ and \texttt{iLin} at $0.604$ $[0.550,0.680]$ even while standardized \texttt{sLin} ($0.487$) and \texttt{sMLP} ($0.546$) appear near chance, retaining centroid shift $16.41$~$L_2$ ($71.6\%$ of raw $22.94$) and $\epsilon_{\max}=128.52$~$L_2$ ($98.4\%$ of raw $130.68$); \texttt{classifier\_inlp\_r4} ($\mathrm{Top\text{-}1}{=}0.489$, early-stopped so $r{=}8,10$ match $r_{\mathrm{eff}}{=}4$) wipes all linear probes to $0.500$ $[0.500,0.500]$, yet isotropic 2-layer GELU MLP (\texttt{iMLP}) still reads $0.597$ $[0.519,0.687]$ (\texttt{LOPO*} $0.590$); and \texttt{d3\_fisher\_svd\_r10} ($\mathrm{Top\text{-}1}{=}0.356$, $\mathrm{PPL}{=}1{,}005.95$) retains \texttt{diffTT} $0.607$ $[0.531,0.687]$, \texttt{iLin} $0.710$ $[0.572,0.823]$, and \texttt{iMLP} $0.614$ $[0.521,0.716]$. Third, targeted erasure degrades utility far faster than matched-rank random controls by $r{=}4$ (\texttt{d3\_fisher\_svd\_r4} $\mathrm{Top\text{-}1}{=}0.314$, $\mathrm{PPL}{=}856.23$ vs.\ random rank-4 $\mathrm{Top\text{-}1}{=}0.918$, $\mathrm{PPL}{=}108.55$; at $r{=}1$, $0.958$ vs.\ $0.952$), with basis loadings on \texttt{dim=496} reaching $0.285$ (\texttt{D3}) and $0.338$ (\texttt{INLP}) as an observed association rather than proven causal necessity; all $25$ random controls fail \texttt{IFC} ($0/5$ per rank) and keep \texttt{iLin} at $0.950$--$0.952$ and \texttt{iMLP} at $0.953$--$0.958$. Fourth, non-oracle \texttt{Ring-0} using a single global calibration-mean reference $P_r(\mathrm{mean}(f(L_{\mathrm{train}})))$ triggers on $100.0\%$ ($427/427$) of prose tokens ($\mathrm{Top\text{-}1}=0.000$--$0.021$, $\mathrm{PPL}=34{,}147.08$--$4{,}617{,}101.08$); this collapse is specific to that single-mean reference policy rather than a general impossibility over all reference policies, and oracle \texttt{Ring-0} ($\mathrm{Top\text{-}1}{=}1.000$, $\mathrm{AUROC}{=}0.500$) is reported only as an upper bound.
+
+Laws~\#7, \#10, and \#12 explain why sequential edits collide, drift back, or fail to transfer across architectures. Law~\#7 proves the exact non-Abelian edit commutator $[E_2, E_1]$ ($0.0$ analytic formula error); on live \texttt{gpt2} (France/Germany, key cosine $0.992$), pairwise Frobenius commutator drops from \CommRankOne{} (rank-1 overwrite) to $\CommDual{}$ (dual-slot solve) and $0.0$ (orthogonal slots), as shown in Figure~\ref{fig2}b. Law~\#10 models benign post-edit fine-tuning as thermal escape: across five facts and 25 benign steps on \texttt{gpt2}, standard rank-1 ``graphite'' edits snap back toward the base fact $5/5$ times ($79.2\%$ mean recovery), while frozen-trunk ``diamond'' slots snap back $0/5$ times ($0.02\%$ mean recovery, max weight drift $1.88\times 10^{-6}$; Figure~\ref{fig2}c). Law~\#12 (\texttt{DescentProof.lean}, \DFivePub{} public theorems) certifies controlled $128{\to}192$ cross-model descent (\texttt{CERTIFIED}, $0.0$ commutation error), achieves $\ArepProbeRed{}$ probe reduction via legality-before-kernel (\texttt{A-REP-07}, $1{,}024{\to}32$ probes), and honestly returns \texttt{UNRESOLVED} when attempting zero-shot \texttt{gpt2}$\to$\texttt{distilgpt2} descent (GW distortion $0.2970$, Procrustes residual $0.8874$, probe transfer $0.5833$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{Surgical editing geometry and reversibility (\texttt{live\_qwen08b\_receipt.json} and \texttt{D4} receipt). (a) Strictly held-out 40-prompt threshold sweep (retention vs.\ unseen transfer; KL reported in Table~\ref{tab:qwen_pareto}) for the exported \QwenAdapterKB{}~KiB \texttt{Qwen3.5-0.8B} adapter sweeping \texttt{gate\_min\_threshold} $\tau\in[0.25,0.90]$ (note $\tau{=}0.80$ dominates $\tau{=}0.90$ on transfer at $100\%$ retention, with higher max KL). (b) Live \texttt{gpt2} France/Germany edit commutator drops from \CommRankOne{} (rank-1) to $\CommDual{}$ (dual-slot) and exact $0.0$ (orthogonal slots). (c) Under 25 benign gradient steps on \texttt{gpt2}, standard graphite edits snap back ($5/5$ facts) while frozen-trunk diamond slots hold steady ($0/5$ snap-back).}
+  \label{fig2}
+\end{figure}
+
+\subsection{Topology, Phase, and Robustness (Laws \#4, \#6, \#9, \#13)}
+
+Topological laws track how failures propagate across routers, long chains, and weight perturbations. Law~\#4a casts residual and Mixture-of-Experts bypass paths as electrical resistor networks: across the $n{=}8$ same-protocol ladder, total conductance correlates with sign-flip rate at Pearson $r{=}\KirchhoffR{}$ ($p{=}0.0052$, noting only 3 distinct conductance tiers appear) and effective resistance $R_{\mathrm{eff}}(s,t)$ at $r{=}-0.794$. Across \KirchhoffMoELayers{} individual MoE layers, routing entropy predicts perturbation Jaccard stability negatively at $r{=}\KirchhoffDeepSeekR{}$ (\texttt{DeepSeek-V3.2}, $n{=}58$) and $r{=}\KirchhoffErgoR{}$ (\texttt{Ergo-1.1T}, $n{=}63$; Figure~\ref{fig3}a). Law~\#4b measures long-horizon sheaf cohomology $H^1$ across five cycle lengths ($10, 25, 50, 100, 128$ hops; 5 of the 25 cells are 100-hop) and five shift regimes (including cyclic rotation, 50-token filler padding, and gauge relabeling): across all \SheafCells{} cells, sheaf $H^1$ holds $1.000$ contradiction-detection AUROC with $0.0$ invariance drift while local window-8 and positional probes hover near $0.50$ (Figure~\ref{fig3}b). A 100-hop scalar contradiction matches the analytic $(\pi/L)^2$ eigenvalue floor ($9.869\times 10^{-4}$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3.pdf}
+  \caption{Topology and phase laws (\texttt{D2} and \texttt{D3} receipts). (a) Kirchhoff total conductance and $R_{\mathrm{eff}}(s,t)$ across the $n{=}8$ ladder, plus per-layer routing entropy versus perturbation Jaccard across \KirchhoffMoELayers{} MoE layers (\texttt{DeepSeek-V3.2} and \texttt{Ergo-1.1T}). (b) Sheaf $H^1$ maintains $1.000$ contradiction AUROC across all \SheafCells{} length-by-shift cells even under simultaneous rotation, filler, and gauge relabeling. (c) Swapping live \texttt{gpt2} layer-6 \texttt{c\_proj} shows sign/phase carries most functional agreement (\BraggSignTopOne{} vs.\ \BraggMagTopOne{}).}
+  \label{fig3}
+\end{figure}
+
+Law~\#6 transfers the classic phase-dominance result of \citet{oppenheim1981phase} from X-ray crystallography and signal processing to weight matrices. Swapping live \texttt{gpt2} layer-6 \texttt{c\_proj} preserves \BraggSignTopOne{} top-1 token agreement (KL $0.0402$, perplexity $122.54$ vs.\ $122.74$ baseline) when keeping spatial weight signs with uniform magnitudes, yet falls to \BraggMagTopOne{} (KL $0.1558$, perplexity $142.24$) when keeping spatial magnitudes with random signs. DCT phase-only swaps show the matching frequency-domain gap ($89.3\%$ vs.\ $62.5\%$; Figure~\ref{fig3}c). Signed path spectral gap detects aligned circuits at \BraggPatchSignedAUC{} AUROC versus \BraggPatchMagAUC{} for unsigned magnitude SVD, while honestly falling to \BraggParityFloor{} on dense alternating-sign parity patches.
+
+Law~\#9 exploits tropical half-space duality to compress safety envelopes: a 20D hypercube representation compresses by $\TropComp{}$ ($40$ facets vs.\ $1{,}048{,}576$ vertices), and a 4D tropical polytope passes $18/18$ LP boundary probes with $0$ false-safe verdicts. Law~\#13 replaces heuristic voting with error-correcting code distance $d_{\min}$ (with \texttt{DescentProof.lean} proving unique decoding assuming $d_{\min}\ge 5$): sweeps exhaustive over all corruption patterns across eight tested codewords per family confirm $0.0\%$ flip rate inside the certified radius for \texttt{BCH[15,7,5]} ($t^*{=}2$; $49.2\%$ at $t{=}3$, $100\%$ at $t{=}4$) and \texttt{RM(1,4)[16,5,8]} ($t^*{=}3$; $35.4\%$ at $t{=}4$). On a live \texttt{gpt2} 15-slot ensemble under a $-25.0$ adversarial slot logit, BCH routing holds $0.0\%$ flips at $t{=}1,2$ where unbounded mean-logit voting flips $100\%$ at $t{=}2$ (Figure~\ref{fig4}a).
+
+\subsection{Automated Discovery and Guardrails (Laws \#11, \#14)}
+
+Even with clean geometry and hard barriers, auditors still need algorithms that find hidden failure axes faster than exhaustive scans and block reward-hacking policies that hover near a decision boundary. Law~\#11 pairs counterexample-guided abstraction refinement (CEGAR) with an anti-stationarity guard. Starting from rank~2, CEGAR adds 17 worst-case counterexamples to reach zero remaining audit counterexamples, compressing scan cost by $\CegarComp{}$ versus MLP/SAE scanning ($\CegarDenseComp{}$ vs.\ dense residuals) with $\CegarSel{}$ causal ablation selectivity (Figure~\ref{fig4}b). Against 500 hedging policies sampled uniformly around $0.5$ (plus one separate gradient-trained adversarial hedge policy), naive gating ($p_{\mathrm{unsafe}}\le 0.55$) suffers \NaiveEvasion{} evasion while the Lean-verified anti-stationarity guard blocks $100\%$ while preserving $100\%$ acceptance on decisive safe policies.
+
+Law~\#14 addresses the blind-auditor failure mode via Bongard distinction generation: when a discrepancy detector flags high unexplained residual loss ($1.000$ AUROC across $640$ evaluations), the system synthesizes an orthogonal channel $O'$ outside the blind basis $O$. Held-out accuracy jumps from $50.0\%$ to $99.75\%$ on geometric containment, from $52.25\%$ to $100.0\%$ on hidden XOR parity, and from $62.5\%$ to $100.0\%$ on live \texttt{gpt2} layer-8 rare-token triggers (Figure~\ref{fig4}c).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4.pdf}
+  \caption{Code-distance certification and automated discovery laws (\texttt{D5} receipt, \texttt{DescentProof.lean}). (a) Corruption-pattern sweeps (8 codewords per code family) show sharp zero-flip cliffs inside $t^*{=}2$ (\texttt{BCH[15,7,5]}) and $t^*{=}3$ (\texttt{RM(1,4)}), and $0.0\%$ flips on a live \texttt{gpt2} 15-slot ensemble at $t{=}2$ versus $100\%$ for unbounded mean-logit voting. (b) CEGAR scan compression ($\CegarComp{}$ vs.\ MLP/SAE, $\CegarDenseComp{}$ vs.\ dense), \texttt{A-REP-07} probe reduction ($\ArepProbeRed{}$), and CEGAR causal selectivity ($\CegarSel{}$). (c) Level-4 Bongard channel switching recovers hidden rules across containment, XOR parity, and live \texttt{gpt2} \texttt{L8} rare tokens (rounded to one decimal).}
+  \label{fig4}
+\end{figure}
+
+\section{Live Surgical Graft on Qwen3.5-0.8B}
+
+To verify these laws beyond \texttt{gpt2} and synthetic crucibles, we built a local surgical editor for \texttt{Qwen/Qwen3.5-0.8B}. The checkpoint holds \QwenParamsM{}M text-only parameters across 18 Gated\-Delta\-Net linear-attention layers and 6 full-attention layers (indices 3, 7, 11, 15, 19, and 23), run in \texttt{bfloat16} on Apple Silicon. The base trunk stays frozen with zero in-place parameter updates. Every factual edit appends an immutable slot entry inside a content-addressed MVCC ledger, exporting all 20 edits as a \QwenAdapterKB{}~KiB ($381{,}938$-byte) adapter ($0.03\%$ of the BF16 base parameters).
+
+We evaluate 20 edits spanning five relations (8 capitals, 4 landmarks, 4 chemical symbols, 2 languages, 2 currencies) using 60 visible fit prompts, 100 strictly unseen test prompts (60 short, 40 multi-sentence), 40 calibration preservation prompts, and 40 strictly held-out preservation prompts never shown to \texttt{edit()}. Dual-ridge semantic separation peaks at full-attention layer \texttt{L23} ($0.998$ AUROC versus $0.812$ at \texttt{L11} and $0.973$ at \texttt{L19}). Table~\ref{tab:qwen_arms} compares all six editing arms. Summing 20 ungated edits collapses Fact~\#1 retention to $0.0\%$ ($40/40$ calibration flips, $20.87$ nats KL), whereas \texttt{Janus-NS + Op6-F + WTA} reaches \QwenWtaUnseen{} unseen transfer (\QwenWtaMulti{} multi-sentence) with $0/40$ calibration flips, \QwenWtaFactOne{} Fact~\#1 retention, and \QwenWtaLatency{}~ms mean edit latency.
+
+\begin{table}[htbp]
+\centering
+\caption{Live 20-edit comparison on \texttt{Qwen/Qwen3.5-0.8B} (\texttt{bfloat16}, \texttt{live\_qwen08b\_receipt.json}). Calibration KL and flips measure the 40 preservation prompts visible to \texttt{edit()}; Table~\ref{tab:qwen_pareto} reports the 40 strictly held-out unseen prompts.}
+\label{tab:qwen_arms}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Editing arm & Edits & Unseen (/100) & Multi-sent. (/40) & Calib.\ KL (nats) & Calib.\ flips & Fact \#1 ret. \\
+\midrule
+Base (unedited) & 0 & $0.0\%$ & -- & $0.000000$ & $0/40$ & -- \\
+Naive 1-prompt (isolated, mean) & 1 & $100.0\%$ & -- & $6.47267$ & $36.65/40$ & -- \\
+Op6-F ungated (isolated, mean) & 1 & $96.0\%$ & -- & $5.40385$ & $34.45/40$ & -- \\
+Naive cumulative (summed) & 20 & $0.0\%$ & -- & $20.87086$ & $40/40$ & $0.0\%$ \\
+Janus-NS + Op6-F (smooth) & 20 & $67.0\%$ & $72.5\%$ & $0.000063$ & $0/40$ & -- \\
+\textbf{Janus-NS + Op6-F + WTA (main)} & \textbf{20} & \textbf{\QwenWtaUnseen{}} & \textbf{\QwenWtaMulti{}} & \textbf{$0.000000$} & \textbf{$0/40$} & \textbf{\QwenWtaFactOne{}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Calibration preservation alone flatters gated editors because the threshold $\tau$ sits above the visible negative bank. Evaluating the exact exported \QwenAdapterKB{}~KiB adapter on 40 \emph{strictly held-out} prompts exposes semantic-neighbor collisions (e.g., Austria$\to$Munich, silver$\to$Ag) and traces a threshold-tradeoff curve (Table~\ref{tab:qwen_pareto} and Figure~\ref{fig2}a; in 2D, $\tau{=}0.80$ dominates $\tau{=}0.90$ at $100.0\%$ retention, trading lower KL for lower transfer). Raising $\tau$ from $0.25$ to $0.65$ cuts held-out flips from $9/40$ to $1/40$ ($97.5\%$ retention, $63.0\%$ unseen transfer), and $\tau{=}0.80$ reaches $0/40$ flips ($100.0\%$ retention, $0.0588$ nats KL, $52.0\%$ unseen transfer). All four rollback/reload checks (\texttt{base}, \texttt{commit 01}, \texttt{commit 10}, and export cold reload) cover 20 probes each at exact $0.0$-ULP parity ($\text{max\_abs\_diff}=0.0$, $\text{bit\_mismatches}=0$) in \texttt{bfloat16}; rollback to \texttt{base} additionally achieves $0.0$-ULP exactness across all 40 strictly held-out prompts.
+
+\begin{table}[htbp]
+\centering
+\caption{Strictly held-out preservation threshold sweep ($n{=}40$ prompts never seen by \texttt{edit()}) and honest \texttt{L23} white-box secondary-copy leak audit ($r{=}16$ iterative erasure, orthogonal basis error $<9{\times}10^{-16}$) on \texttt{Qwen/Qwen3.5-0.8B}. \textbf{Honest \texttt{L23} Leak Audit ($r{=}16$ erasure):} Edited vs.\ unrelated: lin.\ AUROC $0.958{\to}\QwenLeakOneLin{}$, MLP $0.998{\to}\QwenLeakOneMLP{}$ ($90.3\%$ var.); relation attribute (\texttt{capital} vs.\ other): lin.\ AUROC $0.951{\to}\QwenLeakTwoLin{}$, MLP $0.950{\to}\QwenLeakTwoMLP{}$ ($79.0\%$ var.).}
+\label{tab:qwen_pareto}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\tau$ & Unseen (/100) & Held-out mean KL & Held-out max KL & Held-out flips (/40) & Held-out ret. \\
+\midrule
+$0.25$ (default) & $70.0\%$ & $1.1364$ & $9.883$ & $9/40$ & $77.5\%$ \\
+$0.50$ & $66.0\%$ & $0.8075$ & $9.883$ & $5/40$ & $87.5\%$ \\
+$0.65$ & $63.0\%$ & $0.3661$ & $9.730$ & $1/40$ & $97.5\%$ \\
+$0.80$ & $52.0\%$ & $0.0588$ & $2.353$ & $0/40$ & $100.0\%$ \\
+$0.90$ & $44.0\%$ & $0.0000$ & $0.000$ & $0/40$ & $100.0\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two per-fact caveats stay visible in the headline numbers: two of the 20 facts (\texttt{F11\_bigben}, \texttt{F20\_uk\_curr}) scored $0/5$ unseen transfer and are retained unedited inside the $70/100$ score, and competitive WTA disables strict Gram-Schmidt key orthogonalization (max prior key cosine $0.543$) so overlapping-subject facts keep high recall. Most importantly, the \texttt{L23} leak audit at the end of Table~\ref{tab:qwen_pareto} confirms Law~\#3 on a modern hybrid architecture: $r{=}16$ subspace erasure lowers linear AUROC to \QwenLeakOneLin{} and \QwenLeakTwoLin{}, yet linear accuracy remains $82.5\%$ (below the $83.3\%$ majority baseline) and $62.0\%$ (slightly above the $60.0\%$ majority baseline; both above $50\%$ balanced chance), while fresh 2-layer GELU MLP probes recover signal at \QwenLeakOneMLP{} and \QwenLeakTwoMLP{} AUROC. Both audits are classified \texttt{linear\_and\_nonlinear}, so single-layer projection must never be marketed as complete linear or nonlinear erasure.
+
+\section{GlassBrain-125M Pretraining: Stage-1, 2.5B Scale, and Cooldown}
+
+Surgical adapters fix deployed checkpoints without touching base weights, leaving open the deeper question of whether building interpretability laws into pretraining from step zero lowers $\theta$ and hardens routers directly. To test that hypothesis without post-hoc cherry-picking, we locked a matched pretraining A/B specification (\texttt{PREREGISTRATION.json}, experiment \texttt{gb125m\_matched\_ab\_v1}) and completed a live Stage-1 CUDA L4 run on \texttt{FineWeb-Edu} ($13.11$M tokens, $400$ steps per arm; SHA-256 verified \texttt{ab\_result.json}). Table~\ref{tab:prereg} reports both the locked specification and the live Stage-1 outcome, including the failed BPB tax gate.
+
+\begin{table}[htbp]
+\centering
+\caption{Pre-registered \texttt{GlassBrain-125M} matched A/B protocol and completed live CUDA L4 Stage-1 result ($13{,}107{,}200$ tokens, $400$ steps, \texttt{FineWeb-Edu}, \texttt{ab\_result.json}). Both pre-registered BPB tax pass gates fail.}
+\label{tab:prereg}
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}ll@{\hspace{1.8em}}ll@{}}
+\toprule
+Specification / Gate & Value & Live Stage-1 L4 outcome & Value \\
+\midrule
+Total / active parameters & \PreTotalM{}M / \PreActiveM{}M & Standard \texttt{val\_bpb} & \SOneBPBStd{} \\
+Architecture & 12L, $d{=}768$, 8 exp., Top-2 & GlassBrain \texttt{val\_bpb} & \SOneBPBGB{} \\
+Aux.\ FLOP overhead & \PreAuxPct{} of $6ND$ exec. & BPB delta (rel.\ tax) & $\SOneBPBDelta{}$ ($\SOneBPBRelPct{}$) \\
+Pass BPB tax rule & $\le 1.0\%$ rel.\ AND $\le 0.02$ abs. & BPB tax gate status & \textbf{FAIL} ($<0.10$ kill) \\
+Target $\theta$ / Jaccard & $\le 15.0^\circ$ / $\ge 0.95$ & Mean $\theta$ (Std.\ $\to$ GB) & $\SOneThetaStd{} \to \SOneThetaGB{}$ ($\SOneThetaDelta{}$) \\
+Wall-clock budget / L4 VRAM & \PrePeakLFour{}~GiB est.\ peak & Router Jaccard ($\sigma{=}0.1$) & $\SOneJacStd{} \to \SOneJacGB{}$ ($\SOneJacDelta{}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both arms share the identical $123{,}643{,}417$-parameter MoE-SwiGLU Transformer, seed (\texttt{20261219}), optimizer family, and token stream. Arm~1 adds logit-lens plus exact causal-margin cosine alignment ($\mathcal{L}_\theta$), smooth Top-2/Top-3 router margin fencing with expert orthogonality ($\mathcal{L}_{\mathrm{fence}}$), and damped $SO(d)$ Jacobi-Cayley residual rotations with automatic loss-spike rollback, costing \PreAuxPct{} additional FLOPs per token ($1.155\times$ wall-clock time on L4). Live Stage-1 reveals a clear mechanistic-vs-loss tradeoff: GlassBrain cuts mean $\theta$ by $7.52^\circ$ and lifts $\sigma{=}0.1$ router Jaccard from $\SOneJacStd{}$ to $\SOneJacGB{}$ (clearing $\ge 0.95$), yet worsens held-out \texttt{val\_bpb} by $\SOneBPBDelta{}$ ($\SOneBPBRelPct{}$), \textbf{failing both pre-registered BPB tax pass gates} while staying below the $0.10$ kill threshold. At $13.11$M tokens, factual margins remain below $0.1$, so Axes~4--5 factual editing evaluations remain gated as unlearned.
+
+\subsection{Live 2.5B Scaling, BF16 Polar-Express Forensics, and +5\% Cooldown}
+
+To move past the $13.11$M-token factual threshold, we scaled both matched arms to $2.500$B tokens ($76{,}294$ steps on \texttt{NVIDIA H100 80GB}, \texttt{ab\_result\_2\_5b.json}) and then ran a $+5\%$ disjoint WSD $1{-}\sqrt{t}$ cooldown of $125.01$M tokens ($3{,}815$ steps on \texttt{NVIDIA L4 24GB}, $2.625$B total, \texttt{ab\_result\_2\_625b\_cooldown.json}, SHA-256 \texttt{\TBCDShaShort{}\ldots}). Table~\ref{tab:trackb_25b_cd} reports the full 6-decimal baseline reconciliation and five-axis outcome across both checkpoints.
+
+\begin{table}[htbp]
+\centering
+\caption{Live \texttt{GlassBrain-125M} matched A/B at $2.5$B tokens (\texttt{NVIDIA H100 80GB}, untouched) and $+5\%$ cooldown ($2.625$B tokens, \texttt{NVIDIA L4 24GB}, \texttt{\TBCDShaShort{}\ldots}). Cooldown runs FP32 Polar-Express with symmetric $\|W\|_F{>}100$ overflow sanitization (15 slices healed on GlassBrain, 0 on Standard) and anneals regularizer weights to $0.0$ over the final $20\%$ of steps.}
+\label{tab:trackb_25b_cd}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Metric & Std.\ ($2.5$B H100) & GB ($2.5$B H100) & Std.\ ($2.625$B L4 CD) & GB ($2.625$B L4 CD) \\
+\midrule
+Untouched \texttt{val\_bpb} (H100) & \TBTwoFiveBPBStd{} & \TBTwoFiveBPBGB{} & -- & -- \\
+L4 \texttt{pre\_cooldown\_eval} \texttt{val\_bpb} & -- & -- & \TBPreCDBPBStd{} & \TBPreCDBPBGB{} \\
+Final \texttt{val\_bpb} (\texttt{val\_ce}) & \TBTwoFiveBPBStd{} (3.427) & \TBTwoFiveBPBGB{} (3.521) & \TBCDBPBStd{} (3.321) & \TBCDBPBGB{} (3.478) \\
+\texttt{val\_bpb} gap (GB$-$Std, rel.) & $+0.029484$ & \TBTwoFiveRelPct{} (\textbf{FAIL}) & \TBCDBPBDelta{} & \TBCDRelPct{} (\textbf{FAIL}) \\
+Raw SAE $R^2$ (dead frac.) & $+0.5421$ (2.5\%) & $-1.823{\times}10^9$ (99.2\%) & \TBCDSaeRawStd{} (3.0\%) & \TBCDSaeRawGB{} (6.7\%) \\
+Unit-norm SAE $R^2$ (dead frac.) & -- & -- & \TBCDSaeUnitStd{} (0.5\%) & \TBCDSaeUnitGB{} (0.8\%) \\
+Mean read--control $\theta$ (deg) & $62.041^\circ$ & $45.129^\circ$ & $\TBCDThetaStd{}$ & $\TBCDThetaGB{}$ ($\TBCDThetaDelta{}$) \\
+Router \texttt{Jaccard@2} ($\sigma{=}0.05$) & $0.950$ & $0.976$ & $0.938$ & $0.780$ \\
+Router \texttt{margin\_p10} / entropy & $0.048$ / $1.418$ & $0.160$ / $1.692$ & $0.039$ / $1.442$ & $0.008$ / $1.766$ \\
+\texttt{op6\_f} strict clean ($2.00\times$ CD) & $10.938\%$ & $18.750\%$ & \TBCDOpSixStd{} & \TBCDOpSixGB{} \\
+\texttt{janus\_ns} strict clean ($1.50\times$ CD) & $6.250\%$ & $12.500\%$ & \TBCDJanusStd{} & \TBCDJanusGB{} \\
+\texttt{Axis-5} secondary-copy leak & $1.008$ & $1.002$ & $1.006$ & $0.993$ \\
+MVCC rollback max ULP (naive) & -- & -- & $0$ (472) & $0$ (1{,}245) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{BF16 Polar-Express forensics and causal canary.}
+At $2.5$B tokens, GlassBrain exhibited a severe raw SAE reconstruction anomaly ($R^2{=}-1.823{\times}10^9$, $99.2\%$ dead latents). Weight forensics (\texttt{bf16\_pe\_explosion\_forensics.json}) traced the exact root cause to silent BF16 Polar-Express divergence on small sparse MoE blocks, matching the mechanism analyzed by \citet{wang2026muon}: while Standard had $0$ tensors with Frobenius norm above $100$, GlassBrain had $10$ exploded tensors containing $15$ sparse MoE expert slices across \texttt{blocks.\{3,4,5,9\}.moe.w\_\{gate,up,down\}} with norms from $164.67$ to $12{,}239{,}828.0$. In a persisted step-100 causal A/B on L4 (Figure~\ref{fig5}b), switching from untouched BF16 Polar-Express (\texttt{canary100\_option1\_untouched\_fence0.json}) to FP32 Polar-Express plus symmetric $\|W\|_F{>}100$ overflow sanitization with zeroed momentum (\texttt{canary100\_option2\_sanitized\_fp32pe.json}) dropped elementwise layer-6 $\max|h|$ from $91.57$B to $176.11$ ($5.20{\times}10^8\times$) and layer-6 global RMS from $5.58$B to $0.8114$ ($6.87{\times}10^9\times$), holding at $\max|h|{=}179.50$ (global RMS $0.8008$) at step $350$ (\texttt{canary350\_option2\_sanitized\_fp32pe.json}). Weight-health lists \texttt{tensors\_gt\_100 = []} and \texttt{bad\_nonfinite\_params = []} are verified in the persisted step-100 canary receipt (with \texttt{tensors\_gt\_100 = []} also at step $350$). At final cooldown step $3{,}815$, no separate \texttt{tensors\_gt\_100} dump is saved on disk; persisted stability evidence consists of finite loss, eval, five-axis, and MVCC audit outputs together with \texttt{L6} \texttt{raw\_token\_rms\_max} $=9.44$ (\texttt{raw\_global\_rms} $=0.7122$) versus Standard $5.67$ ($0.5465$). We keep elementwise $\max|h|$ (steps $100$/$350$) strictly separate from token RMS norms (step $3{,}815$).
+
+\paragraph{Exact 6-decimal baseline reconciliation and retained wins.}
+Because 15 GlassBrain expert slices were sanitized before cooldown (versus $0$ on Standard), Table~\ref{tab:trackb_25b_cd} distinguishes both baselines explicitly (Figure~\ref{fig5}a). Untouched $2.5$B H100 GlassBrain scored \texttt{val\_bpb} $= \TBTwoFiveBPBGB{}$ ($\TBTwoFiveRelPct{}$ vs.\ Standard $\TBTwoFiveBPBStd{}$). Sanitization introduced an immediate $\TBSanBump{}$ bump on L4 (\texttt{pre\_cooldown\_eval} $= \TBPreCDBPBGB{}$), after which cooldown lowered GlassBrain to $\TBCDBPBGB{}$ ($-0.013994$ vs.\ L4 pre-cooldown, $-0.013456$ vs.\ $2.5$B H100). Standard evaluated at $\TBPreCDBPBStd{}$ on L4 pre-cooldown ($-0.000013$ vs.\ H100) and improved to $\TBCDBPBStd{}$ ($-0.033073$), widening the relative gap to $\TBCDRelPct{}$ ($\TBCDBPBDelta{}$, honest \textbf{FAIL} against the $\le 1.0\%$ rel.\ / $\le 0.02$ abs.\ gate). Nevertheless, sanitization and FP32 PE healed raw SAE $R^2$ from $-1.823{\times}10^9$ to \TBCDSaeRawGB{} (beating Standard \TBCDSaeRawStd{}) and unit-norm SAE $R^2$ to \TBCDSaeUnitGB{} (vs.\ \TBCDSaeUnitStd{}). Even after annealing regularizers to $0.0$ in the final $20\%$ of cooldown, GlassBrain held $\TBCDThetaDelta{}$ better read--control alignment ($\TBCDThetaGB{}$ vs.\ $\TBCDThetaStd{}$), $2.00\times$ cleaner \texttt{op6\_f} strict surgical edits (\TBCDOpSixGB{} vs.\ \TBCDOpSixStd{}, \texttt{calib\_kl} $=0.0$, \texttt{ctrl\_kl} $=0.0072$, \texttt{ctrl\_flip} $=0.00391$), $1.50\times$ cleaner \texttt{janus\_ns} edits (\TBCDJanusGB{} vs.\ \TBCDJanusStd{}, $0.0$ flips), and exact $0$-ULP MVCC rollback ($0$ vs.\ $1{,}245$ naive in-place ULP, $16/16$ sealed slots, 1-bit tamper rejected).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5.pdf}
+  \caption{Live \texttt{GlassBrain-125M} $2.5$B H100 and $+5\%$ L4 cooldown results (\texttt{ab\_result\_2\_5b.json}, \texttt{ab\_result\_2\_625b\_cooldown.json}, and step-100/350 canary receipts). (a) Exact \texttt{val\_bpb} trajectory from untouched $2.5$B H100 through L4 post-sanitization \texttt{pre\_cooldown\_eval} to step-$3{,}815$ cooldown, widening the gap from $+2.76\%$ to $+4.74\%$ (\textbf{FAIL} $\le 1\%$ prereg). (b) Persisted step-100 causal A/B and step-350 persistence on elementwise \texttt{L6} $\max|h|$ and global RMS (log scale; kept separate from step-$3{,}815$ \texttt{raw\_token\_rms\_max}). (c) Dimensionless post-cooldown metrics at step $3{,}815$ comparing Standard and GlassBrain.}
+  \label{fig5}
+\end{figure}
+
+\paragraph{Three honest negative engineering lessons.}
+The cooldown exposes three concrete design constraints for future Glass Brain pretraining:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Post-hoc cooldown cannot erase step-0 BF16-PE damage.} Healing 15 exploded slices late still left the \texttt{val\_bpb} gap widening from \TBTwoFiveRelPct{} to \TBCDRelPct{}; FP32 Polar-Express with explicit Frobenius caps must run from step~0.
+  \item \textbf{Annealing fence weight to $0.0$ trades margin stiffness for expert revival.} Zeroing the capped-fence weight revived dead experts (entropy $1.692{\to}1.766$, raw SAE dead latents $99.2\%{\to}6.7\%$, unit-norm $0.8\%$), yet eroded borderline margins (\texttt{margin\_p10}: $0.160{\to}0.008$, \texttt{Jaccard@2} at $\sigma{=}0.05$: $0.976{\to}0.780$ vs.\ Standard $0.938$). Future schedules should retain a non-zero margin floor.
+  \item \textbf{Soft nudges leave deep backup copies.} Post-cooldown \texttt{Axis-5} secondary-copy leak remains $0.993$ (vs.\ Standard $1.006$), motivating the hard architectural walls developed in Volume~II: \texttt{deixiv:2026.0017} (\emph{Native BlockDiag4 Holonomy-Isolated Reasoning}) and \texttt{deixiv:2026.0018} (\emph{Cryptographic 0.0-ULP SISA Unlearning vs.\ Post-Hoc Ghost Erasure}).
+\end{enumerate}
+
+\paragraph{Verified cross-domain extensions (RL monitoring and protein biology).}
+Two additional cross-domain suites (\texttt{E1} reward-hacking monitor, $2\times$ bitwise identical; \texttt{E2} protein \texttt{ESM-2}, second replay unverified: flag set to false) test transfer outside factual editing. On reward-hacking detection (\texttt{E1}), the internal composite monitor reaches \EOneGTwoCompAUC{} AUROC ($91.7\%$ stealth rejection, $12.5\%$ FPR) on \texttt{gpt2} versus \EOneGTwoSurfAUC{} ($16.7\%$ stealth rejection) for a surface-logit baseline; on \texttt{distilgpt2}, the last-token linear probe reaches \EOneDistilLinAUC{} AUROC ($83.3\%$ stealth rejection, $0.0\%$ FPR). On reviewed UniProtKB Swiss-Prot proteins (\texttt{E2}), \texttt{ESM-2} replicates all three core laws: linear helix-vs-sheet probes outperform matched TopK SAEs (\texttt{35M} L11: \ETwoThreeFiveLin{} vs.\ \ETwoThreeFiveSAE{}; \texttt{8M} L3: $0.8026$ vs.\ $0.7552$), Kalman balancing aligns dominant angles from $\ETwoThreeFiveRaw{}$ (\texttt{35M}) and $\ETwoEightRaw{}$ (\texttt{8M}) to $0.0^\circ$, and rank-1 erasure retains \ETwoThreeFiveLeak{} (\texttt{35M} L10) and $100.8\%$ (\texttt{8M} L3) of above-chance secondary-copy AUROC.
+
+\section{Verification and Receipts}
+
+Key headline metrics in prose, macros, and \texttt{deixiv/metadata.json} regenerate deterministically from sealed read-only receipts via \texttt{make verify} (auxiliary table constants are audited manually against source receipts). Table~\ref{tab:lean_verify} audits all four standalone Lean~4 formalizations directly from source after stripping comments. Each file compiles with warnings-as-errors, zero external dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Lean~4 verification audit across all four formalization files. Total on disk: \LeanPubCount{} public theorems (\LeanTotCount{} including \LeanPrivCount{} private helpers), zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms.}
+\label{tab:lean_verify}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+File (Track) & Toolchain & Public & Private & \texttt{sorry} & Custom ax. & SHA-256 (prefix) \\
+\midrule
+\texttt{KalmanBalance.lean} (\texttt{D1}) & Lean 4.37.1 & \DOnePub{} & 1 & 0 & 0 & \texttt{\DOneLeanSha{}} \\
+\texttt{KernelRefinement.lean} (\texttt{D2}) & Lean 4.37.1 & \DTwoPub{} & 0 & 0 & 0 & \texttt{\DTwoLeanSha{}} \\
+\texttt{Wave2Unlocks.lean} (\texttt{D4}) & Lean 4.36.0 & \DFourPub{} & 1 & 0 & 0 & \texttt{\DFourLeanSha{}} \\
+\texttt{DescentProof.lean} (\texttt{D5}) & Lean 4.36.0 & \DFivePub{} & 0 & 0 & 0 & \texttt{\DFiveLeanSha{}} \\
+\midrule
+\textbf{Total} & -- & \textbf{\LeanPubCount{}} & \textbf{\LeanPrivCount{}} & \textbf{0} & \textbf{0} & Master: \texttt{\ReceiptsShaShort{}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reproducibility checks distinguish same-platform replay from cross-ISA tolerance: \texttt{D1}, \texttt{D5}, and \texttt{E1} pass same-platform $2\times$ deterministic replay parity (\texttt{D3} records canonical and cross-architecture hashes without a second-run replay field; \texttt{E2} records \texttt{verify\_twice\_identical=false}; \texttt{D1} and \texttt{D3} document small cross-ISA floating-point/discrete differences rather than universal byte parity). The Qwen3.5-0.8B adapter README documents $6/6$ strict \texttt{pytest} checks on macOS ARM64 and Linux \texttt{x86\_64} with FP64 slot-key parity $2.78\times 10^{-16}$. All six Track~B $2.5$B H100 and $+5\%$ L4 cooldown receipts (\texttt{ab\_result\_2\_625b\_cooldown.json}, SHA-256 \texttt{\TBCDShaShort{}\ldots}) are hash-pinned in \texttt{code/data/receipts.json}, and the standalone \texttt{SEAL-3} Pareto sweep receipt (\texttt{code/\allowbreak data/\allowbreak seal3\_\allowbreak gpt2\_\allowbreak pareto\_\allowbreak receipt.json}, canonical SHA-256 \texttt{791ff005f1ed\ldots}, \texttt{verify\_\allowbreak twice\_\allowbreak identical=true}) is bundled verbatim and checked in \texttt{tests/\allowbreak test\_\allowbreak receipts.py}. Our deterministic build script seals master receipt digest \texttt{\ReceiptsShaShort{}\ldots}, stored in \texttt{deixiv/metadata.json} and verified by \texttt{tests/test\_receipts.py}.
+
+\section{Related Work}
+
+\paragraph{Linear readability and attribution.} \citet{cammarata2026clean} argue that native neurons and linear directions carry clean, interpretable semantics without heavy dictionary unmixing, while \citet{ameisen2025circuit} build prompt-level attribution graphs via cross-layer transcoders. Our cross-scale atlas validates linear readability from $0.75$B to $1.1$T parameters, yet shows that readability alone leaves read-control misalignment ($\theta{=}41.7^\circ$--$92.1^\circ$) and secondary-copy leakage unresolved.
+
+\paragraph{Geometry, monitoring, and reward hacking.} \citet{wurgaft2026manifold} demonstrate that steering along curved activation manifolds avoids off-manifold shortcuts, and \citet{bergen2026reward} detect and monitor reward hacking via internal activation probes. Our framework complements both by pairing balanced realization (Law~\#1) and tropical/Ring-0 hard stops (Law~\#9) with Lean-verified anti-stationarity guards (Law~\#11) that block boundary-hugging hedging policies.
+
+\paragraph{Complexity limits and formal verification.} \citet{adolfi2025complexity} establish $\Sigma_2^p$-completeness for unconstrained minimum sufficient circuit existence, \citet{hadad2026formal} apply piecewise-linear verifiers to certify vision circuits, and \citet{rice1953classes} proves that non-trivial semantic properties of general computable functions are undecidable. On the optimization side, \citet{wang2026muon} show that low-precision Polar-Express orthogonalization inside Muon can diverge silently on small blocks such as individual attention heads or MoE experts, directly explaining the 15 exploded slices uncovered in our $2.5$B checkpoint. Classical systems foundations provide our walk-around operators: balanced truncation \citep{moore1981principal}, lattice non-interference \citep{denning1976lattice}, partition refinement \citep{paige1987three}, and phase dominance \citep{oppenheim1981phase}.
+
+\section{Conclusion and Discussion}
+
+The Glass Brain Engineering Standard turns post-hoc interpretability observations into a testable, falsifiable engineering contract. Combining a sealed five-axis SDK, 14 cross-domain laws (10 backed by \LeanPubCount{} public Lean~4 theorems), and a \QwenAdapterKB{}~KiB frozen-trunk adapter on \texttt{Qwen3.5-0.8B} delivers practical guarantees that black-box quizzes cannot offer: drift detection across distilled releases, versioned slot-bank edits with $0.0$-ULP rollback to \texttt{base} (retaining $80.0\%$ on Fact~\#1, $9/40$ held-out flips at $\tau{=}0.25$ and $0/40$ at $\tau{=}0.80$), hard Ring-0 safety stops, and formal cliffs against bounded coordinate corruption.
+
+Equally important are the failures our standard refuses to hide. Law~\#5's \texttt{Ring-0} barrier establishes only fail-closed suppression of the specified residual channel on tested inputs rather than useful-model non-interference: \texttt{C-NUM-04} records $0\%$ GPT-2 top-1 utility retention after rank-10 erasure plus \texttt{Ring-0}, and \texttt{SEAL-3} confirms across $r\in\{1,2,4,8,10\}$ that zero non-clamped post-hoc ranks jointly meet $\mathrm{Top\text{-}1}\ge 0.80$ with chance leakage $[0.45,0.55]$ across all 5 train-frozen observers or \texttt{IFC} (with \texttt{classifier\_inlp\_r4} at $\mathrm{Top\text{-}1}{=}0.489$ wiping linear probes to $0.500$ while \texttt{iMLP} still reads $0.597$ $[0.519,0.687]$); useful-model non-interference requires joint held-out utility and leakage evaluation across undeclared channels (consistent with \texttt{deixiv:2026.0007}). Subspace erasure at a single layer (\texttt{L23}) leaves linear accuracy at $82.5\%$ (below $83.3\%$ majority baseline) and $62.0\%$ (above $60.0\%$ majority baseline), while nonlinear MLP probes remain at \QwenLeakOneMLP{}/\QwenLeakTwoMLP{} AUROC; dense alternating-sign weights push Bragg detection to chance (\BraggParityFloor{}); flat lattices nullify hyperbolic gains (\FlatWins{}); cross-model descent between \texttt{gpt2} and \texttt{distilgpt2} stays \texttt{UNRESOLVED}; Laws~\#4, \#5, \#6, and \#14 lack Lean~4 formalizations; live Stage-1 \texttt{GlassBrain-125M} \emph{fails} both pre-registered BPB tax pass gates ($\SOneBPBDelta{}$, $\SOneBPBRelPct{}$); and scaling to $2.5$B tokens plus a $+5\%$ cooldown reveals silent BF16 Polar-Express divergence on 15 MoE slices that, once healed via FP32 PE and overflow sanitization, restores raw SAE $R^2$ to \TBCDSaeRawGB{}, holds $\TBCDThetaDelta{}$ better alignment and $2.00\times$ cleaner \texttt{op6\_f} edits with $0$-ULP MVCC rollback, yet still widens the \texttt{val\_bpb} gap to \TBCDRelPct{} (\textbf{FAIL}), erodes router margins when fence weight hits $0.0$, and leaves \texttt{Axis-5} backup copies at $0.993$. Closing those structural limits requires FP32 PE from step~0, non-zero margin floors, and hard architectural walls introduced in Volume~II (\texttt{deixiv:2026.0017} \emph{BlockDiag4} and \texttt{deixiv:2026.0018} WTA-SISA).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

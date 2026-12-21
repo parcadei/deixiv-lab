@@ -1,0 +1,22 @@
+import ContinuousBioKineticsProofs
+
+/-! Axiom audit: prints the exact Lean axioms used by every public theorem in Track V3-8E. -/
+
+#print axioms ContinuousBioKinetics.boolean_or_misses_capacity_sl
+#print axioms ContinuousBioKinetics.binary_off_kills_parent_not_sl
+#print axioms ContinuousBioKinetics.continuous_capacity_separates_sl
+#print axioms ContinuousBioKinetics.continuous_separation_master
+#print axioms ContinuousBioKinetics.ribosome_coupled_strictly_below_const
+#print axioms ContinuousBioKinetics.ribosome_coupled_antitone
+#print axioms ContinuousBioKinetics.respiratory_ceiling_strictly_lower
+#print axioms ContinuousBioKinetics.coupled_overshoot_budget_strictly_narrower
+#print axioms ContinuousBioKinetics.sumWork_nil
+#print axioms ContinuousBioKinetics.sumWork_all_nonneg
+#print axioms ContinuousBioKinetics.sumWork_pos_of_active
+#print axioms ContinuousBioKinetics.thermo_sign_consistency_forbids_cycle
+#print axioms ContinuousBioKinetics.concrete_3cycle_blocked_by_potential
+#print axioms ContinuousBioKinetics.thermo_efficacy_strictly_antitone
+#print axioms ContinuousBioKinetics.ecm_cost_strictly_monotone_in_efficacy
+#print axioms ContinuousBioKinetics.reeb_damping_decreases_energy
+#print axioms ContinuousBioKinetics.conservative_symplectic_energy_exact
+#print axioms ContinuousBioKinetics.strang_split_time_reversible

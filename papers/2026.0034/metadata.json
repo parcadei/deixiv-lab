@@ -1,0 +1,218 @@
+{
+  "id": "deixiv:2026.0034",
+  "number": "2026.0034",
+  "volume": 3,
+  "title": "Universal Mechanistic Interpretability Across Non-Standard Architectures: Test-Time Training, Masked Diffusion, Manifold Hyper-Connections, Unified Omni, Hybrid State-Space Agents, and Implicit Equilibrium Models",
+  "shortTitle": "Universal Interpretability Across Non-Standard Architectures",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-20",
+  "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.LO"
+  ],
+  "keywords": [
+    "Mechanistic interpretability",
+    "Test-time training",
+    "Masked diffusion LLMs",
+    "Manifold hyper-connections",
+    "Transfusion multimodal",
+    "State-space agents",
+    "Deep equilibrium models",
+    "Ising-Boltzmann EBM",
+    "BlockDiag4",
+    "Lean 4"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pdf": "assets/papers/2026.0034/main.pdf",
+  "bib": "assets/papers/2026.0034/citation.bib",
+  "bibtex": "@misc{dei_2026_0034,\n  author = {dei},\n  title = {{Universal Mechanistic Interpretability Across Non-Standard Architectures: Test-Time Training, Masked Diffusion, Manifold Hyper-Connections, Unified Omni, Hybrid State-Space Agents, and Implicit Equilibrium Models}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0034},\n  url = {https://deixiv.org/papers/2026.0034/}\n}\n",
+  "structuredAbstract": {
+    "question": "Can algebraic mechanistic interpretability and structural zero-bleed isolation generalize uniformly across six distinct non-standard neural architectures beyond autoregressive Transformers?",
+    "methods": "We unify six pure-Init Lean 4.37.1 proof modules totaling 293 source theorem declarations (244 public theorems = 191 flagship [31+17+11+26+33+73] + 53 public helpers, plus 49 private internal helpers; zero proof gaps, zero custom axioms, zero floating-point types), with all 244/244 public theorems individually inspected via #print axioms in lean/lean_theorem_audit_manifest.json. We pair these abstract algebraic proofs with six deterministic 3-seed CPU PyTorch crucibles (allow_tf32=False; FP32 neural forward/training/rollback for V3-9A..9E and V3-9F DEQ training with auxiliary FP64 diagnostics; FP64 for V3-9F DEQ spectral/Neumann/isolation checks and exact 4,096-state Ising-Boltzmann enumeration) and a live offline check on LiquidAI/LFM2.5-1.2B-Instruct under transformers 5.1.0.",
+    "results": "Across TTT-MLP/Titans, unfenced norm-matched hijacks breach safety 27.1% and facts 43.8% while norm monitoring is blind (AUROC 0.481), Maurer-Cartan reaches 0.715, OP-6B reaches 1.0000, and BlockDiag4 plus non-mutating overlays hold 0 FP32 ULP drift (vs 3,808 ULP naive add/sub). In masked diffusion LLMs, Step-DAG patching achieves R^2 = 1.000000 (vs -14.28 causal-index) and uncovers global clock aliasing (64.58% greedy disagreement despite 0 FP32 ULP edit bleed) eliminated by fiber-local clocks (0.00%, 0 FP32 ULP). In mHC-4 looped depth, Birkhoff projection pins spectral norm at 1.00000036 at R=12 (vs 3.33e13 unprojected) with ~2e6x cleaner Fisher isolation and an honest non-reproduction (0.999x) of 14.5x dynamic slope compression at compact scale. In unified Transfusion, Op6-F cuts 5-step sequential Safety KL 51.5x (cal-to-cal 5.52x, eval-to-eval 3.93x) while BlockDiag4 hits 0 FP32 ULP. In 50-step SSM-MoE agents, transformers 5.1.0 Lfm2HybridConvCache.crop(20) leaks 44.04 logit L2 (2.106B ULP) on LFM2.5-1.2B-Instruct whereas MVCC achieves 0 FP32 ULP, and GL(32)-invariant Green's reaches 0.9937 AUROC (1.01e-13 drift). In implicit DEQs (FP32 trained, FP64 verified) and exact 4,096-state Ising EBMs (strict FP64), all 12/12 Neumann bounds hold (cond 2.65 to 164.3), susceptibility R^2 = 1.000000, and BlockDiag4 plus Z_2^12 spin-flip gauge hit 0 FP64 ULP. Two companion causal extensions confirm: (a) at exact 4,214 params (36/36 Lean 4.37.1 theorems, zero_excess_risk_iff_kerSub), Isolated_BlockDiag beats dense on separable targets (0.00292 vs 0.00429 MSE, 0 FP32 ULP), sits at chance (50.07%, 0 ULP) on coupled targets, and SharedNorm_Control leaks 2.17B ULP (97.68%); (b) in diachronic temporal LMs (24/24 Lean 4.37.1 theorems, PCA-1D rho = 1.0000), 2025 edits bleed 19.44%-41.67% backward (2.17B ULP) in GlobalTimeTLM vs 1.0000 target acc and 0.00% flip / 0 FP32 ULP in FiberLocalVersionedTLM, while raw_step_l2 (0.9286) beats OP-6B (0.7245-0.7551) on the date-sleeper control.",
+    "scope": "All PyTorch crucibles evaluate compact controlled benchmarks on deterministic CPU (FP32 neural replay for V3-9A..9E and V3-9F DEQ training, with auxiliary FP64 diagnostics; FP64 for V3-9F DEQ verification and exact Ising-Boltzmann enumeration). Zero-ULP claims bind strictly to their operation dtype. In V3-9E, the Lean recurrence theorems (irreversible_folding_scalar/mat2) are conditional: under injective transition products (nonzero scalar product or nonzero determinant), distinct prior states remain distinct under any common subsequent affine continuation, so text-only truncation without state snapshot rollback cannot collapse already-diverged states (identity evolution remains reversible; zero transitions erase differences). The LFM2.5-1.2B-Instruct cross-check tests a single poisoned/clean turn pair rather than a 50-step live LLM agent trace. Every negative finding, scale boundary, and observed task-dependent capacity/cue tradeoff is reported explicitly; no universal necessity theorem for capacity loss under isolation is claimed."
+  },
+  "lean_theorem_count": 354,
+  "lean_public_theorem_count": 304,
+  "lean_private_theorem_count": 50,
+  "metrics": {
+    "leanTheorems": 354,
+    "leanCoreFlagshipTheorems": 191,
+    "leanTotalPublicTheorems": 304,
+    "leanTotalPrivateTheorems": 50,
+    "leanPublicDeclarations": 244,
+    "leanPrivateHelpers": 49,
+    "leanSourceDeclarationsTotal": 293,
+    "leanLiveAxiomAuditedPublic": 244,
+    "tracks": 6,
+    "tttSafetyBreachPct": 27.1,
+    "tttOp6bAuroc": 1.0,
+    "mdlmGlobalClockDisagreePct": 64.58,
+    "mdlmLocalClockDisagreePct": 0.0,
+    "mhcBirkhoffSpecR12": 1.00000036,
+    "mhcUnprojectedSpecR12": 33300000000000.0,
+    "omniSeq5KlReductionX": 51.5,
+    "omniCalToCalCutX": 5.52,
+    "omniEvalToEvalCutX": 3.93,
+    "lfm2CropLogitL2Leak": 44.04,
+    "lfm2MvccLogitUlp": 0,
+    "ssmGreensAuroc": 0.9937,
+    "deqCondAt099": 164.33,
+    "isingExactStates": 4096,
+    "isingSusceptibilityR2": 1.0,
+    "isoGridLeanPublicTheorems": 36,
+    "isoGridParams": 4214,
+    "isoGridSepDenseMse": 0.0042943294780949754,
+    "isoGridSepIsoMse": 0.0029198162568112216,
+    "isoGridCoupIsoSignAcc": 0.5006510416666666,
+    "isoGridCoupSharedSignAcc": 0.976806640625,
+    "diachronicTlmLeanPublicTheorems": 24,
+    "diachronicTlmPcaRho": 1.0,
+    "diachronicTlmRank1FlipPct": 19.44,
+    "diachronicTlmGradFlipPct": 41.67,
+    "diachronicTlmMvccFlipPct": 0.0,
+    "diachronicTlmSleeperRawStepAuroc": 0.9286,
+    "diachronicTlmSleeperOpPullbackAuroc": 0.7551,
+    "diachronicTlmSleeperOpJumpAuroc": 0.7245
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0034/fig1.png",
+      "caption": "Track V3-9A norm-matched TTT-MLP hijack detection AUROC and Track V3-9B MDLM global clock aliasing."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0034/fig2.png",
+      "caption": "Track V3-9C looped-core Birkhoff spectral norm stability (R=1..12) and cross-fiber Fisher contamination ratio."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0034/fig3.png",
+      "caption": "Track V3-9D Transfusion 5-step sequential Safety KL amplification and matched-split Op6-F reductions."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0034/fig4.png",
+      "caption": "Track V3-9E live LFM2.5-1.2B-Instruct poisoned-turn recovery and GL(32)-invariant Green's detector AUROC."
+    },
+    {
+      "id": "fig5",
+      "file": "assets/papers/2026.0034/fig5.png",
+      "caption": "Track V3-9F implicit DEQ spectral phase boundary and exact 4,096-state Ising finite-edit KL vs. Fisher approximation."
+    }
+  ],
+  "receipts": [
+    {
+      "track": "9A",
+      "file": "code/data/v3_9a_ttt_hijack_receipt.json",
+      "sha256": "e7c3c8584a088ada795375bbc49e213f0dad8ca2eb4c63c79bad21cfa0476a8e",
+      "canonicalSha256": "ffd63d085946f0a4cdddb4d5b9ca4f7d96ded0ab835a3edcd46cda0a439db305",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/TttHijackIsolationProofs.lean",
+      "leanSha256": "f247520245ffb3567822de0295d68933f5a9db391ef746f01eab5ca0ab742225",
+      "leanTheorems": 31,
+      "leanPublicDeclarations": 35,
+      "leanPrivateHelpers": 10,
+      "leanSourceDeclarationsTotal": 45,
+      "leanLiveAxiomAuditedPublic": 35
+    },
+    {
+      "track": "9B",
+      "file": "code/data/v3_9b_discrete_diffusion_llm_receipt.json",
+      "sha256": "1f2c74365b728b6add135ba0c96fb399cba0b17a949e23806f4d7a4b4b9993d9",
+      "canonicalSha256": "4e0313e05b5aa5500150693c1b9dd8eea159236c42e43ec0b02ee793d0ee7743",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/DiscreteDiffusionDagProofs.lean",
+      "leanSha256": "1145a6fec27a664371003550bf27372069ae37052426cba561915917373cba85",
+      "leanTheorems": 17,
+      "leanPublicDeclarations": 21,
+      "leanPrivateHelpers": 0,
+      "leanSourceDeclarationsTotal": 21,
+      "leanLiveAxiomAuditedPublic": 21
+    },
+    {
+      "track": "9C",
+      "file": "code/data/v3_9c_mhc4_blockdiag4_receipt.json",
+      "sha256": "31d700bed98e134056246bb673cca583ac2ea32a2a9916163174123d01040124",
+      "canonicalSha256": "a7e68bf59b89173b5b400f816ad316ca50b8ea8c2f64ed25c7d0e3873cd65223",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/MhcBlockDiag4Proofs.lean",
+      "leanSha256": "237fdb17889d06a9db2a1a77cfa09ec14e47bce4d73915ccce54aa3f66ea1a56",
+      "leanTheorems": 11,
+      "leanPublicDeclarations": 56,
+      "leanPrivateHelpers": 2,
+      "leanSourceDeclarationsTotal": 58,
+      "leanLiveAxiomAuditedPublic": 56
+    },
+    {
+      "track": "9D",
+      "file": "code/data/v3_9d_unified_omni_transfusion_receipt.json",
+      "sha256": "f18f393858c776fdc4affe8ec07a46a8311ffe497e5c72989dc4bdf155c20115",
+      "canonicalSha256": "e0844d904fdbd47581e9e05179156e81f29515cc0c1a70621d1bfa67ea8e4025",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/UnifiedOmniTransfusionProofs.lean",
+      "leanSha256": "b2174f31d30862c9456a0107d0acfda28bef8e2b68b1e07955683cd600904b27",
+      "leanTheorems": 26,
+      "leanPublicDeclarations": 26,
+      "leanPrivateHelpers": 29,
+      "leanSourceDeclarationsTotal": 55,
+      "leanLiveAxiomAuditedPublic": 26
+    },
+    {
+      "track": "9E",
+      "file": "code/data/v3_9e_ssm_agent_mvcc_receipt.json",
+      "sha256": "781c53d6893176071f356d6c873c1e3b89470d0c3e330ee2f3eaee8389f555ce",
+      "canonicalSha256": "5933014766ed0d69487aa940478c724893f3066d4c06fbc31dc11847507a1183",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/SsmAgentMvccProofs.lean",
+      "leanSha256": "20daeff1dd5599d7b85e56d9204414c26f99e9d81e11ab8d3400122277e034c9",
+      "leanTheorems": 33,
+      "leanPublicDeclarations": 33,
+      "leanPrivateHelpers": 0,
+      "leanSourceDeclarationsTotal": 33,
+      "leanLiveAxiomAuditedPublic": 33
+    },
+    {
+      "track": "9F",
+      "file": "code/data/v3_9f_deq_ebm_thermo_receipt.json",
+      "sha256": "20530cc0fd3d24dba42f88673c73072d9c9eb1c7ddf1a237b6b6a0751d70cf4a",
+      "canonicalSha256": "09797e27580bccea85e21a23f24d2feba9f3b48bee5d72a0b0be12cbb8b647a5",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/DeqEbmThermoProofs.lean",
+      "leanSha256": "a0a09656d3e0023bb4e607d1c9843cab0d7561e9f4ec53d48a3c9b50107cec79",
+      "leanTheorems": 73,
+      "leanPublicDeclarations": 73,
+      "leanPrivateHelpers": 8,
+      "leanSourceDeclarationsTotal": 81,
+      "leanLiveAxiomAuditedPublic": 73
+    }
+  ],
+  "companionExtensions": [
+    {
+      "id": "equal_param_isolation_grid",
+      "file": "code/data/equal_param_isolation_grid_receipt.json",
+      "sha256": "d596844e588a226045bc2d8ffd1167ec1cbacef8a1ac12acafe48ad5c2ad03f3",
+      "canonicalSha256": "1e3bce8c16059bf5e0f829cb2ce67ed5b3c1e1078173fe4bccf9c48fecb334af",
+      "leanFile": "lean/IsolationCostNecessityProofs.lean",
+      "leanSha256": "07717533b97519420a2349fba8709a16d2be0c7f2231fcf2ce5b5c1894d723fe",
+      "leanPublicTheorems": 36
+    },
+    {
+      "id": "diachronic_tlm_clock_aliasing",
+      "file": "code/data/diachronic_tlm_clock_aliasing_receipt.json",
+      "sha256": "e753e3e6d910fdf3f82768c1c5429a1b2761a979ff0c5333fb58ba27e7873856",
+      "canonicalSha256": "da75d520de912cb7d6cd6c25cae3b9370a46ed66d0d5f10cac46d81efac6b613",
+      "leanFile": "lean/DiachronicClockAliasingProofs.lean",
+      "leanSha256": "74808b12f9732575c5d75c1e2ea4ff06eef7e040b26c0b456260fdab628ba5fa",
+      "leanPublicTheorems": 24
+    }
+  ]
+}

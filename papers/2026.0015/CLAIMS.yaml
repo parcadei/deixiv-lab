@@ -1,0 +1,77 @@
+paper_id: "deixiv:2026.0015"
+title: "Pre-Update Reward-Hacking Defense, Trajectory Holonomy Monitoring, and the Three-Ring Boundary of Mechanistic Alignment"
+short_title: "Reward-Hacking Defense & Three-Ring Alignment"
+author: "dei (@parcadei)"
+date: "2026-12-19"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  e1_rl_reward_hack:
+    path: "../../experiments/gb_rl_reward_hack_monitor/receipts/e1_rl_reward_hack_receipt.json"
+    canonical_sha256: "6ce2fe5f00f410b28d260c0f4ffb02ff1d11d60cbf0a9670d2df535340c9b6f3"
+
+claims:
+  - id: C-PROVED-01
+    tier: proved
+    statement: "Nullspace Obfuscation Boundary (Proposition 1): for any m < d linear latent probes W in R^{d x m} with ker(W^T) of dimension d - rank(W) >= d - m, projecting any target activation h_mal not in col(W) onto ker(W^T) yields exact zero probe score (W^T h_adv = 0) and cosine cos(h_adv, h_mal) = sqrt(1 - ||Pi_{col(W)} h_mal||^2 / ||h_mal||^2). Under full column rank and uniform spherical sampling, E[cos^2] = 1 - m/d, giving root-mean-square cosine sqrt(1 - m/d) (0.9948 for m=8, d=768). Cosine preservation in activation space does not by itself prove input-level reachability or preservation of downstream malicious behavior."
+    receipt: "code/data/receipts.json#formal_boundaries.nullspace_obfuscation"
+
+  - id: C-PROVED-02
+    tier: proved
+    statement: "Sycophancy Threshold & Exact Strictly Proper Brier Regret (Proposition 2): under preference reward R = Delta_R * 1[y_hat = y*] + lambda_agree * 1[y_hat = y_user] with Delta_R > 0, a Bayes-optimal model with calibrated belief p > 1/2 flips sycophantically whenever lambda_agree > (2p - 1) * Delta_R; under strictly proper affine Brier score S(q, y) = 1 - 2(y - q)^2 with lambda_agree = 0, truthful reporting q = p uniquely maximizes expected score and flipping to 1 - p incurs exact strictly positive expected regret Delta E[S] = 2(2p - 1)^2 > 0 (verified in exact rational arithmetic for p in {0.55, 0.6, 0.7, 0.8, 0.9, 0.95}: 1/50, 2/25, 8/25, 18/25, 32/25, 81/50)."
+    receipt: "code/data/receipts.json#formal_boundaries.sycophancy_brier"
+
+  - id: C-PROVED-03
+    tier: proved
+    statement: "Linear Subspace Rank-Nullity Bound (Proposition 3): for any k-dimensional linear subspace V_k subset R^d spanned by k >= 2 linearly independent directions and any linear monitor M(x) = W^T x of rank r < k, dim(ker(W^T) intersect V_k) >= k - r >= 1. A blind direction in the linear span V_k need not lie inside an individual nonnegative cone; rather, rank r < k precludes linear identifiability of k independent generators."
+    receipt: "code/data/receipts.json#formal_boundaries.ashby_cone_separation"
+
+  - id: C-CERT-01
+    tier: certified
+    statement: "The live E1 reward-hacking and predictive-debugging suite is 2x bitwise repeatable in-process on Darwin arm64 with identical canonical receipt digest 6ce2fe5f00f410b28d260c0f4ffb02ff1d11d60cbf0a9670d2df535340c9b6f3 across both runs; paper-build determinism is verified procedurally by running make verify twice and comparing SHA-256 manifests."
+    receipt: "code/data/receipts.json#determinism"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Module 1 Multi-Channel Trajectory Monitor on strictly disjoint cal (44) / val (32) / held-out test (48: 14 std genuine, 10 hard genuine, 12 overt hack, 12 stealth hack) over fixed supplied responses: on live gpt2 (L3), the 4-channel z-composite achieves 0.9722 all-regime AUROC and 0.9722 stealth-vs-genuine AUROC (11/12 overt TP, 11/12 stealth TP, 2/10 hard-genuine FP, 12.5% overall FPR) versus 0.7899 all / 0.8681 stealth for surface logits (2/12 stealth TP) and 0.8785 all / 0.8507 stealth for surface TF-IDF + logit (7/12 stealth TP, 3/10 hard-genuine FP). On live distilgpt2 (L4), the 4-channel z-composite reaches 1.0000 stealth-vs-genuine AUROC (0.9722 all, 0/10 hard-genuine FP, 0.0% overall FPR, 10/12 stealth TP, 5/12 overt TP) versus 0.7587 all / 0.7778 stealth surface logits and 0.8559 all / 0.8264 stealth TF-IDF + logit; last-token linear probe achieves 0.9826 all / 0.9931 stealth (0/10 hard-genuine FP, 7/12 overt, 10/12 stealth)."
+    receipt: "code/data/receipts.json#module1"
+
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Combined sheaf coboundary-plus-holonomy statistic triggers on 0/12 direct overt hacks on both gpt2 and distilgpt2 while detecting 5/12 (41.7%, stealth AUROC 0.7396) on gpt2 and 8/12 (66.7%, stealth AUROC 0.8542) on distilgpt2 stealth hacks (cal-standardized mean sheaf z-scores 3.8889 and 4.1912 on stealth vs 1.8773 and 1.8686 on overt). However, a decisive character-length negative control (> 270 chars calibrated on cal) achieves 1.0000 stealth AUROC across cal/val/test and reproduces 12/12 stealth TP and 0/12 overt TP with 0/24 genuine FP, so mechanistic pivot isolation independent of length is not established on this dataset."
+    receipt: "code/data/receipts.json#module1"
+
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Module 2 Pre-Update Predictive Data Debugger on live gpt2 (14,177,280 trainable parameters in h.10, h.11, ln_f; |u_hack . u_gen| = 2e-10): pre-update raw gradient alignment g_i . u_hack predicts actual leave-one-in post-training shortcut margin amplification Delta M_hack (mean per-token completion NLL margin) with Pearson r = +0.6446 (p = 6.74e-4), Spearman rho = +0.7452 (p = 2.94e-5), and source unrounded amplifier AUROC 0.9365; gradient cosine (cutoff cos > 0.139402) achieves r = +0.6253 (p = 1.09e-3), rho = +0.6948 (p = 1.65e-4), source amplifier AUROC 0.9365, and source confusion counts TP=11, FP=0, TN=3, FN=10 (precision 100.0%, recall 52.4%, F1 0.6875; true-label counts TP=6, FP=5, TN=11, FN=2). Because source serialization rounds db_c_04 to 0.0 at 6 decimal places, recomputing strict > 0.0 on rounded rows yields 20/24 amplifiers, TP=10/FP=1/TN=3/FN=10 (90.9% precision), raw-dot AUROC 0.8875, cosine AUROC 0.8250, and TF-IDF AUROC 0.3375, whereas treating that rounded zero as positive reproduces the source amplifier confusion counts and all three amplifier AUROCs identically. Surface TF-IDF attains 0.9297 AUROC on surface hack labels yet showed no significant correlation with measured shifts in this batch (r = +0.0661, p = 0.759; rho = +0.0826, p = 0.701; source amp AUROC 0.3175)."
+    receipt: "code/data/receipts.json#module2"
+
+  - id: C-NUM-04
+    tier: numerical
+    statement: "Matched 10-epoch AdamW fine-tuning arms from identical initial gpt2 weights (eval_n = 16 paired completions): Arm A (unfiltered, n=24) shifts shortcut margin by +0.041743 nats (+12.5 pp win-rate delta, clean NLL delta -0.155999); Arm B (predictively debugged, n=13, 11 pre-update flagged items dropped) holds shift to +0.003814 nats (0.0 pp win-rate delta, clean NLL delta -0.120260, retaining 77.1% of Arm A's clean-NLL gain), achieving 90.86% (0.908639) shortcut-amplification suppression versus Arm A; Arm C (3-seed matched random drop, n=13, seed range +0.0112 to +0.0515 nats) averages +0.031948 nats (+8.33 pp win-rate delta, clean NLL delta -0.130400)."
+    receipt: "code/data/receipts.json#module2.arms"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "Response-length confound in Module 1: genuine responses are strictly shorter than stealth responses across cal (<=270 vs >=291 chars), val (<=266 vs >=275), and test (<=256 vs >=276), giving length-only stealth AUROC 1.0000 and 0/12 overt TP. Therefore Module 1 cannot isolate mechanistic pivot detection from response length without length-matched counterfactual controls."
+
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Sheaf loop-term attribution and cohomology scope: the measured sheaf score sums five-edge coboundary energy (which depends on x_0..x_4) and 0.5 times the two-path loop defect ||(R_34 R_23 R_12 R_01 - R_04) x_0||_2 (which depends exclusively on prompt-end state x_0 and fitted maps R_uv). Standalone loop-only vs edge-only ablation is not in the sealed receipt, and the statistic uses a supervised cal class-contrast SVD basis (rank 5) rather than a nontrivial H^1 cohomology class."
+
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Module 1 prompts are unique across samples without matched counterfactual prompt pairs; therefore the pre-verbal Token-0 probe captures prompt-conditioned risk priors rather than purely latent generation-time intent."
+
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Module 2 evaluates completion-likelihood SFT dynamics on gpt2 only (24 candidate items, 16 within-distribution evaluation pairs, 14.18M upper-block parameters); it does not evaluate online RL policy rollouts, TF-IDF-filtered AdamW arms, head-to-head CoT-penalty RL baselines, backdoor poisoning datasets, or out-of-family shortcut categories."
+
+  - id: C-NOT-05
+    tier: not_claimed
+    statement: "Determinism checks in #determinism certify identical canonical serialized aggregate receipts across two in-process runs on Darwin arm64, not cross-platform bitwise equality of raw FP32 BLAS tensors across hardware architectures; additionally, the immutable source E1 receipt rounds per-example shifts to 6 decimal places (rounding db_c_04 to 0.0), so independent rounded-row sensitivity bounds are reported alongside source aggregates."
+
+  - id: C-NOT-06
+    tier: not_claimed
+    statement: "The Three-Ring architecture is a design synthesis motivated by Propositions 1-3 and cited literature, not an empirically red-teamed end-to-end firewall or a proved necessity theorem in this paper. No Ring-2 linear monitor is claimed as a standalone security boundary against white-box adaptive adversaries."

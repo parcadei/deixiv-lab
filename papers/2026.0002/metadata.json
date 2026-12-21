@@ -1,0 +1,179 @@
+{
+  "id": "deixiv:2026.0002",
+  "number": "2026.0002",
+  "title": "Shared Recall, Asymmetric Copy, and the Decode-Control Gap in Hybrid Gated DeltaNet and Full-Attention Models",
+  "shortTitle": "Shared recall and asymmetric copy in hybrid GDN+FA models",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-19",
+  "categories": [
+    "cs.LG",
+    "cs.AI"
+  ],
+  "msc2020": [
+    "68T07",
+    "68Q17"
+  ],
+  "keywords": [
+    "Mechanistic interpretability",
+    "Gated DeltaNet",
+    "Hybrid language models",
+    "Activation patching",
+    "Sparse autoencoders",
+    "Observability versus controllability"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pages": 11,
+  "repository": "https://github.com/parcadei",
+  "pdf": "assets/papers/2026.0002/main.pdf",
+  "bib": "assets/papers/2026.0002/citation.bib",
+  "bibtex": "@misc{dei2026hybridgdn,\n  author = {dei},\n  title = {{Shared Recall, Asymmetric Copy, and the Decode-Control Gap in Hybrid Gated DeltaNet and Full-Attention Models}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0002},\n  url = {https://deixiv.org/papers/2026.0002/}\n}\n",
+  "structuredAbstract": {
+    "question": "In a frozen hybrid language model mixing Gated DeltaNet (GDN) and full attention (FA), which layers route recall, substitution, and copy, and does linear decoding imply behavioral control?",
+    "methods": "We patch every mixer block, MLP, and head of frozen BF16 Qwen/Qwen3.5-4B (24 GDN + 8 FA, 48 native-correct pairs, 92 distinct prompts), pool top sites on a 24/24 pair split, compare raw linear ridge probes with 4x TopK SAEs at matched steering norm, evaluate an unscreened AB/BA order diagnostic at layer 30, verify Stage 1 Gram summaries in 160-bit MPFR, check a reversible C99 ARM64 integer witness derived from Stage 2 bytes, and anchor mechanisms against a separate 5-seed synthetic suite with Cayley/modular trace parity.",
+    "results": "Full attention leads mean block recovery on all three tasks (A: 4.80% vs 1.43%; B: 4.04% vs 1.04%; C: 7.18% vs 0.38%). At head scale, GDN L29:H23 restores 19.48% on factual recall, descriptively close to FA L23:H8 (19.56%), whereas on copy GDN L29:H3 restores 1.24% vs FA L31:H14 (25.39%). Eight combined blocks (4 FA + 4 GDN) restore 94.90% knock-in and remove 96.40% knock-out. On unscreened order prompts, accuracy falls from 19/48 (lag 0) to 0/48 (lag 48) and 0/48 (lag 96), yet L30 probes decode order at 48/48 at all four tested lags. In the red/blue test, despite 64/64 decoding, matched-norm steering produces 0/32 target flips for both linear probes and SAEs.",
+    "scope": "Results cover one frozen BF16 checkpoint (seed 219) and one 22,568-parameter synthetic analogue. Query-site swaps measure routing, not exclusive storage; MPFR checks cover post-processing of rounded GPU operands; and integer witnesses do not imply cross-platform floating-point equality."
+  },
+  "abstract": "Question. In a frozen hybrid language model mixing Gated DeltaNet (GDN) and full attention (FA), which layers route recall, substitution, and copy, and does linear decoding imply behavioral control? Methods. We patch every mixer block, MLP, and head of frozen BF16 Qwen/Qwen3.5-4B (24 GDN + 8 FA, 48 native-correct pairs, 92 distinct prompts), pool top sites on a 24/24 pair split, compare raw linear ridge probes with 4x TopK SAEs at matched steering norm, evaluate an unscreened AB/BA order diagnostic at layer 30, verify Stage 1 Gram summaries in 160-bit MPFR, check a reversible C99 ARM64 integer witness derived from Stage 2 bytes, and anchor mechanisms against a separate 5-seed synthetic suite with Cayley/modular trace parity. Results. Full attention leads mean block recovery on all three tasks (A: 4.80% vs 1.43%; B: 4.04% vs 1.04%; C: 7.18% vs 0.38%). At head scale, GDN L29:H23 restores 19.48% on factual recall, descriptively close to FA L23:H8 (19.56%), whereas on copy GDN L29:H3 restores 1.24% vs FA L31:H14 (25.39%). Eight combined blocks (4 FA + 4 GDN) restore 94.90% knock-in and remove 96.40% knock-out. On unscreened order prompts, accuracy falls from 19/48 (lag 0) to 0/48 (lag 48) and 0/48 (lag 96), yet L30 probes decode order at 48/48 at all four tested lags. In the red/blue test, despite 64/64 decoding, matched-norm steering produces 0/32 target flips for both linear probes and SAEs. Scope. Results cover one frozen BF16 checkpoint (seed 219) and one 22,568-parameter synthetic analogue. Query-site swaps measure routing, not exclusive storage; MPFR checks cover post-processing of rounded GPU operands; and integer witnesses do not imply cross-platform floating-point equality.",
+  "metrics": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "parameters": 4205751296,
+    "gdnBlocks": 24,
+    "faBlocks": 8,
+    "selectedPairs": 48,
+    "bestRecallGdnHead": "L29:H23",
+    "bestRecallGdnHeadPct": 19.48,
+    "bestRecallFaHead": "L23:H8",
+    "bestRecallFaHeadPct": 19.56,
+    "bestCopyGdnHead": "L29:H3",
+    "bestCopyGdnHeadPct": 1.24,
+    "bestCopyFaHead": "L31:H14",
+    "bestCopyFaHeadPct": 25.39,
+    "top8CombinedBlockKiPct": 94.9,
+    "top8CombinedBlockKoPct": 96.4,
+    "l30OrderDecodePct": 100.0,
+    "stage4DecodePct": 100.0,
+    "stage4TargetFlipPct": 0.0,
+    "mpfrGramCells": 1920,
+    "mpfrWorstError": 2.743773e-07,
+    "witnessRejected": 1024,
+    "syntheticSeeds": 5,
+    "syntheticParams": 22568
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0002/fig1.png",
+      "width": 1809,
+      "height": 852,
+      "caption": "Query-site recovery across tasks A, B, and C in Qwen3.5-4B (blocks vs task-specific best single heads)."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0002/fig2.png",
+      "width": 1846,
+      "height": 955,
+      "caption": "Held-out pooled knock-in and knock-out recovery curves (24 test pairs)."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0002/fig3.png",
+      "width": 1846,
+      "height": 868,
+      "caption": "Decode-vs-output dissociation on AB/BA order and collateral KL at 0/32 target flips."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0002/fig4.png",
+      "width": 1855,
+      "height": 868,
+      "caption": "Task A GDN decay vs effective readout (lag 1 to 96) and 5-seed synthetic analogue anchor."
+    }
+  ],
+  "leanTheorems": [],
+  "constants": [],
+  "receipts": [
+    {
+      "file": "code/data/receipts.json",
+      "sha256": "229b7a8a3e10baa25bed2c339bc89383da344be50a281c1bd700341128dbb504",
+      "url": "../../assets/papers/2026.0002/code/data/receipts.json"
+    }
+  ],
+  "sourceDigests": [
+    {
+      "source": "mission_219/canary.json",
+      "sha256": "c106d2c75fb757fc470b27021fe99869ec446bde4525397b230a6b2bda06783b"
+    },
+    {
+      "source": "mission_219/cap.json",
+      "sha256": "63aaef61ce824e8e044cbc78c41425a5442b67d0b4a5d7c069ac87d4e0078763"
+    },
+    {
+      "source": "mission_219/cleanup.json",
+      "sha256": "d7c01773be3605d038ceaa6faaff7413028beafea20ce17db882dc3f76394fe8"
+    },
+    {
+      "source": "mission_219/dogs_triage.json",
+      "sha256": "d5b6aa00baf5f64cb8060aff6227195f9104c7237924ac6081eec3687d6d3777"
+    },
+    {
+      "source": "mission_219/hardware.json",
+      "sha256": "35d32051f9e558e79c72beb05ff847810cac60bcc21b1383989c818ee51d75bf"
+    },
+    {
+      "source": "mission_219/ledger.json",
+      "sha256": "1e7c48a71a665dcfa6fa3e3d891d6b79e5286d7dde64e27ad5bdf9c5f49b3176"
+    },
+    {
+      "source": "mission_219/stage1.json",
+      "sha256": "6954f7bfa7c395414f424d640a321a0c35cc1cd11f19dac75f7f7490c793441d"
+    },
+    {
+      "source": "mission_219/stage2.json",
+      "sha256": "bb77c4077adef0e48d2793231d599e2075f3f4afaedef7739395b5502a638a7f"
+    },
+    {
+      "source": "mission_219/stage3.json",
+      "sha256": "2b71a6cc8d7c2e7593565acc780224ae945cd1ec22e6bd626056a44af210ac0e"
+    },
+    {
+      "source": "mission_219/stage4.json",
+      "sha256": "cab66e610140aa25b9d032986e64ca930a42a57eaa70387485ac32f54732fa56"
+    },
+    {
+      "source": "mission_219/stage5.json",
+      "sha256": "26d1f2960995237ffe951d2d74476704b0f02d92474b1b0be6b5f0dde6a36f7a"
+    },
+    {
+      "source": "mission_219/suite.json",
+      "sha256": "00ed351870ed8a21814199ab409db6889a3b18d9f2ad3dd5f078b325b353962c"
+    },
+    {
+      "source": "mission_219/verify_remote.txt",
+      "sha256": "acc7c46c749082419bb3e1fe1bc1f39755c62472a9c97583aa5733f8115590ff"
+    },
+    {
+      "source": "mission_219/weights.json",
+      "sha256": "b2ac31ba5e1d33f44154bedb74cef87e5b5296208128c6dc8e2f79f9364a69eb"
+    },
+    {
+      "source": "mission_219/witness_c99_arm64_record",
+      "sha256": "33d0e3625dcf2da35d30addfa61b48c2cca33da21401d457dde3fabe7c8753a8"
+    },
+    {
+      "source": "mission_213/cap.json",
+      "sha256": "a96957c74150041828b7a97cfdf6258dc2bdf1b9ea9a718acce1edb33e4a3350"
+    },
+    {
+      "source": "mission_213/summary.txt",
+      "sha256": "9551987a41d0a5dff38870121e4cc0311cbbf755cdbd60d807e7d38afb51f5f7"
+    }
+  ],
+  "sourceDigestsNote": "SHA-256 verified over original sealed source files before extracting code/data/receipts.json."
+}

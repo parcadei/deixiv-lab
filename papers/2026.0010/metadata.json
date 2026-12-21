@@ -1,0 +1,39 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-19",
+  "deixiv_id": "deixiv:2026.0010",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0010",
+  "lean_custom_axiom_count": 0,
+  "lean_sorry_count": 0,
+  "lean_theorem_count": 33,
+  "license": "MIT",
+  "metrics": {
+    "chamber_safe_min_r2": 0.9996,
+    "lean_theorem_count": 33,
+    "live_comparisons_fdr": 96,
+    "live_layers": 70,
+    "live_models": 5,
+    "per_model_fdr_survivors": 6,
+    "pooled_fdr_survivors": 0,
+    "surrogate_margin_ratio_x": 12.37
+  },
+  "receipts_sha256": "bd9934c0ed862f2115a3f0504ec1fb55a8b51a7c38f0e0230c8549fb81448253",
+  "short_title": "Stratified Fiber Bundles & Holonomy Isolation",
+  "tags": [
+    "mechanistic-interpretability",
+    "gauge-curvature",
+    "fiber-bundles",
+    "holonomy-isolation",
+    "lean4",
+    "chamber-geometry"
+  ],
+  "title": "Neural Networks as Stratified Fiber Bundles: Discrete Gauge Curvature, Chamber Margins, and Block-Diagonal Holonomy Isolation"
+}

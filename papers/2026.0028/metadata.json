@@ -1,0 +1,63 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0028",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0028",
+  "lean_custom_axiom_count": 0,
+  "lean_native_decide_count": 0,
+  "lean_sorry_count": 0,
+  "lean_source_sha256": "262b859bab8d30a1b1b4f459af089ea1843871ad89d640b6c10d6fe919ec35e3",
+  "lean_standard_axiom_count": 67,
+  "lean_theorem_count": 78,
+  "lean_zero_axiom_count": 11,
+  "license": "MIT",
+  "metrics": {
+    "domain1_id_acc_auroc": 0.5,
+    "domain1_probe_acc_auroc": 0.5,
+    "domain1_surgery_commutation_auroc": 1.0,
+    "domain1_surgery_p_value": 0.000999,
+    "domain1_norm_matched_surgery_auroc": 1.0,
+    "domain1_random_subspace_gap": 0.6296,
+    "domain1_gl_pullback_diff": 1.3766765505351941e-14,
+    "domain1_gl_naive_projector_drift": 0.2192,
+    "domain2_models_count": 4,
+    "domain2_frame_b_flips_smollm2": 0,
+    "domain2_frame_b_flips_qwen3_emb": 0,
+    "domain2_frame_b_zs_smollm2": 1.0,
+    "domain2_frame_b_zs_qwen3_emb": 1.0,
+    "lean_theorem_count": 78,
+    "paid_gpu_usd_per_hr": 0.0
+  },
+  "receipts": [
+    {
+      "path": "code/data/v3_3_world_model_surgery_receipt.json",
+      "sha256": "0cd03b56bb907dad19c9940f43a1df378bdc5d89124f91bc1047d156bb6c0825"
+    },
+    {
+      "path": "code/data/frontier_scaleup_0027_0028_0029_agent_surgery_intent_14b.json",
+      "sha256": "771a90fe8957bcaf0c44b33a52a520cd9c858ef79785735195e506551ed6339c"
+    }
+  ],
+  "receipts_canonical_sha256": "5f4455f1bce34908102d2b000bc0ae40e2989111083dcf2739d31b7c836527c4",
+  "receipts_file_sha256": "0cd03b56bb907dad19c9940f43a1df378bdc5d89124f91bc1047d156bb6c0825",
+  "short_title": "Counterfactual State Surgery",
+  "tags": [
+    "world-models",
+    "causal-abstraction",
+    "counterfactual-surgery",
+    "shortcut-learning",
+    "gauge-invariance",
+    "mechanistic-interpretability",
+    "lean4"
+  ],
+  "title": "True Causal World Models vs. Fragmented Shortcuts: Counterfactual State Surgery",
+  "volume": 3
+}

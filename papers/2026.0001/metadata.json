@@ -1,0 +1,213 @@
+{
+  "abstract": "Question. Can neuron-level wiring trace and edit behavior through a weight modification inside one pass of a live looped mixture-of-experts model without breaking earlier passes or unrelated prompts? Methods. We map 48 clean-counterfactual prompt pairs across 48 layer visits in thinkingmachines/Inkling-2-Mini using attribution masks, native-route audits, 15-edge frozen value chains, and 160-bit MPFR stored-operand enclosures. We compare 96 BF16 weight edits against all-pass unembedding steering, refit target-content probes, and a 5-seed synthetic looped-MoE compiler with clean versus learned routing. Results. At 4x dose, edits to expert L17:E20 (0/5/22 native P1/P2/P3 routes) flipped 3/5 arithmetic prompts with exact 0.0000 P1/P2 endpoint drift, 0/32 control flips each, and 0.0017 to 0.0047 nats control KL; all 96 weight trials restored bit-for-bit (0 ULP). However, P3-exclusive L17:E21 (0/0/213) flipped 0/4 factual targets and broke 16/32 controls each, and linear chain scoring flipped sign on capitals (+1.305 predicted drop vs. -0.695 actual drop; margin increased by 0.695 logits). Scope. These results establish conditional isolation when early routes are absent, not general pass-specific parameters, global minimality, or held-out dose optimality. In our synthetic companion, clean-tag splicing achieved 100.00% on task B with 0.00 percentage points change on task A, whereas a noisy learned gate cost 7.50 percentage points on task A.",
+  "authors": [
+    {
+      "handle": "@parcadei",
+      "name": "dei"
+    }
+  ],
+  "bib": "assets/papers/2026.0001/citation.bib",
+  "bibtex": "@misc{dei2026looped,\n  author = {dei},\n  title = {{Conditional locality and router boundaries in looped MoE wiring}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0001},\n  url = {https://deixiv.org/papers/2026.0001/}\n}\n",
+  "categories": [
+    "cs.LG",
+    "cs.AI"
+  ],
+  "constants": [],
+  "date": "2026-12-19",
+  "figures": [
+    {
+      "caption": "Surgical editing arms and per-target 4x specialist drift versus control KL",
+      "file": "assets/papers/2026.0001/fig1.png",
+      "height": 831,
+      "id": "fig1",
+      "width": 1796
+    },
+    {
+      "caption": "Oracle knock-in recovery curves and absolute attribution shares",
+      "file": "assets/papers/2026.0001/fig2.png",
+      "height": 905,
+      "id": "fig2",
+      "width": 1824
+    },
+    {
+      "caption": "Frozen linear prediction versus nonlinear removal and pass-depth sweep",
+      "file": "assets/papers/2026.0001/fig3.png",
+      "height": 885,
+      "id": "fig3",
+      "width": 1779
+    },
+    {
+      "caption": "Clean-tag versus learned-gate splice retention and threshold sweep",
+      "file": "assets/papers/2026.0001/fig4.png",
+      "height": 885,
+      "id": "fig4",
+      "width": 1813
+    }
+  ],
+  "id": "deixiv:2026.0001",
+  "keywords": [
+    "Mechanistic interpretability",
+    "Looped transformers",
+    "Mixture of experts",
+    "Weight editing",
+    "Router boundaries",
+    "Circuit complexity"
+  ],
+  "leanTheorems": [],
+  "license": "MIT",
+  "metrics": {
+    "capPaths": 48,
+    "capTrials": 96,
+    "cleanE20Flips": 3,
+    "e21ControlFlipsPerTarget": 16,
+    "m216Positions": 4768,
+    "m218CleanSpliceA": 95.97,
+    "m218CleanSpliceB": 100.0,
+    "m218LearnedDeltaA": -7.5,
+    "rollbackExact": "96/96",
+    "unionMarginDiffLogits": 0.303
+  },
+  "msc2020": [
+    "68T07",
+    "68Q17"
+  ],
+  "number": "2026.0001",
+  "pages": 10,
+  "pdf": "assets/papers/2026.0001/main.pdf",
+  "receipts": [
+    {
+      "file": "code/data/receipts.json",
+      "sha256": "136a0fea8ce878eb14732850075c578f9a0fc0f15520415c5a55bc488dc0d15f"
+    },
+    {
+      "file": "source/m216_geometry",
+      "sha256": "2bacb8a2156d7059554e463e3794c7fc59aecb72aa1f9bab85442ea7571e6bd6"
+    },
+    {
+      "file": "source/m216_master_receipt",
+      "sha256": "19c6c2251c4f9f6c68358072f62f608804032fffe7aaffb5ec28e10a70ad995b"
+    },
+    {
+      "file": "source/m216_passes",
+      "sha256": "76223a0f24affeefda78c2b12f999e1dba904343315fcf7ec9ecf4e9d196942d"
+    },
+    {
+      "file": "source/m217_cap",
+      "sha256": "7731568be0b5f29ff29f1ca4bab3ea98b10ee9d7d8d5dd4ce87320f2c11f3b30"
+    },
+    {
+      "file": "source/m217_frozen_paths",
+      "sha256": "4df6b4ff7827b8a446518e6f8da35ff645450c74fafeec2174aeecf9f38877b2"
+    },
+    {
+      "file": "source/m217_master_receipt",
+      "sha256": "405798f3370950a0038213d6d7d861760cfc712380fab867dfe1105f769ad4c2"
+    },
+    {
+      "file": "source/m217_native_routes",
+      "sha256": "a3e45707ab80d40739b4873f200a9319ec6bdc446400e6b359e06bb8ca7460d3"
+    },
+    {
+      "file": "source/m217_parity_arm",
+      "sha256": "33d0e3625dcf2da35d30addfa61b48c2cca33da21401d457dde3fabe7c8753a8"
+    },
+    {
+      "file": "source/m217_parity_cuda",
+      "sha256": "018851e874be2d17e92b2e428e5fd1fb3aaa3319986bc81588eeb3ba46678b51"
+    },
+    {
+      "file": "source/m217_parity_linux",
+      "sha256": "33d0e3625dcf2da35d30addfa61b48c2cca33da21401d457dde3fabe7c8753a8"
+    },
+    {
+      "file": "source/m217_parity_x86",
+      "sha256": "33d0e3625dcf2da35d30addfa61b48c2cca33da21401d457dde3fabe7c8753a8"
+    },
+    {
+      "file": "source/m217_probe",
+      "sha256": "59f1c0e43b9fbcbe52f8bb8a6c3eddeb1fb43f88300945b6732adbdba32bd261"
+    },
+    {
+      "file": "source/m217_statistics",
+      "sha256": "b5ccafaf7c655271c6760cd00d4c1ae9e9dde2bb67a6160fbf264a1ef37a552c"
+    },
+    {
+      "file": "source/m217_surgery",
+      "sha256": "53c7e8ff539ef797676ffb9876a665b0035b5c1d64f9a9a2bfc5ed30e4e95f4a"
+    },
+    {
+      "file": "source/m217_wiring_bridge",
+      "sha256": "737caae352f492a0521141bbbb1759bebd0f0dbf8230c51560951e4a90384c67"
+    },
+    {
+      "file": "source/m217_wiring_fact",
+      "sha256": "0b1bb9293a684f6cc23db094e6f26cdbdfa8e4fab9565feb04ecd7abde70fc4f"
+    },
+    {
+      "file": "source/m217_wiring_math",
+      "sha256": "95a004e41eae5830905cf4ae12e8849f4b6a81d10aed5aef9a015eb8e97598c6"
+    },
+    {
+      "file": "source/m218_cap",
+      "sha256": "f69c101c7aa2260286330b61f3254f8c22150199eb0b3911d9f0f6b6ca950cf6"
+    },
+    {
+      "file": "source/m218_compiled_wiring",
+      "sha256": "05f0b9a2c0f211ddd24aa15242c44166ce4346b0eef75f01fb984a9f74d182cd"
+    },
+    {
+      "file": "source/m218_control0",
+      "sha256": "50793e0b16cad73a19f40a76a9fb171d43c16c0d5c57bb32973a6761fd985b81"
+    },
+    {
+      "file": "source/m218_control1",
+      "sha256": "d014186fc5b46fc3b3e494773fb81304985e3289031f6e4af01e53cef8c16686"
+    },
+    {
+      "file": "source/m218_control2",
+      "sha256": "44b2f77122a686b005a1d0e700c51cc9149f518d15af2c38292cb5d7b13ce59b"
+    },
+    {
+      "file": "source/m218_control3",
+      "sha256": "4266c5fb88da4ba67c1cec4d71e23ce023086f66901b84ec673fa15e99b54a04"
+    },
+    {
+      "file": "source/m218_control4",
+      "sha256": "180467c7d1821d898641d80ec7b9b2dc3b7e1a57deb3760d003f6f79febf4b13"
+    },
+    {
+      "file": "source/m218_master_receipt",
+      "sha256": "79392ec53ab7bb1708419175cac655675d289e4eb15411493ed48accf0b16ef1"
+    },
+    {
+      "file": "source/m218_race0",
+      "sha256": "48a4311b332beb74d7cb13c5d47fadedf5511877da6d96ed13a9ede711011a8b"
+    },
+    {
+      "file": "source/m218_race1",
+      "sha256": "196eabf8fa45baa4cb0014c2136f9d6cb204bb271000a298f9c476493bece87d"
+    },
+    {
+      "file": "source/m218_race2",
+      "sha256": "b5d2f14a8042409402576b77df99ef89a3a0d9cc8c2788a6bafaf4bca6b2c596"
+    },
+    {
+      "file": "source/m218_race3",
+      "sha256": "ba2d7936ac3d860889e2217f1f64ed0fa9f94052cddcd625256b361072fa6b06"
+    },
+    {
+      "file": "source/m218_race4",
+      "sha256": "00ad591fc75745642c8f4efa11bd1c8b7287b74cf850f30966372c5e05004603"
+    }
+  ],
+  "repository": "https://github.com/parcadei",
+  "shortTitle": "Conditional locality in looped MoE wiring",
+  "status": "published",
+  "structuredAbstract": {
+    "methods": "We map 48 clean-counterfactual prompt pairs across 48 layer visits in thinkingmachines/Inkling-2-Mini using attribution masks, native-route audits, 15-edge frozen value chains, and 160-bit MPFR stored-operand enclosures. We compare 96 BF16 weight edits against all-pass unembedding steering, refit target-content probes, and a 5-seed synthetic looped-MoE compiler with clean versus learned routing.",
+    "question": "Can neuron-level wiring trace and edit behavior through a weight modification inside one pass of a live looped mixture-of-experts model without breaking earlier passes or unrelated prompts?",
+    "results": "At 4x dose, edits to expert L17:E20 (0/5/22 native P1/P2/P3 routes) flipped 3/5 arithmetic prompts with exact 0.0000 P1/P2 endpoint drift, 0/32 control flips each, and 0.0017 to 0.0047 nats control KL; all 96 weight trials restored bit-for-bit (0 ULP). However, P3-exclusive L17:E21 (0/0/213) flipped 0/4 factual targets and broke 16/32 controls each, and linear chain scoring flipped sign on capitals (+1.305 predicted drop vs. -0.695 actual drop; margin increased by 0.695 logits).",
+    "scope": "These results establish conditional isolation when early routes are absent, not general pass-specific parameters, global minimality, or held-out dose optimality. In our synthetic companion, clean-tag splicing achieved 100.00% on task B with 0.00 percentage points change on task A, whereas a noisy learned gate cost 7.50 percentage points on task A."
+  },
+  "title": "Conditional locality and router boundaries in looped MoE wiring"
+}

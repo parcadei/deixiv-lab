@@ -1,0 +1,106 @@
+paper_id: "deixiv:2026.0032"
+title: "Beyond Transformers: Time-Varying Diffusion/Flow-Matching Adjoints and Selective Mamba/SSM Green's Functions"
+date: "2026-12-20"
+source_experiment: "gb_v3_7_diffusion_and_ssm_interp"
+canonical_receipt: "code/data/v3_7_diffusion_ssm_receipt.json"
+canonical_receipt_sha256: "3bc416e30fb12222721dc10fc5de05cd3f2e40be5690971d2c5b3ee647c99ff1"
+receipt_file_sha256: "82268ccd718e66afb1c78e30275e074651fbb9fd2798ba20eac9f7b54cb884a8"
+lfm2_crosscheck_sha256: "eb622a58b8dfa1479f5773216226c7e01066452413af920eeedcec7d2e686829"
+lean_source: "code/DiffusionAndSSMInterp.lean"
+lean_source_sha256: "42cfc96453427c34dac9101c6490e7840cb5fe58e8a89967693615ad779d6450"
+lean_audit_sha256: "57ae77959d283d9f8b1536a0bdb3916fec6e3cb4517a8b43e2ac37f0fe7282b7"
+lean_toolchain: "leanprover/lean4:v4.37.1"
+lean_audited_declarations: 52
+lean_axiom_counts:
+  zero_axioms: 5
+  propext_only: 13
+  propext_quot_sound: 1
+  standard_three: 33
+
+claims:
+  - id: C1_flow_adjoint_duality
+    tier: proved
+    statement: "Exact discrete Euler and scaled Heun linear ODE adjoint pullback duality <w, x_K> = <pullback(w), x_0> holds over Z for arbitrary horizon K."
+    witness: "code/DiffusionAndSSMInterp.lean:euler_ode_time_pullback_chain, flow_ode_time_pullback_chain"
+    axioms: "[propext, Classical.choice, Quot.sound]"
+
+  - id: C2_flow_bifurcation_separation
+    tier: proved
+    statement: "Conditional on nonempty matched-length windows with strictly positive, pointwise dominated rational gains in early and late windows, the semantic product strictly dominates early and the texture product strictly dominates late."
+    witness: "code/DiffusionAndSSMInterp.lean:flow_bifurcation_sensitivity_separation"
+    axioms: "[propext, Classical.choice, Quot.sound]"
+
+  - id: C3_blockdiag4_flow_isolation
+    tier: proved
+    statement: "Assuming matched initial protected coordinates (f, s) and identical protected velocity blocks (vf, vs), BlockDiag4 flow fields yield exact zero nuisance-induced bleed on (f, s) across arbitrary Euler horizon K over Z and true unscaled Heun horizon K over Q (even with a unilateral (f,s)->(p,r) bridge); a coupled dense Euler step yields strictly nonzero bleed."
+    witness: "code/DiffusionAndSSMInterp.lean:blockdiag4_flow_concept_isolation, blockdiag4_heun_flow_concept_isolation_rat, dense_flow_bleeds_after_one_step"
+    axioms: "[propext, Classical.choice, Quot.sound] and []"
+
+  - id: C4_ssm_greens_and_gauge
+    tier: proved
+    statement: "Time-varying selective SSMs satisfy exact causal Green's-function expansion y_t = sum_{s=0}^{t} G_{t<-s} x_s (G_{t<-s} = C_t A_t A_{t-1} ... A_{s+1} B_s for s <= t, identity product at s = t, 0 for s > t) and exact invariance G'_{t<-s} = G_{t<-s} under arbitrary invertible P in GL(d, Z)."
+    witness: "code/DiffusionAndSSMInterp.lean:ssm_greens_function_exact_decomposition, ssm_greens_gauge_invariance"
+    axioms: "[propext, Classical.choice, Quot.sound]"
+
+  - id: C5_ssm_overwrite_bound_and_isolation
+    tier: proved
+    statement: "Scalar selective SSM kernels satisfy |G_{t<-s}| <= |C_t| * rho^(t-s) * |B_s| for 0 <= alpha_k <= rho; assuming matched protected inputs, states, and parameters, BlockDiag4 selective SSMs yield exact zero nuisance-induced overwrite and readout bleed on (f, s) for arbitrary T (specialized at T=64), contrasting with a dense 1-token overwrite counterexample."
+    witness: "code/DiffusionAndSSMInterp.lean:ssm_selective_overwrite_bound, blockdiag4_ssm_zero_overwrite, blockdiag4_ssm_zero_overwrite_64, dense_ssm_overwrites_protected_slot"
+    axioms: "[propext, Classical.choice, Quot.sound] and []"
+
+  - id: C6_zero_axiom_concrete_witnesses
+    tier: proved
+    statement: "Six concrete witnesses compile in Lean 4.37.1: two (K=32 Euler isolation and T=64 SSM zero-overwrite) require zero axioms [], while four (GL(2, Z) shear inverse, 2-step Euler adjoint, y_2 Green's decomposition, and gauge invariance) require [propext] only despite upstream _zero_axiom identifiers."
+    witness: "code/DiffusionAndSSMInterp.lean:witness_*_zero_axiom"
+    axioms: "[] (2) and [propext] (4)"
+
+  - id: C7_flow_matching_empirical
+    tier: numerical
+    statement: "Across 3 seeds (11, 29, 47) and K=32 ODE steps with zero gauge weight and held-out eps=0.80 finite prototype shifts, blockdiag4_strict achieves Spearman rho_sem = 0.910435 +/- 0.055713 and rho_tex = 0.927786 +/- 0.033184 (population std, peaks at steps 9.0 and 24.0), exact 0.0 Euler/Heun bidirectional bleed and 0.0 early surgery texture drift (vs 3.936968 dense Heun P,R->F,S bleed and 1.299427 reverse Jacobian bleed), aggregate float64 adjoint parity max = 1.96102e-9 (<= 1.962e-9; strict-only max = 1.002e-9), and all 9/9 trained models exceed 1.2 on both early/late dominance ratios vs untrained control 0.963411 +/- 0.180936 and 1.084732 +/- 0.215998."
+    witness: "code/data/v3_7_diffusion_ssm_receipt.json:module_a_flow_matching"
+
+  - id: C8_pure_selective_ssm_empirical
+    tier: numerical
+    statement: "Across 3 seeds (11, 29, 47) at T=64 with zero attention layers, externally gated time-varying linear core Green's causal patching (1 trajectory, 96 patch pairs/seed) achieves R^2 = 1.000 (norm and signed vector, max error 1.408e-15) and randomly initialized fixed-gate SiLU cell R^2 = 1.000 vs naive state-norm R^2 = 0.0226 +/- 0.016874. GL(8) gauge drift is <= 1.666e-15 (exact 1.66533e-15, cond 6.0), overwrite decay bound shows 0/288 violations (tol 1e-9 rel + 1e-12 abs), unconfounded GL(8) equivalence AUROC is 1.000 vs 0.543981 +/- 0.084165 raw state cosine, and 4-cell BlockDiag4PureSSMNet (paths F/S->P->R, max depth 3) achieves 0.0 overwrite (24 stress examples) and reverse Jacobian bleed (baseline inputs) vs 5.014545 dense overwrite bleed and 5.193330 reverse Jacobian bleed (2-cell DensePureSSMNet)."
+    witness: "code/data/v3_7_diffusion_ssm_receipt.json:module_b_pure_selective_ssm"
+
+  - id: C9_lfm2_shortconv_crosscheck
+    tier: numerical
+    statement: "On all 10/10 real ShortConv layers [0,1,3,4,6,7,9,11,13,15] of cached LiquidAI/LFM2.5-1.2B-Instruct (hidden=2048, conv_L_cache=3; 32-dim slice, 1 synthetic Gaussian input, final token t=15, value-stream ablation with B/C fixed; 3 active lags inside FIR horizon), fixed-gate Green's patching achieves min R^2 = 1.000 (norm and signed vector, max error 1.355e-20), max GL(32) drift 9.317e-21, and full 2048-channel squared-norm FIR weight tap energy shifts from L0 98.88% delayed-lag (1.12% lag 0) to L15 95.48% lag 0."
+    witness: "code/data/lfm2_shortconv_crosscheck.json"
+
+  - id: N1_no_frontier_dit_claim
+    tier: not_claimed
+    statement: "Module A uses 16-D continuous-time PyTorch MLP velocity networks on structured multi-attribute manifolds, not multi-billion-parameter image diffusion transformers; it does not assert a universal Class-Layout-Detail order across pretrained diffusion models."
+    witness: "README.md:Honest Scope Notes #1"
+
+  - id: N2_fixed_gate_linearization_boundary
+    tier: not_claimed
+    statement: "Exact Green's-function parity (R^2 = 1.000) holds for the externally gated linear recurrence and for randomly initialized SiLU-gated cells and LFM2.5 ShortConv layers with gates held fixed at baseline; full unfixed nonlinear patching on the 4-cell BlockDiag4 SSM (paths F/S->P->R, max depth 3, vs 2-cell dense) exhibits positive response gaps without claiming R^2 = 1.000."
+    witness: "README.md:Honest Scope Notes #2"
+
+  - id: N3_lfm2_slice_and_domain_boundary
+    tier: not_claimed
+    statement: "Dense GL(d) checks on LFM2.5-1.2B-Instruct operate on a leading 32-channel slice per layer rather than full 2048x2048 operators, and Lean theorems prove exact algebraic identities over Z and Q rather than IEEE-754 floating-point execution."
+    witness: "README.md:Honest Scope Notes #3-#4"
+
+  - id: N4_unilateral_unprojected_profile
+    tier: not_claimed
+    statement: "In blockdiag4_unilateral Flow-Matching, fiber-projected texture sensitivity achieves Spearman rho = 0.91129 +/- 0.064818, whereas unprojected 16-D texture pullback norm drops to 0.516-0.654 because the unilateral F,S->P,R bridge introduces cross-fiber components."
+    witness: "code/data/v3_7_diffusion_ssm_receipt.json:module_a_flow_matching.per_seed.*.blockdiag4_unilateral.pullback.spearman_tex_unprojected"
+
+  - id: C10_stiefel_holonomy_lean49
+    tier: proved
+    statement: "49/49 pure-Init Lean 4.37.1 public theorems in code/StiefelHolonomyBundleProofs.lean (zero sorry/admit/native_decide/Float, zero custom axioms: 6 empty, 3 [propext], 19 [propext, Quot.sound], 21 standard triple) verify exact principal-O(D)-bundle invariance of the Grassmann projector P = C C^T, horizontal-lift octant-triangle Berry-phase rotation by 90 deg with d_G = 0, gauge-compensated frame recovery C_K W_loop^T, Procrustes dynamics gauge invariance, and non-Abelian SO(3) commutator witnesses over Int."
+    witness: "code/StiefelHolonomyBundleProofs.lean"
+    axioms: "[] (6), [propext] (3), [propext, Quot.sound] (19), [propext, Classical.choice, Quot.sound] (21)"
+
+  - id: C11_stiefel_holonomy_and_pmd_empirical
+    tier: numerical
+    statement: "Under exact horizontal lifts around the geodesic octant triangle on St(3,2)->Gr(3,2) (M=512 steps/edge, max ||W_step||_F = 3.46e-19), closure d_G = 0.00e+00 masks an exact 90.000000 deg fiber holonomy that collapses a fixed decoder to R^2 = -1.0013 while compensated C_K W_loop^T restores max error 4.44e-16. On public macaque PMd recordings (DANDI:000139, 152 sorted single units, 250 trials, 10 disjoint blocks), unaligned PCA inflates mean max drift at D=10 (122.9 deg vs 81.5 deg aligned Stiefel), and OP-6B predicts future per-dimension stability best at D=6 (rho = +0.943 vs +0.657 neural variance) while raw neural variance dominates at D=10,12 (+0.842, +0.818 vs OP-6B +0.370, +0.329). Under full-Stiefel abrupt A(t) shifts (V!=0, W!=0), O(D)-invariant sv_dist_fro reaches AUROC = 1.0000 (FPR = 0.030) vs Grassmann 0.506, and O(d)-invariant log_eig_max_dev cures the rotation cliff (rot10 FPR = 0.047, rot90 FPR = 0.078, AUROC = 1.0000) under a declared O(d)-nuisance model, leaving pure orthogonal/orientation-only attacks (W -> WQ) strictly in its kernel."
+    witness: "code/data/stiefel_holonomy_smds_receipt.json"
+
+  - id: N5_stiefel_pmd_and_synthetic_scope
+    tier: not_claimed
+    statement: "Real cortical recordings are macaque PMd (152 sorted single units, single 12.8-min session DANDI:000139), not M1 or rodent ALM; closed-path PMd loop 0->4->9->0 imposes closure by construction rather than testing spontaneous recurrence; unsupervised Procrustes transport lowers late-block PMd decoder R^2 (0.0620 -> -0.0207 at D=10); raw neural variance outperforms OP-6B at D=10,12; synthetic A(t) shifts use distinct damping spectra [0.96,0.92,0.78,0.65] (not energy-matched); quotienting out O(d) via log_eig_max_dev certifies spectral shifts strictly under a declared O(d)-nuisance model and leaves pure spectrum-preserving orthogonal/orientation-only attacks (W -> WQ, cf. octant-triangle fixed-decoder collapse R^2 = -1.0013 at d_G = 0) strictly in its kernel; and Lean proofs cover exact Int algebra rather than continuous horizontal lifts or IEEE-754 arithmetic."
+    witness: "code/data/stiefel_holonomy_smds_receipt.json"

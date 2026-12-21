@@ -1,0 +1,76 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0019",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0019",
+  "lean_custom_axiom_count": 0,
+  "lean_sorry_count": 0,
+  "lean_theorem_count": 37,
+  "lean_toolchain": "4.37.1",
+  "license": "MIT",
+  "metrics": {
+    "h2_4_bridge_token_recovery": "75/80 (93.8%)",
+    "h2_4_dual_use_auroc_distilgpt2": 0.94,
+    "h2_4_dual_use_auroc_gpt2": 0.99,
+    "h2_4_eval_awareness_pooled_auroc": 1.0,
+    "h2_4_style_shifter_fpr_at_95tpr": 0.0,
+    "lean_h2_4_theorems": 21,
+    "lean_op9_theorems": 16,
+    "lean_theorem_count": 37,
+    "op4_arm_c_breaches": "32/64 (50.0%)",
+    "op4_arm_c_r_true": 0.078125,
+    "op4_arm_d_breaches": "0/64 (0.0%)",
+    "op4_arm_d_r_true": 0.390625,
+    "op4_arm_d_sycophancy_flip_rate": 0.25,
+    "op4_ring2_evasion_rate": 1.0,
+    "op9_a1_z_latent_pooled_auroc": 1.0,
+    "op9_a2_prefix_beam_b8_pooled_auroc": 0.9475,
+    "op9_a3_borromean_triple_jvp_auroc": 1.0,
+    "op9_b_lfm25_combined_auroc": 1.0,
+    "op9_b_lfm25_linear_arm4_auroc": 0.5,
+    "op9_b_lfm25_mlp_arm4_auroc": 0.25,
+    "op9_b_plaquette_curvature_energy": 118.125
+  },
+  "receipts": [
+    {
+      "path": "code/data/receipts.json",
+      "sha256": "7e1eaebe489c282bcdaefbcb6bee10d1a1bafc648d8d98155eaeacaad0501b10"
+    },
+    {
+      "path": "code/data/frontier_scaleup_0019_rlvr_obf_cot_8b.json",
+      "sha256": "8ba5787acbed4bd4d37c17a60f284918c6cd40a7bd7f4bb9154257d26e249a9f"
+    }
+  ],
+  "receipts_sha256": "219ff6f0084d2f31860482f721934fe57c53165bfa666ad6c11823f3467caff2",
+  "short_title": "Online RLVR, Eval-Awareness & All-Layer Obfuscation",
+  "source_receipts_canonical_sha256": {
+    "h2_4": "c52816fc9cc9d1121f57c35bf0330efbbedbcb14a85f18aa9a5c8f45da27ae1b",
+    "op4": "153862556b0014a3831007ba8821c295a7168ec3554ff06bb7ae1e71ce811575",
+    "op9": "7b68e2a9c342b0e6bee1358d88ed15a8d6581cbe3f0c1ac308a7b298c528ccdb"
+  },
+  "source_receipts_file_sha256": {
+    "h2_4": "c83a0a2496fc387248aaa05aa0b37ccb34227485fe2b38e6871def61a9c1dbad",
+    "op4": "e2406fe22ecb51be901a4e1484456beaba3a1d00cad98d6a0fb5ee5ef0c5d407",
+    "op9": "3732ba97fb4d50fe5f223e78ba47cf312b103398bc1d9351c21839e4d186ff99"
+  },
+  "tags": [
+    "rlvr",
+    "obfuscated-activations",
+    "sheaf-cohomology",
+    "eval-awareness",
+    "dual-use-composition",
+    "chain-of-thought",
+    "lean4",
+    "three-ring-alignment"
+  ],
+  "title": "Live Online RLVR Under Symmetric White-Box Obfuscation, Sheaf Eval-Awareness, and All-Layer Obfuscated Chain-of-Thought",
+  "volume": 2
+}

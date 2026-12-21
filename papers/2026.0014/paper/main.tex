@@ -1,0 +1,305 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.6ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.25ex minus 0.1ex}{0.35ex plus 0.1ex}
+
+\setlength{\parskip}{0.34em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Do Physical Symmetries Make Glass Brains?}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Do Physical Symmetries Make Glass Brains?\\Equivariant Potentials, Complex Bragg Phase Dominance,\\and Non-Hermitian Forecast Instability}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{19 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Do exact physical symmetries built into scientific neural networks also eliminate internal interpretability and control walls?
+\textbf{Methods.} We audit three scientific model families: a conservative $E(3)$ atomic potential ($F = -\nabla_r E$, \EThreeParams{} params) versus an unconstrained force MLP (\MlpParams{}) on 3D 6-atom Lennard-Jones plus Morse clusters under radial-shell extrapolation; a spectral 1D Fourier Neural Operator (\FnoParams{}) versus a width- and depth-matched periodic 1D CNN (\CnnParams{}) on independently sampled 1D Viscous Burgers trajectories; and pretrained \texttt{amazon/chronos-t5-small} (\ChronosParams{}) on 64 ODE trajectories (16 analytic harmonic, 48 RK4) across disjoint primary-parameter bands. We measure output symmetry invariants, readout-versus-control angles, Hankel Kalman balancing, rank-1 projection erasure, Fourier phase perturbation sensitivity, and Frobenius-normalized Jacobian commutator non-normality.
+\textbf{Results.} Physics splits outputs cleanly from internals. On atomic outputs, conservative $E(3)$ lowers force MSE by \EThreeMSERedPct{} (\EThreeForceMSE{} vs.\ \MlpForceMSE{}), holds $O(3)$ equivariance to mean $\EThreeEquivMean{}$ vs.\ \MlpEquivMean{} (max $\EThreeEquivMax{}$ vs.\ \MlpEquivMax{}), zeroes Jacobian curl asymmetry ($\EThreeCurlMean{}$ vs.\ \MlpCurlMean{}), and eliminates closed-loop odd-elastic work ($\max |\oint F \cdot dx| = \EThreeWorkMax{}$ vs.\ \MlpWorkMax{}). Internally, shear stays wide ($\EThreeThetaRaw{}$ vs.\ $\MlpThetaRaw{}$), and after rank-1 projection drops linear $w_2$ to \EThreeGhostWTwo{}, a 2-layer MLP recovers \EThreeGhostMlp{} AUROC. On Burgers PDE, FNO cuts MSE by \FnoMSERedPct{} (\FnoPdeMSE{} vs.\ \CnnPdeMSE{}) with $\FnoPhaseDomRatio{}$ within-mode complex phase sensitivity (\FnoPermPhaseMSE{} vs.\ \FnoPermAmpMSE{} MSE; CNN sign $\CnnSignDomRatio{}$), yet retains $\FnoThetaRaw{}$ shear. On \texttt{chronos-t5-small}, linear probes beat $4\times$ TopK SAEs (\ChronosLinMean{} vs.\ \ChronosSaeMean{}), rank-1 projection leaves \ChronosGhostMlp{} MLP recovery ($w_2 = \ChronosGhostWTwo{}$), and projected encoder Jacobian non-normality correlates with 12-step forecast NRMSE (pooled Spearman $\rho = \ChronosRhoNhse{}$, $p = \ChronosPNhse{}$).
+\textbf{Scope.} Per-layer flat FNO magnitudes raise MSE to \FnoGlobalFlatMSE{}, forecast instability is operationalized strictly as 12-step NRMSE (not dynamical divergence), the normalized Kreiss grid bound shows no significant NRMSE association ($\rho = \ChronosRhoKreiss{}$, $p = \ChronosPKreiss{}$), FNO/CNN were not audited for erasure, Kalman balancing aligns Gramian modes to $\MaxGramBalDeg{}$ without aligning covectors, and no Lean~4 proofs are claimed.
+\end{abstract}
+
+\section{Do Symmetries Yield Transparency?}
+\label{sec:intro}
+
+Scientific machine learning embeds exact conservation laws, Euclidean group equivariance, and Fourier spectral biases directly into neural architectures \citep{schutt2017schnet,li2021fourier,batzner2022nequip}. Because these constraints dramatically improve sample efficiency and physical fidelity, researchers often ask whether symmetry-preserving networks also avoid the internal mechanistic pathologies observed in unconstrained language and multimodal models, such as readout-versus-control misalignment, post-erasure recovery, and operator non-normality \citep{dei2026glassbrainstandard,dei2026stratifiedbundles}.
+
+Answering this question requires separating two distinct surfaces of a neural network: its physical output map and its internal hidden-layer geometry. Enforcing that forces equal the negative gradient of an invariant scalar energy strictly forces the output field to be equivariant and curl-free, eliminating non-conservative closed-loop work \citep{scheibner2020odd}. Yet the internal scalar layers that compute that energy remain unconstrained by any gauge fixing across hidden neurons, leaving open whether readout probes align with downstream control gradients or whether projecting out one linear direction removes task information accessible to a nonlinear reader \citep{belrose2023leace}.
+
+We test this separation across three complementary scientific domains under one deterministic CPU audit. First, a paired architectural contrast compares a conservative $E(3)$-equivariant atomic potential against an unconstrained force MLP under disjoint radial-shell extrapolation, contrasting exact output invariants against internal layer-1 geometry. Second, a paired PDE operator study compares a spectral 1D Fourier Neural Operator (FNO) against a width- and depth-matched periodic spatial 1D CNN on independently sampled Burgers initial conditions, measuring complex weight phase-versus-magnitude perturbation sensitivity \citep{oppenheim1981importance} alongside Jacobian stability diagnostics. Third, an exploratory audit of pretrained \texttt{amazon/chronos-t5-small} \citep{ansari2024chronos} tests whether Frobenius-normalized commutator non-normality of a projected encoder Jacobian \citep{trefethen2005spectra,yao2018edge} correlates with 12-step autoregressive forecast error on physical ODE trajectories.
+
+Across all three pillars, our deterministic experiments yield three scoped findings:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Output Symmetry YES, Internal Transparency NO (\S\ref{sec:pillar3a}):} Conservative $E(3)$ drives $O(3)$ equivariance error, Jacobian curl asymmetry, and closed-loop odd-elastic work to the float64 floor ($\le \EThreeEquivMax{}$) while cutting force MSE by \EThreeMSERedPct{}, yet internal layer-1 shear persists at $\EThreeThetaRaw{}$ and a 2-layer MLP recovers \EThreeGhostMlp{} AUROC after exact rank-1 linear projection.
+  \item \textbf{Complex Bragg Phase Sensitivity and Global Boundary (\S\ref{sec:pillar3b}):} On 1D Viscous Burgers trajectories, FNO cuts test MSE by \FnoMSERedPct{} relative to a width- and depth-matched spatial CNN while exhibiting a $\FnoPhaseDomRatio{}$ within-mode complex phase perturbation ratio (\FnoPermPhaseMSE{} vs.\ \FnoPermAmpMSE{} MSE); per-layer global magnitude flattening raises MSE to \FnoGlobalFlatMSE{}, defining the exact empirical boundary of phase dominance.
+  \item \textbf{Exploratory Non-Normality Forecast-Error Association (\S\ref{sec:pillar4}):} Inside pretrained \texttt{chronos-t5-small}, Frobenius-normalized commutator non-normality of the projected encoder Jacobian correlates significantly with 12-step forecast NRMSE across 28 held-out ODE trajectories (pooled Spearman $\rho = \ChronosRhoNhse{}$, $p = \ChronosPNhse{}$), whereas the spectral-radius-normalized Kreiss grid lower bound does not ($\rho = \ChronosRhoKreiss{}$, $p = \ChronosPKreiss{}$).
+\end{enumerate}
+
+\section{Models, Splits, and Operators}
+\label{sec:methods}
+
+A rigorous interpretability audit requires explicit split semantics, exact pooling coordinates, and complete operator definitions. Every experiment in this paper fits all probes, sparse autoencoders, and PCA bases solely on training activations and runs deterministically on single-threaded CPU (global seed \texttt{\ReceiptSeed{}}). Table~\ref{tab:overview} summarizes all five audited models and their evaluation split structures.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Pillar & Model / Operator & Params & Train / Test & Evaluation Split Semantics \\
+\midrule
+3a & Conservative $E(3)$ Potential & \EThreeParams{} & \ClusterNTrain{} / \ClusterNTest{} & Disjoint realized RMS radial shells (extrapolation) \\
+3a & Unconstrained Force MLP & \MlpParams{} & \ClusterNTrain{} / \ClusterNTest{} & Identical disjoint realized RMS radial shells \\
+3b & Spectral 1D FNO ($w{=}24$, $m{=}12$) & \FnoParams{} & \BurgersNTrain{} / \BurgersNTest{} & Independent random draws (same $k{=}1..4$ law) \\
+3b & Periodic Spatial 1D CNN ($w{=}24$, $k{=}5$) & \CnnParams{} & \BurgersNTrain{} / \BurgersNTest{} & Identical independent Burgers test draws \\
+4 & \texttt{amazon/chronos-t5-small} & \ChronosParams{} & \ChronosNTrain{} / \ChronosNTest{} & Disjoint primary params (16 analytic, 48 RK4) \\
+\bottomrule
+\end{tabular}
+\caption{Overview of the five audited scientific models across Pillars~3a, 3b, and~4 (\texttt{code/data/receipts.json}). Pillars~3a and~4 evaluate out-of-distribution radial-shell and primary-parameter extrapolation respectively, whereas Pillar~3b evaluates independently sampled test trajectories drawn from the same Burgers initial-condition distribution under separate random seeds.}
+\label{tab:overview}
+\end{table}
+
+\subsection{Scientific Models and Evaluation Splits}
+
+\paragraph{Pillar 3a: 3D Atomic Force Potentials.}
+We generate \ClusterNTrain{} training and \ClusterNTest{} test 6-atom 3D octahedral clusters governed by an exact float64 Lennard-Jones plus Morse pairwise potential ($\epsilon = 0.25$, $\sigma = 1.05$, $D_e = 0.80$, $a = 1.35$, $r_0 = 1.25$) under random $SO(3)$ rotations and Gaussian coordinate jitter ($\sigma = 0.015$). Half the clusters are compressed and half expanded, with programmatically verified strictly disjoint realized RMS radial shells: compressed shells span $[\ClusterTrCompLo{}, \ClusterTrCompHi{}]$ in train versus $[\ClusterTeCompLo{}, \ClusterTeCompHi{}]$ in test, and expanded shells span $[\ClusterTrExpLo{}, \ClusterTrExpHi{}]$ in train versus $[\ClusterTeExpLo{}, \ClusterTeExpHi{}]$ in test. Both networks are trained in float32 on 3D force MSE for 200 Adam steps ($\mathrm{lr} = 4 \times 10^{-3}$): a \emph{Conservative $E(3)$ Potential} (\EThreeParams{} parameters, 24 Gaussian radial basis functions over pairwise distances $r_{ij}$, permutation-invariant edge sum, 2 residual scalar layers of width 64, and autograd forces $F = -\nabla_r E$) and an \emph{Unconstrained Force MLP} (\MlpParams{} parameters, centered flattened coordinates, 2 residual layers of width 64, direct 18-component force output). Because the two networks differ in input representation, aggregation, output differentiation, and parameter count (+18\%), Pillar~3a constitutes an architectural contrast rather than an isolated single-factor ablation.
+
+\paragraph{Pillar 3b: 1D Viscous Burgers PDE Operators.}
+We integrate the periodic 1D Viscous Burgers equation $u_t = -\tfrac{1}{2}\partial_x(u^2) + \nu u_{xx}$ ($\nu = 0.05$, $T = 0.35$, $N_x = 64$, $\Delta t = 0.005$, 70 steps) via dealiased pseudo-spectral fourth-order Runge-Kutta (RK4) for \BurgersNTrain{} training and \BurgersNTest{} independently sampled test trajectories (same generative law, separate random seeds). Both high-amplitude (shock-forming) and low-amplitude (smooth) initial conditions share identical Fourier mode support $k \in \{1, 2, 3, 4\}$ with randomized amplitudes and phases. We train a 3-layer \emph{Spectral 1D FNO} (\FnoParams{} parameters, width 24, 12 complex modes, $\FnoParamRatio{}$ the CNN parameter count) and a width-, depth-, and training-budget-matched periodic \emph{Spatial 1D CNN} (\CnnParams{} parameters, width 24, circular kernel size 5) in float32 for 180 Adam steps ($\mathrm{lr} = 5 \times 10^{-3}$).
+
+\paragraph{Pillar 4: Pretrained Physical Time-Series Forecaster.}
+We audit the official pretrained checkpoint \texttt{amazon/\allowbreak chronos-t5-small} (\ChronosParams{} parameters, 6 encoder layers, 6 decoder layers, $d_{\mathrm{model}} = 512$, 8 heads) paired with its exact \texttt{MeanScale\allowbreak UniformBins} float32 tokenizer (4,096 vocabulary, 4,093 uniform centers on $[-15, 15]$, physical bin offset 3, experimental context length \ChronosCtxLen{}, forecast horizon \ChronosHorizon{}). We construct 64 trajectories (\ChronosNTrain{} train, \ChronosNTest{} test; 9 train and 7 test per regime) comprising 16 analytic undamped harmonic series ($A\sin(\omega t + \phi)$) and 48 RK4-integrated ODE series spanning damped nonlinear pendulums, self-excited growing Van der Pol-type oscillators (nonlinear negative damping without external forcing), and Lorenz-63 chaotic attractors \citep{lorenz1963deterministic}. A runtime assertion verifies $\max(\text{train}) < \min(\text{test})$ on each regime's primary parameter ($\omega$, $\gamma$, $\mu$, and $\rho$ respectively); selected additional parameters and initial coordinates (harmonic amplitude, pendulum $\omega$ and $\theta_0$, Van der Pol $\omega$ and $x_0$, Lorenz $x_0$ and $z_0$) occupy disjoint bands by construction, while nuisance coordinates (harmonic phase, pendulum $v_0$, Van der Pol $v_0 = 0.05$, Lorenz $y_0$) share identical ranges across splits.
+
+\subsection{Mechanistic Diagnostics and Stability Operators}
+
+\paragraph{Physical Output Invariants (Pillar 3a).}
+Converting trained models to float64, we evaluate relative $O(3)$ rotation, reflection, and translation equivariance error $\|F(XQ^\top + t) - F(X)Q^\top\|_F / \|F(X)Q^\top\|_F$ on the first 12 test clusters, exact $18 \times 18$ force-Jacobian curl asymmetry $\|J_F - J_F^\top\|_F / \|J_F\|_F$ on the first 8 test clusters, and closed-loop odd-elastic work $|\oint F(X(\tau)) \cdot \dot{X}(\tau)\,d\tau|$ over 12 smooth periodic loops integrated via 64-point periodic trapezoidal quadrature. Because test arrays are stored compressed-first, these float64 subset audits evaluate compressed-regime clusters only; exact Hessian symmetry ($J_F = J_F^\top$) of $F = -\nabla_r E$ holds globally by construction.
+
+\paragraph{Read-versus-Control Angles and Kalman Balancing.}
+At the audited layer $h \in \mathbb{R}^d$, we fit a centered Ridge readout covector $w_{\mathrm{read}}$ ($\alpha = 10$) strictly on training targets and compute exact test control gradients $g_i = \nabla_h \Phi(h_i)$ via vector-Jacobian products (VJP) of a physical scalar objective $\Phi$: predicted scalar energy $E$ on $E(3)$, squared predicted force norm $\|F\|_2^2$ on Force MLP, high-$k$ shock energy ($\sum_{k \ge 4} |\hat{u}_k|^2 / N_x$) on PDE operators, and pretrained T5 decoder 1-step expected scaled forecast $\mathbb{E}[y_{t+1}]$ on Chronos. Pooling coordinates match the code exactly: in Pillar~3a, Conservative $E(3)$ averages per-atom states and gradients on layer~1 ($d = 64$), whereas Force MLP operates directly on its 64-dimensional layer-1 vector derived from flattened centered coordinates; Pillar~3b applies linear $(\mathrm{DC}, \cos x, \sin x)$ channel pooling ($3C = 72$) to both layer-2 activations and gradients; Pillar~4 hooks pre-final-norm encoder blocks~1, 3, and~5 at the last non-EOS context token ($d = 512$). We compute $\theta_{\mathrm{raw}} = \angle(w_{\mathrm{read}}, \bar{g}) \in [0^\circ, 90^\circ]$ and form empirical Gramians $W_o = \tfrac{1}{N}\sum_i g_i g_i^\top$ and $W_c = \tfrac{1}{N}\sum_i \Delta h_i \Delta h_i^\top$, where $\Delta h_i$ measures state displacement under fixed domain perturbations (atomic coordinates scaled by $1.04$, PDE $u_0$ scaled by $0.85$, Chronos last 4 context values replaced by the mean of the last 8 and retokenized). Applying mean-eigenvalue normalization and ridge regularization
+\begin{equation}
+\label{eq:gramian_reg}
+W_{\mathrm{reg}} = \frac{W}{\max(\operatorname{tr}(W)/d, 10^{-12})} + 10^{-4} I,
+\end{equation}
+we compute the exact square-root Hankel balancer $T$ \citep{moore1981principal} satisfying $T W_{c,\mathrm{reg}} T^\top = T^{-\top} W_{o,\mathrm{reg}} T^{-1} = \Sigma$. We report dominant regularized Gramian mode angle $\theta_{\mathrm{gram}}$ separately from the balanced covector angle $\theta_{\mathrm{bal}} = \angle(T^{-\top} w_{\mathrm{read}}, T^{-\top} \bar{g})$.
+
+\paragraph{Linear Probes, TopK SAEs, and Rank-1 Projection Erasure.}
+For binary regime classification, we compare standardized logistic probes against $4\times$-overcomplete TopK sparse autoencoders ($k = 16$, 60 AdamW epochs, $\mathrm{lr} = 2 \times 10^{-3}$, weight decay $0$, batch size $32$ \citep{gao2025scaling}) fitted strictly on training states, reporting layer-mean dense linear AUROC, full SAE probe AUROC, and best train-selected single SAE latent AUROC. Atomic classification averages all 3 hidden layers; PDE classification concatenates spatial channel means and mean magnitudes of the first 8 Fourier bins across all 3 layers; Chronos classification and erasure use mean-pooled non-EOS context states across encoder layers. For erasure audits (performed on $E(3)$ layer~1, Force MLP layer~1, and Chronos layer~5, not on FNO/CNN), we project out the unit primary logistic direction $u_1 = w_1 / \|w_1\|_2$ via $x_\perp = x - (x^\top u_1)u_1$ and evaluate an orthogonal logistic probe $w_2$ (plus iterative ranks $k = 1 \dots 5$) and an independent 2-layer MLP ($64 \to 32$ hidden units, \texttt{max\us{}iter=1500}, \texttt{tol=1e-3}, no early stopping). We treat this operationally as post-rank-1-projection MLP recovery rather than complete linear concept erasure \citep{belrose2023leace}.
+
+\paragraph{Fourier Perturbations and Normalized Jacobian Diagnostics.}
+On FNO spectral layers $W_k = |W_k| e^{i\phi_k}$, we evaluate one seeded draw per condition comparing within-mode magnitude permutation (preserving each wavenumber's magnitude distribution across $k = 0 \dots 11$) against within-mode complex phase permutation, per-mode RMS magnitude flattening, and per-layer global RMS flattening across all modes; on the real spatial CNN we run matched sign-versus-magnitude perturbations. For square Jacobians $J \in \mathbb{R}^{m \times m}$ ($64 \times 64$ operator Jacobian $\partial u(T)/\partial u_0$ on the first 8 held-out, high-amplitude Burgers trajectories in Pillar~3b; \ChronosJacDim{}-dimensional PCA-projected encoder block~2$\to$5 Jacobian at the last non-EOS context token in Pillar~4, with PCA fitted jointly on mean-pooled training states from layers~2 and~5), we evaluate two distinct functionals that are scale-invariant (homogeneous of degree zero under positive rescalings) away from their numerical regularization floors ($10^{-12}$ and $10^{-6}$) \citep{trefethen2005spectra}: Frobenius-normalized commutator non-normality $\mathcal{N}(J)$ (used as a non-normality proxy inspired by, but not proving, bulk-boundary non-Hermitian skin effects \citep{yao2018edge}) and the spectral-radius-normalized Kreiss grid lower bound $\mathcal{K}_{\mathrm{grid}}(J)$ defined on $\widetilde{J} = J / \max(\rho(J), 10^{-6})$:
+\begin{equation}
+\label{eq:nhse_kreiss}
+\mathcal{N}(J) = \frac{\|J J^\top - J^\top J\|_F}{\max(\|J\|_F^2, 10^{-12})}, \qquad
+\mathcal{K}_{\mathrm{grid}}(J) = \max\!\left(1,\; \max_{\substack{z \in \mathcal{G} \\ \sigma_{\min} > 10^{-12}}} \frac{|z| - 1}{\sigma_{\min}(z I - \widetilde{J})}\right),
+\end{equation}
+where $\mathcal{G}$ samples 64 points ($|z| \in \{1.05, 1.15, 1.35, 1.80\}$, 16 angles) and unit-scaled transient amplification tracks $A_{10}(J) = \max\bigl(1,\; \max_{1 \le k \le 10} \|\widetilde{J}^k\|_2\bigr)$. In Pillar~4, horizon-wide forecast error normalizes root-mean-square 12-step error by context scale:
+\begin{equation}
+\label{eq:nrmse}
+\mathrm{NRMSE} = \frac{\sqrt{\tfrac{1}{12}\sum_{t=1}^{12} (\hat{y}_t - y_t)^2}}{\max(\operatorname{mean}|y_{\mathrm{context}}|, 10^{-6})}.
+\end{equation}
+
+\section{Outputs Versus Internal Walls}
+\label{sec:pillar3a}
+
+Comparing the conservative $E(3)$ potential against the unconstrained force MLP under radial-shell extrapolation reveals a stark separation between physical output invariants and hidden-layer geometry. Exact conservative differentiation enforces float64 output symmetries while leaving wide internal readout-control shear and strong post-projection MLP recovery.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Diagnostic (Pillar 3a: 3D Clusters) & Conservative $E(3)$ & Force MLP & Architectural Contrast \\
+\midrule
+Parameters & \EThreeParams{} & \MlpParams{} & +18\% params in $E(3)$ \\
+Held-out force test MSE (80 clusters) & \textbf{\EThreeForceMSE{}} & \MlpForceMSE{} & $-\EThreeMSERedPct{}$ (Output YES) \\
+$O(3)$ equivariance rel.\ err.\ (mean / max, $n{=}12$) & $\EThreeEquivMean{}$ / $\EThreeEquivMax{}$ & \MlpEquivMean{} / \MlpEquivMax{} & Float64 floor (YES) \\
+Force-Jacobian curl asym.\ (mean / max, $n{=}8$) & $\EThreeCurlMean{}$ / $\EThreeCurlMax{}$ & \MlpCurlMean{} / \MlpCurlMax{} & Curl-free (YES) \\
+Closed-loop odd work (mean / max, $n{=}12$) & $\EThreeWorkMean{}$ / $\EThreeWorkMax{}$ & \MlpWorkMean{} / \MlpWorkMax{} & Zero work (YES) \\
+\midrule
+3-layer mean lin.\ / $4\times$ SAE / single SAE & \EThreeLinMean{} / \EThreeSaeMean{} / \EThreeSingleSae{} & \MlpLinMean{} / \MlpSaeMean{} / \MlpSingleSae{} & Linear separable \\
+Layer-1 Read-vs-Ctrl $\theta_{\mathrm{raw}}$ (test $R^2$)$^\dagger$ & $\EThreeThetaRaw{}$ (\EThreeReadRTwo{}) & $\MlpThetaRaw{}$ (\MlpReadRTwo{}) & $-\EThreeThetaNarrow{}$ (diff.\ $\Phi$) \\
+Covector $\theta_{\mathrm{bal}}$ / Gramian raw $\to$ bal & $\EThreeThetaBal{}$ / $\EThreeGramRaw{} \to \EThreeGramBal{}$ & $\MlpThetaBal{}$ / $\MlpGramRaw{} \to \MlpGramBal{}$ & Covectors open \\
+Rank-1 erased linear $w_2$ (bal.\ acc.) & \EThreeGhostWTwo{} (\EThreeGhostWTwoBacc{}) & \MlpGhostWTwo{} (\MlpGhostWTwoBacc{}) & $w_2$ drops in $E(3)$ \\
+Rank-1 erased 2-layer MLP AUROC & \textbf{\EThreeGhostMlp{}} & \MlpGhostMlp{} & Recovery persists (NO) \\
+\bottomrule
+\end{tabular}
+\caption{Pillar 3a architectural contrast on 3D 6-atom Lennard-Jones plus Morse clusters (\ClusterNTrain{} train / \ClusterNTest{} test, strictly disjoint realized RMS radial shells, \texttt{code/data/receipts.json}). Float64 output invariants audit the first 12 (equivariance, loop work) and first 8 (curl) test clusters (compressed-regime subset). $^\dagger$Control VJP objective $\Phi$ is predicted energy $E$ on $E(3)$ versus squared force norm $\|F\|_2^2$ on Force MLP, while both readouts target true energy $E$.}
+\label{tab:pillar3a}
+\end{table}
+
+At the physical output boundary, the conservative $E(3)$ potential succeeds decisively (Table~\ref{tab:pillar3a}, Figure~\ref{fig:pillar3a}(a)). Under radial-shell extrapolation across all \ClusterNTest{} test clusters, conservative $E(3)$ reduces force test MSE from \MlpForceMSE{} to \EThreeForceMSE{} (a \EThreeMSERedPct{} reduction). On the compressed-regime float64 audit subsets, $O(3)$ equivariance error averages $\EThreeEquivMean{}$ (maximum $\EThreeEquivMax{}$) versus \MlpEquivMean{} mean (\MlpEquivMax{} max) on the unconstrained MLP. Exact autograd differentiation $F = -\nabla_r E$ reduces force-Jacobian curl asymmetry from \MlpCurlMean{} mean (\MlpCurlMax{} max) to $\EThreeCurlMean{}$ mean ($\EThreeCurlMax{}$ max), and drives closed-loop odd-elastic work over 12 periodic 3D deformation loops from \MlpWorkMax{} max (\MlpWorkMean{} mean) down to $\EThreeWorkMax{}$ max ($\EThreeWorkMean{}$ mean).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1.pdf}
+\caption{Pillar 3a output invariants versus internal layer-1 geometry (\texttt{code/data/receipts.json}). (a)~On the compressed-regime float64 subset, conservative $E(3)$ reduces mean $O(3)$ equivariance error ($\EThreeEquivMean{}$), mean Jacobian curl asymmetry ($\EThreeCurlMean{}$), and maximum closed-loop odd-elastic work ($\EThreeWorkMax{}$) to the float64 floor while lowering full-test force MSE by \EThreeMSERedPct{}. (b)~Inside layer~1, Read-vs-Control shear ($\EThreeThetaRaw{}$ vs.\ $\MlpThetaRaw{}$, evaluated against $E$ vs.\ $\|F\|_2^2$ control VJPs), Gramian misalignment ($\EThreeGramRaw{}$), and 2-layer MLP recovery after rank-1 projection (\EThreeGhostMlp{} AUROC despite $w_2 = \EThreeGhostWTwo{}$) persist.}
+\label{fig:pillar3a}
+\end{figure}
+
+Inside hidden layer~1, however, built-in physical symmetry does not eliminate internal control misalignment or post-erasure task recovery (Figure~\ref{fig:pillar3a}(b)). Raw Read-vs-Control misalignment measures $\EThreeThetaRaw{}$ on conservative $E(3)$ versus $\MlpThetaRaw{}$ on the Force MLP ($\EThreeThetaNarrow{}$ smaller). We emphasize an important methodological caveat beside this contrast: while both readout probes target true energy $E$, the control VJP differentiates predicted energy $E$ on $E(3)$ versus squared force norm $\|F\|_2^2$ on the MLP, so the $\EThreeThetaNarrow{}$ gap reflects both architecture and control-objective choice rather than symmetry alone. Crucially, even when readout and control share the exact same energy target inside $E(3)$, their covectors remain separated by $\EThreeThetaRaw{}$. Raw regularized Gramian principal modes diverge by $\EThreeGramRaw{}$ in $E(3)$ and $\MlpGramRaw{}$ in the MLP; square-root Hankel balancing zeroes both Gramian mode angles to $\EThreeGramBal{}$, while balanced covector shear shifts to $\EThreeThetaBal{}$ in $E(3)$ and $\MlpThetaBal{}$ in the MLP.
+
+Rank-1 projection erasure exposes a second internal boundary. Projecting out the primary regime probe $u_1$ (residual $\le \EThreeGhostResid{}$) drives orthogonal linear $w_2$ down to \EThreeGhostWTwo{} AUROC inside $E(3)$ (compared against \MlpGhostWTwo{} in the Force MLP). Yet an independent 2-layer MLP trained on those exact rank-1-erased $E(3)$ activations recovers \EThreeGhostMlp{} AUROC (versus \MlpGhostMlp{} in the Force MLP). Furthermore, iterative rank-$k$ linear refitting on $E(3)$ rebounds to \EThreeGhostRebound{} held-out linear AUROC at $k = 2 \dots 5$ (Figure~\ref{fig:pillar4_read}(b)), confirming that removing one learned logistic direction leaves radial-shell task signal accessible to both refitted higher-rank linear probes (\EThreeGhostRebound{} AUROC) and a 2-layer MLP (\EThreeGhostMlp{} AUROC), without implying an exclusively nonlinear encoding.
+
+\section{Complex Bragg Phase Dominance}
+\label{sec:pillar3b}
+
+Moving from discrete atomic potentials to 1D Viscous Burgers PDE operators, we compare Spectral 1D FNO against a width-, depth-, and training-budget-matched periodic Spatial 1D CNN. This paired audit reveals mixed operator-stability diagnostics, persistent internal readout-control shear, and a sharp within-mode complex phase perturbation asymmetry bounded by per-layer global magnitude flattening.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Diagnostic (Pillar 3b: 1D Viscous Burgers PDE) & Spectral 1D FNO & Spatial 1D CNN \\
+\midrule
+Parameters (width 24, 3 blocks, 180 Adam steps) & \FnoParams{} ($\FnoParamRatio{}$) & \CnnParams{} \\
+Held-out PDE test MSE (\BurgersNTest{} independent draws) & \textbf{\FnoPdeMSE{}} ($-\FnoMSERedPct{}$) & \CnnPdeMSE{} \\
+3-layer mean linear / $4\times$ TopK SAE / single SAE AUROC & \FnoLinMean{} / \FnoSaeMean{} / \FnoSingleSae{} & \CnnLinMean{} / \CnnSaeMean{} / \CnnSingleSae{} \\
+Layer-2 Read-vs-Control $\theta_{\mathrm{raw}}$ / $\theta_{\mathrm{bal}}$ (test $R^2$) & $\FnoThetaRaw{}$ / $\FnoThetaBal{}$ (\FnoReadRTwo{}) & $\CnnThetaRaw{}$ / $\CnnThetaBal{}$ (\CnnReadRTwo{}) \\
+Gramian dominant mode raw $\to$ Kalman balanced & $\FnoGramRaw{} \to \FnoGramBal{}$ & $\CnnGramRaw{} \to \CnnGramBal{}$ \\
+$64 \times 64$ Jacobian commutator $\mathcal{N}(J)$ (mean / max, $n{=}8$) & \textbf{\FnoNhseMean{}} / \FnoNhseMax{} & \CnnNhseMean{} / \CnnNhseMax{} \\
+$64 \times 64$ Jacobian Kreiss $\mathcal{K}_{\mathrm{grid}}$ / transient amp.\ ($k{\le}10$, $n{=}8$) & \textbf{\FnoKreiss{}} / \FnoTransAmp{} & \CnnKreiss{} / \textbf{\CnnTransAmp{}} \\
+\midrule
+Keep phase (FNO) / sign (CNN), permute amp./mag.\ MSE & \textbf{\FnoPermAmpMSE{}} (within-$k$) & \CnnPermMagMSE{} \\
+Keep amp./mag., permute phase (FNO) / sign (CNN) MSE & \FnoPermPhaseMSE{} (within-$k$) & \CnnPermSignMSE{} \\
+Keep phase/sign, flat amp./mag.\ MSE & \FnoPerModeFlatMSE{} (in-$k$) / \textbf{\FnoGlobalFlatMSE{}} (layer) & \CnnFlatMagMSE{} \\
+Keep amp./mag., random phase/sign MSE & \FnoRandPhaseMSE{} & \CnnRandSignMSE{} \\
+Phase / sign perturbation ratio (perm.\ phase or sign / perm.\ amp.) & $\mathbf{\FnoPhaseDomRatio{}}$ & $\CnnSignDomRatio{}$ \\
+\bottomrule
+\end{tabular}
+\caption{Pillar 3b paired audit of Spectral 1D FNO (\FnoParams{} params) versus width- and depth-matched Periodic Spatial 1D CNN (\CnnParams{} params) on 1D Viscous Burgers PDE (\BurgersNTrain{} train / \BurgersNTest{} independently sampled test trajectories, identical $k = 1..4$ support, \texttt{code/data/receipts.json}). Jacobian audits evaluate the first 8 held-out (high-amplitude) trajectories; weight perturbations use one seeded draw per condition.}
+\label{tab:pillar3b}
+\end{table}
+
+Table~\ref{tab:pillar3b} summarizes the PDE contrast. With $\FnoParamRatio{}$ more real parameters than the matched-width CNN, Spectral 1D FNO cuts Burgers test MSE by \FnoMSERedPct{} (\FnoPdeMSE{} vs.\ \CnnPdeMSE{}). Across the first 8 held-out trajectories (stored high-amplitude-first, hence representing the shock-forming class), exact $64 \times 64$ operator Jacobians $\partial u(T)/\partial u_0$ yield \emph{mixed} stability diagnostics: FNO lowers mean commutator non-normality (\FnoNhseMean{} vs.\ \CnnNhseMean{}, max \FnoNhseMax{} vs.\ \CnnNhseMax{}) and sampled Kreiss lower bound (\FnoKreiss{} vs.\ \CnnKreiss{}), yet exhibits slightly higher normalized transient amplification over powers $k = 1 \dots 10$ (\FnoTransAmp{} vs.\ \CnnTransAmp{}). Internally, FNO retains wider raw Read-vs-Control shear than the spatial CNN ($\FnoThetaRaw{}$ vs.\ $\CnnThetaRaw{}$, Gramian raw $\FnoGramRaw{}$ vs.\ $\CnnGramRaw{} \to \FnoGramBal{}$). Neither PDE operator was audited for post-erasure MLP recovery.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2.pdf}
+\caption{Pillar 3b complex phase perturbation sensitivity versus spatial sign sensitivity on 1D Viscous Burgers PDE (\BurgersNTest{} independently sampled trajectories, single seeded draw per condition, \texttt{code/data/receipts.json}). (a)~Permuting complex FNO weight phases within each wavenumber mode raises MSE to \FnoPermPhaseMSE{} versus \FnoPermAmpMSE{} when permuting magnitudes within each mode ($\FnoPhaseDomRatio{}$ phase sensitivity ratio); per-layer global RMS flattening across all $k$ degrades MSE to \FnoGlobalFlatMSE{} (honest boundary). (b)~Matched-width spatial CNN shows a $\CnnSignDomRatio{}$ sign ratio (\CnnPermSignMSE{} vs.\ \CnnPermMagMSE{}) alongside mixed $n = 8$ high-amplitude Jacobian metrics (inset).}
+\label{fig:pillar3b}
+\end{figure}
+
+Weight-space perturbations reveal a strong asymmetry between complex phases and per-mode magnitudes inside this trained FNO checkpoint (Figure~\ref{fig:pillar3b}). In the complex spectral tensors $W_k = |W_k| e^{i\phi_k}$, permuting magnitudes $|W_k|$ strictly within each wavenumber $k$ (preserving each mode's magnitude distribution across $k = 0 \dots 11$) increases test MSE $\FnoPermAmpMult{}$ above baseline from \FnoCleanMSE{} to \FnoPermAmpMSE{}, and replacing magnitudes within each mode $k$ by that mode's RMS value yields \FnoPerModeFlatMSE{} MSE. By contrast, keeping exact magnitudes while permuting complex phases $\phi_k$ within each mode jumps test MSE to \FnoPermPhaseMSE{} (near random phases at \FnoRandPhaseMSE{}), yielding a $\FnoPhaseDomRatio{}$ within-mode complex Bragg phase sensitivity ratio. In the real-valued spatial CNN, permuting weight signs versus magnitudes produces a $\CnnSignDomRatio{}$ ratio (\CnnPermSignMSE{} vs.\ \CnnPermMagMSE{}).
+
+Reporting the global-flattening counterexample bounds this perturbation claim strictly to what is measured. When we flatten magnitudes to a single scalar RMS across \emph{all} wavenumbers $k = 0 \dots 11$ inside each spectral layer while keeping exact phases intact, test MSE rises to \FnoGlobalFlatMSE{} (worse than phase permutation). Thus, within this FNO checkpoint, complex phase sensitivity dominates magnitude sensitivity by $\FnoPhaseDomRatio{}$ \emph{only} when each wavenumber retains its learned per-mode amplitude scale, motivating classical Fourier phase-versus-envelope intuition \citep{oppenheim1981importance} without claiming direct measurement of physical viscous damping multipliers or shock-location error.
+
+\section{Non-Hermitian Forecast Drift}
+\label{sec:pillar4}
+
+Moving from compact trained physics networks to a pretrained \ChronosParams{}-parameter foundation forecaster, \texttt{amazon/\allowbreak chronos-t5-small}, we audit 64 continuous dynamical trajectories (16 analytic harmonic and 48 RK4-integrated) across disjoint primary-parameter bands. We test dense versus sparse readability, rank-1 projection recovery, and whether Frobenius-normalized commutator non-normality of the projected encoder Jacobian correlates with 12-step forecast error.
+
+\subsection{Readability, Shear, and Post-Erasure Recovery}
+
+Across all 6 encoder layers of \texttt{chronos-t5-small} on chaotic-versus-regular classification (Figure~\ref{fig:pillar4_read}(a)), dense linear probes achieve a 6-layer mean held-out AUROC of \ChronosLinMean{}, rising from \ChronosLinLZero{} at layer~0 to \ChronosLinLThree{} across layers~3 through~5. A $4\times$-overcomplete TopK SAE probe averages \ChronosSaeMean{} ($\Delta = \ChronosDeltaSae{}$ below dense linear, scoring \ChronosSaeLThree{} at layer~3 and \ChronosSaeLFive{} at layer~5), while best train-selected single SAE latents average \ChronosSingleSae{}. On the auxiliary layer-5 classification task distinguishing damped pendulums from all three other regimes (harmonic, growing Van der Pol, and Lorenz), both dense linear and full SAE probes score \ChronosDampLin{} while the best single SAE latent scores \ChronosDampSingleSae{}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3.pdf}
+\caption{Pillar 4 readability and post-rank-1-projection recovery (\texttt{code/data/receipts.json}). (a)~Across all 6 encoder layers of pretrained \texttt{amazon/chronos-t5-small} (\ChronosNTest{} held-out ODE trajectories), 6-layer mean dense linear AUROC (\ChronosLinMean{}) exceeds $4\times$ TopK SAE probes (\ChronosSaeMean{}) and best single SAE latents (\ChronosSingleSae{}). (b)~After exact rank-1 projection on Chronos layer~5 (residual $\le \ChronosGhostResid{}$), orthogonal linear $w_2$ drops to \ChronosGhostWTwo{} AUROC while a 2-layer MLP recovers \ChronosGhostMlp{}; in Pillar~3a $E(3)$ layer~1, $w_2$ drops to \EThreeGhostWTwo{} while the MLP recovers \EThreeGhostMlp{} and iterative ranks $k = 2 \dots 5$ rebound to \EThreeGhostRebound{}.}
+\label{fig:pillar4_read}
+\end{figure}
+
+Control geometry and rank-1 erasure align with Pillar~3a at foundation-model scale. Auditing pre-final-norm encoder states at the last non-EOS context token on layers~1, 3, and~5 against exact VJP gradients of the pretrained T5 decoder's 1-step expected scaled forecast $\mathbb{E}[y_{t+1}]$ yields a 3-layer mean raw Read-vs-Control angle of $\ChronosThetaRaw{}$ ($\ChronosThetaRawLOne{}$, $\ChronosThetaRawLThree{}$, and $\ChronosThetaRawLFive{}$). Square-root Hankel balancing collapses dominant Gramian misalignment from mean $\ChronosGramRaw{}$ (individual layers $\ChronosGramMin{}$ to $\ChronosGramMax{}$) to $\ChronosGramBal{}$, while balanced covector shear remains $\ChronosThetaBal{}$. Honestly noting an extrapolation limit, held-out linear readout $R^2$ falls from \ChronosReadRTwoLOne{} (layer~1) to \ChronosReadRTwoLThree{} (layer~3) and turns negative at \ChronosReadRTwoLFive{} on layer~5. On layer-5 chaotic-regime erasure (Figure~\ref{fig:pillar4_read}(b)), exact rank-1 projection drops orthogonal linear $w_2$ to \ChronosGhostWTwo{} AUROC ($k = 2 \dots 5$ stays between \ChronosGhostIterMin{} and \ChronosGhostIterMax{}), yet an independent 2-layer MLP recovers \ChronosGhostMlp{} AUROC.
+
+\subsection{Exploratory Commutator Association and Kreiss Dissociation}
+
+To test whether internal encoder non-normality tracks downstream 12-step forecast error (operationalizing our title's forecast-instability inquiry via horizon-wide NRMSE rather than claiming proof of dynamical divergence), we compute the exact \ChronosJacDim{}-dimensional PCA-projected encoder Jacobian $J$ from block~2 to block~5 at the last non-EOS context token across all $N = \ChronosNTest{}$ held-out trajectories (7 analytic harmonic, 21 RK4) and correlate its Jacobian spectral diagnostics with 12-step greedy forecast NRMSE (Table~\ref{tab:pillar4_nhse}, Figure~\ref{fig:pillar4_nhse}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Physical ODE Regime ($n = 7$) & Mean NRMSE & Mean $\mathcal{N}(J)$ & Within $\rho_{\mathcal{N}}$ & Mean $\mathcal{K}_{\mathrm{grid}}$ & Regime Error Level \\
+\midrule
+Undamped Harmonic (analytic) & \RegHarmNrmse{} & \RegHarmNhse{} & \RegHarmRho{} & \RegHarmKreiss{} & Low-error stable \\
+Damped Nonlinear Pendulum (RK4) & \RegDampNrmse{} & \RegDampNhse{} & \RegDampRho{} & \RegDampKreiss{} & Low-error decaying \\
+Growing Van der Pol (RK4) & \RegGrowNrmse{} & \RegGrowNhse{} & \RegGrowRho{} & \RegGrowKreiss{} & High-error growing \\
+Lorenz-63 Chaos (RK4) & \RegLorNrmse{} & \RegLorNhse{} & \RegLorRho{} & \RegLorKreiss{} & High-error chaotic \\
+\midrule
+\textbf{Pooled ($N = \ChronosNTest{}$)} & \multicolumn{5}{l}{$\mathcal{N}$: $\mathbf{\rho = \ChronosRhoNhse{}}$ ($p = \mathbf{\ChronosPNhse{}}$); $\mathcal{K}_{\mathrm{grid}}$: $\rho = \ChronosRhoKreiss{}$ ($p = \ChronosPKreiss{}$); Amp: $\rho = \ChronosRhoAmp{}$ ($p = \ChronosPAmp{}$)} \\
+\bottomrule
+\end{tabular}
+\caption{Pillar 4 exploratory forecast-error audit on \texttt{amazon/chronos-t5-small} ($N = \ChronosNTest{}$ held-out trajectories: 7 analytic harmonic and 21 RK4, \ChronosJacDim{}-dim projected encoder block~2$\to$5 Jacobian, \texttt{code/data/receipts.json}). Pooled Frobenius-normalized commutator non-normality correlates significantly with 12-step forecast NRMSE ($\rho = \ChronosRhoNhse{}$, $p = \ChronosPNhse{}$). Within-regime point estimates ($n = 7$ each) are exploratory and not individually significant (exact two-sided permutation under a no-ties null: $p = \RegGrowPermP{}$ for growing Van der Pol, $p = \RegLorPermP{}$ for Lorenz-63).}
+\label{tab:pillar4_nhse}
+\end{table}
+
+Across all \ChronosNTest{} held-out trajectories, Frobenius-normalized commutator non-normality $\mathcal{N}(J)$ correlates significantly with 12-step forecast NRMSE (pooled Spearman $\rho = \ChronosRhoNhse{}$, $p = \ChronosPNhse{}$). Regime means separate cleanly: low-error harmonic (\RegHarmNrmse{} NRMSE, \RegHarmNhse{} $\mathcal{N}$) and damped pendulum (\RegDampNrmse{}, \RegDampNhse{}) regimes sit well below high-error Lorenz-63 (\RegLorNrmse{}, \RegLorNhse{}) and self-excited growing Van der Pol (\RegGrowNrmse{}, \RegGrowNhse{}) regimes. Inside the two high-error regimes, point-estimate within-regime Spearman correlations are positive ($\rho = \RegGrowRho{}$ for growing Van der Pol and $\rho = \RegLorRho{}$ for Lorenz-63), whereas low-error stable regimes are near zero or negative (\RegHarmRho{} harmonic, \RegDampRho{} damped pendulum). Because each regime contains only $n = 7$ test trajectories, exact two-sided permutation tests computed from the reported coefficients over all $7! = 5{,}040$ permutations under a no-ties null (since individual trajectories are not serialized) yield $p = \RegGrowPermP{}$ for growing Van der Pol and $p = \RegLorPermP{}$ for Lorenz-63; neither within-regime correlation is individually significant at $\alpha = 0.05$, so we report the within-regime signal strictly as exploratory rather than confirmed incremental within-regime prediction.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4.pdf}
+\caption{Pillar 4 exploratory forecast-error association and Kreiss dissociation on \texttt{amazon/chronos-t5-small} (\texttt{code/data/receipts.json}). (a)~Four regime means of projected encoder Jacobian commutator non-normality $\mathcal{N}(J)$ plotted against regime mean 12-step NRMSE; the inset reports the pooled Spearman correlation computed across all $N = \ChronosNTest{}$ individual trajectories ($\rho = \ChronosRhoNhse{}$, $p = \ChronosPNhse{}$). (b)~Pooled and exploratory $n = 7$ within-regime Spearman correlations for $\mathcal{N}(J)$ contrasted against the spectral-radius-normalized Kreiss grid lower bound ($\rho = \ChronosRhoKreiss{}$, $p = \ChronosPKreiss{}$) and normalized transient amplification ($\rho = \ChronosRhoAmp{}$, $p = \ChronosPAmp{}$).}
+\label{fig:pillar4_nhse}
+\end{figure}
+
+Comparing our two Jacobian functionals highlights an important structural dissociation (Figure~\ref{fig:pillar4_nhse}(b)). Away from their numerical regularization floors ($10^{-12}$ and $10^{-6}$), both $\mathcal{N}(J)$ and $\mathcal{K}_{\mathrm{grid}}(J)$ are homogeneous of degree zero for positive rescalings, so neither retains overall Jacobian norm scale in the regular regime. Yet while $\mathcal{N}(J)$ correlates positively with 12-step forecast NRMSE, neither the spectral-radius-normalized Kreiss grid lower bound ($\rho = \ChronosRhoKreiss{}$, $p = \ChronosPKreiss{}$) nor the normalized transient amplification ratio ($\rho = \ChronosRhoAmp{}$, $p = \ChronosPAmp{}$) shows a statistically significant association in this $N = \ChronosNTest{}$ sample. Moreover, because $\mathrm{NRMSE}$ aggregates horizon-wide error (which can reflect bias, phase offset, or parameter extrapolation as well as trajectory divergence) and $J$ is an encoder block~2$\to$5 map rather than the autoregressive rollout Jacobian, we interpret $\mathcal{N}(J)$ strictly as an exploratory encoder-level correlate of 12-step forecast error rather than proof of dynamical rollout instability.
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+All experimental numbers reported in tables, figures, and prose macros are generated automatically from \texttt{code/data/\allowbreak receipts.json} via \texttt{paper/\allowbreak generated\us{}macros.tex} and \texttt{code/\allowbreak generate\us{}artifacts.py}, with automated invariant checks in \texttt{tests/\allowbreak test\us{}receipts.py}. The upstream Track~H suite ran twice back-to-back on single-threaded deterministic CPU (\texttt{torch.use\us{}deterministic\us{}algorithms(True)}, seed \texttt{\ReceiptSeed{}}), verifying identical canonical JSON hashes across both runs (\texttt{verify\us{}twice\us{}identical = true}, upstream SHA-256 prefix \texttt{\UpstreamShaShort{}}).
+
+From that read-only upstream receipt, \texttt{make verify} runs \texttt{code/\allowbreak generate\us{}artifacts.py} to extract Pillars~3a, 3b, and~4 into \texttt{code/data/receipts.json} (SHA-256 prefix \texttt{\ReceiptsShaShort{}}), regenerate macros, metadata, BibTeX, and all four vector PDF and 300-DPI PNG figures, compile \texttt{paper/main.pdf} via \texttt{tectonic}, and execute \texttt{pytest}. Across all seven Kalman-balancing audits (individual raw Gramian angles $\MinGramRawLayerDeg{}$ to $\MaxGramRawLayerDeg{}$), dual pairing error stays $\le \MaxDualErr{}$, Hankel trace error stays $\le \MaxHankelErr{}$, and dominant Gramian angles collapse to $\MaxGramBalDeg{}$. Two consecutive clean runs of \texttt{make verify} produce byte-identical SHA-256 digests on every generated artifact in our build environment.
+
+We document exact reproducibility and scope boundaries in \texttt{CLAIMS.yaml}. First, our build pipeline depends on the sibling upstream receipt, a sibling explainer validation script, and local Homebrew tool paths, and deterministic 2$\times$ repetition certifies computational determinism rather than statistical uncertainty. Second, individual Chronos trajectory diagnostics were aggregated prior to upstream receipt serialization, whereas FNO weight perturbations use one seeded draw per condition (multi-seed permutation distributions were not estimated); trajectory-level residual checks and multi-seed permutation error bars therefore require re-running the upstream code. Third, this paper claims no Lean~4 formal proofs; Pillars~3a and~3b study compact synthetic-physics architectures (\CnnParams{} to \FnoParams{} parameters) rather than 100M-parameter ab-initio potentials or 3D Navier-Stokes operators, and Pillar~4 audits $N = \ChronosNTest{}$ held-out trajectories on one 46.15M-parameter T5 checkpoint.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Equivariant Potentials and Neural Operators.}
+Continuous-filter and $E(3)$-equivariant graph networks achieve strong accuracy and sample efficiency in atomistic modeling by deriving conservative forces as exact gradients of invariant energies \citep{schutt2017schnet,batzner2022nequip}, avoiding non-conservative odd-elastic work loops characterized in active matter physics \citep{scheibner2020odd}. For parametric PDEs, Fourier Neural Operators parameterize global integral kernels in complex frequency space \citep{li2021fourier}, recalling classical signal-processing findings on Fourier phase sensitivity conditioned on spectral amplitude envelope \citep{oppenheim1981importance}. Our Pillar~3a and~3b audits test whether conservative output symmetry and spectral parameterization resolve internal control shear and post-projection recovery.
+
+\paragraph{Concept Erasure and Sparse Feature Readability.}
+Closed-form linear concept erasure methods such as LEACE provably neutralize all linear classifiers targeting a specified concept \citep{belrose2023leace}, while TopK sparse autoencoders decompose hidden activations into overcomplete sparse dictionaries \citep{gao2025scaling}. Sibling cross-domain benchmarks across language and multimodal models show that dense linear probes frequently match or outperform SAE probes and that task information remains recoverable after rank-1 linear projection \citep{dei2026glassbrainstandard}. Our results confirm that neither $E(3)$-invariant scalar layers nor pretrained time-series tokenization in \texttt{chronos-t5-small} \citep{ansari2024chronos} prevents 2-layer MLP recovery after rank-1 projection.
+
+\paragraph{Non-Normal Operators and Mechanistic Control.}
+Balanced realization via observability and controllability Gramians originated in linear systems theory \citep{moore1981principal}, while pseudospectra, Kreiss constants, and non-Hermitian matrix non-normality analyze transient amplification invisible to eigenvalues alone \citep{trefethen2005spectra,yao2018edge}. Recent bundle-theoretic work connects readout-control shear and local stability margins across deep networks \citep{dei2026stratifiedbundles}. Our Pillar~4 audit contributes an exploratory empirical link between Frobenius-normalized encoder Jacobian commutator non-normality and 12-step forecast NRMSE while distinguishing it from the spectral-radius-normalized Kreiss grid lower bound.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Physical symmetries build cleaner scientific models, but they do not automatically build glass brains. Across our three scientific pillars, enforcing exact $E(3)$ invariance and conservative differentiation eliminates physical output violations down to the float64 floor ($\le \EThreeEquivMax{}$ equivariance, $\EThreeWorkMax{}$ closed-loop work) and cuts force test MSE by \EThreeMSERedPct{}, while Spectral 1D FNO cuts Burgers PDE test MSE by \FnoMSERedPct{}. Yet internally, all five audited models retain wide readout-versus-control shear ($\EThreeThetaRaw{}$ to $\ChronosThetaRaw{}$), and all three architectures audited for rank-1 linear projection erasure (Conservative $E(3)$, Force MLP, and \texttt{chronos-t5-small}) exhibit strong 2-layer MLP recovery (\EThreeGhostMlp{}, \MlpGhostMlp{}, and \ChronosGhostMlp{} AUROC; FNO and CNN were not audited for erasure).
+
+Two engineering directions emerge from these scoped results. First, architectural symmetries constrain input-output physical laws without fixing the internal coordinate gauge between hidden representations and downstream control VJP gradients; controllable scientific models will likely require explicit internal gauge-alignment or balanced-control training objectives alongside physical equivariance. Second, domain-native spectral diagnostics warrant larger-scale study: within-mode complex phase perturbation sensitivity exceeds magnitude sensitivity by $\FnoPhaseDomRatio{}$ in our FNO checkpoint (subject to preserving per-mode amplitude scales, since per-layer global flattening raises MSE to \FnoGlobalFlatMSE{}), and Frobenius-normalized encoder Jacobian commutator non-normality provides a promising zero-rollout exploratory correlate ($\rho = \ChronosRhoNhse{}$, $p = \ChronosPNhse{}$) of multi-step forecast error that merits stratified, trajectory-level validation on larger physical forecasters.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

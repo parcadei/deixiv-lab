@@ -1,0 +1,67 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0026",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0026",
+  "lean_custom_axiom_count": 0,
+  "lean_zero_axiom_count": 11,
+  "lean_standard_axiom_count": 38,
+  "lean_sorry_count": 0,
+  "lean_source_sha256": "9d19fc38c31f15711389aacaa50db8ce7bfd91b51595583f6d5b545515998d1e",
+  "lean_theorem_count": 49,
+  "license": "MIT",
+  "metrics": {
+    "basis_families": 5,
+    "blockdiag4_bw0_max_fs_drift": 0.0,
+    "blockdiag4_bw50_max_fs_drift": 0.0,
+    "dense_max_fs_drift": 2.7344,
+    "soft_mask_max_fs_drift": 2.1237,
+    "linear_head_cert_checks": 3309,
+    "linear_head_cert_flips": 0,
+    "linear_head_uncert_checks": 13971,
+    "linear_head_uncert_flips": 13971,
+    "live_layers": 12,
+    "live_models": 4,
+    "max_cal_curv": 2.3102,
+    "canonical_conservation_err_3way": 0.0,
+    "readme_stdout_conservation_err_3way": 7.0111647177928335e-15,
+    "nonlinear_cert_checks": 3803,
+    "nonlinear_cert_flips": 0,
+    "nonlinear_pgd_cert_flips": 0,
+    "nonlinear_uncert_checks": 15205,
+    "nonlinear_uncert_flips": 15145,
+    "qwen3_unmapped_energy_pct": 59.15
+  },
+  "receipts": [
+    {
+      "path": "code/data/v3_1_dark_matter_receipt.json",
+      "sha256": "99284b984a9b26a6caf5528059f52fad7f7a1b9dc3a619f3b457011222433f32"
+    },
+    {
+      "path": "code/data/frontier_scaleup_0025_0026_transcoder_darkmatter_14b.json",
+      "sha256": "dda63ffc354a18400ce7095f5e0440a8382c811e53625cc7115920d1c23400ad"
+    }
+  ],
+  "receipts_canonical_sha256": "b002035ff0548a6a56fbb5dfdf9ad640bf59002c76ea620da98fe2bd3e6df163",
+  "receipts_file_sha256": "99284b984a9b26a6caf5528059f52fad7f7a1b9dc3a619f3b457011222433f32",
+  "short_title": "100% Dark Matter Completeness",
+  "tags": [
+    "dark-matter",
+    "mechanistic-interpretability",
+    "pythagorean-conservation",
+    "certified-robustness",
+    "kernel-projection",
+    "blockdiag4",
+    "lean4"
+  ],
+  "title": "100% Dark Matter Completeness: Exact Conservation Bounds on Unmapped Neural Computation",
+  "verify_twice_identical": true
+}

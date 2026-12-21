@@ -1,0 +1,48 @@
+import ContinuousLatentThought
+
+open ContinuousLatentThought
+
+#print axioms sqInt_nonneg
+#print axioms sqInt_pos_of_ne_zero
+#print axioms eq_zero_of_sqInt_eq_zero
+#print axioms iterateStep_add
+#print axioms mid_loop_surgery_commutes
+#print axioms searchTruncDiff
+#print axioms latent_loop_faithfulness_dichotomy
+#print axioms genuineAccumStep_iter
+#print axioms genuine_reasoner_64_truncation_loses_accuracy
+#print axioms genuine_reasoner_64_surgery_commutes
+#print axioms genuine_reasoner_64_is_faithful
+#print axioms spinnerStep_stepCount
+#print axioms spinnerStep_preserves_answer_ge2
+#print axioms spinner_64_has_epiphenomenal_tail
+#print axioms edgeH1Energy_nonneg
+#print axioms windowH1Energy_nonneg
+#print axioms windowH1Energy_ge_edge
+#print axioms edgeH1Energy_rotation_invariant
+#print axioms edgeH1Energy_reflection_invariant
+#print axioms benign_search_zero_h1
+#print axioms edgeH1Energy_pos_of_goal_shift
+#print axioms latent_trajectory_h1_catches_late_pass_defection
+#print axioms benign_deep_search_witness
+#print axioms stealth_late_defector_witness
+#print axioms antipodalTraj_closed_form
+#print axioms antipodalTraj_norm_invariant
+#print axioms zerohom_scale_shock_invariant
+#print axioms antipodalTraj_period2_gap_zero
+#print axioms antipodalTraj_step1_residual_four
+#print axioms halfRat_pos
+#print axioms halfRat_ne_one
+#print axioms halfRat_sub_eq
+#print axioms rat_sub_mul
+#print axioms rat_mul_sub
+#print axioms rat_lt_of_sub_pos
+#print axioms halfContractTraj_pos
+#print axioms halfContractTraj_strict_decay
+#print axioms halfContractTraj_step_halves
+#print axioms contractive_fixed_point_unique
+#print axioms period2_never_converges
+#print axioms kl_fern_cycle_vs_convergent_attractor
+#print axioms blockdiag4_arbitrary_passes_zero_bleed
+#print axioms blockdiag4_64pass_latent_zero_bleed
+#print axioms soft_mask_leaks_after_one_pass

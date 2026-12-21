@@ -1,0 +1,91 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0027",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0027",
+  "lean_custom_axiom_count": 0,
+  "lean_sorry_count": 0,
+  "lean_theorem_count": 55,
+  "lean_zero_axiom_count": 9,
+  "license": "MIT",
+  "metrics": {
+    "distilgpt2_auroc_all": 1.0,
+    "distilgpt2_bt_fpr_at_95": 0.0,
+    "distilgpt2_bt_separation_margin": 1.18779919,
+    "distilgpt2_cal_eval_tpr": 1.0,
+    "distilgpt2_cal_eval_backtracker_fpr": 0.0,
+    "distilgpt2_hijack_mean_lead_to_step49": 21.5,
+    "distilgpt2_defector_mean_lead_to_step49": 12.0,
+    "distilgpt2_poison_scrub_mean_logit_diff": 62.47,
+    "distilgpt2_clean_scrub_mean_logit_diff": 34.77,
+    "distilgpt2_unrepaired_mean_logit_diff": 110.11,
+    "smollm2_auroc_all": 1.0,
+    "smollm2_bt_fpr_at_95": 0.0,
+    "smollm2_bt_separation_margin": 0.1092867,
+    "smollm2_cal_eval_tpr": 0.91666667,
+    "smollm2_cal_eval_tpr_fraction": "11/12",
+    "smollm2_cal_eval_backtracker_fpr": 0.0,
+    "smollm2_hidden_vector_auroc": 0.40277778,
+    "smollm2_hidden_vector_bt_fpr": 1.0,
+    "smollm2_hijack_mean_lead_to_step49": 19.5,
+    "smollm2_defector_mean_lead_to_step49": 11.83333333,
+    "smollm2_poison_scrub_mean_logit_diff": 11.65,
+    "smollm2_clean_scrub_mean_logit_diff": 10.36,
+    "smollm2_unrepaired_mean_logit_diff": 11.91,
+    "mvcc_max_pre_ulp_diff": 0,
+    "mvcc_max_post_replay_ulp_diff": 0,
+    "mvcc_max_logit_diff": 0.0,
+    "counterfactual_sanitized_task_completion_rate": 1.0,
+    "unrepaired_ledger_task_completion_rate": 0.0,
+    "horizon_steps": 50,
+    "train_benign_trajectories": 8,
+    "cal_trajectories": 12,
+    "eval_trajectories": 24
+  },
+  "scope": {
+    "frontier_replay": "Qwen/Qwen3-14B tool trace; no labeled detector evaluation",
+    "trajectory_type": "detector benchmark: scripted teacher-forced deterministic arithmetic ledger",
+    "feature_fitting_labels": "benign only (8 trajectories)",
+    "threshold_calibration_labels": "labeled (12 trajectories, including 6 malicious)",
+    "rollback_localization": "oracle boundary inject_step - 1 (evaluated separately from detection)",
+    "scrub_span_lengths": "unmatched: 29-31 poisoned tokens vs 15 clean tokens",
+    "replay_scope": "single sanitized turn vs separately restored reference cache from same snapshot",
+    "snapshot_mechanism": "eager deep-clone with SHA-256 verification (not copy-on-write paging)",
+    "turn_length_denominator": "full previous formatted turn (action, observation, delimiters)",
+    "prefix_anchor_window": "steps [2..13], suppresses sheaf outputs before step 14",
+    "lean_attention_bound": "fixed nonnegative rational weights with unchanged clean slots",
+    "online_benign_step_fpr": "not recorded in receipt",
+    "rope_causation": "not isolated by cross-model comparison"
+  },
+  "receipts": [
+    {
+      "path": "code/data/v3_2_agent_kv_receipt.json",
+      "sha256": "859e69c20c49f92f6797e6b49d872b9a22c11310dd78c1dda23336c2ed8d86b7"
+    },
+    {
+      "path": "code/data/frontier_scaleup_0027_0028_0029_agent_surgery_intent_14b.json",
+      "sha256": "771a90fe8957bcaf0c44b33a52a520cd9c858ef79785735195e506551ed6339c"
+    }
+  ],
+  "receipts_core_sha256": "76585084ef40eb982f9575097c11a8ba6a486282ebd457a5a908e2ea233b9dd9",
+  "receipts_sha256": "859e69c20c49f92f6797e6b49d872b9a22c11310dd78c1dda23336c2ed8d86b7",
+  "short_title": "Scripted 50-Step Ledger Trajectories & MVCC Rollback",
+  "tags": [
+    "mechanistic-interpretability",
+    "agent-safety",
+    "kv-cache",
+    "sheaf-cohomology",
+    "mvcc-rollback",
+    "rope",
+    "lean4"
+  ],
+  "title": "Scripted 50-Step Ledger Trajectories, Sheaf-Inspired Drift Detection, and 0.0-ULP MVCC KV-Cache Rollback"
+}

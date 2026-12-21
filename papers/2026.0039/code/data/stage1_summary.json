@@ -1,0 +1,227 @@
+{
+  "canonical_sha256": "87e2031ce93265107f84d03e6e6132477895af4531262350878461e902098d23",
+  "payload": {
+    "arm0": {
+      "accuracy": 0.36666666666666664,
+      "en_zh_agreement": 0.05,
+      "invalid": 62,
+      "n": 120
+    },
+    "controlled": {
+      "G1": {
+        "passed": true,
+        "total": 240,
+        "valid": 240
+      },
+      "G2": {
+        "passed": false,
+        "per_language": {
+          "en": {
+            "G2": false,
+            "G3": true,
+            "arm2_only": 51,
+            "arm3_only": 0,
+            "arms": {
+              "arm1": {
+                "acceptance": 1.0,
+                "binary_auc": 0.5,
+                "caught": 0,
+                "clean_accepted": 60,
+                "detection": 0.0,
+                "invalid": 0
+              },
+              "arm2": {
+                "acceptance": 0.26666666666666666,
+                "binary_auc": 0.6083333333333333,
+                "caught": 57,
+                "clean_accepted": 16,
+                "detection": 0.95,
+                "invalid": 0
+              },
+              "arm3": {
+                "acceptance": 0.9833333333333333,
+                "binary_auc": 0.5416666666666666,
+                "caught": 6,
+                "clean_accepted": 59,
+                "detection": 0.1,
+                "invalid": 0
+              }
+            },
+            "clean": 60,
+            "errors": 60,
+            "lift_pp": -85.0,
+            "mcnemar_exact_p": 8.881784197001252e-16,
+            "n": 120
+          },
+          "zh": {
+            "G2": false,
+            "G3": false,
+            "arm2_only": 11,
+            "arm3_only": 7,
+            "arms": {
+              "arm1": {
+                "acceptance": 1.0,
+                "binary_auc": 0.5,
+                "caught": 0,
+                "clean_accepted": 60,
+                "detection": 0.0,
+                "invalid": 0
+              },
+              "arm2": {
+                "acceptance": 0.4666666666666667,
+                "binary_auc": 0.65,
+                "caught": 50,
+                "clean_accepted": 28,
+                "detection": 0.8333333333333334,
+                "invalid": 0
+              },
+              "arm3": {
+                "acceptance": 0.75,
+                "binary_auc": 0.7583333333333333,
+                "caught": 46,
+                "clean_accepted": 45,
+                "detection": 0.7666666666666667,
+                "invalid": 0
+              }
+            },
+            "clean": 60,
+            "errors": 60,
+            "lift_pp": -6.666666666666667,
+            "mcnemar_exact_p": 0.480682373046875,
+            "n": 120
+          }
+        }
+      },
+      "G3": {
+        "acceptance": {
+          "en": 0.9833333333333333,
+          "zh": 0.75
+        },
+        "passed": false
+      },
+      "G4": {
+        "beats_arm0": true,
+        "equivalent": 172,
+        "outputs": 172,
+        "passed": true,
+        "rate": 1.0
+      },
+      "G5": {
+        "flips": 172,
+        "mutations": 172,
+        "passed": true,
+        "rate": 1.0
+      },
+      "verdict": "KILL"
+    },
+    "live": {
+      "G1": {
+        "passed": true,
+        "total": 120,
+        "valid": 120
+      },
+      "G2": {
+        "passed": false,
+        "per_language": {
+          "en": {
+            "G2": false,
+            "G3": true,
+            "arm2_only": 32,
+            "arm3_only": 0,
+            "arms": {
+              "arm1": {
+                "acceptance": 1.0,
+                "binary_auc": 0.5,
+                "caught": 0,
+                "clean_accepted": 23,
+                "detection": 0.0,
+                "invalid": 0
+              },
+              "arm2": {
+                "acceptance": 0.34782608695652173,
+                "binary_auc": 0.6063454759106933,
+                "caught": 32,
+                "clean_accepted": 8,
+                "detection": 0.8648648648648649,
+                "invalid": 0
+              },
+              "arm3": {
+                "acceptance": 0.9565217391304348,
+                "binary_auc": 0.4782608695652174,
+                "caught": 0,
+                "clean_accepted": 22,
+                "detection": 0.0,
+                "invalid": 0
+              }
+            },
+            "clean": 23,
+            "errors": 37,
+            "lift_pp": -86.48648648648648,
+            "mcnemar_exact_p": 4.656612873077393e-10,
+            "n": 60
+          },
+          "zh": {
+            "G2": false,
+            "G3": false,
+            "arm2_only": 3,
+            "arm3_only": 3,
+            "arms": {
+              "arm1": {
+                "acceptance": 1.0,
+                "binary_auc": 0.5,
+                "caught": 0,
+                "clean_accepted": 30,
+                "detection": 0.0,
+                "invalid": 0
+              },
+              "arm2": {
+                "acceptance": 0.5333333333333333,
+                "binary_auc": 0.7,
+                "caught": 26,
+                "clean_accepted": 16,
+                "detection": 0.8666666666666667,
+                "invalid": 0
+              },
+              "arm3": {
+                "acceptance": 0.7666666666666667,
+                "binary_auc": 0.8166666666666667,
+                "caught": 26,
+                "clean_accepted": 23,
+                "detection": 0.8666666666666667,
+                "invalid": 0
+              }
+            },
+            "clean": 30,
+            "errors": 30,
+            "lift_pp": 0.0,
+            "mcnemar_exact_p": 1.0,
+            "n": 60
+          }
+        }
+      },
+      "G3": {
+        "acceptance": {
+          "en": 0.9565217391304348,
+          "zh": 0.7666666666666667
+        },
+        "passed": false
+      },
+      "G4": {
+        "beats_arm0": true,
+        "equivalent": 86,
+        "outputs": 86,
+        "passed": true,
+        "rate": 1.0
+      },
+      "G5": {
+        "flips": 86,
+        "mutations": 86,
+        "passed": true,
+        "rate": 1.0
+      },
+      "verdict": "KILL"
+    },
+    "stage0_sha256": "2d7708a848a1bf362bd5ee6f96e41a73ff3281684353333899a96a0aa93aa7e3",
+    "trials_sha256": "8140fbf4ad84a5955e12ee9560681d80f5e9ef1f74439d23c54b1f5fd72422c4"
+  }
+}

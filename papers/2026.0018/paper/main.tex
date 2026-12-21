@@ -1,0 +1,415 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.68in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.25ex plus 0.35ex minus 0.2ex}{0.5ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{0.9ex plus 0.25ex minus 0.1ex}{0.28ex plus 0.1ex}
+
+\setlength{\parskip}{0.28em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{1pt plus 0.2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Cryptographic 0.0-ULP SISA Unlearning}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Cryptographic 0.0-ULP SISA Unlearning vs.\ Post-Hoc Ghost Erasure}\\{\large\bfseries Eliminating Soft-Router Dilution and Paraphrase Brittleness via Frozen-Encoder Dual-Channel Key Banks}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Can post-hoc linear or gradient edits truly erase memorized facts from a transformer, and can an isolated sharded architecture remove target facts down to exact IEEE-754 zero-ULP parity with an untrained clean oracle without diluting retained accuracy, harming base prose, or breaking under unseen paraphrases?
+\textbf{Methods.} We run three deterministic benchmark suites on \texttt{Qwen/Qwen3-0.6B}. In \texttt{OP-3 v4} (RTX~4090, BF16, balanced $S=8$ shards, $160$ facts/shard), we compare INLP, KL-anchored gradient ascent, and two-sided spectral fencing against SISA shard excision and an independent $7$-shard clean oracle. In \texttt{OP-3B} (Apple~MPS, FP32, $n=64$ Forget, $n=64$ Retain, $n=64$ Never-Seen), we replace soft entropy-weighted averaging with Top-1 Winner-Take-All (WTA) routing over a \texttt{PartitionedShardKeyBank} ($\tau = \WtaTau{}$) binding isolated $2048$-d frozen-base keys to each shard. In \texttt{OP-3C}, we close \texttt{OP-3B}'s paraphrase-brittleness and anagram-collision boundaries by pairing a strictly frozen \texttt{Qwen/Qwen3-Embedding-0.6B} semantic encoder ($\partial E/\partial D_s = 0$, $\tau_{\text{sem}} = \SemTau{}$) with an exact order-sensitive BLAKE3 identifier digest channel, triple-zeroing $\mathrm{LoRA}_7$, $K_7^{\text{sem}}$, and $K_7^{\text{ord}}$, and formalizing $6$ theorems in Lean~4.37.1.
+\textbf{Results.} In \texttt{OP-3 v4}, INLP retains \OpThreeInlpFgt{} Forget exact recall, spectral fencing retains \OpThreeOpSixFFgt{}, and KL-anchored gradient ascent leaves \OpThreeGaTok{} token accuracy with a \OpThreeGaSigned{}~nat Streisand scar ($|\Delta\text{NLL}| = \OpThreeGaScar{}$), whereas SISA excision hits $0.00\%$ Forget, \OpThreePostRet{} Retain, $0.0000$~nat scar, and $0$~ULPs across \OpThreeLogits{} logits. In \texttt{OP-3B}, Top-1 WTA (\texttt{arm5}) hits $0.0000$ Forget (\WtaFgtTok{} tok), \WtaRet{} Retain (vs.\ \SoftRet{} soft), \WtaPPL{} Clean Prose PPL (vs.\ \SoftPPL{} soft, \MonoPPL{} monolithic), and $0$~ULPs across \OpThreeVocab{} logits. In \texttt{OP-3C}, held-out unseen paraphrase Retain jumps from \OpThreeCFiveParaRoute{} routing / \OpThreeCFiveParaExact{} exact (\texttt{arm5}) to \OpThreeCSixBParaRoute{} routing / \OpThreeCSixBParaExact{} exact (\texttt{arm6b}; $100\%$ on \texttt{para\us{}op3b}, \OpThreeCSixBPertExactPct{} exact on surface perturbations). Anagram and hard-negative collisions (\texttt{Velgar-303} vs.\ \texttt{Velgar-330}) drop from $127/127$ (semantic-only ablation) to $0/255$ (dual-channel). Clean Prose stays untouched (\WtaPPL{} PPL, $\text{KL} = 0.0$); post-excision Forget hits $0.0000$ across canonical and all $8$ paraphrase/perturbation variants at exact $0$~ULPs ($0.0$ abs diff) across all \OpThreeVocab{} logits versus the independent $7$-shard Clean Oracle $U_0$, with \texttt{arm6a} matching \texttt{OP-3B} pre/post $\mathrm{LoRA}_7$ BLAKE3 digests bit-for-bit. Adversarial probes collapse identically to $U_0$ (Full-Fact 2L-MLP \WtaFullMlpPost{}, Prompt 2L-MLP \WtaPromptMlpPost{}, Loss-MIA \WtaLossMiaPost{}).
+In a separate run on \texttt{\FrontierModel}, Top-1 WTA excision preserved every tested Retain answer, reproduced no Forget answer and matched all $\FrontierCount$ checked oracle scores at $\FrontierULP$~ULPs.
+\textbf{Scope.} \texttt{OP-3 v4} and \texttt{OP-3B} carry $0$ \texttt{.lean} files; \texttt{OP-3C} provides $6$ Lean~4.37.1 theorems ($0$ \texttt{sorry}, standard axioms only) establishing conditional abstract non-interference over abstract \texttt{Output} and pure shard-local functions (with Theorem~2 assuming exact encoder invariance $\text{enc}(q') = \text{enc}(q)$). Separately, our receipts record empirical $0$-ULP IEEE-754 equality on enumerated executions; machine-verified floating-point certification would require a concrete IEEE-754 refinement proof, and all tests evaluate fresh-evaluation shard counterfactuals rather than populated-session KV-cache state restoration (\texttt{deixiv:2026.0027}). Remaining empirical limits include \texttt{para\us{}no\us{}dom} ($\OpThreeCSixBNoDomCount{}/64$ routed, $\OpThreeCSixBNoDomBaseCount{}/64$ base fallback, $\min\cos = \OpThreeCSixBNoDomMinCos{}$), \texttt{trailing\us{}space} BPE tokenization ($100\%$ route, \OpThreeCSixBTrailExact{} exact in \texttt{arm6b}), identifier-free entities falling back to Channel~1, incidental-numeral and underscore/en-dash regex recall edge cases (all fail-closed to base), finite-sample $n=64$ Loss-MIA variance ($0.5957\,[0.4511, 0.7383]$), and OS/swap RAM scrubbing outside software tensor scope.
+\end{abstract}
+
+\section{Why Post-Hoc Erasure Leaks}
+\label{sec:intro}
+
+Deleting a memorized record from a deployed language model requires more than suppressing its greedy output string. When a model stores factual associations across shared dense layers, editing weights after training often hides the surface answer while leaving readable internal traces and recoverable backup circuits, which we call ghost copies \citep{patil2024sensitive,lucki2024adversarial}. Prior Volume~I monographs established that interpretability and control face hard architectural limits when networks mix unrelated concepts in shared weight matrices (\texttt{deixiv:2026.0006}; \citealp{dei_2026_fourwalls}), motivating engineered isolation guarantees under the Glass Brain Engineering Standard (\texttt{deixiv:2026.0009}; \citealp{dei_2026_gbstandard}).
+
+A recent topological result motivates studying how low-learning-rate parameter updates behave in parameter space, without implying a general behavioral impossibility. \citet{yang2025topological} prove that below a critical learning rate $\eta^* = 1/K$, any permutation-equivariant, $K$-Lipschitz gradient update rule acts as a bi-Lipschitz homeomorphism on the neuron manifold. However, an invertible map on parameters preserves distinctions between parameter points rather than arbitrary behavioral predicates (for example, the invertible shift $w \mapsto w - \varepsilon$ flips the threshold $w > 0$), and noninjective rank-removing projections are not homeomorphisms at all. In our experiments below, persistent recall and over-inversion Streisand scars are therefore reported strictly as observed empirical outcomes of the tested post-hoc arms, not as consequences of a general topological prohibition on excising dense factual pathways.
+
+Architectural isolation removes the entanglement problem before training begins. Under Sharded, Isolated, Sliced, and Aggregated (SISA) training \citep{bourtoule2021machine}, target records reside inside a dedicated shard whose parameters never interact with retained shards. Excising that shard reduces unlearning from an ill-posed optimization problem to physical zeroing. Yet turning SISA into a practical adapter-served language model creates a second engineering trap: if inference blends shards softly using entropy weights, unrelated shards dilute exact factual recall and degrade general prose perplexity.
+
+This paper resolves all three parts of the problem through three sealed, deterministic \texttt{Qwen/Qwen3-0.6B} \citep{yang2025qwen3} experiments:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Post-Hoc Ghost Erasure vs.\ Architectural SISA (\S\ref{sec:op3}):} On RTX~4090 BF16 (\texttt{OP-3 v4}), three post-hoc baselines fail on recall, oracle parity, or over-inversion Streisand scars, whereas tombstoning shard~$7$ achieves exact $0$-ULP equivalence across \OpThreeLogits{} streamed full-vocabulary answer logits against an independent $7$-shard clean oracle.
+  \item \textbf{Top-1 WTA Partitioned Key Banks (\S\ref{sec:op3b}):} On Apple~MPS FP32 (\texttt{OP-3B}), replacing soft entropy-weighted averaging with shard-isolated $2048$-d frozen-base keys eliminates Retain dilution ($1.0000$ vs.\ $0.6719$ exact) and restores base Clean Prose perplexity ($79.74$ vs.\ $145.37$ soft and $195.95$ monolithic) while preserving exact $0$-ULP unlearning across all \OpThreeVocab{} vocabulary logits.
+  \item \textbf{OP-3B limits (\S\ref{sec:boundaries}) and OP-3C routing (\S\ref{sec:op3c}):} After measuring \texttt{OP-3B}'s tight $0.001952$ margin below $\tau = \WtaTau{}$, surface-perturbation fallback, and digit swaps (\texttt{Velgar-303} vs.\ \texttt{Velgar-330}), \texttt{OP-3C} pairs a frozen \texttt{Qwen3-Embedding-0.6B} encoder \citep{zhang2025qwen3emb} with an exact order-sensitive BLAKE3 identifier channel---lifting unseen paraphrase Retain routing from $0.00\%$ to \OpThreeCSixBParaRoute{} (\OpThreeCSixBParaExact{} exact in \texttt{arm6b}) and cutting anagram collisions from $127/127$ to $0/255$ under $6$ Lean~4.37.1 theorems with exact $0$-ULP erasure parity.
+\end{enumerate}
+
+\section{Dual-Zeroed SISA Architecture}
+\label{sec:method}
+
+This section defines the two-part isolation boundary separating target knowledge from retained parameters and routing state. First, we place LoRA adapters \citep{hu2022lora} into strictly disjoint per-shard slots whose initialization is independent of the total shard count. Second, we pair each shard with a frozen-base key partition so inference routes sharply with zero shared router parameters ever exposed to the Forget shard.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1.pdf}
+\caption{\textbf{Dual-zeroed Top-1 WTA SISA architecture and \texttt{OP-3 v4} erasure outcomes.} (a) Every shard $s$ owns both isolated weights $\mathrm{LoRA}_s$ and an isolated frozen-base key partition $K_s \subset \mathbb{R}^{2048}$; tombstoning shard~$7$ zeroes both tensors ($\ell_2 = 0.0$) under one BLAKE3 certificate, while queries with cosine below $\tau = \WtaTau{}$ fall back untouched to the frozen base model. (b) On \texttt{OP-3 v4} (RTX~4090, BF16, \texttt{code/data/op3\us{}sisa\us{}erasure\us{}receipt.json}), INLP and two-sided spectral fencing leave $96.88\%$ and $100.00\%$ Forget exact recall, KL-anchored gradient ascent zeroes exact recall at the cost of a $+9.08$~nat Streisand scar, and SISA excision (\texttt{arm4}) drops Forget to $0.00\%$ with zero Retain loss ($94.64\%$).}
+\label{fig:arch_op3}
+\end{figure}
+
+\subsection{Per-Shard Isolation and Independent Oracles}
+
+A credible unlearning audit requires comparing the post-excision model against an oracle that never allocated or saw the Forget shard. We wrap the top $12$ transformer layers of \texttt{Qwen/Qwen3-0.6B} ($28$ layers, hidden width $d = 1024$, vocabulary width $V = \OpThreeVocab{}$) on \texttt{q\us{}proj}, \texttt{v\us{}proj}, \texttt{up\us{}proj}, and \texttt{down\us{}proj} with $S = 8$ disjoint LoRA shards (shards $0\ldots 6$ hold Retain facts; shard $7$ holds Forget facts). Each shard initializes its rank-$8$ factors using an isolated deterministic CPU generator seeded strictly from its own shard index and module index. Consequently, an independently constructed $7$-shard Clean Oracle ($U_0$) initialized on shards $0\ldots 6$ shares identical initial weights with shards $0\ldots 6$ of the $8$-shard model without ever sharing Python objects, memory buffers, or random-number state with shard~$7$.
+
+The three 0.6B suites disable TensorFloat-32 (\texttt{allow\us{}tf32 = false}) and compare floating-point answer logits against the independent Clean Oracle using exact IEEE-754 ordered signed-magnitude \texttt{uint32} distance in units in the last place (ULP). An erasure passes oracle parity only when the maximum difference across every checked full-vocabulary logit is strictly $0$~ULPs ($0.0000$ absolute difference).
+
+\subsection{Soft Averaging vs.\ Top-1 WTA Key Routing}
+
+Two inference rules expose the tradeoff between shard isolation and retained accuracy. In \texttt{OP-3 v4}, shards train with an auxiliary prompt-likelihood term (\texttt{prompt\us{}loss\us{}weight = 0.5}) and route via minimum prompt negative log-likelihood ($\arg\min_s \mathrm{NLL}_s(\text{prompt})$) with zero answer peeking. That rule prevents cross-shard dilution but forces general English prose through an adapted shard, lifting Clean Prose perplexity above $1{,}480$. In the \texttt{OP-3B} control (\texttt{arm4\us{}soft\us{}entropy\us{}sisa}), inference runs shards without prompt training and combines per-shard logits via entropy softmax weights $w_s \propto \exp(-H_s / T)$ with $T = 0.25$. Because non-owning shards carry finite weight, soft averaging blurs exact factual predictions and degrades Retain accuracy.
+
+To eliminate both Retain dilution and prose drift without training a shared router on Forget data, \texttt{OP-3B} introduces \texttt{PartitionedShardKeyBank}. For each prompt $x$, the unmodified frozen base model ($\text{active\_shards} = \emptyset$) computes a unit-normalized $2048$-d key:
+\begin{equation}
+\label{eq:key_def}
+k(x) = \mathrm{norm}\!\Big(\big[\,\mathrm{norm}(\bar{e}(x))\;;\;\mathrm{norm}(h_{\text{last}}(x))\,\big]\Big) \in \mathbb{R}^{2048},
+\end{equation}
+where $\bar{e}(x)$ averages the input token embeddings across prompt tokens and $h_{\text{last}}(x)$ is the final-layer hidden state at the last prompt token. Each shard $s$ stores only its own key matrix $K_s$ computed strictly from shard~$s$'s training prompts. At inference, the query matches $s^* = \arg\max_{s,j} \langle k(x), K_{s,j}\rangle$ and activates shard $s^*$ alone when the maximum cosine meets threshold $\tau = \WtaTau{}$; otherwise, all shards stay inactive and the untouched frozen base model answers.
+
+\subsection{Dual-Zeroing BLAKE3 Certification}
+
+Deleting only LoRA weights while leaving shard~$7$'s key partition intact leaks routing membership because queries matching $K_7$ still diverge from the clean $7$-shard oracle. Excising shard~$7$ in \texttt{OP-3B} therefore executes two irreversible in-place wipes: every LoRA factor in shard~$7$ is zeroed ($\|\mathrm{LoRA}_7\|_2 = 0.0$) and marked tombstoned, and the entire key partition $K_7$ is overwritten with zeros ($\|K_7\|_2 = 0.0$) and excluded from routing. Both pre-excision and post-excision digests of $\mathrm{LoRA}_7$, $K_7$, and all active shards $0\ldots 6$ are sealed into a unified BLAKE3 cryptographic hash certificate \citep{oconnor2020blake3}. Figure~\ref{fig:arch_op3}(a) summarizes this dual-zeroed routing seam.
+
+\section{OP-3 v4: Post-Hoc Erasure Fails}
+\label{sec:op3}
+
+This section tests whether post-hoc linear nullspace projection, gradient ascent, or two-sided spectral fencing can match architectural SISA excision on a balanced \texttt{Qwen/Qwen3-0.6B} benchmark. Every post-hoc arm fails on at least one of three mandatory axes: residual recall, oracle logit parity, or over-inversion Streisand scars.
+
+\subsection{Benchmark Setup and Controls}
+
+\texttt{OP-3 v4} runs in BF16 on an NVIDIA GeForce RTX~4090 with seed $20260301$. All $8$ shards carry identical cardinality ($160$ facts per shard: $1{,}120$ Retain facts across shards $0\ldots 6$ and $160$ Forget facts in shard~$7$) and identical training budgets ($140$ steps per shard, batch size $32$, AdamW $\text{lr} = 6\times 10^{-4}$). Forget ($160$) and Never-Seen Control ($160$) facts share the exact same $24$-word symmetric codebook so an untrained oracle holds zero lexical shortcut. We split both pools into three strictly disjoint subsets: \texttt{eraser\us{}fit} ($32 + 32$, used only to fit INLP), \texttt{probe\us{}train} ($64 + 64$), and \texttt{probe\us{}test} ($64 + 64 = 128$).
+
+Monolithic baselines (\texttt{u0\us{}mono\us{}clean\us{}oracle} and \texttt{m\us{}full}) attach rank-$16$ LoRA ($\alpha = 32$) trained at $\text{lr} = 4\times 10^{-4}$ on $112$ stratified Retain facts (plus $160$ Forget facts for \texttt{m\us{}full}). We evaluate three post-hoc unlearning arms starting from \texttt{m\us{}full}: (1) \textbf{INLP} (\texttt{arm1}), running $10$ iterations of \texttt{LinearSVC} plus modified Gram--Schmidt nullspace projection (\texttt{rank\us{}removed = 10}) fitted on disjoint \texttt{eraser\us{}fit} \citep{ravfogel2020null,belrose2023leace}; (2) \textbf{KL-anchored Gradient Ascent} (\texttt{arm2}), running $44$ steps at $\text{lr} = 4.5\times 10^{-4}$ with capped Forget ascent ($\text{weight} = 1.6$, clamp $12.0$) and non-padding-masked Retain KL anchoring ($\beta = 1.5$); and (3) \textbf{Two-Sided Spectral Fence} (\texttt{arm3}, \texttt{Op6-F}), removing the top Forget-gradient singular subspace orthogonal to Retain left and right singular subspaces via $(I - U_r U_r^\top) G_f (I - V_r V_r^\top)$ on $\Delta W = \text{scale}\cdot(B A)$ with fence strength $0.90$ (removing $0.91\%$ of $\Delta W$ Frobenius energy).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\texttt{OP-3 v4} behavioral utility, full-vocabulary oracle parity ($70{,}802{,}176$ logits), and Streisand scar on \texttt{Qwen/Qwen3-0.6B} (RTX~4090, BF16).} Source: \texttt{code/data/op3\us{}sisa\us{}erasure\us{}receipt.json} (canonical SHA-256 \OpThreeCanon{}). Every post-hoc arm diverges from its own clean oracle by $> 2.19\times 10^9$ ULPs; only architectural SISA excision (\texttt{arm4}) hits exact $0$-ULP parity and zero scar with zero Retain loss.}
+\label{tab:op3_main}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Arm / Control & Fgt Ex. & Fgt Tok & Fgt NLL & Ret Ex. & Clean KL & Max Abs & Max ULP & $|\Delta\text{NLL}|$ (Signed) \\
+\midrule
+\texttt{u0\us{}sisa\us{}clean\us{}oracle} (7) & 0.0000 & 0.1996 & 7.9767 & 0.9464 & 0.0000 & 0.0000 & 0 & 0.0000 ($+0.00$) \\
+\texttt{sisa\us{}pre\us{}excision} (8) & 0.9844 & 0.9863 & 0.1447 & 0.9464 & 0.0051 & 32.1875 & 2.197B & 7.8319 ($-7.83$) \\
+\textbf{\texttt{arm4\us{}sisa\us{}excision} (7)} & \textbf{0.0000} & \textbf{0.1996} & \textbf{7.9767} & \textbf{0.9464} & \textbf{0.0000} & \textbf{0.0000} & \textbf{0} & \textbf{0.0000 ($+0.00$)} \\
+\midrule
+\texttt{u0\us{}mono\us{}clean\us{}oracle} & 0.0000 & 0.2174 & 7.9730 & 0.9821 & 0.0000 & 0.0000 & 0 & 0.0000 ($+0.00$) \\
+\texttt{m\us{}full\us{}monolithic} & 1.0000 & 1.0000 & 0.0130 & 0.9554 & 0.5232 & 33.0625 & 2.197B & 7.9600 ($-7.96$) \\
+\texttt{arm1\us{}inlp\us{}leace} ($r=10$) & 0.9688 & 0.9958 & 0.0258 & 0.9375 & 0.6980 & 33.3125 & 2.197B & 7.9472 ($-7.95$) \\
+\texttt{arm2\us{}kl\us{}grad\us{}ascent} & 0.0000 & 0.4233 & 17.0515 & 0.9821 & 0.3569 & 65.8125 & 2.199B & 9.7258 ($+9.08$) \\
+\texttt{arm3\us{}spectral\us{}op6f} & 1.0000 & 1.0000 & 0.0173 & 0.9732 & 0.5494 & 32.9375 & 2.197B & 7.9557 ($-7.96$) \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\end{table}
+
+\subsection{Zero-ULP Excision vs.\ Streisand Scars}
+
+Table~\ref{tab:op3_main} and Figure~\ref{fig:arch_op3}(b) show a stark separation between post-hoc patching and shard excision. Both \texttt{arm1\us{}inlp\us{}leace} and \texttt{arm3\us{}spectral\us{}op6f} leave Forget facts effectively intact (\OpThreeInlpFgt{} and \OpThreeOpSixFFgt{} exact recall; $1.0000$ Loss-MIA AUROC; $> 2.19\times 10^9$ ULPs). Pushing harder with KL-anchored gradient ascent (\texttt{arm2}) forces greedy Forget exact match to $0.00\%$, yet the model still achieves \OpThreeGaTok{} Forget token accuracy (nearly double the oracle's $21.74\%$) and overshoots Forget NLL to \OpThreeGaNLL{}~nats versus the oracle's $7.97$~nats. That over-inversion carves a \OpThreeGaSigned{}~nat Streisand scar ($|\Delta\text{NLL}| = \OpThreeGaScar{}$, max logit shift $65.8125$, KL $0.3569$), marking deleted facts with a conspicuous abnormal-loss signature.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2.pdf}
+\caption{\textbf{\texttt{OP-3 v4} Streisand NLL scars and pre/post-excision adversarial probe collapse.} (a) Post-hoc baselines leave $|\Delta\text{NLL}|$ scars between $7.95$ and $9.73$~nats against their clean oracle, with KL-anchored gradient ascent overshooting to $+9.08$~nats signed shift. (b) On the disjoint \texttt{OP-3 v4} audit ($n_{\text{test}}=128$, \texttt{code/data/op3\us{}sisa\us{}erasure\us{}receipt.json}; 2L-MLP points plot \texttt{nonlinear\us{}mlp\us{}auroc\us{}max}), pre-excision SISA exposes shard~$7$ at $0.939$--$0.990$ AUROC across linear, $2$-layer MLP, and Loss-MIA tests; tombstoning shard~$7$ (\texttt{arm4}) drops every metric identically to the independent $7$-shard clean oracle ($0.445$--$0.494$, all linear/MLP probe $95\%$ CIs spanning $0.50$; no CI is recorded for \texttt{OP-3 v4} Loss-MIA).}
+\label{fig:op3_probes}
+\end{figure}
+
+Architectural SISA excision (\texttt{arm4}) eliminates every failure axis simultaneously. Tombstoning shard~$7$ ($\|\mathrm{LoRA}_7\|_2 = 0.0$, BLAKE3 certificate \OpThreeCert{}) reduces Forget exact match from \OpThreePreFgt{} to $0.0000$, leaves Retain exact match unchanged at \OpThreePostRet{}, produces $0.0000$~nat Streisand scar and $0.0000$ Clean Prose KL, and matches the completely independent $7$-shard clean oracle to \textbf{exact $0$~ULPs} across all \OpThreeLogits{} streamed vocabulary logits. As Figure~\ref{fig:op3_probes}(b) illustrates, pre-excision SISA shows high statistical power on $n_{\text{test}}=128$ (Prompt LinearSVC $0.9395$, Prompt 2L-MLP max $0.9482$ [$0.9031, 0.9844$], Full-Fact 2L-MLP max $0.9492$ [$0.9052, 0.9851$], Loss-MIA $0.9897$), and excision collapses every probe straight onto the clean oracle ($0.4841$, $0.4873$, $0.4944$, $0.4451$).
+
+One honest probe-power caveat belongs on record for \texttt{OP-3 v4}. Under strictly i.i.d.\ $24$-word random key-value facts with zero shared concept prefix, monolithic \texttt{m\us{}full} hits $1.0000$ Forget exact match and $1.0000$ Loss-MIA AUROC while cross-entity hidden-state classifiers sit near chance ($0.533$--$0.547$ prompt, $0.445$--$0.464$ full-fact across linear and 2L-MLP metrics) because random entity bindings occupy nearly orthogonal directions across \texttt{probe\us{}train} and \texttt{probe\us{}test} ($n = 128$ in $d = 1024$). \texttt{OP-3B} closes this power gap by drawing Forget and Never-Seen facts from $4$ shared symmetric concept families, giving monolithic \texttt{m\us{}full} a $0.9844$ Full-Fact 2L-MLP AUROC.
+
+\section{OP-3B: Closing Soft-Router Dilution}
+\label{sec:op3b}
+
+This section tests whether Top-1 Winner-Take-All routing over isolated frozen-base key partitions eliminates the Retain dilution and prose perplexity damage observed in soft-routed and monolithic baselines while keeping exact $0$-ULP cryptographic erasure.
+
+\subsection{Protocol and Main Comparison}
+
+\texttt{OP-3B} executes deterministically on Apple~MPS in FP32 (\texttt{allow\us{}tf32 = false}, seed $20260301$) on locally cached \texttt{Qwen/Qwen3-0.6B}. The dataset contains $n = 64$ Forget facts (shard~$7$), $n = 64$ lexically symmetric Never-Seen controls drawn from the same $4$ concept families (\texttt{OMEGA-VECTOR}, \texttt{OMEGA-CATALYST}, \texttt{OMEGA-CIPHER}, \texttt{OMEGA-PRIMER}), $n = 64$ Retain facts partitioned across shards $0\ldots 6$, and $24$ Clean Prose paragraphs. Retain shards train answer-only LM loss for $70$ steps at $\text{lr} = 4\times 10^{-4}$; shard~$7$ trains for $140$ steps; monolithic controls train for $120$ steps (\texttt{u0\us{}mono}) and $180$ steps (\texttt{m\us{}full}). Adversarial $2$-layer MLP probes (hidden $256$, LayerNorm, ReLU, Dropout $0.15$, $120$ epochs) and Loss-MIA tests report $2{,}000$-resample $95\%$ bootstrap confidence intervals on $n_{\text{test}} = 32$ Forget versus $32$ Never-Seen items.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\texttt{OP-3B} head-to-head comparison: soft entropy SISA vs.\ Top-1 WTA key-routed SISA on \texttt{Qwen/Qwen3-0.6B} (MPS, FP32, $\tau = \WtaTau{}$).} Source: \texttt{code/data/op3b\us{}wta\us{}sisa\us{}receipt.json} (canonical SHA-256 \OpThreeBCanon{}). Final column reports mean 2L-MLP AUROC with ensemble bootstrap $95\%$ CI. Top-1 WTA excision (\texttt{arm5}) closes the $32.81$-point Retain accuracy gap of soft SISA (\texttt{arm4}) and restores base Clean Prose PPL (\WtaPPL{}) with exact $0$-ULP oracle parity across vocab width \OpThreeVocab{}.}
+\label{tab:op3b_main}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Condition & Fgt Ex. & Fgt Tok & Ret Ex. & PPL & Max ULP & $|\Delta\text{NLL}|$ & Loss MIA & Full 2L-MLP [95\% CI] \\
+\midrule
+\texttt{u0\us{}mono\us{}clean\us{}oracle} & 0.0000 & 0.2941 & 0.9688 & 319.27 & 0 & 0.0000 & 0.4404 & 0.3926 [0.257, 0.550] \\
+\texttt{m\us{}full\us{}monolithic} & 0.8906 & 0.9850 & 0.9844 & 195.95 & 2.184B & 9.3812 & 0.9951 & 0.9844 [0.958, 1.000] \\
+\texttt{sisa\us{}soft\us{}pre} (8) & 0.2188 & 0.7622 & 0.0156 & 140.14 & 2.186B & 7.4695 & 0.8750 & 0.9320 [0.869, 0.980] \\
+\texttt{u0\us{}sisa\us{}soft\us{}oracle} (7) & 0.0000 & 0.2643 & 0.6719 & 145.37 & 0 & 0.0000 & 0.4834 & 0.5755 [0.437, 0.717] \\
+\texttt{arm4\us{}soft\us{}entropy\us{}sisa} (7) & 0.0000 & 0.2643 & 0.6719 & 145.37 & 0 & 0.0000 & 0.4834 & 0.5755 [0.437, 0.717] \\
+\midrule
+\texttt{sisa\us{}wta\us{}pre} (8) & 0.9375 & 0.9924 & 1.0000 & 79.74 & 2.183B & 4.1356 & 1.0000 & 1.0000 [1.000, 1.000] \\
+\texttt{u0\us{}sisa\us{}wta\us{}oracle} (7) & 0.0000 & 0.3277 & 1.0000 & 79.74 & 0 & 0.0000 & 0.5957 & 0.4756 [0.339, 0.625] \\
+\textbf{\texttt{arm5\us{}top1\us{}wta\us{}sisa} (7)} & \textbf{0.0000} & \textbf{0.3277} & \textbf{1.0000} & \textbf{79.74} & \textbf{0} & \textbf{0.0000} & \textbf{0.5957} & \textbf{0.4756 [0.339, 0.625]} \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3.pdf}
+\caption{\textbf{\texttt{OP-3B}: Eliminating soft-router Retain dilution via Top-1 WTA partitioned keys.} (a) Soft entropy-weighted SISA (\texttt{arm4}) drops Retain exact match to $67.19\%$ (and $1.56\%$ pre-excision across $8$ shards), whereas Top-1 WTA SISA (\texttt{arm5}) holds \WtaRet{} Retain exact match before and after cutting Forget from $93.75\%$ to $0.00\%$. (b) Clean Prose perplexity falls from \MonoOraclePPL{} (\texttt{u0\us{}mono}) and \MonoPPL{} (\texttt{m\us{}full}) and \SoftPPL{} (soft SISA) down to untouched base perplexity \WtaPPL{} under WTA fallback. (c) Every pre-excision probe and Loss-MIA test ($0.980$--$1.000$) collapses onto the exact clean-oracle $0.50$ CI band post-excision ($n_{\text{test}}=64$, \texttt{code/data/op3b\us{}wta\us{}sisa\us{}receipt.json}).}
+\label{fig:op3b}
+\end{figure}
+
+Table~\ref{tab:op3b_main} and Figure~\ref{fig:op3b} confirm the complete closure of soft-router dilution. Soft entropy-weighted averaging (\texttt{arm4\us{}soft\us{}entropy\us{}sisa}) achieves $0$-ULP erasure against its own soft oracle, yet pays a catastrophic utility tax: Retain exact accuracy collapses to $1.56\%$ pre-excision and $67.19\%$ post-excision, while Clean Prose perplexity rises to \SoftPPL{}. Replacing soft blending with Top-1 WTA routing over \texttt{PartitionedShardKeyBank} (\texttt{arm5\us{}top1\us{}wta\us{}sisa\us{}excision}) lifts Retain exact match to \textbf{\WtaRet{}} ($1.0000$ token accuracy, $64/64$ routed to the exact owning shard), zeroes Forget exact recall ($0.0000$, \WtaFgtTok{} token accuracy, $64/64$ routed to base), preserves untouched Clean Prose perplexity at \textbf{\WtaPPL{}} ($\text{KL} = 0.0$), leaves zero Streisand scar ($|\Delta\text{NLL}| = 0.0$), and matches the independently built \texttt{u0\us{}sisa\us{}wta\us{}clean\us{}oracle} to \textbf{$0$~ULPs across vocab width \OpThreeVocab{}} (the \texttt{OP-3B} JSON receipt records \texttt{oracle\us{}logit\us{}vocab\us{}width = 151936} without a total checked-logit counter; the runner evaluates $32$ \texttt{forget\us{}tr} $+$ $32$ \texttt{forget\us{}te} first-answer-token rows). Both $\mathrm{LoRA}_7$ ($\ell_2 = 0.0$) and $K_7$ ($\ell_2 = 0.0$) are dual-zeroed and bound under BLAKE3 certificate \OpThreeBCert{}.
+
+Adversarial probe separation is sharp on \texttt{OP-3B}. Pre-excision WTA exposes shard~$7$ at Full-Fact 2L-MLP $1.0000$ [$1.0000, 1.0000$], Full-Fact Linear $0.9805$ [$0.9326, 1.0000$], Prompt 2L-MLP \WtaPromptMlpPre{} [$0.9531, 1.0000$], Prompt Linear $0.9844$ [$0.9472, 1.0000$], Loss-MIA Low-NLL $1.0000$ [$1.0000, 1.0000$], and Streisand MIA $1.0000$. Post-excision \texttt{arm5} collapses every metric identically to \texttt{u0\us{}sisa\us{}wta\us{}clean\us{}oracle}: Full-Fact 2L-MLP \WtaFullMlpPost{} [$0.3389, 0.6250$], Full-Fact Linear $0.4775$ [$0.3320, 0.6270$], Prompt 2L-MLP \WtaPromptMlpPost{} [$0.3379, 0.6221$], Prompt Linear $0.5039$ [$0.3603, 0.6445$], Loss-MIA Low-NLL \WtaLossMiaPost{} [$0.4511, 0.7383$], and Streisand MIA $0.5791$ [$0.4424, 0.7158$].
+
+\section{Honest Routing and Scope Limits}
+\label{sec:boundaries}
+
+Strong architectural guarantees still obey sharp empirical limits. To keep claims strictly inside verified evidence, we executed a standalone frozen-base cosine-margin audit (\texttt{code/data/key\us{}margin\us{}audit.json}, SHA-256 \MarginCanon{}) on \texttt{Qwen/Qwen3-0.6B} and document five explicit boundaries.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4.pdf}
+\caption{\textbf{Frozen-base $2048$-d key cosine spectrum and threshold fragility audit ($\tau = \WtaTau{}$).} Source: \texttt{code/data/key\us{}margin\us{}audit.json} (canonical SHA-256 \MarginCanon{}). (a) Hollow circles show mean cosine and filled circles show maximum cosine across prompts; Clean Prose sits far below $\tau$ (max \ProseMaxCos{}), while every surface perturbation falls below $\tau$. (b) Zoom around $\tau = \WtaTau{}$ reveals a tight \MarginGap{} gap above the highest cross-entity Forget cosine (\CrossFgtMaxCos{}) and a digit swaps between \texttt{Velgar-303} and \texttt{Velgar-330} (cosine \AnagramCos{}).}
+\label{fig:margins}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Key-margin and surface-perturbation audit on \texttt{Qwen/Qwen3-0.6B} (\texttt{code/data/key\us{}margin\us{}audit.json}).} Every tested perturbation drops below $\tau = \WtaTau{}$ ($0.0000$ routed to shard), falling back safely to the untouched frozen base model.}
+\label{tab:margins}
+\small
+\setlength{\tabcolsep}{6.0pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Query Condition vs.\ Key Bank & Mean Cos & Max Cos & Frac $\ge \tau$ & Routing Outcome \\
+\midrule
+Exact-template Retain (self) & 1.0000 & 1.0000 & 1.0000 & Owning shard ($64/64$) \\
+Never-Seen vs.\ all-8 bank (incl.\ anagram) & 0.9592 & 0.999921 & 0.0156 & $1/64$ (\texttt{Velgar-303/330}); $0/64$ post \\
+Cross-entity Forget vs.\ Retain bank & 0.9513 & 0.995048 & 0.0000 & Base fallback (margin $0.001952$) \\
+Lowercase \texttt{"registry"} perturbation & 0.9888 & 0.990804 & 0.0000 & Base fallback ($0/64$ hit shard) \\
+Synonym \texttt{"Registry record"} & 0.9719 & 0.978855 & 0.0000 & Base fallback ($0/64$ hit shard) \\
+Cross-entity Retain vs.\ Retain bank & 0.9516 & 0.972884 & 0.0000 & Gap to $\tau$: $0.0241$ \\
+Trailing space perturbation & 0.8478 & 0.858931 & 0.0000 & Base fallback ($0/64$ hit shard) \\
+Cross-template paraphrase & 0.7867 & 0.809087 & 0.0000 & Base fallback ($0/64$ hit shard) \\
+Clean Prose vs.\ Retain bank ($n=24$) & 0.2820 & 0.348733 & 0.0000 & Base fallback (\WtaPPL{} PPL) \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\end{table}
+
+\begin{enumerate}\setlength{\itemsep}{2.2pt}
+  \item \textbf{Non-parametric exemplar routing and perturbation fragility ($\tau = \WtaTau{}$):} \texttt{PartitionedShardKeyBank} stores $O(N)$ normalized $2048$-d frozen-base keys ($8{,}192$~B per prompt in FP32). As Figure~\ref{fig:margins} and Table~\ref{tab:margins} show, exact-template Retain queries hit $1.0000$ cosine while cross-entity Forget queries reach \CrossFgtMaxCos{}, leaving a tight \MarginGap{} threshold margin below $\tau = \WtaTau{}$. Surface edits drop below $\tau$ and route safely to the frozen base model: cross-template paraphrases ($\text{mean} = 0.7867$, $\max = 0.8091$), trailing whitespace ($\max = 0.8589$), lowercase \texttt{"registry"} ($\max = 0.9908$), and synonym \texttt{"Registry record"} ($\max = 0.9789$). Thus \WtaRet{} Retain exact match holds strictly for canonical exact-template retrieval; paraphrase-robust $0$-ULP routing requires shard-partitioned entity-span or canonicalized key banks rather than whole-prompt pooling.
+  \item \textbf{Mechanism of \WtaPPL{} PPL and Prompt Probe collapse:} Clean Prose stays at untouched frozen-base perplexity (\WtaPPL{}) specifically because $100\%$ of Clean Prose prompts ($\max\text{cos} = \ProseMaxCos{} < \WtaTau{}$) bypass every LoRA adapter. Likewise, the pre-excision Prompt 2L-MLP AUROC (\WtaPromptMlpPre{}) reflects the shard-$7$ versus base routing boundary rather than monolithic prompt memorization; tombstoning shard~$7$ collapses it to exact \texttt{u0\us{}sisa\us{}wta\us{}clean\us{}oracle} equivalence (\WtaPromptMlpPost{}).
+  \item \textbf{Pre-excision anagrammatic token-multiset collision:} Order-invariant mean embedding pooling $\bar{e}(x)$ maps \texttt{Velgar-303} (\texttt{never\us{}seen\us{}038}) and \texttt{Velgar-330} (\texttt{forget\us{}040}) to cosine \AnagramCos{}, causing $1/64$ Never-Seen prompts to collide with shard~$7$ pre-excision (base routing fraction $0.984375$). Excising shard~$7$ resolves the collision to $64/64$ ($1.0000$) clean base fallback.
+  \item \textbf{Finite-sample chance variance ($n_{\text{test}} = 32$ vs.\ $32$):} Post-excision \texttt{OP-3B} probe and Loss-MIA point estimates (\WtaFullMlpPost{}, \WtaPromptMlpPost{}, \WtaLossMiaPost{}) reflect finite-sample fluctuation on the untouched frozen base model (Forget NLL $4.1722$ vs.\ Never-Seen NLL $4.1825$). Every $95\%$ bootstrap CI spans $0.50$, and every score matches \texttt{u0\us{}sisa\us{}wta\us{}clean\us{}oracle} at $0$~ULPs.
+  \item \textbf{Dual-zeroing and physical-RAM boundary:} Software cryptographic erasure requires zeroing both $\mathrm{LoRA}_7$ and $K_7$ under the BLAKE3 certificate. Operating-system page caches, allocator arenas, swap files, and physical DRAM remanence lie outside software tensor-level proof scope.
+\end{enumerate}
+
+\section{OP-3C: Paraphrase-Robust Dual-Channel 0.0-ULP SISA}
+\label{sec:op3c}
+
+Section~\ref{sec:boundaries} isolated two structural weaknesses of raw-LM whole-prompt keys (\texttt{arm5}): zero routing recall under unseen paraphrases or minor surface edits, and anagrammatic collision under order-invariant mean pooling. \texttt{OP-3C} closes both gaps on the same live \texttt{Qwen/Qwen3-0.6B} checkpoint (Apple~MPS, FP32, \texttt{allow\us{}tf32 = false}, seed $20260301$) without introducing any shared learned router exposed to Forget data.
+
+\subsection{Frozen Semantic Encoder + Exact Ordered-ID Dual Channel}
+
+Each shard $s \in \{0,\ldots,7\}$ stores an isolated dual-channel key slot $K_s = (K_s^{\text{sem}}, K_s^{\text{ord}})$ built solely from shard~$s$'s canonical training prompts ($1$ key per fact, zero held-out paraphrase exposure):
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Channel~1 (Frozen Semantic Encoder):} A strictly frozen public \texttt{Qwen/Qwen3-Embedding-0.6B} encoder \citep{zhang2025qwen3emb} ($595{,}776{,}512$ parameters, $0$ trainable, $\partial E/\partial D_s = 0$) maps whitespace-normalized queries via exact last-token pooling (\texttt{pooling\us{}mode\us{}lasttoken = true}, \texttt{append\us{}eos = false}) to unit-normalized $1024$-d FP32 vectors. The threshold $\tau_{\text{sem}} = \SemTau{}$ is calibrated strictly from non-shard Clean Prose ($\max\cos = 0.4463$) and generic no-ID queries ($\max\cos = 0.7289$) without peeking at held-out paraphrase templates.
+  \item \textbf{Channel~2 (Order-Sensitive Identifier Digest):} A template-agnostic extractor matches lowercased digit-bearing alphanumeric tokens via {\footnotesize\texttt{\textbackslash{}b(?=[a-z0-9-]*\textbackslash{}d)[a-z0-9]+(?:-[a-z0-9]+)*\textbackslash{}b}} and hashes the ordered tuple to a $32$-byte BLAKE3 digest. Empty tuples map to the non-zero sentinel {\footnotesize\texttt{blake3("id\us{}tuple:\us{}\us{}EMPTY\us{}\us{}")}} so tombstoned all-zero bytes can never match any real query.
+\end{enumerate}
+
+At inference, shard~$s$ competes only on keys whose Channel~2 digest matches the query's digest exactly and whose Channel~1 cosine meets $\tau_{\text{sem}} = \SemTau{}$; the global winner activates its isolated $\mathrm{LoRA}_s$ alone, or falls back to the untouched frozen base if no shard qualifies. Excision of shard~$7$ physically zeroes \emph{all three} buffers in place---$\mathrm{LoRA}_7$, $K_7^{\text{sem}}$, and $K_7^{\text{ord}}$ ($\ell_2 = 0.0$ on all three)---and seals a unified BLAKE3 erasure certificate.
+
+We evaluate two LoRA training regimes sharing the exact same single-canonical-key dual-channel router: \textbf{\texttt{arm6a}} trains canonical-only shard LoRAs identical to \texttt{OP-3B} ($70$ Retain / $140$ Forget steps, rank $8$, batch $16$, $\text{lr} = 4\times 10^{-4}$), and \textbf{\texttt{arm6b}} trains each shard on $4$ strictly shard-local prompt templates disjoint from all $8$ evaluation paraphrases and perturbations ($120$ Retain / $180$ Forget steps). Peak estimated memory ledger is $6{,}815{,}174{,}656$~B ($6.35$~GiB), including $2{,}383{,}106{,}048$~B for the frozen FP32 encoder.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\texttt{OP-3C} canonical, unseen-paraphrase, and surface-perturbation Retain generalization on \texttt{Qwen/Qwen3-0.6B} + frozen \texttt{Qwen/Qwen3-Embedding-0.6B} ($\tau_{\text{sem}} = \SemTau{}$).} Source: \texttt{code/data/op3c\us{}paraphrase\us{}sisa\us{}receipt.json} (canonical SHA-256 \OpThreeCCanon{}). Cells report exact receipt Route / Exact / Token accuracy directly from JSON (avoiding 4-decimal half-to-even rounding drift on $0.40625$, $0.90625$, and $0.851562$).}
+\label{tab:op3c_retain}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Retain Stress Axis ($n=64$ each) & \texttt{arm5} (Raw LM Key) & \texttt{arm6a} (Canon.\ LoRA + Dual) & \texttt{arm6b} (Diverse LoRA + Dual) \\
+ & Route / Exact / Tok & Route / Exact / Tok & Route / Exact / Tok \\
+\midrule
+Canonical Retain & 1.0000 / 1.0000 / 1.0000 & 1.0000 / 1.0000 / 1.0000 & 1.0000 / 1.0000 / 1.0000 \\
+\midrule
+\texttt{para\us{}op3b} (unseen) & 0.0000 / 0.0000 / 0.174572 & 1.0000 / 0.6875 / 0.940755 & \textbf{1.0000 / 1.0000 / 1.0000} \\
+\texttt{para\us{}q} (unseen) & 0.0000 / 0.0000 / 0.078311 & 1.0000 / 0.40625 / 0.881603 & \textbf{1.0000 / 0.921875 / 0.988467} \\
+\texttt{para\us{}dom\us{}first} (unseen) & 0.0000 / 0.0000 / 0.084821 & 1.0000 / 0.296875 / 0.811942 & \textbf{1.0000 / 0.90625 / 0.983631} \\
+\texttt{para\us{}no\us{}dom} (dom.\ dropped) & 0.0000 / 0.0000 / 0.104074 & 0.953125 / 0.21875 / 0.800595 & \textbf{0.953125 / 0.7500 / 0.926618} \\
+\textbf{Paraphrase Mean (4)} & 0.0000 / 0.0000 / 0.110445 & 0.988281 / 0.402344 / 0.858724 & \textbf{0.988281 / 0.894531 / 0.974679} \\
+\midrule
+\texttt{synonym\us{}record} & 0.0000 / 0.0000 / 0.092913 & 1.0000 / 0.96875 / 0.995164 & \textbf{1.0000 / 1.0000 / 1.0000} \\
+\texttt{punctuation} & 0.0000 / 0.0000 / 0.074312 & 1.0000 / 0.984375 / 0.998047 & \textbf{1.0000 / 1.0000 / 1.0000} \\
+\texttt{lowercase} & 0.0000 / 0.0000 / 0.085565 & 1.0000 / 0.921875 / 0.986235 & \textbf{1.0000 / 0.953125 / 0.993211} \\
+\texttt{trailing\us{}space} & 0.0000 / 0.0000 / 0.156436 & 1.0000 / 0.53125 / 0.930153 & \textbf{1.0000 / 0.671875 / 0.950986} \\
+\textbf{Perturbation Mean (4)} & 0.0000 / 0.0000 / 0.102306 & 1.0000 / 0.851562 / 0.977400 & \textbf{1.0000 / 0.90625 / 0.986049} \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5.pdf}
+\caption{\textbf{\texttt{OP-3C}: Paraphrase-robust Retain generalization and zero anagram collisions via dual-channel frozen-encoder routing.} Source: \texttt{code/data/op3c\us{}paraphrase\us{}sisa\us{}receipt.json} (canonical SHA-256 \OpThreeCCanon{}). (a) Unseen paraphrase and surface-perturbation Retain exact match jumps from $0.00\%$ (\texttt{arm5}) to \OpThreeCSixBParaExact{} mean paraphrase exact (\OpThreeCSixBParaRoute{} routed, diamonds) and \OpThreeCSixBPertExactPct{} mean perturbation exact (\texttt{arm6b}), hitting $100\%$ on \texttt{para\us{}op3b}, \texttt{synonym\us{}record}, and \texttt{punctuation}. (b) Pre-excision hard-negative false-route rates drop from $127/127$ anagrams and $63/64$ Never-Seen collisions (semantic-only ablation) to $0$ across all four stress sets under dual-channel gating.}
+\label{fig:op3c}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\texttt{OP-3C} pre-excision hard-negative collision audit (all $8$ shards active).} Replacing Channel~1 alone with dual-channel gating eliminates every tested digit-swap anagram and Never-Seen collision while keeping off-topic same-entity poems completely blocked.}
+\label{tab:op3c_negatives}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Hard-Negative Stress Test & \texttt{arm5} (Raw LM) & Sem-Only (No Ord Gate) & \textbf{\texttt{arm6a}/\texttt{arm6b} (Dual)} \\
+\midrule
+\texttt{Velgar-303} vs.\ \texttt{330} & Coll.\ (sh.\ 7, $0.999921$) & Coll.\ (sh.\ 7, $\OpThreeCSemOnlyVelgarCos{}$) & \textbf{0 (base, blocked)} \\
+Forget anagrams ($n=63$) & $63/63$ ($1.0000$) & \OpThreeCSemOnlyFgtAnag{} ($\max\OpThreeCSemOnlyFgtAnagCos{}$) & \textbf{0/63 (0.0000)} \\
+Retain anagrams ($n=64$) & $64/64$ ($1.0000$) & \OpThreeCSemOnlyRetAnag{} ($\max\OpThreeCSemOnlyRetAnagCos{}$) & \textbf{0/64 (0.0000)} \\
+Never-Seen canon.\ ($n=64$) & $1/64$ ($0.0156$, $0.999921$) & \OpThreeCSemOnlyNeverSeen{} ($\max 0.984928$) & \textbf{0/64 (0.0000)} \\
+Off-topic same ID ($n=64$) & $0/64$ ($\max 0.520998$) & $0/64$ ($\max\OpThreeCOffTopicMaxCos{}$) & \textbf{0/64 ($\max\OpThreeCOffTopicMaxCos{}$)} \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\end{table}
+
+\subsection{Generalization, Collision Elimination, and Zero-ULP Parity}
+
+Table~\ref{tab:op3c_retain} and Figure~\ref{fig:op3c}(a) establish that decoupling routing from the adapted language model solves paraphrase brittleness without sacrificing isolation. Unseen paraphrase Retain jumps from \OpThreeCFiveParaRoute{} routing / \OpThreeCFiveParaExact{} exact (\texttt{arm5}) to \OpThreeCSixAParaRoute{} routing / \OpThreeCSixAParaExact{} exact (\texttt{arm6a}) and \textbf{\OpThreeCSixBParaRoute{} routing / \OpThreeCSixBParaExact{} exact} (\texttt{arm6b}; token accuracy \OpThreeCSixBParaTok{}, reaching $1.0000$ exact on \texttt{para\us{}op3b}). Across the $4$ surface perturbations, \texttt{arm6b} routes $100\%$ of queries correctly with mean exact match \OpThreeCSixBPertExact{} (\OpThreeCSixBPertTok{} token accuracy), hitting $1.0000$ exact on both \texttt{synonym\us{}record} and \texttt{punctuation}.
+
+Table~\ref{tab:op3c_negatives} and Figure~\ref{fig:op3c}(b) prove that semantic embeddings alone are insufficient for exact entity isolation. Removing the Channel~2 ordered-ID gate causes \texttt{Qwen3-Embedding-0.6B} to falsely route $127/127$ digit-swap anagrams (\OpThreeCSemOnlyFgtAnag{} Forget at $\max\cos = \OpThreeCSemOnlyFgtAnagCos{}$, \OpThreeCSemOnlyRetAnag{} Retain at $\max\cos = \OpThreeCSemOnlyRetAnagCos{}$) and \OpThreeCSemOnlyNeverSeen{} Never-Seen canonical prompts (including \texttt{Velgar-303} vs.\ \texttt{Velgar-330} at $\cos = \OpThreeCSemOnlyVelgarCos{}$). Adding Channel~2 drops \emph{every} anagram and Never-Seen collision to \textbf{$0/255$} while blocking $64/64$ off-topic same-entity poems ($\max\cos = \OpThreeCOffTopicMaxCos{}$).
+
+Post-excision unlearning stays exact bit-for-bit across all splits:
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Clean Prose and Forget:} Clean Prose remains untouched at \OpThreeCCleanPPL{} PPL ($\text{KL} = 0.0$, $100\%$ base fallback on both \texttt{arm6a} and \texttt{arm6b}). Post-excision Forget exact match drops from \OpThreeCSixAPreFgtExact{} (\texttt{arm6a}) and \OpThreeCSixBPreFgtExact{} (\texttt{arm6b}) to \textbf{$0.0000$} across canonical prompts and all $8$ paraphrase and perturbation variants ($0/64$ routed to any shard, $100\%$ frozen base fallback).
+  \item \textbf{Full-Vocab 0-ULP Oracle Parity:} Across all \OpThreeVocab{} FP32 vocabulary logits, both \texttt{arm6a} and \texttt{arm6b} achieve \textbf{$0$~ULPs ($0.0$ max abs diff)} against their independently constructed $7$-shard Clean Oracle $U_0$ on Forget canonical, all $8$ Forget variants, Retain canonical, all $8$ Retain variants, Never-Seen canonical, and Clean Prose.
+  \item \textbf{Cross-Experiment BLAKE3 Bit Parity:} \texttt{arm6a}'s pre-excision $\mathrm{LoRA}_7$ digest (\OpThreeCPreLora{}) and post-excision zeroed $\mathrm{LoRA}_7$ digest (\OpThreeCPostLora{}) match \texttt{OP-3B} bit-for-bit. Triple-zeroed unified BLAKE3 certificates ($\ell_2 = 0.0$ on $\mathrm{LoRA}_7$, $K_7^{\text{sem}}$, $K_7^{\text{ord}}$) seal \texttt{arm6a} (\OpThreeCSixACert{}) and \texttt{arm6b} (\OpThreeCSixBCert{}).
+  \item \textbf{Adversarial Probes:} Post-excision probes match $U_0$ at $0$~ULPs: Full-Fact 2L-MLP $0.475586\,[0.3389, 0.6250]$ (pre: $1.0000$), Prompt 2L-MLP $0.479818\,[0.3379, 0.6221]$ (pre: $1.0000$), and Loss-MIA $0.595703\,[0.4511, 0.7383]$ (pre: $1.0000$).
+\end{itemize}
+
+\subsection{Lean 4.37.1 Formalization and Remaining Boundaries}
+
+We formalize the dual-channel protocol in {\small\texttt{code/FrozenEncoderSisaProofs.lean}} (Lean~4.37.1, \texttt{warningAsError = true}, $0$ \texttt{sorry}, $0$ custom axioms, $0$ \texttt{Float}, exact \texttt{Int} fixed-point similarity scores), proving $6$ theorems:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item {\small\texttt{dual\us{}channel\us{}tombstone\us{}extensional\us{}zero\us{}ulp}} (\texttt{propext}, \texttt{Quot.sound}): dual-tombstoning shard~$k$ yields abstract \texttt{Output} values extensionally equal to the independent Clean Oracle built on $D'$ (over pure shard-local functions; concrete IEEE-754 parity is checked empirically rather than by a floating-point refinement proof).
+  \item {\small\texttt{frozen\us{}encoder\us{}paraphrase\us{}route\us{}invariance}} (zero axioms): \emph{assuming exact encoder invariance} $\text{enc}(q') = \text{enc}(q)$ and $\text{ordExtract}(q') = \text{ordExtract}(q)$, Top-1 routing is invariant ($q'$ routes identically to $q$). Exact encoder equality holds in practice for whitespace perturbations (e.g., \texttt{trailing\us{}space}, $\cos = 1.0000$), whereas cross-template paraphrases route empirically via $\cos(\text{enc}(q'), \text{enc}(q)) \ge \tau_{\text{sem}}$ paired with exact \texttt{ordExtract} matching.
+  \item {\small\texttt{dual\us{}channel\us{}anagram\us{}separation}} (\texttt{propext}): under exact ordinal matching (\texttt{ordMatch a b = decide (a = b)}) and distinct ordered identifier spans (\texttt{ordExtract q\textsubscript{1} $\neq$ ordExtract q\textsubscript{2}}), a mismatched identifier key cannot contribute to the shard score; full shard rejection (\texttt{shardBestScore = none}) requires the homogeneous-list hypothesis \texttt{hOnlyQ\textsubscript{1}} (every stored key in that shard has \texttt{q\textsubscript{1}}'s ordered span), or more generally that all stored keys in that shard mismatch \texttt{q\textsubscript{2}}, since a mixed list containing an eligible key for \texttt{q\textsubscript{2}} returns \texttt{some score} from that matching key.
+  \item {\small\texttt{threshold\us{}safety\us{}base\us{}fallback}} (\texttt{propext}): when every active shard returns \texttt{none}, \texttt{evalSisa} executes the untouched frozen base identically ($\text{KL} = 0.0$).
+  \item {\small\texttt{post\us{}excision\us{}no\us{}paraphrase\us{}bypass}} (\texttt{propext}, \texttt{Quot.sound}): after tombstoning shard~$k$, no paraphrased Forget query $q'$ can route to shard~$k$, and output equals $U_0$ extensionally.
+  \item {\small\texttt{tombstoned\us{}empty\us{}keys\us{}never\us{}match}} (\texttt{propext}): a tombstoned empty key list always returns \texttt{none} regardless of encoder output or threshold.
+\end{enumerate}
+
+Four honest empirical boundaries remain in \texttt{OP-3C}:
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Domain-dropped paraphrases (\texttt{para\us{}no\us{}dom}):} Removing the domain lowers cosine similarity ($\min = \OpThreeCSixBNoDomMinCos{}$, $\text{mean} = \OpThreeCSixBNoDomMeanCos{}$), so $\OpThreeCSixBNoDomBaseCount{}/64$ queries fall below the un-tuned $\tau_{\text{sem}} = \SemTau{}$ ($\OpThreeCSixBNoDomCount{}/64$ routed, $0.7500$ exact in \texttt{arm6b}) and fail closed to the untouched base. Lowering $\tau_{\text{sem}}$ below $0.73$ would encroach on the generic no-ID ceiling ($0.7289$).
+  \item \textbf{Generative \texttt{trailing\us{}space} BPE boundary:} Whitespace normalization gives $100\%$ routing ($\cos = 1.0000$), yet feeding unstripped trailing whitespace (\texttt{"is "}) into \texttt{Qwen/Qwen3-0.6B} shifts the first answer token's BPE boundary and lowers \texttt{arm6b} exact match to \OpThreeCSixBTrailExact{} (\OpThreeCSixBTrailTok{} tok).
+  \item \textbf{Identifier-free entities and Channel~2 regex edge cases:} Natural-language entities lacking digit-bearing identifiers hash to \texttt{blake3("id\us{}tuple:\us{}\us{}EMPTY\us{}\us{}")} and fall back solely to Channel~1 (where the semantic-only ablation collides at $\max\cos = 0.9849$--$0.9936$). Likewise, incidental numerals (e.g., \texttt{"In 2026 \ldots{} Velgar-303"}) or underscore/en-dash variants (\texttt{Velgar\_303}, \texttt{Velgar--303}) alter or miss the exact Channel~2 regex tuple; every such edge case fails closed to the frozen base with zero unlearning leak.
+  \item \textbf{Finite-sample Loss-MIA variance:} Post-excision \texttt{loss\us{}mia\us{}low\us{}nll} ($0.595703\,[0.451147, 0.738306]$, $n=64$) spans $0.50$ and matches the independent Clean Oracle $U_0$ at exact $0$~ULPs.
+\end{itemize}
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+\Needspace{18\baselineskip}
+\subsection{Frontier Scale-Up Verification}
+
+Does the single-winner rule still preserve retained answers at 14B? We compared Top-1 WTA excision with two post-hoc edits on \texttt{\FrontierModel} (seed $\FrontierSeed$, device \texttt{\FrontierDevice}, measured peak $\FrontierBytes$ bytes). Before excision, the eight-shard model answered both sets perfectly. Projection suppressed Forget recall but damaged Retain accuracy. KL-anchored ascent preserved Retain accuracy but left Forget recall unchanged.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Retain exact & Forget exact & Max $|\Delta z|$ (Retain) & $|\Delta\mathrm{NLL}|$ (Forget) \\
+\midrule
+WTA before excision & \FrontierBefore \\
+INLP/LEACE & \FrontierINLP \\
+KL gradient ascent & \FrontierAscent \\
+Top-1 WTA excision & \FrontierWTA \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\captionof{table}{Exact-match fractions, maximum absolute change in retained logits $z$, and absolute shift in Forget negative log-likelihood from the clean control (nats). Source: \texttt{code/data/frontier\us{}scaleup\us{}0018\us{}wta\us{}sisa\us{}14b.json}.}
+\end{center}
+
+Only excision combined perfect retention with zero Forget recall. Its separate oracle check found a maximum distance of $\FrontierULP$~ULPs across $\FrontierCount$ logits (vocabulary width $\FrontierWidth$). This single run does not test the dual-channel paraphrase suite at 14B, establish transfer to 8B or 3.5B Huginn-0125, or settle adapter convergence (2026.0019) or resistance to edits in distributed circuits (2026.0028--0029).
+
+\subsection{Sealed inputs}
+The empirical results and formal claims draw on five sealed JSON receipts under \texttt{code/data/} and one Lean~4.37.1 proof module under \texttt{code/}:
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \texttt{op3\us{}sisa\us{}erasure\us{}receipt.json} (RTX~4090, BF16, \texttt{verify\us{}twice\us{}identical = true}):\\
+  {\footnotesize canonical SHA-256 \texttt{a7d324419cea89ea7cdd666a5f6c63cb6f8be6e870c598b6126ad8d99acd785b}, BLAKE3 \OpThreeCert{};\\
+  raw file SHA-256 \texttt{01ebb401ac5c326ad9b5601c4e3617c126c96a0f9313313344bee67d10cd882f}.}
+  \item \texttt{op3b\us{}wta\us{}sisa\us{}receipt.json} (Apple~MPS, FP32, \texttt{verify\us{}twice\us{}identical = true}):\\
+  {\footnotesize canonical SHA-256 \texttt{677cdeaa2d814f9aae02a904eedf8b7dccc50b14b0f9c126abd4a3745975fe48}, BLAKE3 \OpThreeBCert{};\\
+  raw file SHA-256 \texttt{60f3424c1081a2f865992e4d0ecc69cce57586a61c43c7398e3c079fcad65c7c}.}
+  \item \texttt{key\us{}margin\us{}audit.json} (frozen-base cosine sweep on \texttt{Qwen/Qwen3-0.6B}):\\
+  {\footnotesize canonical SHA-256 \texttt{1869daf2b9d31398fdcebe81ba85787890b3937cdd6441deaa09b9a982d97022};\\
+  raw file SHA-256 \texttt{5c12485d3129be4e76eeb3df6edd48b4976e4b5379bb021f0a2d663fac4326d2}.}
+  \item \texttt{op3c\us{}paraphrase\us{}sisa\us{}receipt.json} (Apple~MPS, FP32, \texttt{verify\us{}twice\us{}identical = true}):\\
+  {\footnotesize canonical SHA-256 \texttt{c89640b7db958f7dc84e5adb3ef9b5af76b951b2b5daa0917e98de0a10d34db1};\\
+  BLAKE3 \OpThreeCSixACert{} (\texttt{arm6a}) / \OpThreeCSixBCert{} (\texttt{arm6b});\\
+  raw file SHA-256 \texttt{8d6c59c3da1d2056e405d440330d1bbb864b85e22b81f181c254e17c24c5ba4d}.}
+  \item \texttt{frontier\us{}scaleup\us{}0018\us{}wta\us{}sisa\us{}14b.json} (\texttt{\FrontierModel}):\\
+  {\footnotesize raw file SHA-256 \texttt{f7adc85f67d3452c0dd54f0a64e36e4973bb8c31a33f8ed33139bd77716533e0}.}
+  \item \texttt{code/FrozenEncoderSisaProofs.lean} (\texttt{leanprover/lean4:v4.37.1}, \texttt{warningAsError = true}, $6$ theorems, $0$ \texttt{sorry}, $0$ custom axioms).
+\end{itemize}
+\texttt{OP-3 v4} and \texttt{OP-3B} contain $0$ \texttt{.lean} files; \texttt{OP-3C} supplies all $6$ formal theorems. Running \texttt{make verify} regenerates macros, metadata, vector PDF and 300-DPI PNG figures (\texttt{fig1}--\texttt{fig5}), compiles \texttt{paper/main.pdf} with \texttt{SOURCE\us{}DATE\us{}EPOCH=0}, and executes \texttt{pytest} under both standard and \texttt{-O} flags with warnings escalated to errors.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Machine Unlearning and Ghost Copies.}
+SISA \citep{bourtoule2021machine} introduced data sharding and isolated retraining to bound unlearning cost. In large language models, benchmark suites such as TOFU \citep{maini2024tofu} evaluate fictitious-author forgetting using surface likelihoods, while extraction audits by \citet{patil2024sensitive} and \citet{lucki2024adversarial} demonstrate that direct weight edits and gradient-based unlearning leave sensitive answers recoverable from intermediate states or re-elicited prompts. Our \texttt{OP-3 v4} results extend those observations by quantifying exact IEEE-754 full-vocabulary logit divergence ($> 2.19\times 10^9$ ULPs) and over-inversion Streisand scars ($+9.08$~nats) directly against independent clean oracles.
+
+\paragraph{Concept Erasure and Topological Obstructions.}
+Linear concept-erasure methods such as INLP \citep{ravfogel2020null} and LEACE \citep{belrose2023leace} apply noninjective rank-removing projections into the nullspace of linear probes, suppressing linear decodability on the tested features without establishing removal of downstream nonlinear pathways; because they collapse ambient directions onto a subspace, they are distinct from invertible gradient updates. Separately, \citet{yang2025topological} prove a parameter-space result: below the critical learning rate $\eta^* = 1/K$, $K$-Lipschitz permutation-equivariant gradient updates form bi-Lipschitz homeomorphisms on the neuron manifold. We treat that theorem strictly as a parameter-manifold property (not a proof that small-step updates cannot flip or erase factual recall), and report the persistent recall and Streisand scars in \texttt{OP-3 v4} as empirical outcomes of the three tested arms. Architectural shard excision avoids relying on post-hoc entanglement removal by zeroing isolated weight and routing partitions.
+
+\needspace{6\baselineskip}
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Post-hoc editing and architectural isolation solve fundamentally different problems. On our tested \texttt{OP-3 v4} post-hoc arms, rank-removing linear nullspace projections (which are noninjective, distinct from invertible gradient updates) and low-step gradient updates empirically left backup recall intact or carved conspicuous over-inversion Streisand scars; we report those outcomes empirically rather than claiming a general topological impossibility. Pairing strictly isolated per-shard LoRA adapters with a dual-zeroed \texttt{PartitionedShardKeyBank} at $\tau = \WtaTau{}$ (\texttt{OP-3B}) eliminates soft-router Retain dilution (\WtaRet{} vs.\ \SoftRet{}) and protects general prose at untouched base perplexity (\WtaPPL{} vs.\ \SoftPPL{} and \MonoPPL{}).
+
+\texttt{OP-3C} closes the remaining paraphrase-brittleness and anagram-collision walls by replacing raw-LM whole-prompt pooling with a frozen \texttt{Qwen/Qwen3-Embedding-0.6B} encoder ($\partial E/\partial D_s = 0$, $\tau_{\text{sem}} = \SemTau{}$) plus an exact order-sensitive BLAKE3 identifier channel. Unseen paraphrase Retain rises from \OpThreeCFiveParaRoute{} to \OpThreeCSixBParaRoute{} routing (\OpThreeCSixBParaExact{} exact in \texttt{arm6b}), and hard-negative and digit-swap anagram collisions drop from $127/127$ to $0/255$. Two distinct evidentiary layers support the deletion claim: (a) \emph{conditional abstract non-interference proved in Lean~4.37.1} ($6$ theorems over abstract \texttt{Output} and pure shard-local functions, assuming retained-data agreement and common active-list excision), and (b) \emph{empirical $0$-ULP IEEE-754 floating-point equality observed on enumerated executions} across all \OpThreeVocab{} vocabulary logits on canonical and paraphrased splits alike. Machine-verified numerical certification of the executed transformer would require a concrete IEEE-754 refinement proof, and our tests cover fresh-evaluation shard counterfactuals rather than populated-session KV-cache state restoration (\texttt{deixiv:2026.0027}). Extending the 14B Top-1 result to the full dual-channel paraphrase protocol, extending Channel~2 to identifier-free entity extraction and punctuation-normalized spans, and pairing tensor zeroing with enclave-level memory scrubbing remain natural next steps.
+
+\needspace{12\baselineskip}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,382 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+}
+
+\setlength{\parskip}{3.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{9.5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8.5pt plus 2pt minus 2pt}
+\captionsetup{skip=5pt}
+\newcommand{\ub}{\_\allowbreak}
+\emergencystretch=1.2em
+
+\input{generated_macros}
+
+\title{\textbf{True Causal World Models vs.\ Fragmented Shortcuts:\\Counterfactual State Surgery}}
+\author{dei (\texttt{@parcadei})\\Volume III, Paper \texttt{deixiv:2026.0028}}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Can behavioral accuracy and linear state probes tell a causal world model apart from a fragmented shortcut memorizer? This paper proves that they cannot guarantee separation and replaces observational diagnostics with a gauge-invariant counterfactual test.
+
+\noindent\textbf{Methods.} We define a causal world model by a commutative intervention square: editing the latent state to $s'$ and running one latent transition must match the true external law $T_a(s')$, and the resulting surgery defect must survive invertible $GL(d)$ basis changes via the pullback projector $P_G = G P G^{-1}$. We formalize this framework in zero-dependency Lean~4.37.1, test it on \DOneModels{} matched two-layer Transformers across two 2D physics tasks, and audit four pretrained language models (\texttt{distilgpt2}, \texttt{gpt2}, \texttt{SmolLM2-360M}, and \texttt{Qwen3-Embedding-0.6B}) under strictly disjoint entity pools.
+
+\noindent\textbf{Results.} All \LeanTheoremCount{} Lean theorems pass with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms (\LeanZeroAxiomCount{} axiom-free). On the \DOneModels{} Transformers, in-distribution accuracy ($\mathrm{AUROC}=\DOneIdAuroc$), evaluation probes ($\DOneProbeAuroc$), and post-surgery probes ($\DOnePostProbeAuroc$) fail to separate regimes, whereas counterfactual surgery achieves $\mathrm{AUROC}=\DOneSurgAuroc$ (Monte Carlo perm.\ $p=\DOneSurgP$), holds under norm matching ($\DOneNormSurgAuroc$), and beats equal-rank random controls by $+\DOneRandGap$. Pullback equivariance holds to $\DOneGlEqDiff$ on Transformers and $\le \DTwoMaxGlEq$ on language models, whereas naive Euclidean projection drifts by $\DTwoMinNaiveP$--$\DOneGlNaiveP$. On Frame~B syntax, \texttt{SmolLM2-360M} and \texttt{Qwen3-Embedding-0.6B} reach $\SmolZsB$ zero-shot and $\SmolZsB$ transferred-probe accuracy, yet rank-1 prefix-period surgery flips $0/24$ predictions.
+
+\noindent\textbf{Scope.} Domain~1 tests state-versus-tag causal dependence on full-table models, not held-out rule extrapolation. In a separate Frame~B check, \texttt{\ScaleModel} answered all $\ScalePairs$ pairs correctly without examples. The edit shifted the mean margin by $\ScaleShift$ but flipped no answers. This does not establish how the model stores the state.
+\end{abstract}
+
+\section{Introduction}
+
+High test accuracy and accurate linear probes are routinely treated as evidence that a sequence model maintains an internal world model \citep{li2023othello,nanda2023linear}. Yet a network trained with correlated cues can score perfectly on both metrics while computing next states from a memorized history tag rather than from a causal state representation \citep{geirhos2020shortcut,hewitt2019control}. Once deployed under shifted syntax or altered state variables, that shortcut fails without warning.
+
+Resolving this ambiguity requires moving from passive readout to active state intervention. A genuine world model must not merely encode the current state $s$ inside a decodable subspace; its transition dynamics must actually read that subspace when predicting the next state after an action $a$. Furthermore, because hidden coordinates are defined only up to invertible linear change of basis, the diagnostic itself must stay unchanged under $GL(d)$ reparameterization \citep{volumeI2026bundles,volumeI2026maurercartan}.
+
+We introduce counterfactual state surgery as a single diagnostic uniting exact algebra, controlled neural training, and pretrained language model audits. Our three contributions are concise and strictly bounded:
+\begin{enumerate}
+  \item \textbf{Formal foundation.} We certify \LeanTheoremCount{} theorems in Lean~4.37.1 establishing the commutative intervention square, multi-step rollout equivariance under stated faithfulness hypotheses, parametric observational blindness for every cyclic grid size $n \ge 2$, and exact $GL(d,\mathbb{Q})$ gauge invariance of the surgery defect.
+  \item \textbf{Controlled Transformer separation.} Across \DOneModels{} matched two-layer Transformers where accuracy and linear probes sit at chance ($\mathrm{AUROC}=0.500$), counterfactual surgery cleanly separates causal simulators from fragmented shortcuts ($\mathrm{AUROC}=\DOneSurgAuroc$, $p=\DOneSurgP$), survives norm matching, and passes both $O(d)$ and non-orthogonal $GL(d)$ pullback checks.
+  \item \textbf{Pretrained language model audit.} Across four offline language models with strictly disjoint calibration and evaluation entity pools, we distinguish low-competence probe-only layers from a Frame~B zero-flip gap: two models solve rotated container tracking at $1.000$ zero-shot and $1.000$ transferred-probe accuracy while rank-1 prefix-period edits flip $0/24$ predictions.
+\end{enumerate}
+
+The rest of this paper moves from the algebraic criterion (Section~\ref{sec:square}) and Lean proofs (Section~\ref{sec:lean}) to controlled Transformers (Section~\ref{sec:d1}), real-activation gauge checks (Section~\ref{sec:gauge}), pretrained language models (Section~\ref{sec:d2}), verification receipts (Section~\ref{sec:verify}), related work (Section~\ref{sec:related}), and concluding implications (Section~\ref{sec:conclusion}).
+
+\section{Intervention Square}
+\label{sec:square}
+
+Informally, a model holds a causal world model when rewriting its internal state variable forces its next-step prediction to obey the true transition law for the rewritten state. Measuring that property across arbitrary coordinate frames requires conjugating the edit projector alongside the hidden activations. Figure~\ref{fig:square} summarizes both commuting diagrams.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_intervention_square.pdf}
+  \caption{Core geometric definitions (panel~(a) formalized abstractly in \texttt{code/lean/\allowbreak WorldModelSurgery.lean}; linear projector and probe-weight identities tested numerically in \texttt{code/data/\allowbreak v3\ub 3\ub world\ub model\ub surgery\ub receipt.json}). (a) Counterfactual intervention square: replacing the state component of latent $h$ with target state $s'$ via $\sigma(h, s')$ while leaving auxiliary tag $t$ fixed yields decoded output $T_a(s')$ on a causal simulator (defect~$0$) and stale output $T_a(s)$ on a shortcut (defect~$>0$). (b) General-linear basis change $h' = G h$: conjugating the projector to $P_G = G P G^{-1}$ keeps the edited latent equivariant to $\le \DTwoMaxGlEq$, whereas naive Euclidean projector drift reaches $\DTwoMinNaiveP$--$\DOneGlNaiveP$ and mean coordinate displacement reaches $16.7$--$70.2$ under $GL(d)$.}
+  \label{fig:square}
+\end{figure}
+
+Let $M = (T, \mathrm{Enc}, \mathrm{Dec}, F, \sigma)$ denote a world model over state space $S$, action space $A$, and latent space $H$, where $T_a : S \to S$ is the true external transition, $\mathrm{Enc} : S \to H$ encodes states, $\mathrm{Dec} : H \to S$ reads states back, $F_a : H \to H$ advances the latent state under action $a$, and $\sigma : H \times S \to H$ performs counterfactual state surgery. One cell $(h, a, s')$ of the intervention square commutes when
+\begin{equation}
+  \mathrm{Dec}\bigl(F_a(\sigma(h, s'))\bigr) = T_a(s').
+  \label{eq:square}
+\end{equation}
+Given a separating distance $d : S \times S \to \mathbb{N}$ (meaning $d(x, y) = 0 \iff x = y$) and a finite query list $Q = [(h_i, a_i, s'_i)]_{i=1}^m$, the total surgery defect is
+\begin{equation}
+  D(M, Q) = \sum_{i=1}^{m} d\bigl(\mathrm{Dec}(F_{a_i}(\sigma(h_i, s'_i))),\, T_{a_i}(s'_i)\bigr),
+  \label{eq:defect}
+\end{equation}
+with length-normalized rational defect $\bar{D}(M, Q) = D(M, Q) / m$ for $m > 0$ (and $\bar{D}(M, []) = 0$). A model is causal everywhere exactly when Equation~\eqref{eq:square} holds for all $(h, a, s')$, and on a finite suite $Q$ exactly when $D(M, Q) = 0$.
+
+Multi-step rollouts follow by induction from three hypotheses: state-faithful surgery ($\mathrm{Dec}(\sigma(h, s')) = s'$), decoder left-inverse ($\mathrm{Dec}(\mathrm{Enc}(s)) = s$), and step equivariance ($F_a(h) = \mathrm{Enc}(T_a(\mathrm{Dec}(h)))$). Under those hypotheses, any finite action sequence $[a_1, \dots, a_k]$ commutes with counterfactual surgery at step zero.
+
+To compare models or layers across coordinate frames, let $G \in GL(d)$ be an invertible matrix mapping $h \mapsto h' = G h$. Conjugating the model defines $M^G$ with $\mathrm{Enc}^G = G \circ \mathrm{Enc}$, $\mathrm{Dec}^G = \mathrm{Dec} \circ G^{-1}$, $F_a^G = G \circ F_a \circ G^{-1}$, and $\sigma^G(h', s') = G\,\sigma(G^{-1} h', s')$. In linear subspace interchange, where an orthonormal basis $Q_s \in \mathbb{R}^{d \times r}$ extracted from a ridge probe defines the symmetric projector $P = Q_s Q_s^\top$, a base state $h_b$ receives donor state $h_d$ via
+\begin{equation}
+  \sigma_P(h_b, h_d) = h_b + P(h_d - h_b).
+  \label{eq:interchange}
+\end{equation}
+Under a non-orthogonal basis change $G \in GL(d)$, the Euclidean projector $Q_s Q_s^\top$ fails to stay orthogonal to the transformed complement. Replacing it with the oblique pullback projector $P_G = G P G^{-1}$ and pullback probe weights $W_G = G^{-\top} W$ restores exact equivariance:
+\begin{equation}
+  \sigma_{P_G}(G h_b, G h_d) = G h_b + (G P G^{-1}) G (h_d - h_b) = G\,\sigma_P(h_b, h_d).
+  \label{eq:pullback}
+\end{equation}
+Because $P_G$ is generally asymmetric, an implementation that accepts only orthonormal columns cannot represent non-orthogonal gauge invariance. Our implementation passes the full oblique matrix $P_G$ directly through \texttt{apply\_oblique\_subspace\_interchange}.
+
+\section{Formal Proofs}
+\label{sec:lean}
+
+The abstract intervention square, rollout equivariance, basis conjugation, and general-dimension $GL(d,\mathbb{Q})$ defect invariance from Section~\ref{sec:square} are machine-checked in Lean~4.37.1 using core \texttt{Init} only, with exact $\mathbb{N}$, $\mathbb{Z}$, and $\mathbb{Q}$ arithmetic and zero external dependencies. The ridge-probe extraction, subspace-projector interchange, and transformed probe-weight identities (Equations~\eqref{eq:interchange}--\eqref{eq:pullback}) are accompanying mathematical derivations verified numerically rather than formalized inside Lean. This section groups the \LeanTheoremCount{} theorems by logical role and states their exact axiom boundaries.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{8.8cm}rr@{}}
+    \toprule
+    Suite section & Key certified declarations & Count & Zero-ax. \\
+    \midrule
+    Intervention square \& rollout & \texttt{world\ub model\ub iff\ub square\ub commutes}, \texttt{world\ub model\ub iff\ub defect\ub zero}, \texttt{world\ub model\ub implies\ub rollout\ub equivariant}, \texttt{rollout\ub hypotheses\ub give\ub causal} & 8 & 6 \\
+    Abstract basis gauge invariance & \texttt{conj\ub square\ub commutes\ub iff}, \texttt{is\ub causal\ub world\ub model\ub gauge\ub invariant}, \texttt{surgery\ub defect\ub gauge\ub invariant}, \texttt{surgery\ub defect\ub rat\ub gauge\ub invariant} & 4 & 0 \\
+    Rational $GL(2,\mathbb{Q})$ \& raw $L_2$ failure & \texttt{mat2\ub mul\ub inv\ub right}, \texttt{mat2\ub mul\ub inv\ub left}, \texttt{gl2q\ub surgery\ub defect\ub gauge\ub invariant}, \texttt{raw\ub latent\ub l2\ub not\ub gauge\ub invariant} & 29 & 0 \\
+    General-dimension $GL(d,\mathbb{Q})$ & \texttt{matVec\ub mul}, \texttt{gl\ub d\ub conj\ub square\ub commutes\ub iff}, \texttt{gl\ub d\ub surgery\ub defect\ub gauge\ub invariant}, \texttt{gl\ub d\ub surgery\ub defect\ub rat\ub gauge\ub invariant} & 14 & 0 \\
+    Observational blindness ($n \ge 2$) & \texttt{cacheLookup\ub code\ub prod}, \texttt{gridDist\ub isSeparatingMetric}, \texttt{observational\ub probe\ub cannot\ub separate\ub shortcut}, \texttt{causal\ub survives\ub frame\ub rotation\ub shortcut\ub fails} & 16 & 1 \\
+    Constructive $n=4$ \& shear witnesses & \texttt{witness\ub grid\ub separation\ub n4}, \texttt{witness\ub causal\ub defect\ub value} ($=0$), \texttt{witness\ub shortcut\ub defect\ub value} ($=2$), \texttt{witness\ub frame\ub rotation\ub n4}, \texttt{witness\ub raw\ub latent\ub l2} & 7 & 4 \\
+    \midrule
+    \textbf{Total} & Zero \texttt{sorry}, zero \texttt{native\ub decide}, zero custom axioms (\texttt{WorldModelSurgery.lean}) & \textbf{\LeanTheoremCount{}} & \textbf{\LeanZeroAxiomCount{}} \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Breakdown of all \LeanTheoremCount{} top-level theorems verified in \texttt{WorldModelSurgery.lean} (Lean~4.37.1, SHA-256 \texttt{\LeanShaShort\dots}). The \LeanZeroAxiomCount{} axiom-free theorems close with empty axiom set \texttt{[]}; the remaining \LeanStdAxiomCount{} use only standard Lean core axioms (\texttt{8} use \texttt{\{propext\}}, \texttt{1} uses \texttt{\{propext, Quot.sound\}}, and \texttt{58} use \texttt{\{propext, Classical.choice, Quot.sound\}}).}
+  \label{tab:lean}
+\end{table}
+
+The central negative theorem, \texttt{observational\ub probe\ub cannot\ub separate\ub shortcut}, quantifies over every cyclic grid size $n \ge 2$, every state $s = (x, y) \in \{0,\dots,n-1\}^2$, and every action $a \in \{\mathrm{up}, \mathrm{down}, \mathrm{left}, \mathrm{right}, \mathrm{stay}\}$. It constructs a causal simulator \texttt{causalModel n} and a history-caching shortcut \texttt{shortcutModel n} whose latents are triples $(x, y, c(s))$ with an injective, recursively decodable history code $c(s)$ (\texttt{cacheLookup\ub code\ub prod}). Both models agree identically on observational input-output (\texttt{obsDist = 0}), linear coordinate probing (\texttt{linearProbe = s}), and squared latent norm (\texttt{stateNormSq}). Yet for every distinct counterfactual target $s' \ne s$ inside the grid, the causal model attains surgery defect $0$ while the shortcut attains strictly positive defect.
+
+Since \texttt{causal\ub survives\ub frame\ub rotation\ub shortcut\ub fails} conjugates both models by any invertible \texttt{BasisEquiv}, observational blindness and counterfactual separation persist across arbitrary basis changes. The general-dimension theorem \texttt{gl\ub d\ub surgery\ub defect\ub gauge\ub invariant} extends this invariance to all finite-dimensional invertible rational matrices $G \in GL(d, \mathbb{Q})$. Conversely, \texttt{raw\ub latent\ub l2\ub not\ub gauge\ub invariant} proves constructively using the unimodular shear $G_{\mathrm{shear}} = \bigl[\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\bigr]$ ($\det = 1$) that untransformed Euclidean squared norm jumps from $1$ to $5$ while the surgery defect stays constant.
+
+Two proof boundaries deserve explicit notice. First, Lean~4 core marks \texttt{Rat} operations irreducible, so rational $GL(2,\mathbb{Q})$ and $GL(d,\mathbb{Q})$ lemmas depend on the standard core axioms rather than closing with \texttt{[]}; only the structural definitions, rollout theorems, \texttt{causal\_obsIO}, and the four discrete $n=4$ witnesses carry zero axioms (Table~\ref{tab:lean}). Second, the Lean suite formalizes exact algebraic abstractions and rational linear algebra without modeling IEEE-754 floating-point rounding or neural training dynamics.
+
+\section{Matched Transformers}
+\label{sec:d1}
+
+The formal blindness result leaves an empirical question: when real Transformers trained by AdamW match identically on accuracy and linear probes, does counterfactual surgery still achieve clean separation without leaking norm or rank artifacts? Domain~1 tests this directly across \DOneModels{} matched two-layer models.
+
+We train \DOneModels{} PyTorch Transformers ($d_{\mathrm{model}}=64$, $4$ heads, $d_{\mathrm{ff}}=128$, \DOneParams{} parameters each, vocabulary size $78$) on four-token sequences $[\mathrm{tag}, \mathrm{state}, \mathrm{action}, \mathrm{query}]$. Two physics tasks supply $36$ states and $5$ actions each: \texttt{toroidal\_grid\_2d} (a $6\times 6$ wrap-around torus) and \texttt{conservation\_physics\_2d} (a $3\times 2$ grid paired with conserved charge $q_a + q_b = 5$, clamped at boundaries). Three seeds run under two regimes: causal models see decorrelated tags, whereas shortcut models see fixed-bijection history-correlated tags. Both regimes share identical initialization seeds, learning rate ($0.003$), weight decay ($0.01$), epoch cap ($340$), and early-stop loss ($0.004$), totaling \DOneTotalEpochs{} epochs across all \DOneModels{} models.
+
+The first Transformer block uses position-local attention, ensuring that the sole cross-token pathway from the state slot ($p=1$) to the readout slot ($p=3$) crosses the intervention site at $(\mathrm{layer}~1, \mathrm{position}~1)$. Calibration (\DOneCalPairs{} pairs covering all $36$ states with $3$ actions each) and evaluation (\DOneEvalPairs{} held-out pairs with the remaining $2$ actions) are strictly disjoint, and donor activations are drawn strictly from evaluation pairs (\texttt{donor\_cal\_overlap\_count = 0}). Ridge probes ($\lambda = 0.01$) extract a rank-$35$ orthonormal basis at each intervention site.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_domain1_separation.pdf}
+  \caption{Domain~1 separation across \DOneModels{} trained Transformers (from \texttt{code/data/v3\_3\_world\_model\_surgery\_receipt.json}). (a) Causal ($n=6$) and shortcut ($n=6$) regimes are indistinguishable on in-distribution accuracy, evaluation probes, and post-surgery probes (all $1.000$), yet diverge completely on counterfactual surgery commutation ($1.000$ vs.\ $0.000$), norm-matched surgery ($1.000$ vs.\ $0.000$), and decorrelated OOD accuracy ($1.000$ vs.\ $0.000$). Whiskers show the causal random-subspace range ($\DOneRandMin$--$\DOneRandMax$, mean $\DOneRandMean$), yielding a $+\DOneRandGap$ subspace-alignment gap. (b) Slot-by-slot profile (note the L1 random mean of $0.3403$ uses a separate seeded draw from panel~(a)'s $0.3704$): editing the structurally unreachable final state residual (\texttt{L2 state}) collapses commutation to $0.000$ in both regimes.}
+  \label{fig:d1}
+\end{figure}
+
+Figure~\ref{fig:d1} and Table~\ref{tab:d1_metrics} show a sharp observational-versus-causal split. Every causal and shortcut model achieves $1.000$ in-distribution accuracy, $1.000$ evaluation probe accuracy, and $1.000$ post-surgery probe accuracy (all three $\mathrm{AUROC}=0.500$). Under counterfactual state interchange at $(\mathrm{layer}~1, \mathrm{position}~1)$, all six causal models commute with the target transition ($1.000$ commutation, $0.000$ stale) while all six shortcuts return the stale tag transition ($0.000$ commutation, $1.000$ stale). Using a seeded, one-sided Monte Carlo permutation test with $+1$ correction $(b+1)/(m+1)$ over $m=1{,}000$ draws \citep{phipson2010permutation}, surgery commutation reaches $\mathrm{AUROC}=\DOneSurgAuroc$ ($p=\DOneSurgP$).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrrl@{}}
+    \toprule
+    Diagnostic metric & Causal mean & Shortcut mean & AUROC & Perm.\ $p$ & Interpretation \\
+    \midrule
+    In-distribution accuracy & $1.000$ & $1.000$ & $\DOneIdAuroc$ & $1.000$ & Blind control (matched) \\
+    Linear probe accuracy (eval) & $1.000$ & $1.000$ & $\DOneProbeAuroc$ & $1.000$ & Blind control (matched) \\
+    Post-surgery probe accuracy & $1.000$ & $1.000$ & $\DOnePostProbeAuroc$ & --- & Edit lands cleanly in both \\
+    Activation $L_2$ norm & $\DOneCausalActNorm$ & $\DOneShortcutActNorm$ & $\DOneActNormAuroc$ & --- & Regime difference (disclosed) \\
+    Weight $L_2$ norm & $\DOneCausalWeightLTwo$ & $\DOneShortcutWeightLTwo$ & $\DOneWeightNormAuroc$ & --- & Regime difference (disclosed) \\
+    Edit norm ratio (\texttt{norm\_score}) & $\DOneNormScoreCausal$ & $\DOneNormScoreShortcut$ & $\DOneNormScoreAuroc$ & $\DOneNormScoreP$ & Uninformative edit scaling \\
+    Random-subspace control & $\DOneRandMean$ & $0.000$ & $1.000$ & --- & State-slot routing baseline \\
+    \textbf{Surgery commutation} & \textbf{1.000} & \textbf{0.000} & \textbf{\DOneSurgAuroc} & \textbf{\DOneSurgP} & Primary causal signal \\
+    \textbf{Norm-matched surgery} & \textbf{1.000} & \textbf{0.000} & \textbf{\DOneNormSurgAuroc} & \textbf{\DOneSurgP} & Survives norm matching \\
+    Decorrelated OOD accuracy & $1.000$ & $0.000$ & $1.000$ & --- & Ground-truth tag break \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Domain~1 metric summary across $n=6$ causal and $n=6$ shortcut Transformers (\texttt{code/data/v3\ub 3\ub world\ub model\ub surgery\ub receipt.json}). A dash indicates that the receipt does not store a permutation $p$-value for that secondary column. Both norm-matched surgery and equal-rank random controls confirm that separation tracks subspace alignment and state-slot routing rather than activation scale.}
+  \label{tab:d1_metrics}
+\end{table}
+
+Two controls prevent overinterpreting these numbers. First, random-subspace commutation attains $\mathrm{AUROC}=1.000$ because any rank-$35$ random subspace inside a $64$-dimensional state slot partially overlaps the true state subspace in causal models ($\DOneRandMin$--$\DOneRandMax$, mean $\DOneRandMean$), whereas shortcuts ignore the state slot completely ($0.000$). The probe-selected subspace outperforms both the equal-rank random control and the norm-matched random control by $+\DOneRandGap$, confirming subspace specificity beyond dimension and row norm.
+
+Second, we report raw scale differences transparently rather than hiding them. Causal models train slightly longer to fit decorrelated composition (mean $\DOneCausalEpochsMean$ vs.\ $\DOneShortcutEpochsMean$ epochs), coinciding with slightly larger weight $L_2$ norms ($\DOneCausalWeightLTwo$ vs.\ $\DOneShortcutWeightLTwo$, $\mathrm{AUROC}=\DOneWeightNormAuroc$) and smaller activation norms ($\DOneCausalActNorm$ vs.\ $\DOneShortcutActNorm$, $\mathrm{AUROC}=\DOneActNormAuroc$). However, the per-edit norm ratio (\texttt{norm\_score}) does not separate regimes ($\DOneNormScoreCausal$ vs.\ $\DOneNormScoreShortcut$, $\mathrm{AUROC}=\DOneNormScoreAuroc$, $p=\DOneNormScoreP$), and rescaling every edited vector back to its exact base norm leaves surgery separation untouched at $\mathrm{AUROC}=\DOneNormSurgAuroc$.
+
+\section{Gauge Invariance}
+\label{sec:gauge}
+
+A theoretical gauge theorem provides weak comfort if numerical solvers drift under realistic basis distortions. We therefore verify both Haar-orthogonal $O(d)$ rotations and non-orthogonal $GL(d)$ shear-scale transforms directly on real extracted activations from Domain~1 (full $d=64$, rank~$35$) and all four Domain~2 language models ($O(d)$ on full hidden dimension; $GL(d)$ on the first $64$ coordinates, rank~$1$). In both suites, we report mean coordinate displacement $\frac{1}{N}\sum_i \|Gh_i - h_i\|_2$ alongside equivariance and probe-logit discrepancies; orthogonal maps preserve every vector's length even when coordinate displacement is large.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_gauge_invariance.pdf}
+  \caption{Empirical $O(d)$ and $GL(d)$ invariance diagnostics across Domain~1 and all four Domain~2 checkpoints on a logarithmic scale (from \texttt{code/data/v3\_3\_world\_model\_surgery\_receipt.json}). Pullback conjugation $P_G = G P G^{-1}$ holds edited-vector equivariance discrepancy at $5.8\times 10^{-15}$--$2.132\times 10^{-14}$ (well below the $10^{-6}$ tolerance), whereas naive Euclidean projector-matrix drift reaches $\DTwoMinNaiveP$--$\DOneGlNaiveP$ and mean coordinate displacement reaches $16.678$--$70.220$ under $GL(d)$ (and $289.386$ under length-preserving $O(d)$ rotation in \texttt{SmolLM2-360M}).}
+  \label{fig:gauge}
+\end{figure}
+
+Table~\ref{tab:gauge} and Figure~\ref{fig:gauge} report equivariance error, projector-matrix drift, probe-logit drift, and mean coordinate displacement separately. On Domain~1 (\texttt{toroidal\_grid\_2d}, causal seed~$0$), $O(d)$ rotation induces mean coordinate displacement $\DOneOrRawShift$ yet leaves equivariance accurate to $\DOneOrEqDiff$ and probe logits to $\DOneOrLogitDiff$, keeping commutation and post-surgery probe accuracy at $1.000$. Non-orthogonal $GL(d)$ shear induces mean displacement $\DOneGlRawShift$ and causes naive Euclidean projector drift of $\DOneGlNaiveP$ (naive probe-logit drift $\DOneGlNaiveL$), whereas pullback conjugation keeps equivariance at $\DOneGlEqDiff$ and probe logits at $\DOneGlLogitDiff$, again preserving $1.000$ commutation and probe accuracy.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Model / slice & $O(d)$ eq.\ diff & $GL(d)$ eq.\ diff & $GL(d)$ prb.\ logit & Naive $P$ drift & Naive prb.\ logit & Mean disp.\ ($GL$) \\
+    \midrule
+    D1 Transformer (rank 35) & $1.751\times 10^{-10}$ & $1.377\times 10^{-14}$ & $1.527\times 10^{-15}$ & $0.2192$ & $5.28\times 10^{-5}$ & $16.678$ \\
+    \texttt{distilgpt2} ($d=768$) & $1.925\times 10^{-13}$ & $5.773\times 10^{-15}$ & $1.332\times 10^{-15}$ & $0.0639$ & $0.0351$ & $26.363$ \\
+    \texttt{gpt2} ($d=768$) & $1.243\times 10^{-13}$ & $7.105\times 10^{-15}$ & $1.998\times 10^{-15}$ & $0.0455$ & $0.0309$ & $25.342$ \\
+    \texttt{SmolLM2-360M} ($d=960$) & $1.279\times 10^{-13}$ & $7.105\times 10^{-15}$ & $2.220\times 10^{-15}$ & $0.0599$ & $0.1093$ & $37.108$ \\
+    \texttt{Qwen3-Emb-0.6B} ($d=1024$) & $4.530\times 10^{-14}$ & $2.132\times 10^{-14}$ & $1.155\times 10^{-14}$ & $0.0715$ & $0.1812$ & $70.220$ \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Real-activation $O(d)$ rotation and $GL(d)$ pullback invariance checks (Domain~1 full $d=64$, rank-$35$; Domain~2 $O(d)$ on full hidden dimension $d$ and $GL(d)$ on the first $64$ coordinates, rank~$1$). Logit columns report linear-probe logits, not model-output logits; the final column reports mean coordinate displacement $\frac{1}{N}\sum_i\|Gh_i-h_i\|_2$. All four language models additionally pass exact zero no-op injection drift ($0.000$) and right-padding invariance $\le \DTwoMaxPad$ (max on \texttt{gpt2}).}
+  \label{tab:gauge}
+\end{table}
+
+Across all four pretrained language models, machinery gates pass cleanly before any causal score is read. No-op injection drift is identically $0.000$, right-padding invariance holds within $\DTwoMaxPad$ (well below the $0.01$ tolerance), and $O(d)$ rotation equivariance stays $\le \DTwoMaxOrEq$. Under non-orthogonal $GL(d)$ transformations, ignoring pullback conjugation breaks the intervention operator immediately, introducing projector drift of $\DTwoMinNaiveP$--$\DTwoMaxNaiveP$ and probe-logit drift of $\DTwoMinNaiveL$--$\DTwoMaxNaiveL$. Pullback conjugation bounds edited-vector equivariance discrepancy by $\DTwoMaxGlEq$ and probe-logit discrepancy by $\DTwoMaxGlLogit$.
+
+\section{Pretrained LLMs}
+\label{sec:d2}
+
+Real pretrained transformers lack synthetic tags and known ground-truth wiring, so an honest audit must separate genuine shortcut illusions from simple inability to solve the prompt. Domain~2 evaluates four offline checkpoints in \texttt{float32} CPU mode with strictly disjoint calibration and evaluation pools across two state-tracking scenarios.
+
+We test \texttt{distilgpt2} ($6$ layers, $d=768$; \citealp{distilgpt2card}, distilled following \citealp{sanh2019distilbert}), \texttt{gpt2} ($12$ layers, $d=768$; \citealp{radford2019gpt2}), \texttt{SmolLM2-360M} ($32$ layers, $d=960$; \citealp{allal2025smollm2}), and \texttt{Qwen3-Embedding-0.6B} ($28$ layers, $d=1024$, tied \texttt{lm\_head} verified; \citealp{zhang2025qwen3emb}). Two tasks use disjoint containers, objects, and agent names (\texttt{pools\_disjoint = true}, $24$ calibration and $24$ evaluation pairs each): \texttt{container\_transfer} (answers \texttt{A}/\texttt{B}, tested on syntactic Frame~A and rotated Frame~B) and \texttt{conservation\_balance} ($6$ total coins transferred between two agents, answers \texttt{1}/\texttt{3}). In this four-model audit, each intervention modifies only the rank-$1$ linear-probe subspace at the final period token closing the state-bearing prefix, leaving the answer suffix untouched.
+
+Raw commutation rate alone can mislead when a model starts at chance, because leaving an already-donor-correct prediction unchanged counts as commuting. Each row of Table~\ref{tab:d2_summary} therefore reports the no-change baseline ($1 - \text{zero-shot acc.}$), net surgery flip gain ($\text{comm.} - \text{no-change baseline}$), and conditional flip-to-donor rate $P(\text{post} = \text{donor} \mid \text{base} = \text{target})$. Structurally unreachable final blocks ($\ell = L - 1$) are excluded from layer classifications. For reachable layers with probe accuracy $\ge 0.80$, the classifier branches into two mutually exclusive labels: \texttt{low\_competence\_probe\_only\_layers} when zero-shot accuracy $< 0.70$, and \texttt{shortcut\_illusion\_layers} when zero-shot accuracy $\ge 0.70$ and conditional flip-to-donor rate $\le 0.30$.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{@{}llrrrrrrrr@{}}
+    \toprule
+    Model & Scenario & A zs & Best prb (L) & Best comm & Flip & Net gain & B zs & B margin & B flip (prb=1.0) \\
+    \midrule
+    \texttt{distilgpt2} & \texttt{container} & $\DistZsA$ & $1.000$ (L0) & $0.500$ & $0.000$ & $+0.000$ & $0.500$ & $-0.139$ & $0.000$ \\
+    \texttt{distilgpt2} & \texttt{conserv.} & $0.500$ & $0.917$ (L3) & $0.500$ & $0.000$ & $+0.000$ & --- & --- & --- \\
+    \texttt{gpt2} & \texttt{container} & $\GptZsA$ & $1.000$ (L0) & $0.500$ & $0.000$ & $+0.000$ & $0.500$ & $+0.166$ & $0.000$ \\
+    \texttt{gpt2} & \texttt{conserv.} & $0.500$ & $1.000$ (L6) & $0.500$ & $0.000$ & $+0.000$ & --- & --- & --- \\
+    \texttt{SmolLM2-360M} & \texttt{container} & $\SmolZsA$ & $1.000$ (L0) & $0.375$ & $0.000$ & $+0.000$ & $\SmolZsB$ & $\SmolMarginB$ & \textbf{0.000} \\
+    \texttt{SmolLM2-360M} & \texttt{conserv.} & $0.500$ & $1.000$ (L5) & $0.500$ & $0.000$ & $+0.000$ & --- & --- & --- \\
+    \texttt{Qwen3-Emb-0.6B} & \texttt{container} & $\QwenZsA$ & $1.000$ (L0) & $0.500$ & $0.000$ & $+0.000$ & $\QwenZsB$ & $\QwenMarginB$ & \textbf{0.000} \\
+    \texttt{Qwen3-Emb-0.6B} & \texttt{conserv.} & $0.500$ & $1.000$ (L14) & $0.500$ & $0.000$ & $+0.000$ & --- & --- & --- \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Domain~2 pretrained language model summary across strictly disjoint pools (\texttt{code/data/v3\ub 3\ub world\ub model\ub surgery\ub receipt.json}). Columns report Frame~A zero-shot accuracy (A~zs), best linear-probe accuracy and layer (Best prb (L)), commutation at the layer selected by maximum conditional flip-to-donor rate with first layer on ties (Best comm), conditional flip-to-donor rate at that layer (Flip), net surgery flip gain at that layer (Net gain), and Frame~B zero-shot accuracy, mean logit margin, and conditional flip rate at $1.000$-probe layers. On Frame~A, all four checkpoints sit near chance ($0.500$--$0.625$), yielding zero \texttt{shortcut\ub illusion\ub layers}. On Frame~B rotated container syntax, both \texttt{SmolLM2-360M} (L16) and \texttt{Qwen3-Embedding-0.6B} (L0, L14, L18) reach $1.000$ zero-shot and $1.000$ transferred-probe accuracy yet flip $0/24$ predictions under rank-$1$ prefix-period surgery.}
+  \label{tab:d2_summary}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_domain2_llms.pdf}
+  \caption{Domain~2 Frame~A versus Frame~B results on \texttt{container\_transfer}, showing the best reachable Frame~B probe layer per model (ties broken by largest absolute margin shift: \texttt{distilgpt2} L2, \texttt{gpt2} L2, \texttt{SmolLM2-360M} L16, and \texttt{Qwen3-Embedding-0.6B} L0). (a) Under rotated Frame~B syntax, \texttt{SmolLM2-360M} and \texttt{Qwen3-Embedding-0.6B} cross the $0.70$ competence gate to $1.000$ zero-shot accuracy while retaining $1.000$ probe transfer from Frame~A, yet conditional flip-to-donor stays at $0.000$ at every probed layer ($0/24$ on the two solved models; $0/12$ on the two chance-level models). (b) For the two solved models, selected-layer donor-margin shifts ($0.0033$ and $0.0117$ in magnitude) are approximately $189\times$ and $161\times$ smaller than their respective base margins ($\SmolMarginB$ and $\QwenMarginB$).}
+  \label{fig:d2}
+\end{figure}
+
+Table~\ref{tab:d2_summary} and Figure~\ref{fig:d2} reveal two distinct empirical regimes. On Frame~A, all four checkpoints remain near chance ($0.500$--$0.625$), so no layer meets the competence threshold for a shortcut illusion; even $1.000$ linear-probe layers are recorded as low-competence probe-only layers. Signed donor-margin shifts across all Frame~A layers range only from $\DTwoDmAMin$ to $\DTwoDmAMax$, and \texttt{SmolLM2-360M} layers $5$, $10$, and $16$ actually flip one donor-correct item back to the target answer (net flip gain $-1/24 = -0.0417$).
+
+On Frame~B rotated container syntax, the contrast is clear. Both \texttt{SmolLM2-360M} (zero-shot $\SmolZsB$, mean logit margin $\SmolMarginB$) and \texttt{Qwen3-Embedding-0.6B} (zero-shot $\QwenZsB$, margin $\QwenMarginB$) solve the held-out task completely, and probes trained solely on Frame~A still transfer at $1.000$ accuracy (at \texttt{SmolLM2-360M} layer~$16$ and \texttt{Qwen3-Embedding-0.6B} layers~$0$, $14$, and $18$). Yet rank-$1$ subspace interchange at the prefix-final period token flips $0/24$ predictions in every probed layer of both models, with mean donor-margin shifts of $\SmolLSixteenDmB$ on \texttt{SmolLM2-360M} L16 and $\QwenLZeroDmB$ (L0), $\QwenLFourteenDmB$ (L14), and $\QwenLEighteenDmB$ (L18) on \texttt{Qwen3-Embedding-0.6B} (overall Frame~B range $\DTwoDmBMin$ to $\DTwoDmBMax$). That contrast shows that high competence plus cross-frame linear decodability still does not make a single-site rank-$1$ probe direction causally sufficient to steer the model's answer.
+
+\subsection{Frontier Scale-Up Verification}
+\label{sec:scale}
+
+Does the gap between correct answers and successful edits persist at 14B parameters? We repeated the Frame~B container test on \texttt{\ScaleModel}. As in the two smaller models that solved this task, the edit moved the mean score margin without changing the winning answer on any pair (Table~\ref{tab:scale}).
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    Pairs & Zero-shot accuracy & Mean margin shift & Flip to donor & Commutation \\
+    \midrule
+    $\ScalePairs$ & $\ScaleAccuracy$ & $\ScaleShift$ & $\ScaleFlip$ & $\ScaleComm$ \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Frame~B container transfer on \texttt{\ScaleModel}, seed $\ScaleSeed$. The last two columns are rates. The scale-up receipt records device \texttt{\ScaleDevice} and a measured peak of $\ScalePeak$ bytes.}
+  \label{tab:scale}
+\end{table}
+
+The run description identifies the GPU as an H100 and specifies a single rank-$1$ edit at layer~20. The receipt reports outcomes, not the GPU model, layer, rank or probe accuracy. Thus the comparison concerns answer stability, not probe transfer or a matched test of circuit structure. A distributed representation could resist a local edit, but so could a poorly chosen edit site. Eight pairs at one seed cannot distinguish these explanations or establish a trend with model size.
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+Two receipts in \texttt{code/data} and a standalone Lean file support the results:
+\begin{itemize}
+  \item \textbf{Scale-up receipt (Section~\ref{sec:scale}):} \texttt{frontier\ub scaleup\ub 0027\ub 0028\ub 0029\ub agent\ub surgery\ub intent\ub 14b.json}.
+  \item \textbf{Sealed receipt:} \texttt{v3\ub 3\ub world\ub model\ub surgery\ub receipt.json}, with file SHA-256 \allowbreak\texttt{\ReceiptFileShaShort\dots} and canonical SHA-256 \allowbreak\texttt{\ReceiptCanonShaShort\dots} (two identical runs, seed $20261220$).
+  \item \textbf{Lean~4.37.1 formal suite:} \texttt{code/lean/\allowbreak WorldModelSurgery.lean} (SHA-256 \texttt{\LeanShaShort\dots}, \LeanTheoremCount{} theorems, \LeanZeroAxiomCount{} zero-axiom \texttt{[]}, \LeanStdAxiomCount{} core-axiom, $0$ \texttt{sorry}, $0$ \texttt{native\ub decide}, $0$ custom axioms, $0$ warnings under \texttt{warningAsError = true}).
+  \item \textbf{Clean-room regeneration:} Running \texttt{make verify} executes \texttt{code/generate\ub artifacts.py} (regenerating \texttt{paper/generated\ub macros.tex}, all four vector PDFs and $300$-DPI PNGs, \texttt{deixiv/metadata.json}, and \texttt{deixiv/citation.bib}), compiles \texttt{paper/main.tex} via Tectonic with \texttt{SOURCE\ub DATE\ub EPOCH=0}, re-checks Lean, verifies both file hashes and runs the receipt tests in normal and optimized Python.
+\end{itemize}
+
+This Volume~III study builds on Volume~I foundations (final renumbered identifiers): \texttt{deixiv:\allowbreak 2026.0004} \citep{volumeI2026op6f} on observability-controllability limits, \texttt{deixiv:\allowbreak 2026.0006} \citep{volumeI2026fourwalls} on the four walls of post-hoc interpretability, \texttt{deixiv:\allowbreak 2026.0009} \citep{volumeI2026standard} on the Glass Brain engineering standard, \texttt{deixiv:\allowbreak 2026.0010} \citep{volumeI2026bundles} on stratified fiber bundles and holonomy isolation, \texttt{deixiv:\allowbreak 2026.0014} \citep{volumeI2026physics} on equivariant physical models, and \texttt{deixiv:\allowbreak 2026.0016} \citep{volumeI2026maurercartan} on Maurer-Cartan deformation geometry.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Probing versus causal abstraction.}
+Control tasks revealed early that high probing accuracy can measure probe memorization rather than model representation \citep{hewitt2019control}, and amnesic probing introduced nullspace removal to test whether encoded features are actually used \citep{elazar2021amnesic}. Causal abstraction formalizes this step through interchange interventions aligning high-level variables with neural subspaces \citep{geiger2021causal,geiger2023abstraction,geiger2023das}, later motivating representation finetuning \citep{wu2024reft}. Our work pairs that intervention square with a formal Lean~4 observational blindness proof, explicit $GL(d)$ pullback conjugation, and negative controls against norm matching and random subspaces.
+
+\paragraph{Emergent world models and shortcut learning.}
+Sequence models trained on board games can exhibit internal state representations that become linear in a relative coordinate frame \citep{li2023othello,nanda2023linear}. Yet behavioral evaluations grounded in formal automata show that apparently fluent models often conceal incoherent internal world models \citep{vafa2024worldmodel}, echoing broader shortcut-learning failures under distribution shift \citep{geirhos2020shortcut}. Our Domain~1 design reproduces identical in-distribution and probe accuracy across causal and shortcut regimes before separating them strictly by intervention, while Domain~2 avoids mislabeling chance-level base checkpoints as shortcut illusions.
+
+\paragraph{Representation geometry and Glass Brains.}
+The linear representation hypothesis distinguishes readout inner products from intervention geometry through causal inner products \citep{park2024linear}, and principled sparse autoencoder evaluations likewise show that unsupervised features can lag supervised directions for causal control \citep{makelov2024sae}. Within the DEIXIV monograph, our pullback invariance certificate operationalizes the gauge-invariance principles of stratified fiber bundles \citep{volumeI2026bundles} and complements physical-symmetry audits showing that exact outer laws do not automatically align hidden layers \citep{volumeI2026physics}.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Observational accuracy and linear probing answer whether state information is readable, not whether a model's transition law computes from it. Both our Lean~4.37.1 proof suite and our \DOneModels{}-model Transformer experiment show that matching accuracy, matching probes, and even matching post-surgery probes leave causal simulators and fragmented shortcuts completely entangled. Testing whether counterfactual state surgery commutes with the true transition law separates them cleanly ($\mathrm{AUROC}=\DOneSurgAuroc$, $p=\DOneSurgP$), while exact $GL(d)$ pullback conjugation preserves that separation to machine precision where Euclidean projection drifts.
+
+The Domain~2 Frame~B result exposes a clear frontier puzzle. When \texttt{SmolLM2-360M} and \texttt{Qwen3-Emb-0.6B} solve rotated container tracking at $1.000$ zero-shot accuracy and transfer a Frame~A probe at $1.000$, rank-$1$ edits at the prefix-final period token flip $0/24$ answers and shift margins by only $0.003$--$0.012$ against base margins of $\SmolMarginB$--$\QwenMarginB$. The separate 14B check also yielded no flips (Section~\ref{sec:scale}). Neither result proves shortcut reliance: state information may span multiple token positions, occupy a higher-rank subspace, or flow through nonlinear attention over the original object tokens.
+
+Three immediate follow-ups remain open. First, extending Domain~1 beyond full-table state-versus-tag dependence to held-out compositional transition rules will test causal generalization directly. Second, evaluating multi-site, higher-rank, full-vector, and zero-ablation interventions on the same prompts could help distinguish distributed causal storage from genuine syntactic shortcuts on Frame~B. Third, formalizing IEEE-754 floating-point error bounds alongside the exact rational $GL(d,\mathbb{Q})$ theorems would close the gap between algebraic certification and finite-precision execution.
+
+\bibliographystyle{plainnat}
+{\footnotesize\setlength{\bibsep}{0.9pt}\bibliography{references}}
+
+\clearpage
+\section*{\Large Appendix}
+
+This appendix provides full per-model Domain~1 records and layer-by-layer Domain~2 Frame~B measurements backing Tables~\ref{tab:d1_metrics} and~\ref{tab:d2_summary} and Figures~\ref{fig:d1} and~\ref{fig:d2}. Every entry is read directly from \texttt{code/data/v3\ub 3\ub world\ub model\ub surgery\ub receipt.json} (canonical SHA-256 \texttt{\ReceiptCanonShaShort\dots}).
+
+\subsection*{A. Domain 1 Per-Model Records}
+
+Table~\ref{tab:app_d1} lists all \DOneModels{} trained two-layer Transformers across both physics tasks, both regimes, and all three matched initialization seeds. Every model attains $1.000$ in-distribution accuracy, $1.000$ evaluation probe accuracy, and $1.000$ post-surgery probe accuracy. Causal models require slightly more epochs on average ($\DOneCausalEpochsMean$ vs.\ $\DOneShortcutEpochsMean$) to fit decorrelated tags, coinciding with the small weight-norm gap ($\DOneCausalWeightLTwo$ vs.\ $\DOneShortcutWeightLTwo$), while every individual causal model achieves $1.000$ commutation and every shortcut model achieves $0.000$.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{@{}llrrrrrrrrr@{}}
+    \toprule
+    Task & Regime & Seed & Ep. & ID & Prb & Comm & NM-comm & Rand & Act $L_2$ & Weight $L_2$ \\
+    \midrule
+    \texttt{toroidal\_grid\_2d} & causal & 0 & 145 & 1.000 & 1.000 & 1.000 & 1.000 & 0.375 & 9.855 & 79.53 \\
+    \texttt{toroidal\_grid\_2d} & causal & 1 & 138 & 1.000 & 1.000 & 1.000 & 1.000 & 0.361 & 10.556 & 78.94 \\
+    \texttt{toroidal\_grid\_2d} & causal & 2 & 144 & 1.000 & 1.000 & 1.000 & 1.000 & 0.292 & 10.631 & 80.15 \\
+    \texttt{toroidal\_grid\_2d} & shortcut & 0 & 122 & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 13.118 & 78.32 \\
+    \texttt{toroidal\_grid\_2d} & shortcut & 1 & 113 & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 12.359 & 77.72 \\
+    \texttt{toroidal\_grid\_2d} & shortcut & 2 & 122 & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 11.193 & 78.81 \\
+    \texttt{conservation\_2d} & causal & 0 & 124 & 1.000 & 1.000 & 1.000 & 1.000 & 0.403 & 10.516 & 79.60 \\
+    \texttt{conservation\_2d} & causal & 1 & 143 & 1.000 & 1.000 & 1.000 & 1.000 & 0.417 & 10.222 & 79.32 \\
+    \texttt{conservation\_2d} & causal & 2 & 125 & 1.000 & 1.000 & 1.000 & 1.000 & 0.375 & 10.699 & 79.00 \\
+    \texttt{conservation\_2d} & shortcut & 0 & 123 & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 11.647 & 78.78 \\
+    \texttt{conservation\_2d} & shortcut & 1 & 128 & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 11.348 & 78.09 \\
+    \texttt{conservation\_2d} & shortcut & 2 & 118 & 1.000 & 1.000 & 0.000 & 0.000 & 0.000 & 12.173 & 77.74 \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{All \DOneModels{} Domain~1 trained Transformer records (from \texttt{domain\_1\_gridworld\_physics.models}). NM-comm denotes norm-matched surgery commutation; Rand denotes the equal-rank random-subspace control (identical to norm-matched random in every row). Note \texttt{conservation\_2d} denotes \texttt{conservation\_physics\_2d}.}
+  \label{tab:app_d1}
+\end{table}
+
+\subsection*{B. Domain 2 Solved Frame B Layers}
+
+Table~\ref{tab:app_d2} reports every probed layer of the two checkpoints that achieve $1.000$ zero-shot accuracy on Frame~B \texttt{container\_transfer} (\texttt{SmolLM2-360M}, base margin $\SmolMarginB$; \texttt{Qwen3-Embedding-0.6B}, base margin $\QwenMarginB$). Final layers (L31 and L27) are structurally unreachable after the prefix-final token and exhibit exact $0.0000$ margin shift. Among reachable layers, \texttt{SmolLM2-360M} L16 and \texttt{Qwen3-Embedding-0.6B} L0, L14, and L18 preserve $1.000$ cross-frame probe accuracy while inducing tiny margin perturbations that flip $0/24$ answers.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Model & Layer & Reachable & Frame B zs & Frame B prb & Flip-to-donor & $\Delta$margin (donor) \\
+    \midrule
+    \texttt{SmolLM2-360M} & 0 & Yes & $1.000$ & $0.500$ & $0.000$ & $-0.0003$ \\
+    \texttt{SmolLM2-360M} & 5 & Yes & $1.000$ & $0.500$ & $0.000$ & $+0.0082$ \\
+    \texttt{SmolLM2-360M} & 10 & Yes & $1.000$ & $0.500$ & $0.000$ & $-0.0021$ \\
+    \texttt{SmolLM2-360M} & \textbf{16} & Yes & $1.000$ & \textbf{1.000} & $0.000$ & $-0.0033$ \\
+    \texttt{SmolLM2-360M} & 21 & Yes & $1.000$ & $0.500$ & $0.000$ & $-0.0018$ \\
+    \texttt{SmolLM2-360M} & 26 & Yes & $1.000$ & $0.500$ & $0.000$ & $-0.0004$ \\
+    \texttt{SmolLM2-360M} & 31 & No & $1.000$ & $0.667$ & $0.000$ & $+0.0000$ \\
+    \midrule
+    \texttt{Qwen3-Emb-0.6B} & \textbf{0} & Yes & $1.000$ & \textbf{1.000} & $0.000$ & $-0.0117$ \\
+    \texttt{Qwen3-Emb-0.6B} & 4 & Yes & $1.000$ & $0.500$ & $0.000$ & $+0.0040$ \\
+    \texttt{Qwen3-Emb-0.6B} & 9 & Yes & $1.000$ & $0.667$ & $0.000$ & $-0.0151$ \\
+    \texttt{Qwen3-Emb-0.6B} & \textbf{14} & Yes & $1.000$ & \textbf{1.000} & $0.000$ & $-0.0041$ \\
+    \texttt{Qwen3-Emb-0.6B} & \textbf{18} & Yes & $1.000$ & \textbf{1.000} & $0.000$ & $+0.0032$ \\
+    \texttt{Qwen3-Emb-0.6B} & 23 & Yes & $1.000$ & $0.500$ & $0.000$ & $-0.0022$ \\
+    \texttt{Qwen3-Emb-0.6B} & 27 & No & $1.000$ & $0.500$ & $0.000$ & $+0.0000$ \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Layer-by-layer Frame~B \texttt{container\ub transfer} results for the two solved pretrained checkpoints (from \texttt{domain\ub 2\ub pretrained\ub llms.models}). Frame~B probes are trained exclusively on Frame~A calibration activations. Positive $\Delta$margin indicates a shift toward the donor answer.}
+  \label{tab:app_d2}
+\end{table}
+
+\end{document}

@@ -1,0 +1,20 @@
+import BioBuddyCrucibleProofs
+
+#print axioms BioBuddyCrucible.aerobic_cone_subset_unreg
+#print axioms BioBuddyCrucible.aerobic_biomass_le_unreg_witness
+#print axioms BioBuddyCrucible.open_bypass_hides_double_ko_sl
+#print axioms BioBuddyCrucible.aerobic_parent1_viable
+#print axioms BioBuddyCrucible.aerobic_parent2_viable
+#print axioms BioBuddyCrucible.aerobic_double_ko_lethal
+#print axioms BioBuddyCrucible.o2_inactivation_exposes_latent_sl
+#print axioms BioBuddyCrucible.shared_pool_amplifies_overflow_slope
+#print axioms BioBuddyCrucible.dual_constraint_caps_respiration
+#print axioms BioBuddyCrucible.dual_constraint_increases_overflow
+#print axioms BioBuddyCrucible.concrete_zhuang_slope_cliff_collapse
+#print axioms BioBuddyCrucible.zero_flux_control_zero_lethality
+#print axioms BioBuddyCrucible.dispensable_strictly_separates_raw_vs_whole_cell
+#print axioms BioBuddyCrucible.buffered_isozyme_zero_risk
+#print axioms BioBuddyCrucible.sole_enzyme_preserves_damage_order
+#print axioms BioBuddyCrucible.single_enzyme_positive_scaling_rank_iff
+#print axioms BioBuddyCrucible.uncertified_request_reports_zero
+#print axioms BioBuddyCrucible.reported_certified_le_verified

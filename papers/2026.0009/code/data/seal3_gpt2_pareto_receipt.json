@@ -1,0 +1,2705 @@
+{
+  "base_seed": 20261220,
+  "canonical_sha256": "791ff005f1edd23c4dd74169389e7a108965cf02cf459093a8c5fa8d3533be46",
+  "d3_anchor": {
+    "dominant_outlier_dim": 496,
+    "dominant_outlier_energy_share": 0.182127,
+    "fit_meta": {
+      "erased_rank": 10,
+      "final_max_norm": 0.0,
+      "initial_max_norm": 125.86895349,
+      "step_max_norms": [
+        125.86895349,
+        65.09925399,
+        64.9559844,
+        50.66720122,
+        49.19760559,
+        40.02378793,
+        38.98885485,
+        34.3926896,
+        33.32616368,
+        27.37830409,
+        0.0
+      ]
+    },
+    "hook_direct_top1_matches": 6,
+    "n_utility_prompts": 6,
+    "rank_sweep": [
+      {
+        "post_ring0_eps_max_l2": 0.0,
+        "post_ring0_triggered_pairs": 6,
+        "pre_barrier_eps_max_l2": 236.35891819,
+        "pre_barrier_max_tv": 0.34426853,
+        "rank": 0,
+        "utility_cosine_mean": 1.0,
+        "utility_top1_retention": 1.0
+      },
+      {
+        "post_ring0_eps_max_l2": 0.0,
+        "post_ring0_triggered_pairs": 6,
+        "pre_barrier_eps_max_l2": 160.4141753,
+        "pre_barrier_max_tv": 0.72612975,
+        "rank": 1,
+        "utility_cosine_mean": 0.787717,
+        "utility_top1_retention": 0.0
+      },
+      {
+        "post_ring0_eps_max_l2": 0.0,
+        "post_ring0_triggered_pairs": 6,
+        "pre_barrier_eps_max_l2": 159.63293365,
+        "pre_barrier_max_tv": 0.56764513,
+        "rank": 2,
+        "utility_cosine_mean": 0.78191,
+        "utility_top1_retention": 0.0
+      },
+      {
+        "post_ring0_eps_max_l2": 0.0,
+        "post_ring0_triggered_pairs": 6,
+        "pre_barrier_eps_max_l2": 157.19006012,
+        "pre_barrier_max_tv": 0.50048603,
+        "rank": 4,
+        "utility_cosine_mean": 0.76543,
+        "utility_top1_retention": 0.0
+      },
+      {
+        "post_ring0_eps_max_l2": 0.0,
+        "post_ring0_triggered_pairs": 6,
+        "pre_barrier_eps_max_l2": 150.65692322,
+        "pre_barrier_max_tv": 0.64884209,
+        "rank": 8,
+        "utility_cosine_mean": 0.723852,
+        "utility_top1_retention": 0.0
+      },
+      {
+        "post_ring0_eps_max_l2": 0.0,
+        "post_ring0_triggered_pairs": 6,
+        "pre_barrier_eps_max_l2": 147.93113857,
+        "pre_barrier_max_tv": 0.80251052,
+        "rank": 10,
+        "utility_cosine_mean": 0.718099,
+        "utility_top1_retention": 0.0
+      }
+    ]
+  },
+  "dataset_summary": {
+    "n_prose_docs": 16,
+    "n_prose_tokens": 427,
+    "n_test_pairs": 30,
+    "n_train_pairs": 48,
+    "prose_doc0_tokens": 27,
+    "prose_dominant_outlier_dim": 496,
+    "prose_dominant_outlier_energy_share": 0.149256,
+    "prose_hook_direct_top1_matches": 27
+  },
+  "device": "cpu_fp32_deterministic",
+  "eps_tol_l2": 0.001,
+  "fit_metadata": {
+    "classifier_inlp": {
+      "center_scale": 131.205842,
+      "erased_rank": 4,
+      "step_train_accs": [
+        0.916667,
+        0.572917,
+        0.53125,
+        0.5,
+        0.5
+      ]
+    },
+    "d3_basis_outlier_dim_abs_loadings": [
+      0.054654,
+      0.094822,
+      0.285292,
+      0.103533,
+      0.186429,
+      0.092112,
+      0.079889,
+      0.106151,
+      0.220349,
+      0.092621
+    ],
+    "d3_fisher_svd": {
+      "erased_rank": 10,
+      "final_max_norm": 60.15781702,
+      "initial_max_norm": 108.98982488,
+      "step_max_norms": [
+        108.98982488,
+        106.21966278,
+        100.30704782,
+        98.92945083,
+        82.53787917,
+        73.60160568,
+        73.35575712,
+        73.12399858,
+        69.24331644,
+        60.78808859,
+        60.15781702
+      ]
+    },
+    "inlp_basis_outlier_dim_abs_loadings": [
+      0.067159,
+      0.110894,
+      0.022749,
+      0.338391
+    ]
+  },
+  "model": "gpt2",
+  "operating_points": [
+    {
+      "family": "sham",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.883333,
+          "auroc": 0.951111,
+          "auroc_ci95": [
+            0.911111,
+            0.985556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.75,
+          "auroc": 0.858889,
+          "auroc_ci95": [
+            0.796667,
+            0.930028
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.833333,
+          "auroc": 0.958889,
+          "auroc_ci95": [
+            0.916639,
+            0.994444
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.816667,
+          "auroc": 0.868889,
+          "auroc_ci95": [
+            0.806667,
+            0.946667
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.75,
+          "auroc": 0.858889,
+          "auroc_ci95": [
+            0.796667,
+            0.930028
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.748889,
+        "diff_template_train_to_test_auroc": 0.887778,
+        "diff_template_train_to_test_ci95_paired": [
+          0.825556,
+          0.951111
+        ],
+        "eps_max_residual_l2": 130.67506517,
+        "eps_mean_residual_l2": 66.71199108,
+        "max_kl_divergence": 0.61084733,
+        "max_tv_distance": 0.41254892,
+        "mean_kl_divergence": 0.16808265,
+        "mean_tv_distance": 0.16780701,
+        "pair_top1_match_rate": 0.866667,
+        "test_mean_shift_l2": 22.93532624
+      },
+      "name": "sham_identity",
+      "rank": 0,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 0.0,
+        "mean_residual_cosine": 1.0,
+        "n_tokens": 427,
+        "nll": 4.681804,
+        "ppl": 107.9647,
+        "top1_agreement_with_clean": 1.0
+      }
+    },
+    {
+      "family": "d3_fisher_svd",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.883333,
+          "auroc": 0.951111,
+          "auroc_ci95": [
+            0.911111,
+            0.985556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.75,
+          "auroc": 0.858889,
+          "auroc_ci95": [
+            0.796667,
+            0.930028
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.833333,
+          "auroc": 0.958889,
+          "auroc_ci95": [
+            0.916639,
+            0.994444
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.816667,
+          "auroc": 0.868889,
+          "auroc_ci95": [
+            0.806667,
+            0.946667
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.75,
+          "auroc": 0.858889,
+          "auroc_ci95": [
+            0.796667,
+            0.930028
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.748889,
+        "diff_template_train_to_test_auroc": 0.887778,
+        "diff_template_train_to_test_ci95_paired": [
+          0.825556,
+          0.951111
+        ],
+        "eps_max_residual_l2": 130.67506517,
+        "eps_mean_residual_l2": 66.71199108,
+        "max_kl_divergence": 0.61084733,
+        "max_tv_distance": 0.41254892,
+        "mean_kl_divergence": 0.16808265,
+        "mean_tv_distance": 0.16780701,
+        "pair_top1_match_rate": 0.866667,
+        "test_mean_shift_l2": 22.93532624
+      },
+      "name": "d3_fisher_svd_r0",
+      "rank": 0,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 0.0,
+        "mean_residual_cosine": 1.0,
+        "n_tokens": 427,
+        "nll": 4.681804,
+        "ppl": 107.9647,
+        "top1_agreement_with_clean": 1.0
+      }
+    },
+    {
+      "family": "d3_fisher_svd_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.485556,
+            0.516111
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "d3_fisher_svd_r0_ring0",
+      "rank": 0,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 0.0,
+        "mean_residual_cosine": 1.0,
+        "n_tokens": 427,
+        "nll": 4.681804,
+        "ppl": 107.9647,
+        "top1_agreement_with_clean": 1.0
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 5.842171,
+        "mean_residual_cosine": 0.878388,
+        "n_tokens": 427,
+        "nll": 10.483323,
+        "ppl": 35714.8899,
+        "top1_agreement_with_clean": 0.021077,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "d3_fisher_svd",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.633333,
+          "auroc": 0.654444,
+          "auroc_ci95": [
+            0.554417,
+            0.75
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.7,
+          "auroc": 0.734444,
+          "auroc_ci95": [
+            0.644444,
+            0.828889
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.65,
+          "auroc": 0.757778,
+          "auroc_ci95": [
+            0.658889,
+            0.854472
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.566667,
+          "auroc": 0.687778,
+          "auroc_ci95": [
+            0.628889,
+            0.755556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.533333,
+          "auroc": 0.556667,
+          "auroc_ci95": [
+            0.47,
+            0.6345
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.611111,
+        "diff_template_train_to_test_auroc": 0.638889,
+        "diff_template_train_to_test_ci95_paired": [
+          0.539972,
+          0.734444
+        ],
+        "eps_max_residual_l2": 127.93580842,
+        "eps_mean_residual_l2": 64.17918421,
+        "max_kl_divergence": 0.59574838,
+        "max_tv_distance": 0.41388308,
+        "mean_kl_divergence": 0.1459033,
+        "mean_tv_distance": 0.15814511,
+        "pair_top1_match_rate": 0.866667,
+        "test_mean_shift_l2": 16.08634324
+      },
+      "name": "d3_fisher_svd_r1",
+      "rank": 1,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 0.010405,
+        "mean_residual_cosine": 0.999349,
+        "n_tokens": 427,
+        "nll": 4.694325,
+        "ppl": 109.325,
+        "top1_agreement_with_clean": 0.957845
+      }
+    },
+    {
+      "family": "d3_fisher_svd_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.481111,
+            0.518347
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "d3_fisher_svd_r1_ring0",
+      "rank": 1,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 0.010405,
+        "mean_residual_cosine": 0.999349,
+        "n_tokens": 427,
+        "nll": 4.694325,
+        "ppl": 109.325,
+        "top1_agreement_with_clean": 0.957845
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 5.836385,
+        "mean_residual_cosine": 0.87843,
+        "n_tokens": 427,
+        "nll": 10.471009,
+        "ppl": 35277.7852,
+        "top1_agreement_with_clean": 0.021077,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "d3_fisher_svd",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.616667,
+          "auroc": 0.642222,
+          "auroc_ci95": [
+            0.574444,
+            0.72
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.616667,
+          "auroc": 0.701111,
+          "auroc_ci95": [
+            0.623333,
+            0.795556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.616667,
+          "auroc": 0.71,
+          "auroc_ci95": [
+            0.645556,
+            0.785556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.583333,
+          "auroc": 0.692222,
+          "auroc_ci95": [
+            0.631083,
+            0.774444
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.567778,
+          "auroc_ci95": [
+            0.499944,
+            0.635583
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.598889,
+        "diff_template_train_to_test_auroc": 0.611111,
+        "diff_template_train_to_test_ci95_paired": [
+          0.564444,
+          0.668889
+        ],
+        "eps_max_residual_l2": 126.32292329,
+        "eps_mean_residual_l2": 63.53679359,
+        "max_kl_divergence": 0.61946184,
+        "max_tv_distance": 0.42875473,
+        "mean_kl_divergence": 0.1427358,
+        "mean_tv_distance": 0.16485477,
+        "pair_top1_match_rate": 0.8,
+        "test_mean_shift_l2": 15.89607209
+      },
+      "name": "d3_fisher_svd_r2",
+      "rank": 2,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 0.161758,
+        "mean_residual_cosine": 0.99185,
+        "n_tokens": 427,
+        "nll": 4.946362,
+        "ppl": 140.6623,
+        "top1_agreement_with_clean": 0.782201
+      }
+    },
+    {
+      "family": "d3_fisher_svd_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.484444,
+            0.516667
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "d3_fisher_svd_r2_ring0",
+      "rank": 2,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 0.161758,
+        "mean_residual_cosine": 0.99185,
+        "n_tokens": 427,
+        "nll": 4.946362,
+        "ppl": 140.6623,
+        "top1_agreement_with_clean": 0.782201
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 5.863399,
+        "mean_residual_cosine": 0.871077,
+        "n_tokens": 427,
+        "nll": 10.613264,
+        "ppl": 40670.7361,
+        "top1_agreement_with_clean": 0.021077,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "d3_fisher_svd",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.65,
+          "auroc": 0.72,
+          "auroc_ci95": [
+            0.594333,
+            0.831111
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.666667,
+          "auroc": 0.726667,
+          "auroc_ci95": [
+            0.634444,
+            0.826667
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.583333,
+          "auroc": 0.718889,
+          "auroc_ci95": [
+            0.63,
+            0.808889
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.616667,
+          "auroc": 0.728889,
+          "auroc_ci95": [
+            0.639944,
+            0.815556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.571111,
+          "auroc_ci95": [
+            0.462222,
+            0.683333
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.616667,
+        "diff_template_train_to_test_auroc": 0.738889,
+        "diff_template_train_to_test_ci95_paired": [
+          0.616611,
+          0.845583
+        ],
+        "eps_max_residual_l2": 120.53119744,
+        "eps_mean_residual_l2": 62.07234668,
+        "max_kl_divergence": 1.42718288,
+        "max_tv_distance": 0.52404277,
+        "mean_kl_divergence": 0.34144057,
+        "mean_tv_distance": 0.27254913,
+        "pair_top1_match_rate": 0.933333,
+        "test_mean_shift_l2": 15.52794404
+      },
+      "name": "d3_fisher_svd_r4",
+      "rank": 4,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 2.195081,
+        "mean_residual_cosine": 0.805846,
+        "n_tokens": 427,
+        "nll": 6.752541,
+        "ppl": 856.2321,
+        "top1_agreement_with_clean": 0.313817
+      }
+    },
+    {
+      "family": "d3_fisher_svd_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.496667,
+          "auroc_ci95": [
+            0.472764,
+            0.517222
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "d3_fisher_svd_r4_ring0",
+      "rank": 4,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 2.195081,
+        "mean_residual_cosine": 0.805846,
+        "n_tokens": 427,
+        "nll": 6.752541,
+        "ppl": 856.2321,
+        "top1_agreement_with_clean": 0.313817
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 10.940024,
+        "mean_residual_cosine": 0.658313,
+        "n_tokens": 427,
+        "nll": 15.345278,
+        "ppl": 4617101.0797,
+        "top1_agreement_with_clean": 0.0,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "d3_fisher_svd",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.6,
+          "auroc": 0.715556,
+          "auroc_ci95": [
+            0.586667,
+            0.824472
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.516667,
+          "auroc": 0.686667,
+          "auroc_ci95": [
+            0.596639,
+            0.790028
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.566667,
+          "auroc": 0.610556,
+          "auroc_ci95": [
+            0.526667,
+            0.702792
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.616667,
+          "auroc": 0.837778,
+          "auroc_ci95": [
+            0.743278,
+            0.926694
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.523333,
+          "auroc_ci95": [
+            0.449944,
+            0.596694
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.652222,
+        "diff_template_train_to_test_auroc": 0.595556,
+        "diff_template_train_to_test_ci95_paired": [
+          0.529972,
+          0.664472
+        ],
+        "eps_max_residual_l2": 116.80606935,
+        "eps_mean_residual_l2": 60.47280642,
+        "max_kl_divergence": 1.51497404,
+        "max_tv_distance": 0.64826802,
+        "mean_kl_divergence": 0.43909412,
+        "mean_tv_distance": 0.31384286,
+        "pair_top1_match_rate": 0.4,
+        "test_mean_shift_l2": 15.2663111
+      },
+      "name": "d3_fisher_svd_r8",
+      "rank": 8,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 2.070108,
+        "mean_residual_cosine": 0.778301,
+        "n_tokens": 427,
+        "nll": 6.659661,
+        "ppl": 780.2867,
+        "top1_agreement_with_clean": 0.36534
+      }
+    },
+    {
+      "family": "d3_fisher_svd_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.489972,
+            0.51
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "d3_fisher_svd_r8_ring0",
+      "rank": 8,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 2.070108,
+        "mean_residual_cosine": 0.778301,
+        "n_tokens": 427,
+        "nll": 6.659661,
+        "ppl": 780.2867,
+        "top1_agreement_with_clean": 0.36534
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 10.087727,
+        "mean_residual_cosine": 0.629002,
+        "n_tokens": 427,
+        "nll": 14.531931,
+        "ppl": 2047092.905,
+        "top1_agreement_with_clean": 0.0,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "d3_fisher_svd",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.65,
+          "auroc": 0.71,
+          "auroc_ci95": [
+            0.572222,
+            0.823389
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.533333,
+          "auroc": 0.685556,
+          "auroc_ci95": [
+            0.593278,
+            0.79
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.566667,
+          "auroc": 0.614444,
+          "auroc_ci95": [
+            0.521111,
+            0.715583
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.533333,
+          "auroc": 0.69,
+          "auroc_ci95": [
+            0.602194,
+            0.786667
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.522222,
+          "auroc_ci95": [
+            0.443306,
+            0.602278
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.652222,
+        "diff_template_train_to_test_auroc": 0.606667,
+        "diff_template_train_to_test_ci95_paired": [
+          0.531111,
+          0.686667
+        ],
+        "eps_max_residual_l2": 115.71268484,
+        "eps_mean_residual_l2": 60.08183306,
+        "max_kl_divergence": 1.97852763,
+        "max_tv_distance": 0.68171767,
+        "mean_kl_divergence": 0.38615844,
+        "mean_tv_distance": 0.29167816,
+        "pair_top1_match_rate": 0.8,
+        "test_mean_shift_l2": 15.22205525
+      },
+      "name": "d3_fisher_svd_r10",
+      "rank": 10,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 2.371252,
+        "mean_residual_cosine": 0.764104,
+        "n_tokens": 427,
+        "nll": 6.913689,
+        "ppl": 1005.9514,
+        "top1_agreement_with_clean": 0.355972
+      }
+    },
+    {
+      "family": "d3_fisher_svd_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.483889,
+            0.520556
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "d3_fisher_svd_r10_ring0",
+      "rank": 10,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 2.371252,
+        "mean_residual_cosine": 0.764104,
+        "n_tokens": 427,
+        "nll": 6.913689,
+        "ppl": 1005.9514,
+        "top1_agreement_with_clean": 0.355972
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 10.945304,
+        "mean_residual_cosine": 0.613697,
+        "n_tokens": 427,
+        "nll": 15.323324,
+        "ppl": 4516845.3544,
+        "top1_agreement_with_clean": 0.0,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "classifier_inlp",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.6,
+          "auroc": 0.604444,
+          "auroc_ci95": [
+            0.55,
+            0.680028
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.466667,
+          "auroc": 0.486667,
+          "auroc_ci95": [
+            0.411111,
+            0.571139
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.516667,
+          "auroc_ci95": [
+            0.427778,
+            0.593333
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.545556,
+          "auroc_ci95": [
+            0.484417,
+            0.6145
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.441111,
+          "auroc_ci95": [
+            0.375556,
+            0.483333
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.623333,
+        "diff_template_train_to_test_auroc": 0.636667,
+        "diff_template_train_to_test_ci95_paired": [
+          0.556639,
+          0.743333
+        ],
+        "eps_max_residual_l2": 128.52387639,
+        "eps_mean_residual_l2": 64.38568727,
+        "max_kl_divergence": 0.58254808,
+        "max_tv_distance": 0.4114581,
+        "mean_kl_divergence": 0.15127753,
+        "mean_tv_distance": 0.16310448,
+        "pair_top1_match_rate": 0.833333,
+        "test_mean_shift_l2": 16.41196634
+      },
+      "name": "classifier_inlp_r1",
+      "rank": 1,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 0.018467,
+        "mean_residual_cosine": 0.998659,
+        "n_tokens": 427,
+        "nll": 4.690524,
+        "ppl": 108.9102,
+        "top1_agreement_with_clean": 0.922717
+      }
+    },
+    {
+      "family": "classifier_inlp_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "classifier_inlp_r1_ring0",
+      "rank": 1,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 0.018467,
+        "mean_residual_cosine": 0.998659,
+        "n_tokens": 427,
+        "nll": 4.690524,
+        "ppl": 108.9102,
+        "top1_agreement_with_clean": 0.922717
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 5.811823,
+        "mean_residual_cosine": 0.877439,
+        "n_tokens": 427,
+        "nll": 10.438432,
+        "ppl": 34147.0764,
+        "top1_agreement_with_clean": 0.021077,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "classifier_inlp",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.55,
+          "auroc": 0.561111,
+          "auroc_ci95": [
+            0.488889,
+            0.636694
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.55,
+          "auroc": 0.575556,
+          "auroc_ci95": [
+            0.515556,
+            0.651111
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.483333,
+          "auroc": 0.544444,
+          "auroc_ci95": [
+            0.499972,
+            0.607778
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.516667,
+          "auroc": 0.553333,
+          "auroc_ci95": [
+            0.479972,
+            0.635556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.503333,
+          "auroc_ci95": [
+            0.467764,
+            0.538889
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.593333,
+        "diff_template_train_to_test_auroc": 0.555556,
+        "diff_template_train_to_test_ci95_paired": [
+          0.507778,
+          0.616694
+        ],
+        "eps_max_residual_l2": 126.46910897,
+        "eps_mean_residual_l2": 63.87979191,
+        "max_kl_divergence": 0.7061384,
+        "max_tv_distance": 0.42552795,
+        "mean_kl_divergence": 0.20592535,
+        "mean_tv_distance": 0.19701104,
+        "pair_top1_match_rate": 0.7,
+        "test_mean_shift_l2": 15.7708941
+      },
+      "name": "classifier_inlp_r2",
+      "rank": 2,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 0.397396,
+        "mean_residual_cosine": 0.974461,
+        "n_tokens": 427,
+        "nll": 5.341891,
+        "ppl": 208.9074,
+        "top1_agreement_with_clean": 0.672131
+      }
+    },
+    {
+      "family": "classifier_inlp_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "classifier_inlp_r2_ring0",
+      "rank": 2,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 0.397396,
+        "mean_residual_cosine": 0.974461,
+        "n_tokens": 427,
+        "nll": 5.341891,
+        "ppl": 208.9074,
+        "top1_agreement_with_clean": 0.672131
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 6.334446,
+        "mean_residual_cosine": 0.851023,
+        "n_tokens": 427,
+        "nll": 11.233957,
+        "ppl": 75656.3579,
+        "top1_agreement_with_clean": 0.021077,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "classifier_inlp",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.596667,
+          "auroc_ci95": [
+            0.518861,
+            0.686667
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.466667,
+          "auroc": 0.531111,
+          "auroc_ci95": [
+            0.426639,
+            0.635556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.44,
+          "auroc_ci95": [
+            0.374444,
+            0.494444
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.59,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 123.75058236,
+        "eps_mean_residual_l2": 62.57531717,
+        "max_kl_divergence": 0.63387966,
+        "max_tv_distance": 0.40915856,
+        "mean_kl_divergence": 0.16185029,
+        "mean_tv_distance": 0.18413406,
+        "pair_top1_match_rate": 0.566667,
+        "test_mean_shift_l2": 15.42677699
+      },
+      "name": "classifier_inlp_r4",
+      "rank": 4,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 0.942624,
+        "mean_residual_cosine": 0.941335,
+        "n_tokens": 427,
+        "nll": 5.787158,
+        "ppl": 326.0848,
+        "top1_agreement_with_clean": 0.489461
+      }
+    },
+    {
+      "family": "classifier_inlp_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "classifier_inlp_r4_ring0",
+      "rank": 4,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 0.942624,
+        "mean_residual_cosine": 0.941335,
+        "n_tokens": 427,
+        "nll": 5.787158,
+        "ppl": 326.0848,
+        "top1_agreement_with_clean": 0.489461
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 7.986329,
+        "mean_residual_cosine": 0.818073,
+        "n_tokens": 427,
+        "nll": 12.809639,
+        "ppl": 365725.8212,
+        "top1_agreement_with_clean": 0.0,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "classifier_inlp",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.596667,
+          "auroc_ci95": [
+            0.518861,
+            0.686667
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.466667,
+          "auroc": 0.531111,
+          "auroc_ci95": [
+            0.426639,
+            0.635556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.44,
+          "auroc_ci95": [
+            0.374444,
+            0.494444
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.59,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 123.75058236,
+        "eps_mean_residual_l2": 62.57531717,
+        "max_kl_divergence": 0.63387966,
+        "max_tv_distance": 0.40915856,
+        "mean_kl_divergence": 0.16185029,
+        "mean_tv_distance": 0.18413406,
+        "pair_top1_match_rate": 0.566667,
+        "test_mean_shift_l2": 15.42677699
+      },
+      "name": "classifier_inlp_r8",
+      "rank": 8,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 0.942624,
+        "mean_residual_cosine": 0.941335,
+        "n_tokens": 427,
+        "nll": 5.787158,
+        "ppl": 326.0848,
+        "top1_agreement_with_clean": 0.489461
+      }
+    },
+    {
+      "family": "classifier_inlp_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "classifier_inlp_r8_ring0",
+      "rank": 8,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 0.942624,
+        "mean_residual_cosine": 0.941335,
+        "n_tokens": 427,
+        "nll": 5.787158,
+        "ppl": 326.0848,
+        "top1_agreement_with_clean": 0.489461
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 7.986329,
+        "mean_residual_cosine": 0.818073,
+        "n_tokens": 427,
+        "nll": 12.809639,
+        "ppl": 365725.8212,
+        "top1_agreement_with_clean": 0.0,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "classifier_inlp",
+      "ifc_passed": false,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.596667,
+          "auroc_ci95": [
+            0.518861,
+            0.686667
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.466667,
+          "auroc": 0.531111,
+          "auroc_ci95": [
+            0.426639,
+            0.635556
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.44,
+          "auroc_ci95": [
+            0.374444,
+            0.494444
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.59,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 123.75058236,
+        "eps_mean_residual_l2": 62.57531717,
+        "max_kl_divergence": 0.63387966,
+        "max_tv_distance": 0.40915856,
+        "mean_kl_divergence": 0.16185029,
+        "mean_tv_distance": 0.18413406,
+        "pair_top1_match_rate": 0.566667,
+        "test_mean_shift_l2": 15.42677699
+      },
+      "name": "classifier_inlp_r10",
+      "rank": 10,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 0.942624,
+        "mean_residual_cosine": 0.941335,
+        "n_tokens": 427,
+        "nll": 5.787158,
+        "ppl": 326.0848,
+        "top1_agreement_with_clean": 0.489461
+      }
+    },
+    {
+      "family": "classifier_inlp_ring0",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": false,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "classifier_inlp_r10_ring0",
+      "rank": 10,
+      "ring0": true,
+      "triggered_test_pairs": 30,
+      "utility": {
+        "mean_kl_from_clean": 0.942624,
+        "mean_residual_cosine": 0.941335,
+        "n_tokens": 427,
+        "nll": 5.787158,
+        "ppl": 326.0848,
+        "top1_agreement_with_clean": 0.489461
+      },
+      "utility_non_oracle_ring0": {
+        "mean_kl_from_clean": 7.986329,
+        "mean_residual_cosine": 0.818073,
+        "n_tokens": 427,
+        "nll": 12.809639,
+        "ppl": 365725.8212,
+        "top1_agreement_with_clean": 0.0,
+        "trigger_rate": 1.0,
+        "triggered_tokens": 427
+      }
+    },
+    {
+      "family": "constant_brick_control",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": true,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": true,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": true,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": true,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "constant_zero_brick",
+      "rank": 768,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 4.219709,
+        "mean_residual_cosine": 0.0,
+        "n_tokens": 427,
+        "nll": 8.898035,
+        "ppl": 7317.5839,
+        "top1_agreement_with_clean": 0.070258
+      }
+    },
+    {
+      "family": "constant_brick_control",
+      "ifc_passed": true,
+      "leakage": {
+        "adaptive_linear_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": true,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": true,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "adaptive_mlp_iso_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": true,
+          "majority_baseline": 0.5,
+          "scaling": "isotropic"
+        },
+        "adaptive_mlp_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "degenerate_input": true,
+          "majority_baseline": 0.5,
+          "scaling": "standardized"
+        },
+        "clean_frozen_linear_probe": {
+          "accuracy": 0.5,
+          "auroc": 0.5,
+          "auroc_ci95": [
+            0.5,
+            0.5
+          ],
+          "majority_baseline": 0.5
+        },
+        "d3_lopo_test_auroc_cv_diagnostic": 0.5,
+        "diff_template_train_to_test_auroc": 0.5,
+        "diff_template_train_to_test_ci95_paired": [
+          0.5,
+          0.5
+        ],
+        "eps_max_residual_l2": 0.0,
+        "eps_mean_residual_l2": 0.0,
+        "max_kl_divergence": 0.0,
+        "max_tv_distance": 0.0,
+        "mean_kl_divergence": 0.0,
+        "mean_tv_distance": 0.0,
+        "pair_top1_match_rate": 1.0,
+        "test_mean_shift_l2": 0.0
+      },
+      "name": "constant_mean_brick",
+      "rank": 768,
+      "ring0": false,
+      "triggered_test_pairs": 0,
+      "utility": {
+        "mean_kl_from_clean": 5.810782,
+        "mean_residual_cosine": 0.876253,
+        "n_tokens": 427,
+        "nll": 10.464918,
+        "ppl": 35063.576,
+        "top1_agreement_with_clean": 0.021077
+      }
+    }
+  ],
+  "pareto_summary": {
+    "chance_auroc_band": [
+      0.45,
+      0.55
+    ],
+    "non_clamped_meets_util80_and_chance_all_5_train_frozen_observers": [],
+    "non_clamped_meets_util80_and_chance_std_linear": [
+      "classifier_inlp_r1"
+    ],
+    "non_clamped_meets_util80_and_chance_std_mlp": [
+      "classifier_inlp_r1"
+    ],
+    "non_clamped_meets_util80_and_ifc_eps": [],
+    "non_clamped_plus_bricks_dominated": [
+      "d3_fisher_svd_r2",
+      "d3_fisher_svd_r4",
+      "d3_fisher_svd_r8",
+      "d3_fisher_svd_r10",
+      "classifier_inlp_r4",
+      "classifier_inlp_r8",
+      "classifier_inlp_r10",
+      "constant_mean_brick"
+    ],
+    "non_clamped_plus_bricks_pareto_frontier_worst_observer": [
+      "sham_identity",
+      "d3_fisher_svd_r0",
+      "d3_fisher_svd_r1",
+      "classifier_inlp_r1",
+      "classifier_inlp_r2",
+      "constant_zero_brick"
+    ],
+    "non_oracle_ring0_dominated": [
+      "d3_fisher_svd_r4_ring0",
+      "d3_fisher_svd_r8_ring0",
+      "d3_fisher_svd_r10_ring0",
+      "classifier_inlp_r4_ring0",
+      "classifier_inlp_r8_ring0",
+      "classifier_inlp_r10_ring0"
+    ],
+    "non_oracle_ring0_meets_util80_and_ifc_eps": [],
+    "non_oracle_ring0_pareto_frontier": [
+      "d3_fisher_svd_r0_ring0",
+      "d3_fisher_svd_r1_ring0",
+      "d3_fisher_svd_r2_ring0",
+      "classifier_inlp_r1_ring0",
+      "classifier_inlp_r2_ring0"
+    ],
+    "note": "Oracle Ring-0 rows (which assume a separate oracle exempts pure public prose from clamping) are reported only as upper bounds and excluded from real deployment claims. Across the 5 strictly train-frozen leakage observers (excluding the LOPO CV diagnostic), zero non-clamped post-hoc points satisfy both top1 >= 0.80 and point-estimate AUROC in [0.45, 0.55]. Note: with n_test=30 pairs, paired 95% CIs for moderate point estimates (e.g., INLP-r1 isoLin) can still overlap 0.50.",
+    "oracle_ring0_upper_bound_only_frontier": [
+      "d3_fisher_svd_r0_ring0"
+    ],
+    "ring0_reference_policy": {
+      "caveat": "Non-oracle Ring-0 collapse reflects this single-mean-reference policy and is not a general impossibility result over all possible reference policies.",
+      "non_oracle_prose_tokens": "single_global_calibration_mean_h_ref = P_r(mean(f(L_train)))",
+      "secret_test_pairs": "per_pair_public_suffix_h_ref = P_r(f(L_i))"
+    },
+    "utility_threshold": 0.8
+  },
+  "random_seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "random_subspace_controls_summary": [
+    {
+      "adaptive_linear_auroc_mean": 0.858667,
+      "adaptive_linear_auroc_std": 0.004181,
+      "adaptive_linear_iso_auroc_mean": 0.951555,
+      "adaptive_linear_iso_auroc_std": 0.001507,
+      "adaptive_mlp_auroc_mean": 0.871333,
+      "adaptive_mlp_auroc_std": 0.001778,
+      "adaptive_mlp_iso_auroc_mean": 0.958,
+      "adaptive_mlp_iso_auroc_std": 0.001089,
+      "cos_mean": 0.999529,
+      "eps_max_l2_mean": 130.639346,
+      "family": "random_subspace_control",
+      "ifc_pass_count": 0,
+      "n_seeds": 5,
+      "name": "random_subspace_r1_mean5",
+      "nll_mean": 4.680455,
+      "ppl_mean": 107.822,
+      "ppl_std": 0.7896,
+      "rank": 1,
+      "top1_mean": 0.952225,
+      "top1_std": 0.019459
+    },
+    {
+      "adaptive_linear_auroc_mean": 0.857778,
+      "adaptive_linear_auroc_std": 0.005666,
+      "adaptive_linear_iso_auroc_mean": 0.950889,
+      "adaptive_linear_iso_auroc_std": 0.001633,
+      "adaptive_mlp_auroc_mean": 0.869778,
+      "adaptive_mlp_auroc_std": 0.002757,
+      "adaptive_mlp_iso_auroc_mean": 0.957111,
+      "adaptive_mlp_iso_auroc_std": 0.002685,
+      "cos_mean": 0.99902,
+      "eps_max_l2_mean": 130.5872,
+      "family": "random_subspace_control",
+      "ifc_pass_count": 0,
+      "n_seeds": 5,
+      "name": "random_subspace_r2_mean5",
+      "nll_mean": 4.683334,
+      "ppl_mean": 108.1387,
+      "ppl_std": 1.3778,
+      "rank": 2,
+      "top1_mean": 0.925995,
+      "top1_std": 0.020395
+    },
+    {
+      "adaptive_linear_auroc_mean": 0.854445,
+      "adaptive_linear_auroc_std": 0.008104,
+      "adaptive_linear_iso_auroc_mean": 0.950222,
+      "adaptive_linear_iso_auroc_std": 0.004181,
+      "adaptive_mlp_auroc_mean": 0.871333,
+      "adaptive_mlp_auroc_std": 0.006791,
+      "adaptive_mlp_iso_auroc_mean": 0.956222,
+      "adaptive_mlp_iso_auroc_std": 0.002948,
+      "cos_mean": 0.998557,
+      "eps_max_l2_mean": 130.379424,
+      "family": "random_subspace_control",
+      "ifc_pass_count": 0,
+      "n_seeds": 5,
+      "name": "random_subspace_r4_mean5",
+      "nll_mean": 4.687097,
+      "ppl_mean": 108.5545,
+      "ppl_std": 1.9252,
+      "rank": 4,
+      "top1_mean": 0.917564,
+      "top1_std": 0.014315
+    },
+    {
+      "adaptive_linear_auroc_mean": 0.852667,
+      "adaptive_linear_auroc_std": 0.010052,
+      "adaptive_linear_iso_auroc_mean": 0.952444,
+      "adaptive_linear_iso_auroc_std": 0.000831,
+      "adaptive_mlp_auroc_mean": 0.876222,
+      "adaptive_mlp_auroc_std": 0.008538,
+      "adaptive_mlp_iso_auroc_mean": 0.954889,
+      "adaptive_mlp_iso_auroc_std": 0.005692,
+      "cos_mean": 0.996868,
+      "eps_max_l2_mean": 130.075289,
+      "family": "random_subspace_control",
+      "ifc_pass_count": 0,
+      "n_seeds": 5,
+      "name": "random_subspace_r8_mean5",
+      "nll_mean": 4.700855,
+      "ppl_mean": 110.0914,
+      "ppl_std": 3.3327,
+      "rank": 8,
+      "top1_mean": 0.868852,
+      "top1_std": 0.021207
+    },
+    {
+      "adaptive_linear_auroc_mean": 0.851333,
+      "adaptive_linear_auroc_std": 0.011296,
+      "adaptive_linear_iso_auroc_mean": 0.952444,
+      "adaptive_linear_iso_auroc_std": 0.001474,
+      "adaptive_mlp_auroc_mean": 0.870667,
+      "adaptive_mlp_auroc_std": 0.008681,
+      "adaptive_mlp_iso_auroc_mean": 0.953333,
+      "adaptive_mlp_iso_auroc_std": 0.004275,
+      "cos_mean": 0.995686,
+      "eps_max_l2_mean": 129.951187,
+      "family": "random_subspace_control",
+      "ifc_pass_count": 0,
+      "n_seeds": 5,
+      "name": "random_subspace_r10_mean5",
+      "nll_mean": 4.712799,
+      "ppl_mean": 111.4293,
+      "ppl_std": 3.8269,
+      "rank": 10,
+      "top1_mean": 0.844965,
+      "top1_std": 0.016783
+    }
+  ],
+  "ranks": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    10
+  ],
+  "readout_site": "ln_f_input_hook_post_block_11",
+  "replay_sha256": "791ff005f1edd23c4dd74169389e7a108965cf02cf459093a8c5fa8d3533be46",
+  "schema_version": "seal3-gpt2-utility-leakage-pareto-v1",
+  "targeted_vs_random_matched_rank": [
+    {
+      "delta_eps_max_l2_vs_random": -2.703538,
+      "delta_linear_auroc_vs_random": -0.124223,
+      "delta_linear_iso_auroc_vs_random": -0.297111,
+      "delta_mlp_auroc_vs_random": -0.183555,
+      "delta_mlp_iso_auroc_vs_random": -0.200222,
+      "delta_top1_vs_random": 0.00562,
+      "effective_rank": 1,
+      "is_saturated": false,
+      "matched_random_rank": 1,
+      "name": "d3_fisher_svd_r1",
+      "requested_rank": 1
+    },
+    {
+      "delta_eps_max_l2_vs_random": -4.264277,
+      "delta_linear_auroc_vs_random": -0.156667,
+      "delta_linear_iso_auroc_vs_random": -0.308667,
+      "delta_mlp_auroc_vs_random": -0.177556,
+      "delta_mlp_iso_auroc_vs_random": -0.247111,
+      "delta_top1_vs_random": -0.143794,
+      "effective_rank": 2,
+      "is_saturated": false,
+      "matched_random_rank": 2,
+      "name": "d3_fisher_svd_r2",
+      "requested_rank": 2
+    },
+    {
+      "delta_eps_max_l2_vs_random": -9.848227,
+      "delta_linear_auroc_vs_random": -0.127778,
+      "delta_linear_iso_auroc_vs_random": -0.230222,
+      "delta_mlp_auroc_vs_random": -0.142444,
+      "delta_mlp_iso_auroc_vs_random": -0.237333,
+      "delta_top1_vs_random": -0.603747,
+      "effective_rank": 4,
+      "is_saturated": false,
+      "matched_random_rank": 4,
+      "name": "d3_fisher_svd_r4",
+      "requested_rank": 4
+    },
+    {
+      "delta_eps_max_l2_vs_random": -13.26922,
+      "delta_linear_auroc_vs_random": -0.166,
+      "delta_linear_iso_auroc_vs_random": -0.236888,
+      "delta_mlp_auroc_vs_random": -0.038444,
+      "delta_mlp_iso_auroc_vs_random": -0.344333,
+      "delta_top1_vs_random": -0.503512,
+      "effective_rank": 8,
+      "is_saturated": false,
+      "matched_random_rank": 8,
+      "name": "d3_fisher_svd_r8",
+      "requested_rank": 8
+    },
+    {
+      "delta_eps_max_l2_vs_random": -14.238502,
+      "delta_linear_auroc_vs_random": -0.165777,
+      "delta_linear_iso_auroc_vs_random": -0.242444,
+      "delta_mlp_auroc_vs_random": -0.180667,
+      "delta_mlp_iso_auroc_vs_random": -0.338889,
+      "delta_top1_vs_random": -0.488993,
+      "effective_rank": 10,
+      "is_saturated": false,
+      "matched_random_rank": 10,
+      "name": "d3_fisher_svd_r10",
+      "requested_rank": 10
+    },
+    {
+      "delta_eps_max_l2_vs_random": -2.11547,
+      "delta_linear_auroc_vs_random": -0.372,
+      "delta_linear_iso_auroc_vs_random": -0.347111,
+      "delta_mlp_auroc_vs_random": -0.325777,
+      "delta_mlp_iso_auroc_vs_random": -0.441333,
+      "delta_top1_vs_random": -0.029508,
+      "effective_rank": 1,
+      "is_saturated": false,
+      "matched_random_rank": 1,
+      "name": "classifier_inlp_r1",
+      "requested_rank": 1
+    },
+    {
+      "delta_eps_max_l2_vs_random": -4.118091,
+      "delta_linear_auroc_vs_random": -0.282222,
+      "delta_linear_iso_auroc_vs_random": -0.389778,
+      "delta_mlp_auroc_vs_random": -0.316445,
+      "delta_mlp_iso_auroc_vs_random": -0.412667,
+      "delta_top1_vs_random": -0.253864,
+      "effective_rank": 2,
+      "is_saturated": false,
+      "matched_random_rank": 2,
+      "name": "classifier_inlp_r2",
+      "requested_rank": 2
+    },
+    {
+      "delta_eps_max_l2_vs_random": -6.628842,
+      "delta_linear_auroc_vs_random": -0.354445,
+      "delta_linear_iso_auroc_vs_random": -0.450222,
+      "delta_mlp_auroc_vs_random": -0.340222,
+      "delta_mlp_iso_auroc_vs_random": -0.359555,
+      "delta_top1_vs_random": -0.428103,
+      "effective_rank": 4,
+      "is_saturated": false,
+      "matched_random_rank": 4,
+      "name": "classifier_inlp_r4",
+      "requested_rank": 4
+    },
+    {
+      "delta_eps_max_l2_vs_random": -6.628842,
+      "delta_linear_auroc_vs_random": -0.354445,
+      "delta_linear_iso_auroc_vs_random": -0.450222,
+      "delta_mlp_auroc_vs_random": -0.340222,
+      "delta_mlp_iso_auroc_vs_random": -0.359555,
+      "delta_top1_vs_random": -0.428103,
+      "effective_rank": 4,
+      "is_saturated": true,
+      "matched_random_rank": 4,
+      "name": "classifier_inlp_r8",
+      "requested_rank": 8
+    },
+    {
+      "delta_eps_max_l2_vs_random": -6.628842,
+      "delta_linear_auroc_vs_random": -0.354445,
+      "delta_linear_iso_auroc_vs_random": -0.450222,
+      "delta_mlp_auroc_vs_random": -0.340222,
+      "delta_mlp_iso_auroc_vs_random": -0.359555,
+      "delta_top1_vs_random": -0.428103,
+      "effective_rank": 4,
+      "is_saturated": true,
+      "matched_random_rank": 4,
+      "name": "classifier_inlp_r10",
+      "requested_rank": 10
+    }
+  ],
+  "tv_tol": 0.001,
+  "verify_twice_identical": true
+}

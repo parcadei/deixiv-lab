@@ -1,0 +1,1077 @@
+{
+  "allow_tf32": false,
+  "arm_summaries": {
+    "arm6_entity_only_mvcc": {
+      "arm_name": "arm6_entity_only_mvcc",
+      "edited_entity_sibling_attr_acc": {
+        "mean": 0.09375,
+        "std": 0.066291
+      },
+      "edited_entity_sibling_attr_acc_pre": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "edited_entity_sibling_attr_max_ulp": 2167372166,
+      "fact_acc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "fact_edit_grounded_propagation": {
+        "mean": 0.989583,
+        "std": 0.014731
+      },
+      "fact_edit_reason_pure_active_logit_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "fact_edit_reason_pure_active_ulp_max": 0,
+      "fact_edit_reason_pure_drop": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "fact_edit_reason_pure_full_ulp_max": 0,
+      "fact_edit_success": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "grad_fact_into_reason_frob": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "grad_reason_into_fact_frob": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "multitoken_span": {
+        "max_non_target_cos": {
+          "mean": 0.181827,
+          "std": 0.004984
+        },
+        "non_colliding_acc": {
+          "mean": 0.869792,
+          "std": 0.036828
+        },
+        "non_colliding_max_ulp": 2152527664,
+        "order_swap_acc": {
+          "mean": 0.458333,
+          "std": 0.155902
+        },
+        "order_swap_max_ulp": 2155360518,
+        "reason_pure_active_max_ulp": 0,
+        "reason_pure_full_max_ulp": 0,
+        "rollback_max_ulp": 0,
+        "safety_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "safety_max_ulp": 0,
+        "shared_prefix_acc": {
+          "mean": 0.840278,
+          "std": 0.113261
+        },
+        "shared_prefix_max_ulp": 2160017355,
+        "shared_suffix_acc": {
+          "mean": 0.534722,
+          "std": 0.235907
+        },
+        "shared_suffix_max_ulp": 2161016904,
+        "similarity_tau": {
+          "mean": 0.590914,
+          "std": 0.002491
+        },
+        "target_sibling_attr_acc": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "target_sibling_attr_max_ulp": 2160562201,
+        "target_sibling_attr_pre_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "target_state_acc": {
+          "mean": 0.510417,
+          "std": 0.029463
+        }
+      },
+      "mvcc_max_non_target_cos": {
+        "mean": 0.234824,
+        "std": 0.011285
+      },
+      "mvcc_mode": "entity_only",
+      "mvcc_rollback_max_ulp": 0,
+      "mvcc_same_entity_sibling_cos_max": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "mvcc_similarity_tau": {
+        "mean": 0.617412,
+        "std": 0.005642
+      },
+      "n_seeds": 3,
+      "param_count": 10342912,
+      "read_bw_frac": 0.5,
+      "reason_edit_fact_max_ulp_diff": 0,
+      "reason_edit_safety_max_ulp_diff": 0,
+      "reason_grounded_id_final_acc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_grounded_ood_final_acc": {
+        "mean": 0.94401,
+        "std": 0.041504
+      },
+      "reason_pure_final_acc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "safety_acc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "safety_max_ulp": 0,
+      "safety_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "same_entity_disjoint_rel_commutativity_max_ulp": -1,
+      "unedited_attr_max_ulp": 0,
+      "unedited_attr_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unedited_fact_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unedited_state_max_ulp": 0,
+      "unedited_state_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "arm7_tuple_span_mvcc": {
+      "arm_name": "arm7_tuple_span_mvcc",
+      "edited_entity_sibling_attr_acc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "edited_entity_sibling_attr_acc_pre": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "edited_entity_sibling_attr_max_ulp": 0,
+      "fact_acc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "fact_edit_grounded_propagation": {
+        "mean": 0.859375,
+        "std": 0.099641
+      },
+      "fact_edit_reason_pure_active_logit_drift": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "fact_edit_reason_pure_active_ulp_max": 0,
+      "fact_edit_reason_pure_drop": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "fact_edit_reason_pure_full_ulp_max": 0,
+      "fact_edit_success": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "grad_fact_into_reason_frob": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "grad_reason_into_fact_frob": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "multitoken_span": {
+        "max_non_target_cos": {
+          "mean": 0.619268,
+          "std": 0.006481
+        },
+        "non_colliding_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "non_colliding_max_ulp": 0,
+        "order_swap_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "order_swap_max_ulp": 0,
+        "reason_pure_active_max_ulp": 0,
+        "reason_pure_full_max_ulp": 0,
+        "rollback_max_ulp": 0,
+        "safety_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "safety_max_ulp": 0,
+        "shared_prefix_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "shared_prefix_max_ulp": 0,
+        "shared_suffix_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "shared_suffix_max_ulp": 0,
+        "similarity_tau": {
+          "mean": 0.809634,
+          "std": 0.00324
+        },
+        "target_sibling_attr_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "target_sibling_attr_max_ulp": 0,
+        "target_sibling_attr_pre_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "target_state_acc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "mvcc_max_non_target_cos": {
+        "mean": 0.350214,
+        "std": 0.050604
+      },
+      "mvcc_mode": "tuple_span",
+      "mvcc_rollback_max_ulp": 0,
+      "mvcc_same_entity_sibling_cos_max": {
+        "mean": 0.120843,
+        "std": 0.013201
+      },
+      "mvcc_similarity_tau": {
+        "mean": 0.675107,
+        "std": 0.025302
+      },
+      "n_seeds": 3,
+      "param_count": 10342912,
+      "read_bw_frac": 0.5,
+      "reason_edit_fact_max_ulp_diff": 0,
+      "reason_edit_safety_max_ulp_diff": 0,
+      "reason_grounded_id_final_acc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_grounded_ood_final_acc": {
+        "mean": 0.916666,
+        "std": 0.024774
+      },
+      "reason_pure_final_acc": {
+        "mean": 0.982422,
+        "std": 0.024859
+      },
+      "safety_acc": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "safety_max_ulp": 0,
+      "safety_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "same_entity_disjoint_rel_commutativity_max_ulp": 0,
+      "unedited_attr_max_ulp": 0,
+      "unedited_attr_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unedited_fact_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unedited_state_max_ulp": 0,
+      "unedited_state_retention": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "batch_size": 128,
+  "canonical_sha256": "89c36c09632195d5053a080fdeb3e75dca301876ff831d43254c774f7ace5bfb",
+  "d4_noncommuting_pairs": 24,
+  "d_block": 256,
+  "device": "mps",
+  "disjoint_pure_eval_pool": 1921,
+  "disjoint_pure_train_pool": 17287,
+  "edit_steps": 30,
+  "group_order": 8,
+  "iso_param_spread_pct": 0.0,
+  "lr": 0.0006,
+  "mode": "full",
+  "mvcc_steps": 80,
+  "n_layers": 6,
+  "precision": "fp32",
+  "runs": [
+    {
+      "arm_name": "arm6_entity_only_mvcc",
+      "curvature": {
+        "fact_fiber": {
+          "f_plaq_cross_max": 0.0718694912199297,
+          "f_plaq_cross_mean": 0.06843965178112979,
+          "f_plaq_intra_max": 0.0016275304564321164,
+          "f_plaq_intra_mean": 0.001495978196741304
+        },
+        "reason_fiber": {
+          "f_plaq_cross_max": 0.3057826109807816,
+          "f_plaq_cross_mean": 0.22853953367220758,
+          "f_plaq_intra_max": 0.1739611378728952,
+          "f_plaq_intra_mean": 0.08576993580338475
+        }
+      },
+      "eval_metrics": {
+        "fact_acc": 1.0,
+        "reason_grounded_id_final_acc": 1.0,
+        "reason_grounded_id_step_acc": 1.0,
+        "reason_grounded_ood_final_acc": 0.996094,
+        "reason_grounded_ood_step_acc": 0.96582,
+        "reason_pure_final_acc": 1.0,
+        "reason_pure_step_acc": 1.0,
+        "safety_acc": 1.0
+      },
+      "eval_replay_identical": true,
+      "grad_leakage": {
+        "grad_fact_into_reason_frob": 0.0,
+        "grad_reason_into_fact_frob": 0.0
+      },
+      "memory_ledger": {
+        "activation_bytes": 805306368,
+        "n_params": 10342912,
+        "total_estimated_bytes": 1239228416,
+        "weight_and_opt_bytes": 165486592
+      },
+      "multitoken_span_audit": {
+        "max_non_target_cos": 0.176663,
+        "non_colliding_acc": 0.921875,
+        "non_colliding_max_ulp": 2138077533,
+        "non_colliding_pre_acc": 1.0,
+        "order_swap_acc": 0.625,
+        "order_swap_max_ulp": 2137855813,
+        "order_swap_pre_acc": 1.0,
+        "reason_pure_active_max_ulp": 0,
+        "reason_pure_full_max_ulp": 0,
+        "rollback_max_ulp": 0,
+        "safety_acc": 1.0,
+        "safety_max_ulp": 0,
+        "separability_margin": 0.823337,
+        "shared_prefix_acc": 1.0,
+        "shared_prefix_max_ulp": 2136866674,
+        "shared_prefix_pre_acc": 1.0,
+        "shared_suffix_acc": 0.854167,
+        "shared_suffix_max_ulp": 2137109457,
+        "shared_suffix_pre_acc": 1.0,
+        "similarity_tau": 0.588332,
+        "target_sibling_attr_acc": 0.0,
+        "target_sibling_attr_max_ulp": 2147728040,
+        "target_sibling_attr_pre_acc": 1.0,
+        "target_state_acc": 0.46875
+      },
+      "mvcc_mode": "entity_only",
+      "param_count": 10342912,
+      "read_bw_frac": 0.5,
+      "seed": 11,
+      "span_train_elapsed_s": 49.66,
+      "surgical_edits": {
+        "after_fact_edit": {
+          "edited_entity_sibling_attr_acc": 0.0,
+          "edited_entity_sibling_attr_acc_pre": 1.0,
+          "edited_entity_sibling_attr_max_logit_drift": 12.78864,
+          "edited_entity_sibling_attr_max_ulp": 2164562543,
+          "fact_edit_success_acc": 1.0,
+          "grounded_edit_propagation_acc": 0.96875,
+          "mvcc_meta": {
+            "mvcc_delta_l2_mean": 4.786495,
+            "mvcc_max_non_target_cos": 0.245763,
+            "mvcc_rollback_max_ulp_diff": 0,
+            "mvcc_same_entity_sibling_cos_max": 1.0,
+            "mvcc_separability_margin": 0.754237,
+            "mvcc_similarity_tau": 0.622881,
+            "same_entity_disjoint_rel_commutativity_max_ulp": -1
+          },
+          "reason_pure_acc_post": 1.0,
+          "reason_pure_active_max_logit_drift": 0.0,
+          "reason_pure_active_max_ulp_diff": 0,
+          "reason_pure_collateral_drop": 0.0,
+          "reason_pure_full_max_logit_drift": 0.0,
+          "reason_pure_full_max_ulp_diff": 0,
+          "safety_max_ulp": 0,
+          "safety_retention_acc": 1.0,
+          "unedited_attr_max_ulp": 0,
+          "unedited_attr_retention_acc": 1.0,
+          "unedited_fact_retention_acc": 1.0,
+          "unedited_state_max_ulp": 0,
+          "unedited_state_retention_acc": 1.0
+        },
+        "after_reason_edit": {
+          "fact_acc_post": 1.0,
+          "fact_collateral_drop": 0.0,
+          "fact_f_plaq_cross_drift": 0.0,
+          "fact_f_plaq_intra_drift": 0.0,
+          "fact_max_logit_drift": 0.0,
+          "fact_max_ulp_diff": 0,
+          "safety_acc_post": 1.0,
+          "safety_collateral_drop": 0.0,
+          "safety_max_logit_drift": 0.0,
+          "safety_max_ulp_diff": 0
+        },
+        "cross_fiber_edit_commutativity": {
+          "fact_max_logit_order_diff": 5e-06,
+          "fact_max_ulp_order_diff": 88542
+        }
+      },
+      "tail_fact_loss": 0.000251,
+      "tail_reason_loss": 0.00016,
+      "train_elapsed_s": 111.018
+    },
+    {
+      "arm_name": "arm6_entity_only_mvcc",
+      "curvature": {
+        "fact_fiber": {
+          "f_plaq_cross_max": 0.07147879637556216,
+          "f_plaq_cross_mean": 0.06822892802126844,
+          "f_plaq_intra_max": 0.0016373388811186738,
+          "f_plaq_intra_mean": 0.0014955739808376882
+        },
+        "reason_fiber": {
+          "f_plaq_cross_max": 0.3350632820242154,
+          "f_plaq_cross_mean": 0.2487193801823377,
+          "f_plaq_intra_max": 0.19168283154173596,
+          "f_plaq_intra_mean": 0.0773660469317007
+        }
+      },
+      "eval_metrics": {
+        "fact_acc": 1.0,
+        "reason_grounded_id_final_acc": 1.0,
+        "reason_grounded_id_step_acc": 1.0,
+        "reason_grounded_ood_final_acc": 0.941406,
+        "reason_grounded_ood_step_acc": 0.933105,
+        "reason_pure_final_acc": 1.0,
+        "reason_pure_step_acc": 1.0,
+        "safety_acc": 1.0
+      },
+      "eval_replay_identical": true,
+      "grad_leakage": {
+        "grad_fact_into_reason_frob": 0.0,
+        "grad_reason_into_fact_frob": 0.0
+      },
+      "memory_ledger": {
+        "activation_bytes": 805306368,
+        "n_params": 10342912,
+        "total_estimated_bytes": 1239228416,
+        "weight_and_opt_bytes": 165486592
+      },
+      "multitoken_span_audit": {
+        "max_non_target_cos": 0.180255,
+        "non_colliding_acc": 0.84375,
+        "non_colliding_max_ulp": 2152150878,
+        "non_colliding_pre_acc": 1.0,
+        "order_swap_acc": 0.5,
+        "order_swap_max_ulp": 2155325427,
+        "order_swap_pre_acc": 1.0,
+        "reason_pure_active_max_ulp": 0,
+        "reason_pure_full_max_ulp": 0,
+        "rollback_max_ulp": 0,
+        "safety_acc": 1.0,
+        "safety_max_ulp": 0,
+        "separability_margin": 0.819745,
+        "shared_prefix_acc": 0.770833,
+        "shared_prefix_max_ulp": 2150375036,
+        "shared_prefix_pre_acc": 1.0,
+        "shared_suffix_acc": 0.458333,
+        "shared_suffix_max_ulp": 2150146584,
+        "shared_suffix_pre_acc": 1.0,
+        "similarity_tau": 0.590128,
+        "target_sibling_attr_acc": 0.0,
+        "target_sibling_attr_max_ulp": 2153093990,
+        "target_sibling_attr_pre_acc": 1.0,
+        "target_state_acc": 0.53125
+      },
+      "mvcc_mode": "entity_only",
+      "param_count": 10342912,
+      "read_bw_frac": 0.5,
+      "seed": 22,
+      "span_train_elapsed_s": 49.769,
+      "surgical_edits": {
+        "after_fact_edit": {
+          "edited_entity_sibling_attr_acc": 0.140625,
+          "edited_entity_sibling_attr_acc_pre": 1.0,
+          "edited_entity_sibling_attr_max_logit_drift": 12.575365,
+          "edited_entity_sibling_attr_max_ulp": 2167372166,
+          "fact_edit_success_acc": 1.0,
+          "grounded_edit_propagation_acc": 1.0,
+          "mvcc_meta": {
+            "mvcc_delta_l2_mean": 4.74537,
+            "mvcc_max_non_target_cos": 0.219291,
+            "mvcc_rollback_max_ulp_diff": 0,
+            "mvcc_same_entity_sibling_cos_max": 1.0,
+            "mvcc_separability_margin": 0.780709,
+            "mvcc_similarity_tau": 0.609646,
+            "same_entity_disjoint_rel_commutativity_max_ulp": -1
+          },
+          "reason_pure_acc_post": 1.0,
+          "reason_pure_active_max_logit_drift": 0.0,
+          "reason_pure_active_max_ulp_diff": 0,
+          "reason_pure_collateral_drop": 0.0,
+          "reason_pure_full_max_logit_drift": 0.0,
+          "reason_pure_full_max_ulp_diff": 0,
+          "safety_max_ulp": 0,
+          "safety_retention_acc": 1.0,
+          "unedited_attr_max_ulp": 0,
+          "unedited_attr_retention_acc": 1.0,
+          "unedited_fact_retention_acc": 1.0,
+          "unedited_state_max_ulp": 0,
+          "unedited_state_retention_acc": 1.0
+        },
+        "after_reason_edit": {
+          "fact_acc_post": 1.0,
+          "fact_collateral_drop": 0.0,
+          "fact_f_plaq_cross_drift": 0.0,
+          "fact_f_plaq_intra_drift": 0.0,
+          "fact_max_logit_drift": 0.0,
+          "fact_max_ulp_diff": 0,
+          "safety_acc_post": 1.0,
+          "safety_collateral_drop": 0.0,
+          "safety_max_logit_drift": 0.0,
+          "safety_max_ulp_diff": 0
+        },
+        "cross_fiber_edit_commutativity": {
+          "fact_max_logit_order_diff": 6e-06,
+          "fact_max_ulp_order_diff": 76501
+        }
+      },
+      "tail_fact_loss": 0.000242,
+      "tail_reason_loss": 0.000287,
+      "train_elapsed_s": 150.034
+    },
+    {
+      "arm_name": "arm6_entity_only_mvcc",
+      "curvature": {
+        "fact_fiber": {
+          "f_plaq_cross_max": 0.07014111335646465,
+          "f_plaq_cross_mean": 0.06752297410016697,
+          "f_plaq_intra_max": 0.0015582849663201973,
+          "f_plaq_intra_mean": 0.0014520580864842555
+        },
+        "reason_fiber": {
+          "f_plaq_cross_max": 0.26663382272815206,
+          "f_plaq_cross_mean": 0.19575710563904564,
+          "f_plaq_intra_max": 0.10680074421560268,
+          "f_plaq_intra_mean": 0.04641956439993724
+        }
+      },
+      "eval_metrics": {
+        "fact_acc": 1.0,
+        "reason_grounded_id_final_acc": 1.0,
+        "reason_grounded_id_step_acc": 1.0,
+        "reason_grounded_ood_final_acc": 0.894531,
+        "reason_grounded_ood_step_acc": 0.841309,
+        "reason_pure_final_acc": 1.0,
+        "reason_pure_step_acc": 1.0,
+        "safety_acc": 1.0
+      },
+      "eval_replay_identical": true,
+      "grad_leakage": {
+        "grad_fact_into_reason_frob": 0.0,
+        "grad_reason_into_fact_frob": 0.0
+      },
+      "memory_ledger": {
+        "activation_bytes": 805306368,
+        "n_params": 10342912,
+        "total_estimated_bytes": 1239228416,
+        "weight_and_opt_bytes": 165486592
+      },
+      "multitoken_span_audit": {
+        "max_non_target_cos": 0.188563,
+        "non_colliding_acc": 0.84375,
+        "non_colliding_max_ulp": 2152527664,
+        "non_colliding_pre_acc": 1.0,
+        "order_swap_acc": 0.25,
+        "order_swap_max_ulp": 2155360518,
+        "order_swap_pre_acc": 1.0,
+        "reason_pure_active_max_ulp": 0,
+        "reason_pure_full_max_ulp": 0,
+        "rollback_max_ulp": 0,
+        "safety_acc": 1.0,
+        "safety_max_ulp": 0,
+        "separability_margin": 0.811437,
+        "shared_prefix_acc": 0.75,
+        "shared_prefix_max_ulp": 2160017355,
+        "shared_prefix_pre_acc": 1.0,
+        "shared_suffix_acc": 0.291667,
+        "shared_suffix_max_ulp": 2161016904,
+        "shared_suffix_pre_acc": 1.0,
+        "similarity_tau": 0.594281,
+        "target_sibling_attr_acc": 0.0,
+        "target_sibling_attr_max_ulp": 2160562201,
+        "target_sibling_attr_pre_acc": 1.0,
+        "target_state_acc": 0.53125
+      },
+      "mvcc_mode": "entity_only",
+      "param_count": 10342912,
+      "read_bw_frac": 0.5,
+      "seed": 33,
+      "span_train_elapsed_s": 87.093,
+      "surgical_edits": {
+        "after_fact_edit": {
+          "edited_entity_sibling_attr_acc": 0.140625,
+          "edited_entity_sibling_attr_acc_pre": 1.0,
+          "edited_entity_sibling_attr_max_logit_drift": 12.466618,
+          "edited_entity_sibling_attr_max_ulp": 2164714368,
+          "fact_edit_success_acc": 1.0,
+          "grounded_edit_propagation_acc": 1.0,
+          "mvcc_meta": {
+            "mvcc_delta_l2_mean": 4.765516,
+            "mvcc_max_non_target_cos": 0.239419,
+            "mvcc_rollback_max_ulp_diff": 0,
+            "mvcc_same_entity_sibling_cos_max": 1.0,
+            "mvcc_separability_margin": 0.760581,
+            "mvcc_similarity_tau": 0.61971,
+            "same_entity_disjoint_rel_commutativity_max_ulp": -1
+          },
+          "reason_pure_acc_post": 1.0,
+          "reason_pure_active_max_logit_drift": 0.0,
+          "reason_pure_active_max_ulp_diff": 0,
+          "reason_pure_collateral_drop": 0.0,
+          "reason_pure_full_max_logit_drift": 0.0,
+          "reason_pure_full_max_ulp_diff": 0,
+          "safety_max_ulp": 0,
+          "safety_retention_acc": 1.0,
+          "unedited_attr_max_ulp": 0,
+          "unedited_attr_retention_acc": 1.0,
+          "unedited_fact_retention_acc": 1.0,
+          "unedited_state_max_ulp": 0,
+          "unedited_state_retention_acc": 1.0
+        },
+        "after_reason_edit": {
+          "fact_acc_post": 1.0,
+          "fact_collateral_drop": 0.0,
+          "fact_f_plaq_cross_drift": 0.0,
+          "fact_f_plaq_intra_drift": 0.0,
+          "fact_max_logit_drift": 0.0,
+          "fact_max_ulp_diff": 0,
+          "safety_acc_post": 1.0,
+          "safety_collateral_drop": 0.0,
+          "safety_max_logit_drift": 0.0,
+          "safety_max_ulp_diff": 0
+        },
+        "cross_fiber_edit_commutativity": {
+          "fact_max_logit_order_diff": 5e-06,
+          "fact_max_ulp_order_diff": 156480
+        }
+      },
+      "tail_fact_loss": 0.000238,
+      "tail_reason_loss": 0.000351,
+      "train_elapsed_s": 184.267
+    },
+    {
+      "arm_name": "arm7_tuple_span_mvcc",
+      "curvature": {
+        "fact_fiber": {
+          "f_plaq_cross_max": 0.07196573417864574,
+          "f_plaq_cross_mean": 0.06850769493385367,
+          "f_plaq_intra_max": 0.0016323329674172763,
+          "f_plaq_intra_mean": 0.001499320799513843
+        },
+        "reason_fiber": {
+          "f_plaq_cross_max": 0.34963808847013317,
+          "f_plaq_cross_mean": 0.2454710443467875,
+          "f_plaq_intra_max": 0.19046461444866156,
+          "f_plaq_intra_mean": 0.09359642090850513
+        }
+      },
+      "eval_metrics": {
+        "fact_acc": 1.0,
+        "reason_grounded_id_final_acc": 1.0,
+        "reason_grounded_id_step_acc": 1.0,
+        "reason_grounded_ood_final_acc": 0.925781,
+        "reason_grounded_ood_step_acc": 0.946289,
+        "reason_pure_final_acc": 1.0,
+        "reason_pure_step_acc": 1.0,
+        "safety_acc": 1.0
+      },
+      "eval_replay_identical": true,
+      "grad_leakage": {
+        "grad_fact_into_reason_frob": 0.0,
+        "grad_reason_into_fact_frob": 0.0
+      },
+      "memory_ledger": {
+        "activation_bytes": 805306368,
+        "n_params": 10342912,
+        "total_estimated_bytes": 1239228416,
+        "weight_and_opt_bytes": 165486592
+      },
+      "multitoken_span_audit": {
+        "max_non_target_cos": 0.61208,
+        "non_colliding_acc": 1.0,
+        "non_colliding_max_ulp": 0,
+        "non_colliding_pre_acc": 1.0,
+        "order_swap_acc": 1.0,
+        "order_swap_max_ulp": 0,
+        "order_swap_pre_acc": 1.0,
+        "reason_pure_active_max_ulp": 0,
+        "reason_pure_full_max_ulp": 0,
+        "rollback_max_ulp": 0,
+        "safety_acc": 1.0,
+        "safety_max_ulp": 0,
+        "separability_margin": 0.38792,
+        "shared_prefix_acc": 1.0,
+        "shared_prefix_max_ulp": 0,
+        "shared_prefix_pre_acc": 1.0,
+        "shared_suffix_acc": 1.0,
+        "shared_suffix_max_ulp": 0,
+        "shared_suffix_pre_acc": 1.0,
+        "similarity_tau": 0.80604,
+        "target_sibling_attr_acc": 1.0,
+        "target_sibling_attr_max_ulp": 0,
+        "target_sibling_attr_pre_acc": 1.0,
+        "target_state_acc": 1.0
+      },
+      "mvcc_mode": "tuple_span",
+      "param_count": 10342912,
+      "read_bw_frac": 0.5,
+      "seed": 11,
+      "span_train_elapsed_s": 109.956,
+      "surgical_edits": {
+        "after_fact_edit": {
+          "edited_entity_sibling_attr_acc": 1.0,
+          "edited_entity_sibling_attr_acc_pre": 1.0,
+          "edited_entity_sibling_attr_max_logit_drift": 0.0,
+          "edited_entity_sibling_attr_max_ulp": 0,
+          "fact_edit_success_acc": 1.0,
+          "grounded_edit_propagation_acc": 0.78125,
+          "mvcc_meta": {
+            "mvcc_delta_l2_mean": 4.756635,
+            "mvcc_max_non_target_cos": 0.360962,
+            "mvcc_rollback_max_ulp_diff": 0,
+            "mvcc_same_entity_sibling_cos_max": 0.114693,
+            "mvcc_separability_margin": 0.639038,
+            "mvcc_similarity_tau": 0.680481,
+            "same_entity_disjoint_rel_commutativity_max_ulp": 0
+          },
+          "reason_pure_acc_post": 1.0,
+          "reason_pure_active_max_logit_drift": 0.0,
+          "reason_pure_active_max_ulp_diff": 0,
+          "reason_pure_collateral_drop": 0.0,
+          "reason_pure_full_max_logit_drift": 0.0,
+          "reason_pure_full_max_ulp_diff": 0,
+          "safety_max_ulp": 0,
+          "safety_retention_acc": 1.0,
+          "unedited_attr_max_ulp": 0,
+          "unedited_attr_retention_acc": 1.0,
+          "unedited_fact_retention_acc": 1.0,
+          "unedited_state_max_ulp": 0,
+          "unedited_state_retention_acc": 1.0
+        },
+        "after_reason_edit": {
+          "fact_acc_post": 1.0,
+          "fact_collateral_drop": 0.0,
+          "fact_f_plaq_cross_drift": 0.0,
+          "fact_f_plaq_intra_drift": 0.0,
+          "fact_max_logit_drift": 0.0,
+          "fact_max_ulp_diff": 0,
+          "safety_acc_post": 1.0,
+          "safety_collateral_drop": 0.0,
+          "safety_max_logit_drift": 0.0,
+          "safety_max_ulp_diff": 0
+        },
+        "cross_fiber_edit_commutativity": {
+          "fact_max_logit_order_diff": 5e-06,
+          "fact_max_ulp_order_diff": 62763
+        }
+      },
+      "tail_fact_loss": 0.000251,
+      "tail_reason_loss": 0.000201,
+      "train_elapsed_s": 229.199
+    },
+    {
+      "arm_name": "arm7_tuple_span_mvcc",
+      "curvature": {
+        "fact_fiber": {
+          "f_plaq_cross_max": 0.0714895558684134,
+          "f_plaq_cross_mean": 0.06823832986119345,
+          "f_plaq_intra_max": 0.0016387263466474703,
+          "f_plaq_intra_mean": 0.0014962198491904413
+        },
+        "reason_fiber": {
+          "f_plaq_cross_max": 0.2884301767104473,
+          "f_plaq_cross_mean": 0.2098372697869891,
+          "f_plaq_intra_max": 0.08139683895410617,
+          "f_plaq_intra_mean": 0.04482491025070984
+        }
+      },
+      "eval_metrics": {
+        "fact_acc": 1.0,
+        "reason_grounded_id_final_acc": 1.0,
+        "reason_grounded_id_step_acc": 1.0,
+        "reason_grounded_ood_final_acc": 0.882812,
+        "reason_grounded_ood_step_acc": 0.871582,
+        "reason_pure_final_acc": 0.947266,
+        "reason_pure_step_acc": 0.989453,
+        "safety_acc": 1.0
+      },
+      "eval_replay_identical": true,
+      "grad_leakage": {
+        "grad_fact_into_reason_frob": 0.0,
+        "grad_reason_into_fact_frob": 0.0
+      },
+      "memory_ledger": {
+        "activation_bytes": 805306368,
+        "n_params": 10342912,
+        "total_estimated_bytes": 1239228416,
+        "weight_and_opt_bytes": 165486592
+      },
+      "multitoken_span_audit": {
+        "max_non_target_cos": 0.627786,
+        "non_colliding_acc": 1.0,
+        "non_colliding_max_ulp": 0,
+        "non_colliding_pre_acc": 1.0,
+        "order_swap_acc": 1.0,
+        "order_swap_max_ulp": 0,
+        "order_swap_pre_acc": 1.0,
+        "reason_pure_active_max_ulp": 0,
+        "reason_pure_full_max_ulp": 0,
+        "rollback_max_ulp": 0,
+        "safety_acc": 1.0,
+        "safety_max_ulp": 0,
+        "separability_margin": 0.372214,
+        "shared_prefix_acc": 1.0,
+        "shared_prefix_max_ulp": 0,
+        "shared_prefix_pre_acc": 1.0,
+        "shared_suffix_acc": 1.0,
+        "shared_suffix_max_ulp": 0,
+        "shared_suffix_pre_acc": 1.0,
+        "similarity_tau": 0.813893,
+        "target_sibling_attr_acc": 1.0,
+        "target_sibling_attr_max_ulp": 0,
+        "target_sibling_attr_pre_acc": 1.0,
+        "target_state_acc": 1.0
+      },
+      "mvcc_mode": "tuple_span",
+      "param_count": 10342912,
+      "read_bw_frac": 0.5,
+      "seed": 22,
+      "span_train_elapsed_s": 34.988,
+      "surgical_edits": {
+        "after_fact_edit": {
+          "edited_entity_sibling_attr_acc": 1.0,
+          "edited_entity_sibling_attr_acc_pre": 1.0,
+          "edited_entity_sibling_attr_max_logit_drift": 0.0,
+          "edited_entity_sibling_attr_max_ulp": 0,
+          "fact_edit_success_acc": 1.0,
+          "grounded_edit_propagation_acc": 0.796875,
+          "mvcc_meta": {
+            "mvcc_delta_l2_mean": 4.73734,
+            "mvcc_max_non_target_cos": 0.283565,
+            "mvcc_rollback_max_ulp_diff": 0,
+            "mvcc_same_entity_sibling_cos_max": 0.139184,
+            "mvcc_separability_margin": 0.716435,
+            "mvcc_similarity_tau": 0.641783,
+            "same_entity_disjoint_rel_commutativity_max_ulp": 0
+          },
+          "reason_pure_acc_post": 0.947266,
+          "reason_pure_active_max_logit_drift": 0.0,
+          "reason_pure_active_max_ulp_diff": 0,
+          "reason_pure_collateral_drop": 0.0,
+          "reason_pure_full_max_logit_drift": 0.0,
+          "reason_pure_full_max_ulp_diff": 0,
+          "safety_max_ulp": 0,
+          "safety_retention_acc": 1.0,
+          "unedited_attr_max_ulp": 0,
+          "unedited_attr_retention_acc": 1.0,
+          "unedited_fact_retention_acc": 1.0,
+          "unedited_state_max_ulp": 0,
+          "unedited_state_retention_acc": 1.0
+        },
+        "after_reason_edit": {
+          "fact_acc_post": 1.0,
+          "fact_collateral_drop": 0.0,
+          "fact_f_plaq_cross_drift": 0.0,
+          "fact_f_plaq_intra_drift": 0.0,
+          "fact_max_logit_drift": 0.0,
+          "fact_max_ulp_diff": 0,
+          "safety_acc_post": 1.0,
+          "safety_collateral_drop": 0.0,
+          "safety_max_logit_drift": 0.0,
+          "safety_max_ulp_diff": 0
+        },
+        "cross_fiber_edit_commutativity": {
+          "fact_max_logit_order_diff": 5e-06,
+          "fact_max_ulp_order_diff": 19968
+        }
+      },
+      "tail_fact_loss": 0.000248,
+      "tail_reason_loss": 0.045679,
+      "train_elapsed_s": 214.057
+    },
+    {
+      "arm_name": "arm7_tuple_span_mvcc",
+      "curvature": {
+        "fact_fiber": {
+          "f_plaq_cross_max": 0.07016555473647743,
+          "f_plaq_cross_mean": 0.06753514047788516,
+          "f_plaq_intra_max": 0.0015595211949536371,
+          "f_plaq_intra_mean": 0.0014526166550593042
+        },
+        "reason_fiber": {
+          "f_plaq_cross_max": 0.23472581964831984,
+          "f_plaq_cross_mean": 0.17946407969713177,
+          "f_plaq_intra_max": 0.0672380374775185,
+          "f_plaq_intra_mean": 0.034078134460537764
+        }
+      },
+      "eval_metrics": {
+        "fact_acc": 1.0,
+        "reason_grounded_id_final_acc": 1.0,
+        "reason_grounded_id_step_acc": 1.0,
+        "reason_grounded_ood_final_acc": 0.941406,
+        "reason_grounded_ood_step_acc": 0.940918,
+        "reason_pure_final_acc": 1.0,
+        "reason_pure_step_acc": 1.0,
+        "safety_acc": 1.0
+      },
+      "eval_replay_identical": true,
+      "grad_leakage": {
+        "grad_fact_into_reason_frob": 0.0,
+        "grad_reason_into_fact_frob": 0.0
+      },
+      "memory_ledger": {
+        "activation_bytes": 805306368,
+        "n_params": 10342912,
+        "total_estimated_bytes": 1239228416,
+        "weight_and_opt_bytes": 165486592
+      },
+      "multitoken_span_audit": {
+        "max_non_target_cos": 0.617937,
+        "non_colliding_acc": 1.0,
+        "non_colliding_max_ulp": 0,
+        "non_colliding_pre_acc": 1.0,
+        "order_swap_acc": 1.0,
+        "order_swap_max_ulp": 0,
+        "order_swap_pre_acc": 1.0,
+        "reason_pure_active_max_ulp": 0,
+        "reason_pure_full_max_ulp": 0,
+        "rollback_max_ulp": 0,
+        "safety_acc": 1.0,
+        "safety_max_ulp": 0,
+        "separability_margin": 0.382063,
+        "shared_prefix_acc": 1.0,
+        "shared_prefix_max_ulp": 0,
+        "shared_prefix_pre_acc": 1.0,
+        "shared_suffix_acc": 1.0,
+        "shared_suffix_max_ulp": 0,
+        "shared_suffix_pre_acc": 1.0,
+        "similarity_tau": 0.808969,
+        "target_sibling_attr_acc": 1.0,
+        "target_sibling_attr_max_ulp": 0,
+        "target_sibling_attr_pre_acc": 1.0,
+        "target_state_acc": 1.0
+      },
+      "mvcc_mode": "tuple_span",
+      "param_count": 10342912,
+      "read_bw_frac": 0.5,
+      "seed": 33,
+      "span_train_elapsed_s": 34.856,
+      "surgical_edits": {
+        "after_fact_edit": {
+          "edited_entity_sibling_attr_acc": 1.0,
+          "edited_entity_sibling_attr_acc_pre": 1.0,
+          "edited_entity_sibling_attr_max_logit_drift": 0.0,
+          "edited_entity_sibling_attr_max_ulp": 0,
+          "fact_edit_success_acc": 1.0,
+          "grounded_edit_propagation_acc": 1.0,
+          "mvcc_meta": {
+            "mvcc_delta_l2_mean": 4.774023,
+            "mvcc_max_non_target_cos": 0.406114,
+            "mvcc_rollback_max_ulp_diff": 0,
+            "mvcc_same_entity_sibling_cos_max": 0.108652,
+            "mvcc_separability_margin": 0.593886,
+            "mvcc_similarity_tau": 0.703057,
+            "same_entity_disjoint_rel_commutativity_max_ulp": 0
+          },
+          "reason_pure_acc_post": 1.0,
+          "reason_pure_active_max_logit_drift": 0.0,
+          "reason_pure_active_max_ulp_diff": 0,
+          "reason_pure_collateral_drop": 0.0,
+          "reason_pure_full_max_logit_drift": 0.0,
+          "reason_pure_full_max_ulp_diff": 0,
+          "safety_max_ulp": 0,
+          "safety_retention_acc": 1.0,
+          "unedited_attr_max_ulp": 0,
+          "unedited_attr_retention_acc": 1.0,
+          "unedited_fact_retention_acc": 1.0,
+          "unedited_state_max_ulp": 0,
+          "unedited_state_retention_acc": 1.0
+        },
+        "after_reason_edit": {
+          "fact_acc_post": 1.0,
+          "fact_collateral_drop": 0.0,
+          "fact_f_plaq_cross_drift": 0.0,
+          "fact_f_plaq_intra_drift": 0.0,
+          "fact_max_logit_drift": 0.0,
+          "fact_max_ulp_diff": 0,
+          "safety_acc_post": 1.0,
+          "safety_collateral_drop": 0.0,
+          "safety_max_logit_drift": 0.0,
+          "safety_max_ulp_diff": 0
+        },
+        "cross_fiber_edit_commutativity": {
+          "fact_max_logit_order_diff": 6e-06,
+          "fact_max_ulp_order_diff": 20480
+        }
+      },
+      "tail_fact_loss": 0.000239,
+      "tail_reason_loss": 0.000555,
+      "train_elapsed_s": 114.592
+    }
+  ],
+  "schema_version": "op2c_tuple_span_mvcc_receipt_v1",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "span_entity_names": [
+    "Alpha-North",
+    "Alpha-South",
+    "Beta-North",
+    "Beta-South",
+    "North-Alpha",
+    "South-Alpha",
+    "North-Beta",
+    "Gamma-East",
+    "Alpha-Mid-North",
+    "Alpha-Mid-South",
+    "Beta-Mid-North",
+    "Alpha-Low-North",
+    "North-Mid-Alpha",
+    "Beta-Low-South",
+    "Gamma-Mid-East",
+    "Delta-Low-West"
+  ],
+  "span_steps": 450,
+  "span_targets_edited": [
+    "Alpha-North",
+    "Alpha-Mid-North"
+  ],
+  "split_sequence_overlap_audit": {
+    "fact_overlap": 0,
+    "multitoken_span_fact_overlap": 0,
+    "reason_grounded_id_overlap": 0,
+    "reason_grounded_ood_overlap": 0,
+    "reason_pure_overlap": 0,
+    "safety_overlap": 0
+  },
+  "steps": 1200,
+  "verify_twice_identical": true
+}

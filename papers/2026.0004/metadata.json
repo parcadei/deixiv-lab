@@ -1,0 +1,99 @@
+{
+  "id": "deixiv:2026.0004",
+  "number": "2026.0004",
+  "title": "Breaking the Observability-Controllability Wall with Fisher-Weighted Multi-Step Control",
+  "shortTitle": "Op6-F: Breaking the 44\u201364\u00b0 Editing Wall",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-19",
+  "categories": [
+    "cs.LG",
+    "cs.SY",
+    "cs.AI"
+  ],
+  "keywords": [
+    "Mechanistic interpretability",
+    "Activation editing",
+    "Morgan decoupling",
+    "Fisher weighting",
+    "Adjoint control",
+    "Interval arithmetic"
+  ],
+  "status": "published",
+  "license": "MIT",
+  "pages": 12,
+  "repository": "https://github.com/parcadei",
+  "pdf": "assets/papers/2026.0004/main.pdf",
+  "bib": "assets/papers/2026.0004/citation.bib",
+  "bibtex": "@misc{dei2026op6f,\n  author = {dei},\n  title = {{Breaking the Observability-Controllability Wall with Fisher-Weighted Multi-Step Control}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0004},\n  url = {https://deixiv.org/papers/2026.0004/}\n}\n",
+  "structuredAbstract": {
+    "question": "Why do high-accuracy linear probes and sparse autoencoder steering vectors fail to flip a target output without disturbing protected outputs, and how much clean control is recoverable with output-constrained adjoint optimization?",
+    "methods": "We evaluate eight activation-editing operators (linear probe, 4x TopK-12 SAE, pullback, nullspace projection, distributed adjoint, Cayley rotation, commutator bracket, and Cayley joint shooting) across five discovery seeds on three trained surrogates (Loop MoE, deterministic Flow, and stochastic Bridge), with 160-bit MPFR local Jacobian enclosures on 15 discovery witnesses. We then confirm a Fisher-weighted, damped six-step multi-site solver (Op6-F) at fixed 1x budget on five fresh seeds.",
+    "results": "None of the eight original arms passed the pre-specified safety screen on all three beds simultaneously. On five fresh confirmation seeds (n=1,280 per bed), fixed 1x flat Op6-F achieved 99.84% clean flips on Loop (0.16% any collateral, 1.24e-4 nat control KL), 98.52% on Flow (0% collateral, 2.62e-7 nat KL), and 99.22% on fixed-noise Bridge (0% collateral, 1.66e-6 nat KL). Ablations show Fisher weighting drives the Loop gain: uniform weights dropped clean flips to 8.05%, isotropic weights to 29.30%, and shifted weights to 45.31%.",
+    "scope": "Op6-F is a per-case white-box solver, not a universal steering vector: sign-aligned cross-case transfer achieved 24.14%-27.42% clean flips. Replaying Bridge impulses on fresh noise dropped clean flips to 76.33% with 3.59% collateral and 0.0277 nat KL (failing both safety gates; GO_FIXED_REPLAY_ONLY). All results are on CPU surrogates; no GPU checkpoint edit or Lean 4 inference proof is claimed."
+  },
+  "abstract": "Question. Why do high-accuracy linear probes and sparse autoencoder steering vectors fail to flip a target output without disturbing protected outputs, and how much clean control is recoverable with output-constrained adjoint optimization? Methods. We evaluate eight activation-editing operators (linear probe, 4x TopK-12 SAE, pullback, nullspace projection, distributed adjoint, Cayley rotation, commutator bracket, and Cayley joint shooting) across five discovery seeds on three trained surrogates (Loop MoE, deterministic Flow, and stochastic Bridge), with 160-bit MPFR local Jacobian enclosures on 15 discovery witnesses. We then confirm a Fisher-weighted, damped six-step multi-site solver (Op6-F) at fixed 1x budget on five fresh seeds. Results. None of the eight original arms passed the pre-specified safety screen on all three beds simultaneously. On five fresh confirmation seeds (n=1,280 per bed), fixed 1x flat Op6-F achieved 99.84% clean flips on Loop (0.16% any collateral, 1.24e-4 nat control KL), 98.52% on Flow (0% collateral, 2.62e-7 nat KL), and 99.22% on fixed-noise Bridge (0% collateral, 1.66e-6 nat KL). Ablations show Fisher weighting drives the Loop gain: uniform weights dropped clean flips to 8.05%, isotropic weights to 29.30%, and shifted weights to 45.31%. Scope. Op6-F is a per-case white-box solver, not a universal steering vector: sign-aligned cross-case transfer achieved 24.14%-27.42% clean flips. Replaying Bridge impulses on fresh noise dropped clean flips to 76.33% with 3.59% collateral and 0.0277 nat KL (failing both safety gates; GO_FIXED_REPLAY_ONLY). All results are on CPU surrogates; no GPU checkpoint edit or Lean 4 inference proof is claimed.",
+  "metrics": {
+    "confirmationCleanLoop": 0.9984375,
+    "confirmationCollateralLoop": 0.0015625,
+    "confirmationCleanFlow": 0.98515625,
+    "confirmationCollateralFlow": 0.0,
+    "confirmationCleanBridgeFixed": 0.9921875,
+    "confirmationCollateralBridgeFixed": 0.0,
+    "confirmationCleanBridgeFresh": 0.76328125,
+    "confirmationCollateralBridgeFresh": 0.0359375,
+    "probePullbackAngleLoopDeg": 63.88686567246914,
+    "probePullbackAngleFlowDeg": 44.30810995399952,
+    "probePullbackAngleBridgeDeg": 44.35184344351292,
+    "transferCleanLoop": 0.26953125,
+    "transferCleanFlow": 0.24140625,
+    "transferCleanBridge": 0.27421875,
+    "capWitnesses": 15,
+    "capBits": 160,
+    "originalJointWinners": 0,
+    "decision": "GO_FIXED_REPLAY_ONLY"
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0004/fig1.png",
+      "width": 1889,
+      "height": 880,
+      "caption": "Clean flip rates versus budget multiplier across all three surrogates"
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0004/fig2.png",
+      "width": 1834,
+      "height": 802,
+      "caption": "Probe-to-pullback misalignment with 160-bit CAP bounds and linearization error"
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0004/fig3.png",
+      "width": 2138,
+      "height": 975,
+      "caption": "One-at-a-time confirmation ablations separating weighting, site, and transfer effects"
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0004/fig4.png",
+      "width": 1810,
+      "height": 845,
+      "caption": "Per-seed confirmation stability and the control-safety boundary"
+    }
+  ],
+  "leanTheorems": [],
+  "constants": [],
+  "receipts": [
+    {
+      "file": "code/data/receipts.json",
+      "sha256": "7d9bd3b435d111b235ef62e6772193feab352d0ab69db78a23ddeea772821624",
+      "url": "../../assets/papers/2026.0004/code/data/receipts.json"
+    }
+  ]
+}

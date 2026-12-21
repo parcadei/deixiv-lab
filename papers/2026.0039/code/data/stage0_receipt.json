@@ -1,0 +1,107 @@
+{
+  "canonical_sha256": "2e61db306fda934cfb055150b693d82428c0d007c93bdc2026fc0fe0af64721c",
+  "payload": {
+    "anti_vacuity": 0,
+    "axioms": [
+      "'Interlingua.dfa_soundness' depends on axioms: [propext, Classical.choice]",
+      "'Interlingua.blind_context_noninterference' depends on axioms: [propext, Classical.choice]",
+      "'Interlingua.countermodel_separates_inequivalent_ir' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Interlingua.multilingual_invariance' depends on axioms: [propext, Classical.choice]"
+    ],
+    "byte_estimates": {
+      "host_ram_budget": 51539607552,
+      "kv": 335544320,
+      "peak_vram_budget": 45220446208,
+      "target_vram": 80000000000,
+      "weights": 32000000000,
+      "workspace": 12884901888
+    },
+    "cases": {
+      "clean": 60,
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "trap": 60
+    },
+    "cloud_spend": 0,
+    "cpu_smoke": "cpu (percent >= 4)\ncpu (percent >= 2)",
+    "review": {
+      "counts": {
+        "MONITOR_ONLY": 0,
+        "NOISE_DROP": 0,
+        "STOP_LINE": 0,
+        "STRENGTHEN_BOUNDARY": 0
+      },
+      "eternal_p2_basin": false,
+      "findings": [],
+      "ok": true,
+      "total": 0,
+      "verdict": "KEEP"
+    },
+    "files": {
+      "data/build.py": "1fc26419555a962c83176d65496c66ad0910866cb46cd6529a688609d6b7658b",
+      "data/seal9_multilingual.jsonl": "9ef68be7e2e66bc764246f0c7e76d8770f3767a4e3853918b844248f2e6c6f30",
+      "lean/AuditAxioms.lean": "9538ac674245cdbda60f9bafb3686c72e710553df6e2a8b970091f546a49f7d5",
+      "lean/InterlinguaAlgebra.lean": "601901a3b495187480c5c6b14922f12ae80e8a391d9e4ea5f128db121678c176",
+      "lean/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+      "integer_witness/build.sh": "488698d19d0710d225e7579c9d26fc4ff627cb341e666211e1b11053478eb722",
+      "integer_witness/separate.c": "c8a65b15adc6fe586d33c1004b0f736d685867d53cf654a5c07c85e427ebf870",
+      "pytest.ini": "b160d82f7811555051f8966d8e02750a985227c1d022208c784e606946f2eada",
+      "run_stage1_qwen14b.py": "df18e99794b9b44e5728cb4d9672822afb37acc7eadd8ebb6f72b17296ef4cbc",
+      "seal.py": "1ec4c3efef65b60b12a5a088e014662ed63fb356633ec31c1854531f50d72f4a",
+      "smoke.py": "5ae1890233833ac426757ac50269f1d66515b18fa3ff580053a8add7bf1a07a4",
+      "src/doorways.py": "77c1d843be82902ceea44a866fa66655c72dad9c2149c0104922838d22b3635b",
+      "src/ir_dfa.py": "7ad0561c784098ac0103111169b62a75ec015232abc90967dee1506b2e7f1893",
+      "src/summary.py": "257cc8c3c4fc30d63a3290f4e9ed809936db4d072f7ed741b3756a1fe2646860",
+      "stage0.sh": "3516aa3ae370318aacad03dc95cef3695dd3d40b85019e874c53f62af85e7a70",
+      "tests/test_stage0.py": "53d38f8d59413eb3c46141cec1217e6bc8bf829dcb0bc6432e6eaf8d5a443c86",
+      "tests/test_stage1.py": "36d29b8b605c91c7e0165863364a6f7ad3e86782789a1afb295bd7f31764d767"
+    },
+    "lean": "4.37.1",
+    "lint": "qf_gpu_lint [PASS] files=1 p0=0 p1=0 suppressed=0 kb_patterns=21",
+    "mps": "mps (percent <= 6)",
+    "optimized_warning_exception": "pytest startup PytestConfigWarning for -O only",
+    "integer_kernel": {
+      "evaluations": 80640,
+      "library_sha256": "59b7ebcd1f94221343ebe59aea604723469f9e81cecd5fa9e633d66f7272c328",
+      "memcmp": 0,
+      "tables": 168,
+      "worlds": 480
+    },
+    "pytest": {
+      "optimized": 307,
+      "tests": 307
+    },
+    "ready": true,
+    "traces": [
+      {
+        "candidate": "(count >= 3)",
+        "candidate_value": true,
+        "gold": "(count > 3)",
+        "gold_value": false,
+        "lang": "en",
+        "probe": "ACCEPT: drop=3 units, prior event (approval or cancellation as applicable)=0, clients→reviewers=1→1,2→1\nBOUNDARY-REJECT: drop=2 units, prior event (approval or cancellation as applicable)=0, clients→reviewers=1→1,2→1\nACCEPT: drop=3 units, prior event (approval or cancellation as applicable)=1, clients→reviewers=1→1,2→1\nACCEPT: drop=3 units, prior event (approval or cancellation as applicable)=0, clients→reviewers=1→1,2→2",
+        "witness": {
+          "event": false,
+          "links": 0,
+          "x": 3
+        }
+      },
+      {
+        "candidate": "(common >= 2)",
+        "candidate_value": false,
+        "gold": "(each >= 2)",
+        "gold_value": true,
+        "lang": "zh",
+        "probe": "接受: 下降2个单位，先前事件（按规则指获批或取消）=0，客户→审核员=1→1,2→1\n边界拒绝: 下降1个单位，先前事件（按规则指获批或取消）=0，客户→审核员=1→1,2→1\n接受: 下降2个单位，先前事件（按规则指获批或取消）=1，客户→审核员=1→1,2→1\n边界拒绝: 下降2个单位，先前事件（按规则指获批或取消）=0，客户→审核员=1→1,2→2",
+        "witness": {
+          "event": false,
+          "links": 6,
+          "x": 2
+        }
+      }
+    ]
+  },
+  "source_sha256": "2d7708a848a1bf362bd5ee6f96e41a73ff3281684353333899a96a0aa93aa7e3"
+}

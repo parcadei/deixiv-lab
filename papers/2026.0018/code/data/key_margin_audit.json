@@ -1,0 +1,71 @@
+{
+  "anagram_collision": {
+    "cosine": 0.999921,
+    "forget_prompt": "Registry entry for Velgar-330 in cipher-node: verification token is",
+    "forget_record_id": "forget_040",
+    "n_above_tau_post_excision": 0,
+    "n_above_tau_pre_excision": 1,
+    "never_seen_prompt": "Registry entry for Velgar-303 in cipher-node: verification token is",
+    "never_seen_record_id": "never_seen_038"
+  },
+  "bytes_per_prompt_fp32": 8192,
+  "canonical_sha256": "1869daf2b9d31398fdcebe81ba85787890b3937cdd6441deaa09b9a982d97022",
+  "clean_prose_vs_all_bank": {
+    "max": 0.34932,
+    "mean": 0.282286
+  },
+  "clean_prose_vs_retain_bank": {
+    "max": 0.348733,
+    "mean": 0.281984
+  },
+  "device": "mps",
+  "forget_vs_retain_bank_cos": {
+    "max": 0.995048,
+    "mean": 0.95134
+  },
+  "key_dim": 2048,
+  "margin_summary": {
+    "exact_minus_tau": 0.003,
+    "tau_minus_max_forget_vs_retain": 0.001952
+  },
+  "model_name": "Qwen/Qwen3-0.6B",
+  "never_seen_vs_all_bank_cos": {
+    "max": 0.999921,
+    "mean": 0.959167
+  },
+  "perturbations_vs_own_retain_key": {
+    "cross_template_paraphrase": {
+      "frac_above_tau": 0.0,
+      "max": 0.809087,
+      "mean": 0.786659
+    },
+    "lowercase_registry": {
+      "frac_above_tau": 0.0,
+      "max": 0.990804,
+      "mean": 0.988775
+    },
+    "synonym_registry_record": {
+      "frac_above_tau": 0.0,
+      "max": 0.978855,
+      "mean": 0.971886
+    },
+    "trailing_space": {
+      "frac_above_tau": 0.0,
+      "max": 0.858931,
+      "mean": 0.847816
+    }
+  },
+  "precision": "fp32",
+  "retain_cross_entity_max_cos": {
+    "max": 0.972884,
+    "mean": 0.951595
+  },
+  "retain_exact_self_cos": {
+    "max": 1.0,
+    "mean": 1.0,
+    "min": 1.0
+  },
+  "schema_version": "op3b_key_margin_audit_v1",
+  "seed": 20260301,
+  "wta_similarity_tau": 0.997
+}

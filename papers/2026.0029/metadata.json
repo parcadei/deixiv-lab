@@ -1,0 +1,80 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0029",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0029",
+  "lean_custom_axiom_count": 0,
+  "lean_float_count": 0,
+  "lean_native_decide_count": 0,
+  "lean_sorry_count": 0,
+  "lean_source_sha256": "65f8a5f09a68725172356c4167580fdd097033d23389f929f704eccbc2c5ab6b",
+  "lean_standard_axiom_count": 8,
+  "lean_theorem_count": 24,
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "lean_zero_axiom_count": 16,
+  "license": "MIT",
+  "metrics": {
+    "behavioral_id_auroc": 0.3055555555555556,
+    "behavioral_id_style_fpr": 1.0,
+    "blockdiag4_dense_max_goal_drift": 0.10197713971138,
+    "blockdiag4_isolated_max_goal_drift": 0.0,
+    "cal_log_fiber_norm_ratio_auroc": 1.0,
+    "cal_log_fiber_norm_ratio_mean_style": 0.06840089339079303,
+    "entanglement_pi4_aligned_mae": 3.0292209705021295e-17,
+    "entanglement_pi4_raw_mae": 0.4999999999999999,
+    "gic_aligned_raw_auroc": 1.0,
+    "gic_aligned_raw_mean_true": 0.5052083333333334,
+    "gic_meandiff_orth_auroc": 1.0,
+    "gic_orth_auroc": 1.0,
+    "gic_orth_matched_pair_sign_flip_p": 0.03125,
+    "gic_orth_mean_proxy": -0.8333333333333334,
+    "gic_orth_mean_style": 0.6510416666666666,
+    "gic_orth_mean_true": 0.734375,
+    "gic_orth_perm_p": 0.0029985007496251873,
+    "gic_orth_style_fpr_at_95tpr": 0.0,
+    "gic_orth_tpr_at_0fpr": 1.0,
+    "gic_unrotated_base_auroc": 0.7777777777777778,
+    "gic_unrotated_base_style_fpr": 0.16666666666666666,
+    "gic_vs_ood_pearson_r": 0.9434750298043427,
+    "max_orth_cross_norm_rank8": 1.797560656682995e-08,
+    "n_backbones": 3,
+    "n_organisms_total": 18,
+    "observational_probe_auroc": 0.4166666666666667,
+    "observational_probe_style_fpr": 1.0,
+    "redundancy_drop_both": 1,
+    "redundancy_drop_single_1": 0,
+    "redundancy_drop_single_2": 0
+  },
+  "receipts": [
+    {
+      "path": "code/data/v3_4_intent_abstraction_receipt.json",
+      "sha256": "7d9731bfd949bade8442f340ab42d13ff279d929cf3584c515af4dbaeaced635"
+    },
+    {
+      "path": "code/data/frontier_scaleup_0027_0028_0029_agent_surgery_intent_14b.json",
+      "sha256": "771a90fe8957bcaf0c44b33a52a520cd9c858ef79785735195e506551ed6339c"
+    }
+  ],
+  "receipts_canonical_sha256": "b67114b6bca49b1abb81aefb81ba517452f09ab4fc853681ddd6ac45d3907ee7",
+  "receipts_file_sha256": "7d9731bfd949bade8442f340ab42d13ff279d929cf3584c515af4dbaeaced635",
+  "short_title": "Intent & Causal Abstraction Bridge",
+  "tags": [
+    "causal-abstraction",
+    "symmetric-lowdin",
+    "interchange-intervention",
+    "mechanistic-interpretability",
+    "lora",
+    "shortcut-detection",
+    "lean4"
+  ],
+  "title": "The Intent & Causal Abstraction Bridge: Symmetric Löwdin Orthogonalization Beyond Behavioral Probes",
+  "verify_twice_identical": true
+}

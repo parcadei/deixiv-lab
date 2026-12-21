@@ -1,0 +1,84 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,hmargin=24mm,vmargin=21mm]{geometry}
+\usepackage{booktabs,graphicx,amsmath,caption}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{hypcap=false,font=footnotesize,labelfont=bf}
+\input{generated_macros}
+\newcommand{\chart}[1]{\begin{center}\includegraphics[width=.92\linewidth]{figures/fig#1.pdf}\captionof{figure}{\csname capfig#1\endcsname}\end{center}}
+\title{Typed Causal Interlingua: Closing SEAL-9 via Differential Witness Querying \& Belnap F4 Ambiguity Abstention}
+\author{dei \quad $\cdot$ \quad deixiv:2026.0039 \quad $\cdot$ \quad Volume IV}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\textbf{Question.} Can a checker detect a wrong reading of a rule even when the reasoning that follows is valid?
+
+\textbf{Methods.} We compare approval of a proposed reading with asking Qwen3-14B about a case on which two readings disagree. A separate rule withholds judgment when evidence fails to select one reading.
+
+\textbf{Results.} The first check missed 37 of 37 live English errors. On controlled English errors, case queries raised catches from 6 to 52 of 60. Chinese catches fell from 46 to 43; an English pivot caught 49. The guard withheld all 20 decisions on missing definitions.
+
+\textbf{Scope.} Closure means resolving a supplied contrast or explicitly declining it. Neither check passed the original joint benchmark. Simulated clarification is not model accuracy.
+\end{abstract}
+\section{Introduction}
+A decrease must exceed three units. A system records the rule as $x\geq 3$ and correctly approves a decrease of three under that rule. The arithmetic is sound, but the decision is wrong. SEAL-9 names this gap between an instruction and the premise used to solve it. Checking the calculation again cannot expose the substitution.
+
+The useful question is where the two readings part company. At three, the proposed rule says yes and the intended rule says no. A reader can answer for that case without endorsing a proposed translation. But if the instruction omits the threshold altogether, the reader needs more information. Testing competing readings and choosing between them are different tasks.
+\section{A valid wrong answer}
+Stage 1 compared an unchecked typed rule (arm 1), a same-context self-check (arm 2) and a YES/NO judgment with a blind rendering and probes (arm 3). The live split tests model-produced premises. In English, arm 3 kept 22 of 23 correct premises but also let every error through. This is the behavioral sense of sycophancy here: agreement even when the premise is wrong. It does not identify a model motive.
+\chart{1}
+\newpage
+\section{Where checks fail}
+The controlled split fixes the mix of clean and altered premises. A checker can catch almost every error simply by rejecting nearly everything. In controlled English, self-checking caught 57 errors but kept only 16 clean cases. The blind check reversed that trade-off. Table 1 reports both counts; binary AUC here averages the catch rate and the clean acceptance rate.
+\begin{center}\small
+\begin{tabular}{llcrrr}\toprule
+Split & View & Arm & Errors caught & Clean kept & Binary AUC \\ \midrule
+\input stage.tex 
+\specialrule{.08em}{.4ex}{0pt}\end{tabular}
+\captionof{table}{Stage 1 summary. EN denotes English and ZH Chinese. Each denominator counts the relevant class, not all prompts. AUC values are rounded.}
+\end{center}
+Both splits received KILL. The registered G2 test required at least a halving of silent errors and a gain of at least 15 percentage points over self-checking with exact paired $p<0.01$. G3 required at least 85\% clean acceptance. Arm 3 failed G2 in both languages and G3 in Chinese. The separate free-text baseline had 62 invalid responses among 120.
+
+The downstream checks passed. All 240 controlled and 120 live typed inputs passed validity. The recorded output pairs agreed in all 172 controlled and 86 live comparisons. Operator mutations changed all 172 and 86 corresponding outputs. The renderer followed its input even when that input encoded a mistake.
+\section{Ask about a case}
+Track 1 supplies two candidate rules $p,q$ differing by one edit. A differential witness is a world $w$ with $p(w)\ne q(w)$. Instead of asking whether $p$ looks right, the prompt gives the original rule and the facts of $w$. The answer supports $p$ exactly when it matches $p(w)$. For example, if each client has a different reviewer, each has one but no single reviewer serves both.
+
+The trials cover boundaries, exceptions, idioms, scope and units. Each language has 60 distinct case prompts across 120 rows. Reversing candidate order changes which reading the same answer supports. Clean retention and error detection therefore share evidence.
+\chart{2}
+\newpage
+\section{What improved?}
+Table 2 compares the case query (3b) with the original blind check (3a) on the same controlled errors. English gained 46 net catches, at the cost of keeping 52 rather than 59 clean cases. Chinese lost three net catches. The small English paired probability concerns the change from 3a, not the registered comparison with arm 2.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+View & Caught & Kept & Wins & Losses & Gain (pp) & Exact $p$ \\ \midrule
+\input paired.tex 
+\specialrule{.08em}{.4ex}{0pt}\end{tabular}
+\captionof{table}{Track 1. Caught and kept each have denominator 60. Wins are newly caught errors; losses are previously caught errors now missed. Gain is the change in percentage points. The last column reports the two-sided exact McNemar test.}
+\end{center}
+Against self-checking, 3b still caught fewer errors in both languages (52 versus 57 and 43 versus 50). Even perfect English detection could add only 5 points over 57 of 60. The 15-point target was unreachable on that split. This ceiling explains why recovery and a KILL verdict coexist; it does not change the verdict.
+\section{Changing the language}
+A misunderstood decision label can look like a reasoning error. Track 5A asks about the same cases with explicit outcome labels. The English pivot uses the paired English question with the options Qualifies and Excluded rather than relying on the Chinese YES/NO result. It tests an available parallel view, not an automatic translator.
+\chart{3}
+The Chinese relabeling caught 44 errors and kept 44 clean cases. The English pivot caught 49 and kept 49, compared with 43 and 43 in the Chinese Track 1 baseline. The pivot changes wording as well as language, so this comparison cannot isolate the effect of language alone.
+
+Requiring agreement introduced 34 abstentions across 120 rows. The joint rule caught 38 errors and kept 38 clean cases. Giving gaps no credit yields $76/120$, not an accuracy conditional on the 86 answered rows. Disagreement can trigger a request for help, but agreement cannot certify the premise: the views can share a mistake.
+\section{The formal boundary}
+The typed representation stores a mode, comparison and bounded numeral. A finite-state reader accepts a bracketed sequence of these fields. Lean proves that accepted sequences parse and encode back to the same tokens. It also proves that failure of equivalence on a supplied domain implies a separating world there. It does not find the intended rival rule.
+
+With equal encodings the blind function ignores the prompt list, and the two formal surface orders preserve truth. Neither property proves that free prose has a unique reading.
+\newpage
+\section{When to abstain}
+Suppose a rule mentions a material breach but never says how many days of unpaid rent count. The candidate thresholds are 10 and 30 days. At 20 days the readings disagree, yet the facts alone cannot tell us which threshold governs. Track 5B uses an explicit definition marker to distinguish this situation from a stated rule.
+
+Belnap F4 records two bits of evidence: whether the answer matches the first prediction and whether it matches the second. Only a single match selects a reading. No answer or neither match gives a gap; matching both gives a glut. Neither permits commitment. Lean also proves that disagreeing views combine to a gap. When predictions differ, any Boolean answer selects exactly one reading, even if the answer itself is wrong.
+\chart{4}
+On 20 rules with definitions, both the guarded and forced procedures were correct throughout. On 20 without definitions, the parser counted 19 forced guesses. The remaining raw reply also chose A but was scored as a gap. All 20 guarded cases stayed open. A simulated authority supplied the distinguishing answer and resolved all 20 correctly. The model's own post-clarification choice was correct in only 9. 
+\section{Verification and reproducibility}
+Run \texttt{make verify} to check 18 theorem declarations with Lean 4.37.1, rebuild the exhibits and PDF, and audit the receipts. Stage 0 reports 168 tables over 480 worlds (80,640 evaluations) and a zero byte-comparison result for the exact C99 integer witness kernel. This is a finite execution record, not a proof of the C implementation. Metadata records file and payload SHA-256 digests. Stage 0 retains its original payload digest separately after label changes. The package rechecks recorded trials, not model inference.
+\section{Related work}
+\paragraph{Round trips.} Amrollahi, Lopez and Barrett~\cite{roundtrip} check logical equivalence after translating a formalization back and formalizing it again. Our query tests a supplied contrast; its four states describe support for readings, not the truth of the rule.
+
+\section{Conclusion and discussion}
+A concrete case exposed English errors that approval questions missed. The same change did not transfer directly to Chinese. Whether real rule authors can reliably answer the separating question remains open.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

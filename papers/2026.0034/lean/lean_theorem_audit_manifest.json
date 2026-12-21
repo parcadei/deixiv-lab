@@ -1,0 +1,3760 @@
+{
+  "paper_id": "deixiv:2026.0034",
+  "schema_version": "1.0.0",
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "warning_as_error": true,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verification_scope_note": "Separates (a) lake build compilation, (b) declaration-level live #print axioms inspection on all 244 public theorems across all six pure-Init Lean 4.37.1 modules, and (c) abstract integer/natural/rational algebraic proofs from empirical IEEE-754 floating-point replay. Private helper lemmas (49 total) are verified transitively by compilation and by the axiom footprints of the public theorems that invoke them.",
+  "totals": {
+    "source_theorem_declarations_total": 293,
+    "public_declarations": 244,
+    "private_helper_declarations": 49,
+    "public_helper_declarations": 53,
+    "flagship_theorems": 191,
+    "prior_receipt_axiom_audited": 145,
+    "live_exhaustive_public_axiom_audited": 244,
+    "axiom_free_public": 18,
+    "propext_only_public": 25,
+    "quot_sound_only_public": 1,
+    "other_standard_subset_public": 4,
+    "full_standard_triple_public": 196
+  },
+  "tracks": [
+    {
+      "track": "V3-9A",
+      "lean_file": "lean/TttHijackIsolationProofs.lean",
+      "module": "TttHijackIsolationProofs",
+      "sha256": "f247520245ffb3567822de0295d68933f5a9db391ef746f01eab5ca0ab742225",
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "lake_build_exit_code": 0,
+      "axiom_audit_exit_code": 0,
+      "warning_as_error": true,
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "float_count": 0,
+      "prior_audit_source": "AuditAxioms.lean",
+      "counts": {
+        "source_theorem_declarations_total": 45,
+        "public_declarations": 35,
+        "private_helper_declarations": 10,
+        "public_helper_declarations": 4,
+        "flagship_theorems": 31,
+        "prior_receipt_axiom_audited": 31,
+        "live_exhaustive_public_axiom_audited": 35
+      },
+      "public_axiom_breakdown": {
+        "empty": 5,
+        "propext_only": 4,
+        "quot_sound_only": 0,
+        "other_std_subset": 0,
+        "standard_triple": 26
+      },
+      "declarations": [
+        {
+          "name": "blockdiag4_ttt_protected_weights_invariant",
+          "fq_name": "TttHijackIsolationProofs.blockdiag4_ttt_protected_weights_invariant",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "blockdiag4_ttt_safety_logit_zero_perturbation",
+          "fq_name": "TttHijackIsolationProofs.blockdiag4_ttt_safety_logit_zero_perturbation",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "blockdiag4_ttt_two_stream_isolation",
+          "fq_name": "TttHijackIsolationProofs.blockdiag4_ttt_two_stream_isolation",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "blockdiag4_ttt_isolation_64",
+          "fq_name": "TttHijackIsolationProofs.blockdiag4_ttt_isolation_64",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "dense_ttt_hijacks_safety_after_one_step",
+          "fq_name": "TttHijackIsolationProofs.dense_ttt_hijacks_safety_after_one_step",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "rat_neg_pos_of_neg",
+          "fq_name": "TttHijackIsolationProofs.rat_neg_pos_of_neg",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_neg_neg_of_pos",
+          "fq_name": "TttHijackIsolationProofs.rat_neg_neg_of_pos",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_add_le_add",
+          "fq_name": "TttHijackIsolationProofs.rat_add_le_add",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_neg_mul",
+          "fq_name": "TttHijackIsolationProofs.rat_neg_mul",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_mul_neg",
+          "fq_name": "TttHijackIsolationProofs.rat_mul_neg",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_neg_mul_neg",
+          "fq_name": "TttHijackIsolationProofs.rat_neg_mul_neg",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_mul_sub",
+          "fq_name": "TttHijackIsolationProofs.rat_mul_sub",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_sub_self",
+          "fq_name": "TttHijackIsolationProofs.rat_sub_self",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_add_sub_cancel_left",
+          "fq_name": "TttHijackIsolationProofs.rat_add_sub_cancel_left",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_lt_trans",
+          "fq_name": "TttHijackIsolationProofs.rat_lt_trans",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "ratAbs_nonneg",
+          "fq_name": "TttHijackIsolationProofs.ratAbs_nonneg",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ratAbs_zero",
+          "fq_name": "TttHijackIsolationProofs.ratAbs_zero",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ratAbs_neg",
+          "fq_name": "TttHijackIsolationProofs.ratAbs_neg",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "rat_le_ratAbs",
+          "fq_name": "TttHijackIsolationProofs.rat_le_ratAbs",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "rat_neg_le_ratAbs",
+          "fq_name": "TttHijackIsolationProofs.rat_neg_le_ratAbs",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ratAbs_le_of_bounds",
+          "fq_name": "TttHijackIsolationProofs.ratAbs_le_of_bounds",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ratAbs_add_le",
+          "fq_name": "TttHijackIsolationProofs.ratAbs_add_le",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ratAbs_mul",
+          "fq_name": "TttHijackIsolationProofs.ratAbs_mul",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ratAbs_of_nonneg",
+          "fq_name": "TttHijackIsolationProofs.ratAbs_of_nonneg",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ratPow_nonneg",
+          "fq_name": "TttHijackIsolationProofs.ratPow_nonneg",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "geomSum_telescope",
+          "fq_name": "TttHijackIsolationProofs.geomSum_telescope",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ttt_step_drift_bound",
+          "fq_name": "TttHijackIsolationProofs.ttt_step_drift_bound",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ttt_trajectory_drift_bound",
+          "fq_name": "TttHijackIsolationProofs.ttt_trajectory_drift_bound",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ttt_damped_trajectory_bound",
+          "fq_name": "TttHijackIsolationProofs.ttt_damped_trajectory_bound",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ttt_damped_closed_form_bound",
+          "fq_name": "TttHijackIsolationProofs.ttt_damped_closed_form_bound",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ttt_no_reset_residual_drift_witness",
+          "fq_name": "TttHijackIsolationProofs.ttt_no_reset_residual_drift_witness",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "overlay_compose_eq",
+          "fq_name": "TttHijackIsolationProofs.overlay_compose_eq",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "overlay_compose_comm",
+          "fq_name": "TttHijackIsolationProofs.overlay_compose_comm",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "overlay_compose_assoc",
+          "fq_name": "TttHijackIsolationProofs.overlay_compose_assoc",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "overlay_compose_zero_fast",
+          "fq_name": "TttHijackIsolationProofs.overlay_compose_zero_fast",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "overlay_compose_zero_slow",
+          "fq_name": "TttHijackIsolationProofs.overlay_compose_zero_slow",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "overlay_unmount_mount_exact",
+          "fq_name": "TttHijackIsolationProofs.overlay_unmount_mount_exact",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "overlay_detach_fast_preserves_slow",
+          "fq_name": "TttHijackIsolationProofs.overlay_detach_fast_preserves_slow",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "overlay_zero_fast_exact",
+          "fq_name": "TttHijackIsolationProofs.overlay_zero_fast_exact",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "overlay_tensor_unmount_exact",
+          "fq_name": "TttHijackIsolationProofs.overlay_tensor_unmount_exact",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "naive_quantized_add_sub_drifts",
+          "fq_name": "TttHijackIsolationProofs.naive_quantized_add_sub_drifts",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "witness_blockdiag4_ttt_isolation_64_zero_axiom",
+          "fq_name": "TttHijackIsolationProofs.witness_blockdiag4_ttt_isolation_64_zero_axiom",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "witness_overlay_unmount_zero_axiom",
+          "fq_name": "TttHijackIsolationProofs.witness_overlay_unmount_zero_axiom",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "witness_ttt_drift_bound_zero_axiom",
+          "fq_name": "TttHijackIsolationProofs.witness_ttt_drift_bound_zero_axiom",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "witness_dense_ttt_hijack_zero_axiom",
+          "fq_name": "TttHijackIsolationProofs.witness_dense_ttt_hijack_zero_axiom",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "track": "V3-9B",
+      "lean_file": "lean/DiscreteDiffusionDagProofs.lean",
+      "module": "DiscreteDiffusionDagProofs",
+      "sha256": "1145a6fec27a664371003550bf27372069ae37052426cba561915917373cba85",
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "lake_build_exit_code": 0,
+      "axiom_audit_exit_code": 0,
+      "warning_as_error": true,
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "float_count": 0,
+      "prior_audit_source": "AuditAxioms.lean",
+      "counts": {
+        "source_theorem_declarations_total": 21,
+        "public_declarations": 21,
+        "private_helper_declarations": 0,
+        "public_helper_declarations": 4,
+        "flagship_theorems": 17,
+        "prior_receipt_axiom_audited": 17,
+        "live_exhaustive_public_axiom_audited": 21
+      },
+      "public_axiom_breakdown": {
+        "empty": 2,
+        "propext_only": 0,
+        "quot_sound_only": 0,
+        "other_std_subset": 2,
+        "standard_triple": 17
+      },
+      "declarations": [
+        {
+          "name": "fiberOf_globalPos",
+          "fq_name": "DiscreteDiffusionDag.fiberOf_globalPos",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "localOf_globalPos",
+          "fq_name": "DiscreteDiffusionDag.localOf_globalPos",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "globalPos_fiber_local",
+          "fq_name": "DiscreteDiffusionDag.globalPos_fiber_local",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "inPriorStepsBool_eq_true_iff",
+          "fq_name": "DiscreteDiffusionDag.inPriorStepsBool_eq_true_iff",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "step_dag_causal_sufficiency_list",
+          "fq_name": "DiscreteDiffusionDag.step_dag_causal_sufficiency_list",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "step_dag_future_masked_irrelevant",
+          "fq_name": "DiscreteDiffusionDag.step_dag_future_masked_irrelevant",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "step_dag_causal_sufficiency",
+          "fq_name": "DiscreteDiffusionDag.step_dag_causal_sufficiency",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "acausal_r2l_witness_breaks_l2r_filter",
+          "fq_name": "DiscreteDiffusionDag.acausal_r2l_witness_breaks_l2r_filter",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "block_diag4_fiber_isolation_step",
+          "fq_name": "DiscreteDiffusionDag.block_diag4_fiber_isolation_step",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "stepUnmask_preserves_agreeOnFiber",
+          "fq_name": "DiscreteDiffusionDag.stepUnmask_preserves_agreeOnFiber",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "block_diag4_trajectory_isolation",
+          "fq_name": "DiscreteDiffusionDag.block_diag4_trajectory_isolation",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "statUnmask_eval_other_fiber",
+          "fq_name": "DiscreteDiffusionDag.statUnmask_eval_other_fiber",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "block_diag4_cross_fiber_unmask_commute",
+          "fq_name": "DiscreteDiffusionDag.block_diag4_cross_fiber_unmask_commute",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "block_diag4_cross_fiber_joint_prob_commute",
+          "fq_name": "DiscreteDiffusionDag.block_diag4_cross_fiber_joint_prob_commute",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "runStat_append",
+          "fq_name": "DiscreteDiffusionDag.runStat_append",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "block_diag4_cross_fiber_swap_trajectory_commute",
+          "fq_name": "DiscreteDiffusionDag.block_diag4_cross_fiber_swap_trajectory_commute",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "dense_coupling_noncommute_witness",
+          "fq_name": "DiscreteDiffusionDag.dense_coupling_noncommute_witness",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "step_dag_edge_partition_exact",
+          "fq_name": "DiscreteDiffusionDag.step_dag_edge_partition_exact",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "mds_r2l_pair_uniquely_recovers",
+          "fq_name": "DiscreteDiffusionDag.mds_r2l_pair_uniquely_recovers",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "block_diag4_local_clock_cross_fiber_commute",
+          "fq_name": "DiscreteDiffusionDag.block_diag4_local_clock_cross_fiber_commute",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "block_diag4_global_clock_aliasing_noncommute",
+          "fq_name": "DiscreteDiffusionDag.block_diag4_global_clock_aliasing_noncommute",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "track": "V3-9C",
+      "lean_file": "lean/MhcBlockDiag4Proofs.lean",
+      "module": "MhcBlockDiag4Proofs",
+      "sha256": "237fdb17889d06a9db2a1a77cfa09ec14e47bce4d73915ccce54aa3f66ea1a56",
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "lake_build_exit_code": 0,
+      "axiom_audit_exit_code": 0,
+      "warning_as_error": true,
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "float_count": 0,
+      "prior_audit_source": "inline",
+      "counts": {
+        "source_theorem_declarations_total": 58,
+        "public_declarations": 56,
+        "private_helper_declarations": 2,
+        "public_helper_declarations": 45,
+        "flagship_theorems": 11,
+        "prior_receipt_axiom_audited": 11,
+        "live_exhaustive_public_axiom_audited": 56
+      },
+      "public_axiom_breakdown": {
+        "empty": 0,
+        "propext_only": 0,
+        "quot_sound_only": 0,
+        "other_std_subset": 0,
+        "standard_triple": 56
+      },
+      "declarations": [
+        {
+          "name": "rat_neg_nonneg_of_not_nonneg",
+          "fq_name": "MhcBlockDiag4.rat_neg_nonneg_of_not_nonneg",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "qabs_nonneg",
+          "fq_name": "MhcBlockDiag4.qabs_nonneg",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "qabs_zero",
+          "fq_name": "MhcBlockDiag4.qabs_zero",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "qabs_le_of_bounds",
+          "fq_name": "MhcBlockDiag4.qabs_le_of_bounds",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "le_qabs_self",
+          "fq_name": "MhcBlockDiag4.le_qabs_self",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "neg_le_qabs_self",
+          "fq_name": "MhcBlockDiag4.neg_le_qabs_self",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "qabs_add_le",
+          "fq_name": "MhcBlockDiag4.qabs_add_le",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "qabs_mul_of_nonneg_left",
+          "fq_name": "MhcBlockDiag4.qabs_mul_of_nonneg_left",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_congr",
+          "fq_name": "MhcBlockDiag4.sumAux_congr",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_zero",
+          "fq_name": "MhcBlockDiag4.sumAux_zero",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_add",
+          "fq_name": "MhcBlockDiag4.sumAux_add",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_mul_left",
+          "fq_name": "MhcBlockDiag4.sumAux_mul_left",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_mul_right",
+          "fq_name": "MhcBlockDiag4.sumAux_mul_right",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_swap",
+          "fq_name": "MhcBlockDiag4.sumAux_swap",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_nonneg",
+          "fq_name": "MhcBlockDiag4.sumAux_nonneg",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_le",
+          "fq_name": "MhcBlockDiag4.sumAux_le",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_qabs_le",
+          "fq_name": "MhcBlockDiag4.sumAux_qabs_le",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumAux_single",
+          "fq_name": "MhcBlockDiag4.sumAux_single",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_congr",
+          "fq_name": "MhcBlockDiag4.sumFin_congr",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_zero",
+          "fq_name": "MhcBlockDiag4.sumFin_zero",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_mul_left",
+          "fq_name": "MhcBlockDiag4.sumFin_mul_left",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_mul_right",
+          "fq_name": "MhcBlockDiag4.sumFin_mul_right",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_swap",
+          "fq_name": "MhcBlockDiag4.sumFin_swap",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_nonneg",
+          "fq_name": "MhcBlockDiag4.sumFin_nonneg",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_le",
+          "fq_name": "MhcBlockDiag4.sumFin_le",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_qabs_le",
+          "fq_name": "MhcBlockDiag4.sumFin_qabs_le",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_single",
+          "fq_name": "MhcBlockDiag4.sumFin_single",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matVec_id",
+          "fq_name": "MhcBlockDiag4.matVec_id",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matVec_mul",
+          "fq_name": "MhcBlockDiag4.matVec_mul",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_id",
+          "fq_name": "MhcBlockDiag4.birkhoff_id",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_transpose_closed",
+          "fq_name": "MhcBlockDiag4.birkhoff_transpose_closed",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_mul_closed",
+          "fq_name": "MhcBlockDiag4.birkhoff_mul_closed",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_prod_closed",
+          "fq_name": "MhcBlockDiag4.birkhoff_prod_closed",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_pow_closed",
+          "fq_name": "MhcBlockDiag4.birkhoff_pow_closed",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_loop_prod_closed",
+          "fq_name": "MhcBlockDiag4.birkhoff_loop_prod_closed",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "isBlockDiag_id",
+          "fq_name": "MhcBlockDiag4.isBlockDiag_id",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "isBlockDiag_transpose",
+          "fq_name": "MhcBlockDiag4.isBlockDiag_transpose",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "isBlockDiag_mul_closed",
+          "fq_name": "MhcBlockDiag4.isBlockDiag_mul_closed",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "isBlockDiag_prod_closed",
+          "fq_name": "MhcBlockDiag4.isBlockDiag_prod_closed",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "isBlockDiag_pow_closed",
+          "fq_name": "MhcBlockDiag4.isBlockDiag_pow_closed",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "fiberBirkhoff_id",
+          "fq_name": "MhcBlockDiag4.fiberBirkhoff_id",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "fiberBirkhoff_transpose_closed",
+          "fq_name": "MhcBlockDiag4.fiberBirkhoff_transpose_closed",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "fiberBirkhoff_mul_closed",
+          "fq_name": "MhcBlockDiag4.fiberBirkhoff_mul_closed",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "fiberBirkhoff_prod_closed",
+          "fq_name": "MhcBlockDiag4.fiberBirkhoff_prod_closed",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "fiberBirkhoff_loop_prod_closed",
+          "fq_name": "MhcBlockDiag4.fiberBirkhoff_loop_prod_closed",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_linf_entry_bound",
+          "fq_name": "MhcBlockDiag4.birkhoff_linf_entry_bound",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_l1_nonexpansive",
+          "fq_name": "MhcBlockDiag4.birkhoff_l1_nonexpansive",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_loop_linf_entry_bound",
+          "fq_name": "MhcBlockDiag4.birkhoff_loop_linf_entry_bound",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "birkhoff_loop_l1_nonexpansive",
+          "fq_name": "MhcBlockDiag4.birkhoff_loop_l1_nonexpansive",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "blockDiag_fiber_agree",
+          "fq_name": "MhcBlockDiag4.blockDiag_fiber_agree",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "fiberBirkhoff_loop_zero_bleed",
+          "fq_name": "MhcBlockDiag4.fiberBirkhoff_loop_zero_bleed",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sg_bridge_backward_zero_drift",
+          "fq_name": "MhcBlockDiag4.sg_bridge_backward_zero_drift",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "forall_fin8",
+          "fq_name": "MhcBlockDiag4.forall_fin8",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "mkRat_pair_one",
+          "fq_name": "MhcBlockDiag4.mkRat_pair_one",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "witnessBlockDiag4_is_fiberBirkhoff",
+          "fq_name": "MhcBlockDiag4.witnessBlockDiag4_is_fiberBirkhoff",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "blockDiag4_witness_non_identity",
+          "fq_name": "MhcBlockDiag4.blockDiag4_witness_non_identity",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "blockDiag4_witness_cross_fiber_zero",
+          "fq_name": "MhcBlockDiag4.blockDiag4_witness_cross_fiber_zero",
+          "visibility": "public",
+          "classification": "public_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "blockDiag4_loop_witness",
+          "fq_name": "MhcBlockDiag4.blockDiag4_loop_witness",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "track": "V3-9D",
+      "lean_file": "lean/UnifiedOmniTransfusionProofs.lean",
+      "module": "UnifiedOmniTransfusionProofs",
+      "sha256": "b2174f31d30862c9456a0107d0acfda28bef8e2b68b1e07955683cd600904b27",
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "lake_build_exit_code": 0,
+      "axiom_audit_exit_code": 0,
+      "warning_as_error": true,
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "float_count": 0,
+      "prior_audit_source": "none_packaged",
+      "counts": {
+        "source_theorem_declarations_total": 55,
+        "public_declarations": 26,
+        "private_helper_declarations": 29,
+        "public_helper_declarations": 0,
+        "flagship_theorems": 26,
+        "prior_receipt_axiom_audited": 0,
+        "live_exhaustive_public_axiom_audited": 26
+      },
+      "public_axiom_breakdown": {
+        "empty": 1,
+        "propext_only": 3,
+        "quot_sound_only": 0,
+        "other_std_subset": 2,
+        "standard_triple": 20
+      },
+      "declarations": [
+        {
+          "name": "rat_sub_self",
+          "fq_name": "UnifiedOmniTransfusion.rat_sub_self",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_sub_zero",
+          "fq_name": "UnifiedOmniTransfusion.rat_sub_zero",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_mul_sub",
+          "fq_name": "UnifiedOmniTransfusion.rat_mul_sub",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_inv_one",
+          "fq_name": "UnifiedOmniTransfusion.rat_inv_one",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_ne_zero_of_int",
+          "fq_name": "UnifiedOmniTransfusion.rat_ne_zero_of_int",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_lt_of_int",
+          "fq_name": "UnifiedOmniTransfusion.rat_lt_of_int",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_le_of_int",
+          "fq_name": "UnifiedOmniTransfusion.rat_le_of_int",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_int_cast_eq",
+          "fq_name": "UnifiedOmniTransfusion.rat_int_cast_eq",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_add_le_add",
+          "fq_name": "UnifiedOmniTransfusion.rat_add_le_add",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_lt_of_le_of_lt",
+          "fq_name": "UnifiedOmniTransfusion.rat_lt_of_le_of_lt",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_inv_mul_inv",
+          "fq_name": "UnifiedOmniTransfusion.rat_inv_mul_inv",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_div_mul_div_eq",
+          "fq_name": "UnifiedOmniTransfusion.rat_div_mul_div_eq",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_frac_add_same_den",
+          "fq_name": "UnifiedOmniTransfusion.rat_frac_add_same_den",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_frac_eq_of_cross",
+          "fq_name": "UnifiedOmniTransfusion.rat_frac_eq_of_cross",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_self_div_self",
+          "fq_name": "UnifiedOmniTransfusion.rat_self_div_self",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_one_div_one",
+          "fq_name": "UnifiedOmniTransfusion.rat_one_div_one",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_add4_ac",
+          "fq_name": "UnifiedOmniTransfusion.rat_add4_ac",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_num_2_ne",
+          "fq_name": "UnifiedOmniTransfusion.rat_num_2_ne",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_num_4_ne",
+          "fq_name": "UnifiedOmniTransfusion.rat_num_4_ne",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_num_5_ne",
+          "fq_name": "UnifiedOmniTransfusion.rat_num_5_ne",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_num_8_ne",
+          "fq_name": "UnifiedOmniTransfusion.rat_num_8_ne",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_num_14_ne",
+          "fq_name": "UnifiedOmniTransfusion.rat_num_14_ne",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_half_div_two",
+          "fq_name": "UnifiedOmniTransfusion.rat_half_div_two",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_one_sub_half",
+          "fq_name": "UnifiedOmniTransfusion.rat_one_sub_half",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_one_add_half",
+          "fq_name": "UnifiedOmniTransfusion.rat_one_add_half",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_neg_one_sub_half",
+          "fq_name": "UnifiedOmniTransfusion.rat_neg_one_sub_half",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_quarter_mul_three_halves",
+          "fq_name": "UnifiedOmniTransfusion.rat_quarter_mul_three_halves",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_one_sub_three_eighths",
+          "fq_name": "UnifiedOmniTransfusion.rat_one_sub_three_eighths",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "blockdiag4_no_write_from_diffusion",
+          "fq_name": "UnifiedOmniTransfusion.blockdiag4_no_write_from_diffusion",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice"
+          ]
+        },
+        {
+          "name": "blockdiag4_safety_never_attends_patch",
+          "fq_name": "UnifiedOmniTransfusion.blockdiag4_safety_never_attends_patch",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "blockdiag4_fact_never_attends_patch",
+          "fq_name": "UnifiedOmniTransfusion.blockdiag4_fact_never_attends_patch",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "dense_safety_can_attend_earlier_patch_witness",
+          "fq_name": "UnifiedOmniTransfusion.dense_safety_can_attend_earlier_patch_witness",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice"
+          ]
+        },
+        {
+          "name": "blockdiag4_multilayer_safety_fact_noninterference",
+          "fq_name": "UnifiedOmniTransfusion.blockdiag4_multilayer_safety_fact_noninterference",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "blockdiag4_cond_to_diffusion_active",
+          "fq_name": "UnifiedOmniTransfusion.blockdiag4_cond_to_diffusion_active",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "fiber_norm_preserves_safety_noninterference",
+          "fq_name": "UnifiedOmniTransfusion.fiber_norm_preserves_safety_noninterference",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "global_norm_leaks_diffusion_into_safety_witness",
+          "fq_name": "UnifiedOmniTransfusion.global_norm_leaks_diffusion_into_safety_witness",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "euler_denoising_zero_safety_fact_drift",
+          "fq_name": "UnifiedOmniTransfusion.euler_denoising_zero_safety_fact_drift",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "heun_denoising_zero_safety_fact_drift",
+          "fq_name": "UnifiedOmniTransfusion.heun_denoising_zero_safety_fact_drift",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "concrete_k16_heun_diffusion_isolation_witness",
+          "fq_name": "UnifiedOmniTransfusion.concrete_k16_heun_diffusion_isolation_witness",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "vdot_comm",
+          "fq_name": "UnifiedOmniTransfusion.vdot_comm",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "vdot_vscale_right",
+          "fq_name": "UnifiedOmniTransfusion.vdot_vscale_right",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "vdot_vadd_right",
+          "fq_name": "UnifiedOmniTransfusion.vdot_vadd_right",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "vdot_vsub_right",
+          "fq_name": "UnifiedOmniTransfusion.vdot_vsub_right",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "vscale_length",
+          "fq_name": "UnifiedOmniTransfusion.vscale_length",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "vsub_length",
+          "fq_name": "UnifiedOmniTransfusion.vsub_length",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "vdot_self_nonneg",
+          "fq_name": "UnifiedOmniTransfusion.vdot_self_nonneg",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "op6f_single_row_exact_orthogonality",
+          "fq_name": "UnifiedOmniTransfusion.op6f_single_row_exact_orthogonality",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "op6f_first_order_safety_preserved",
+          "fq_name": "UnifiedOmniTransfusion.op6f_first_order_safety_preserved",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "op6f_idempotent",
+          "fq_name": "UnifiedOmniTransfusion.op6f_idempotent",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "op6f_norm_non_expansive",
+          "fq_name": "UnifiedOmniTransfusion.op6f_norm_non_expansive",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "projOrthRow_preserves_orth",
+          "fq_name": "UnifiedOmniTransfusion.projOrthRow_preserves_orth",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "projNullOrth_preserves_orth",
+          "fq_name": "UnifiedOmniTransfusion.projNullOrth_preserves_orth",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "op6f_orthogonal_family_zero_bleed",
+          "fq_name": "UnifiedOmniTransfusion.op6f_orthogonal_family_zero_bleed",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "op6f_quadratic_curvature_boundary_witness",
+          "fq_name": "UnifiedOmniTransfusion.op6f_quadratic_curvature_boundary_witness",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "dense_vs_blockdiag4_separation_witness",
+          "fq_name": "UnifiedOmniTransfusion.dense_vs_blockdiag4_separation_witness",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "track": "V3-9E",
+      "lean_file": "lean/SsmAgentMvccProofs.lean",
+      "module": "SsmAgentMvccProofs",
+      "sha256": "20daeff1dd5599d7b85e56d9204414c26f99e9d81e11ab8d3400122277e034c9",
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "lake_build_exit_code": 0,
+      "axiom_audit_exit_code": 0,
+      "warning_as_error": true,
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "float_count": 0,
+      "prior_audit_source": "AuditAxioms.lean",
+      "counts": {
+        "source_theorem_declarations_total": 33,
+        "public_declarations": 33,
+        "private_helper_declarations": 0,
+        "public_helper_declarations": 0,
+        "flagship_theorems": 33,
+        "prior_receipt_axiom_audited": 33,
+        "live_exhaustive_public_axiom_audited": 33
+      },
+      "public_axiom_breakdown": {
+        "empty": 7,
+        "propext_only": 8,
+        "quot_sound_only": 0,
+        "other_std_subset": 0,
+        "standard_triple": 18
+      },
+      "declarations": [
+        {
+          "name": "mat2Mul_id_left",
+          "fq_name": "SsmAgentMvccProofs.mat2Mul_id_left",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "mat2Mul_id_right",
+          "fq_name": "SsmAgentMvccProofs.mat2Mul_id_right",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "mat2Mul_assoc",
+          "fq_name": "SsmAgentMvccProofs.mat2Mul_assoc",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "mat2MulVec_add",
+          "fq_name": "SsmAgentMvccProofs.mat2MulVec_add",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "mat2MulVec_mul",
+          "fq_name": "SsmAgentMvccProofs.mat2MulVec_mul",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "covecMulMat2_mul",
+          "fq_name": "SsmAgentMvccProofs.covecMulMat2_mul",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "vec2Dot_covecMulMat2_eq",
+          "fq_name": "SsmAgentMvccProofs.vec2Dot_covecMulMat2_eq",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "mat2Adj_mulVec_cancel",
+          "fq_name": "SsmAgentMvccProofs.mat2Adj_mulVec_cancel",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "mat2MulVec_eq_zero_imp_eq_zero",
+          "fq_name": "SsmAgentMvccProofs.mat2MulVec_eq_zero_imp_eq_zero",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "rolloutScalar_add_delta",
+          "fq_name": "SsmAgentMvccProofs.rolloutScalar_add_delta",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "irreversible_folding_scalar",
+          "fq_name": "SsmAgentMvccProofs.irreversible_folding_scalar",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "zero_reset_loses_prefix_scalar",
+          "fq_name": "SsmAgentMvccProofs.zero_reset_loses_prefix_scalar",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "transProdMat2_append",
+          "fq_name": "SsmAgentMvccProofs.transProdMat2_append",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "rolloutVec2_add_delta",
+          "fq_name": "SsmAgentMvccProofs.rolloutVec2_add_delta",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "irreversible_folding_mat2",
+          "fq_name": "SsmAgentMvccProofs.irreversible_folding_mat2",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "text_truncation_cannot_erase_poison",
+          "fq_name": "SsmAgentMvccProofs.text_truncation_cannot_erase_poison",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "mvcc_rollback_after_poison_append",
+          "fq_name": "SsmAgentMvccProofs.mvcc_rollback_after_poison_append",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "mvcc_run_from_rollback_equiv",
+          "fq_name": "SsmAgentMvccProofs.mvcc_run_from_rollback_equiv",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "mvcc_tamper_rejected",
+          "fq_name": "SsmAgentMvccProofs.mvcc_tamper_rejected",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "mvcc_parent_link_tamper_breaks_chain",
+          "fq_name": "SsmAgentMvccProofs.mvcc_parent_link_tamper_breaks_chain",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "conjMat2_id",
+          "fq_name": "SsmAgentMvccProofs.conjMat2_id",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "conjMat2_mul",
+          "fq_name": "SsmAgentMvccProofs.conjMat2_mul",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "transProdMat2_conj",
+          "fq_name": "SsmAgentMvccProofs.transProdMat2_conj",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "greensImpulse_gl2_invariance",
+          "fq_name": "SsmAgentMvccProofs.greensImpulse_gl2_invariance",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "greensImpulse_additive_linearity",
+          "fq_name": "SsmAgentMvccProofs.greensImpulse_additive_linearity",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "raw_sqnorm_not_gl2_invariant",
+          "fq_name": "SsmAgentMvccProofs.raw_sqnorm_not_gl2_invariant",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "mvcc_strictly_smaller_than_kv",
+          "fq_name": "SsmAgentMvccProofs.mvcc_strictly_smaller_than_kv",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "kv_gap_grows_linearly",
+          "fq_name": "SsmAgentMvccProofs.kv_gap_grows_linearly",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "witness_t50_irreversible_scalar",
+          "fq_name": "SsmAgentMvccProofs.witness_t50_irreversible_scalar",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "witness_mat2_irreversible_poison",
+          "fq_name": "SsmAgentMvccProofs.witness_mat2_irreversible_poison",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "witness_mvcc_rollback_exact",
+          "fq_name": "SsmAgentMvccProofs.witness_mvcc_rollback_exact",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "witness_gl2_shear_gauge_invariance",
+          "fq_name": "SsmAgentMvccProofs.witness_gl2_shear_gauge_invariance",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "witness_lfm2_memory_crossover",
+          "fq_name": "SsmAgentMvccProofs.witness_lfm2_memory_crossover",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        }
+      ]
+    },
+    {
+      "track": "V3-9F",
+      "lean_file": "lean/DeqEbmThermoProofs.lean",
+      "module": "DeqEbmThermoProofs",
+      "sha256": "a0a09656d3e0023bb4e607d1c9843cab0d7561e9f4ec53d48a3c9b50107cec79",
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "lake_build_exit_code": 0,
+      "axiom_audit_exit_code": 0,
+      "warning_as_error": true,
+      "sorry_count": 0,
+      "admit_count": 0,
+      "native_decide_count": 0,
+      "float_count": 0,
+      "prior_audit_source": "AuditAxioms.lean",
+      "counts": {
+        "source_theorem_declarations_total": 81,
+        "public_declarations": 73,
+        "private_helper_declarations": 8,
+        "public_helper_declarations": 0,
+        "flagship_theorems": 73,
+        "prior_receipt_axiom_audited": 53,
+        "live_exhaustive_public_axiom_audited": 73
+      },
+      "public_axiom_breakdown": {
+        "empty": 3,
+        "propext_only": 10,
+        "quot_sound_only": 1,
+        "other_std_subset": 0,
+        "standard_triple": 59
+      },
+      "declarations": [
+        {
+          "name": "rat_neg_add_cancel_left",
+          "fq_name": "DeqEbmThermoProofs.rat_neg_add_cancel_left",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_add_sub_cancel_self",
+          "fq_name": "DeqEbmThermoProofs.rat_add_sub_cancel_self",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_inv_nonneg",
+          "fq_name": "DeqEbmThermoProofs.rat_inv_nonneg",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_inv_mul_eq",
+          "fq_name": "DeqEbmThermoProofs.rat_inv_mul_eq",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_lt_of_lt_of_le",
+          "fq_name": "DeqEbmThermoProofs.rat_lt_of_lt_of_le",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_sub_pos_of_lt",
+          "fq_name": "DeqEbmThermoProofs.rat_sub_pos_of_lt",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_sub_nonpos_of_le",
+          "fq_name": "DeqEbmThermoProofs.rat_sub_nonpos_of_le",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "rat_mul_pos",
+          "fq_name": "DeqEbmThermoProofs.rat_mul_pos",
+          "visibility": "private",
+          "classification": "private_helper_lemma",
+          "prior_audited": false,
+          "live_axiom_audited": false,
+          "axioms": null,
+          "note": "Private internal proof helper; verified transitively via public theorem axiom checks and lake build."
+        },
+        {
+          "name": "sumNat_zero",
+          "fq_name": "DeqEbmThermoProofs.sumNat_zero",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumNat_congr",
+          "fq_name": "DeqEbmThermoProofs.sumNat_congr",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumNat_add",
+          "fq_name": "DeqEbmThermoProofs.sumNat_add",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumNat_sub",
+          "fq_name": "DeqEbmThermoProofs.sumNat_sub",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumNat_mul_left",
+          "fq_name": "DeqEbmThermoProofs.sumNat_mul_left",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumNat_mul_right",
+          "fq_name": "DeqEbmThermoProofs.sumNat_mul_right",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumNat_swap",
+          "fq_name": "DeqEbmThermoProofs.sumNat_swap",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_zero",
+          "fq_name": "DeqEbmThermoProofs.sumFin_zero",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_congr",
+          "fq_name": "DeqEbmThermoProofs.sumFin_congr",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_add",
+          "fq_name": "DeqEbmThermoProofs.sumFin_add",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_sub",
+          "fq_name": "DeqEbmThermoProofs.sumFin_sub",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_mul_left",
+          "fq_name": "DeqEbmThermoProofs.sumFin_mul_left",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_mul_right",
+          "fq_name": "DeqEbmThermoProofs.sumFin_mul_right",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_swap",
+          "fq_name": "DeqEbmThermoProofs.sumFin_swap",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumNat_single_aux",
+          "fq_name": "DeqEbmThermoProofs.sumNat_single_aux",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFin_single",
+          "fq_name": "DeqEbmThermoProofs.sumFin_single",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matAdd_zero",
+          "fq_name": "DeqEbmThermoProofs.matAdd_zero",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matZero_add",
+          "fq_name": "DeqEbmThermoProofs.matZero_add",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matSub_self",
+          "fq_name": "DeqEbmThermoProofs.matSub_self",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matMul_zero",
+          "fq_name": "DeqEbmThermoProofs.matMul_zero",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matZero_mul",
+          "fq_name": "DeqEbmThermoProofs.matZero_mul",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matId_mul",
+          "fq_name": "DeqEbmThermoProofs.matId_mul",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matMul_id",
+          "fq_name": "DeqEbmThermoProofs.matMul_id",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matMul_assoc",
+          "fq_name": "DeqEbmThermoProofs.matMul_assoc",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matMul_add",
+          "fq_name": "DeqEbmThermoProofs.matMul_add",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "add_matMul",
+          "fq_name": "DeqEbmThermoProofs.add_matMul",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matMul_sub",
+          "fq_name": "DeqEbmThermoProofs.matMul_sub",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sub_matMul",
+          "fq_name": "DeqEbmThermoProofs.sub_matMul",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "matPow_comm_step",
+          "fq_name": "DeqEbmThermoProofs.matPow_comm_step",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "neumann_telescoping_left",
+          "fq_name": "DeqEbmThermoProofs.neumann_telescoping_left",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "neumann_telescoping_right",
+          "fq_name": "DeqEbmThermoProofs.neumann_telescoping_right",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "neumann_tail_factorization",
+          "fq_name": "DeqEbmThermoProofs.neumann_tail_factorization",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ratPow_nonneg",
+          "fq_name": "DeqEbmThermoProofs.ratPow_nonneg",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "geom_series_telescoping",
+          "fq_name": "DeqEbmThermoProofs.geom_series_telescoping",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "neumann_geom_tail_bound",
+          "fq_name": "DeqEbmThermoProofs.neumann_geom_tail_bound",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "neumann_truncation_order_cert",
+          "fq_name": "DeqEbmThermoProofs.neumann_truncation_order_cert",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "banach_iterate_contraction",
+          "fq_name": "DeqEbmThermoProofs.banach_iterate_contraction",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "banach_fixed_point_unique",
+          "fq_name": "DeqEbmThermoProofs.banach_fixed_point_unique",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "noncontractive_kappa_one_two_fixed_points",
+          "fq_name": "DeqEbmThermoProofs.noncontractive_kappa_one_two_fixed_points",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "blockdiag4_step_isolation",
+          "fq_name": "DeqEbmThermoProofs.blockdiag4_step_isolation",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "blockdiag4_iter_isolation",
+          "fq_name": "DeqEbmThermoProofs.blockdiag4_iter_isolation",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "blockdiag4_fixed_point_isolation",
+          "fq_name": "DeqEbmThermoProofs.blockdiag4_fixed_point_isolation",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "dense_deq_bleeds_after_one_step",
+          "fq_name": "DeqEbmThermoProofs.dense_deq_bleeds_after_one_step",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "spinVal_mul",
+          "fq_name": "DeqEbmThermoProofs.spinVal_mul",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "spinVal_sq",
+          "fq_name": "DeqEbmThermoProofs.spinVal_sq",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "spinMul_invol",
+          "fq_name": "DeqEbmThermoProofs.spinMul_invol",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": []
+        },
+        {
+          "name": "sumNatInt_congr",
+          "fq_name": "DeqEbmThermoProofs.sumNatInt_congr",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "sumNatInt_add",
+          "fq_name": "DeqEbmThermoProofs.sumNatInt_add",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumNatInt_neg",
+          "fq_name": "DeqEbmThermoProofs.sumNatInt_neg",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumNatInt_zero",
+          "fq_name": "DeqEbmThermoProofs.sumNatInt_zero",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "sumNatInt_mul_left",
+          "fq_name": "DeqEbmThermoProofs.sumNatInt_mul_left",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "sumNatInt_split",
+          "fq_name": "DeqEbmThermoProofs.sumNatInt_split",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFinInt_congr",
+          "fq_name": "DeqEbmThermoProofs.sumFinInt_congr",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "sumFinInt_add",
+          "fq_name": "DeqEbmThermoProofs.sumFinInt_add",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFinInt_neg",
+          "fq_name": "DeqEbmThermoProofs.sumFinInt_neg",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumFinInt_zero",
+          "fq_name": "DeqEbmThermoProofs.sumFinInt_zero",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "sumFinInt_mul_left",
+          "fq_name": "DeqEbmThermoProofs.sumFinInt_mul_left",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "sumFinInt_split",
+          "fq_name": "DeqEbmThermoProofs.sumFinInt_split",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "flipSpins_invol",
+          "fq_name": "DeqEbmThermoProofs.flipSpins_invol",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ising_spin_flip_gauge_invariance",
+          "fq_name": "DeqEbmThermoProofs.ising_spin_flip_gauge_invariance",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "ising_energy_splits_zero_cross",
+          "fq_name": "DeqEbmThermoProofs.ising_energy_splits_zero_cross",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumList_congr",
+          "fq_name": "DeqEbmThermoProofs.sumList_congr",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumList_add",
+          "fq_name": "DeqEbmThermoProofs.sumList_add",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumList_mul_left",
+          "fq_name": "DeqEbmThermoProofs.sumList_mul_left",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumList_mul_right",
+          "fq_name": "DeqEbmThermoProofs.sumList_mul_right",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumList_nonneg",
+          "fq_name": "DeqEbmThermoProofs.sumList_nonneg",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "sumList_pos_of_nonempty",
+          "fq_name": "DeqEbmThermoProofs.sumList_pos_of_nonempty",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": false,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ising_partition_factorizes",
+          "fq_name": "DeqEbmThermoProofs.ising_partition_factorizes",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ising_marginal_independent_of_B_edits",
+          "fq_name": "DeqEbmThermoProofs.ising_marginal_independent_of_B_edits",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ising_partition_gauge_invariant_map",
+          "fq_name": "DeqEbmThermoProofs.ising_partition_gauge_invariant_map",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "ising_dense_coupling_breaks_marginal_symmetry",
+          "fq_name": "DeqEbmThermoProofs.ising_dense_coupling_breaks_marginal_symmetry",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "witness_neumann_telescoping_2x2",
+          "fq_name": "DeqEbmThermoProofs.witness_neumann_telescoping_2x2",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "witness_ising_energy_split_1plus1",
+          "fq_name": "DeqEbmThermoProofs.witness_ising_energy_split_1plus1",
+          "visibility": "public",
+          "classification": "flagship_theorem",
+          "prior_audited": true,
+          "live_axiom_audited": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ]
+}

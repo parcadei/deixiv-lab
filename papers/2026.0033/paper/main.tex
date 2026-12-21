@@ -1,0 +1,524 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+}
+
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{9.5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8.0pt plus 2pt minus 2pt}
+\captionsetup{skip=5pt}
+\newcommand{\ub}{\_\allowbreak}
+\emergencystretch=1.2em
+
+\input{generated_macros}
+
+\title{\textbf{Whole-Cell Glass Brains: A 5-Layer Stratified Galois--Sheaf Architecture from $\mathbb{Z}_2$-DNA and Causal Gene Regulation to Multi-Compartment Metabolism and Zero-Fit Wet-Lab Validation}}
+\author{dei (\texttt{@parcadei})\\Volume III, Paper \texttt{deixiv:2026.0033}}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Can a virtual cell connect DNA symmetry, causal gene regulation, enzyme mutagenesis, and multi-compartment metabolism inside one auditable framework while surviving iterative zero-fit evaluation on repeated \textit{E.\ coli} panels and pre-registered single-shot blind transfer? This paper builds and audits a five-layer stratified Galois--sheaf architecture across formal proof, real genome-scale reconstructions, and open-access experimental panels.
+
+\noindent\textbf{Methods.} Layers 0--4 compose $\mathbb{Z}_2$-equivariant DNA windows and \texttt{Hi-C} TAD block masking, Galois-sound gene--protein--reaction (GPR) regulation, offline \texttt{ESM-2} (\texttt{t6\_8M}) scoring paired with a finite local Jacobian \texttt{PFK} sector-IQC screen, multi-compartment enzyme-constrained FBA with $H^1=0$ Gordan looplessness and exact rational Farkas minimal cut sets (MCS), and a five-layer pullback wrapped in an exact-rational Ring-0 gate over supplied error summaries. We prove discrete seam invariants in \texttt{Lean 4.37.1} (\texttt{import Init} only), evaluate zero-fit predictions against five public wet-lab benchmarks (\texttt{V3-8C}), attack the exposed boundaries via Boolean/proteomics regulation plus scaled \texttt{ESM-2} (\texttt{8M}$\to$\texttt{650M}) (\texttt{V3-8D}) and continuous \texttt{E-Flux}/\texttt{MOMA}, ribosome-coupled \texttt{sMOMENT}, convex \texttt{ECM}, and Contact-Symplectic ODE kinetics (\texttt{V3-8E}), close with a four-study zero-fit crucible (\texttt{V3-8F}) featuring aerobic $\mathrm{O}_2$-inactivation and loop-free \texttt{ll-MOMA}, \citet{zhuang2011membrane} membrane crowding, cross-kingdom \texttt{ESM-2 650M} ablation, and cryptographically pre-registered blind cross-organism transfer, and fold in three representation-algebra boundary walk-arounds (\texttt{V3-8G}).
+
+\noindent\textbf{Results.} Exactly \LeanPubTotal{} audited public Lean theorems (\LeanVThreeEight{} metabolic, \LeanVThreeEightB{} multiscale, \LeanVThreeEightD{} regulated-\texttt{ecGEM}, \LeanVThreeEightE{} continuous-kinetics, \LeanVThreeEightF{} crucible, and \LeanVThreeEightG{} walk-around, plus \LeanVThreeEightDHelpers{} helper lemmas in \texttt{RegulatedEcGemProofs} and \LeanPrivB{} private helpers; 34 axiom-free across the multiscale, crucible, and walk-around modules) pass with zero \texttt{sorry}, \texttt{native\_decide}, or custom axioms. On human \texttt{Recon3D} (\ReconRxns{} reactions, 9 compartments), cycle-core peeling removes \ReconPrunedPct{} of internal reactions and clears an 18-reaction shuttle (\texttt{ALAGLYexR}: $1000.0 \to 0.0$) in \ReconLazyMs{}~ms. On the five-layer virtual cell, OOD double-knockout $R^2$ reaches \OodCausalRTwo{} (vs.\ $\OodShortcutRTwo$ shortcut), pullback AUROC reaches \PullbackAuroc{}, and the observed seven-attack test suite records $700/700$ rejections (\RingZeroBreach{} breach). Zero-fit wet-lab validation reproduces Monk 2017 M9 glucose exactly ($n=1{,}503$: Acc \GlcAccPct{}, MCC \GlcMcc{}; \GlcLoops{} pre-$H^1$ loops cleared with 0 growth flips), improving to MCC \DRecMonkMcc{} under reconciled \texttt{iMC1010}+\texttt{Schmidt 2016} regulation. In \texttt{V3-8F}, aerobic $\mathrm{O}_2$-inactivation plus \texttt{E-Flux} beats published Nakahigashi \texttt{MOMA} on glucose (MCC \FNakaGlcEfluxMcc{} vs.\ $+0.1959$, $0$ FPs) and across all 11 defined minimal media ($n=2{,}178$: MCC \FNakaPoolEfluxMcc{} vs.\ \FNakaPoolMomaMcc{}, $15.5\times$ fewer FPs, $100.0\%$ $H^1=0$), while loop-free \texttt{ll-L2-MOMA} lifts certification to $196/198$. Zero-fit \citet{zhuang2011membrane} membrane crowding ($m_f=0$, Neidhardt $0.55$) collapses the overflow slope $17.2\times$ to \FZhuangSlope{}~mM/OD (\texttt{MOESM62} $\rho=\FZhuangMSixTwoRho{}$, $31/31$; \texttt{MOESM66} $\rho=\FZhuangMSixSixRho{}$, $23/23$; \texttt{Monk ALE} $\rho=\FZhuangAleRho{}$, $13/13$; legacy-unit \texttt{V3-8F} $R^2=\FZhuangMSixTwoRTwo{}$ was superseded by \texttt{V3-8G} corrected-unit $+0.8189$ below). The cross-kingdom \texttt{ESM-2 650M} benchmark spans $8$ enzymes ($9$ assays, $43{,}787$ mutants). Separately, a constructed binary contextual-gating check ($3$ enzymes, $4$ assays, $n=6{,}666$; \texttt{eff\_c} $\in\{0,1\}$ with all $1{,}219$ \texttt{FECA} rows assigned $y_{\mathrm{org\_lethal}}=0$ by the same M9-glucose dispensability rule) shifts pooled AUROC from \FAbRawAuroc{} to \FAbWcAuroc{} (\FAbDeltaAuroc{}) and drops \texttt{FECA} FPR from \FAbFecaRawFprPct{} to \FAbFecaWcFprPct{} (not independent wet-lab organismal lethality or continuous flux-control lift). Pre-registered single-shot blind transfer (\texttt{V3-8F} Study~4B only; \texttt{lock} \texttt{\VThreeEightFLockShaShort...}) achieves \textit{B.\ subtilis} \texttt{iYO844} Acc \FBsubAccPct{} (BalAcc \FBsubBalPct{}, MCC \FBsubMcc{}, $606/606$ $H^1=0$) and \textit{S.\ cerevisiae} \texttt{iMM904} Acc \FYeastAccPct{} (MCC \FYeastMcc{}, $877/877$ $H^1=0$). Follow-up \texttt{V3-8G} walk-arounds unlock $4/5$ human enzymes to $1.0000$ KO drop under organ-task cones (\GStudyOneHTotal{} $H^1=0$; unaltered ProteinGym DMS AUROC \GHumanGenAuroc{}$\to$\GHumanConeAuroc{} human, \GAllEightGenAuroc{}$\to$\GAllEightConeAuroc{} all-8), collapse predicted core proteome mass from $\GNoorEcmRatio{}$ to $\GDavidiKmaxRatio{}$ measured using \citet{davidi2016in_vivo} \textit{in vivo} $k_{\max}$ (restoring $31/31$ cytosolic feasibility; Davidi $k_{\max}$ is strictly slack on the idealized $m_f=0$ curve, where corrected-unit \texttt{MOESM62} $R^2=\GMfZeroMSixTwoRTwo{}$ / \texttt{MOESM66} $R^2=\GMfZeroMSixSixRTwo{}$ is bit-identical to zero-cytosolic \texttt{Zhuang}, while shared $m_f=0.0156$ stays $11/31$), and separate minimal-media arms across $11$ media: \texttt{fiber\_b} achieves $20/0$ zero-FP (MCC $\GFiberBPoolMcc{}$, glucose AUROC $0.6535$), \texttt{fiber\_e} reaches glucose AUROC \GFiberEGlcAuc{} (all-11 $20/4$), and \texttt{fiber\_a} reaches all-11 AUROC \GFiberAPoolAuc{}.
+
+\noindent\textbf{Scope.} Lean certifies discrete algebraic and rational specifications, not floating-point solvers or neural weights; specifically, \texttt{sector\ub iqc\ub lyapunov\ub contraction} requires its explicit $r<1$ hypothesis (which \texttt{safeL3} does not imply when $\texttt{iqcBound}\ge 1$), and \texttt{ring0Admit\ub iff\ub safe} certifies admission relative to supplied \texttt{CellProposal} summaries rather than raw physical states. Honest negative boundaries remain explicit: $H^1=0$ is flux hygiene; yeast \texttt{iMM904} suffers rich-YPD mismatch; Nakahigashi recall remains $20/214$ ($193$--$194$ missed SLs); \texttt{GCK} retains a hepatic polyol-fructolysis bypass so organ-task scoring trails raw \texttt{ESM-2} (\GHumanConeAuroc{} vs.\ \GHumanRawEsmAuroc{}); shared $\mathrm{O}_2$-eq membrane crowding ($m_f>0$) stays $11/31$ feasible (and \texttt{iML1515} \texttt{GAM}/\texttt{NGAM} carries upstream \texttt{Monk ALE} overlap); genuinely binding \texttt{Noor 2016} broad-range \texttt{ECM} is feasible on only $5/31$ ($2/31$ Scott--Hwa) points without enzyme-specific \textit{in-vivo} concentrations; \texttt{HIS7\_YEAST} drops with \texttt{ESM-2} scale; and Biolog carries silent-operon FPs and zero-negative P/S panels.
+\end{abstract}
+
+\section{Introduction}
+
+Biological foundation models and genome-scale metabolic reconstructions usually evolve on separate tracks. Protein language models capture evolutionary mutation constraints from sequence alone \citep{lin2023esm2}, while constraint-based reconstructions enforce stoichiometric conservation across thousands of intracellular reactions \citep{orth2010fba,monk2017iml1515}. Neither layer by itself guarantees that a perturbation preserves chromatin boundaries, obeys causal transcriptional logic, respects thermodynamic loop closure, or survives contact with real laboratory assays.
+
+Earlier volumes in this monograph diagnosed the geometric failure modes inside sequence models of biology. Volume~I documented read-control shear, ghost erasure copies, and curvature defects in protein and DNA encoders \citep{dei2026esm2biosecurity,dei2026chemgenomics}. Volume~II closed reverse-complement symmetry breaking in genomic Transformers using exact $\mathbb{Z}_2$ equivariance \citep{dei2026z2genomics}. Yet a DNA strand, a transcription factor, and an enzyme ultimately act inside one coupled living cell.
+
+This Volume~III capstone links those strata into one auditable whole-cell architecture and subjects it to strict separation between formal proof, controlled multiscale benchmarking, zero-fit iterative evaluation on repeated \textit{E.\ coli} panels (\texttt{V3-8C}--\texttt{V3-8G}), and cryptographically pre-registered single-shot blind transfer (\texttt{V3-8F} Study~4B only). Our three contributions stay inside verified boundaries:
+\begin{enumerate}
+  \item \textbf{Formal stratified specification.} Across six standalone \texttt{Lean 4.37.1} modules using only \texttt{Init}, we prove \LeanPubTotal{} audited public theorems (\LeanAllPubDecl{} public \texttt{theorem} declarations including \LeanVThreeEightDHelpers{} helper lemmas, and \LeanDeclTotal{} total declarations including \LeanPrivB{} private helpers) covering thermodynamic $H^1$ looplessness, Farkas MCS soundness, Dikin unit-gauge invariance, $\mathbb{Z}_2$ and TAD isolation, Galois GPR monotonicity, scalar sector-IQC contraction under $r<1$, exact Ring-0 admission over supplied \texttt{CellProposal} summaries, regulated \texttt{sMOMENT} soundness, finite-capacity double-KO separation, ribosome allocation monotonicity, Contact-Symplectic energy conservation, aerobic $\mathrm{O}_2$-inactivation cone contraction, dual-constraint overflow slope dominance, flux-control attribution, fail-closed $H^1$ reporting, organ-task cone separation, \textit{in vivo} $k_{\mathrm{app}}$ chart lifting, and parent-safe regulatory fibers.
+  \item \textbf{Deterministic multiscale pipeline.} Across Tracks \texttt{V3-8} and \texttt{V3-8B}, we verify cycle-core pruning and cross-compartment loop elimination on four real BiGG organisms up to human \texttt{Recon3D} (\ReconRxns{} reactions), couple offline \texttt{ESM-2} priors to enzyme-constrained flux balance, and certify full-LP Farkas dual rays and exact-rational Ring-0 checks on supplied error summaries.
+  \item \textbf{Zero-fit iterative falsification and pre-registered blind transfer.} Tracks \texttt{V3-8C}--\texttt{V3-8G} perform zero-fit iterative evaluation on repeated \textit{E.\ coli} panels (adding \texttt{Covert 2004} regulation, \texttt{Schmidt 2016} proteomics, genome-scale \texttt{sMOMENT}/\texttt{GECKO}, scaled \texttt{ESM-2} \texttt{8M}$\to$\texttt{650M} masked-marginal LLR, continuous \texttt{E-Flux}/\texttt{MOMA}, ribosome-coupled core kinetics, convex \texttt{ECM}, Contact-Symplectic ODE integration, aerobic $\mathrm{O}_2$-inactivation with loop-free \texttt{ll-MOMA}, \citet{zhuang2011membrane} membrane crowding paired with enzyme-specific \citet{noor2016ecm} \texttt{ECM}, and an $8$-enzyme $43{,}787$-mutant cross-kingdom \texttt{ESM-2 650M} benchmark). Separately, \texttt{V3-8F} Study~4B executes cryptographically pre-registered single-shot blind cross-organism transfer (\texttt{pre\_registration\_lock.json}).
+\end{enumerate}
+
+The paper proceeds from the five-layer architecture (Section~\ref{sec:arch}) and formal Lean proofs (Section~\ref{sec:lean}) through metabolic holonomy (Section~\ref{sec:v38}), multiscale virtual-cell seams (Section~\ref{sec:v38b}), zero-fit wet-lab validation (Section~\ref{sec:v38c}), regulated/continuous kinetics and scaled \texttt{ESM-2} (Section~\ref{sec:v38de}), the four-study \texttt{V3-8F} crucible (Section~\ref{sec:v38f}), verification receipts (Section~\ref{sec:verify}), related work (Section~\ref{sec:related}), and concluding implications (Section~\ref{sec:conclusion}).
+
+\section{Five-Layer Architecture}
+\label{sec:arch}
+
+Informally, a cell passes information downward through five distinct mathematical regimes: strand-symmetric DNA, causal gene regulation, nonlinear enzyme catalysis, stoichiometric multi-compartment flux, and whole-cell viability readout. Connecting those regimes without hidden leakage requires placing an explicit algebraic seam and runtime check at every boundary. Figure~\ref{fig:arch} sketches the complete stack and its sealed metrics.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_five_layer_architecture.pdf}
+  \caption{Five-layer stratified Galois--sheaf architecture uniting Tracks \texttt{V3-8} and \texttt{V3-8B} with zero-fit iterative wet-lab validation in \texttt{V3-8C} and extensions in \texttt{V3-8D}--\texttt{V3-8G} (single-shot pre-registered blind transfer is \texttt{V3-8F} Study~4B only). Each horizontal row pairs one biological stratum with its enforced algebraic seam and its primary sealed verification metric from \texttt{code/data/receipts.json}. Vertical arrows represent monotone or invariant coupling maps verified locally and audited across \LeanPubTotal{} audited public \texttt{Lean 4.37.1} theorems. Exact boundaries separating Lean proofs from floating-point solvers, supplied \texttt{CellProposal} summaries, and empirical screens appear in Sections~\ref{sec:lean}, \ref{sec:v38b}, \ref{sec:v38c}, \ref{sec:v38de}, and~\ref{sec:v38f}.}
+  \label{fig:arch}
+\end{figure}
+
+Each stratum maps a biological object onto a single explicit state representation. At Layer~0, a reverse-complement involution acts on promoter windows partitioned into four CTCF-like topologically associating domains (TADs), isolating cross-domain Jacobian coupling via a block-diagonal mask. At Layer~1, Boolean gene--protein--reaction (GPR) rules form a monotone Galois map from eight global transcription factors and gene knockouts to reaction-capacity masks. At Layer~2, offline \texttt{ESM-2} masked-marginal scores perturb enzyme turnover priors inside a unified nonlinear phosphofructokinase (\texttt{PFK}) map guarded by a Jacobian spectral-radius sector integral quadratic constraint (IQC).
+
+The lower two layers enforce physical conservation and safe admission. At Layer~3, multi-compartment steady-state flux obeys stoichiometric balance $S v = 0$, macromolecular proteome crowding bounds, and stratified Gordan chemical potentials ($H^1=0$) that forbid thermodynamically infeasible internal and shuttle cycles. At Layer~4, a five-layer pullback combines upstream sensitivities with static flux topology to rank cellular perturbations, while an exact-rational Ring-0 gate rejects any proposal violating TAD isolation, strand symmetry, GPR logic, IQC stability, mass balance, crowding, or $H^1$ closure. Table~\ref{tab:layers} summarizes the seam contract and data provenance of every layer.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}p{0.10\textwidth}p{0.25\textwidth}p{0.26\textwidth}p{0.31\textwidth}@{}}
+    \toprule
+    Stratum & Core Biological Object & Enforced Seam Invariant & Data Grounding / Scope \\
+    \midrule
+    Layer 0 & $\mathbb{Z}_2$-DNA windows, 4 TADs & RC flip $0\%$, off-TAD bleed $0$ & 256 structured windows, 64 loci \\
+    Layer 1 & 8 \textit{E.\ coli} TFs, BiGG GPRs & Monotone Galois knockout map & \RealGprCount{} real \texttt{e\_coli\_core}/\texttt{iML1515} GPRs \\
+    Layer 2 & Enzymes and \texttt{PFK} feedback & Scalar IQC ($r<1$); empirical Jacobian screen & 6 full-length UniProt enzymes + \texttt{8M} \texttt{ESM-2} \\
+    Layer 3 & Multi-compartment \texttt{ecTFBA} & $Sv=0$, $H^1=0$, Farkas MCS & 4 BiGG models (95 to \ReconRxns{} rxns) \\
+    Layer 4 & Pullback and Ring-0 gate & \texttt{ring0Admit} on supplied \texttt{CellProposal} & 120 perturbations, 700 test-suite attacks \\
+    \bottomrule
+  \end{tabular}
+  \caption{Summary of the five stratified layers in \texttt{deixiv:2026.0033}. Real metabolic stoichiometries, BiGG GPR expressions, and UniProt enzyme sequences anchor Layers~1--3, whereas Layer~0 chromatin tensors, Layer~1 Perturb-seq expression cohorts, and crowding weights are controlled structured models documented transparently in \texttt{CLAIMS.yaml}.}
+  \label{tab:layers}
+\end{table}
+
+\section{Formal Lean Foundations}
+\label{sec:lean}
+
+Informally, a formal proof in this capstone guarantees that the discrete algebraic rules behind each seam cannot harbor silent loopholes, edge-case reversals, or hidden division-by-unit bugs. Lean does not verify neural network weights, floating-point linear programming libraries, or wet-lab assumptions; separating those two realms keeps every theorem claim exact.
+
+Six standalone proof files compile under \texttt{leanprover/lean4:v4.37.1} (using only Lean's \texttt{Init} prelude, warning-as-error enabled). First, \texttt{WholeCellMetabolicGlassBrain.lean} (922 lines, SHA-256 \texttt{e5c40de2...}) contains \LeanVThreeEight{} public theorems and 0 private theorems, audited strictly over the standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}. Second, \texttt{MultiscaleVirtualCellSheaf.lean} (936 lines) contains \LeanVThreeEightB{} public theorems and \LeanPrivB{} private helper theorems, of which \LeanAxiomFreeB{} close with an empty axiom footprint \texttt{[]} and 49 use standard kernel axioms. Third, \texttt{RegulatedEcGemProofs.lean} (466 lines, Track \texttt{V3-8D}) proves \LeanVThreeEightD{} audited flagship theorems (plus \LeanVThreeEightDHelpers{} foundational \texttt{dotInt}/mask helper lemmas, \LeanVThreeEightDAll{} public declarations total) covering Layer-1 off-mask monotonicity, \texttt{sMOMENT}+Gordan compatibility, and proteomics-weighted isozyme dominance. Fourth, \texttt{ContinuousBioKineticsProofs.lean} (292 lines, Track \texttt{V3-8E}) proves \LeanVThreeEightE{} public theorems covering finite-capacity double-KO separation, ribosome allocation monotonicity, flux-force no-cycle soundness, convex barrier monotonicity, and Contact-Symplectic Strang-split reversibility. Fifth, \texttt{BioBuddyCrucibleProofs.lean} (187 lines, Track \texttt{V3-8F}, audited via \texttt{AuditAxioms.lean}) proves \LeanVThreeEightF{} public theorems covering aerobic $\mathrm{O}_2$-inactivation cone contraction and latent double-KO exposure, dual-constraint overflow slope amplification and concrete \citet{zhuang2011membrane} scaling, whole-cell flux-control attribution and single-enzyme positive-scaling rank invariance, and fail-closed $H^1$ reporting (8 axiom-free \texttt{[]}, 7 \texttt{[propext]}, and 3 \texttt{[propext, Classical.choice, Quot.sound]}). Sixth, \texttt{RepAlgebraBioWalkaroundProofs.lean} (191 lines, Track \texttt{V3-8G}, audited via \texttt{AuditAxiomsV38G.lean}) proves \LeanVThreeEightG{} public theorems covering organ-task cone separation, \textit{in vivo} $k_{\mathrm{app}}$ chart lifting and no-double-counting, parent-safe regulatory fiber contraction exposing latent double-KO synthetic lethality, and dual-bound composition commutativity/monotonicity (10 axiom-free \texttt{[]}, 3 \texttt{[propext]}, and 2 \texttt{[propext, Classical.choice, Quot.sound]}). Across all six modules, \LeanPubTotal{} audited public theorems (\LeanAllPubDecl{} public \texttt{theorem} declarations, \LeanDeclTotal{} total declarations including \LeanPrivB{} private helpers) pass with zero \texttt{sorry}, zero \texttt{admit}, zero custom \texttt{axiom}, zero \texttt{native\_decide}, zero \texttt{unsafe}, and zero \texttt{Float} tokens.
+
+\paragraph{Explicit formal scope boundaries on \texttt{C-LEAN-02}.} Two boundaries restrict what \texttt{MultiscaleVirtualCellSheaf.lean} certifies. First, formal \texttt{PFK} stability certification covers strictly the exact scalar Lyapunov contraction theorem (\texttt{sector\ub iqc\ub lyapunov\ub contraction}) under its stated explicit hypothesis $0 \le r < 1$ and exact interval membership (\texttt{sector\ub guarantees\ub gain\ub bound}, \texttt{iqc\ub gate\ub sound}). In particular, the Ring-0 predicate \texttt{safeL3} ($-\texttt{iqcBound} \le \texttt{iqcGain} \le \texttt{iqcBound}$) does \emph{not} by itself imply the $r<1$ contraction premise whenever $\texttt{iqcBound} \ge 1$; the runtime nonlinear \texttt{PFK} evaluation across the 24-gain sweep is therefore a finite local Jacobian and empirical screen, not a machine-certified global nonlinear contraction proof. Second, \texttt{ring0Admit\ub iff\ub safe} proves exact biconditional admission strictly relative to \emph{supplied error summaries} (\texttt{CellProposal} fields such as \texttt{rcFlipErr}, \texttt{tadBleed}, \texttt{gprViol}, \texttt{stoichErr}, \texttt{holonomyErr}) and fixed caller-supplied budgets (\texttt{iqcBound}, \texttt{crowdingBudget}); it does not prove universal correspondence between raw physical cell states and those summary fields. Accordingly, the $700/700$ rejection figure in Section~\ref{sec:v38b} is reported strictly as the observed seven-attack test-suite result.
+
+Table~\ref{tab:lean} indexes the flagship comparator declarations linking mathematical statements directly to source lines. Each theorem captures a crisp algebraic obstruction or soundness equivalence: potentials forbid flux-aligned cycles, dual Farkas rays force zero biomass flux under a cut set, positive unit rescaling leaves the Dikin quadratic invariant, Boolean knockouts propagate monotonically through GPR trees, \texttt{ring0Admit} accepts a proposal if and only if every structural barrier holds, and finite continuous capacity separates double-KO synthetic lethalities that are formally impossible under binary ON/OFF logic.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Module & Flagship Declaration & Lines & Proved Statement \\
+    \midrule
+    \texttt{WholeCellMetabolic} & \texttt{h1\ub potential\ub forbids\ub flux\ub aligned\ub cycle} & L324--354 & Potential forbids positive internal cycle \\
+    \texttt{WholeCellMetabolic} & \texttt{farkas\ub mcs\ub zero\ub biomass\ub sound} & L565--608 & Dual ray forces zero biomass on MCS \\
+    \texttt{WholeCellMetabolic} & \texttt{gauge\ub dikin\ub quadratic\ub invariant} & L780--795 & Dikin metric invariant under unit scaling \\
+    \texttt{WholeCellMetabolic} & \texttt{ring0\ub barrier\ub soundness} & L857--883 & Ring-0 blocks mass, bound, and cycle faults \\
+    \texttt{WholeCellMetabolic} & \texttt{blockdiag4\ub pathway\ub isolation} & L892--903 & Compartment block mask isolates gain \\
+    \texttt{MultiscaleVirtualCell} & \texttt{tadCoupling\ub cross\ub zero} & L196--200 & Off-TAD coupling vanishes identically \\
+    \texttt{MultiscaleVirtualCell} & \texttt{gpr\ub knockout\ub sound} & L322--343 & Boolean GPR knockout monotonicity \\
+    \texttt{MultiscaleVirtualCell} & \texttt{sector\ub iqc\ub lyapunov\ub contraction} & L457--468 & Scalar contraction under $0 \le r < 1$ \\
+    \texttt{MultiscaleVirtualCell} & \texttt{ring0Admit\ub iff\ub safe} & L749--751 & Admission iff supplied summaries safe \\
+    \texttt{RegulatedEcGemProofs} & \texttt{cutSet\ub sound\ub under\ub layer1} & L228--238 & MCS remains valid under Layer-1 mask \\
+    \texttt{RegulatedEcGemProofs} & \texttt{smoment\ub gordan\ub compatible} & L355--362 & \texttt{sMOMENT} compatible with $H^1=0$ \\
+    \texttt{RegulatedEcGemProofs} & \texttt{weighted\ub cap\ub strictly\ub below\ub boolean\ub or} & L442--450 & Weighted share strictly below OR \\
+    \texttt{ContinuousBioKinetics} & \texttt{continuous\ub separation\ub master} & L72--89 & Finite capacity separates binary-blind SL \\
+    \texttt{ContinuousBioKinetics} & \texttt{ribosome\ub coupled\ub antitone} & L102--107 & Coupling shrinks $P_{\mathrm{met}}(\lambda)$ \\
+    \texttt{ContinuousBioKinetics} & \texttt{conservative\ub symplectic\ub energy\ub exact} & L260--280 & Modified Hamiltonian exact \\
+    \texttt{BioBuddyCrucible} & \texttt{o2\ub inactivation\ub exposes\ub latent\ub sl} & L78--87 & $\mathrm{O}_2$ cone exposes latent 2-KO SL \\
+    \texttt{BioBuddyCrucible} & \texttt{shared\ub pool\ub amplifies\ub overflow\ub slope} & L95--114 & Bypass $m_F{=}0$ strictly lowers slope \\
+    \texttt{BioBuddyCrucible} & \texttt{single\ub enzyme\ub positive\ub scaling\ub rank\ub iff} & L166--170 & $c{>}0$ preserves within-enzyme rank \\
+    \texttt{BioBuddyCrucible} & \texttt{uncertified\ub request\ub reports\ub zero} & L179--180 & Fail-closed $H^1$ reporting count \\
+    \texttt{RepAlgebraBio} & \texttt{organ\ub task\ub lift\ub recovers\ub distinction} & L41--46 & Task lift separates WT vs.\ KO \\
+    \texttt{RepAlgebraBio} & \texttt{enzyme\ub cost\ub strictly\ub decreases\ub under\ub kapp\ub chart} & L72--88 & $k_{\mathrm{app}}$ chart reduces cost \\
+    \texttt{RepAlgebraBio} & \texttt{parent\ub safe\ub fiber\ub exposes\ub latent\ub sl} & L145--158 & Fiber exposes latent 2-KO SL \\
+    \texttt{RepAlgebraBio} & \texttt{rep\ub algebra\ub dual\ub bound\ub comm\ub mono} & L185--189 & Dual bound comm.\ and mono. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Representative declarations from the \LeanPubTotal{} audited public (\LeanAllPubDecl{} public \texttt{theorem} declarations, \LeanDeclTotal{} total) \texttt{Lean 4.37.1} theorems mirrored in \texttt{code/lean/}. Full line ranges and axiom audits appear in \texttt{code/data/receipts.json} and \texttt{CLAIMS.yaml}. Lean certifies discrete rational and integer specifications; floating-point HiGHS LP solves, C99 binaries, and \texttt{ESM-2} inference remain verified empirically rather than mechanically.}
+  \label{tab:lean}
+\end{table}
+
+\section{Metabolic Holonomy and Cut Sets}
+\label{sec:v38}
+
+Informally, standard flux balance analysis (FBA) frequently hides perpetual motion inside closed intracellular cycles because those cycles contribute zero net exchange flux. Removing them via mixed-integer linear programming scales poorly on human-scale networks with over ten thousand reactions \citep{schellenberger2011loopless,brunk2018recon3d}. Track \texttt{V3-8} replaces that combinatorial bottleneck with exact acyclic cycle-core peeling, a native C99/NEON antiparallel cycle canceller, optimal-growth parsimonious FBA ($\min \|v_{\mathrm{int}}\|_1$), and Gordan/Farkas dual chemical-potential certification ($H^1=0$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_holonomy_pruning_ladder.pdf}
+  \caption{Multi-compartment holonomy clearing and reaction-unit gauge invariance from Track \texttt{V3-8} (\texttt{code/data/v3\ub 8\ub bio\ub gsmm\ub fba\ub receipt.json}). (a) Total internal reactions versus compressed cycle-core reactions across four BiGG models spanning 2 to 9 compartments; peeling removes \CorePrunedPct{}--\ReconPrunedPct{} of internal reactions while certifying $H^1=0$ on all four models (baseline witness cycle lengths labeled above bars). (b) Relative error under diagonal unit rescaling $D \in \{10^3, 10^6, 10^9\}$: on \texttt{iML1515}, Dikin quadratic error stays $\le 8.98\times 10^{-9}$ and Gramian error stays $\le 2.64\times 10^{-8}$; on \texttt{e\_coli\_core}, both stay $\le 4.19\times 10^{-15}$, whereas raw Euclidean flux norms collapse to Spearman $\rho = 0.44$.}
+  \label{fig:v38}
+\end{figure}
+
+Figure~\ref{fig:v38}(a) and Table~\ref{tab:v38} report results across the full BiGG compartment ladder. Only \texttt{e\_coli\_core} starts loopless under baseline FBA; \texttt{iML1515}, yeast \texttt{iMM904} \citep{mo2009imm904}, and human \texttt{Recon3D} all harbor baseline cycles of length 3, 3, and 18 respectively. On \texttt{Recon3D} (9 compartments, \ReconRxns{} reactions, \ReconMets{} metabolites), leaf-metabolite peeling compresses 8,791 internal reactions down to a 113-reaction core (\ReconPrunedPct{} pruned). On the unlimited shuttle stress test, uncompensated cross-compartment flux through \texttt{ALAGLYexR} drops from $1000.0$ to $0.0$ in \ReconLazyMs{}~ms of lazy clearing ($951.2$~ms total wall time), eliminating a 10,600-binary-variable MILP.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrrrrrc@{}}
+    \toprule
+    Model & Comps & Rxns / Mets & Int.\ Rxns & Core (Pruned) & Base Len & $\|Sv\|_\infty$ & Obj.\ Drift & Shuttle Test \\
+    \midrule
+    \texttt{e\_coli\_core} & 2 & 95/72 & 74 & 31 (\CorePrunedPct{}) & 0 & $5.68{\times}10^{-14}$ & $0.00$ & \texttt{AKGt4\_3}: $0{\to}0$ \\
+    \texttt{iML1515} & 3 & 2,712/1,877 & 2,373 & 100 (\ImlPrunedPct{}) & 3 & $1.42{\times}10^{-13}$ & $8.77{\times}10^{-10}$ & \texttt{HPYRRx}: $0{\to}0$ \\
+    \texttt{iMM904} & 8 & 1,577/1,226 & 1,412 & 81 (\ImmPrunedPct{}) & 3 & $7.11{\times}10^{-15}$ & $2.88{\times}10^{-10}$ & \texttt{AKGMAL}: $0{\to}0$ \\
+    \texttt{Recon3D} & 9 & 10,600/5,835 & 8,791 & 113 (\ReconPrunedPct{}) & 18 & $5.46{\times}10^{-12}$ & $7.53{\times}10^{-7}$ & \texttt{ALAGLYexR}: $1000{\to}0$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Multi-compartment $H^1$ holonomy clearing across four real BiGG genome-scale models (Track \texttt{V3-8}). Every model reaches post-clear $H^1=0$ Gordan certification with negligible mass-balance residual and objective drift. \texttt{Recon3D} contains zero exact antiparallel 2-reaction duplicates, so its clearing runs purely via polynomial pFBA plus compressed-core Gordan certification (\ReconLazyMs{}~ms lazy clear); native antiparallel speedups on the other three models are $\VThreeEightCoreSpeedup{}$ (\texttt{e\_coli\_core}), $47.1\times$ (\texttt{iML1515}), and $60.0\times$ (\texttt{iMM904}).}
+  \label{tab:v38}
+\end{table}
+
+Beyond looplessness, Track \texttt{V3-8} verifies three companion pillars. First, bitwise hitting-set screening plus same-reaction \texttt{OR}-isoenzyme completion identifies all \CoreSlPairs{} true rank-2 synthetic lethal (SL) pairs in \texttt{e\_coli\_core} (exhaustive 8,256 pairs, 0 false positives, 0 false negatives, $8/8$ sampled exact \texttt{Fraction} Farkas dual rays certified, including \texttt{zwf+pgi} and \texttt{tpiA+zwf}). On \texttt{iML1515} (870,540 pairs), the screener achieves $131.3\times$ pruning, confirms \ImlSlPairs{} rank-2 SL pairs (e.g., \texttt{tktA+tktB}, \texttt{tyrB+aspC}), and passes $3/4$ sampled rational reconstructions (\texttt{ybjI+yigB}, blocking \texttt{PMDPHT}, remained uncertified in the receipt; $2{,}166/6{,}628$ candidates verified under the cap, $4{,}462$ unverified).
+
+Second, Figure~\ref{fig:v38}(b) confirms exact reaction-unit gauge invariance under diagonal rescaling $S' = SD$, $v' = D^{-1}v$ across $10^3\times$, $10^6\times$, and $10^9\times$. The Dikin quadratic form holds to $\le \VThreeEightDikinErrMax$ on \texttt{e\_coli\_core} and $\le 8.98\times 10^{-9}$ on \texttt{iML1515}, while dimensionless sensitivity ranking preserves Spearman $\rho = 1.0000$; raw Euclidean norms fall to $\rho = 0.4365$--$0.4627$. On the 24-dimensional \texttt{e\_coli\_core} polytope, finite-sample Hit-and-Run Monte Carlo covariance error at 1,000 samples is $0.3582$ (low effective sample size per dimension), distinct from the algebraic Gram invariance ($4.19\times 10^{-15}$).
+
+Third, offline \texttt{facebook/esm2\_t6\_8M\_UR50D} evaluation over 36 reviewed \textit{E.\ coli} K-12 Swiss-Prot enzymes (18 critical, 18 buffered under an independent pure stoichiometric gene-KO label) exposes a crucial attribution boundary: raw $|\Delta\mathrm{LLR}|$ scores AUROC $0.4321$ ($\rho = -0.0606$) and naive embedding shift scores $0.5216$ ($\rho = +0.0333$), whereas WT network leverage alone already achieves AUROC $1.0000$ ($\rho = +0.9430$) and coupled \texttt{ESM-2} $\times$ leverage yields $1.0000$ ($\rho = +0.9318$). Across 64 adversarial neural-surrogate proposals, unguarded outputs violate constraints in $59/64$ cases (\VThreeEightUnguardedPct{}), whereas the Ring-0 $Sv=0 \land H^1=0$ barrier holds violations to $0/64$ ($100\%$ containment).
+
+\section{Multiscale Virtual-Cell Seams}
+\label{sec:v38b}
+
+Informally, a single metabolic layer misses DNA strand orientation, combinatorial gene regulation, allosteric oscillation, and proteome crowding. Track \texttt{V3-8B} assembles all five layers into one deterministic harness and tests whether each seam blocks its corresponding failure mode better than an uninsulated or observational baseline.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_virtual_cell_seams.pdf}
+  \caption{Cross-layer causal generalization and whole-cell sensitivity ranking from Track \texttt{V3-8B} (\texttt{code/data/v3\ub 8b\ub multiscale\ub virtual\ub cell\ub receipt.json}). (a) Layer~1 held-out in-distribution (ID) validation $R^2$, out-of-distribution (OOD) double-knockout $R^2$ ($n=112$ \texttt{CRISPRi}$\times$\texttt{CRISPRi} pairs), and OOD downstream GPR enzyme-capacity $R^2$: causal fibration maintains $R^2 = \OodCausalRTwo$ and $0.972$, while an observational shortcut matches ID ($0.985$) yet collapses to $\OodShortcutRTwo$ and $-52.9$ OOD (bars truncated for legibility). (b) Layer~4 perturbation ranking ($n=120$): the five-layer pullback achieves AUROC \PullbackAuroc{} ($p=\PullbackPermP$), outperforming static uncrowded FBA (\VThreeEightBStaticFbaAuroc{}), shortcut TRN (\VThreeEightBShortcutAuroc{}), gene-count proxy ($0.692$), and \texttt{ESM-2} prior alone ($0.490$).}
+  \label{fig:v38b}
+\end{figure}
+
+Table~\ref{tab:v38b} collects verified metrics across all five seams. At Layer~0, Watson--Crick pair-symmetrized encoding drives reverse-complement (RC) flip rate from \VThreeEightBRcFlipPct{} down to $0.0\%$, and 4-TAD block masking drives cross-TAD Jacobian bleed from $0.879$ down to $0.0$ (native C99/NEON parity $1.11\times 10^{-15}$, speedup $75.9\times$). At Layer~1, parsing all \RealGprCount{} real BiGG GPR expressions yields \VThreeEightBGprViol{} Galois violations. On strictly unseen OOD double knockouts (Figure~\ref{fig:v38b}(a)), causal fibration attains $R^2 = \OodCausalRTwo$ (vs.\ $0.970$ linear additive and $\OodShortcutRTwo$ shortcut) and recovers the true TF-to-gene graph at AUROC \TfCausalAuroc{} (vs.\ $0.726$ attention weights and $0.454$ Pearson correlation).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}llrrl@{}}
+    \toprule
+    Layer / Seam Test & Primary Metric & Guarded / Causal & Baseline / Control & Source Note \\
+    \midrule
+    L0: $\mathbb{Z}_2$ DNA symmetry & RC flip rate & $0.0\%$ & \VThreeEightBRcFlipPct{} & 256 windows \\
+    L0: \texttt{Hi-C} TAD mask & Cross-TAD Jacobian bleed & $0.000$ & $0.879$ & 4 TADs, 64 loci \\
+    L1: Real BiGG GPRs & Galois violations & \VThreeEightBGprViol{} & --- & \RealGprCount{} rules \\
+    L1: OOD double-KO & $R^2$ ($n=112$) & \OodCausalRTwo{} & $\OodShortcutRTwo$ & Shortcut fails OOD \\
+    L1: TF-to-gene graph & Edge AUROC & \TfCausalAuroc{} & $0.726$ / $0.454$ & Attention / Pearson \\
+    L2: \texttt{PFK} Jacobian screen & Limit-cycle catch rate & \VThreeEightBPfkCatch{} & $0.0\%$ static FBA & Empirical; $8.33\%$ FR \\
+    L3: Cross-layer MCS & Full-LP Farkas err & \VThreeEightBFarkasErr{} & --- & \texttt{(IHF, PFL)}, gap $0.05$ \\
+    L3: \texttt{Sc=0} cycles & Shuttle violation catch & $100.0\%$ (3/3) & $0$ conserv.\ viol. & Err $7.02{\times}10^{-15}$ \\
+    L4: 5-layer pullback & Perturbation AUROC & \PullbackAuroc{} & \VThreeEightBStaticFbaAuroc{} & Static uncrowded FBA \\
+    L4: Ring-0 test suite & Observed breach rate & \RingZeroBreach{} (0/700) & $100.0\%$ unguarded & 7-attack suite; 100/100 pass \\
+    \bottomrule
+  \end{tabular}
+  \caption{Complete five-layer verification scorecard for Track \texttt{V3-8B} (\texttt{code/data/v3\_8b\_multiscale\_virtual\_cell\_receipt.json}). Layer~2 scores 6 full-length UniProt enzymes ($309$--$588$ aa, zero truncation) with offline \texttt{esm2\_t6\_8M\_UR50D}. Layer~3 validates proteome-crowded \texttt{ecTFBA} across all 4 BiGG models (native C99 crowding speedup $27.7\times$ at \texttt{Recon3D} scale) and solves a full $72\times 95$ \texttt{e\_coli\_core} Farkas dual certificate directly against \texttt{(IHF, PFL)} (single KO: \texttt{IHF} $0.74565$, \texttt{PFL} $0.83261$; joint KO: $0.0$).}
+  \label{tab:v38b}
+\end{table}
+
+At Layer~2, the nonlinear \texttt{PFK} finite local Jacobian / empirical screen catches $100.0\%$ of unstable limit cycles across the 24-gain spectral-radius sweep (with an $8.33\%$ false-reject rate on borderline near-bifurcation gains), whereas static FBA reports zero residual on a period-2 limit cycle of amplitude $4.0$. At Layer~3, proteome-crowded \texttt{ecTFBA} reproduces non-monotonic acetate overflow sweeps on both \texttt{e\_coli\_core} and \texttt{iML1515}, detects $3/3$ injected non-conservative shuttle potentials, and verifies a full $72\times 95$ HiGHS Farkas dual certificate for the cross-layer cut set \texttt{(IHF, PFL)} with exact zero stationarity error.
+
+At Layer~4, the five-layer pullback achieves AUROC \PullbackAuroc{} (Spearman \PullbackRho{} vs.\ $0.765$ for static uncrowded FBA, permutation $p=\PullbackPermP$), while fixed 2D radial Poincar\'e embeddings of capped 64-leaf BiGG subsystem trees lower mean distortion over fixed radial Euclidean layouts by $1.354\times$ on \texttt{iML1515} and $1.689\times$ on \texttt{Recon3D}. Finally, in the observed seven-attack test suite, the exact-rational (\texttt{fractions.Fraction}, zero \texttt{limit\_denominator} rounding) Ring-0 gate rejects $700/700$ malformed summary proposals while admitting $100/100$ healthy proposals (subject to the trusted-summary boundary of Section~\ref{sec:lean}: \texttt{ring0Admit\_iff\_safe} verifies exact admission relative to supplied \texttt{CellProposal} summaries and fixed budgets rather than universal raw-state correspondence).
+
+\section{Zero-Fit Wet-Lab Validation}
+\label{sec:v38c}
+
+Informally, a framework tested only on internal benchmarks risks measuring self-consistency rather than biological reality. Track \texttt{V3-8C} freezes all model constants and runs zero-fit iterative evaluation across five primary open-access experimental collections (30 verified primary files, manifest SHA-256 \texttt{\ManifestShaShort...}; pre-registered single-shot blind transfer is \texttt{V3-8F} Study~4B only). No threshold, weight, or slope is fitted to any wet-lab label. Figures~\ref{fig:b1b4} and~\ref{fig:b2b3} visualize both strong reproductions and explicit failures.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_wetlab_essentiality_biolog.pdf}
+  \caption{Zero-fit gene essentiality and Biolog phenotype microarray validation from Track \texttt{V3-8C} (\texttt{code/data/v3\ub 8c\ub wetlab\ub blind\ub validation\ub receipt.json}). (a) Accuracy and Matthews correlation coefficient (MCC) across \texttt{iML1515} M9 glucose ($n=1{,}503$, exact Monk 2017 Table~2 reproduction), 16 carbon sources pooled ($n=23{,}617$), yeast \texttt{iMM904} ($n=877$, rich-YPD versus minimal-glucose media mismatch), Biolog C/N/P/S ($n=176$), and Nakahigashi 2009 double-KO synthetic lethality ($n=198$, \texttt{iML1515} open bypasses give MCC $0.000$). (b) Pre- versus post-$H^1$ thermodynamic loop prevalence across wet-lab runs: optimal-growth pFBA removes $100\%$ of cycles with exactly zero growth-prediction flips and zero phantom growth eliminations.}
+  \label{fig:b1b4}
+\end{figure}
+
+Table~\ref{tab:b1b4} summarizes Benchmarks~1 and~4. On \textit{E.\ coli} \texttt{iML1515} M9 aerobic glucose, zero-fit FBA reproduces \citet{monk2017iml1515} Table~2 exactly ($1238/71/178/16$, Acc \GlcAccPct{}, BalAcc \GlcBalAccPct{}, MCC \GlcMcc{}, F1 \GlcFOne{}), invariant across $1\%$--$10\%$ wild-type cutoffs. Pooled across 16 carbon sources ($n=23{,}617$), accuracy stays high at \SixteenAccPct{} (MCC \SixteenMcc{}). On Biolog PM C/N/P/S panels \citep{machado2018carveme}, pooled accuracy reaches \BioAccPct{} (MCC \BioMcc{}), driven primarily by carbon (MCC $0.4836$) and nitrogen ($0.2021$).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}lrrrrrrrc@{}}
+    \toprule
+    Wet-Lab Panel & $n$ & TP/FP/TN/FN & Acc & BalAcc & MCC & F1 & Pre-$H^1$ Loops & Post-$H^1$ \\
+    \midrule
+    \texttt{iML1515} M9 Glc & 1,503 & 1238/71/178/16 & \GlcAccPct{} & \GlcBalAccPct{} & \GlcMcc{} & \GlcFOne{} & 1,309 (\GlcLoopsPct{}) & 1,503/1,503 \\
+    \texttt{iML1515} 16 C & 23,617 & 19241/1270/2819/287 & \SixteenAccPct{} & \SixteenBalAccPct{} & \SixteenMcc{} & 0.9611 & --- & --- \\
+    Yeast \texttt{iMM904} & 877 & 686/81/41/69 & \YeastAccPct{} & 62.23\% & \YeastMcc{} & 0.9014 & 767 (87.5\%) & 877/877 \\
+    Nakahigashi 2-KO & 198 & 0/0/171/27 & 86.36\% & 50.00\% & 0.0000 & 0.0000 & --- & --- \\
+    Biolog Carbon & 92 & 54/25/13/0 & 72.83\% & 67.11\% & 0.4836 & --- & 79 (85.9\%) & 92/92 \\
+    Biolog Nitrogen & 52 & 29/11/6/6 & 67.31\% & 59.08\% & 0.2021 & --- & 52 (100\%) & 52/52 \\
+    Biolog P / S & 20/12 & 20,0,0,0 / 8,0,0,4 & 100/66.7\% & 50/33.3\% & 0.0000 & --- & 32 (100\%) & 32/32 \\
+    Biolog Pooled & 176 & 111/36/19/10 & \BioAccPct{} & \BioBalAccPct{} & \BioMcc{} & --- & 163 (\BioLoopsPct{}) & 176/176 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Zero-fit gene essentiality (Benchmark~1) and Biolog substrate-swap (Benchmark~4) results from Track \texttt{V3-8C}. Across Nakahigashi 2009 \citep{nakahigashi2009phenome}, three positive-epistasis rescue rows (\texttt{exp-synthetic = 2}) are excluded from synthetic lethality. Cross-referencing Track \texttt{V3-8} certified \texttt{e\_coli\_core} rank-2 SL pairs reveals two direct hits in wet-lab collapse (\texttt{zwf+pgi}: $W_{24\mathrm{h}}=0.0859$, \texttt{exp-synthetic=1}; \texttt{tpiA+zwf}: $W_{24\mathrm{h}}=0.0761$, $92.4\%$ collapse) where \texttt{iML1515} predicts growth ($0.864$ and $0.815$).}
+  \label{tab:b1b4}
+\end{table}
+
+Figure~\ref{fig:b2b3} and Table~\ref{tab:b2b3} report Benchmarks~2 and~3. On ProteinGym v1 deep mutational scanning \citep{notin2023proteingym}, coupling offline \texttt{8M} \texttt{ESM-2} masked marginals through the yeast \texttt{iMM904} enzyme-constrained ceiling lifts \texttt{HIS7\_YEAST} \citep{pokusaeva2019his3} Pearson $r$ from \HisRawR{} to \HisETwoR{} ($E=2$) and \HisEFourR{} ($E=4$), and raises AUROC from \HisRawAuc{} (95\% CI $[0.341, 0.980]$) to \HisETwoAuc{} (95\% CI $[0.488, 0.982]$). On both \textit{E.\ coli} \texttt{folA}/\texttt{DHFR} datasets \citep{nguyen2024dhfr,thompson2020dhfr}, embedding shift $-\|\Delta h\|_2$ beats $\Delta\mathrm{LLR}$ and $E=1$ reduces Pearson $r$, while inactive-pathway negative controls (\texttt{FECA\_ECOLI} \citep{tsuboyama2023megascale} and \texttt{TPK1\_HUMAN} \citep{weile2017dms}) correctly output flat $1.0$ ($r=0.0$, AUROC $0.500$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_dms_and_overflow.pdf}
+  \caption{ProteinGym deep mutational scanning and overflow metabolism zero-fit validation from Track \texttt{V3-8C} (\texttt{code/data/v3\ub 8c\ub wetlab\ub blind\ub validation\ub receipt.json}). (a) Pearson $r$ comparing raw offline \texttt{8M} \texttt{ESM-2} $\Delta\mathrm{LLR}$ against enzyme-constrained flux ceilings ($E \in \{1, 2, 4\}$). Only essential \texttt{HIS7\_YEAST} ($n=168$, $162+/6-$) improves substantially ($0.230 \to 0.440$ at $E=4$); \texttt{folA} drops at $E=1$, and inactive negative controls (\texttt{fecA}, \texttt{TPK1}) output flat $1.0$ ($r=0.0$). (b) Zero-fit acetate overflow on \citet{monk2017iml1515} ALE strains ($n=13$): standard FBA stays flat at $0.0$, whereas proteome-crowded \texttt{iML1515} \texttt{ecFBA} ($12/13$ feasible) captures the switch at $\lambda_c = 0.76\,\mathrm{h}^{-1}$ ($\rho = +\AleRho{}$) while overshooting magnitude above threshold. The open red ring marks infeasible \texttt{glucose\_7} ($\lambda = 1.01\,\mathrm{h}^{-1}$).}
+  \label{fig:b2b3}
+\end{figure}
+
+On \citet{basan2015overflow} overflow metabolism (\texttt{MOESM62}, $n=31$, explicit $v_{\mathrm{O}_2,\mathrm{resp}} \ge 0$), raw Extended Data Table~2 constants nail the switch onset without fitting: \texttt{iML1515} \texttt{ecFBA} hits $\hat{\lambda}_c = \BasanEcfbaLam\,\mathrm{h}^{-1}$ (matching published $0.76\,\mathrm{h}^{-1}$, $\rho = +\BasanEcfbaRho$ vs.\ $0.0000$ standard FBA) and analytical Eq.~[S14] hits $\BasanEqLam\,\mathrm{h}^{-1}$ ($\rho = +\BasanEqRho$). On \citet{monk2017iml1515} ALE data ($n=13$), \texttt{ecFBA} recovers $\rho = +\AleRho{}$ ($12/13$ feasible) where standard FBA predicts zero acetate across every strain.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{@{}lrrrrl@{}}
+    \toprule
+    Benchmark 2 (DMS Assay) & $n$ & Raw $\Delta\mathrm{LLR}$ ($r$/AUC) & \texttt{ecGEM} $E=2$ ($r$/AUC) & \texttt{ecGEM} $E=4$ ($r$/AUC) & Verdict / Control \\
+    \midrule
+    \texttt{HIS7\_YEAST} (\texttt{IGPDH}) & 168 & 0.2303 / 0.6986 & 0.3593 / 0.7654 & 0.4399 / 0.7279 & Essential; wide CI \\
+    \texttt{DYR\_ECOLI} Nguyen & 2,916 & 0.2235 / 0.5643 & 0.1692 / 0.5617 & 0.2037 / 0.5700 & \texttt{folM} masks \texttt{folA} \\
+    \texttt{DYR\_ECOLI} Thompson & 2,363 & 0.0726 / 0.5321 & 0.0519 / 0.5347 & 0.0707 / 0.5294 & $-\|\Delta h\|_2$ beats $\Delta\mathrm{LLR}$ \\
+    \texttt{FECA\_ECOLI} (neg.) & 1,219 & 0.1073 / 0.5800 & 0.0000 / 0.5000 & 0.0000 / 0.5000 & WT inactive; flat $1.0$ \\
+    \texttt{TPK1\_HUMAN} (neg.) & 3,181 & 0.1065 / 0.5705 & 0.0000 / 0.5000 & 0.0000 / 0.5000 & WT inactive; flat $1.0$ \\
+    \midrule
+    Benchmark 3 (Overflow) & Feas. & $\hat{\lambda}_c$ ($\mathrm{h}^{-1}$) & RMSE & $R^2$ & Spearman $\rho$ \\
+    \midrule
+    Standard \texttt{iML1515} FBA & 31/31 & None & 1.9483 & $-0.7869$ & $0.0000$ \\
+    Basan Eq.~[S14] (zero-fit) & 31/31 & \BasanEqLam{} & 3.6489 & $-5.2675$ & $+$\BasanEqRho{} \\
+    2-pathway Proteome LP & 31/31 & \BasanEqLam{} & 2.7611 & $-2.5887$ & $+$\BasanEqRho{} \\
+    \texttt{iML1515} \texttt{ecFBA} & 23/31 & \BasanEcfbaLam{} & 2.3712 & $-7.7216$ & $+$\BasanEcfbaRho{} \\
+    Monk 2017 ALE (\texttt{ecFBA}) & 12/13 & --- & 6.8658 & $-7.7243$ & $+$\AleRho{} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Zero-fit ProteinGym v1 DMS (Benchmark~2) and overflow metabolism (Benchmark~3) results from Track \texttt{V3-8C}. \texttt{HIS7\_YEAST} carries $162+/6-$ labels (bootstrap 95\% CI: raw $[0.341, 0.980]$, $E=2$ $[0.488, 0.982]$). On \texttt{MOESM62}, raw Table~2 constants predict slope \BasanSlopePred{}~mM/OD versus empirical OLS \BasanSlopeEmp{}~mM/OD ($\BasanSlopeRatio{}$ overshoot, negative $R^2$). Motility deletion (\texttt{MOESM66}, $n=23$) shifts empirical $\lambda_c$ upward to $0.8974\,\mathrm{h}^{-1}$ ($+0.1374$), matching theory direction; \texttt{LacZ} overexpression (\texttt{MOESM64}, $n=12$) yields $\rho=+0.4378$ ($R^2=-241.58$).}
+  \label{tab:b2b3}
+\end{table}
+
+\paragraph{Six explicit wet-lab boundaries.} Zero-fit testing surfaces six failure boundaries that must remain attached to every claim in this paper:
+\begin{enumerate}
+  \item \textbf{Thermodynamic hygiene vs.\ accuracy.} Clearing internal and shuttle loops ($H^1=0$) eliminates $87.1\%$--$92.6\%$ of active loop states across \texttt{iML1515}, \texttt{iMM904}, and Biolog, yet produces exactly $0$ growth-prediction flips and $0$ phantom growth eliminations because internal loops lie in $\ker(S_{\mathrm{int}})$.
+  \item \textbf{Yeast media mismatch.} The \texttt{iMM904} score (MCC \YeastMcc{}, FN $69$) reflects a mismatch between Stanford Deletion Project rich-YPD assays and default minimal-glucose model bounds, turning auxotrophic biosynthesis genes into expected false negatives.
+  \item \textbf{Double-KO bypass masking.} On \citet{nakahigashi2009phenome} glucose double KOs, \texttt{iML1515} scores MCC $0.0000$ ($0/27$ SL recall) because stoichiometrically open bypasses rescue growth \textit{in silico} even when repressed \textit{in vivo}, whereas the tighter \texttt{e\_coli\_core} network catches \texttt{zwf+pgi} ($W_{24\mathrm{h}}=0.0859$) and \texttt{tpiA+zwf} ($W_{24\mathrm{h}}=0.0761$).
+  \item \textbf{Compact \texttt{ESM-2} DMS ceiling.} Using offline \texttt{8M} \texttt{ESM-2} leaves weak correlation on \texttt{folA}, where \texttt{iML1515} GPR also masks \texttt{b0048} behind \texttt{folM} (\texttt{b1606}) and $E=1$ degrades Pearson $r$; \texttt{HIS7\_YEAST} shows genuine gain yet wide bootstrap CIs ($n=168$, 6 negatives).
+  \item \textbf{Overflow slope overshoot and infeasibility.} Unfitted Basan Extended Data Table~2 constants overshoot post-threshold acetate slope by $\BasanSlopeRatio{}$ (\BasanSlopePred{} vs.\ \BasanSlopeEmp{}~mM/OD, 95\% MC CI $[27.18, 38.39]$), driving negative $R^2$, and render $8/31$ fast-growth \texttt{MOESM62} points infeasible above $\lambda \approx 0.99\,\mathrm{h}^{-1}$ under explicit $v_{\mathrm{O}_2,\mathrm{resp}} \ge 0$.
+  \item \textbf{Biolog regulation and panel degeneracy.} Carbon false positives ($25$, e.g., \texttt{12ppd\_\_S}, \texttt{4abut}, \texttt{acac}) arise from unmodeled transcriptional repression (silent operons); nitrogen ($6$) and sulfur ($4$) false negatives reflect missing catabolic routes; mapped phosphorus ($20+/0-$) and sulfur ($12+/0-$) panels lack negatives, forcing MCC $= 0.0000$.
+\end{enumerate}
+
+\section{Zero-Fit Regulation, Continuous Kinetics, and Scaled ESM-2}
+\label{sec:v38de}
+
+The six empirical boundaries from Track \texttt{V3-8C} point directly to three missing physical ingredients: transcriptional and proteomics regulation on \texttt{iML1515}, continuous enzyme-mass and thermodynamic kinetics beyond flat 2-scalar overflow walls, and larger protein language models paired with proteomics-weighted GPRs. Tracks \texttt{V3-8D} and \texttt{V3-8E} supply all three upgrades under strict zero-fit discipline: every regulatory rule, copy number, molecular weight, turnover table, ribosome slope, and \texttt{ESM-2} checkpoint originates from an independent published repository with zero parameter fitting to any wet-lab target label. Figure~\ref{fig:v38de} previews the combined progression.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_regulation_kinetics_scaling.pdf}
+  \caption{Combined zero-fit progression across Tracks \texttt{V3-8D} and \texttt{V3-8E} (\texttt{v3\ub 8d} and \texttt{v3\ub 8e} receipts). (a) Single-KO (Monk 2017, $n=1{,}503$) and double-KO synthetic-lethality (Nakahigashi 2009, $n=195$, $27$ true SLs) MCC across Boolean regulation versus continuous \texttt{E-Flux} and \texttt{E-Flux}+\texttt{L2-MOMA}; labels above teal bars report rescued SL counts ($0/27 \to 1/27 \to 2/27$). (b) \texttt{MOESM62} acetate overflow RMSE progression (annotated with $R^2$) from \texttt{V3-8C} \texttt{ecFBA} to unfitted \texttt{sMOMENT} ($\sigma=0.5$), ribosome-coupled \texttt{sMOMENT}, and core \texttt{MW}/$k_{\mathrm{cat}}$ (first positive zero-fit $R^2 = \ECoreRTwo{}$). (c) Scaled \texttt{ESM-2} (\texttt{8M}$\to$\texttt{650M}) masked-marginal LLR AUROC: \texttt{folA} improves steeply with scale, whereas imbalanced \texttt{HIS7\_YEAST} ($n=168$, $162+/6-$) degrades; dotted line marks unweighted Boolean OR and negative controls ($0.500$).}
+  \label{fig:v38de}
+\end{figure}
+
+\paragraph{Boolean regulation versus continuous proteome capacity.}
+Track \texttt{V3-8D} parses all $583$ non-empty \citet{covert2004imc1010} \texttt{iMC1010} (\texttt{MOESM2}) Boolean rules ($0$ parse failures, synchronous convergence in $5$ iterations) and reconciles them against M9-glucose absolute proteomics from \citet{schmidt2016proteomics} Table~S6 ($2{,}285$ \texttt{b}-numbers), preserving $5$ WT-essential genes with basal expression (\texttt{pdxA}, \texttt{pdxJ}, \texttt{cysG}, \texttt{glnA}, \texttt{ubiA}). On Monk 2017 single KOs ($n=1{,}503$, Table~\ref{tab:v38de_ko}), reconciled regulation plus a $1\%$ sub-isozyme threshold lifts performance from MCC \GlcMcc{} to \DRecMonkMcc{} (Acc \DRecMonkAccPct{}, BalAcc \DRecMonkBalPct{}, cutting FPs $71\to 64$) with $1{,}503/1{,}503$ genuinely $H^1=0$ certified across all $7/7$ arms. On Biolog PM ($n=176$, $176/176$ $H^1=0$), reconciled Layer-1 raises nitrogen MCC from \DNitUnrMcc{} to \DNitRecMcc{} ($\DNitDeltaMcc{}$, clearing \texttt{EX\_peamn\_e} and \texttt{EX\_tym\_e} with $0$ new FNs), while trading carbon FPs ($25\to 22$) against $6$ new FNs.
+
+Yet every binary ON/OFF arm scores $0/27$ on Nakahigashi 2009 parent-viable double-KO synthetic lethality ($n=195$, $3$ code-\texttt{"2"} rescues excluded). Under \texttt{imc1010\ub moesm2\ub wt\ub safe}, shutting off \texttt{aceBA} kills four \texttt{ppc\_pckA} pairs but simultaneously kills the \texttt{ppc\_pckA} parent itself, yielding $0$ true SLs ($0/3/165/27$). Crucially, \citet{schmidt2016proteomics} Table~S6 directly detects $28{,}173$ copies/cell of \texttt{aceA} and $4{,}393$ of \texttt{aceB} in M9 glucose, confirming that binary \texttt{aceBA=OFF} mismodels partial repression.
+
+Track \texttt{V3-8E} replaces binary switches with continuous enzyme concentrations $[E_g]$ from \citet{schmidt2016proteomics} paired with \texttt{AutoPACMEN} \texttt{BRENDA}+\texttt{SABIO-RK} $k_{\mathrm{cat}}$ values ($1{,}155$ reactions mapped, $696$ internal reactions constrained via exact \texttt{OR}$\to\sum$, \texttt{AND}$\to\min$, zero binary OFF rules), plus minimal-adaptation \texttt{L1}/\texttt{L2-MOMA} \citep{segre2002moma}. Continuous \texttt{eflux\ub wt\ub feasible\ub schmidt\ub kcat} preserves WT feasibility ($0.8770\,\mathrm{h}^{-1}$), improves Monk single-KO MCC to \EEfluxWtMonkMcc{} ($1{,}503/1{,}503$ $H^1=0$), and rescues the first zero-fit parent-viable Nakahigashi SL pair: \texttt{rpe+zwf} ($0$ FPs, MCC $\EEfluxWtNakaMcc{}$, $195/195$ $H^1=0$). Adding \texttt{L2-MOMA} rescues $2/27$ true SLs (\texttt{lpdA+aceA} and \texttt{rpe+zwf}, MCC $\EEfluxLTwoNakaMcc{}$, $1$ FP \texttt{ppc+aceA}). On Biolog PM, continuous \texttt{E-Flux} nearly doubles specificity ($\EBioSpecUnr{}\to\EBioSpecCond{}$, FPs $36\to 17$) while trading recall ($0.9174\to 0.5950$, pooled MCC $0.2651$) due to single uncalibrated \texttt{BRENDA} $k_{\mathrm{cat}}$ bottlenecks. Track \texttt{V3-8E} also surfaces an honest thermodynamic finding: exact \texttt{L1}/\texttt{L2-MOMA} induces internal futile loops across the majority of Nakahigashi double KOs ($43$--$66/195$ certified $H^1=0$) because norm-minimization spreads compensating flux across parallel reversible cycles, and rigid \texttt{L2-MOMA} lowers Monk single-KO MCC (\EEfluxLTwoMonkMcc{}).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.1pt}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    Track / Arm & Solver & Naka TP/FP & Naka MCC & Naka $H^1$ & Monk Acc & Monk MCC & Monk $H^1$ \\
+    \midrule
+    \texttt{V3-8C} \texttt{unregulated\_iML1515} & FBA+pFBA & 0/0 & $0.0000$ & 195/195 & \GlcAccPct{} & \GlcMcc{} & 1503/1503 \\
+    \texttt{V3-8D} \texttt{imc1010\_moesm2\_wt\_safe} & FBA+pFBA & 0/3 & $-0.0501$ & 195/195 & 94.21\% & 0.7802 & 1503/1503 \\
+    \texttt{V3-8D} \texttt{reconciled\_subiso\_1pct} & FBA+pFBA & 0/0 & $0.0000$ & 195/195 & \DRecMonkAccPct{} & \DRecMonkMcc{} & 1503/1503 \\
+    \texttt{V3-8E} \texttt{eflux\_wt\_feasible} & FBA+pFBA & 1/0 & $\EEfluxWtNakaMcc{}$ & 195/195 & 94.34\% & \EEfluxWtMonkMcc{} & 1503/1503 \\
+    \texttt{V3-8E} \texttt{eflux\_plus\_l1\_moma} & L1-MOMA & 1/0 & $+0.1791$ & 43/195 & 94.08\% & 0.7757 & 1222/1503 \\
+    \texttt{V3-8E} \texttt{eflux\_plus\_l2\_moma} & L2-MOMA & 2/1 & $\EEfluxLTwoNakaMcc{}$ & 66/195 & 92.22\% & \EEfluxLTwoMonkMcc{} & 1275/1503 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Zero-fit Boolean regulation (\texttt{V3-8D}) versus continuous proteome-bounded \texttt{E-Flux} and \texttt{MOMA} (\texttt{V3-8E}) on Nakahigashi 2009 double KOs ($n=195$, $27$ true SLs) and Monk 2017 single KOs ($n=1{,}503$). All $H^1=0$ counts reflect strict post-pFBA Gordan certification with zero shortcuts; exact \texttt{L1}/\texttt{L2-MOMA} induce parallel futile loops on $129$--$152/195$ double KOs.}
+  \label{tab:v38de_ko}
+\end{table}
+
+\paragraph{Overflow metabolism, ribosome coupling, convex ECM, and Contact-Symplectic ODE.}
+Track \texttt{V3-8D} evaluates genome-scale \texttt{iJO1366\ub sMOMENT} \citep{bekiaris2020smoment} and \texttt{GECKO} \texttt{eciML1515\ub batch} \citep{sanchez2017gecko} using the unfitted \citet{schmidt2016proteomics} metabolic proteome mass pool $P_{\mathrm{pool}} = \DPoolSigma{}\,\mathrm{g/gDW}$ ($f_{\mathrm{met}}=0.5511$, $\sigma=0.5$). On \texttt{MOESM62} ($n=31$, Table~\ref{tab:v38de_overflow_esm}), \texttt{iJO1366\ub sMOMENT\ub schmidt\ub sigma05} raises feasibility from $23/31\to\DSigFeas{}$, lowers RMSE from $2.3712\to\DSigRmse{}$, and improves $R^2$ from $-7.7216\to\DSigRTwo{}$ with $100\%$ post-pFBA $H^1=0$ certification. However, every constant-pool LP hits an abrupt overflow cliff ($\DSigSlope{}$~mM/OD, keeping $R^2<0$), while untouched \texttt{eciML1515\ub batch} ($P_{\mathrm{pool}}=0.0909\,\mathrm{g/gDW}$) is feasible on only $4/31$ points and dumps $46.55\,\mathrm{mM/OD/h}$ of pyruvate due to uncalibrated \texttt{Pta-AckA} $k_{\mathrm{cat}}$ values.
+
+Track \texttt{V3-8E} couples metabolic enzyme capacity directly to growth-rate ribosome allocation \citep{scott2010growth}:
+\begin{equation}\label{eq:ribosome_law}
+P_{\mathrm{met}}(\lambda) = P_0 - a\,\lambda,
+\end{equation}
+using \citet{schmidt2016proteomics} 17-condition proteome regressions ($f_{\mathrm{met}}(\lambda)=0.6644-0.1381\lambda$, $f_{\mathrm{COG\,J}}(\lambda)=0.1491+0.1254\lambda$, zero \texttt{Basan 2015} fitting) alongside anchored \citet{scott2010growth} $\kappa_t=4.5\,\mathrm{h}^{-1}$. Genome-scale \texttt{sMOMENT\ub scott\ub hwa\ub anchored\ub k4p5} cuts \texttt{MOESM62} RMSE to \EScottRmse{} and captures both motility perturbation (\texttt{MOESM66} $\rho=\EScottMSixSixRho{}$) and \texttt{Monk 2017 ALE} ($\rho=\EScottAleRho{}$), though its slope remains cliff-like ($200.53$~mM/OD). Moving to a clean-room 28-reaction, 23-metabolite central-carbon core network (\texttt{MW}/$k_{\mathrm{cat}}$, $\mathrm{ferm/resp}=\EBaseRatio{}<1$) flattens the \texttt{MOESM62} slope $\ESlopeFlatten{}$ to $\ECoreSlope{}$~mM/OD ($\ECoreFeas{}$ feasible, RMSE $\ECoreRmse{}$, $\rho=\ECoreRho{}$) and reaches the \textbf{first positive zero-fit $R^2 = \ECoreRTwo{}$}.
+
+To test full thermodynamic and saturation kinetics \citep{noor2016ecm}, Track \texttt{V3-8E} integrates an 8,000-step 2nd-order Contact-Symplectic Strang-split dissipative ODE across pure respiration, pure overflow, and 50/50 mixed states. Every trajectory satisfies $100\%$ thermodynamic sign consistency ($\mathrm{sgn}(v)=-\mathrm{sgn}(\Delta G)$), monotone Lyapunov descent ($\max\Delta\mathcal{L}=\EOdeStepDeltaL{}$), and machine-precision conservative energy ($\gamma=0$ $|\Delta H|\le\EOdeDhMax{}$). Yet under uniform median $K_M=130\,\mu\mathrm{M}$ and textbook $\Delta G'^\circ(\texttt{PTAr})=+9.0\,\mathrm{kJ/mol}$, the \texttt{ECM} cost ratio sits at $\mathrm{ferm/resp}=\EEcmRatio{}$ ($4.2\%$ above crossing), cleanly isolating enzyme-specific $K_M$ and real \textit{in-vivo} $[\mathrm{AcCoA}]/[\mathrm{P_i}]$ pools as the exact missing mechanistic ingredient.
+
+\paragraph{Scaled \texttt{ESM-2} masked-marginal LLR and proteomics-weighted GPR.}
+Finally, Track \texttt{V3-8D} scales offline \texttt{ESM-2} from \texttt{8M} through \texttt{35M}, \texttt{150M}, and \texttt{650M} using exact masked-marginal $\Delta\mathrm{LLR}$ \citep{meier2021esm1v} in \texttt{float32}, replacing unweighted Boolean \texttt{folA OR folM} ($\rho=0.0000$) with unfitted \citet{schmidt2016proteomics} copy-number weighting ($w_{\texttt{folA}}=\DFolaShare{}$ from $294.80$ vs.\ $39.02$ copies/cell). On \texttt{DYR\ub ECOLI\ub Nguyen\ub 2023} ($n=2{,}916$), AUROC jumps $+0.3220$ from $\DNgEightAuc\to\DNgThirtyFiveAuc\to\DNgHundredFiftyAuc\to\DNgSixFiftyAuc{}$ ($\rho: \DNgEightRho\to\DNgSixFiftyRho{}$; proteomics-weighted $E=2$: $\DNgSixFiftyProtRho{} / \DNgSixFiftyProtAuc{}$). On \texttt{DYR\ub ECOLI\ub Thompson\ub 2019} ($n=2{,}363$), AUROC jumps from $\DThEightAuc\to\DThSixFiftyAuc{}$ (proteomics-weighted $E=4$: $\DThSixFiftyProtRho{} / \DThSixFiftyProtAuc{}$). Inactive negative controls (\texttt{FECA\_ECOLI}, \texttt{TPK1\_HUMAN}) remain strictly flat ($0.0000 / 0.5000$). Three honest caveats stay explicit: (1) imbalanced \texttt{HIS7\_YEAST} ($n=168$, $162+/6-$) degrades with scale ($\DHiEightAuc\to\DHiSixFiftyAuc{}$); (2) the nonlinear FBA ceiling compresses Pearson $r$ on \texttt{DHFR} while preserving Spearman rank and AUROC; and (3) linear \texttt{iML1515} \texttt{DHFR} sensitivity makes $w=0.8831$ and dominant-only $w=1.0$ affine-equivalent on rank metrics.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}lrrrrrl@{}}
+    \toprule
+    Overflow Model (\texttt{MOESM62}) & Feas. & Slope & RMSE & $R^2$ & $\rho$ & Diagnostic / Panel \\
+    \midrule
+    \texttt{V3-8C} \texttt{iML1515} \texttt{ecFBA} & 23/31 & 32.12 & 2.3712 & $-7.7216$ & $+0.7187$ & 2-scalar ($\lambda_c=0.76$) \\
+    \texttt{V3-8D} \texttt{sMOMENT} ($\sigma=0.5$) & \DSigFeas{} & \DSigSlope{} & \DSigRmse{} & \DSigRTwo{} & $+0.2475$ & 100\% $H^1$; flat cliff \\
+    \texttt{V3-8E} \texttt{sMOMENT} Scott--Hwa & 23/31 & 200.53 & \EScottRmse{} & $-0.5702$ & $+0.3863$ & \texttt{M66} $\EScottMSixSixRho{}$, ALE $\EScottAleRho{}$ \\
+    \texttt{V3-8E} Core \texttt{MW}/$k_{\mathrm{cat}}$ S--H & \ECoreFeas{} & \ECoreSlope{} & \ECoreRmse{} & $\ECoreRTwo{}$ & $\ECoreRho{}$ & First $R^2>0$ \\
+    \midrule
+    Scaled \texttt{ESM-2} & $n$ & \texttt{8M} & \texttt{35M} & \texttt{150M} & \texttt{650M} & Prot-wt / Caveat \\
+    \midrule
+    \texttt{folA} Nguyen (2023) & 2,916 & \DNgEightAuc{} & \DNgThirtyFiveAuc{} & \DNgHundredFiftyAuc{} & \DNgSixFiftyAuc{} & $E=2$: \DNgSixFiftyProtRho{}/\DNgSixFiftyProtAuc{} \\
+    \texttt{folA} Thompson (2019) & 2,363 & \DThEightAuc{} & 0.7241 & 0.7734 & \DThSixFiftyAuc{} & $E=4$: \DThSixFiftyProtRho{}/\DThSixFiftyProtAuc{} \\
+    \texttt{HIS7} Pokusaeva (2019) & 168 & \DHiEightAuc{} & 0.6667 & 0.6152 & \DHiSixFiftyAuc{} & $162+/6-$ caveat \\
+    \texttt{FECA} / \texttt{TPK1} (ctrl) & 1219/3181 & 0.5000 & --- & --- & 0.5000 & Flat $1.0$ ($r=0$) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Summary of zero-fit overflow progression (top) and scaled \texttt{ESM-2} masked-marginal LLR plus proteomics-weighted GPR benchmarks (bottom) across Tracks \texttt{V3-8D} and \texttt{V3-8E}. Full arm-by-arm tables, \texttt{MOESM64/66}, \texttt{Monk ALE}, \texttt{eciML1515} pyruvate artifact ($46.55\,\mathrm{mM/OD/h}$), and Contact-Symplectic ODE metrics are sealed in \texttt{code/data/}.}
+  \label{tab:v38de_overflow_esm}
+\end{table}
+
+\section{Zero-Fit Multi-Organism Crucible (\texttt{V3-8F})}
+\label{sec:v38f}
+
+Track \texttt{V3-8F} (\texttt{code/data/v3\ub 8f\ub bio\ub buddy\ub crucible\ub receipt.json}, canonical SHA-256 \texttt{\VThreeEightFShaShort...}, verify-twice identical) attacks the four remaining empirical walls from Tracks \texttt{V3-8C}--\texttt{V3-8E} with zero parameters fitted to any target dataset: \citet{nakahigashi2009phenome} across all defined minimal media, \citet{zhuang2011membrane} inner-membrane crowding alongside enzyme-specific \citet{noor2016ecm} \texttt{ECM}, cross-kingdom \texttt{ESM-2 650M} ablation across $8$ enzymes ($43{,}787$ mutants), and cryptographically pre-registered blind cross-organism transfer. Every \texttt{V3-8F} solver enforces strict non-shortcut $H^1=0$ reporting: omitting certification always emits zero certified counts (proved formally in \texttt{uncertified\_request\_reports\_zero}).
+
+\paragraph{Study 1: Aerobic $\mathrm{O}_2$-inactivation, continuous \texttt{E-Flux}, and loop-free \texttt{ll-MOMA}.}
+Under textbook aerobic $\mathrm{O}_2$-inactivation, ten anaerobic-only reactions (\texttt{PFL}, \texttt{OBTFL}, \texttt{FRD2}, \texttt{FRD3}, \texttt{FHL}, \texttt{HYD1pp}, \texttt{HYD2pp}, \texttt{HYD3pp}, \texttt{ACALD}, \texttt{ALCD2x}) are clamped to zero. Auditing \texttt{nakahigashi2009\_MOESM3\_ESM.xlsx} yields $13$ named media (trailing rows are annotation notes); we evaluate all $11$ defined minimal media ($n=2{,}178$ mapped double KOs, $214$ true SLs) and explicitly exclude the $2$ undefined rich media (\texttt{Casamino acid-only}: $175$ pairs; \texttt{LB}: $205$ pairs). Table~\ref{tab:v38f_s1} reports both glucose ($n=198$, $27$ true SLs) and the 11-medium pool. On glucose, \texttt{o2\_plus\_eflux\_schmidt} achieves MCC \FNakaGlcEfluxMcc{} ($3/0/171/24$, $198/198$ $H^1=0$), beating published Nakahigashi \texttt{FBA} ($+0.1772$) and \texttt{MOMA} ($+0.1959$); note honestly that \texttt{pgi+zwf} and \texttt{zwf+pgi} are reciprocal donor/recipient experimental entries in \texttt{MOESM3} ($2$ distinct unordered pairs plus \texttt{rpe+zwf}, $0$ FPs). Stage-2 pFBA projection lifts \texttt{ll-L2-MOMA} $H^1=0$ certification from $84/198$ (\texttt{V3-8E}) to $196/198$ ($99.0\%$, MCC \FNakaGlcLlTwoMcc{}, $3/1/170/24$, rescuing \texttt{lpdA+zwf}, \texttt{lpdA+aceA}, \texttt{rpe+zwf}; FP \texttt{ppc+aceA}) and \texttt{ll-L1-MOMA} to $198/198$ ($100.0\%$, MCC $+0.1793$). Pooled across all $11$ defined minimal media, \texttt{o2\_plus\_eflux\_schmidt} beats both published \texttt{FBA} (\FNakaPoolFbaMcc{}) and \texttt{MOMA} (\FNakaPoolMomaMcc{}) at MCC \FNakaPoolEfluxMcc{} ($20/2/1962/194$, $15.5\times$ fewer false positives than \texttt{MOMA}'s $31$, $2{,}178/2{,}178$ $H^1=0$), while recall remains honestly limited ($9.35\%$, $194$ missed SLs).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}llrrrrl@{}}
+    \toprule
+    Panel & Arm & TP/FP/TN/FN & Recall & MCC & $H^1=0$ (pre$\to$post) & Notes \\
+    \midrule
+    Glucose ($n{=}198$) & Pub.\ Nakahigashi FBA & 4/6/165/23 & 0.1481 & $+0.1772$ & --- & Baseline \\
+    Glucose ($n{=}198$) & Pub.\ Nakahigashi MOMA & 4/5/166/23 & 0.1481 & $+0.1959$ & --- & Baseline \\
+    Glucose ($n{=}198$) & \texttt{o2\_inactivated\_iML1515} & 0/0/171/27 & 0.0000 & $+0.0000$ & 64$\to$198/198 & Open bypasses \\
+    Glucose ($n{=}198$) & \texttt{o2\_plus\_eflux\_schmidt} & 3/0/171/24 & 0.1111 & \FNakaGlcEfluxMcc{} & 33$\to$198/198 & Recip.\ \texttt{pgi+zwf} \\
+    Glucose ($n{=}198$) & \texttt{o2\_plus\_eflux\_ll\_l1\_moma} & 1/0/171/26 & 0.0370 & $+0.1793$ & 54$\to$198/198 & \texttt{rpe+zwf} only \\
+    Glucose ($n{=}198$) & \texttt{o2\_plus\_eflux\_ll\_l2\_moma} & 3/1/170/24 & 0.1111 & \FNakaGlcLlTwoMcc{} & 84$\to$196/198 & FP: \texttt{ppc+aceA} \\
+    \midrule
+    All 11 ($n{=}2{,}178$) & Pub.\ Nakahigashi FBA & 26/40/1924/188 & 0.1215 & \FNakaPoolFbaMcc{} & --- & Baseline \\
+    All 11 ($n{=}2{,}178$) & Pub.\ Nakahigashi MOMA & 35/31/1933/179 & 0.1636 & \FNakaPoolMomaMcc{} & --- & Baseline \\
+    All 11 ($n{=}2{,}178$) & \texttt{o2\_inactivated\_iML1515} & 9/1/1963/205 & 0.0421 & $+0.1829$ & 2178/2178 & $100\%$ $H^1=0$ \\
+    All 11 ($n{=}2{,}178$) & \texttt{o2\_plus\_eflux\_schmidt} & 20/2/1962/194 & 0.0935 & \FNakaPoolEfluxMcc{} & 2178/2178 & $15.5\times$ fewer FP \\
+    \bottomrule
+  \end{tabular}
+  \caption{Track \texttt{V3-8F} Study~1: aerobic $\mathrm{O}_2$-inactivation, continuous \texttt{E-Flux}, and loop-free \texttt{ll-MOMA} on \citet{nakahigashi2009phenome} glucose ($27$ true SLs) and all $11$ defined minimal media ($214$ true SLs). Two undefined rich media (\texttt{Casamino acid-only}: $175$; \texttt{LB}: $205$) are excluded transparently.}
+  \label{tab:v38f_s1}
+\end{table}
+
+\paragraph{Study 2: Zero-fit \citet{zhuang2011membrane} membrane crowding vs.\ binding \citet{noor2016ecm} \texttt{ECM}.}
+Using verbatim inner-membrane crowding constants from \citet{zhuang2011membrane} ($C^*_{\mathrm{GUR}}=0.0556$, $C^*_{\mathrm{Cyo}}=0.0658$, $C^*_{\mathrm{Cyd\text{-}I}}=0.0427$, $C^*_{\mathrm{Cyd\text{-}II}}=0.0128\,\mathrm{gDW\cdot h/mmol}$) and the Neidhardt total protein ceiling ($0.55\,\mathrm{g/gDW}$), Table~\ref{tab:v38f_s2} isolates why shared-pool overflow models produce a steep $70.18$--$77.20\,\mathrm{mM/OD}$ slope cliff: any shared pool ($m_f>0$) amplifies the slope by $1/(1-m_f/m_r)$. When cytosolic overflow bypasses saturated inner-membrane respiration (\texttt{core\ub zhuang\ub resp\ub ceiling\ub bypass}, $m_f=0$, proved in Lean theorem \texttt{shared\ub pool\ub amplifies\ub overflow\ub slope}), the slope drops $17.2\times$ to \FZhuangSlope{}~mM/OD (onset \FZhuangOnset{}\,$\mathrm{h}^{-1}$, vs.\ empirical \texttt{MOESM62} $0.728\,\mathrm{h}^{-1}$, $9.085\,\mathrm{mM/OD}$), giving \texttt{MOESM62} $\rho=\FZhuangMSixTwoRho{}$ ($31/31$, superseded legacy-unit \texttt{V3-8F} $R^2=\FZhuangMSixTwoRTwo{}$, $\mathrm{RMSE}=\FZhuangMSixTwoRmse{}$; corrected-unit \texttt{V3-8G} gives $R^2=+0.8189$ at $m_f=0$, bit-identical to zero-cytosolic \texttt{Zhuang}, and $11/31$, $R^2=-2602.30$ at $m_f=0.0156$), \texttt{MOESM66} $\rho=\FZhuangMSixSixRho{}$ ($23/23$, legacy-unit $R^2=\FZhuangMSixSixRTwo{}$), and \texttt{Monk ALE} $\rho=\FZhuangAleRho{}$ ($13/13$). By contrast, enzyme-specific \citet{noor2016ecm} $K_M$ coverage ($27$ exact pairs, $70$ KEGG medians, $12$ Bar-Even $130\,\mu\mathrm{M}$ fallbacks) raises broad-range respiratory cost/ATP to $0.012296$ ($8.1\times$ pure \texttt{MW}/$k_{\mathrm{cat}}=0.001514$), causing genuinely binding \texttt{ECM} under Neidhardt $0.55$ to hit early infeasibility ($5/31$ constant, onset $0.496\,\mathrm{h}^{-1}$, slope $91.85\,\mathrm{mM/OD}$; $2/31$ Scott--Hwa). On genome-scale \texttt{iML1515}, raw \texttt{Zhuang 2011} exposes an uncosted ROS-leakage shortcut (\texttt{QMO2}/\texttt{QMO3}+\texttt{SPODM}+\texttt{CAT}, $\rho=-0.8744$, $29/31$); blocking \texttt{QMO2}/\texttt{QMO3} restores real \texttt{Cyo}$\to$\texttt{Cyd-I}$\to$\texttt{Cyd-II}$\to$overflow switching ($\lambda_c=0.543\,\mathrm{h}^{-1}$, $6/31$ on fast \texttt{NCM3722}, $100\%$ $H^1=0$). Tight $[0.5\times,2\times]$ \citet{bennett2009metabolites} metabolite bounds paired with unadjusted textbook $\Delta G'^\circ$ produce negative MDF ($-1.940\,\mathrm{kJ/mol}$ resp., $-0.433$ ferm.), whereas broad \texttt{noor2016\_broad} preserves positive MDF ($+1.671/+3.490\,\mathrm{kJ/mol}$, $22/22$ and $14/14$ sign consistency, $\max\Delta\mathcal{L}=0.0$, $\gamma=0$ $|\Delta H|\le 1.11{\times}10^{-16}$).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Core Zero-Fit Arm & M62 Feas & Onset / Slope & M62 $R^2$ / RMSE & M62 $\rho$ & M66 $R^2$ / $\rho$ & ALE $\rho$ ($n$) \\
+    \midrule
+    \texttt{mw\_kcat\_scott\_hwa\_ref} & 12/31 & 0.687 / 70.18 & $-6379.02$ / 1.7598 & $+0.2862$ & $-20185.35$ / $-0.5000$ & $+0.7379$ (4) \\
+    \texttt{zhuang\_shared\_o2eq\_mem} & 11/31 & 0.672 / 77.20 & $-5083.01$ / 1.6166 & $+0.5713$ & $-1.0000$ / $+0.0000$ & $+0.7379$ (4) \\
+    \texttt{zhuang\_resp\_ceiling\_bypass}$^\dagger$ & \textbf{31/31} & \FZhuangOnset{} / \FZhuangSlope{} & \FZhuangMSixTwoRTwo{}$^\dagger$ / \FZhuangMSixTwoRmse{} & \FZhuangMSixTwoRho{} & \FZhuangMSixSixRTwo{}$^\dagger$ / \FZhuangMSixSixRho{} & \FZhuangAleRho{} (13) \\
+    \texttt{ecm\_noor\_broad\_const} & 5/31 & 0.496 / 91.85 & $-1.07{\times}10^6$ / 4.1332 & $-0.5590$ & 0/23 & 0/13 \\
+    \texttt{ecm\_noor\_broad\_scott\_hwa} & 2/31 & --- / --- & $-19886.77$ / 0.7051 & $+0.0000$ & 0/23 & 0/13 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Track \texttt{V3-8F} Study~2: zero-fit \citet{zhuang2011membrane} membrane crowding ($m_f=0$, Neidhardt $0.55$) versus shared-pool amplification and genuinely binding broad-range \citet{noor2016ecm} \texttt{ECM} (zero dummy caps). $^\dagger$Legacy-unit \texttt{V3-8F} $R^2$ values ($+0.7356$/$+0.2257$) are retained strictly as correction history, superseded by \texttt{V3-8G} corrected units ($\mathrm{mM/OD_{600}/h}$: $m_f=0$ $R^2=+0.8189$/$+0.3492$, bit-identical to zero-cytosolic \texttt{Zhuang}; shared $m_f=0.0156$ stays $11/31$, $R^2=-2602.30$). Empirical \texttt{MOESM62}: onset $0.728\,\mathrm{h}^{-1}$, slope $9.085\,\mathrm{mM/OD}$; \texttt{MOESM66}: onset $0.897\,\mathrm{h}^{-1}$, slope $20.911\,\mathrm{mM/OD}$.}
+  \label{tab:v38f_s2}
+\end{table}
+
+\paragraph{Study 3: Cross-kingdom $8$-enzyme \texttt{ESM-2 650M} benchmark and pooled FBA ablation.}
+Scoring frozen \texttt{facebook/esm2\_t33\_650M\_UR50D} (\texttt{float32} masked-marginal $\Delta\mathrm{LLR}$, $2{,}730$ unique sites) across $8$ distinct enzymes, $9$ assays, and $43{,}787$ mutants spans bacteria, fungi, and human (Table~\ref{tab:v38f_s3}). Because positive scaling preserves rank order within any single enzyme (Lean theorem \texttt{single\_enzyme\_positive\_scaling\_rank\_iff}), genuine whole-cell value emerges across biological contexts. As a constructed binary contextual-gating check over $3$ enzymes and $4$ assays (\texttt{DYR\_ECOLI} + \texttt{HIS7\_YEAST} with $\mathrm{eff}_c=1.0$ as active essential vs.\ \texttt{FECA\_ECOLI} with $\mathrm{eff}_c=0.0$ as dispensable in M9 glucose, where all $1{,}219$ \texttt{FECA} rows are assigned $y_{\mathrm{org\_lethal}}=0$ by the same M9-glucose dispensability rule; $n=6{,}666$: $1{,}338$ lethal, $5{,}328$ viable), multiplying $-\Delta\mathrm{LLR}$ by binary indicator $C_i^J \in \{0,1\}$ raises AUROC from \FAbRawAuroc{} to \FAbWcAuroc{} (\FAbDeltaAuroc{}), raises AUPRC from \FAbRawAuprc{} to \FAbWcAuprc{} ($+0.0427$), lowers FPR@TPR90 from \FAbRawFpr{} to \FAbWcFpr{} ($-0.1214$), and cuts \texttt{FECA} false positives (at $\mathrm{dmg}>5$) from \FAbFecaRawFprPct{} to \FAbFecaWcFprPct{}; this is a constructed gating check rather than independent wet-lab organismal lethality or continuous flux-control lift. Equally honestly, in unconstrained \texttt{Recon3D} without synthetic tissue-context labels, four of five human enzymes carry zero baseline flux (\texttt{CBS}/\texttt{CYSTS}, \texttt{HMBS}/\texttt{HMBS}, \texttt{GCK}/\texttt{HEX1} [$5$ isozymes], and \texttt{TPK1}/\texttt{TMDPK}: \texttt{wt\_abs\_flux\_sum} $=0.0000$, KO drops $=0.0000$), while \texttt{MTHFR} (\texttt{MTHFR2}/\texttt{MTHFR3}) carries $906.8634$ flux with KO biomass drop $\approx 1.11{\times}10^{-16}$, pinpointing tissue-specific constraint curation as the requirement for human whole-cell ablations.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}lllrrrrl@{}}
+    \toprule
+    DMS Assay & Enzyme & Model & $n$ & $\rho$ & $r$ & AUROC & $C_i^J$ (WT flux) \\
+    \midrule
+    \texttt{DYR\_ECOLI\_Nguyen\_2023} & \texttt{folA} & \texttt{iML1515} & 2,916 & $+0.5442$ & $+0.6072$ & 0.8863 & $1$ (0.0235) \\
+    \texttt{DYR\_ECOLI\_Thompson\_2019} & \texttt{folA} & \texttt{iML1515} & 2,363 & $+0.4800$ & $+0.4944$ & 0.7890 & $1$ (0.0235) \\
+    \texttt{FECA\_ECOLI\_Tsuboyama\_2023} & \texttt{fecA} & \texttt{iML1515} & 1,219 & $+0.5348$ & $+0.5137$ & 0.7876 & $0$ (0.0000) \\
+    \texttt{HIS7\_YEAST\_Pokusaeva\_2019} & \texttt{HIS3} & \texttt{iMM904} & 168 & $+0.0284$ & $+0.1032$ & 0.4486 & $1$ (0.0191) \\
+    \texttt{CBS\_HUMAN\_Sun\_2020} & \texttt{CBS} & \texttt{Recon3D} & 7,217 & $+0.3422$ & $+0.3425$ & 0.6923 & $0$ (0.0000) \\
+    \texttt{HEM3\_HUMAN\_Loggerenberg\_2023} & \texttt{HMBS} & \texttt{Recon3D} & 5,689 & $+0.3932$ & $+0.3821$ & 0.6941 & $0$ (0.0000) \\
+    \texttt{HXK4\_HUMAN\_Gersing\_2022} & \texttt{GCK} & \texttt{Recon3D} & 8,570 & $+0.5166$ & $+0.4574$ & 0.7755 & $0$ (0.0000) \\
+    \texttt{MTHR\_HUMAN\_Weile\_2021} & \texttt{MTHFR} & \texttt{Recon3D} & 12,464 & $+0.3475$ & $+0.3877$ & 0.6612 & $1$ (906.8634) \\
+    \texttt{TPK1\_HUMAN\_Weile\_2017} & \texttt{TPK1} & \texttt{Recon3D} & 3,181 & $+0.3386$ & $+0.2948$ & 0.6844 & $0$ (0.0000) \\
+    \midrule
+    Gating check: Raw (\texttt{DYR+HIS7+FECA}) & 3 enz. & 4 assays & 6,666 & AUPRC \FAbRawAuprc{} & FPR@90 \FAbRawFpr{} & \FAbRawAuroc{} & \texttt{FECA} FPR \FAbFecaRawFprPct{} \\
+    Gating check: $C_i^J \cdot (-\Delta\mathrm{LLR})$ & 3 enz. & 4 assays & 6,666 & AUPRC \FAbWcAuprc{} & FPR@90 \FAbWcFpr{} & \FAbWcAuroc{} & \texttt{FECA} FPR \FAbFecaWcFprPct{} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Track \texttt{V3-8F} Study~3: frozen \texttt{ESM-2 650M} cross-kingdom DMS benchmark ($43{,}787$ mutants, $2{,}730$ unique sites) and constructed binary contextual-gating check (bottom two rows, $3$ enzymes / $4$ assays, $n=6{,}666$, with $\mathrm{eff}_c\in\{0,1\}$ and all $1{,}219$ \texttt{FECA} rows assigned $y_{\mathrm{org\_lethal}}=0$ by the same M9-glucose dispensability rule; FPR@TPR90 drops \FAbRawFpr{}$\to$\FAbWcFpr{}). Unconstrained \texttt{Recon3D} diagnostics carry zero synthetic tissue labels.}
+  \label{tab:v38f_s3}
+\end{table}
+
+\paragraph{Study 4: All-16 \texttt{Monk 2017} conditions and pre-registered blind cross-organism transfer.}
+Across all $16$ carbon sources in \citet{monk2017iml1515} (\texttt{MOESM40}, $n=23{,}617$), both \texttt{unregulated\ub iML1515} and \texttt{o2\ub inactivated\ub iML1515} achieve Acc \FMonkSixteenAccPct{}, BalAcc $83.74\%$, and MCC \FMonkSixteenMcc{} ($19241/1270/2819/287$, $23{,}617/23{,}617$ $H^1=0$), matching published Monk 2017 ($93.48\%$, BalAcc $84.02\%$, MCC $0.7584$, $19233/1245/2844/295$). To test generalization without tuning, the evaluator (\texttt{blind\ub organism\ub transfer.py}, SHA-256 \texttt{04089e82...}, universal cutoff $\mathrm{rel\_growth}<0.05$) was sealed in \texttt{pre\ub registration\ub lock.json} (SHA-256 \texttt{91a34cef7ff0baf0c84dd80a36e8ef02}\allowbreak\texttt{d1ce569f63c931fcf78b7c281e3b0dcf}, locked \texttt{2026-12-20T15:37:00.392884+00:00}) \emph{prior} to downloading \textit{B.\ subtilis} \texttt{iYO844} and \texttt{carveme\ub essentiality\ub bsub.tsv} or scoring \textit{S.\ cerevisiae} \texttt{iMM904}. Single-shot blind execution yields \textit{B.\ subtilis 168} (\texttt{iYO844}, $n=606$: $75$ E / $531$ NE): Acc \FBsubAccPct{}, BalAcc \FBsubBalPct{}, MCC \FBsubMcc{} ($54/80/451/21$ essential-positive, $423\to 606/606$ $H^1=0$); and \textit{S.\ cerevisiae} (\texttt{iMM904}, $n=877$: $122$ E / $755$ NE): Acc \FYeastAccPct{}, BalAcc \FYeastBalPct{}, MCC \FYeastMcc{} ($41/69/686/81$ essential-positive, $676\to 877/877$ $H^1=0$).
+
+\subsection{Representation-Algebra Boundary Walk-Arounds}
+\label{sec:v38g}
+
+Track \texttt{V3-8G} (\texttt{code/data/v3\ub 8g\ub rep\ub algebra\ub bio\ub walkaround\ub receipt.json}, canonical SHA-256 \texttt{\VThreeEightGShaShort...}, manifest \texttt{\VThreeEightGManifestShaShort...}, source tree \texttt{\VThreeEightGSrcShaShort...}, verify-twice identical) applies representation-algebra lifts to all three remaining open boundaries from \texttt{V3-8F} using strictly published empirical datasets (zero synthetic tissue labels, zero ML-imputed $k_{\mathrm{app}}$, zero dummy dual ceilings).
+
+\begin{itemize}
+  \item \textbf{Study 1: Organ-Task Cone Lift (\texttt{Recon3D}, \texttt{Human-GEM}, \texttt{RBC-GEM}, HPA).} Lifting generic \texttt{Recon3D}'s collapsed biomass scalar to physiological organ-task cones---using \citet{robinson2020humangem} \texttt{Human-GEM} task \texttt{T103} (minimal substrate set without exogenous glycine, permitting $\mathrm{H_2O}/\mathrm{H^+}$ balance exchanges) plus explicitly labeled \texttt{Recon3D}-adapted cycles---certifies \GStudyOneHTotal{} feasible solves ($100.0\%$) at $H^1=0$ and unlocks $4/5$ human enzymes from zero baseline KO drop to $1.0000$ reaction- and gene-KO drop: \texttt{HMBS} (\texttt{T103}, WT $1.4655$), \texttt{CBS} (adapted \texttt{70/97}, WT $10.0000$), \texttt{MTHFR} (distinct from \texttt{247}, WT $10.0000$), and \texttt{TPK1} (\texttt{DM\_thmpp\_c}, WT $5.0000$). Erythrocyte cross-checks on \texttt{TPK1} agree: \texttt{iAB\_RBC\_283} yields $1.0000$ reaction/gene KO drop (WT $1.4678$) and \citet{haiman2025rbcgem} \texttt{RBC-GEM} yields $0.0000$ reaction KO drop (buffered by \texttt{TMDPK2/3/4}) but $1.0000$ gene KO drop (WT $999.999$). On strictly unaltered empirical ProteinGym DMS labels, \texttt{organ\ub task\ub rxn\ub ko\ub cone} lifts pooled human $5$-enzyme AUROC from \GHumanGenAuroc{} to \GHumanConeAuroc{} (\GHumanConeDelta{}, AUPRC $0.6524$, FPR@TPR90 $0.9433$, $n=37{,}121$) and all-$8$ AUROC from \GAllEightGenAuroc{} to \GAllEightConeAuroc{} (\GAllEightConeDelta{}, AUPRC $0.6386$, FPR@TPR90 $0.9371$, $n=43{,}787$), while trailing raw \texttt{ESM-2} (\GHumanRawEsmAuroc{} / \GAllEightRawEsmAuroc{}) honestly because \texttt{GCK} (\texttt{T29}, $8{,}570$ mutants) retains the hepatic polyol-fructolysis bypass plus $5$ hexokinase isozymes ($0.0000$ reaction/gene KO drop; descriptive HPA \texttt{HEX1} RNA shares---liver $45.38\%$, muscle $0.09\%$, bone marrow $0.09\%$---are never used to fabricate labels).
+
+  \item \textbf{Study 2: Empirical \textit{In Vivo} $k_{\mathrm{app}}$ Chart Lift (\citealt{davidi2016in_vivo} + \citealt{zhuang2011membrane}).} Replacing \textit{in vitro} $k_{\mathrm{cat}}\cdot\eta_{\mathrm{thermo}}\cdot\eta_{\mathrm{sat}}$ with empirical non-ML \citet{davidi2016in_vivo} Dataset~S1 ($11/28$ direct $k_{\max}$ core reactions, $11/28$ direct glucose $k_{\mathrm{app}}$ across $20$ matched conditions, $132$ $k_{\mathrm{cat}}/k_{\max}$ pairs with median $1.85$; reverse $k_{\mathrm{cat}}$ directions corrected on \texttt{PGK}/\texttt{PGM}/\texttt{SUCOAS}/\texttt{ACKr} and exact \texttt{NADTRHD}/\texttt{b3962} mapping) collapses predicted core central-carbon proteome mass at \citet{schmidt2016proteomics} glucose ($\lambda=0.58\,\mathrm{h}^{-1}$, measured \GSchmidtCoreMass{}\,$\mathrm{g/gDW}$) from \GNoorEcmMass{}\,$\mathrm{g/gDW}$ ($\GNoorEcmRatio{}$ measured, \texttt{Noor 2016} \texttt{ECM}) to \GDavidiKmaxMass{}\,$\mathrm{g/gDW}$ ($\GDavidiKmaxRatio{}$ measured for $k_{\max}$; $0.1113\,\mathrm{g/gDW}$ / $1.61\times$ for glucose $k_{\mathrm{app}}$; avoiding the $1.1051\,\mathrm{g/gDW}$ / $15.97\times$ double-counted control) and restores $31/31$ cytosolic feasibility alone. under corrected \citet{basan2015overflow} units ($\mathrm{mM/OD_{600}/h}$; analytical Zhuang membrane binding $\lambda_c=\GZhuangLamC{}\,\mathrm{h}^{-1}$), shared $\mathrm{O}_2$-eq membrane crowding ($m_f=0.0156>0$) remains $11/31$ feasible ($R^2=-2602.30$)---identically matching \texttt{ref\ub zhuang\ub shared\ub o2eq\ub mem\ub no\ub cyto}---whereas under the idealized zero-fermentation-membrane-cost ablation ($m_f=0$), Davidi $k_{\max}$ is strictly slack on the curve: \texttt{MOESM62} $R^2=0.818919669932$ ($\rho=\GMfZeroMSixTwoRho{}$, $31/31$, slope $5.67\,\mathrm{mM/OD}$) and \texttt{MOESM66} $R^2=\GMfZeroMSixSixRTwo{}$ ($\rho=\GMfZeroMSixSixRho{}$, $23/23$) are bit-identical to \texttt{ref\ub zhuang\ub no\ub ferm\ub mem\ub cost\ub ablation} with zero cytosolic constraint (\texttt{Monk ALE} $13/13$, $\rho=+0.6749$, $\mathrm{mmol/gDW/h}$). Thus Davidi $k_{\max}$'s verified contribution is collapsing core proteome mass ($8.83\times\to 1.27\times$) and restoring $31/31$ cytosolic feasibility, not improving the $m_f=0$ curve fit. Upstream overlap is flagged explicitly: \texttt{iML1515} $\mathrm{GAM}=75.55223$ and $\mathrm{NGAM}=6.86$ were calibrated upstream on \texttt{Monk 2017} ALE, while \texttt{Basan} \texttt{MOESM62}/\texttt{MOESM66} remain strictly independent.
+
+  \item \textbf{Study 3: Fibered Regulatory-Metabolic Lift (\citealt{nakahigashi2009phenome}, $11$ Minimal Media, $n=2{,}178$).} Enforcing strictly pure WT MG1655 \texttt{PRECISE} samples ($22$ glucose, $3$ fructose, $3$ glycerol, $3$ acetate, $1$ xylose), exact partial isozyme KO scaling ($\texttt{kept}[g]=0.0$), and fail-closed $H^1=0$ accounting ($2{,}168/2{,}168$ feasible solves certified; $10/2{,}178$ non-successful HiGHS solves [\texttt{not out\_d.success}, unstratified between HiGHS \texttt{status=2} infeasible and \texttt{status=4} numerical error] map to $0.0$ inside the $n=2{,}178$ confusion matrix and are excluded from the $2{,}168/2{,}168$ feasible $H^1=0$ denominator), \texttt{fiber\_b} (\texttt{O2+POR5/ACS+E-Flux}) reaches $20/0/1964/194$ ($0$ FPs, $100\%$ precision, MCC $\GFiberBPoolMcc{}$, glucose AUROC $0.6535$, all-$11$ AUROC $0.6612$); \texttt{fiber\_e} (redox clamp + \texttt{mgsA=0}) lifts glucose AUROC to \GFiberEGlcAuc{} (MCC $+0.3121$, $3/0/171/24$; all-$11$ $20/4$, MCC $+0.2607$); and \texttt{fiber\_a} (\texttt{Davidi} $k_{\max}$) lifts all-$11$ AUROC to \GFiberAPoolAuc{} (MCC $+0.2443$, $21/8/1956/193$). The non-stoichiometric ceiling remains honestly explicit at $193$--$194/214$ missed true SLs.
+\end{itemize}
+
+Accompanying \texttt{RepAlgebraBioWalkaroundProofs.lean} adds \LeanVThreeEightG{}/15 audited \texttt{Lean 4.37.1} theorems ($10$ axiom-free, $3$ \texttt{[propext]}, $2$ standard triple; $0$ \texttt{sorry}, $0$ custom axioms), bringing \texttt{2026.0033} to \LeanPubTotal{} audited public / \LeanAllPubDecl{} all public / \LeanDeclTotal{} total declarations.
+
+\section{Verification and Receipts}
+\label{sec:verify}
+
+Every metric, table entry, and plot regenerates deterministically from mirrored receipts in \texttt{code/data/} via \texttt{code/generate\ub artifacts.py}. All seven tracks pass byte-identical verify-twice replays where \texttt{run1\_sha256} matches \texttt{run2\_sha256}:
+\begin{itemize}
+  \item Track \texttt{V3-8}: canonical SHA-256 \texttt{\VThreeEightShaShort...} (\texttt{v3\_8\_bio\_gsmm\_fba\_receipt.json}).
+  \item Track \texttt{V3-8B}: canonical SHA-256 \texttt{\VThreeEightBShaShort...} (\texttt{v3\_8b\_multiscale\_virtual\_cell\_receipt.json}).
+  \item Track \texttt{V3-8C}: canonical SHA-256 \texttt{\VThreeEightCShaShort...}; wet-lab manifest \texttt{\ManifestShaShort...} (30/30 primary files verified; \texttt{v3\_8c\_wetlab\_blind\_validation\_receipt.json}).
+  \item Track \texttt{V3-8D}: canonical SHA-256 \texttt{\VThreeEightDShaShort...} (\texttt{v3\_8d\_bio\_kinetics\_regulation\_esm\_receipt.json}; $10$ primary + $17$ reused \texttt{V3-8C} + $4$ BiGG models verified).
+  \item Track \texttt{V3-8E}: canonical SHA-256 \texttt{\VThreeEightEShaShort...} (\texttt{v3\_8e\_continuous\_bio\_kinetics\_receipt.json}; $6$ \texttt{V3-8D} + $10$ \texttt{V3-8C} + $3$ BiGG models verified).
+  \item Track \texttt{V3-8F}: canonical SHA-256 \texttt{\VThreeEightFShaShort...} (\texttt{v3\ub 8f\ub bio\ub buddy\ub crucible\ub receipt.json}; manifest \texttt{d1352f7f...}, pre-registration lock \texttt{\VThreeEightFLockShaShort...} [\texttt{pre\ub registration\ub lock.json}], \texttt{ESM-2 650M} cache \texttt{e5dda6d3...}; $18$ \texttt{V3-8C} + $6$ \texttt{V3-8D} + $3$ BiGG + $6$ raw + $2$ blind-transfer files verified).
+  \item Track \texttt{V3-8G}: canonical SHA-256 \texttt{\VThreeEightGShaShort...} (\texttt{v3\ub 8g\ub rep\ub algebra\ub bio\ub walkaround\ub receipt.json}; manifest \texttt{\VThreeEightGManifestShaShort...}, source tree \texttt{\VThreeEightGSrcShaShort...}; $16$ primary + $3$ BiGG + $18$ \texttt{V3-8C} + $6$ \texttt{V3-8D} + $6$ \texttt{V3-8F} + $1$ \texttt{ESM-2} cache + $8$ \texttt{Covert 2004} xlsx).
+\end{itemize}
+
+The \texttt{make verify} target regenerates all macros, metadata, figures, and PDF output deterministically (\texttt{SOURCE\ub DATE\ub EPOCH=0}), and executes \texttt{pytest} in both standard and \texttt{-O} optimized modes against exact receipt hashes, Lean theorem counts, \texttt{CLAIMS.yaml} consistency, explainer schema integrity, and SHA-256-hashed hygiene checks.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Loopless metabolism and minimal cut sets.} Flux balance analysis computes steady-state growth projections from stoichiometric matrices \citep{orth2010fba}, yet routinely admits internal futile cycles. \citet{schellenberger2011loopless} eliminated infeasible cycles via mixed-integer linear programming, whereas our Track \texttt{V3-8} combines acyclic core peeling, optimal-growth pFBA, and polynomial Gordan dual certification to handle 10,600-reaction \texttt{Recon3D} \citep{brunk2018recon3d}. Minimal cut set theory \citep{klamt2004minimal} formalizes synthetic lethality; our exact \texttt{Fraction} Farkas rays certify zero-biomass duality on \texttt{e\_coli\_core} and cross-layer \texttt{(IHF, PFL)} cuts.
+
+\paragraph{Protein language models, regulation, and blind wet-lab benchmarks.} Evolutionary language models such as \texttt{ESM-2} \citep{lin2023esm2} provide strong zero-shot mutation priors via masked-marginal scoring \citep{meier2021esm1v} across ProteinGym \citep{notin2023proteingym}, including \textit{E.\ coli} \texttt{folA} \citep{nguyen2024dhfr,thompson2020dhfr}, yeast \texttt{HIS3} \citep{pokusaeva2019his3}, folding stability \citep{tsuboyama2023megascale}, and human \texttt{TPK1} \citep{weile2017dms}. Complementing sequence benchmarks, \citet{monk2017iml1515}, \citet{nakahigashi2009phenome}, \citet{basan2015overflow}, and CarveMe Biolog suites \citep{machado2018carveme} supply rigorous physiological ground truth. Tracks \texttt{V3-8D} and \texttt{V3-8E} build directly on integrated Boolean regulation \citep{covert2004imc1010}, absolute quantitative proteomics \citep{schmidt2016proteomics}, minimal-adaptation knockout prediction \citep{segre2002moma}, genome-scale enzyme-constrained formulations \citep{sanchez2017gecko,bekiaris2020smoment}, bacterial growth laws \citep{scott2010growth}, and convex Enzyme Cost Minimization \citep{noor2016ecm} under strict zero-fit evaluation rather than post-hoc parameter tuning. Track \texttt{V3-8F} further incorporates inner-membrane occupancy constants \citep{zhuang2011membrane} and absolute \textit{in-vivo} metabolite concentration windows \citep{bennett2009metabolites}.
+
+\paragraph{Monograph foundations.} This capstone builds directly on Volume~I mechanistic audits of \texttt{ESM-2} \citep{dei2026esm2biosecurity} and DNA/chemistry models \citep{dei2026chemgenomics}, plus Volume~II exact $\mathbb{Z}_2$-equivariant genomic architectures \citep{dei2026z2genomics}. It extends those sequence-level guarantees downward across transcriptional regulation, nonlinear enzyme feedback, and multi-compartment metabolic conservation.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Whole-cell modeling becomes trustworthy only when formal algebraic invariants, causal cross-layer coupling, and unvarnished wet-lab falsification sit in the same reproducible ledger. By separating \LeanPubTotal{} audited public \texttt{Lean 4.37.1} theorems (\LeanAllPubDecl{} public \texttt{theorem} declarations, \LeanDeclTotal{} total) from deterministic empirical harnesses, explicit trusted-summary boundaries, and zero-fit experimental tests across Tracks \texttt{V3-8C}--\texttt{V3-8G}, this capstone shows both what works today and exactly where each abstraction breaks down.
+
+Three next-frontier questions follow directly from the remaining empirical walls. First, lifting \citet{nakahigashi2009phenome} recall past $20/214$ across all $11$ defined minimal media ($2$ FPs, $100\%$ $H^1=0$) requires richer condition-dependent regulation beyond aerobic $\mathrm{O}_2$-inactivation and \texttt{Schmidt 2016} protein abundance, while avoiding the uncalibrated single-enzyme \texttt{BRENDA} $k_{\mathrm{cat}}$ bottlenecks that penalize Biolog recall. Second, reconciling the idealized $m_f=0$ \texttt{MOESM62} \citet{zhuang2011membrane} membrane-crowding curve (where \texttt{V3-8F}'s $+0.7356$ was superseded by \texttt{V3-8G}'s corrected-unit $+0.8189$, bit-identical to zero-cytosolic \texttt{Zhuang} because Davidi $k_{\max}$ is slack on the curve; full shared $m_f=0.0156$ stays $11/31$, $R^2=-2602.30$) with genuinely binding broad-range \citet{noor2016ecm} \texttt{ECM} ($5/31$ feasible) and tight \citet{bennett2009metabolites} metabolite pools ($\mathrm{MDF}=-1.940\,\mathrm{kJ/mol}$) calls for \textit{in-vivo} kinetic recalibration and genome-scale removal of uncosted ROS-leakage cycles. Third, extending the $3$-enzyme ($4$-assay, $n=6{,}666$) constructed binary contextual-gating check (\FAbRawAuroc{}$\to$\FAbWcAuroc{}) to independent organismal lethality and human multi-isozyme diseases requires curated tissue-specific constraints rather than unconstrained \texttt{Recon3D} ($4/5$ enzymes at zero baseline flux), alongside diagnosing why scaled \texttt{ESM-2} degrades on imbalanced \texttt{HIS7\_YEAST}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

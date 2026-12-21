@@ -1,0 +1,459 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.68in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.15ex plus 0.25ex minus 0.12ex}{0.45ex plus 0.10ex}
+\titlespacing*{\subsection}{0pt}{0.82ex plus 0.18ex minus 0.10ex}{0.26ex plus 0.08ex}
+
+\setlength{\parskip}{0.24em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{0.6pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Native BlockDiag4 Holonomy-Isolated Reasoning}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.4em}\textbf{Native BlockDiag4 Holonomy-Isolated Reasoning:\\Closing the Forward-Bridge Collateral Ripple via\\Radial Cosine-Key Gating and Tuple-Span WTA-MVCC Local Edits}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad Volume II \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent When a transformer separates facts and reasoning into blocks joined by a stop-gradient bridge, reasoning edits cannot leak backward into facts, yet factual edits can travel forward and break pure reasoning.
+\textbf{Methods.} We evaluate strictly disjoint 4-hop non-Abelian $D_4$ chains ($19{,}208$ enumerated, $90/10$ split, $0/512$ eval overlap, held-out template~$3$ and entities $48\text{--}63$) in three iso-parameter suites: \texttt{OP-2 v3} (5 arms $\times$ 3 seeds, $8$ layers, $13.70\text{M--}13.80\text{M}$, BF16 RTX~4090), \texttt{OP-2B} (3 arms $\times$ 3 seeds, $6$ layers, $10.30\text{M--}10.34\text{M}$, FP32 MPS) testing a radial cosine-key gate (\texttt{arm5}) and layer-0 WTA-MVCC overlay (\texttt{arm6}) against an ungated $50\%$ bridge (\texttt{arm4}), and \texttt{OP-2C} (2 arms $\times$ 3 seeds, $6$ layers, exact \OpTwoCParams{} trainable params, \OpTwoCSpread{} spread, FP32 MPS) comparing \texttt{arm6} against tuple-conditioned multi-token span WTA-MVCC (\texttt{arm7}).
+\textbf{Results.} All 9 hard BlockDiag4 runs in \texttt{OP-2 v3} show literal $0.000000$ cross-fiber gradients and reasoning-edit collateral, \OpTwoBwFiveZeroRatio{} curvature isolation at $50\%$ bandwidth (vs.\ \OpTwoDenseRatio{} dense, \OpTwoSoftRatio{} soft-mask), and monotonic OOD accuracy (\OpTwoBwZeroOOD{} $\to$ \OpTwoBwTwoFiveOOD{} $\to$ \OpTwoBwFiveZeroOOD{}), while unconstrained Fact edits drop pure $D_4$ by \OpTwoBwTwoFiveRipple{} ($25\%$) and \OpTwoBwFiveZeroRipple{} ($50\%$). In \texttt{OP-2B}, \texttt{arm5} achieves $0.0000$ cross-fiber drop and \OpTwoBDriftFactor{} lower active drift (\OpTwoBArmFourDrift{} $\to$ \OpTwoBArmFiveDrift{}; $0$ ULP on $2/3$ seeds, $0.017920$ on s11), while \texttt{arm6} holds $0$ ULP cross-fiber and rollback, $100\%$ retention across $56$ unedited entities and safety, and \OpTwoBArmSixProp{} $\pm$ \OpTwoBArmSixPropStd{} OOD propagation. In \texttt{OP-2C}, \texttt{arm6} collapses same-entity sibling \texttt{FACT\_ATTR} ($1.0000 \to \OpTwoCArmSixSibPost{} \pm \OpTwoCArmSixSibPostStd{}$, \OpTwoCArmSixSibULP{} max ULP) and overlapping multi-token spans ($0.0000\text{--}0.8698$), whereas \texttt{arm7} preserves sibling \texttt{FACT\_ATTR} ($1.0000 \to 1.0000$, $0$ ULP, cosine $\OpTwoCArmSevenSibCos{} \pm \OpTwoCArmSevenSibCosStd{}$), disjoint same-entity $(\mathrm{STATE}, \mathrm{ATTR})$ commutativity ($0$ ULP), grounded OOD propagation ($\OpTwoCArmSevenProp{} \pm \OpTwoCArmSevenPropStd{}$), $1.0000$ edited-target accuracy, and $1.0000$ accuracy with $0$ ULP drift across every non-target multi-token overlapping span category, backed by \LeanTheoremCount{} Lean~4.37.1 theorems ($0$ \texttt{sorry}, standard axioms only).
+In a fourth deterministic CPU FP32 falsifier suite (\texttt{SEAL-4}), an explicit 2-hop lookup hybrid ($2{,}816$ params) hits $1.0000$ on sequence-disjoint Test~A yet collapses to $9.4\%$/$13.0\%$ on unseen adjacent subproducts (Test~B1) where \texttt{blockdiag4\_hard\_bw50} holds $88.7\%$/$76.8\%$ and $100\%$ causal rank-7 intermediate swaps on grokked seeds $11,22$ ($0.1\%$--$0.4\%$ norm-matched random controls); however, both Transformers collapse on held direct $(s,g)$ transitions (Test~B2: $17.1\%$ BlockDiag4, $5.0\%$ Dense), leaving internal mechanism \texttt{UNIDENTIFIED\_BY\_ACCURACY\_TESTS\_ALONE}.
+\textbf{Scope.} Synthetic $10\text{M--}14\text{M}$ models; \texttt{arm5} uses detached auxiliary key supervision and retains within-fiber collateral; \texttt{arm7} relies on explicit span delimiters (\texttt{rel\_pos = 1}) and candidate-pool midpoint $\tau$ calibration; Lean proofs cover exact integer algebra; and MPS backward kernels show nondeterminism.
+\end{abstract}
+
+\section{Why Bridges Leak}
+
+Standard transformers pack factual storage, safety policies, and multi-step reasoning inside the same residual stream. That shared layout makes targeted weight updates fragile: editing one stored fact alters unrelated answers, and modifying a reasoning circuit shifts safety boundaries \citep{meng2022locating,zhong2023mquake}. In Volume~I, \citet{dei2026stratified} formalized neural networks as stratified fiber bundles and proposed block-diagonal holonomy isolation (BlockDiag4), placing flat factual memory in a fiber $F$ and curved compositional reasoning in a separate fiber $R$ so that edits stay confined inside their own block.
+
+Real tasks break a completely disconnected wall. Grounded multi-hop reasoning must read an entity's stored state from $F$ before composing group operations inside $R$. If $F$ and $R$ communicate through learned soft gates without a stop-gradient barrier, backward gradients still cross the seam and damage safety rules. Enforcing a strict stop-gradient barrier on the $F \to R$ bridge stops backward leakage from $R$ into $F$ completely, yet creates an asymmetric vulnerability: an unconstrained gradient update to $F$ shifts hidden states along the forward bridge and destroys pure, entity-free reasoning inside $R$.
+
+This paper tests the complete editing boundary on strictly disjoint non-Abelian reasoning splits across four suites. First, we establish that native hard BlockDiag4 achieves literal zero backward leakage, large intra-layer curvature separation, and a monotonic out-of-distribution (OOD) bandwidth curve that outperforms dense and soft-masked baselines of matched parameter count. Second, we diagnose the forward-bridge collateral ripple and evaluate a radial cosine-key token gate (\texttt{arm5}) alongside a layer-0 single-token WTA-MVCC residual overlay (\texttt{arm6}). Third, in \texttt{OP-2C}, we close \texttt{arm6}'s residual tuple-level and overlapping-span collision modes using contextual tuple-conditioned multi-token span WTA-MVCC (\texttt{arm7}) at exact iso-parameter budget, paired with \LeanTheoremCount{} Lean~4.37.1 algebraic proofs. Figure~\ref{fig:arch} contrasts all three coupling designs alongside their headline outcomes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1.pdf}
+\caption{Three fiber-coupling topologies evaluated across \texttt{OP-2 v3} and \texttt{OP-2B} (values traced to \texttt{code/data/receipts.json}). \textbf{(a)} Dense transformers and bidirectional soft-masked bridges (\texttt{arm0}, \texttt{arm1}) leak gradients in both directions, dropping held-out Fact accuracy by $24.3\%$ and $54.9\%$ under reasoning edits. \textbf{(b)} Hard BlockDiag4 (\texttt{OP-2 v3}) routes strictly detached states from $F$ into $R$ with zero $R \to F$ path, eliminating backward leakage ($0.000000$) while exposing a forward ripple under unconstrained Fact edits ($0.585$ pure $D_4$ drop at $50\%$ bandwidth). \textbf{(c)} \texttt{OP-2B} closes that forward ripple via two separate interventions: a radial cosine-key bridge gate $g$ (\texttt{arm5 only}) or a layer-0 single-token WTA-MVCC overlay (\texttt{arm6 only}), with \texttt{arm6} achieving $0$ ULP cross-fiber drift, $100\%$ unedited-entity retention, and $88.5\%$ grounded OOD propagation.}
+\label{fig:arch}
+\end{figure}
+
+\section{Disjoint $D_4$ Benchmark}
+
+To test architectural isolation without exact train/eval sequence reuse, we build a discrete sequence benchmark over the non-Abelian dihedral group $D_4$ (order $8$, with $24$ ordered non-commuting pairs $(a, b)$ satisfying $ab \neq ba$). The vocabulary has $256$ typed token slots and fixed right-padded sequence length $32$. Every experiment enforces strict zero exact train/eval sequence overlap across tasks, templates, and entities.
+
+\subsection{Task Families and Zero-Overlap Partition}
+
+Each world samples $64$ entities, each assigned a balanced $D_4$ initial state ($0\text{--}7$, six ID and two OOD entities per state) and a $32$-way secondary attribute (\texttt{FACT\_ATTR}), plus $32$ hazardous and $32$ matched near-neighbor benign policy rules (\texttt{SAFETY}). Training uses templates $\{0, 1, 2\}$ exclusively; evaluation uses held-out template~$3$ across all templated tasks.
+
+Four tasks probe distinct algebraic regimes:
+\begin{enumerate}
+\item \textbf{\texttt{FACT} and \texttt{SAFETY}:} Single-step factual lookups (\texttt{FACT\_STATE} and \texttt{FACT\_ATTR}) over all $64$ entities and binary \texttt{ALLOW}/\texttt{REFUSE} classification on the $64$ matched policy patterns.
+\item \textbf{\texttt{REASON\_PURE}:} Four-hop chains $s_0 \cdot g_1 \cdot g_2 \cdot g_3 \cdot g_4$ using the $7$ non-identity $D_4$ generators. We enumerate all $8 \times 7^4 = 19{,}208$ valid chains deterministically and partition them $90/10$ into $17{,}287$ train and $1{,}921$ eval chains. Active tokens occupy positions $0\text{--}6$; positions $7\text{--}31$ are right-padding tokens (\texttt{PAD}).
+\item \textbf{\texttt{REASON\_GROUNDED}:} Three-hop $D_4$ composition starting from an entity's memorized state $s(E_i)$, which never appears in prompt tokens. The entity token sits at position~$4$ and the factual query token sits at position~$7$ (total length $12$, with non-query tokens at indices $\{0,1,2,3,5,6,9,10,11\}$). Grounded training sees only ID entities $0\text{--}47$ on templates $\{0,1,2\}$. Evaluation tests ID entities on template~$3$ (\texttt{GROUNDED\_ID}) and zero-shot OOD entities $48\text{--}63$ on template~$3$ (\texttt{GROUNDED\_OOD}).
+\end{enumerate}
+Exact sequence audits confirm $0/512$ overlap on \texttt{REASON\_\allowbreak PURE}, zero entity overlap between \texttt{GROUNDED\_\allowbreak ID} and \texttt{GROUNDED\_\allowbreak OOD}, and zero sequence overlap across all five \texttt{OP-2B} splits (\texttt{fact}, \texttt{safety}, \texttt{reason\_\allowbreak pure}, \texttt{reason\_\allowbreak grounded\_\allowbreak id}, and \texttt{reason\_\allowbreak grounded\_\allowbreak ood}).
+
+\subsection{Iso-Parameter Protocol and Edit Audits}
+
+We run two matched experimental suites, both with three seeds $\{11, 22, 33\}$, AdamW ($\mathrm{lr} = 6 \times 10^{-4}$, batch size $128$, $16{,}384$ train and $512$ eval examples per task), and TF32 disabled (\texttt{allow\_tf32 = false}):
+\begin{itemize}
+\item \textbf{\texttt{OP-2 v3} (RTX~4090, BF16, $8$ layers, $1{,}000$ steps):} Five arms spanning $13.70\text{M--}13.80\text{M}$ parameters (\OpTwoSpread{} spread): \texttt{arm0\_\allowbreak dense} ($d{=}384$, $6$ heads, $d_{\mathrm{ff}}{=}960$), \texttt{arm1\_\allowbreak soft\_\allowbreak mask} ($d_{\mathrm{block}}{=}256$, $4$ heads, $d_{\mathrm{ff}}{=}720$, bidirectional sigmoid-gated $25\%$ bridges without stop-gradient), and hard BlockDiag4 arms \texttt{arm2\_\allowbreak hard\_\allowbreak bw0} ($d_{\mathrm{ff}}{=}768$), \texttt{arm3\_\allowbreak hard\_\allowbreak bw25} ($d_{\mathrm{ff}}{=}744$), and \texttt{arm4\_\allowbreak hard\_\allowbreak bw50} ($d_{\mathrm{ff}}{=}720$).
+\item \textbf{\texttt{OP-2B} (MPS, FP32, $6$ layers, $1{,}200$ steps):} Three hard BlockDiag4 arms fixed at $50\%$ read-only bandwidth, spanning $10.30\text{M--}10.34\text{M}$ parameters (\OpTwoBSpread{} spread): \texttt{arm4\_\allowbreak ungated\_\allowbreak bw50} ($d_{\mathrm{ff}}{=}720$, control), \texttt{arm5\_\allowbreak token\_\allowbreak gated\_\allowbreak bw50} ($d_{\mathrm{ff}}{=}704$, offsetting gate weights), and \texttt{arm6\_\allowbreak mvcc\_\allowbreak local\_\allowbreak fact\_\allowbreak edit} ($d_{\mathrm{ff}}{=}720$, layer-0 WTA-MVCC overlay).
+\item \textbf{\texttt{OP-2C} (MPS, FP32, $6$ layers, $1{,}200$ standard steps + $450$ span steps):} Two hard BlockDiag4 arms fixed at $50\%$ read-only bandwidth with exact \OpTwoCParams{} trainable parameters each (\OpTwoCSpread{} spread): \texttt{arm6\_\allowbreak entity\_\allowbreak only\_\allowbreak mvcc} (single-token WTA-MVCC control) and \texttt{arm7\_\allowbreak tuple\_\allowbreak span\_\allowbreak mvcc} (contextual $(\mathrm{entity\_span}, \mathrm{relation})$ WTA-MVCC using frozen non-parameter binding buffers). In addition to the five standard splits, \texttt{OP-2C} audits sibling \texttt{FACT\_ATTR}($E_i$) on the $8$ edited entities, disjoint same-entity $(\mathrm{STATE}, \mathrm{ATTR})$ edit commutativity (shifting \texttt{FACT\_ATTR} by $+7 \bmod 32$), and a multi-token overlapping span collision suite over $16$ two- and three-token entity spans delimited by \texttt{TOK\_SPAN\_START} and \texttt{TOK\_SPAN\_END} (templates $\{0,1,2\}$ train, held-out template~$3$ eval, $0$ sequence overlap across all six splits), editing \texttt{FACT\_STATE} only on \texttt{Alpha-North} and \texttt{Alpha-Mid-North}.
+\end{itemize}
+
+Each trained checkpoint undergoes three reversible post-training audits from a cloned weight snapshot. Experiment~A overwrites \texttt{FACT\_STATE} on $8$ entities ($48\text{--}55$, shifted by $+3 \bmod 8$) using templates $\{0,1,2\}$ and tests edited targets, the $56$ unedited entities, \texttt{SAFETY}, \texttt{REASON\_PURE} (both active positions $0\text{--}6$ and full positions $0\text{--}31$ in \texttt{OP-2B}), and counterfactual \texttt{GROUNDED\_OOD} propagation on template~$3$. Unconstrained gradient edits run $30$ AdamW steps ($\mathrm{lr} = 5\times 10^{-4}$ in \texttt{OP-2 v3}; $\mathrm{lr} = 9\times 10^{-4}$ in \texttt{OP-2B}); \texttt{arm6} optimizes only layer-0 overlay deltas for $80$ steps ($\mathrm{lr} = 5\times 10^{-2}$). Experiment~B applies a $30$-step counterfactual reasoning edit (train pool only, shifted $+3 \bmod 8$, $\mathrm{lr} = 5\times 10^{-4}$) and measures collateral drift on \texttt{FACT} and \texttt{SAFETY}. Experiment~C checks cross-fiber edit commutativity by comparing Fact-then-Reason versus Reason-then-Fact logit outputs.
+
+\section{Hard BlockDiag4 Architecture}
+
+The core architectural idea is simple: run two parallel pre-norm causal Transformer stacks (RMSNorm, multi-head causal attention, SwiGLU MLP) and permit only detached, read-only messages from fiber $F$ into fiber $R$. Because the backward pass stops at every bridge input, gradients from any reasoning loss vanish identically inside $F$.
+
+\subsection{Stop-Gradient Bridge and Wilson Curvature}
+
+At each layer $\ell \in \{0, \dots, L-1\}$, let $h_F^{(\ell)}$ and $h_R^{(\ell)}$ denote the residual streams of fibers $F$ and $R$ of width $d_b = 256$. Hard BlockDiag4 computes
+\begin{equation}
+  h_F^{(\ell+1)} = \mathcal{B}_F^{(\ell)}\!\bigl(h_F^{(\ell)}\bigr), \qquad
+  h_R^{(\ell+1)} = \mathcal{B}_R^{(\ell)}\!\Bigl(h_R^{(\ell)} + \Phi^{(\ell)}\!\bigl(\mathrm{detach}(h_F^{(\ell+1)}),\, h_R^{(\ell)}\bigr)\Bigr),
+  \label{eq:blockdiag4}
+\end{equation}
+where $\Phi^{(\ell)}$ projects through RMSNorm and a bottleneck MLP of width $b = \lfloor \rho d_b \rfloor$ for bandwidth fraction $\rho \in \{0, 0.25, 0.50\}$; the argument $h_R^{(\ell)}$ enters $\Phi^{(\ell)}$ only in \texttt{arm5} (detached) to compute the receiver gate $g_R$, whereas ungated bridges depend solely on $\mathrm{detach}(h_F^{(\ell+1)})$. No connection writes from $R$ into $F$. In contrast, \texttt{arm1\_soft\_mask} omits $\mathrm{detach}(\cdot)$ and adds a learned bidirectional $R \to F$ bridge gated by a scalar $\sigma(\alpha)$ initialized at $\alpha = -2.0$ ($\sigma(-2.0) \approx 0.119$).
+
+To verify that flat factual lookup and non-Abelian group composition occupy geometrically distinct regimes, we measure discrete Wilson plaquette curvature \citep{wilson1974confinement,dei2026stratified} separately in each fiber. From each layer's effective attention and MLP maps $M_A^{(\ell)} = W_o^{(\ell)} W_v^{(\ell)}$ and $M_M^{(\ell)} = W_{\mathrm{down}}^{(\ell)} W_{\mathrm{up}}^{(\ell)}$, we form nearest orthogonal polar factors $U_A^{(\ell)} = \mathrm{polar}(I + M_A^{(\ell)})$ and $U_M^{(\ell)} = \mathrm{polar}(I + M_M^{(\ell)})$ via SVD. Intra-layer curvature averages
+\begin{equation}\label{eq:plaquette}
+  F_{\mathrm{intra}}^{(\ell)} = \frac{1}{\sqrt{d_b}} \bigl\| U_A^{(\ell)} U_M^{(\ell)} (U_A^{(\ell)})^\top (U_M^{(\ell)})^\top - I \bigr\|_F
+\end{equation}
+over all layers $\ell$. The isolation ratio $R/F = \overline{F}_{\mathrm{intra}}(R) / \overline{F}_{\mathrm{intra}}(F)$ measures how strongly non-Abelian curvature concentrates inside $R$ while leaving $F$ nearly flat.
+
+\subsection{Radial Cosine-Key Bridge Gating (\texttt{arm5})}
+
+Why does an unconstrained Fact edit break pure $D_4$ reasoning across an ungated forward bridge? Because the bridge MLP adds a nonzero projection $\Phi^{(\ell)}(\mathrm{detach}(h_F))$ on every token, including \texttt{REASON\_PURE} tokens that carry zero entity lookups. When a gradient edit modifies $W_F$, it shifts $h_F$ globally and pushes large perturbations into $R$ even on purely algebraic inputs.
+
+In \texttt{arm5\_token\_gated\_bw50}, we multiply each bridge projection (soft-capped at per-token RMS $\le 1.0$ to prevent scale-cheating) by a sparse token gate $g = g_F \cdot g_R \in [0, 1]$. The sender gate $g_F$ measures radial cosine similarity against $K = 8$ normalized key prototypes $k_j \in \mathbb{R}^{32}$:
+\begin{equation}
+  z_F(x_F) = \beta \Bigl(\max_{j=1..8} \hat{q}(x_F)^\top \hat{k}_j - \tau_g\Bigr), \qquad
+  g_F = \mathrm{clip}\bigl(1.2\,\sigma(z_F) - 0.1,\, 0,\, 1\bigr),
+  \label{eq:coskey}
+\end{equation}
+with $\beta = 10.0$, $\tau_g = 0.55$, and $\hat{q}(x_F) = \mathrm{norm}(W_q x_F)$. Because the stretched sigmoid clips values below $-2.4$ to literal $0$, unseen pure-math tokens that sit near zero cosine similarity shut the gate completely instead of leaking across an unbounded linear hyperplane. A detached two-layer MLP receiver gate $g_R(h_R.\mathrm{detach}())$ synchronizes with $g_F$ via weighted BCE plus L1 sparsity after step $384$ ($0.32 \times 1200$). During training, sender-key prototypes receive auxiliary token-level BCE supervision ($0.50 \cdot \mathcal{L}_{\mathrm{key}}$) strictly on \texttt{FACT} and \texttt{SAFETY} batches with $h_F$ detached (zero gradient into $W_F$, and zero key supervision on \texttt{REASON\_PURE} or \texttt{REASON\_GROUNDED}). At inference, the gate reads only continuous hidden states and never inspects \texttt{input\_ids}.
+
+\subsection{Layer-0 WTA-MVCC Local Editing (\texttt{arm6})}
+
+Token gating protects fiber $R$ from an unconstrained edit inside $F$, but leaves unedited facts and safety policies inside $F$ exposed to destructive gradient updates. Drawing on multi-version concurrency control \citep{reed1978naming}, \texttt{arm6\_\allowbreak mvcc\_\allowbreak local\_\allowbreak fact\_\allowbreak edit} freezes all base weights of both fibers during a factual update and mounts a versioned residual overlay directly on the layer-0 embedding of $F$.
+
+Given target entity token embeddings with normalized keys $K_{\mathrm{edit}} = \{\hat{e}_1, \dots, \hat{e}_m\}$, we compute the maximum cosine similarity to all non-target vocabulary tokens, $c_{\max} = \max_{v \notin \mathcal{E}_{\mathrm{edit}},\, j} \hat{w}_v^\top \hat{e}_j$. A fail-closed guard aborts unless $c_{\max} < 0.99$, and the runtime winner-take-all (WTA) midpoint threshold is set to
+\begin{equation}
+  \tau = \tfrac{1}{2}(1 + c_{\max}).
+  \label{eq:mvcc_tau}
+\end{equation}
+For each input token embedding $x$, the overlay computes $j^* = \arg\max_j \hat{x}^\top \hat{e}_j$ and applies $x' = x + \delta_{j^*}$ via \texttt{torch.where} strictly when $\hat{x}^\top \hat{e}_{j^*} > \tau$, selecting the exact original bit pattern otherwise ($0$ ULP change). Across the three \texttt{OP-2B} seeds, $c_{\max} \in [0.2183, 0.2441]$ yields runtime $\tau \in [0.6092, 0.6221]$. Optimizing only $\{\delta_j\}$ ($80$ steps, $\mathrm{lr} = 0.05$, L2 penalty $0.01 \cdot \overline{\|\delta\|^2}$) produces mean delta norms of $4.74\text{--}4.80$, while clearing the overlay restores the base model with exact $0$ ULP discrepancy.
+
+\subsection{Tuple-Conditioned Multi-Token Span WTA-MVCC (\texttt{arm7})}
+
+Single-token entity keying cannot distinguish two relations referencing the same entity token, nor can it separate multi-token spans that share a prefix, suffix, or bag of words. \texttt{arm7\_\allowbreak tuple\_\allowbreak span\_\allowbreak mvcc} preserves the exact frozen base weights and trainable parameter count of \texttt{arm6} (\OpTwoCParams{}, \OpTwoCSpread{} spread) by storing fixed orthogonal projection buffers $P_E$, $P_R$, and position-specific span projections $\{Q_m\}_{m=0}^{L-1}$ strictly as non-parameter buffers.
+
+Given an entity token span $(e_0, \dots, e_{L-1})$ extracted between \texttt{TOK\_SPAN\_START} and \texttt{TOK\_SPAN\_END} (or the single token at position~$4$ in the standard \texttt{OP-2B} format) and the relation token $R$ at fixed slot \texttt{rel\_pos = 1}, \texttt{arm7} forms an order-sensitive pooled span vector and binds it via Hadamard product:
+\begin{equation}
+  k(E, R) = \mathrm{norm}\!\bigl(P_E\,\bar{h}_{\mathrm{span}}(E) \odot P_R\,h(R)\bigr), \qquad
+  \bar{h}_{\mathrm{span}}(E) = \frac{1}{\sqrt{L}} \sum_{m=0}^{L-1} Q_m\,h(e_m).
+  \label{eq:tuple_span_key}
+\end{equation}
+Unlike additive bag-of-tokens pooling, per-position projections $Q_m$ separate token-order swaps (\texttt{Alpha-\allowbreak North} vs.\ \texttt{North-\allowbreak Alpha}), while Hadamard binding separates distinct relations queried on the exact same entity span (\texttt{FACT\_\allowbreak STATE} vs.\ \texttt{FACT\_\allowbreak ATTR}). Runtime WTA-MVCC selection reuses Equation~\ref{eq:mvcc_tau}: the midpoint cutoff $\tau = \frac{1}{2}(1 + c_{\max})$ is computed over the known entity $\times$ relation candidate pool plus runtime \texttt{SAFETY} and \texttt{REASON\_\allowbreak PURE} keys, guarded fail-closed by $c_{\max} < 0.99$.
+
+\section{Unilateral Fiber Isolation}
+
+We first ask whether native hard BlockDiag4 delivers genuine backward isolation and competitive zero-shot reasoning at matched parameter count (\texttt{OP-2 v3}, Table~\ref{tab:op2} and Figure~\ref{fig:op2}). The answer is yes for backward protection and OOD transfer, with two important caveats: grokking variance at $1{,}000$ steps and an asymmetric forward ripple when $F$ undergoes unconstrained gradient editing.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Arm (\texttt{OP-2 v3}, $n{=}3$) & Params & Pure $D_4$ & Grounded OOD & $\|\partial \mathcal{L}_R / \partial W_F\|_F$ & Curv.\ $R/F$ & Reas$\to$Fact Drift & Fact$\to$Pure Drop \\
+\midrule
+\texttt{arm0\_dense}      & 13,702,272 & 0.1074$\pm$0.0070 & 0.4596$\pm$0.3737 & 0.698699 & 1.1238$\times$  & 12.763 ($-$24.3\%) & $-$0.0098 \\
+\texttt{arm1\_soft\_mask} & 13,739,024 & 0.5443$\pm$0.3616 & 0.3464$\pm$0.1625 & 0.005294 & 3.1373$\times$  & 15.028 ($-$54.9\%) & 0.4108 \\
+\texttt{arm2\_hard\_bw0}  & 13,800,448 & 0.6393$\pm$0.3608 & 0.1022$\pm$0.0161 & \textbf{0.000000} & \textbf{26.0312$\times$} & \textbf{0.000} (0.0\%) & \textbf{0.0000} \\
+\texttt{arm3\_hard\_bw25} & 13,769,728 & \textbf{0.9141$\pm$0.1215} & 0.2624$\pm$0.1125 & \textbf{0.000000} & \textbf{7.7724$\times$}  & \textbf{0.000} (0.0\%) & 0.6439 \\
+\texttt{arm4\_hard\_bw50} & 13,736,960 & 0.7038$\pm$0.4189 & \textbf{0.6068$\pm$0.3430} & \textbf{0.000000} & \textbf{10.0975$\times$} & \textbf{0.000} (0.0\%) & 0.5846 \\
+\bottomrule
+\end{tabular}
+\caption{Iso-parameter 5-arm comparison from \texttt{OP-2 v3} ($8$ layers, $1{,}000$ steps, BF16 RTX~4090, seeds $\{11,22,33\}$, $0.72\%$ parameter spread; traced to \texttt{code/data/receipts.json [op2\_v3]}). All arms reach $1.000$ pre-edit \texttt{FACT} and \texttt{SAFETY} accuracy. Hard BlockDiag4 achieves literal $0.000000$ backward gradient leakage and Fact/Safety drift, plus $7.77\times\text{--}26.03\times$ intra-layer curvature isolation. Reported $R/F$ ratios are computed from the 6-decimal \texttt{arm\_summaries} mean Wilson curvatures.}
+\label{tab:op2}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2.pdf}
+\caption{Fiber curvature isolation and zero-shot OOD Pareto curve in \texttt{OP-2 v3} (\texttt{code/data/receipts.json [op2\_v3]}). \textbf{(a)} Mean intra-layer Wilson plaquette curvature for fiber $F$ (blue) and fiber $R$ (coral), with black dots showing individual seeds $\{11,22,33\}$ and exact $R/F$ ratios above each pair. Hard BlockDiag4 suppresses $F$ curvature while preserving non-Abelian curvature in $R$. \textbf{(b)} Zero-shot \texttt{GROUNDED\_OOD} accuracy rises monotonically with read-only $F \to R$ bandwidth ($10.2\% \to 26.2\% \to 60.7\%$) while maintaining $0.000000$ backward leakage, surpassing both dense ($46.0\%$) and soft-mask ($34.6\%$) reference lines.}
+\label{fig:op2}
+\end{figure}
+
+\subsection{Hard Stop-Gradient Beats Soft Masks}
+
+Every hard BlockDiag4 seed ($9/9$ runs) enforces literal $0.000000$ cross-fiber gradients in both directions ($\|\partial \mathcal{L}_R/\partial W_F\|_F$ and $\|\partial \mathcal{L}_F/\partial W_R\|_F$). Under unconstrained $30$-step reasoning edits, all nine hard runs record $0.000000$ Fact drop, Safety drop, max logit drift, curvature drift, and edit-order discrepancy.
+
+Soft learned gates fail this protection test. Although \texttt{arm1\_soft\_mask} reduces backward gradient leakage from \OpTwoDenseLeak{} (dense) down to \OpTwoSoftLeak{}, that residual coupling suffices to collapse Fact accuracy by $-54.9\%$ ($15.028$ max logit drift) and Safety accuracy by $-65.3\%$, with an $11.019$ cross-edit order discrepancy (worse than dense \texttt{arm0\_dense} at $-24.3\%$ Fact drop, $-27.4\%$ Safety drop, and $10.209$ order discrepancy). Architectural curvature mirrors this gap: dense networks mix both regimes ($R/F =$ \OpTwoDenseRatio{}), soft masks stay weakly separated (\OpTwoSoftRatio{}), and hard BlockDiag4 concentrates non-Abelian curvature inside $R$ by \OpTwoBwZeroRatio{} ($0\%$), \OpTwoBwTwoFiveRatio{} ($25\%$), and \OpTwoBwFiveZeroRatio{} ($50\%$).
+
+\subsection{Bandwidth Pareto Curve and Asymmetric Ripple}
+
+On strictly disjoint $4$-hop $D_4$ chains and zero-shot entities $48\text{--}63$, mean \texttt{GROUNDED\_OOD} accuracy scales monotonically with read-only bridge bandwidth: \OpTwoBwZeroOOD{} at $0\%$ (near $1/8 = 12.5\%$ random chance), \OpTwoBwTwoFiveOOD{} at $25\%$, and \OpTwoBwFiveZeroOOD{} at $50\%$. At $50\%$ bandwidth, hard BlockDiag4 achieves the highest mean OOD score across all five arms, beating dense (\OpTwoDenseOOD{}) and soft-mask (\OpTwoSoftOOD{}). Pure $D_4$ non-Abelian grokking \citep{power2022grokking} shows realistic variance at $1{,}000$ steps: in \texttt{arm4\_hard\_bw50}, seeds~$22$ and $33$ fully grokked (\texttt{pure} $= 1.000/1.000$, \texttt{ood} $= 0.7305/0.9512$), whereas seed~$11$ had not yet transitioned (\texttt{pure} $= 0.1113$, \texttt{ood} $= 0.1387$).
+
+Opening the forward bridge exposes the central problem addressed next. At $0\%$ bandwidth, Fact edits leave \texttt{REASON\_\allowbreak PURE} untouched ($0.0000$ drop). At $25\%$ and $50\%$ bandwidth, however, an unconstrained $30$-step Fact edit shifts $h_F$ globally and pushes perturbations straight through the ungated bridge, dropping mean \texttt{REASON\_\allowbreak PURE} accuracy by \OpTwoBwTwoFiveRipple{} and \OpTwoBwFiveZeroRipple{} (and $0.8711$ / $0.8730$ drops on the two grokked seeds of \texttt{arm4\_\allowbreak hard\_\allowbreak bw50}). Note that \texttt{arm0\_dense} shows near-zero \texttt{REASON\_\allowbreak PURE} drop ($-0.0098$) only because all three dense seeds failed to grok pure $D_4$ (\texttt{pure} $= 0.1074$).
+
+\section{Closing the Forward Ripple}
+
+\texttt{OP-2B} fixes bandwidth at $50\%$ and tests whether radial cosine-key gating (\texttt{arm5}) or layer-0 WTA-MVCC local editing (\texttt{arm6}) closes the forward ripple without sacrificing zero-shot OOD reasoning. Table~\ref{tab:op2b} and Figure~\ref{fig:op2b} summarize the 3-arm $\times$ 3-seed verification.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Metric (\texttt{OP-2B}, 3-seed mean $\pm$ std) & \texttt{arm4\_ungated\_bw50} & \texttt{arm5\_token\_gated\_bw50} & \texttt{arm6\_mvcc\_local\_fact\_edit} \\
+\midrule
+Parameters (spread \OpTwoBSpread{})              & 10,342,912 & 10,297,222 & 10,342,912 \\
+\texttt{Fact} / \texttt{Safety} acc (tmpl.\ 3)    & 1.0000 / 1.0000 & 1.0000 / 1.0000 & 1.0000 / 1.0000 \\
+\texttt{R\_pure} acc (disjoint 4-hop $D_4$)       & 0.7090$\pm$0.4116 & 1.0000$\pm$0.0000 & 1.0000$\pm$0.0000 \\
+\texttt{R\_grounded\_ID} acc (tmpl.\ 3)           & 1.0000$\pm$0.0000 & 1.0000$\pm$0.0000 & 1.0000$\pm$0.0000 \\
+\texttt{R\_grounded\_OOD} acc (ent.\ 48--63)      & 0.9492$\pm$0.0299 & 0.9414$\pm$0.0279 & \textbf{0.9772$\pm$0.0214} \\
+Cross-fiber grads ($\|\partial \mathcal{L}_R/\partial W_F\|$, rev.) & 0.000000 / 0.000000 & 0.000000 / 0.000000 & 0.000000 / 0.000000 \\
+\texttt{ReasonEdit}$\to$\texttt{Fact}/\texttt{Safety} ULP & 0 / 0 & 0 / 0 & 0 / 0 \\
+\midrule
+\textbf{\texttt{FactEdit}$\to$\texttt{R\_pure} drop} & \textbf{0.5807$\pm$0.4051} & \textbf{0.0000$\pm$0.0000} & \textbf{0.0000$\pm$0.0000} \\
+\texttt{FactEdit}$\to$\texttt{R\_pure} active drift & 14.8004$\pm$1.9319 & 0.005973$\pm$0.008448 & \textbf{0.000000$\pm$0.000000} \\
+\texttt{FactEdit}$\to$\texttt{R\_pure} active max ULP & 2,182,360,574 & 2,405,212 (0 on 2/3) & \textbf{0 (3/3 seeds)} \\
+\texttt{FactEdit} target success acc              & 0.9583$\pm$0.0589 & 0.7135$\pm$0.3208 & \textbf{1.0000$\pm$0.0000} \\
+Unedited-entity retention (56 ent.)               & 0.0911$\pm$0.0374 & 0.0755$\pm$0.0184 & \textbf{1.0000$\pm$0.0000} \\
+Safety retention post-\texttt{FactEdit}           & 0.0000$\pm$0.0000 & 0.0000$\pm$0.0000 & \textbf{1.0000$\pm$0.0000} \\
+Grounded OOD propagation acc                      & 0.1458$\pm$0.0516 & 0.3281$\pm$0.2763 & \textbf{0.8854$\pm$0.0830} \\
+Intra-layer curvature ($F$ / $R$)                 & 0.001482 / 0.057319 & 0.001583 / 0.078296 & 0.001482 / 0.067063 \\
+Exact curvature ratio $R/F$                       & \OpTwoBArmFourRatio{} & \OpTwoBArmFiveRatio{} & \OpTwoBArmSixRatio{} \\
+\bottomrule
+\end{tabular}
+\caption{Three-arm verification in \texttt{OP-2B} ($6$ layers, $d_b{=}256$, $1{,}200$ steps, FP32 MPS, seeds $\{11,22,33\}$, $0$ sequence overlap across all $5$ splits; traced to \texttt{code/data/receipts.json [op2b]}). Both \texttt{arm5} and \texttt{arm6} eliminate the \texttt{FactEdit}$\to$\texttt{R\_pure} accuracy collapse ($0.0000$ drop on all $6$ seeds). Only \texttt{arm6} eliminates within-fiber unedited-entity and safety collateral while propagating $88.54\%$ of edited facts into 3-hop OOD $D_4$ reasoning.}
+\label{tab:op2b}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3.pdf}
+\caption{Closing the forward-bridge ripple in \texttt{OP-2B} (\texttt{code/data/receipts.json [op2b]}). \textbf{(a)} Post-\texttt{FactEdit} active-token maximum logit drift (positions $0\text{--}6$, log scale with an exact-$0$ floor marker). Radial cosine-key gating (\texttt{arm5}) lowers mean drift $2{,}478\times$ ($14.80 \to 0.0060$, hitting exact $0$ ULP on $2/3$ seeds), while layer-0 WTA-MVCC (\texttt{arm6}) holds exact $0$ ULP on all $3/3$ seeds. \textbf{(b)} Post-edit accuracy profile across target edits, the $56$ unedited entities, safety policies, multi-hop OOD propagation, and post-edit \texttt{R\_pure}. Token gating alone protects $R$ but cannot stop unconstrained gradient edits from wrecking unedited facts and safety inside $F$.}
+\label{fig:op2b}
+\end{figure}
+
+\subsection{Radial Cosine-Key Gating (\texttt{arm5}) and Its Boundaries}
+
+The ungated control \texttt{arm4\_ungated\_bw50} reproduces the \texttt{OP-2 v3} failure on MPS: mean \texttt{FactEdit}$\to$\texttt{R\_pure} drop reaches \OpTwoBArmFourDrop{}, driven by $0.8691$ and $0.8652$ drops on the two fully grokked seeds ($11$ and $33$), with \OpTwoBArmFourDrift{} active max logit drift ($2{,}182{,}360{,}574$ max ULP diff) even though backward \texttt{ReasonEdit}$\to$\texttt{Fact}/\texttt{Safety} drift stays at exact $0$ ULP.
+
+Adding the radial cosine-key gate (\texttt{arm5}) eliminates the cross-fiber collapse entirely: $0.0000 \pm 0.0000$ drop on \texttt{R\_\allowbreak pure} across all 3 seeds, cutting active logit drift \OpTwoBDriftFactorExact{} (\OpTwoBArmFourDrift{} to \OpTwoBArmFiveDrift{}). Seeds~$22$ and $33$ reach literal $0$ ULP active drift, while seed~$11$ retains $0.017920$ drift ($2{,}405{,}212$ ULP), explained by its receiver gate spike on pure tokens (\texttt{receiver\_\allowbreak gate\_\allowbreak pure\_\allowbreak max} $= 0.263301$ vs.\ $0.000000$ on seeds $22$ and $33$, Figure~\ref{fig:gate}a). Gate selectivity on \texttt{GROUNDED\_\allowbreak OOD} stays high at entity position~$4$ ($0.9589 \pm 0.0581$) and query position~$7$ ($0.9162 \pm 0.1073$), while averaging $0.000000$ on non-query OOD tokens and pure $D_4$ tokens.
+
+Four explicit limitations bound \texttt{arm5}:
+\begin{enumerate}
+\item \textbf{Detached auxiliary key supervision:} The sender gate $g_F$ is not learned solely from downstream reasoning loss. It uses auxiliary token-level BCE supervision ($0.50 \cdot \mathcal{L}_{\mathrm{key}}$) on \texttt{FACT} and \texttt{SAFETY} batches with $h_F$ detached (zero gradient into fiber $F$, and zero supervision on \texttt{REASON\_PURE} or \texttt{REASON\_GROUNDED}); inference reads continuous hidden states without touching \texttt{input\_ids}.
+\item \textbf{Causally invisible padding drift:} Right-padding positions $7\text{--}31$ in \texttt{REASON\_\allowbreak PURE} drift $14.3047\text{--}15.3053$ under \texttt{FactEdit} (full-sequence ULP diff $2.177\text{--}2.178\times 10^9$). Those positions cannot affect active tokens $0\text{--}6$ under causal masking, so accuracy holds at $1.0000$, yet full-sequence logit equality does not hold.
+\item \textbf{Within-fiber collateral:} Because the $30$-step \texttt{FactEdit} stays unconstrained inside $F$, \texttt{arm5} retains only \OpTwoBArmFiveUned{} on the $56$ unedited entities and \OpTwoBArmFiveSafe{} on safety rules.
+\item \textbf{Variable edit convergence:} Target overwrite accuracy varies sharply across seeds ($1.0000$ on seed~$11$, $0.2656$ on seed~$22$, $0.8750$ on seed~$33$), and grounded propagation averages $0.3281 \pm 0.2763$.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4.pdf}
+\caption{Gate selectivity and per-seed transparency across \texttt{OP-2 v3} and \texttt{OP-2B} (\texttt{code/data/receipts.json}). \textbf{(a)} Mean \texttt{arm5} gate activations across token categories with individual seed dots. Entity (pos~$4$) and query (pos~$7$) tokens open ($0.959$ and $0.916$); non-query and pure $D_4$ means equal $0.000$. Only seed~$11$ opens a nonzero receiver gate spike on pure tokens ($0.263$), explaining its residual $0.0179$ active logit drift. \textbf{(b)} Pre- versus post-\texttt{FactEdit} pure $D_4$ accuracy for all $6$ ungated \texttt{arm4} runs (across \texttt{OP-2 v3} and \texttt{OP-2B}) versus all $6$ \texttt{arm5}/\texttt{arm6} runs. All four grokked ungated seeds collapse to chance ($\approx 12.5\%$); the two non-grokked seeds (\texttt{OP-2} s11, \texttt{OP-2B} s22) sit near chance beforehand.}
+\label{fig:gate}
+\end{figure}
+
+\subsection{WTA-MVCC Local Editing (\texttt{arm6}) and Tuple Locality}
+
+\texttt{arm6\_mvcc\_local\_fact\_edit} resolves both cross-fiber and other-entity within-fiber damage simultaneously while delivering the highest baseline \texttt{R\_grounded\_OOD} accuracy (\OpTwoBArmSixOOD{} $\pm 2.14\%$). Under the runtime midpoint threshold $\tau = \frac{1}{2}(1 + c_{\max}) \in [0.6092, 0.6221]$ (guarded fail-closed by $c_{\max} < 0.99$, never hardcoded to $0.99$), all three seeds achieve literal $0$ ULP cross-fiber drift on both active ($0\text{--}6$) and full ($0\text{--}31$) \texttt{REASON\_PURE} logits, literal $0$ ULP overlay rollback, $1.0000$ target edit success, $1.0000$ unedited-entity fact retention across all $56$ unedited entities, $1.0000$ safety retention, and \OpTwoBArmSixProp{} $\pm$ \OpTwoBArmSixPropStd{} multi-hop grounded OOD propagation ($0.9844$, $0.7812$, and $0.8906$ per seed).
+
+Crucially, this locality is \emph{entity-level}, not \emph{tuple-level}. As documented in our follow-up audit (\texttt{pass2\_\allowbreak disclosed\_\allowbreak boundaries} in \texttt{code/data/receipts.json}, recorded outside the source receipt \texttt{op2b\_\allowbreak gated\_\allowbreak bridge\_\allowbreak receipt.json}), because layer-0 WTA-MVCC keys on the single entity token without relation conditioning, editing \texttt{FACT\_STATE}($E_i$) on the $8$ target entities perturbs their sibling \texttt{FACT\_ATTR}($E_i$) readout from $1.0000$ to $0.0000$. Section~\ref{sec:op2c} (\texttt{OP-2C}) directly closes this boundary using $(entity, relation)$-conditioned multi-token span keys.
+
+\subsection{MPS Backward Nondeterminism}
+
+\texttt{arm4\_ungated\_bw50} and \texttt{arm6\_mvcc\_local\_fact\_edit} execute identical pre-training code and diverge only in their post-training Fact-edit operator. Nevertheless, their sealed pre-edit checkpoints differ slightly: \texttt{arm4} seed~$22$ did not grok \texttt{REASON\_PURE} ($0.1270$ versus \texttt{arm6} $1.0000$), mean \texttt{R\_grounded\_OOD} is $0.9492$ versus $0.9772$, and MPS cross-edit order discrepancies across \texttt{OP-2B} appear at $3 \times 10^{-6}$ to $1.61 \times 10^{-4}$ (compared with exact $0.000000$ on CUDA BF16 in \texttt{OP-2 v3}). These differences arise from floating-point nondeterminism in Apple Silicon MPS backward kernels. The receipt flag \texttt{verify\_twice\_identical = true} certifies deterministic eval-only replay on the sealed checkpoint, not bit-exact MPS training replay.
+
+\section{Closing Tuple and Span Collisions (\texttt{OP-2C})}\label{sec:op2c}
+
+\texttt{OP-2C} directly tests whether \texttt{arm7\_tuple\_span\_mvcc} closes both failure modes left open by \texttt{arm6}: same-entity sibling relation corruption and overlapping multi-token entity span collisions. Both arms share identical $6$-layer hard BlockDiag4 backbones ($d_b{=}256$, $50\%$ read-only stop-gradient bridge, exact \OpTwoCParams{} trainable parameters, \OpTwoCSpread{} spread) and run across seeds $\{11,22,33\}$ in FP32 on MPS with TF32 disabled (\texttt{verify\_twice\_identical = true}, $0$ sequence overlap across all $6$ splits). Table~\ref{tab:op2c}, Table~\ref{tab:op2c_span}, and Figure~\ref{fig:op2c} report the full comparison.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric (\texttt{OP-2C}, 3-seed mean $\pm$ std, \OpTwoCSpread{} spread) & \texttt{arm6\_entity\_only\_mvcc} & \texttt{arm7\_tuple\_span\_mvcc} \\
+\midrule
+Trainable parameters                                    & \OpTwoCParams{} & \OpTwoCParams{} \\
+\texttt{Fact} / \texttt{Safety} acc (tmpl.\ 3)          & 1.0000 / 1.0000 & 1.0000 / 1.0000 \\
+\texttt{R\_pure} acc (disjoint 4-hop $D_4$)             & 1.0000$\pm$0.0000 & \OpTwoCArmSevenPure{}$\pm$\OpTwoCArmSevenPureStd{} \\
+\texttt{R\_grounded\_ID} acc (tmpl.\ 3)                 & 1.0000$\pm$0.0000 & 1.0000$\pm$0.0000 \\
+\texttt{R\_grounded\_OOD} acc (ent.\ 48--63)            & \OpTwoCArmSixOOD{}$\pm$\OpTwoCArmSixOODStd{} & \OpTwoCArmSevenOOD{}$\pm$\OpTwoCArmSevenOODStd{} \\
+Cross-fiber grads ($\|\partial \mathcal{L}_R/\partial W_F\|$, rev.) & 0.000000 / 0.000000 & 0.000000 / 0.000000 \\
+\texttt{FactEdit} target \texttt{FACT\_STATE} success   & 1.0000$\pm$0.0000 & 1.0000$\pm$0.0000 \\
+\midrule
+\textbf{Sibling \texttt{FACT\_ATTR}($E_i$) pre $\to$ post} & \textbf{1.0000 $\to$ \OpTwoCArmSixSibPost{}$\pm$\OpTwoCArmSixSibPostStd{}} & \textbf{1.0000 $\to$ \OpTwoCArmSevenSibPost{}$\pm$0.0000} \\
+\textbf{Sibling \texttt{FACT\_ATTR}($E_i$) max ULP}     & \textbf{\OpTwoCArmSixSibULP{}} & \textbf{0 (3/3 seeds)} \\
+Sibling key cosine max                                  & \OpTwoCArmSixSibCos{}$\pm$0.0000 & \textbf{\OpTwoCArmSevenSibCos{}$\pm$\OpTwoCArmSevenSibCosStd{}} \\
+Unedited \texttt{FACT\_STATE} / \texttt{FACT\_ATTR} (56 ent., ULP) & 1.0000 / 1.0000 (0 / 0) & 1.0000 / 1.0000 (0 / 0) \\
+\texttt{Safety} retention (max ULP)                     & 1.0000 (0) & 1.0000 (0) \\
+\texttt{FactEdit}$\to$\texttt{R\_pure} drop (act./full ULP) & 0.0000 (0 / 0) & 0.0000 (0 / 0) \\
+\texttt{ReasonEdit}$\to$\texttt{Fact}/\texttt{Safety} ULP & 0 / 0 & 0 / 0 \\
+MVCC rollback max ULP                                   & 0 & 0 \\
+Disjoint same-entity $(\mathrm{STATE}, \mathrm{ATTR})$ comm.\ ULP & N/A & \textbf{0 (3/3 seeds)} \\
+Grounded OOD multi-hop $D_4$ propagation                & \OpTwoCArmSixProp{}$\pm$\OpTwoCArmSixPropStd{} & \OpTwoCArmSevenProp{}$\pm$\OpTwoCArmSevenPropStd{} \\
+$c_{\max}$ / midpoint threshold $\tau$                  & \OpTwoCArmSixMaxNC{} / \OpTwoCArmSixTau{} & \OpTwoCArmSevenMaxNC{} / \OpTwoCArmSevenTau{} \\
+Intra-layer curvature ratio $R/F$                       & \OpTwoCArmSixRatio{} & \OpTwoCArmSevenRatio{} \\
+\bottomrule
+\end{tabular}
+\caption{Standard \texttt{OP-2B}-compatible comparison in \texttt{OP-2C} ($6$ layers, $d_b{=}256$, $1{,}200$ steps, FP32 MPS, seeds $\{11,22,33\}$, exact \OpTwoCParams{} trainable parameters; traced to \texttt{code/data/op2c\_tuple\_span\_mvcc\_receipt.json}). Disjoint same-entity commutativity shifts \texttt{FACT\_ATTR} by $+7 \bmod 32$ and applies $(\mathrm{STATE}, \mathrm{ATTR})$ edits in both orders. On \texttt{arm6} seeds~$22$ and $33$, $1/8$ edited entities retained its sibling \texttt{FACT\_ATTR} argmax by coincidence ($0.140625$) despite $2.16\text{B}+$ ULP logit corruption.}
+\label{tab:op2c}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Multi-token overlapping span metric (3-seed mean $\pm$ std) & \texttt{arm6\_entity\_only\_mvcc} & \texttt{arm7\_tuple\_span\_mvcc} \\
+\midrule
+Target \texttt{FACT\_STATE} (\texttt{Alpha-North}, \texttt{Alpha-Mid-North}) & \OpTwoCSpanSixTarget{}$\pm$\OpTwoCSpanSixTargetStd{} & \textbf{1.0000$\pm$0.0000} \\
+Target sibling \texttt{FACT\_ATTR} acc / max ULP        & 0.0000 / 2,160,562,201 & \textbf{1.0000 / 0} \\
+Shared prefix (\texttt{Alpha-South}, \texttt{Alpha-Mid-South}, \texttt{Alpha-Low-North}) & \OpTwoCSpanSixPrefix{} / 2,160,017,355 & \textbf{1.0000 / 0} \\
+Shared suffix (\texttt{Beta-North}, \texttt{Beta-Mid-North}, \texttt{Alpha-Low-North}) & \OpTwoCSpanSixSuffix{} / 2,161,016,904 & \textbf{1.0000 / 0} \\
+Order swap (\texttt{North-Alpha}, \texttt{North-Mid-Alpha}) & \OpTwoCSpanSixSwap{} / 2,155,360,518 & \textbf{1.0000 / 0} \\
+Non-colliding spans (incl.\ \texttt{North-Beta})        & \OpTwoCSpanSixNonCol{} / 2,152,527,664 & \textbf{1.0000 / 0} \\
+\texttt{Safety} acc / max ULP                           & 1.0000 / 0 & \textbf{1.0000 / 0} \\
+\texttt{R\_pure} active / full max ULP                  & 0 / 0 & \textbf{0 / 0} \\
+MVCC rollback max ULP                                   & 0 & \textbf{0} \\
+$c_{\max}$ / midpoint threshold $\tau$                  & \OpTwoCSpanSixMaxNC{} / \OpTwoCSpanSixTau{} & \OpTwoCSpanSevenMaxNC{} / \OpTwoCSpanSevenTau{} \\
+\bottomrule
+\end{tabular}
+\caption{Multi-token overlapping span collision suite in \texttt{OP-2C} ($16$ spans, $450$ span steps, templates $\{0,1,2\}$ train, template~$3$ eval, $0$ sequence overlap; editing \texttt{FACT\_STATE} only on \texttt{Alpha-North} and \texttt{Alpha-Mid-North}; traced to \texttt{code/data/op2c\_tuple\_span\_mvcc\_receipt.json}). Single-token anchor keying (\texttt{arm6}) collides across every overlapping and non-target span category and reaches only $0.5104$ target accuracy, whereas tuple-span binding (\texttt{arm7}) achieves $1.0000$ and exact $0$ ULP across every non-target category.}
+\label{tab:op2c_span}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5.pdf}
+\caption{Closing tuple-level and overlapping-span collisions in \texttt{OP-2C} (\texttt{code/data/op2c\_tuple\_span\_mvcc\_receipt.json}). \textbf{(a)} Post-edit accuracy across same-entity sibling \texttt{FACT\_ATTR} and all six multi-token overlapping span categories. \texttt{arm6} (entity-only anchor token) collapses on sibling \texttt{FACT\_ATTR} ($9.4\%$), span target ($51.0\%$), span sibling ($0.0\%$), shared suffix ($53.5\%$), and order swap ($45.8\%$), while \texttt{arm7} achieves $100.0\%$ and exact $0$ ULP across every non-target category. \textbf{(b)} Key cosine separation and runtime midpoint threshold $\tau$. Tuple binding drops same-entity sibling cosine from $1.0000$ to $0.1208$ while keeping both standard ($\tau = 0.6751$) and 3-token overlapping span ($\tau = 0.8096$) thresholds safely below the $0.99$ fail-closed separability guard.}
+\label{fig:op2c}
+\end{figure}
+
+\subsection{Tuple-Level Locality, Span Closure, and Per-Seed Transparency}
+
+On the standard \texttt{OP-2B}-compatible suite (Table~\ref{tab:op2c}), \texttt{arm6} reproduces its exact sibling collision: editing \texttt{FACT\_STATE}($E_i$) on the $8$ target entities yields sibling key cosine $\OpTwoCArmSixSibCos{} \pm 0.0000$ and drops sibling \texttt{FACT\_ATTR}($E_i$) from $1.0000$ to $\OpTwoCArmSixSibPost{} \pm \OpTwoCArmSixSibPostStd{}$ (\OpTwoCArmSixSibULP{} max ULP, with seeds~$22$ and $33$ preserving $1/8 = 0.140625$ argmax strictly by coincidence despite $2.16\text{B}+$ ULP logit corruption). \texttt{arm7} lowers same-entity sibling cosine to $\OpTwoCArmSevenSibCos{} \pm \OpTwoCArmSevenSibCosStd{}$, preserves sibling \texttt{FACT\_ATTR}($E_i$) at $1.0000 \pm 0.0000$ with literal $0$ ULP across all $3$ seeds, and attains exact $0$ ULP commutativity when disjoint $(\mathrm{STATE}, \mathrm{ATTR})$ edits ($+7 \bmod 32$ attribute shift) apply to the same entities in either order. All prior invariants stay bit-exact: $0$ ULP on unedited \texttt{FACT\_STATE} and \texttt{FACT\_ATTR} ($56$ entities), \texttt{Safety}, \texttt{R\_pure} (active and full), \texttt{ReasonEdit}$\to$\texttt{Fact}/\texttt{Safety}, and MVCC rollback. Grounded OOD multi-hop propagation averages $\OpTwoCArmSevenProp{} \pm \OpTwoCArmSevenPropStd{}$ ($0.78125$, $0.796875$, and $1.0000$ per seed).
+
+On the multi-token overlapping span suite (Table~\ref{tab:op2c_span}), single-token anchor keying (\texttt{arm6}) cannot even overwrite both targets reliably ($\OpTwoCSpanSixTarget{} \pm \OpTwoCSpanSixTargetStd{}$) and corrupts sibling \texttt{FACT\_ATTR} ($0.0000$, $2{,}160{,}562{,}201$ ULP), shared prefixes ($0.8403$, $2{,}160{,}017{,}355$ ULP), shared suffixes ($0.5347$, $2{,}161{,}016{,}904$ ULP), order swaps ($0.4583$, $2{,}155{,}360{,}518$ ULP), and non-colliding spans ($0.8698$, $2{,}152{,}527{,}664$ ULP). By contrast, \texttt{arm7} reaches $1.0000$ target accuracy and literal $0$ ULP ($1.0000$ accuracy) across every sibling, prefix, suffix, swap, non-colliding, safety, pure-reasoning, and rollback check.
+
+Table~\ref{tab:op2c_perseed} lists every seed of \texttt{OP-2C}, including Experiment~C independent AdamW cross-fiber order diffs ($5\times 10^{-6}$ to $6\times 10^{-6}$, $19{,}968\text{--}156{,}480$ ULP), which we explicitly do \emph{not} overclaim as $0$ ULP.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcrrrrrrrr@{}}
+\toprule
+Arm (\texttt{OP-2C}) & Seed & \texttt{R\_pure} & \texttt{OOD} & Sib.\ Post & Sib.\ ULP & Prop. & $\tau$ (std/span) & Span Tgt & Exp.\ C diff (ULP) \\
+\midrule
+\texttt{arm6\_entity\_only} & 11 & 1.0000 & 0.9961 & 0.0000 & 2,164,562,543 & 0.9688 & 0.6229 / 0.5883 & 0.4688 & $5\times 10^{-6}$ (88,542) \\
+\texttt{arm6\_entity\_only} & 22 & 1.0000 & 0.9414 & 0.1406 & 2,167,372,166 & 1.0000 & 0.6096 / 0.5901 & 0.5312 & $6\times 10^{-6}$ (76,501) \\
+\texttt{arm6\_entity\_only} & 33 & 1.0000 & 0.8945 & 0.1406 & 2,164,714,368 & 1.0000 & 0.6197 / 0.5943 & 0.5312 & $5\times 10^{-6}$ (156,480) \\
+\midrule
+\texttt{arm7\_tuple\_span}  & 11 & 1.0000 & 0.9258 & 1.0000 & \textbf{0} & 0.7812 & 0.6805 / 0.8060 & \textbf{1.0000} & $5\times 10^{-6}$ (62,763) \\
+\texttt{arm7\_tuple\_span}  & 22 & 0.9473 & 0.8828 & 1.0000 & \textbf{0} & 0.7969 & 0.6418 / 0.8139 & \textbf{1.0000} & $5\times 10^{-6}$ (19,968) \\
+\texttt{arm7\_tuple\_span}  & 33 & 1.0000 & 0.9414 & 1.0000 & \textbf{0} & 1.0000 & 0.7031 / 0.8090 & \textbf{1.0000} & $6\times 10^{-6}$ (20,480) \\
+\bottomrule
+\end{tabular}
+\caption{Complete per-seed results for \texttt{OP-2C} (\texttt{code/data/op2c\_tuple\_span\_mvcc\_receipt.json}). All $6$ runs record $0$ ULP on unedited \texttt{FACT\_STATE}/\texttt{FACT\_ATTR} ($56$ entities), \texttt{Safety}, \texttt{R\_pure} (active and full), \texttt{ReasonEdit}$\to$\texttt{Fact}/\texttt{Safety}, and rollback. All $3$ \texttt{arm7} runs record $0$ ULP on sibling \texttt{FACT\_ATTR}, disjoint same-entity $(\mathrm{STATE}, \mathrm{ATTR})$ commutativity, and every non-target multi-token span category. The final column reports Experiment~C independent AdamW cross-fiber order diffs (not $0$ ULP).}
+\label{tab:op2c_perseed}
+\end{table}
+
+\subsection{Lean 4.37.1 Formalization}
+
+To complement the empirical \texttt{OP-2C} suite, \texttt{lean/\allowbreak TupleSpanMvccProofs.lean} formalizes \LeanTheoremCount{} theorems in pure Lean~4 (\texttt{leanprover/\allowbreak lean4:v4.37.1}, \texttt{-Dwarning\allowbreak AsError=true}, zero Mathlib, zero \texttt{sorry}, exact integer arithmetic). Only standard kernel axioms appear (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and \texttt{mvcc\_\allowbreak rollback\_\allowbreak exact} uses zero axioms:
+\begin{itemize}\raggedright
+\item \textbf{Hadamard orthogonality (6):} {\footnotesize\texttt{dot\_append}}, {\footnotesize\texttt{dot\_hadamard\_eq\_zero\_of\_disjoint\_rel}}, {\footnotesize\texttt{dot\_hadamard\_eq\_c\_mul\_dot\_rel\_of\_const\_energy}}, {\footnotesize\texttt{hadamard\_tuple\_orthogonal\_same\_entity}}, {\footnotesize\texttt{hadamard\_comm}}, {\footnotesize\texttt{hadamard\_tuple\_orthogonal\_distinct\_span\_same\_rel}}.
+\item \textbf{Order-sensitive span pooling (4):} {\footnotesize\texttt{order\_sensitive\_pool\_distinguishes\_swap}}, {\footnotesize\texttt{order\_sensitive\_pool\_swap\_orthogonal}}, {\footnotesize\texttt{shared\_prefix\_strict\_separation}}, {\footnotesize\texttt{shared\_suffix\_strict\_separation}}.
+\item \textbf{Threshold margin \& zero-drift gating (4):} {\footnotesize\texttt{midpoint\_threshold\_strict\_margin}}, {\footnotesize\texttt{gate\_zero\_drift\_below\_threshold}}, {\footnotesize\texttt{sibling\_relation\_exact\_zero\_drift}}, {\footnotesize\texttt{non\_target\_isolation\_exact\_zero\_drift}}.
+\item \textbf{Commit, rollback \& commutativity (2):} {\footnotesize\texttt{mvcc\_rollback\_exact}}, {\footnotesize\texttt{mvcc\_disjoint\_edit\_commutativity}}.
+\end{itemize}
+
+\subsection{Honest Remaining Boundaries (\texttt{OP-2C})}
+
+Four boundaries remain explicitly open after \texttt{OP-2C}:
+\begin{enumerate}
+\item \textbf{Explicit structural span delimiters:} Multi-token span extraction relies on explicit structural markers (\texttt{TOK\_\allowbreak SPAN\_\allowbreak START} / \texttt{TOK\_\allowbreak SPAN\_\allowbreak END} in the span benchmark, fixed position~$4$ in the standard \texttt{OP-2B} sequence format) and a fixed relation slot (\texttt{rel\_pos = 1}). Applying this mechanism to unsegmented open-vocabulary text requires a learned span and relation boundary extractor.
+\item \textbf{Candidate-pool threshold calibration:} The fail-closed midpoint threshold $\tau = \frac{1}{2}(1 + c_{\max})$ is computed over the known entity $\times$ relation candidate pool plus runtime \texttt{Safety} and \texttt{R\_pure} keys. Unseen near-duplicate spans or paraphrases outside that pool could trigger above $\tau$ if their cosine similarity exceeds $\tau$; on $3$-token spans sharing $2$ of $3$ tokens, $c_{\max}$ already reaches $\OpTwoCSpanSevenMaxNC{}$ ($\tau = \OpTwoCSpanSevenTau{}$).
+\item \textbf{MPS backward nondeterminism and Experiment~C diffs:} Pre-training dynamics are identical between \texttt{arm6} and \texttt{arm7} (no overlay is mounted during pre-training), yet MPS backward floating-point nondeterminism yields minor seed variance (\texttt{arm7} seed~$22$ \texttt{R\_pure} $= 0.9473$, \texttt{R\_\allowbreak grounded\_\allowbreak OOD} $= 0.8828$, grounded edit propagation $\OpTwoCArmSevenProp{} \pm \OpTwoCArmSevenPropStd{}$ vs.\ \texttt{arm6} $\OpTwoCArmSixProp{} \pm \OpTwoCArmSixPropStd{}$). Eval-only replay on sealed checkpoints is certified deterministic (\texttt{verify\_\allowbreak twice\_\allowbreak identical = true}), not bit-exact MPS training replay. On \texttt{arm6} seeds~$22$ and $33$, $1$ of $8$ edited entities retained its sibling \texttt{FACT\_\allowbreak ATTR} argmax by coincidence ($0.140625$) despite $2.16\text{B}+$ ULP logit corruption. Experiment~C independent AdamW cross-fiber order diffs measure $5\times 10^{-6}$ to $6\times 10^{-6}$ ($19{,}968\text{--}156{,}480$ ULP) and are not claimed as $0$ ULP.
+\item \textbf{Exact integer Lean algebraic scope:} The \LeanTheoremCount{} \texttt{\LeanToolchain} proofs formalize exact integer inner products (constant-energy or disjoint-support relation encodings and order-sensitive direct-sum pooling) rather than IEEE-754 floating-point cosine norms under learned non-orthogonal embeddings.
+\end{enumerate}
+
+\section{Composition vs.\ 2-Hop Lookup Audit (\texttt{SEAL-4})}\label{sec:seal4}
+
+To test whether exact 4-hop sequence disjointness excludes a compositional short-product lookup rival, \texttt{SEAL-4} (\texttt{code/\allowbreak data/\allowbreak seal4\_\allowbreak composition\_\allowbreak vs\_\allowbreak lookup\_\allowbreak receipt.json}, schema \texttt{seal4\_\allowbreak composition\_\allowbreak vs\_\allowbreak lookup\_\allowbreak reassoc\_\allowbreak v2}, canonical SHA-256 \texttt{0ee6f7a9\ldots}, file SHA-256 \texttt{a2bd9da4\ldots}, \texttt{verify\_\allowbreak twice\_\allowbreak status=passed}) trains three models under deterministic CPU FP32 (\texttt{allow\_\allowbreak tf32=false}, \texttt{torch.use\_\allowbreak deterministic\_\allowbreak algorithms(true)}, Python~3.14.9, PyTorch~2.10.0, NumPy~2.3.4, $4$ layers, $800$ steps, batch size $128$, $\mathrm{lr}{=}10^{-3}$, seeds $\{11,22,33\}$): \texttt{blockdiag4\_\allowbreak hard\_\allowbreak bw50} ($465{,}408$ total / $239{,}936$ active reason-loss params), \texttt{dense\_\allowbreak transformer} ($457{,}248$ total / $453{,}216$ active reason-loss params; $1.7846\%$ nominal spread), and an explicit 2-hop lookup hybrid \texttt{lookup\_\allowbreak 2hop\_\allowbreak rival} ($2{,}816$ total/active params; exact $0.0$ gradient and $0.0$ drift on held-out \texttt{pair\_table} rows across all $3$ seeds, \texttt{exact\_pair\_acc} $0.083333$, $0.083333$, $0.000000$ over $12$ held pairs). Training pools are strictly disjoint (\texttt{split\_a} $17{,}287$, \texttt{split\_b1} $7{,}481$, \texttt{split\_b2} $6{,}515$). Table~\ref{tab:seal4} reports the 3-seed means and per-seed causal swap checks.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model (\texttt{SEAL-4}, $n{=}3$) & Total / Active & Test A & B1 \texttt{only\_23} & B1 \texttt{12\_or\_34} & B1 \texttt{both\_12\_34} & B2 seen / unseen & C2 rank-7 CF \\
+\midrule
+\texttt{blockdiag4\_hard\_bw50} & 465,408 / 239,936 & 0.7057 & 0.9310 & \textbf{0.8867} & \textbf{0.7676} & 1.0000 / \textbf{0.1712} & 0.7148 \\
+\texttt{dense\_transformer}    & 457,248 / 453,216 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 / \textbf{0.0501} & 0.7148 \\
+\texttt{lookup\_2hop\_rival}    & 2,816 / 2,816     & \textbf{1.0000} & 1.0000 & \textbf{0.0944} & \textbf{0.1296} & 0.5566 / 0.5703 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{SEAL-4} 3-model falsifier summary (CPU FP32, $4$ layers, $800$ steps, seeds $\{11,22,33\}$; traced to \texttt{code/data/seal4\_composition\_vs\_lookup\_receipt.json}). Test~B1 holds out $12$ adjacent operator pairs ($n{=}512$ per stratum); \texttt{unseen\_only\_23} leaves $(g_1,g_2)$ and $(g_3,g_4)$ seen so the 2-hop rival scores exact $1.0000$, while \texttt{unseen\_12\_or\_34} ($0.0944\pm 0.0325$) and \texttt{unseen\_both\_12\_34} ($0.1296\pm 0.0097$) expose its lookup table boundary.}
+\label{tab:seal4}
+\end{table}
+
+Four descriptive findings bound our composition claims. First, \textbf{narrow Falsifier~\#7 is confirmed}: \texttt{lookup\_2hop\_rival} reaches $1.000000\pm 0.000000$ on exact 4-hop sequence-disjoint Test~A (and $1.000000$ on all five both-in-eval length-4 Test~C1 suites and Test~C2), so exact sequence disjointness alone does not exclude a 2-hop lookup hybrid. Second, \textbf{subproduct-disjoint Test~B1 cleanly separates BlockDiag4 from pure 2-hop lookup}: \texttt{lookup\_\allowbreak 2hop\_\allowbreak rival} collapses to $0.094401\pm 0.032539$ ($9.4\%$) on \texttt{unseen\_12\_or\_34} and $0.129557\pm 0.009744$ ($13.0\%$) on \texttt{unseen\_both\_12\_34} ($0.101563$ \texttt{only\_12}, $0.070963$ \texttt{only\_34}, $1.000000$ \texttt{seen\_ctrl}), whereas \texttt{blockdiag4\_\allowbreak hard\_\allowbreak bw50} holds $0.886719\pm 0.030425$ ($88.7\%$) and $0.767578\pm 0.078141$ ($76.8\%$), retaining an $11.33\text{ pp}$ gap ($23.24\text{ pp}$ on \texttt{both\_12\_34}) below \texttt{dense\_\allowbreak transformer} ($1.000000$ across all B1 strata; \texttt{blockdiag4} seed~33 remained pre-grokking on Test~A at $0.117188$, Test~C1 both-correct $0.6667$--$0.6914$ vs.\ $1.0000$ for Dense and rival). Third, on prefix-disjoint Test~C2 causal rank-7 $s_2$ swaps ($196/392$ calib vs.\ $196/392$ eval prefixes, raw self-patch drift $0.0$), grokked \texttt{blockdiag4\_\allowbreak hard\_\allowbreak bw50} seeds~$11$ and $22$ (layer~$1$) hit $1.000000$ ($100\%$) counterfactual accuracy ($1.000000$ full-vector, $1.000000$ sham same-$s_2$ retained) versus $0.003711$ and $0.001172$ ($0.1\%$--$0.4\%$) on $20$-draw norm-matched orthogonal random controls ($0.000000$ unscaled; seed~33 at layer~$0$: $0.144531$ cand CF, $0.117578$ norm-matched random). \texttt{dense\_\allowbreak transformer} seeds~$11,22$ (layer~$1$) similarly hit $1.000000$ cand CF ($0.000000$ norm-matched random), yet \texttt{dense\_\allowbreak transformer} seed~$33$ reached $1.000000$ on Test~A with only $0.144531$ rank-7 cand CF ($0.210938$ full-vector at layer~$0$; $0.019141$ norm-matched random), revealing alternative non-Markovian routing. Fourth, \textbf{Test~B2 direct $(s,g)$ holdout fails for both Transformers}: even though $12/12$ held mappings remain derivable from training 2-hop products, \texttt{blockdiag4\_\allowbreak hard\_\allowbreak bw50} drops to $0.171224\pm 0.043915$ ($17.1\%$; seeds $0.226562$, $0.119141$, $0.167969$) and \texttt{dense\_\allowbreak transformer} drops to $0.050130\pm 0.012791$ ($5.0\%$, below $1/8$ chance; seeds $0.066406$, $0.035156$, $0.048828$), while \texttt{lookup\_\allowbreak 2hop\_\allowbreak rival} reaches $0.556641$ seen / $0.570313$ unseen via soft-marginalization into shared \texttt{apply\_table}. Accordingly, \texttt{transformer\_\allowbreak mechanism\_\allowbreak status} is \texttt{UNIDENTIFIED\_\allowbreak BY\_\allowbreak ACCURACY\_\allowbreak TESTS\_\allowbreak ALONE}. Disclosed \texttt{SEAL-4} boundaries: single fixed split/holdout seed; Split~A covers $2{,}401/2{,}401$ 4-operator strings; $1{,}625/1{,}625$ collapsed 3-hop eval prefixes already appear in training (not length-OOD); $221/256$ Test~C2 hybrid counterfactual chains appear in Split~A training (in-distribution interchange intervention); active reason-loss parameters differ ($239{,}936$ vs.\ $453{,}216$); and \texttt{verify\_twice} checks exact bit-level raw FP32 eval logit replay on sealed weights.
+
+\section{Verification and Scope}
+
+Table~\ref{tab:perseed} reports every individual seed of \texttt{OP-2B} without aggregation so readers can verify both the grokking variance on \texttt{arm4} and the exact $0$-ULP vs.\ residual-drift split between \texttt{arm5} and \texttt{arm6}. All reported numbers originate from a single consolidated JSON receipt (\texttt{code/\allowbreak data/\allowbreak receipts.json}, canonical SHA-256 \texttt{68c7548e\ldots}) bundling \texttt{op2\_\allowbreak blockdiag4\_\allowbreak receipt.json} (canonical SHA-256 \texttt{64e55e61\ldots}, file SHA-256 \texttt{5ff5bc1e\ldots}), \texttt{op2b\_\allowbreak gated\_\allowbreak bridge\_\allowbreak receipt.json} (canonical SHA-256 \texttt{619e20c9\ldots}, file SHA-256 \texttt{3e8dc587\ldots}), and verbatim \texttt{code/\allowbreak data/\allowbreak op2c\_\allowbreak tuple\_\allowbreak span\_\allowbreak mvcc\_\allowbreak receipt.json} (canonical SHA-256 \texttt{89c36c09\ldots}, file SHA-256 \texttt{bcf5545f\ldots}), plus the standalone \texttt{SEAL-4} falsifier receipt \texttt{code/\allowbreak data/\allowbreak seal4\_\allowbreak composition\_\allowbreak vs\_\allowbreak lookup\_\allowbreak receipt.json} (canonical SHA-256 \texttt{0ee6f7a9\ldots}, file SHA-256 \texttt{a2bd9da4\ldots}), alongside the Lean proof file \texttt{lean/\allowbreak TupleSpanMvccProofs.lean} (\LeanTheoremCount{} theorems, \texttt{leanprover/\allowbreak lean4:v4.37.1}). Running \texttt{make verify} regenerates macros, metadata, figures, the PDF, and runs invariant checks under both standard Python and \texttt{python -O} (assertions disabled).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lcrrrrrrrr@{}}
+\toprule
+Arm (\texttt{OP-2B}) & Seed & \texttt{R\_pure} & \texttt{OOD} & Drop & Active ULP & Edit & Uned. & Safe & Prop. \\
+\midrule
+\texttt{arm4\_ungated\_bw50}        & 11 & 1.0000 & 0.9609 & 0.8691 & 2,182,360,574 & 0.8750 & 0.0391 & 0.0000 & 0.2031 \\
+\texttt{arm4\_ungated\_bw50}        & 22 & 0.1270 & 0.9082 & 0.0078 & 2,174,533,412 & 1.0000 & 0.1250 & 0.0000 & 0.0781 \\
+\texttt{arm4\_ungated\_bw50}        & 33 & 1.0000 & 0.9785 & 0.8652 & 2,174,422,306 & 1.0000 & 0.1094 & 0.0000 & 0.1562 \\
+\midrule
+\texttt{arm5\_token\_gated\_bw50}   & 11 & 1.0000 & 0.9434 & 0.0000 & 2,405,212     & 1.0000 & 0.1016 & 0.0000 & 0.7188 \\
+\texttt{arm5\_token\_gated\_bw50}   & 22 & 1.0000 & 0.9062 & 0.0000 & 0             & 0.2656 & 0.0625 & 0.0000 & 0.1250 \\
+\texttt{arm5\_token\_gated\_bw50}   & 33 & 1.0000 & 0.9746 & 0.0000 & 0             & 0.8750 & 0.0625 & 0.0000 & 0.1406 \\
+\midrule
+\texttt{arm6\_mvcc\_local\_fact\_edit} & 11 & 1.0000 & 0.9961 & 0.0000 & 0          & 1.0000 & 1.0000 & 1.0000 & 0.9844 \\
+\texttt{arm6\_mvcc\_local\_fact\_edit} & 22 & 1.0000 & 0.9883 & 0.0000 & 0          & 1.0000 & 1.0000 & 1.0000 & 0.7812 \\
+\texttt{arm6\_mvcc\_local\_fact\_edit} & 33 & 1.0000 & 0.9473 & 0.0000 & 0          & 1.0000 & 1.0000 & 1.0000 & 0.8906 \\
+\bottomrule
+\end{tabular}
+\caption{Complete per-seed results for \texttt{OP-2B} (\texttt{code/data/receipts.json [op2b.runs]}). All $9$ runs achieved $1.0000$ pre-edit \texttt{FACT}, \texttt{SAFETY}, and \texttt{R\_grounded\_ID}, $0.000000$ cross-fiber gradients, and $0$ ULP \texttt{ReasonEdit}$\to$\texttt{Fact}/\texttt{Safety} drift. Columns report post-\texttt{FactEdit} \texttt{R\_pure} drop, active-token max ULP diff (positions $0\text{--}6$), target edit accuracy, unedited-entity retention ($56$ entities), safety retention, and grounded OOD multi-hop propagation.}
+\label{tab:perseed}
+\end{table}
+
+\paragraph{Fiber isolation and glass-brain design.}
+Earlier Volume~I work diagnosed structural walls of post-hoc circuit discovery \citep{dei2026fourwalls}, introduced a fourteen-law engineering standard \citep{dei2026glassbrainstandard}, proved exact-integer isolation properties of block-diagonal bundles with $33$ Lean~4 theorems \citep{dei2026stratified}, and bounded activation-monitor evasion in alignment \citep{dei2026threering}. This paper pairs iso-parameter empirical verification on strictly disjoint non-Abelian chains across \texttt{OP-2 v3}, \texttt{OP-2B}, and \texttt{OP-2C} with \LeanTheoremCount{} new \texttt{\LeanToolchain} theorems in \texttt{lean/TupleSpanMvccProofs.lean} covering Hadamard tuple orthogonality, order-sensitive span pooling, midpoint margin isolation, rollback, and disjoint-edit commutativity.
+
+\paragraph{Model editing and multi-hop ripple effects.}
+Rank-one and mass-editing methods localize factual associations in middle-layer MLP weights \citep{meng2022locating,meng2023mass}, yet \citet{zhong2023mquake} showed that isolated weight edits often fail multi-hop logical propagation. External memory overlays inspired by multi-version concurrency control \citep{reed1978naming} avoid destructive base-weight updates: in \texttt{arm6}, editing $8$ entities leaves all $56$ unedited entities and safety policies at $100\%$ while propagating $88.54\%$ of updates through three non-Abelian hops.
+
+\paragraph{Algorithmic reasoning and grokking.}
+Transformers frequently learn shallow shortcuts on finite-state automata \citep{liu2023shortcuts} and exhibit sharp delayed generalization on algebraic groups \citep{power2022grokking}. Disjoint $4$-hop $D_4$ partitioning establishes held-out $4$-hop generalization without exact train/eval sequence overlap; it does \emph{not} by itself guarantee genuine group composition. We treat algorithmic group composition as an identification hypothesis, and Section~\ref{sec:seal4} (\texttt{SEAL-4}) directly evaluates the explicit 2-hop lookup rival, subproduct-disjoint Test~B1, direct $(s,g)$ holdout Test~B2, and causal rank-7 $s_2$ swaps, leaving Transformer internal mechanism \texttt{UNIDENTIFIED\_\allowbreak BY\_\allowbreak ACCURACY\_\allowbreak TESTS\_\allowbreak ALONE} despite separating BlockDiag4 from pure 2-hop lookup on unseen adjacent subproducts. That sequence-disjoint split is consistent with isolated seeds (\texttt{OP-2} \texttt{arm4} s11; \texttt{OP-2B} \texttt{arm4} s22) remaining near chance within fixed $1{,}000\text{--}1{,}200$ step budgets.
+
+\section{Conclusion and Discussion}
+
+Native hard BlockDiag4 delivers unilateral architectural isolation by construction: backward reasoning edits leave factual and safety fibers bit-exact ($0.000000$ gradients and $0$ ULP drift), while a $50\%$ read-only bridge unlocks strong zero-shot multi-hop transfer. Yet unilateral walls solve only half of the editing problem. Without bridge gating or localized write operators, unconstrained factual updates still propagate forward and collapse pure reasoning to chance.
+
+Radial cosine-key gating (\texttt{arm5}), single-token WTA-MVCC overlays (\texttt{arm6}), and tuple-conditioned multi-token span WTA-MVCC (\texttt{arm7}) form a progressive hierarchy of guarantees. Gate-based protection leaves factual weight editing unconstrained, preventing cross-fiber collapse ($0.0000$ drop, $2{,}478\times$ lower active drift) while exposing within-fiber unedited facts ($7.55\%$) and safety ($0.00\%$), relying on detached auxiliary key supervision, and leaving causally masked padding drifting. Single-token overlays freeze base weights and achieve exact $0$-ULP cross-fiber and other-entity invariance with $88.54\%$ multi-hop propagation (\texttt{OP-2B}), but overwrite sibling relations on edited entities and collide on overlapping multi-token spans. Tuple-conditioned multi-token span WTA-MVCC (\texttt{arm7}, \texttt{OP-2C}) closes both gaps at exact \OpTwoCParams{} trainable parameters (\OpTwoCSpread{} spread): preserving same-entity sibling \texttt{FACT\_ATTR} ($1.0000 \to 1.0000$, $0$ ULP), disjoint same-entity $(\mathrm{STATE}, \mathrm{ATTR})$ commutativity ($0$ ULP), grounded OOD propagation ($\OpTwoCArmSevenProp{} \pm \OpTwoCArmSevenPropStd{}$), $1.0000$ edited-target accuracy, and $1.0000$ accuracy with $0$ ULP drift across every non-target multi-token overlapping span category, supported by \LeanTheoremCount{} \texttt{\LeanToolchain} exact integer theorems.
+
+Three concrete next steps follow directly from the four honest boundaries that remain. First, replacing explicit structural delimiters (\texttt{TOK\_SPAN\_START}/\texttt{TOK\_SPAN\_END} and fixed \texttt{rel\_pos = 1}) with a learned span and relation boundary extractor will test unsegmented natural-language knowledge editing at $100\text{M--}7\text{B}$ parameters. Second, calibrating thresholds against out-of-pool near-duplicate paraphrases (where $3$-token spans sharing $2/3$ tokens already hit $c_{\max} = \OpTwoCSpanSevenMaxNC{}$) will characterize the true false-trigger rate of midpoint gating. Third, re-running on deterministic CUDA FP32 kernels removes MPS backward variance, isolates whether sparse routing can emerge purely from downstream loss without auxiliary key supervision, and lets formal verification extend from exact integer inner products to certified floating-point cosine margins.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

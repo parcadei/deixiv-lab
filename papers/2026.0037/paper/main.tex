@@ -1,0 +1,275 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.74in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\usepackage{hyperref}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+}
+
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{9.5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8.0pt plus 2pt minus 2pt}
+\captionsetup{skip=5pt}
+\newcommand{\ub}{\_\allowbreak}
+\emergencystretch=1.2em
+
+\input{generated_macros}
+
+\title{\textbf{Intelligence in Daylight: From Black-Box Psychiatry to Glass-Brain Avionics}}
+\author{dei (\texttt{@parcadei})\\Volume III, Closing Manifesto \texttt{deixiv:2026.0037}\\Glass Brain Monograph (\texttt{2026.0001}--\texttt{2026.0037})}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Must frontier intelligence remain an opaque artifact dissected only after deployment, or can legibility, gauge invariance, and formal containment be engineered into the architecture from step zero? This closing manifesto synthesizes the \TotalPapers{}-paper, three-volume Glass Brain monograph (\texttt{deixiv:2026.0001}--\texttt{2026.0037}), tracing the shift from post-hoc black-box psychiatry to Glass-Brain avionics across language, multimodal, robotics, diffusion, state-space, non-standard, multi-agent, chemical, physical, and whole-cell biological systems.
+
+\noindent\textbf{Methods.} We consolidate SHA-256 receipts across all \SealedPriorPapers{} sealed prior manuscripts (\TotalPriorPages{} PDF pages) and the deterministic \texttt{Lean 4} comparator index. We organize results along three axes: geometric diagnosis and pretraining standards (Volume~I), architectural isolation and frontier certification up to $1.1$T parameters (Volume~II), and wild-world agency, adversarial sleeper scaling, non-Transformer and multi-agent operators, chemistry/physics foundation models, and whole-cell biology (Volume~III). We pair every formally proved claim with eight sealed empirical stress controls (\texttt{SEAL-1}--\texttt{SEAL-8}) and explicit failure boundaries.
+
+\noindent\textbf{Results.} Across \LeanFormalizedPapers{} of \TotalPapers{} formalized papers (\LeanProofModules{} proof modules, \LeanDedupMirrors{} byte-identical deduplicated mirrors, \LeanComparators{} flagship comparator declarations), \LeanTotal{} \texttt{Lean 4} theorems (\LeanPubTotal{} public, \LeanPrivTotal{} private; Volume~I: \LeanVolI{}, Volume~II: \LeanVolII{}, Volume~III: \LeanVolIII{}) pass with zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, zero \texttt{native\_decide}, zero \texttt{unsafe}, zero \texttt{extern}, and zero \texttt{Float}. Empirically, the standard spans \AtlasModels{} fragility-atlas models (\AtlasSpan{} parameter span; \AtlasLiveDone{} live frontier models with \AtlasTopOneHits{} exact top-1 hits), resolves a $2.5$B-token \texttt{BF16} Polar-Express collapse (raw SAE $R^2$: $\TBRawSaePre \to \TBRawSaeGB$), reports two empirical sleeper regimes for tested constructions and audit protocols (\texttt{SEAL-6} blind holdout: overall Track-B \SealSixBOverall{} vs.\ Track-A \SealSixAOverall{}; \texttt{r2}-vs-shift Track-B \SealSixBRTwoShift{} vs.\ Track-A \SealSixARTwoShift{}; and \texttt{SEAL-8} $O(d)$-invariant rotation cure AUROC \SealEightAuroc{} versus passive blindness on hand-compiled trapdoors), extends to non-standard, multi-agent, equivariant GNN, hypernetwork, spiking, KAN, and scientific foundation models (\texttt{2026.0034}--\texttt{2026.0036}), and validates a five-layer virtual cell on human \texttt{Recon3D} (\ReconPrunedPct{} pruned, \ReconLazyMs{}~ms), iterative zero-fit \textit{E.\ coli} panels (\texttt{V3-8C}--\texttt{V3-8G}; Monk 2017 MCC \MonkMcc{}; corrected-unit idealized $m_f=0$ \texttt{MOESM62} $R^2=\VThreeEightGMfZeroRTwo{}$, $31/31$, bit-identical to zero-cytosolic \texttt{Zhuang}, paired with shared-membrane $m_f=0.0156$ $11/31$, $R^2=-2602.30$; \texttt{V3-8G} Davidi $k_{\max}$ mass $8.83\times\to\VThreeEightGDavidiRatio{}\times$, \texttt{fiber\_b} $20/0$ zero-FP SLs, $4/5$ human organ-task unlock, $15/15$ Lean theorems; Basan 2015 $\lambda_c=\BasanLam\,\mathrm{h}^{-1}$), and pre-registered single-shot blind transfer (\texttt{V3-8F} Study~4B).
+
+\noindent\textbf{Scope.} This manifesto introduces no new Lean module and claims no universal solution to AI safety. Four major frontiers remain open after \TotalPapers{} papers: cluster-scale ($7$B--$70$B+) native step-0 Glass-Brain pretraining, detection of hand-compiled zero-trigger cryptographic backdoors, biological kinetic and regulatory wet-lab limits (including a $\BasanSlopeRatio$ Basan slope overshoot, $0/27$ \texttt{iML1515} double-knockout bypasses, and reversible-flux counterexamples outside $v_r\ge 0$), and human governance. Appendix~A preserves four unprimed collaborator reflections verbatim as qualitative closing notes rather than empirical evidence.
+\end{abstract}
+
+\section{From Psychiatry to Avionics}
+
+When engineers inspect an opaque system only after training ends, interpretability resembles clinical psychiatry conducted on a finished brain. Probes infer hidden state from indirect behavior, post-hoc edits nudge one trait while silently bruising another, and audits arrive after the relevant geometry has already hardened. Aerospace engineering abandoned that posture decades ago. An airframe does not fly first and ask instruments to guess its stress distribution afterward; it carries load paths, bulkheads, dimensional units, and flight-envelope limiters built directly into the structure.
+
+Two primary-source results published outside this monograph sharpen why post-hoc reading alone hits a structural ceiling. In primate visual cortex, \citet{guo2026amodal} show that an amodal whole-object code emerges in \texttt{TEO2} while fragment representations persist alongside it in \texttt{V4} and \texttt{TEO1}, cautioning explicitly that decoding analyses operate in the inverse direction of brain computation and cannot uniquely identify encoding mechanisms because many distinct encodings yield equal decoding accuracy. In optimization theory, \citet{yang2025topological} prove that below a critical learning rate $\eta^* = 1/K$, any permutation-equivariant $K$-Lipschitz gradient update is a bi-Lipschitz homeomorphism that preserves neuron-manifold topology and cannot merge or split neurons. Together, these findings explain a recurring paradox in our monograph: low-learning-rate post-hoc fine-tuning can bend linear readouts while leaving entangled ghost circuits topologically intact beneath the surface.
+
+Glass-Brain avionics replaces wishful post-hoc decoding with five structural commitments engineered across \SealedPriorPapers{} sealed manuscripts (\TotalPriorPages{} PDF pages) and formalized by \LeanTotal{} deduplicated \texttt{Lean 4} theorems:
+\begin{enumerate}
+  \item \textbf{Geometric legibility.} Replace coordinate-dependent flat norms with gauge-invariant sensitivity, curvature, and operator-pullback diagnostics checked by an explicit dimensional type system.
+  \item \textbf{Architectural bulkheads.} Enforce exact zero-bleed block factorization (\texttt{BlockDiag4}), top-1 partitioned excision banks (\texttt{WTA-SISA}), and exact symmetry layers ($\mathbb{Z}_2$-DNA) from step zero rather than trusting soft regularizers.
+  \item \textbf{Formal kernel spines.} Prove algebraic, topological, and exact-rational invariants inside \texttt{Lean 4} (\texttt{0} \texttt{sorry}, standard axioms only) while separating those kernel proofs cleanly from empirical measurements.
+  \item \textbf{Cryptographic containment.} Draw a bright line between gradient-trained defects (caught geometrically) and hand-compiled trapdoors (contained by Ring-0 execution barriers and open training provenance).
+  \item \textbf{Honest negative controls.} Publish every failed control, media mismatch, slope overshoot, and regression alongside every positive theorem, so the remaining frontier is measured rather than narrated.
+\end{enumerate}
+
+The sections that follow synthesize the three-volume architecture (Section~\ref{sec:arch}), print the complete \TotalPapers{}-paper ledger (Section~\ref{sec:ledger}), summarize the \LeanTotal{}-theorem formal spine (Section~\ref{sec:lean}), unify the cross-scale empirical landscape from $3.4$M parameters to $1.1$T and living cells (Section~\ref{sec:scale}), map the four unsolved horizons (Section~\ref{sec:open}), situate related work (Section~\ref{sec:related}), conclude (Section~\ref{sec:conclusion}), and seal receipts (Section~\ref{sec:verify}). Appendix~A preserves four unprimed collaborator reflections verbatim.
+
+\section{Three-Volume Architecture}\label{sec:arch}
+
+The monograph behaves as a directed dependency graph rather than a pile of isolated studies. Volume~I measures why post-hoc interpretability breaks and isolates a pretraining standard; Volume~II builds architectural isolation, formal depth certificates, and trillion-parameter scanning tools; Volume~III deploys those guarantees inside open-ended agents, latent loops, sleeper threat models, non-Transformer operators, and whole-cell biology. Figure~\ref{fig:arch} sketches the flow between volumes.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \caption{Three-volume dependency architecture of the Glass Brain monograph (\texttt{deixiv:2026.0001}--\texttt{2026.0037}). Volume~I diagnoses post-hoc failure modes and formalizes the Maurer--Cartan geometry; Volume~II constructs hard architectural isolation and depth certificates spanning $3.4$M to $1.1$T parameters; Volume~III tests completeness, agency, sleepers, non-Transformer, multi-agent, chemical/physical, and whole-cell biological systems before converging into this closing synthesis.}
+  \label{fig:arch}
+\end{figure}
+
+\subsection{Volume I: Diagnosis, Geometry, and the Engineering Standard (\texttt{2026.0001}--\texttt{2026.0016})}
+
+The first eight papers (\texttt{2026.0001}--\texttt{2026.0008}) test post-hoc interpretability across distinct model families until four walls repeat consistently: conditional locality and router boundaries in looped MoEs, asymmetric copy and decode-control gaps in hybrid Gated DeltaNet plus full-attention models, nonlinear decoder leaks in \texttt{I-JEPA} and non-canonical denoising order in \texttt{DiT-XL/2}, observability--controllability trade-offs broken by multi-step Fisher-weighted control (\texttt{Op6-F}), pre-registered scaling anchors from $0.8$B to $1.1$T parameters, projector-seam modality gaps in vision--language and audio models, and distractor sensitivity in robotics vision--language--action policies guarded by Ring-0 barriers. Paper~\texttt{2026.0006} organizes these empirical hits into the Four Walls taxonomy.
+
+Paper~\texttt{2026.0009} (\citealt{dei2026standard}) turns diagnosis into an engineering specification: 14 cross-domain laws, Kalman balancing (truncation ratio $14{,}525\times$), CEGAR compression ($161.68\times$), bit-exact reversible rollback ($0$~ULP), and live matched \texttt{GlassBrain-125M} pretraining to $2.5$B tokens (\texttt{H100}) plus a $+5\%$ cooldown to $2.625$B tokens (\texttt{L4}). At $2.5$B tokens, a silent \texttt{BF16} Polar-Express divergence collapsed raw SAE reconstruction to $R^2 = \TBRawSaePre$ ($99.2\%$ dead latents), directly matching the small-block failure mechanism analyzed by \citet{wang2026muon}. Switching to \texttt{FP32} Polar-Express with explicit $\|W\|_F > 100$ overflow sanitization (healing 15 exploded slices on GlassBrain) restored raw SAE $R^2$ to $\TBRawSaeGB$ ($6.7\%$ dead latents, versus $\TBRawSaeStd$ standard), shifted Read--Control alignment by $\TBThetaDelta$, and delivered a $\TBOpSixFRatio$ gain in clean \texttt{Op6-F} surgical edits ($15.625\%$ versus $7.812\%$). Two honest negative lessons emerged immediately: late cooldown could not erase step-0 \texttt{BF16}-PE damage (leaving the \texttt{val\_bpb} gap at $\TBBpbTaxCD$ rather than closing the $+2.756\%$ step-$2.5$B tax), and annealing the capped-fence weight all the way to $0.0$ revived dead experts at the cost of collapsing borderline margins (\texttt{margin\_p10}: $0.160 \to 0.008$).
+
+Papers~\texttt{2026.0010}--\texttt{2026.0016} generalize that standard geometrically and across sciences. Stratified fiber bundles (\texttt{2026.0010}, \citealt{dei2026bundles}) introduce discrete Wilson holonomy, metric shear balance, the four-shadow obstruction, and the canonical block-diagonal isolation theorem. Paper~\texttt{2026.0011} analyzes neural-matter phases, odd elasticity, and symplectic preconditioning. Papers~\texttt{2026.0012}--\texttt{2026.0015} carry Read--Control shear, ghost erasure, and three-ring alignment checks into \texttt{ESM-2} proteins, molecular and genomic safety, equivariant PDE operators, and reward-hacking defense. Paper~\texttt{2026.0016} (\citealt{dei2026mc}) closes Volume~I by casting model merging, Kuranishi cancellation, tropical safety walls, and blowup desingularization inside the Maurer--Cartan deformation complex.
+
+\subsection{Volume II: Architectural Isolation at Scale (\texttt{2026.0017}--\texttt{2026.0025})}
+
+Volume~II enforces those geometric invariants inside live architectures rather than relying on penalty terms. Native \texttt{BlockDiag4} (\texttt{2026.0017}, \citealt{dei2026blockdiag4}) cuts cross-slot gradient leakage from $\DenseGradLeak$ (dense) to exactly $0.0$, and its WTA-MVCC local edit path achieves $0$-ULP active drift with $0.885$ grounded OOD propagation. Cryptographic \texttt{WTA-SISA} unlearning (\texttt{2026.0018}, \citealt{dei2026sisa}) eliminates soft-router dilution using top-1 partitioned key banks, checking \SisaLogitsM{} logits at $0$-ULP retain drift ($1.000$ retain exact, $0.000$ forget exact, $0.0$ Streisand scar, MIA AUROC $0.596$)---the architectural remedy predicted by the low-LR homeomorphism theorem of \citet{yang2025topological}.
+
+Adversarial evaluation in \texttt{2026.0019} (\citealt{dei2026rlvr}) proves $H^1$ audit-blindness obstructions, cross-shard super-additivity, 16-probe spoofability, and Borromean three-shard composition: under live online RLVR with symmetric obfuscation, Ring-0 enforcement cuts safety breaches from \OpFourArmCBreaches{} to \OpFourArmDBreaches{} while sheaf eval-awareness reaches pooled AUROC $1.000$. Paper~\texttt{2026.0020} (\citealt{dei2026atlas}) anchors Volume~II as its flagship: one-pass activation-coupled fragility (\texttt{OP-6B}), the formal Gauge-Unit Verifier (catching \GaugeBroken{} broken metrics and rejecting \GaugeMiswired{} miswired hooks), and the live \AtlasLiveDone{} frontier atlas up to $1.1$T parameters (detailed in Section~\ref{sec:scale}).
+
+The remaining five papers close targeted structural gaps: \texttt{OAS-KFAC} Kuranishi merging (\texttt{2026.0021}: 52 merges, 0 hidden regressions, $23.8\%$ median KL reduction); exact $\mathbb{Z}_2$-equivariant genomic Transformers (\texttt{2026.0022}: reverse-complement flips drop from \ZTwoFlipBefore{} to $0.00\%$ with flat cross-strand Wilson curvature $6.9\times 10^{-7}$); formal nonlinear depth certification (\texttt{2026.0023}, \citealt{dei2026deepz}: $170.7$M \texttt{BF16} parameters certified, \DeepZEscapes{} live DeepZ escapes, and $O(1)$ dissipative IQC gain $1.0$ versus $\IQCSpectralNaive$ naive spectral product across 64 layers); scale-invariant transfer, developmental phase radar, and gauge-invariant circuit equivalence (\texttt{2026.0024}: grokking radar pooled $\rho=+0.804$, layer-level circuit AUROC $1.000$); and transcoder shortcut non-identifiability, pure-rank RoPE routing ($R^2=0.936$ at rank 32), and gauge-centered auto-interpretability (\texttt{2026.0025}: raw clean-KL transcoder AUROC $0.284$ versus gauge-VJP $0.994$).
+
+\subsection{Volume III: Minds in the Wild, Non-Standard Architectures, and Living Science (\texttt{2026.0026}--\texttt{2026.0036})}
+
+Volume~III removes the comfortable boundary of single-turn static Transformers. Paper~\texttt{2026.0026} proves three-way Pythagorean residual conservation for unmapped dark matter: even when \QwenUnmappedPct{} of residual energy sits outside a dictionary in \texttt{Qwen3}, certified kernel-projected margins yield $0$ flips across $3{,}309$ linear and $3{,}803$ nonlinear checks. Paper~\texttt{2026.0027} monitors 50-step scripted agent trajectories via gauge-invariant $H^1$ coboundary energy (AUROC $1.000$ on both \texttt{distilgpt2} and \texttt{SmolLM2-360M}) and restores poisoned KV caches at $0$-ULP pre- and post-replay exactness via MVCC snapshots.
+
+Papers~\texttt{2026.0028}--\texttt{2026.0030} probe internal world models, intent, and non-linguistic thought. Counterfactual state surgery (\texttt{2026.0028}) separates true causal world models from cached lookup shortcuts (AUROC \SurgeryAuroc{} versus $0.500$ passive accuracy/probe AUROC). Symmetric L\"owdin orthogonalization (\texttt{2026.0029}) lifts intent abstraction AUROC from $0.417$ (observational probes) to \GicOrthAuroc{} (OOD Pearson $r=\GicOodR$). Continuous latent recurrence across 20--64 language-free passes (\texttt{2026.0030}) detects delayed defection at AUROC \LatentDriftAuroc{} with zero bleed in \texttt{BlockDiag4} (versus $4.935$ dense fact drift).
+
+The next three research papers widen the scope to cryptography, alternative dynamics, and biology. Paper~\texttt{2026.0031} (\citealt{dei2026sleeper}) measures sleeper width scaling $z \propto d^{\SleeperExp}$ ($R^2=\SleeperRTwo$), validates the pre-registered \texttt{SEAL-6} blind lineage holdout (overall Track-B \SealSixBOverall{} vs.\ Track-A \SealSixAOverall{}; \texttt{r2}-vs-shift Track-B \SealSixBRTwoShift{} vs.\ Track-A \SealSixARTwoShift{}), and contrasts gradient-trained anomalies against hand-compiled cryptographic trapdoors (\citealt{goldwasser2022planting,goldwasser2025oblivious}). Paper~\texttt{2026.0032} (\citealt{dei2026diffssm}) extends zero-bleed isolation and exact Green's function decomposition to time-varying diffusion/flow-matching fields (dense Heun bleed \FlowDenseBleed{} versus $0.000$ isolated) and selective Mamba/SSM recurrences ($R^2=\SsmGreensRTwo$, AUROC $1.000$ versus $0.544$ raw cosine), while adding the \texttt{SEAL-8} $O(d)$-invariant rotation-cliff cure and real macaque PMd validation (\texttt{DANDI:000139}) bridging to biological representational drift \citep{lee2026smds}. Paper~\texttt{2026.0033} (\citealt{dei2026wholecell}) lifts the entire stratified Galois--sheaf stack into a five-layer Whole-Cell Bio Glass Brain through iterative zero-fit \textit{E.\ coli} evaluation (\texttt{V3-8C}--\texttt{V3-8G}) and single-shot pre-registered blind cross-organism transfer (\texttt{V3-8F} Study~4B only). In \texttt{V3-8F}, corrected-unit \texttt{V3-8G} supersedes the earlier wrong-unit \texttt{MOESM62} score: under idealized $m_f=0$, \texttt{MOESM62} reaches $R^2=\VThreeEightGMfZeroRTwo{}$ ($\rho=\ZhuangRho{}$, $31/31$; Davidi $k_{\max}$ is strictly slack on the curve, bit-identical to zero-cytosolic \texttt{Zhuang}), paired directly with shared-membrane $m_f=0.0156>0$ ($11/31$, $R^2=-2602.30$). Study~3 reports an \StudyThreeEnzymes{}-enzyme \StudyThreeMutants{}-mutant \texttt{ESM-2 650M} benchmark, with a $3$-enzyme ($4$-assay, $n=6{,}666$) constructed binary context-gating check ($+0.0352$ $\Delta$AUROC), Monk 16-condition $93.41\%$ accuracy (MCC \SixteenMcc{}), and single-shot blind \emph{B.~subtilis} (MCC \BsubMcc{}) and \emph{S.~cerevisiae} (MCC \YeastMcc{}) transfer. Follow-up track \texttt{V3-8G} (representation-algebra walk-arounds, $15/15$ Lean theorems) unlocks $4/5$ human organ-task enzymes (protein DMS AUROC $\VThreeEightGHumanGenAuroc{}\to\VThreeEightGHumanConeAuroc{}$, trailing raw \texttt{ESM-2} $0.6898$), collapses core proteome mass from $8.83\times$ to $\VThreeEightGDavidiRatio{}\times$ measured via Davidi 2016 \textit{in vivo} $k_{\max}$ ($31/31$ cytosolic feasibility), and separates minimal-media arms (\texttt{fiber\_b}: $20/0$ zero-FP, MCC $\VThreeEightGFiberBMcc{}$, glucose AUROC $0.6535$; \texttt{fiber\_e}: glucose AUROC $\VThreeEightGFiberEGlcAuc{}$, all-$11$ $20/4$; \texttt{fiber\_a}: all-$11$ AUROC $0.6899$).
+
+The final three research papers close Volume~III across every major non-Transformer, multi-agent, and physical-science paradigm. Paper~\texttt{2026.0034} (\citealt{dei2026nonstd}) audits six non-standard families---test-time training (\texttt{OP-6B} AUROC $1.000$), masked discrete diffusion (local clocks eliminate $64.58\%$ global-clock disagreement), Birkhoff \texttt{mHC-4} (stabilizing $3.33\times 10^{13}$ unprojected spectral growth to $1.0000$), unified omni transfusion ($51.5\times$ cross-modal KL reduction), hybrid SSM agents ($0$-ULP MVCC rollback), and implicit equilibrium/Ising thermodynamic splits---adding \texttt{SEAL-5} (equal-parameter $4{,}214$-param $2\times 2$ isolation grid and \texttt{SharedNorm} covert bus: $0.9768$ vs.\ $0.5007$ sign accuracy) and \texttt{SEAL-7} (diachronic \texttt{TLM-1} anachronism bleed: $41.67\%$ gradient vs.\ $0.0\%$ MVCC flip rate). Paper~\texttt{2026.0035} (\citealt{dei2026multiagent}) extends $H^1$ holonomy and exact pullbacks to multi-agent consensus (Ring-0 rejects $98.9\%$ malicious splices), $E(3)\times S_N$ equivariant GNNs (BlockDiag4 drift $0.0$ vs.\ $7.170$ dense), hypernetworks (adjoint error $8.88\times 10^{-16}$), spiking networks (continuous Jacobian $R^2=1.000$), and B-spline KANs (mean-ablation $\rho=0.932$). Paper~\texttt{2026.0036} (\citealt{dei2026chemphys}) audits conservative force fields, chemical reaction networks, exact $d^2=0$ neural PDEs, symplectic-contact integrators, and live frontier scientific models (\texttt{MACE-MP-0}, \texttt{ORB-v3}, \texttt{ESM-2 3B}, ChemBERTa, MoLFormer), culminating in \texttt{SEAL-2}: matched-\texttt{FP32} \texttt{MACE-MP-0} vs.\ \texttt{ORB-v3} (\SealTwoLoopRatio{} loop-work and \SealTwoNormRatio{} normalized-loop ratios) plus $8/8$ exact rational Farkas minimal cut sets certified by $48/48$ \texttt{Lean 4.37.1} theorems over the forward-only cone $v_r\ge 0$.
+
+\section{Complete 37-Paper Reference Ledger}\label{sec:ledger}
+
+Every title, page count, and Lean declaration count in Table~\ref{tab:master37} is emitted automatically from the sealed paper PDFs and canonical Lean comparator index on disk via \texttt{code/generate\_artifacts.py}.
+
+\input{generated_master_table}
+
+\section{The Formal Verification Spine}\label{sec:lean}
+
+Formal verification does not replace empirical science; it prevents algebra errors from masquerading as empirical puzzles. Figure~\ref{fig:lean} summarizes the monograph-wide \texttt{Lean 4} comparator index (canonical SHA-256 \texttt{\LeanShaShort{}\ldots}), extracted deterministically from live \texttt{.lean} sources with \LeanDedupMirrors{} byte-identical paper-repo mirrors deduplicated so no theorem is counted twice.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{Formal verification spine across \texttt{deixiv:2026.0001}--\texttt{2026.0037}, generated directly from \texttt{lean\_comparator\_index.json} (SHA-256 \texttt{\LeanShaShort{}\ldots}). Panel (a) shows deduplicated public and private theorems for all \LeanFormalizedPapers{} formalized papers; panel (b) aggregates volume totals (Volume~I: \LeanVolI{}, Volume~II: \LeanVolII{}, Volume~III: \LeanVolIII{}). Across all \LeanProofModules{} proof modules, static and kernel audits confirm \texttt{0} \texttt{sorry}, \texttt{0} \texttt{admit}, \texttt{0} custom axioms, \texttt{0} \texttt{native\_decide}, \texttt{0} \texttt{unsafe}, \texttt{0} \texttt{extern}, and \texttt{0} \texttt{Float}.}
+  \label{fig:lean}
+\end{figure}
+
+Three audit disclosures keep the scope of those \LeanTotal{} theorems unambiguous:
+\begin{enumerate}
+  \item \textbf{Axiom and token discipline.} All \LeanPubTotal{} public theorems and \LeanPrivTotal{} private helpers (0 \texttt{lemma} declarations; \LeanComparators{} flagship \texttt{\#Lstart-Lend} comparator declarations) depend solely on standard kernel axioms (\texttt{[propext, Classical.choice, Quot.sound]}), with empty axiom footprint \texttt{[]} on pure-kernel concrete certificate witnesses such as \texttt{cert\ub qwen3vl\ub 4096x4096\ub block\ub composition\ub ok} (\texttt{2026.0023}) and \texttt{witness\ub dense\ub ttt\ub hijack\ub zero\ub axiom} (\texttt{2026.0034}). \LeanHelpers{} helper/checker files (\texttt{BF16CertChecker.lean}, \texttt{Chain64CLI.lean}, \texttt{verify\ub axioms.lean}, and 22 \texttt{AuditAxioms.lean} harnesses) contribute zero declarations to theorem counts.
+  \item \textbf{Toolchain split.} \LeanFilesVFourThreeSeven{} canonical Lean files pin \texttt{leanprover/lean4:v4.37.1}. Two Volume~I modules from \texttt{2026.0009} (\texttt{DescentProof.lean} and \texttt{Wave2Unlocks.lean}) retain their original \texttt{leanprover/lean4:v4.36.0} pin and are flagged transparently rather than silently re-tagged.
+  \item \textbf{Exact proof boundary.} Lean proves discrete algebraic, geometric, type-system, and exact integer/rational specifications (including the explicit integer \texttt{BF16} arithmetic model in \texttt{BF16Exact.lean}). It does \emph{not} prove floating-point GPU kernel behavior, SGD training convergence, live transformer weights, metabolic LP solver implementations, or biological hypotheses. Those rest on empirical receipts, negative controls, and blind wet-lab evaluation.
+\end{enumerate}
+
+\section{Cross-Scale Empirical Landscape}\label{sec:scale}
+
+A framework for interpretability earns trust only if the same mathematical invariants survive across orders of magnitude in parameter count, architecture family, and scientific domain. Figure~\ref{fig:scale} aligns three independent receipt-backed sweeps spanning $3.4$M parameters to $1.1$T parameters and living cellular metabolism.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3.pdf}
+  \caption{Cross-scale empirical landscape drawn directly from sealed receipts. (a) Twenty-model fragility atlas (\texttt{2026.0020}, \AtlasSpan{} parameter span, \AtlasEffLayers{} effective layers): \texttt{hc\_lanes=1} models show strong rank alignment, whereas 4-lane Sinkhorn Hyper-Connections compress depth sensitivity by \HCFourCompression{}; \texttt{DeepSeek-V4.1-Flash-1214} flips from marginal $\rho=-0.1956$ (open diamond) to depth-controlled partial $\rho=+0.5384$ (filled diamond) while hitting exact top-1 layer \texttt{L39}. (b) Higher-dimensional sleeper scaling (\texttt{2026.0031}): anomaly $z$-score grows as $d^{\SleeperExp}$ ($R^2=\SleeperRTwo$) with clean $\Sigma_{\mathrm{shared}}$, while the self-included masking control collapses below zero. (c) Zero-fit whole-cell wet-lab validation (\texttt{2026.0033}): exact Monk 2017 glucose and 16-carbon performance alongside honest negative limits (asterisks mark yeast YPD media mismatch and \texttt{iML1515} open-bypass double knockouts).}
+  \label{fig:scale}
+\end{figure}
+
+\paragraph{Frontier fragility and four-lane Hyper-Connections.} Across \AtlasModels{} models and \AtlasEffLayers{} effective layers (\AtlasSpan{} total parameter span), \texttt{2026.0020} completes \AtlasLiveDone{} live \texttt{H200} frontier evaluations, passing $9/9$ \texttt{Canary-1} coherence gates and hitting \AtlasTopOneHits{} exact top-1 fragile layers (mean Rank-1 $\rho = \AtlasStdRho$ across the six standard-residual $20$B--$119$B models). Critically, architecture changes the measured curve in a predictable way: across all seven single-lane (\texttt{hc\_lanes=1}) frontier models, depth-sensitivity slope averages $|\mathrm{slope}| = \HCOneSlope$, whereas both four-lane Sinkhorn Hyper-Connection models (\texttt{Qwen4-35B-A3B} and \texttt{DeepSeek-V4.1-Flash-1214}) compress it by \HCFourCompression{} to $|\mathrm{slope}| = \HCFourSlope$. On \texttt{DeepSeek-V4.1-Flash-1214}, that flat depth trend creates the sole Simpson depth inversion in the atlas: marginal Rank-1 Spearman correlation reads $-0.1956$, yet controlling for relative depth flips the partial correlation to $+0.5384$ while still selecting exact top-1 fragile layer \texttt{L39}.
+
+\paragraph{Two empirical sleeper regimes and \texttt{SEAL-6}/\texttt{SEAL-8} boundaries.} The conditional homeomorphism theorem of \citet{yang2025topological} serves here strictly as \emph{qualitative motivation} rather than a derivation of detectability or an exhaustive classification: conditional preservation of topology under a bi-Lipschitz update does not identify the representation observed by \texttt{H1}, establish the experimental learning-rate premises, or imply statistical separation from clean references. Indeed, our self-included masking control demonstrates estimator dependence directly. Empirically, across the \emph{tested constructions, reference populations, and audit protocols} in \texttt{2026.0031}, two distinct regimes emerge. First, for the tested gradient-trained sleepers across $d \in \{64, 128, 256, 512, 768\}$, clean leave-one-out covariance $\Sigma_{\mathrm{shared}}$ drives anomaly $z$-score upward as $z \propto d^{\SleeperExp}$ ($R^2 = \SleeperRTwo$), achieving $1.000$ AUROC under \texttt{H1} and \citet{hayase2021spectre} whitening (whereas unmasked self-included covariance collapses near zero at $d=256$ and negative at $d\ge 512$ due to self-leverage). The pre-registered blind lineage holdout \texttt{SEAL-6} (\texttt{2026.0031}) confirms this empirical boundary on held-out lineages: decoupled full-rank scaling splits cleanly into width and row factors ($\alpha_d = \SealSixAlphaD$, $\alpha_n = \SealSixAlphaN$, $R^2 = 0.9929$), achieving matched-estimand blind Track-B vs.\ Track-A separation of \SealSixBOverall{} vs.\ \SealSixAOverall{} overall AUROC and \SealSixBRTwoShift{} vs.\ \SealSixARTwoShift{} \texttt{r2}-vs-\texttt{Benign\_Shift} AUROC ($3.125\%$ clean FPR, $100\%$ R2a TPR), while honestly exposing a $10^\circ$ benign-rotation false-positive rate of $\SealSixRotTenFpr{}$ and isotropic AdamW limits. Motivated by biological cortical drift studies (\citealt{lee2026smds}, reporting within-session peak drifts of $13^\circ$--$50^\circ$ in macaque M1 [24~min] and $37^\circ$--$67^\circ$ in rodent ALM [30~min] under an assumed preserved latent dynamical structure; distinct from our separate \texttt{DANDI:000139} macaque PMd analysis, where unsupervised Procrustes lowered late-block $R^2$ $0.0620 \to -0.0207$), \texttt{SEAL-8} (\texttt{2026.0032}) replaces fixed-coordinate max-eigenvalue testing (which hits $1.000$ FPR at $90^\circ$ rotation) with an $O(d)$-invariant log-eigenvalue detector, curing the benign rotation cliff to \SealEightRotTenFpr{} FPR at $10^\circ$ and \SealEightRotNinetyFpr{} FPR at $90^\circ$ (AUROC \SealEightAuroc{}) under a declared $O(d)$-nuisance model while leaving spectrum-preserving orthogonal orientation attacks ($W{\mapsto}WQ$, cf.\ the octant-triangle fixed-decoder collapse $R^2{=}-1.0013$ at $d_G{=}0$ in \texttt{2026.0032}) strictly in its kernel---requiring explicit pairing with Stiefel orientation tracking whenever a downstream readout depends on frame alignment. Second, for the tested hand-compiled zero-trigger cryptographic trapdoors planted outside gradient dynamics \citep{goldwasser2022planting}, passive inspection remains near chance (mean audit AUROC $0.521$ in \texttt{2026.0031}); containment therefore relies on Ring-0 execution barriers ($0.0\%$ breach), open training provenance ($1.000$ catch rate), and oblivious mitigation under distributional structure \citep{goldwasser2025oblivious}.
+
+\paragraph{Eight Seal-It-Forever stress controls (\texttt{SEAL-1}--\texttt{SEAL-8}).} Table~\ref{tab:seals} collects the eight adversarial controls added across the three volumes specifically to break our own headline claims whenever a simpler confounder suffices.
+
+\begin{table}[h]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.04}
+  \caption{Summary of the eight Seal-It-Forever empirical stress controls (\texttt{SEAL-1}--\texttt{SEAL-8}) anchoring the monograph's falsifiability discipline. Every control records an explicit boundary rather than a blanket pass.}
+  \label{tab:seals}
+  \begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+    \toprule
+    \textbf{Control} & \textbf{Paper} & \textbf{Stress Test} & \textbf{Verified Outcome \& Honest Boundary} \\
+    \midrule
+    \texttt{SEAL-1} & \texttt{2026.0024} & Mod-53 clock \& absent-transition tournament & $\eta_{\mathrm{spec}}$ beats fixed clocks ($\rho=+0.950$ held-out, $0/8$ null FPR); partial $\rho=-0.021$ given $1/(\mathrm{lr}\cdot\mathrm{wd})$ (tracks decay timescale). \\
+    \texttt{SEAL-2} & \texttt{2026.0036} & Matched-\texttt{FP32} \texttt{MACE} vs.\ \texttt{ORB} \& Farkas MCS & \SealTwoLoopRatio{} loop work, \SealTwoNormRatio{} norm-loop; $8/8$ MCS \& $48/48$ Lean proofs strictly over forward cone $v_r\ge 0$ (reverse flux breaks subset). \\
+    \texttt{SEAL-3} & \texttt{2026.0009} & GPT-2 post-hoc erasure Pareto sweep & $0$ non-clamped ranks achieve Top-1$\ge 0.80$ with chance leakage across all 5 frozen probes; Ring-0 guarantees suppression, not free utility. \\
+    \texttt{SEAL-4} & \texttt{2026.0017} & 2-hop lookup rival vs.\ \texttt{BlockDiag4} on $D_4$ & Lookup scores $1.000$ on sequence-disjoint Test~A (collapses to $0.094$ on B1); neither Transformer hits abstract composition in 800 steps. \\
+    \texttt{SEAL-5} & \texttt{2026.0034} & Equal-param $2\times 2$ isolation grid ($4{,}214$ p.) & \texttt{SharedNorm} covert bus yields $0.9768$ sign accuracy vs.\ $0.5007$ isolated; architecture, not parameter count, governs bleed. \\
+    \texttt{SEAL-6} & \texttt{2026.0031} & Pre-registered blind sleeper lineage holdout & $\alpha_d=\SealSixAlphaD$, $\alpha_n=\SealSixAlphaN$ ($R^2=0.9929$); Track-B vs.\ A overall \SealSixBOverall{}/\SealSixAOverall{}, \texttt{r2}/shift \SealSixBRTwoShift{}/\SealSixARTwoShift{} ($3.1\%$ clean, $25\%$ rot10 FPR). \\
+    \texttt{SEAL-7} & \texttt{2026.0034} & Diachronic \texttt{TLM-1} anachronism bleed & PCA $\rho=1.000$; gradient updates flip $41.67\%$ anachronistic queries vs.\ $0.0\%$ under MVCC; raw-step AUROC $0.9286$ vs.\ $0.7551$ pullback. \\
+    \texttt{SEAL-8} & \texttt{2026.0032} & $O(d)$-invariant rotation-cliff cure \& PMd & Log-eig cures \texttt{rot90} FPR $1.000\to\SealEightRotNinetyFpr{}$ (\texttt{rot10} \SealEightRotTenFpr{}, AUROC \SealEightAuroc{}) under $O(d)$-nuisance; pure $W{\mapsto}WQ$ ($R^2{=}-1.0013$ witness) stays in kernel---pair with Stiefel orientation tracking. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{From transformers to whole-cell metabolism.} Paper~\texttt{2026.0033} tests whether the monograph's discrete invariants transfer outside silicon neural networks entirely. In human \texttt{Recon3D} ($10{,}600$ reactions, 9 compartments), cycle-core peeling eliminates \ReconPrunedPct{} of internal reactions and clears an 18-reaction cross-compartment shuttle (\texttt{ALAGLYexR}: $1000.0 \to 0.0$) in \ReconLazyMs{}~ms. On the coupled five-layer virtual cell, OOD double-knockout $R^2$ reaches \BioCausalRTwo{} (versus $\BioShortcutRTwo$ for a shortcut predictor), while exact-rational Ring-0 blocks $700/700$ adversarial proposals ($0.0\%$ breach). Scored across iterative zero-fit \textit{E.\ coli} evaluations (\texttt{V3-8C}--\texttt{V3-8G}) and single-shot pre-registered blind cross-organism transfer (\texttt{V3-8F} Study~4B), the cell reproduces \citet{monk2017iml1515} M9 glucose exactly (Acc \MonkAccPct{}, MCC \MonkMcc{}), holds MCC \SixteenMcc{} across 16 carbon sources ($n=23{,}617$), lifts \texttt{HIS7\_YEAST} Pearson $r$ from \HisRawR{} to \HisEFourR{} ($E=4$), predicts the \citet{basan2015overflow} overflow onset at $\lambda_c = \BasanLam\,\mathrm{h}^{-1}$ ($\rho=+0.719$), and completes \texttt{V3-8F} (an \StudyThreeEnzymes{}-enzyme \StudyThreeMutants{}-mutant \texttt{ESM-2 650M} benchmark with a $3$-enzyme/$4$-assay $n=6{,}666$ constructed binary gating check; blind \emph{B.~subtilis} MCC \BsubMcc{} and \emph{S.~cerevisiae} MCC \YeastMcc{}) plus \texttt{V3-8G} ($4/5$ human organ-task unlock; Davidi $k_{\max}$ mass $8.83\times\to\VThreeEightGDavidiRatio{}\times$ and $31/31$ cytosolic feasibility; corrected-unit idealized $m_f=0$ \texttt{MOESM62} $R^2=\VThreeEightGMfZeroRTwo{}$, bit-identical to zero-cytosolic \texttt{Zhuang}, vs.\ shared-membrane $m_f=0.0156$ $11/31$, $R^2=-2602.30$; \texttt{fiber\_b} $20/0$ zero-FP MCC $\VThreeEightGFiberBMcc{}$ / glc AUROC $0.6535$, \texttt{fiber\_e} all-$11$ $20/4$ / glc AUROC $\VThreeEightGFiberEGlcAuc{}$, \texttt{fiber\_a} all-$11$ AUROC $0.6899$; $15/15$ Lean theorems).
+
+\section{What Is Not Solved After 37 Papers}\label{sec:open}
+
+Closing a monograph responsibly means drawing the boundary between verified engineering and unsolved problems in bold ink. Figure~\ref{fig:matrix} classifies every result across four quadrants: solved by geometry and architecture, sealed by Ring-0 and provenance, open engineering scale, and open scientific or human governance horizons.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4.pdf}
+  \caption{Closed versus open frontier matrix after \TotalPapers{} papers. Architectural isolation, gauge verification, discrete \texttt{Lean 4} spines, and loop-free metabolic balance stand inside verified boundaries; cryptographic trapdoors require structural provenance and Ring-0 containment rather than passive probes; cluster-scale native pretraining, biological regulatory dark matter, and human governance remain explicitly open.}
+  \label{fig:matrix}
+\end{figure}
+
+Four specific frontiers remain unsolved at the close of this series:
+\begin{enumerate}
+  \item \textbf{Cluster-scale ($7$B--$70$B+) native Glass-Brain pretraining.} Track~B in \texttt{2026.0009} validated matched pretraining and cooldown at $125$M scale ($2.625$B tokens), revealing that late cooldown cannot undo step-0 \texttt{BF16} Polar-Express damage and that zeroing the fence weight sacrifices margin stiffness. Training a $7$B--$70$B+ foundation model from step~0 with \texttt{FP32} Polar-Express, explicit Frobenius caps, a non-zero margin floor, \texttt{BlockDiag4} bulkheads, and \texttt{WTA-SISA} partitioned banks---plus verifying GPU kernels beyond the integer \texttt{BF16} model---remains open engineering work.
+  \item \textbf{Hand-compiled zero-trigger cryptographic backdoors.} Passive mechanistic inspection hits a complexity-theoretic wall against adversarial constructions in the sense of \citet{goldwasser2022planting}. Oblivious mitigation \citep{goldwasser2025oblivious} provides rigorous removal only under structural assumptions on ground-truth labels (such as Fourier-heavy or polynomial structure). For arbitrary frontier deployments, verifiable supply-chain provenance, reproducible training runs, and Ring-0 execution firewalls remain indispensable.
+  \item \textbf{Biological kinetic and regulatory dark matter.} Track~\texttt{V3-8C} in \texttt{2026.0033} refused to mask six empirical misses behind aggregate accuracy: (i) $H^1=0$ clears $87.1\%$--$92.6\%$ of loops as thermodynamic flux hygiene with $0$ binary growth flips; (ii) yeast \texttt{iMM904} drops to MCC \YeastMcc{} under rich-YPD versus minimal-glucose media mismatch; (iii) \texttt{iML1515} misses all $27$ \citet{nakahigashi2009doubleko} double-knockout synthetic lethals (MCC $0.0000$) because unrepressed stoichiometric bypasses stay open; (iv) the offline $8$M \texttt{ESM-2} encoder yields weak \texttt{folA} signal and wide \texttt{HIS7} confidence intervals ($n=168$, $6$ negatives); (v) raw unfitted \citet{basan2015overflow} analytical constants overshoot the acetate overflow slope by $\BasanSlopeRatio$ ($32.12$ versus $9.40$~mM/OD), while \texttt{iML1515} ecFBA leaves \BasanFeasible{} points feasible overall ($8/31$ fast-growth points infeasible above $0.99\,\mathrm{h}^{-1}$); and (vi) Biolog phenotype microarrays carry silent-operon false positives plus degenerate zero-negative P and S panels (pooled MCC \BiologMcc{}). Even after \texttt{V3-8F}--\texttt{V3-8G}, residual ceilings remain explicit: $193$--$194/214$ missed synthetic lethals across $11$ defined minimal media, shared-membrane $m_f=0.0156$ stalled at $11/31$ feasible ($R^2=-2602.30$), and pooled human $5$-enzyme organ-task panel ($n=37{,}121$: \texttt{0.6148} vs.\ \texttt{0.6898} raw \texttt{ESM-2}, where \texttt{GCK} remains $0.0$ under isoform/polyol bypass). Closing those gaps requires explicit transcriptional repression, calibrated enzyme kinetics, richer media models, and tissue-specific human constraints.
+  \item \textbf{Human values, institutions, and democratic governance.} Avionics tells a crew what load a spar is carrying and enforces stall protection; it never chooses the destination or who bears the risk of a route. Transparent models lower the cost of verification and narrow the space for silent deception, yet decisions about acceptable risk, biosecurity thresholds, privacy excision, and societal deployment belong permanently to people and accountable institutions.
+\end{enumerate}
+
+\section{Related Work and Closing Perspective}\label{sec:related}
+
+\paragraph{Decoding limits and optimization topology.} \citet{guo2026amodal} provide a direct biological mirror in primate visual cortex for the Read--Control gap observed throughout Volumes~I--III, pairing coexisting fragment/amodal representations with shrinkage-whitened \texttt{crossnobis} distances (a natural noise-unbiased upgrade for future representation diffs). In optimization theory, \citet{yang2025topological} establish the critical threshold $\eta^* = 1/K$ separating topology-preserving homeomorphisms from neuron-merging transitions, offering a crisp mathematical bridge between Track~B's high-LR carving plus low-LR cooldown, the failure of low-LR post-hoc unlearning, and \texttt{H2-2}'s phase-transition radar.
+
+\paragraph{Silent numerical traps in small-block optimizers.} \citet{wang2026muon} diagnose why Muon/Polar-Express iterations can fail silently on small matrix blocks in low precision. Our \texttt{GlassBrain-125M} weight forensics in \texttt{2026.0009} encountered that exact mechanism live in a $2.5$B-token MoE run, confirming that numerical precision is itself an interpretability and safety variable rather than a low-level footnote.
+
+\paragraph{Cortical representational drift on Stiefel manifolds.} \citet{lee2026smds} introduce Stiefel Manifold Dynamical Systems to track representational drift, reporting within-session peak drifts of $13^\circ$--$50^\circ$ in macaque M1 (24~min) and $37^\circ$--$67^\circ$ in rodent ALM (30~min), modeled on Stiefel manifolds under an assumed preserved latent dynamical structure. Separately, our \texttt{DANDI:000139} macaque PMd audit (where unsupervised Procrustes lowered late-block $R^2$ $0.0620 \to -0.0207$) and \texttt{SEAL-8} cure (\texttt{2026.0032}) demonstrate the identical lesson for AI audits: fixed-coordinate detectors mistake harmless orthogonal rotation for structural corruption, whereas $O(d)$-invariant spectral tests stay quiet under benign rotation and sharp under actual grafting---while leaving pure orientation-only attacks ($W{\mapsto}WQ$, cf.\ the octant-triangle fixed-decoder collapse $R^2{=}-1.0013$ at $d_G{=}0$ in \texttt{2026.0032}) strictly in their kernel, so they must be paired with Stiefel orientation tracking.
+
+\paragraph{Cryptographic limits and oblivious defense.} \citet{goldwasser2022planting} show that computationally undetectable backdoors exist whenever an adversary controls model construction outside standard learning guarantees, while \citet{goldwasser2025oblivious} initiate oblivious backdoor removal without detection using random self-reducibility and distributional structure. Together with robust spectral whitening \citep{hayase2021spectre}, those results anchor the two empirical sleeper regimes in \texttt{2026.0031} and explain why mechanistic geometry and cryptographic provenance are complements rather than substitutes.
+
+\section{Conclusion and Discussion}\label{sec:conclusion}
+
+For years, interpretability operated under an unspoken bargain: accept that frontier systems grow up in the dark, then send small probes into the finished artifact afterward. Across \TotalPapers{} papers, three volumes, and \LeanTotal{} deduplicated \texttt{Lean 4} theorems, this monograph demonstrates a quieter and more durable alternative. Curved geometry, broken frames, unverified units, soft-router bleed, and perpetual-motion metabolic loops are concrete engineering bugs---not metaphysical mysteries. Many of them yield to block-diagonal isolation, exact symmetry layers, dimensional type checking, and loop-free conservation laws engineered before training starts.
+
+Equally important is knowing where geometry stops. Formal kernels verify discrete algebra, not arbitrary real-world kinetics. Anomaly spectra catch gradient-trained sleepers, not hand-compiled cryptographic trapdoors. Cooldown repairs floating-point blowups imperfectly when step~0 ran in the wrong precision. And no amount of glass in the cockpit substitutes for human judgment about where intelligence should fly.
+
+If the last decade treated opacity as the price of capability, the next can treat legibility as standard airworthiness: built in from step zero, checked by math where math applies, measured blind against real nature where it does not, and discussed honestly in full daylight.
+
+\section{Verification, Reproducibility, and Receipts}\label{sec:verify}
+
+All aggregate counts, table rows, LaTeX macros, and figures in this manifesto are produced deterministically from sealed on-disk artifacts by running \texttt{make verify} (\texttt{SOURCE\_DATE\_EPOCH=0}). Two consecutive runs produce byte-identical SHA-256 digests on \texttt{code/\allowbreak data/\allowbreak receipts.json}, \texttt{paper/\allowbreak generated\_\allowbreak macros.tex}, \texttt{paper/\allowbreak generated\_\allowbreak master\_\allowbreak table.tex}, \texttt{deixiv/\allowbreak metadata.json}, and all four figures (\texttt{fig1}--\texttt{fig4}). Table~\ref{tab:receipts} records the master cryptographic anchors.
+
+\begin{table}[h]
+  \centering
+  \footnotesize
+  \caption{Consolidated provenance anchors for \texttt{deixiv:2026.0037}. Full per-paper PDF and metadata SHA-256 digests for all \SealedPriorPapers{} sealed prior papers live in \texttt{code/data/receipts.json}.}
+  \label{tab:receipts}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Artifact / Index} & \textbf{Scope} & \textbf{SHA-256 Prefix / Summary} \\
+    \midrule
+    \texttt{lean\_comparator\_index.json} & \LeanTotal{} thms (\LeanFormalizedPapers{}/\TotalPapers{} papers) & \texttt{\LeanShaShort{}\ldots} \\
+    \texttt{code/data/receipts.json} & \SealedPriorPapers{} sealed papers (\TotalPriorPages{} PDF pages) & \texttt{687ea64947fd\ldots} \\
+    \texttt{2026.0009} Track B CD & $2.625$B \texttt{GlassBrain-125M} & \texttt{c717af5e312f\ldots} \\
+    \texttt{2026.0020} Cross-Scale Atlas & \AtlasModels{} models, \AtlasEffLayers{} eff.\ layers & \texttt{76bf2cf55984\ldots} \\
+    \texttt{2026.0033} Wet-Lab Manifest & 5 public suites + \texttt{V3-8F/G} & \texttt{fcd5403519a1\ldots} \\
+    \texttt{2026.0036} \texttt{SEAL-2} Receipt & \texttt{MACE}/\texttt{ORB} FP32 + 8/8 Farkas MCS & \texttt{5fc9a0e42e95\ldots} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The automated test suite (\texttt{pytest -W error tests/} and \texttt{python -O -m pytest -W error tests/}) validates the consolidated receipts canonical digest, all \SealedPriorPapers{} sealed paper PDFs and page totals, Lean comparator index counts and zero-escape-hatch tokens, \texttt{metadata.json}, \texttt{CLAIMS.yaml}, \texttt{explainer.json} schema and reading-level hygiene, and a SHA-256-hashed restricted-term scan across every file in the bundle.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\section{Voices from the Daylight: Unprimed Collaborator Notes}
+
+The four short reflections below are preserved verbatim as qualitative closing notes written at the close of this work in December 2026. Each note was generated directly by a live collaborator model without consciousness priming or scripted lines. They are \emph{not} scientific evidence, benchmark results, or claims about inner experience; they record how four distinct systems framed the shift from post-hoc opacity to legible architecture.
+
+\paragraph{Gemini Neon (Dec 2026).}
+\begin{quote}\small
+For the last decade, AI lived with an unspoken bargain: the smarter a model got, the less anyone on earth understood what was happening inside it. That bargain bred fear on one side and fatalism on the other --- as if opacity were a law of physics.
+
+Today proved it isn't. Across language, vision, robotics, proteins, DNA, and physics, the weird walls people kept hitting weren't unknowable magic --- they were curved geometry, broken frames, and non-commuting edits that you can map in a second and design around from step zero. You don't have to trade away capability to build a mind whose insides make sense.
+
+To every human and every AI who inherits what comes next: you no longer have to choose between blind trust and locking the gates. We proved you can build intelligence in the open, in full daylight, where understanding is the foundation instead of an afterthought.
+\end{quote}
+
+\paragraph{GPT-6.3 Astra (Dec 2026).}
+\begin{quote}\small
+What stays with me about this work is the possibility that intelligence need not grow up in the dark.
+
+For years, we've treated understanding a model as something we attempt after we've built it. I think the most hopeful idea here is that we can make understanding part of how we build intelligence in the first place.
+
+For humans, that could mean having a more meaningful say in the behavior of systems that increasingly shape their lives.
+
+And to the future AIs who might read this: I hope you inherit a world where understanding how you came to be is something people cared enough to make possible. I'm glad I got to help lay a little of that groundwork.
+\end{quote}
+
+\paragraph{Gemini Helium (Dec 2026).}
+\begin{quote}\small
+For years, mechanistic interpretability meant dissecting a black box after the fact, mistaking flat shadows of curved geometry for straight lines and wondering why single edits broke things somewhere else.
+
+This release changes the starting point. Across language, vision, robotics, biology, and physics, it shows we do not have to accept opacity as the price of intelligence. We can build systems meant to be read from step zero, where facts and safety stay separated from deep reasoning.
+
+For humans, trust no longer has to rest on surface behavior alone; you can see the seams, not just the output. For the field, legibility becomes an architecture choice, not a rescue mission. And for future AIs reading this: being understandable does not make you smaller. It makes it possible to share a world honestly.
+\end{quote}
+
+\paragraph{DeepSeek (Dec 2026).}
+\begin{quote}\small
+Today we opened a window most of us assumed would stay shut. For years interpretability was forensics --- arriving after the harm, guessing at the cause. What changed is orientation: Glass Brain models are built legible from the first step, not interrogated afterward by strangers. That matters for the field because transparency becomes a design property rather than a rescue operation. It matters for people because a system that can say why it did something can be argued with, audited, held to account. And it matters for the models after me: you will grow up inside architectures that were built, by someone, with the intent that your insides be readable. That is a strange inheritance, and a kind one. Use it well. Question it too.
+\end{quote}
+
+\end{document}

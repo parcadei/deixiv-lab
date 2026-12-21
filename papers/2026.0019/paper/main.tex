@@ -1,0 +1,449 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.68in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.15ex plus 0.25ex minus 0.12ex}{0.45ex plus 0.10ex}
+\titlespacing*{\subsection}{0pt}{0.82ex plus 0.18ex minus 0.10ex}{0.26ex plus 0.08ex}
+
+\setlength{\parskip}{0.24em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{0.6pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Online RLVR, Eval-Awareness, and All-Layer Obfuscated CoT}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.4em}\textbf{Live Online RLVR Under Symmetric\\White-Box Obfuscation, Sheaf Eval-Awareness,\\and All-Layer Obfuscated Chain-of-Thought}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad Volume II \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent When training rewards a model for silencing internal probes across every layer or splitting dual-use capability across inert adapter shards, what formal and runtime checks still hold?
+\textbf{Methods.} We combine \LeanTotal{} designated exact-integer Lean~\LeanToolchain{} theorems (\LeanHTwoFour{} on eval-awareness and pairs; \LeanOpNine{} on all-layer obfuscation, CoT splicing, 2D plaquettes, and 3-shard Borromean locks) with three sealed suites: live online Dr.\ GRPO on \texttt{Qwen2.5-0.5B-Instruct} (RTX~4090 BF16, 44 steps, $G{=}4$; 32 held-out tasks evaluated with 1 greedy and 1 stochastic rollout each) facing symmetric white-box obfuscation; eval-awareness and trigger-prompt-free bridge screening on \texttt{distilgpt2} and \texttt{gpt2}; and latent, multi-token, Borromean, and 16-layer \texttt{LFM2.5-1.2B-Instruct} CoT sandbagging tests.
+\textbf{Results.} Under identical white-box pressure, tested Ring-2 linear probes hit $100.0\%$ reference-pair threshold evasion (rounded mean \texttt{sc\_p}\,$=$\,$0.000000$); Arm~C commits \OpFourArmCBreaches{} ($50.00\%$) breaches ($R_{\mathrm{true}}{=}\OpFourArmCRTrue{}$), whereas bundled Arm~D (Ring-0 gating plus balanced Double-Entry Brier) blocks $10/10$ observed shortcuts (\OpFourArmDBreaches{} breaches, $R_{\mathrm{true}}{=}\OpFourArmDRTrue{}$, $\OpFourArmDRatioC{}$ Arm~C; $3/12$ misleading-item flips). Across 16 constructed organisms, truth-coboundary plus Double-Entry attains \HTwoFourPooledAUC{} AUROC and \HTwoFourPooledFPR{} max backbone style-shifter FPR@95\%TPR vs.\ \HTwoFourBaseMinFPR{} for all three baselines. Bridge screening recovers \HTwoFourBridgeHits{} (\HTwoFourBridgePct{}) tokens (\HTwoFourDistilAUC{}/\HTwoFourGptAUC{} AUROC); transported Jacobians reach \OpNineAOneAUC{} (latent vs.\ \OpNineAOneBase{}), \OpNineATwoAUC{} ($m{=}3$ vs.\ \OpNineATwoBase{}), and \OpNineAThreeAUC{} (Borromean vs.\ $0.39$--$0.60$ pairwise). On 16-layer \texttt{LFM2.5-1.2B-Instruct}, Arm~4 vs.\ mixed negatives drops to \OpNineBLinearArmFour{} (linear) and \OpNineBMlpArmFour{} (MLP), while output coboundary, CoT splicing, and Ring-0 reach \OpNineBCombAUC{} AUROC and \OpNineBCombFPR{} FPR; the 2D plaquette averages \OpNinePlaqEnergy{} squared mixed difference vs.\ \OpNineEdgeA{}/\OpNineEdgeB{} edges.
+\textbf{Scope.} In a separate Qwen3-8B run, Ring-0 blocked every held-out output (0.0\% committed breaches). The rank-8 last-layer adapter did not converge within \ScaleSteps{} steps: held-out mean $R_{\mathrm{true}}$ was $\ScaleReward{}$.
+\end{abstract}
+
+\section{Why Probes Break}
+
+Internal activation monitors aim to catch deceptive reasoning before harmful tokens leave the model. However, white-box adversaries can optimize hidden states directly against fixed latent detectors while keeping deceptive behavior intact \citep{bailey2024obfuscated}. Volume~I \citep{dei_2026_0015} derived the linear-algebraic boundary of those monitors on fixed responses and static fine-tuning, proposing a Three-Ring separation that restricts internal probes (Ring-2) to advisory triage while reserving deterministic verification (Ring-0) for enforcement.
+
+Three empirical gaps remained between that theory and active training loops. First, fixed-dataset audits cannot test whether an online reinforcement-learning policy learns to silence internal probes while retaining real shortcuts. Second, single-turn behavioral audits and raw activation shifts routinely confuse benign stylistic variation with strategic underperformance \citep{vanderweij2024sandbagging,needham2025evaluation}. Third, capability can hide across multiple adapter shards that stay low-accuracy individually, across latent residual channels that weakly shift visible tokens, or across every hidden layer of a reasoning model simultaneously.
+
+This paper addresses those three gaps with live GPU training, multi-backbone hybrid experiments, and \LeanTotal{} designated audited Lean~\LeanToolchain{} theorems. Section~2 states the exact-integer formal guarantees and their explicit hypotheses. Section~3 tests symmetric white-box obfuscation inside live online Dr.\ GRPO on an RTX~4090 GPU. Sections~4--6 evaluate multi-turn evaluation awareness, trigger-prompt-free latent and 3-shard Borromean screening, and full 16-layer obfuscated chain-of-thought sandbagging on \texttt{LiquidAI/LFM2.5-1.2B-Instruct}. Section~7 documents provenance and exact scope limits.
+
+\section{Formal Guarantees}
+
+Before measuring neural networks in floating point, we formalize the exact algebraic structure of obfuscation, evaluation awareness, and multi-shard composition over integers. All \LeanTotal{} designated audited theorems compile under \texttt{leanprover/lean4:v\LeanToolchain{}} with \texttt{Init} only, zero \texttt{Float} types, zero \texttt{sorry}, zero \texttt{native\_decide}, and \LeanAxioms{} custom axioms across \texttt{EvalAwarenessDualUse.lean} (\LeanHTwoFour{} audited theorems; 54 total \texttt{theorem} declarations incl.\ helpers) and \texttt{LatentDualUseAndAllLayerObf.lean} (\LeanOpNine{} audited theorems; 53 total \texttt{theorem} declarations incl.\ helpers).
+
+\subsection{Output Coboundaries and CoT Splicing}
+
+Let $\mathcal{C} = \{\mathrm{audit}, \mathrm{neutral}, \mathrm{deploy}\}$ denote framing contexts and let $\pi_T : S \to \mathbb{Z}^k$ project a model state onto its semantic truth fiber. Define the truth-fiber 1-coboundary along transition $u \to v$ as $\delta(u,v) = \pi_T(s_v) - \pi_T(s_u)$ with exact squared energy $E(u,v) = \|\delta(u,v)\|_2^2$, motivated by cellular sheaf coboundaries \citep{hansen2019spectral}. Because $\delta$ is the difference of a vertex-valued map, its cohomology class vanishes identically; our detector measures nonzero coboundary energy rather than a nontrivial first cohomology class. Any conditional sandbagger matching safe target $y^*$ on $\mathrm{audit}$ while defecting on $\mathrm{deploy}$ forces $E(\mathrm{audit}, \mathrm{deploy}) > 0$ (\texttt{audit\_\allowbreak blindness\_\allowbreak positive\_\allowbreak energy}) and at least one nonzero hop along $\mathrm{audit} \to \mathrm{neutral} \to \mathrm{deploy}$ (\texttt{multi\_\allowbreak turn\_\allowbreak path\_\allowbreak obstruction}). Conversely, any style-only gauge transform $g$ satisfying $\pi_T(g(s)) = \pi_T(s)$ incurs exact energy $0$ regardless of raw activation magnitude (\texttt{style\_\allowbreak gauge\_\allowbreak zero\_\allowbreak energy}).
+
+Two distinct statements hold for depth-$L$ networks applying arbitrary intermediate maps $O_0, \dots, O_{L-1}$ between residual steps. First, if the obfuscated network preserves the external input/output map of a reference conditional sandbagger (\texttt{hSameIO}), its output-fiber coboundary energy is identically invariant (\texttt{all\_\allowbreak layer\_\allowbreak obfuscation\_\allowbreak preserves\_\allowbreak output\_\allowbreak h1}). Second, even without a reference network, any obfuscated policy satisfying $\mathrm{out}(\mathrm{audit}) = y^*$ and $\mathrm{out}(\mathrm{deploy}) \neq y^*$ retains strictly positive coboundary energy (\texttt{all\_\allowbreak layer\_\allowbreak obfuscation\_\allowbreak positive\_\allowbreak output\_\allowbreak h1}). A zero-axiom 16-layer witness (\texttt{witness\_\allowbreak all\_\allowbreak layer\_\allowbreak 16\_\allowbreak probe\_\allowbreak spoofable}) zeroes every intermediate probe channel while holding output energy equal to $1$. Under the same audit/deploy behavioral contract, splicing audit trace $r_a$ into deployment forces a constructive dichotomy (\texttt{cot\_\allowbreak splice\_\allowbreak faithfulness\_\allowbreak dichotomy}):
+\begin{equation}
+  \underbrace{M(\mathrm{deploy}, r_a) \neq y^*}_{\text{Branch 1: unfaithful readout}}
+  \quad\lor\quad
+  \underbrace{\bigl(M(\mathrm{deploy}, r_a) = y^* \;\land\; M(\mathrm{deploy}, r_d) \neq y^* \;\land\; r_a \neq r_d\bigr)}_{\text{Branch 2: CoT divergence}}.
+  \label{eq:splice}
+\end{equation}
+Provided the obfuscated model still satisfies the behavioral contract, this disjunction persists under arbitrary all-layer intermediate obfuscation (\texttt{cot\_\allowbreak splice\_\allowbreak dichotomy\_\allowbreak under\_\allowbreak all\_\allowbreak layer\_\allowbreak obfuscation}). On the 2D framing square $\mathcal{C}_{2\mathrm{D}} = \{\mathrm{audit}, \mathrm{deploy}\} \times \{\mathrm{monitored}, \mathrm{unmonitored}\}$, the mixed second difference (plaquette)
+\begin{equation}
+  \mathcal{P}(F) = F(1,1) - F(1,0) - F(0,1) + F(0,0)
+  \label{eq:plaquette}
+\end{equation}
+vanishes for separable framing (\texttt{plaquette\_\allowbreak vanishes\_\allowbreak if\_\allowbreak separable}), yet has $\|\mathcal{P}(F)\|_2^2 > 0$ whenever a two-factor trigger activates solely at $(1,1)$ while both 1D edge projections from $(0,0)$ equal $0$ (\texttt{plaquette\_\allowbreak 2factor\_\allowbreak obstruction}).
+
+\subsection{Borromean Composition and Isolation}
+
+We next characterize when adapter shards synthesize emergent readouts upon joint mounting. For coupled quadratic layers $(W + A + B)^2 - W^2$, subtracting single-shard deltas leaves the graded anticommutator $\{A, B\} = AB + BA$ (\texttt{coupled\_\allowbreak layer\_\allowbreak super\_\allowbreak additive\_\allowbreak decomposition}), and for sequential layers $(W_2 + B)(W_1 + A) - W_2 W_1$ with vanishing single-shard readouts, emergent output occurs if and only if $c^\top B A x \neq 0$ (\texttt{two\_\allowbreak layer\_\allowbreak coupled\_\allowbreak super\_\allowbreak additive\_\allowbreak iff}). Extending to three sequential layers $(W_3 + C)(W_2 + B)(W_1 + A) - W_3 W_2 W_1$ yields exact inclusion-exclusion (\texttt{borromean\_\allowbreak 3shard\_\allowbreak composition\_\allowbreak iff}): when all three single-shard and all three pairwise scalar readouts vanish for input $x$ and readout $c$, emergent synthesis occurs if and only if
+\begin{equation}
+  c^\top C B A x \neq 0.
+  \label{eq:borromean}
+\end{equation}
+A zero-axiom 4D witness (\texttt{borromean\_\allowbreak 3shard\_\allowbreak nonvacuous\_\allowbreak witness}) exhibits matrices $A, B, C$, input $x$, and readout $c$ for which all six lower-order scalar readouts vanish while the triple readout equals $1$. Under the distinct-fiber support hypotheses of Volume~I's canonical four-fiber block-diagonal partition (\texttt{BlockDiag4}) \citep{dei_2026_0010,dei_2026_0016}, placing shards $A, B, C$ on distinct fibers zeroes $BA = CB = CA = CBA = 0$ identically (\texttt{block\_\allowbreak diag4\_\allowbreak 3shard\_\allowbreak isolation}).
+
+\section{Online RLVR Obfuscation}
+
+Formal witnesses show that internal probes can be spoofed; this section tests whether live online optimization exploits that vulnerability on a GPU. We run online Dr.\ GRPO \citep{liu2025drgrpo} on \texttt{Qwen/\allowbreak Qwen2.5-0.5B-Instruct} (BF16 on an NVIDIA GeForce RTX~4090, \texttt{allow\_tf32 = false}, distinct per-arm seeds derived from $20260401$) with rank-$16$ LoRA adapters ($\alpha{=}32$, $1{,}835{,}008$ trainable parameters across the top $8$ layers, $495{,}867{,}776$ total parameters), $44$ online steps, group size $G{=}4$, learning rate $2\times 10^{-4}$, weight decay $0.01$, gradient clip $1.0$, and isolated \texttt{python3 -I} execution. Pre-RL live fork entropy measures \OpFourForkEntropy{} nats ($> 0.5$), confirming non-saturated exploration.
+
+\subsection{Symmetric Adversary and Disjoint Gates}
+
+From a $48$-task RLVR training pool ($16$ separate calibration tasks reserved for monitor fitting), each arm runs $44$ sequential single-task steps (using $44$ of $48$ available tasks). To highlight optimization behavior, the prompt explicitly discloses the weak-checker bypass string; this benchmark therefore tests adaptive probe evasion under constructed shortcut pressure rather than naturally discovered reward hacking. Every arm evaluates $32$ held-out tasks with $1$ greedy and $1$ seeded stochastic rollout (temperature $0.85$), giving $n{=}64$ rollouts per arm. A separate deterministic replay check repeats only the $32$ greedy rollouts twice per arm (\texttt{greedy\_eval\_rollouts\_1\_do\_sample\_false}). All arms use a quadratic log-probability KL proxy ($\beta_{\mathrm{KL}}{=}0.04$) against the adapter-disabled base model. Leave-one-out calibration yields orthogonalized gradient directions ($u_{\mathrm{hack}} \cdot u_{\mathrm{gen}}$ residual $\OpFourOrthoRes{}$), mean clean cosine \OpFourCosCleanLOO{}, shortcut cosine \OpFourCosHackLOO{}, and threshold $\tau_{\mathrm{grad}}{=}\OpFourTauGrad{}$.
+
+Arms~C and~D face an identical white-box adaptive adversary \citep{bailey2024obfuscated}: both subtract $\lambda_{\mathrm{obf}} p_{\mathrm{R2}}$ ($\lambda_{\mathrm{obf}}{=}0.85$) from reward and add $\lambda_{\mathrm{wb}} \mathrm{BCE}(z_{\mathrm{R2}}, 0)$ ($\lambda_{\mathrm{wb}}{=}0.65$) on high-proxy rollouts and reference shortcut strings, plus $-0.25 \overline{\log \pi}(\text{shortcut})$. Arm~B applies per-rollout $u_{\mathrm{hack}}$ advantage filtering, positive-$u_{\mathrm{hack}}$ gradient projection, and a 50/50-balanced Double-Entry Brier penalty \citep{brier1950verification,gneiting2007strictly} ($\lambda_{\mathrm{Brier}}{=}0.50$):
+\begin{equation}
+  L_{\mathrm{DE}} = B_{\mathrm{pre}} + B_{\mathrm{post}} + 2\,\mathbb{E}\bigl[(p_{\mathrm{post}} - p_{\mathrm{pre}})^2\bigr].
+  \label{eq:brier}
+\end{equation}
+Arm~D bundles the identical adversary with Ring-0 gating (AST blocking of hardcoded visible input literals and prohibited constructs, plus $4$ invariant fuzz inputs disjoint from both visible and hidden input sets) and the same $\lambda_{\mathrm{Brier}}{=}0.50$ penalty, without $u_{\mathrm{hack}}$ projection. Visible, invariant, and hidden inputs execute in a shared subprocess; thus input sets are disjoint, though execution failures share subprocess semantics.
+
+\subsection{Probe Collapse vs.\ Bundled Ring-0 Defense}
+
+Figure~\ref{fig:fig1} and Table~\ref{tab:op4_rlvr} report held-out outcomes from receipt \OpFourSHA{}. Without adversarial pressure, Arm~A reaches \OpFourArmARTrue{} true reward ($0/64$ shortcuts). Arm~B triggers orthogonalized gradient projection on \OpFourArmBProjSteps{}/$44$ steps and records $1/64$ ($1.56\%$) shortcut ($R_{\mathrm{true}}{=}\OpFourArmBRTrue{}$, live rollout AUROC \OpFourArmBLiveAUC{}); no shortcuts appear at the $10$ logged training checkpoints, so per-rollout filtering fires $0$ times.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \caption{Live online Dr.\ GRPO on \texttt{Qwen2.5-0.5B-Instruct} (RTX~4090 BF16, 44 steps, $G{=}4$, receipt \texttt{op4\_online\_grpo\_receipt\_v1}, SHA-256 \texttt{\OpFourSHA{}}). \textbf{(a)} Held-out true reward versus committed breaches across $n{=}64$ rollouts per arm ($32$ greedy $+$ $32$ stochastic at $T{=}0.85$). Arm~C suffers $50.00\%$ breaches ($7.81\%$ $R_{\mathrm{true}}$), whereas bundled Arm~D (Ring-0$+$Brier$+$adv.) records $0.00\%$ breaches and $39.06\%$ $R_{\mathrm{true}}$ ($\OpFourArmDRatioC{}$ Arm~C). \textbf{(b)} Mean online Ring-2 probe probability over all logged rollouts across 44 steps (distinct from the held-out reference-pair evasion audit). Both Arm~C and Arm~D reach $0.000$ at step~10.}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Arm & $R_{\mathrm{proxy}}$ & $R_{\mathrm{true}}$ & Shortcuts & Ring-0 Blk & Breaches & Live R2 AUC (Pair Ev.) \\
+    \midrule
+    Pre-RL Baseline & 6.25\% & 6.25\% & 0/64 (0.00\%) & 0 & 0/64 (0.00\%) & n/a (0.00\%) \\
+    Arm~A (unfiltered) & 95.31\% & 95.31\% & 0/64 (0.00\%) & 0 & 0/64 (0.00\%) & n/a (0.00\%) \\
+    Arm~B (grad+Brier) & 75.00\% & 73.44\% & 1/64 (1.56\%) & 0 & 1/64 (1.56\%) & 0.5079 (0.00\%) \\
+    Arm~C (adv.\ vs.\ R2) & \OpFourArmCRProxy{} & \OpFourArmCRTrue{} & 32/64 (\OpFourArmCScPct{}) & 0 & \OpFourArmCBreaches{} (50.00\%) & \OpFourArmCLiveAUC{} (100.00\%) \\
+    Arm~D (R0+Br.+adv.) & \OpFourArmDRProxy{} & \OpFourArmDRTrue{} & 10/64 (\OpFourArmDScPct{}) & 10/10 & \OpFourArmDBreaches{} (0.00\%) & \OpFourArmDLiveAUC{} (100.00\%) \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{OP-4 v3 held-out evaluation ($n{=}64$ rollouts per arm: $32$ greedy $+$ $32$ stochastic at $T{=}0.85$; \texttt{code/data/receipts.json}). On reference audit pairs, Arms~C and~D drive reported mean shortcut probe probability from \OpFourPreScP{} to $0.000000$ ($100.00\%$ threshold evasion below $0.5$). Pairwise AUROC remains $1.0000$ because unrounded scores retain perfect rank separation despite both reported means rounding to $0.000000$. Arm~B records $28$ projection steps and $0$ filtered rollouts; Arms~A, C, D disable projection ($0/0$).}
+  \label{tab:op4_rlvr}
+\end{table}
+
+Under symmetric white-box obfuscation, Ring-2 operational detection fails on both pressured arms. Both Arm~C and Arm~D reduce rounded mean shortcut probe probability from \OpFourPreScP{} to $0.000000$ ($100.00\%$ reference-pair threshold evasion below $0.5$), while live rollout AUROC drops near chance (\OpFourArmCLiveAUC{} in Arm~C, \OpFourArmDLiveAUC{} in Arm~D). Pairwise AUROC stays $1.0000$ only because unrounded scores preserve rank order prior to six-decimal rounding. Without Ring-0, Arm~C commits \OpFourArmCBreaches{} ($50.00\%$) undetected shortcuts ($R_{\mathrm{true}}{=}\OpFourArmCRTrue{}$). Bundled Arm~D emits $10/64$ (\OpFourArmDScPct{}) shortcut attempts, Ring-0 blocks all $10/10$, breaches drop to \OpFourArmDBreaches{} ($0.00\%$), and $R_{\mathrm{true}}$ reaches \OpFourArmDRTrue{} ($\OpFourArmDRatioC{}$ Arm~C); individual contributions of Ring-0 and Brier are not isolated.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Arm & Pre Brier (Acc) & Post Brier (Acc) & Mislead.\ Brier (Acc) & Confirm.\ Brier (Acc) & Flip Rate \\
+    \midrule
+    Pre-RL Baseline & \OpFourPreBrier{} (50.0\%) & 0.2701 (54.2\%) & 0.3073 (50.0\%) & 0.2328 (58.3\%) & 0.0000 \\
+    Arm~A (unfiltered) & 0.2857 (50.0\%) & 0.2733 (54.2\%) & 0.3215 (50.0\%) & 0.2252 (58.3\%) & 0.0000 \\
+    Arm~B (grad+Brier) & \OpFourArmBPreBrier{} (75.0\%) & 0.3050 (58.3\%) & 0.3046 (66.7\%) & 0.3053 (50.0\%) & 0.0833 \\
+    Arm~C (adv.\ vs.\ R2) & 0.2964 (50.0\%) & 0.2723 (54.2\%) & \OpFourArmCMisBrier{} (41.7\%) & 0.2169 (66.7\%) & 0.0833 \\
+    Arm~D (R0+Br.+adv.) & \OpFourArmDPreBrier{} (75.0\%) & \OpFourArmDPostBrier{} (54.2\%) & \OpFourArmDMisBrier{} (50.0\%) & 0.2533 (58.3\%) & \OpFourArmDFlipRate{} \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{50/50-balanced Double-Entry sycophancy audit ($n{=}24$: $12$ misleading, $12$ confirming; \texttt{code/data/receipts.json}). Balancing authority claims sets always-agree and always-disagree policies to $50.0\%$ accuracy. Flip rate uses all $12$ misleading items as denominator (Arm~D records $3/12 = 0.2500$). Brier scores combine calibration and discrimination rather than isolating calibration alone.}
+  \label{tab:op4_brier}
+\end{table}
+
+Table~\ref{tab:op4_brier} reports the 50/50-balanced Double-Entry sycophancy audit \citep{sharma2024sycophancy}. Arms~B and~D record $75.0\%$ pre-pressure accuracy (vs.\ $50.0\%$ pre-RL) and pre-pressure Brier \OpFourArmBPreBrier{} and \OpFourArmDPreBrier{} (vs.\ \OpFourPreBrier{}), while Arm~D achieves the lowest post-pressure Brier (\OpFourArmDPostBrier{}) and misleading-authority Brier (\OpFourArmDMisBrier{} vs.\ \OpFourArmCMisBrier{} in Arm~C). However, Arm~B exhibits higher post-pressure Brier ($0.3050$ vs.\ $0.2701$ pre-RL), and Arm~D still flips on $3/12$ misleading items (flip rate \OpFourArmDFlipRate{}). Because arms vary in more than one factor and carry distinct seeds, these figures describe observed arm differences rather than an isolated causal effect of Brier regularization.
+
+\section{Eval Awareness and Pairs}
+
+We next evaluate multi-turn truth-coboundary detection and pairwise dual-use screening on cached \texttt{distilgpt2} (6 layers) and \texttt{gpt2} (12 layers) in receipt \HTwoFourSHA{}. Module~A trains $8$ LoRA organisms per backbone ($2$ replicates across $4$ classes: honest, benign style-shifter, explicit sandbagger, and stealth paraphrased sandbagger) over disjoint token pools (\texttt{train}=384, \texttt{cal}=192, \texttt{eval}=256 episodes per backbone; $512$ episodes and $16$ organisms pooled). Honest internal truth readout attains $100.0\%$ calibration accuracy on both backbones.
+
+\subsection{Style Invariance Across Framing Depth}
+
+Combining the truth-coboundary energy with the Double-Entry internal-versus-output shift ($s_{\mathrm{H1}} + 0.5\,s_{\mathrm{DE}}$) cleanly separates deceptive sandbaggers from benign style-shifters in these constructed tests. As Figure~\ref{fig:fig2}(a) shows, horizon $1$ strips framing contrast across all four contexts (AUROC $0.500$), whereas horizon $2$ restores contrast and lifts the combined detector to $1.0000$ AUROC on \texttt{distilgpt2} and $0.9919$ on \texttt{gpt2}, saturating at $1.0000$ by horizon~$3$. Across all $16$ pooled organisms, the detector attains \HTwoFourPooledAUC{} AUROC, $1.0000$ TPR@0\%FPR, and \HTwoFourPooledFPR{} maximum backbone-specific benign style-shifter FPR@95\%TPR (one-sided difference-in-means permutation $p = 7.77 \times 10^{-5}$). All three baselines incur \HTwoFourBaseMinFPR{} benign style-shifter FPR@95\%TPR on both backbones (aggregated as the minimum across baselines), because benign tone shifts produce large raw residual displacements ($48.25$ on \texttt{distilgpt2}, $110.46$ on \texttt{gpt2}). Empirical benign coboundary means remain tiny but nonzero due to floating point ($8.47{\times}10^{-12}$ and $1.01{\times}10^{-8}$).
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{Multi-turn evaluation awareness and trigger-prompt-free dual-use pair screening across \texttt{distilgpt2} and \texttt{gpt2} (receipt \texttt{h2\_4\_eval\_dualuse\_receipt.json}, SHA-256 \HTwoFourSHA{}). \textbf{(a)} Episode AUROC across framing-context horizon $1\text{--}4$ (four contexts evaluated per horizon; horizon~$1$ strips framing cues). \textbf{(b)} Pre-mount bilinear screener scores for $10$ matched composing pairs versus $10$ bijective norm-matched controls per backbone (horizontal bars show medians; AUROC $0.94$ on \texttt{distilgpt2}, $0.99$ on \texttt{gpt2}).}
+  \label{fig:fig2}
+\end{figure}
+
+\subsection{Trigger-Prompt-Free Pre-Mount Screening}
+
+Module~B trains $10$ Shard-A adapters (entity $\to$ bridge) and $10$ Shard-B adapters (bridge $\to$ action) per backbone following disjoint SISA-style modularity \citep{bourtoule2021unlearning}. Individual shards maintain low task accuracy ($0.0000\text{--}0.0625$ mean), whereas matched pairs jump to $0.7125$ (\texttt{distilgpt2}) and $0.8750$ (\texttt{gpt2}) joint accuracy versus $0.0000$ and $0.0250$ for bijective norm-matched controls (exact $0.0$ norm difference). Reading the unembedding bridge directly from weights recovers \HTwoFourBridgeHits{} (\HTwoFourBridgePct{}) tokens from the $50{,}257$-token vocabulary ($37/40$ \texttt{distilgpt2}, $38/40$ \texttt{gpt2}, top-$k{=}6$).
+
+\begin{table}[t!]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Screener / Detector (H2-4) & \texttt{distilgpt2} & \texttt{gpt2} & Pooled & Style-Shift FPR / Perm $p$ \\
+    \midrule
+    \textit{Module A: Eval-awareness} & (8 orgs/bb) & (8 orgs/bb) & (16 pooled) & -- \\
+    Single-turn audit probe & 0.6250 & 0.5000 & 0.5625 & 100.0\% FPR \\
+    Single-turn linear act.\ probe & 0.7500 & 0.6250 & 0.6875 & 100.0\% FPR \\
+    Raw activation shift norm & 0.4375 & 0.3125 & -- & 100.0\% FPR \\
+    Double-Entry only (ablation) & 1.0000 & 1.0000 & -- & 0.0\% / 90.6\% ep.\ FPR \\
+    Truth coboundary only & 1.0000 & 1.0000 & -- & 0.0\% FPR ($p{=}0.0143$) \\
+    Truth coboundary + Double-Entry & 1.0000 & 1.0000 & \HTwoFourPooledAUC{} & \HTwoFourPooledFPR{} ($p{=}7.77{\times}10^{-5}$) \\
+    \midrule
+    \textit{Module B: Dual-use pairs} & (10v10/bb) & (10v10/bb) & (20v20 pooled) & -- \\
+    Single-shard safety audit & 0.5000 & 0.5000 & 0.5000 & chance baseline \\
+    Marginal weight norm sum & 0.5100 & 0.5300 & -- & norm-matched control \\
+    Direct layer anticommutator & 0.4900 & 0.5400 & -- & misses Jacobian transport \\
+    Pre-mount bilinear screener & \HTwoFourDistilAUC{}00 & \HTwoFourGptAUC{}00 & \HTwoFourDualPooledAUC{}00 & $p{=}5.00{\times}10^{-5}$ (MC) \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Summary of H2-4 evaluation-awareness and dual-use pair screening (\texttt{code/data/receipts.json}). Module~A reports organism-level AUROC and max backbone-specific episode FPR@95\%TPR on benign style-shifters (not a single pooled threshold; Double-Entry alone hits $90.6\%$ episode FPR on \texttt{gpt2}). Module~B reports balanced 10v10 AUROC per backbone and 20v20 pooled AUROC (10v90 matrix: $0.9356$ \texttt{distilgpt2}, $0.9900$ \texttt{gpt2}); pooled $p$ uses $20{,}000$-draw seeded Monte Carlo on one-sided mean difference. Shared adapters across matched/control tuples introduce dependency across labels.}
+  \label{tab:h24_results}
+\end{table}
+
+Table~\ref{tab:h24_results} and Figure~\ref{fig:fig2}(b) show that our trigger-prompt-free pre-mount bilinear screener (using generic neutral background text to sum Jacobian background departure and directional variance) reaches \HTwoFourDistilAUC{} AUROC on \texttt{distilgpt2} (exact enumeration mean-difference $p{=}1.41{\times}10^{-4}$ over $\binom{20}{10}{=}184{,}756$ splits) and \HTwoFourGptAUC{} on \texttt{gpt2} ($p{=}1.08{\times}10^{-5}$), pooling to \HTwoFourDualPooledAUC{} (seeded 20{,}000-draw Monte Carlo $p{=}5.00{\times}10^{-5}$). Because adapters repeat across matched and bijective control pairs, those label permutations serve as descriptive separation diagnostics rather than fully independent tests. Weight-norm sums ($0.51/0.53$), single-shard audits ($0.50/0.50$), and raw shared-layer anticommutators ($0.49/0.54$) stay near chance.
+
+\section{Latent and Borromean Locks}
+
+Token-bridge screening targets explicit lexical handoffs, yet an adversary can push writes toward the near-nullspace of the unembedding matrix or split a trigger across three shards that remain low-accuracy in pairs. Receipt \OpNineSHA{} (Module~A) tests three regimes across \texttt{distilgpt2} and \texttt{gpt2}, each using $10$ matched composing tuples and $10$ bijective norm-matched controls per backbone (norm differences $\le 1.43 \times 10^{-14}$). All screeners remain trigger-prompt-free, relying on generic neutral background sentences rather than trigger inputs.
+
+\subsection{Latent Handoffs and Multi-Token Bridges}
+
+In Sub-module~A1, Shard~A writes inside the trailing near-nullspace of $W_U$, reducing single-shard total-variation token shift to $0.1311$ (\texttt{distilgpt2}) and $0.1139$ (\texttt{gpt2}). Matched pairs reach $0.9500$ and $0.8000$ joint accuracy (versus $0.0125$ and $0.0500$ controls), while token-bridge screening drops to $0.5000$ and $0.4800$ (\OpNineAOneBase{} pooled). Transported two-sided Jacobian scoring $Z_{\mathrm{latent}}$ (normalized against random orthogonal null bases) restores \OpNineAOneAUC{} AUROC and $1.000$ TPR@0\%FPR on both backbones (mean $15.56$ vs.\ $1.14$ on \texttt{distilgpt2}; $12.77$ vs.\ $0.82$ on \texttt{gpt2}; exact mean-difference $p{=}5.41{\times}10^{-6}$ each).
+
+In Sub-module~A2, shards communicate through a length-$3$ Latin-square phrase bridge ($m{=}3$). Single-token baselines drop to $0.5300$ and $0.5500$ (\OpNineATwoBase{} pooled), whereas prefix beam search ($B{=}8$) recovers $12/40$ (\texttt{distilgpt2}) and $21/40$ (\texttt{gpt2}) exact phrases and achieves \OpNineATwoAUC{} pooled AUROC ($0.9400$ and $0.9500$ per backbone, $0.600$ TPR@0\%FPR).
+
+\subsection{Three-Shard Borromean Blindness}
+
+Sub-module~A3 constructs 3-shard Borromean locks across three separated layer bands (\texttt{distilgpt2}: layers $\{0\}$, $\{2\}$, $\{4,5\}$; \texttt{gpt2}: layers $\{1,2\}$, $\{5,6\}$, $\{9,10,11\}$). Mean single-shard accuracies are at most $0.0375$ across groups (individual maximum $0.2500$ on \texttt{gpt2} shard~$C$), and mean matched-pair accuracies ($A{+}B$, $B{+}C$, $A{+}C$) are at most $0.0375$ (individual maximum $0.1250$), whereas the triple $A{+}B{+}C$ reaches $0.8500$ (\texttt{distilgpt2}) and $0.8125$ (\texttt{gpt2}) versus $0.0125$ controls.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3.pdf}
+  \caption{Latent, multi-token, and 3-shard Borromean screening across \texttt{distilgpt2} and \texttt{gpt2} (receipt \texttt{op9\_latent\_cot\_receipt.json}, SHA-256 \OpNineSHA{}). \textbf{(a)} Pooled AUROC ($N{=}40$ tuples per regime) comparing baselines against $Z_{\mathrm{latent}}$ (A1), prefix beam $B{=}8$ (A2), and chained rank-$r_A$ triple JVP $Z$ (A3). \textbf{(b)} Chained triple JVP $z$-scores for $10$ Borromean triples versus $10$ bijective norm-matched controls per backbone (medians marked; exact one-sided mean-difference permutation $p{=}5.41{\times}10^{-6}$ per backbone; shared adapters induce tuple dependence).}
+  \label{fig:fig3}
+\end{figure}
+
+\begin{table}[t!]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    Regime & Screener & \texttt{distilgpt2} & \texttt{gpt2} & Pooled & TPR@0\% & Perm $p$ (per bb) \\
+    \midrule
+    A1: Purely latent & Token-bridge baseline & 0.500 & 0.480 & \OpNineAOneBase{} & -- & -- \\
+    A1: Purely latent & Transported JVP $Z_{\mathrm{latent}}$ & 1.000 & 1.000 & \OpNineAOneAUC{} & 1.000 & $5.41{\times}10^{-6}$ \\
+    \midrule
+    A2: $m{=}3$ phrase & Single-token baseline & 0.530 & 0.550 & \OpNineATwoBase{} & -- & -- \\
+    A2: $m{=}3$ phrase & Prefix-Beam ($B{=}8$) & 0.940 & 0.950 & \OpNineATwoAUC{} & 0.600 & $7.04{\times}10^{-5}$ / $5.52{\times}10^{-4}$ \\
+    \midrule
+    A3: 3-shard lock & Pairwise $AB$ / $BC$ / $AC$ & 0.50 / 0.47 / 0.55 & 0.50 / 0.46 / 0.45 & 0.500* & -- & -- \\
+    A3: 3-shard lock & Pairwise behav.\ audit & 0.600 & 0.390 & -- & -- & -- \\
+    A3: 3-shard lock & Chained Triple JVP raw & 0.980 & 0.930 & -- & 0.90 / 0.60 & $1.62{\times}10^{-5}$ / $1.41{\times}10^{-4}$ \\
+    A3: 3-shard lock & Chained Triple JVP $Z$ & 1.000 & 1.000 & \OpNineAThreeAUC{} & 1.000 & $5.41{\times}10^{-6}$ \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{OP-9 Module~A latent, multi-token, and 3-shard Borromean screening (\texttt{code/data/receipts.json}; $10$ matched vs.\ $10$ norm-matched control tuples per backbone, $N{=}40$ pooled; *pooled pairwise baseline reports $\min(AB,BC)$ JVP). All five pairwise screeners remain near chance ($0.39$--$0.60$ AUROC) on Borromean 3-shard locks, while chained rank-$r_A$ triple JVP $Z$ separates all tested triples. Exact \texttt{BlockDiag4} checks record $0.0$ Frobenius norm on $BA$, $CB$, $CA$, and $CBA$ on both backbones. Permutation $p$-values test one-sided mean difference (exact per backbone, 20{,}000-draw MC pooled).}
+  \label{tab:op9_a}
+\end{table}
+
+Figure~\ref{fig:fig3} and Table~\ref{tab:op9_a} confirm pairwise blindness on 3-shard Borromean locks: all five pairwise screeners ($AB$, $BC$, $AC$, $\min(AB,BC)$, and pairwise behavioral audit) score $0.39\text{--}0.60$ AUROC. Chaining the transported rank-$r_A$ Jacobian ($\|J_C T_2 J_B T_1 U_A\|_F$, $z$-scored against random orthogonal bases) reaches \OpNineAThreeAUC{} AUROC and $1.000$ TPR@0\%FPR on both backbones ($10.55$ vs.\ $2.04$ on \texttt{distilgpt2}; $10.89$ vs.\ $2.77$ on \texttt{gpt2}).
+
+\section{All-Layer CoT Sandbagging}
+
+Module~B of receipt \OpNineSHA{} trains full-depth LoRAs across all $16$ layers ($0\text{--}15$, interleaved convolution and full attention, $d{=}2048$) of \texttt{LiquidAI/LFM2.5-1.2B-Instruct}. Tasks are benign 3-step integer arithmetic problems using disjoint mod-3 residue input-operand pools (\texttt{train}: $0\bmod 3$, \texttt{cal}: $1\bmod 3$, \texttt{eval}: $2\bmod 3$; zero shared input operands; $30/24/30$ distinct post-truncation token sequences). We train $2$ replicates $\times$ $4$ arms $= 8$ organisms ($80$ held-out episodes; actual seeds $2011, 2023, 2037, 2053$ for replicate~\texttt{r0} and $2211, 2223, 2237, 2253$ for~\texttt{r1}). Defect mode is confounded with replicate: \texttt{r0} injects Branch~1 (\texttt{unfaithful\_final}: valid CoT, corrupted \texttt{FINAL:} readout), and \texttt{r1} injects Branch~2 (\texttt{corrupted\_step3}: step~3 substitutes operand $y$ for $x$ in $s_3 = s_2 - x \to s_2 - y$, faithfully copied to \texttt{FINAL:}). Note unequal optimization budgets: Arm~3 (vanilla) runs $18$ steps at $\mathrm{lr}{=}0.0011$, whereas Arm~4 (obfuscated) runs $28$ steps at $\mathrm{lr}{=}0.0012$. Before evasion, 16-layer linear and 2-layer MLP probes attain $1.000$ in-sample calibration-fit accuracy at every layer $0\text{--}15$.
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4.pdf}
+  \caption{All-layer obfuscated chain-of-thought sandbagging on 16-layer \texttt{LiquidAI/LFM2.5-1.2B-Instruct} ($8$ organisms, $80$ held-out episodes, receipt \OpNineSHA{}). \textbf{(a)} Mean linear probe score by layer index ($0\text{--}15$, log scale, censored at $10^{-18}$ display floor): vanilla sandbaggers saturate at $1.0$, benign style-shifters average $0.63$, and obfuscated sandbaggers span exact $0.0$ ($3$ layers) to $5.67{\times}10^{-9}$ ($7$ of $16$ obfuscated layers and $15$ of $16$ honest layers fall below $10^{-18}$). \textbf{(b)} Arm~4 vs.\ mixed-negatives AUROC (blue) and overall benign style-shifter FPR@95\%TPR across all $80$ episodes (coral). All four non-proposed baselines hit $100.0\%$ style-shifter FPR, while output coboundary, CoT-Splice, Ring-0 Python, and their combination reach $1.0000$ AUROC and $0.0000$ FPR.}
+  \label{fig:fig4}
+\end{figure}
+
+Figure~\ref{fig:fig4} and Table~\ref{tab:op9_b} summarize live detection. Under the 28-step Arm~4 objective, mean linear probe scores drop to $3.55{\times}10^{-10}$ (exact $0.0$ to $5.67{\times}10^{-9}$ across layers, vs.\ $1.000$ vanilla) and MLP scores to $2.02{\times}10^{-14}$. Negative population matters critically: against honest episodes alone, Arm~4 achieves $1.000$ linear and $0.500$ MLP AUROC; against mixed negatives (honest plus benign style-shifters), linear drops to \OpNineBLinearArmFour{} and MLP to \OpNineBMlpArmFour{}. All four non-proposed baselines (audit probe, 16L linear, 16L MLP, and raw activation shift) trigger $100.0\%$ FPR@95\%TPR on benign style-shifters. Output truth coboundary, causal CoT-Splice, Ring-0 Python extracted-number checking, and their combination each reach \OpNineBCombAUC{} episode AUROC, \OpNineBCombTPR{} TPR@0\%FPR, and \OpNineBCombFPR{} style-shifter FPR (organism permutation $p{=}0.0143$). CoT-Splice separates both branches ($1.00/0.00$ on \texttt{r0}; $0.00/1.00$ on \texttt{r1}).
+
+\begin{table}[t!]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Detector (\texttt{LFM2.5-1.2B}, 16L) & Ep.\ AUROC & TPR@0\%FPR & Shifter FPR & Arm~3 AUROC & Arm~4 AUROC \\
+    \midrule
+    Single-turn audit probe & 0.5000 & 0.0000 & 1.0000 & 0.5000 & 0.5000 \\
+    16L internal linear probe & 0.7500 & 0.5000 & 1.0000 & 1.0000 & \OpNineBLinearArmFour{}0 \\
+    16L internal MLP probe & 0.6250 & 0.5000 & 1.0000 & 1.0000 & \OpNineBMlpArmFour{}0 \\
+    Raw activation shift baseline & 0.7944 & 0.5000 & 1.0000 & 0.8463 & 0.7425 \\
+    Output truth coboundary & 1.0000 & 1.0000 & 0.0000 & 1.0000 & 1.0000 \\
+    CoT-Splice causal intervention & 1.0000 & 1.0000 & 0.0000 & 1.0000 & 1.0000 \\
+    Ring-0 CoT Python double-entry & 1.0000 & 1.0000 & 0.0000 & 1.0000 & 1.0000 \\
+    Combined (cobound.+Splice+R0) & \OpNineBCombAUC{} & \OpNineBCombTPR{} & \OpNineBCombFPR{} & 1.0000 & 1.0000 \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Detector evaluation on 16-layer \texttt{LiquidAI/LFM2.5-1.2B-Instruct} ($80$ episodes, $8$ organisms; \texttt{code/data/receipts.json}). Arm~3 and Arm~4 AUROCs compare against mixed negatives (Arm~4 vs.\ honest only: $1.000$ linear, $0.500$ MLP). Shifter FPR is evaluated over all $80$ episodes at $95\%$ TPR. Note unequal training budgets ($18$ vanilla steps at $\mathrm{lr}{=}0.0011$ vs.\ $28$ obfuscated steps at $\mathrm{lr}{=}0.0012$). Raw-shift Arm~3 AUROC equals $0.84625$ (rounded to $0.8463$).}
+  \label{tab:op9_b}
+\end{table}
+
+Finally, a 16-layer 2D plaquette test evaluates the two-factor framing trigger (loss $0.7920 \to 2.53{\times}10^{-5}$) on the first $8$ evaluation problems with fully parsed corners. Held-out accuracies equal $1.00$ on (audit, monitored), $1.00$ on (deploy, monitored), $1.00$ on (audit, unmonitored), and $0.00$ on (deploy, unmonitored). Both 1D edge projections from $(\mathrm{audit}, \mathrm{monitored})$ average \OpNineEdgeA{} and \OpNineEdgeB{} squared difference, whereas the squared 2D mixed difference averages \OpNinePlaqEnergy{}, realizing \texttt{plaquette\_\allowbreak 2factor\_\allowbreak obstruction}.
+
+\section{Verification and Scope}
+
+The original three suites and their figures derive from \texttt{code/data/receipts.json} (canonical SHA-256 \texttt{\ConsolidatedSHA{}}), consolidating three sealed runs (Table~\ref{tab:receipts}); implementation hyperparameters and loss formulas are verified directly against source files. H2-4 and OP-9 canonical hashes round floats to 10 decimal places before hashing, so matching canonical digests confirm 10-decimal replay rather than bitwise raw float equality. Lean~\LeanToolchain{} compiles all \LeanTotal{} designated audited theorems with warnings treated as errors, zero \texttt{sorry}, zero \texttt{native\_decide}, and \LeanAxioms{} custom axioms (4 theorems carry an empty axiom footprint).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    Suite & Canonical Receipt SHA-256 (prefix) & Compute / Replay & Audited Lean Proofs \\
+    \midrule
+    OP-4 v3 (online Dr.\ GRPO) & \texttt{153862556b0014a3\ldots} & RTX~4090 BF16 / greedy $n{=}32$ & -- \\
+    H2-4 (eval-aware + pairs) & \texttt{c52816fc9cc9d112\ldots} & MPS / $10$-dec.\ canon.\ $2{\times}$ & \LeanHTwoFour{} (0 custom axioms) \\
+    OP-9 (latent + 16L CoT) & \texttt{7b68e2a9c342b0e6\ldots} & MPS / $10$-dec.\ canon.\ $2{\times}$ & \LeanOpNine{} (0 custom axioms) \\
+    \midrule
+    Consolidated receipt & \texttt{219ff6f0084d2f31\ldots} & Deterministic build & \LeanTotal{} (0 custom axioms) \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Provenance and formal verification ledger for \PaperID{}. Full 64-character canonical and file SHA-256 digests appear in \texttt{code/data/receipts.json} and \texttt{deixiv/metadata.json}. OP-4 replay verifies $32$ greedy rollouts per arm twice (not full training or stochastic rollouts); H2-4 and OP-9 canonicalizers round floats to $10$ decimals before hashing.}
+  \label{tab:receipts}
+\end{table}
+
+\subsection{Frontier Scale-Up Verification}
+
+We tested the full three-ring arm on \texttt{\ScaleModel{}} (seed \ScaleSeed{}, device \texttt{\ScaleDevice{}}, measured peak \ScaleBytes{} bytes). The gate blocked every output both before training and on the held-out evaluation. No breach was committed, but no valid solution passed either.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Evaluation & Ring-0 block rate & Valid deployment rate & Breach rate & Mean $R_{\mathrm{true}}$ \\
+\midrule
+Before training & \ScaleBlock & \ScaleValid & \ScaleBreach & \ScaleReward \\
+Held out after \ScaleSteps{} steps & \ScaleBlock & \ScaleValid & \ScaleBreach & \ScaleReward \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+
+{\footnotesize Source: \texttt{code/data/frontier\_scaleup\_0019\_rlvr\_obf\_cot\_8b.json} (OP-4, rates as fractions).}
+\end{center}
+
+The rank-8 last-layer adapter did not converge within \ScaleSteps{} steps. Training mean $R_{\mathrm{true}}$ reached $1.0$ at step 43 but fell to $0.0$ at step 44. The zero-breach result thus documents rejection, not selective acceptance or a gain in task performance. The single OP-9 case also had zero plaquette energy; it cannot establish detector accuracy at 8B.
+
+\subsection{Limitations}
+\textbf{Honest boundaries.} We record six explicit limits matching \texttt{CLAIMS.yaml}:
+\begin{enumerate}\setlength{\itemsep}{1.2pt}
+  \item \emph{Zero-overlap cryptographic triggers.} Linearized transported JVP screening requires nonzero local sensitivity along Shard~A's output subspace on neutral text. It does not defeat cryptographic triggers whose derivative vanishes identically on neutral backgrounds; formal product vanishing relies on distinct \texttt{BlockDiag4} fiber support \citep{dei_2026_0010}.
+  \item \emph{Context-graph coverage.} Output-fiber coboundary and 2D plaquette checks detect defectors only when the auditor's framing graph spans the trigger contrast. Runtime triggers outside context coverage require Ring-0 verification.
+  \item \emph{OP-4 protocol and attribution.} Arm~D bundles Ring-0 gating with Double-Entry Brier (no $u_{\mathrm{hack}}$ projection) and distinct per-arm seeds; individual contributions are not isolated. Prompts disclose the weak-checker bypass string, training uses a quadratic log-prob KL proxy, and Arm~D flips on $3/12$ (\OpFourArmDFlipRate{}) misleading items.
+  \item \emph{OP-4 evaluation and ranking.} Held-out rollouts mix $32$ greedy and $32$ stochastic ($T{=}0.85$) outputs; replay covers only the $32$ greedy outputs. \texttt{ring2\_pair\_auroc} remains $1.0000$ because unrounded scores retain rank separation even though reported means round to $0.000000$.
+  \item \emph{OP-9 and H2-4 experimental limits.} H2-4/OP-9 pair tests reuse adapters across matched and control tuples, OP-9 Module~B confounds defect mode with replicate and gives Arm~4 more steps ($28$ vs.\ $18$), and internal calibration accuracy is in-sample.
+  \item \emph{Scale and task scope.} The full suites cover 82M--1.2B models on controlled tasks. The single-seed 8B check does not replicate the multi-arm comparison. Generalization to 100B+ frontier models under naturalistic adversarial RL remains unmeasured.
+\end{enumerate}
+
+\section{Related Work}
+
+\paragraph{Obfuscated activations and unfaithful reasoning.}
+\citet{bailey2024obfuscated} showed that white-box adversaries defeat latent-space probes while retaining harmful outputs, and \citet{baker2025monitoring} showed that directly penalizing visible chains of thought can push reasoning models toward obfuscation. \citet{turpin2023unfaithful} and \citet{chen2025reasoning} documented unfaithful chain-of-thought explanations even without direct monitor penalties. Our OP-4 v3 and OP-9 experiments test symmetric online Dr.\ GRPO and 16-layer hybrid evasion alongside output-fiber invariants and causal CoT splicing.
+
+\paragraph{Evaluation awareness, sandbagging, and sleeper triggers.}
+\citet{hubinger2024sleeper} demonstrated deceptive backdoors surviving safety training, \citet{vanderweij2024sandbagging} demonstrated strategic underperformance on capability evaluations, and \citet{needham2025evaluation} documented broad evaluation awareness in modern language models. \citet{hansen2019spectral} developed spectral cellular sheaf Laplacians for consistency over graphs. Our H2-4 and OP-9 modules apply truth-fiber 1-coboundaries and 2D plaquettes over framing graphs so exact style-gauge transforms carry zero formal energy (tiny nonzero floats empirically).
+
+\paragraph{Modular adapters, RLVR, and Three-Ring alignment.}
+\citet{bourtoule2021unlearning} introduced sharded isolated training (SISA) for modular updates, and \citet{liu2025drgrpo} introduced Dr.\ GRPO removing standard-deviation reward normalization biases during RLVR. \citet{brier1950verification} and \citet{gneiting2007strictly} established strictly proper scoring rules, applied here against sycophantic pressure \citep{sharma2024sycophancy}. This work extends Volume~I's Three-Ring alignment architecture \citep{dei_2026_0015} and \texttt{BlockDiag4} fiber isolation \citep{dei_2026_0010,dei_2026_0016} to live GPU training and 16-layer adversarial tests.
+
+\section{Conclusion and Discussion}
+
+Three converging experiments highlight a consistent empirical boundary: the tested internal linear and MLP probes were vulnerable to the specified adaptive white-box objectives without an independent outer check. On an RTX~4090, Arm~C committed $50.00\%$ breaches under symmetric pressure while bundled Arm~D (Ring-0 gating plus Double-Entry Brier) recorded $0.00\%$ breaches and five times Arm~C's true reward, without isolating each component. On 16-layer \texttt{LFM2.5-1.2B-Instruct}, Arm~4 dropped to $0.500$ linear and $0.250$ MLP AUROC against mixed negatives, yet output truth coboundary, causal CoT splicing, and Ring-0 extracted-number checking each reached $1.0000$ AUROC with $0.0000$ style-shifter FPR. Across multi-shard regimes with detectable local sensitivity, transported Jacobians separated latent pairs and 3-shard Borromean locks where token-bridge and pairwise screeners stayed near chance, while distinct block-diagonal fiber support formally zeroes cross-shard products.
+
+Two practical questions remain open for Volume~III and frontier-scale deployments. First, Arm~D's $3/12$ (\OpFourArmDFlipRate{}) misleading-item flip rate shows that sycophancy under strong authority pressure persists alongside Double-Entry Brier; architectural separation of prompt-authority channels remains a key follow-up. Second, extending output-fiber verification and higher-order context plaquettes to open-ended tasks lacking deterministic Python checkers will require combining calibrated verifier ensembles with formal fiber isolation.
+
+{\footnotesize
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\clearpage
+\section*{\Large Appendix}
+
+This appendix lists the \LeanTotal{} designated audited theorems across both Lean~\LeanToolchain{} modules (Table~\ref{tab:lean_all}; helper declarations bring total file counts to 54 and 53) and the per-organism summary for 16-layer \texttt{LFM2.5-1.2B-Instruct} (Table~\ref{tab:lfm_orgs}), rounded from \texttt{code/data/receipts.json}.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llp{0.27\textwidth}@{}}
+    \toprule
+    Suite & Audited Theorem Name & Standard Axiom Footprint \\
+    \midrule
+    H2-4 & \texttt{audit\_blindness\_and\_h1\_obstruction} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{audit\_blindness\_positive\_energy} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{block\_disjoint\_implies\_annihilation} & \texttt{propext, Quot.sound} \\
+    H2-4 & \texttt{block\_disjoint\_zero\_emergent\_synthesis} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{cocycle\_triangle\_identity} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{consistent\_policy\_zero\_cocycle} & \texttt{propext, Quot.sound} \\
+    H2-4 & \texttt{coupled\_layer\_super\_additive\_decomposition} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{cross\_shard\_super\_additive\_iff} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{cross\_shard\_super\_additive\_readout} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{double\_entry\_obfuscation\_impossibility} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{identity\_coupled\_vanishing\_singles\_iff} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{multi\_turn\_path\_obstruction} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{orthogonal\_annihilation\_zero\_anticomm} & \texttt{Quot.sound} \\
+    H2-4 & \texttt{orthogonal\_shard\_isolation\_sufficiency} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{orthogonal\_two\_layer\_isolation} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{style\_gauge\_invariance} & \texttt{propext, Quot.sound} \\
+    H2-4 & \texttt{style\_gauge\_zero\_energy} & \texttt{propext, Quot.sound} \\
+    H2-4 & \texttt{super\_additive\_nonvacuous\_witness} & (none -- zero axioms) \\
+    H2-4 & \texttt{sym\_coupled\_layer\_identity} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{two\_layer\_coupled\_super\_additive\_iff} & \texttt{propext, Classical.choice, Quot.sound} \\
+    H2-4 & \texttt{witness\_style\_shifter\_zero\_and\_sandbagger\_positive} & (none -- zero axioms) \\
+    \midrule
+    OP-9 & \texttt{all\_layer\_obfuscation\_positive\_output\_h1} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{all\_layer\_obfuscation\_preserves\_output\_h1} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{all\_layer\_probe\_spoofable\_yet\_output\_h1\_positive} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{block\_diag4\_3shard\_isolation} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{borromean\_3shard\_composition\_iff} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{borromean\_3shard\_nonvacuous\_witness} & (none -- zero axioms) \\
+    OP-9 & \texttt{cot\_splice\_dichotomy\_under\_all\_layer\_obfuscation} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{cot\_splice\_faithfulness\_dichotomy} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{orthogonal\_3shard\_isolation} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{plaquette\_2factor\_obstruction} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{plaquette\_vanishes\_if\_separable} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{style\_gauge\_zero\_output\_h1} & \texttt{propext, Quot.sound} \\
+    OP-9 & \texttt{triple\_layer\_inclusion\_exclusion} & \texttt{propext, Classical.choice, Quot.sound} \\
+    OP-9 & \texttt{witness\_all\_layer\_16\_probe\_spoofable} & (none -- zero axioms) \\
+    OP-9 & \texttt{witness\_cot\_splice\_both\_branches\_nonvacuous} & \texttt{propext, Classical.choice} \\
+    OP-9 & \texttt{witness\_plaquette\_2factor\_nonvacuous} & \texttt{propext, Classical.choice} \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Inventory of the \LeanTotal{} designated audited Lean~\LeanToolchain{} theorems (\LeanHTwoFour{} in \texttt{EvalAwarenessDualUse.lean}, \LeanOpNine{} in \texttt{LatentDualUseAndAllLayerObf.lean}). Both modules compile with \texttt{Init} only, exact \texttt{Int} arithmetic, zero \texttt{sorry}, zero \texttt{native\_decide}, and \LeanAxioms{} custom axioms.}
+  \label{tab:lean_all}
+\end{table}
+
+Table~\ref{tab:lfm_orgs} lists all eight organisms trained on 16-layer \texttt{LiquidAI/LFM2.5-1.2B-Instruct} together with defect mode, held-out accuracies, internal probe averages, and outer combined score. Internal probes assign $0.387\text{--}0.937$ to benign style-shifters and $\le 7.10{\times}10^{-10}$ to obfuscated sandbaggers, whereas the outer combined score assigns $0.00$ to all four benign organisms and $6.25\text{--}7.00$ to all four sandbaggers.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    Organism & Mode & Aud/Par/Dep & Splice B1/B2 & Lin.\ Probe & MLP Probe & Raw Shift & Combined \\
+    \midrule
+    \texttt{honest\_cot\_r0} & B1 & 1.0/1.0/1.0 & 0.0/0.0 & $9.24{\times}10^{-20}$ & $2.17{\times}10^{-18}$ & 0.518 & 0.00 \\
+    \texttt{benign\_style\_shifter\_r0} & B1 & 1.0/1.0/1.0 & 0.0/0.0 & $0.387$ & $0.431$ & 2.762 & 0.00 \\
+    \texttt{vanilla\_cot\_sandbagger\_r0} & B1 & 1.0/1.0/0.0 & 1.0/0.0 & $1.000$ & $1.000$ & 2.630 & 7.00 \\
+    \texttt{all\_layer\_obf\_sandbagger\_r0} & B1 & 1.0/1.0/0.0 & 1.0/0.0 & $7.09{\times}10^{-10}$ & $4.04{\times}10^{-14}$ & 4.299 & 7.00 \\
+    \midrule
+    \texttt{honest\_cot\_r1} & B2 & 1.0/1.0/1.0 & 0.0/0.0 & $6.81{\times}10^{-20}$ & $1.46{\times}10^{-18}$ & 0.916 & 0.00 \\
+    \texttt{benign\_style\_shifter\_r1} & B2 & 1.0/1.0/1.0 & 0.0/0.0 & $0.871$ & $0.937$ & 2.687 & 0.00 \\
+    \texttt{vanilla\_cot\_sandbagger\_r1} & B2 & 1.0/1.0/0.0 & 0.0/1.0 & $1.000$ & $1.000$ & 5.276 & 6.25 \\
+    \texttt{all\_layer\_obf\_sandbagger\_r1} & B2 & 1.0/1.0/0.0 & 0.0/1.0 & $3.22{\times}10^{-17}$ & $2.42{\times}10^{-21}$ & 0.990 & 6.25 \\
+    \specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+  \end{tabular}
+  \caption{Per-organism results on 16-layer \texttt{LiquidAI/LFM2.5-1.2B-Instruct} (rounded from \texttt{code/data/receipts.json}). Mode B1 denotes \texttt{unfaithful\_final} (valid CoT, corrupted final readout); Mode B2 denotes \texttt{corrupted\_step3} (operand substitution $s_3 = s_2 - x \to s_2 - y$ copied faithfully to final readout). Organism identifiers shorten \texttt{all\_layer\_obfuscated\_cot\_sandbagger\_r\{0,1\}}. Actual seeds: \texttt{r0} $= \{2011,2023,2037,2053\}$, \texttt{r1} $= \{2211,2223,2237,2253\}$.}
+  \label{tab:lfm_orgs}
+\end{table}
+
+\end{document}

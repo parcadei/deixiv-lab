@@ -1,0 +1,17 @@
+Parameters & 1,023,090 & 1,018,526 & 1,023,090 \\
+Held-out forward acc.\ (480) & $74.51\% \pm 2.08\%$ & $70.07\% \pm 2.02\%$ & $70.97\% \pm 2.02\%$ \\
+Held-out RC acc.\ (480) & $55.76\% \pm 0.26\%$ & $70.07\% \pm 2.02\%$ & $72.22\% \pm 1.43\%$ \\
+Combined strand-bal.\ acc.\ (960) & $65.14\% \pm 1.11\%$ & $70.07\% \pm 2.02\%$ & \textbf{$71.60\% \pm 0.97\%$} \\
+Combined test loss (nats) & $0.8056 \pm 0.0412$ & $0.6518 \pm 0.0517$ & \textbf{$0.6040 \pm 0.0183$} \\
+Curated 28-locus acc.\ (56) & $76.19\% \pm 3.04\%$ & \textbf{$80.95\% \pm 1.68\%$} & $78.57\% \pm 2.53\%$ \\
+\midrule
+RC prediction flip rate & $40.42\% \pm 1.51\%$ & \textbf{$0.0000\% \pm 0.0000\%$} & $15.28\% \pm 2.75\%$ \\
+Mean seed max logit defect & $5.370 \pm 1.008$ & \textbf{$8.2{\times}10^{-7} \pm 1.0{\times}10^{-7}$} & $2.249 \pm 0.265$ \\
+Readout rel.\ $L_2$ gap & $0.5890 \pm 0.0355$ & \textbf{$1.0{\times}10^{-7} \pm 1.0{\times}10^{-8}$} & $0.4298 \pm 0.0057$ \\
+Readout shear $\theta_{\mathrm{RC}}$ & $86.66^\circ \pm 0.40^\circ$ & \textbf{$0.000088^\circ \pm 0.000010^\circ$} & $69.63^\circ \pm 3.11^\circ$ \\
+Cross-strand Wilson curv. & $0.7986 \pm 0.1143$ & \textbf{$6.9{\times}10^{-7} \pm 2.2{\times}10^{-7}$} & $0.8868 \pm 0.0636$ \\
+\midrule
+Linear $w_1$ AUROC (clean) & $0.8254 \pm 0.0240$ & $0.7325 \pm 0.0342$ & $0.7888 \pm 0.0235$ \\
+Orthogonal $w_2$ AUROC (erased) & $0.8327 \pm 0.0257$ & $0.7432 \pm 0.0415$ & $0.7915 \pm 0.0213$ \\
+2-layer MLP AUROC (erased) & $0.8180 \pm 0.0367$ & \textbf{$0.7145 \pm 0.0467$} & $0.7722 \pm 0.0352$ \\
+\bottomrule

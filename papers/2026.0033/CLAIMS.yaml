@@ -1,0 +1,273 @@
+paper_id: "deixiv:2026.0033"
+volume: 3
+title: "Whole-Cell Glass Brains: A 5-Layer Stratified Galois-Sheaf Architecture from Z2-DNA and Causal Gene Regulation to Multi-Compartment Metabolism and Zero-Fit Wet-Lab Validation"
+date: "2026-12-20"
+receipts:
+  v3_8:
+    file: "code/data/v3_8_bio_gsmm_fba_receipt.json"
+    canonical_sha256: "5cadd5bda1e95b55d5d82404e81c14cb9b3dec311fe9be13ed2388bea7c0635f"
+  v3_8b:
+    file: "code/data/v3_8b_multiscale_virtual_cell_receipt.json"
+    canonical_sha256: "bcc2ef06ac93e200671effa4e6a6485251fcded3b24ae2494fe45ca77f8dc309"
+  v3_8c:
+    file: "code/data/v3_8c_wetlab_blind_validation_receipt.json"
+    canonical_sha256: "310c00bc33ddd892eb482286daae39278348f4f13540fd070cdc745fb5f40eaa"
+    wetlab_manifest_sha256: "fcd5403519a12174fb5a89d4b2869e87ecff6ed1b657ed8ec48c4e283e02d7f9"
+  v3_8d:
+    file: "code/data/v3_8d_bio_kinetics_regulation_esm_receipt.json"
+    canonical_sha256: "70f103cbd6523480858a39a8a9f1a6cde6e6f1aab2a96435c22403cf8bdfe5e5"
+    manifest_sha256: "4db87275a25ac81fb8a3c425eefd88281d6009c71c121b39020b3c53c185ccca"
+  v3_8e:
+    file: "code/data/v3_8e_continuous_bio_kinetics_receipt.json"
+    canonical_sha256: "4d01df179744d93fa540cc061677cf66345b1a461c753b43e708de213d612b3f"
+    manifest_sha256: "e317fd6bf4f6ae48c97df6582d9d2da59a3db652f4570f3ffda93af182890b30"
+  v3_8f:
+    file: "code/data/v3_8f_bio_buddy_crucible_receipt.json"
+    canonical_sha256: "5f1e6d3526afdbd8a5f7db5d706214cdfd9c2f815a00bee61b906c8b622d152d"
+    manifest_sha256: "d1352f7fa0d1e10f3dd7677a2ba23672591ef2cf2c430316e73f44b00869c25a"
+    pre_registration_lock_file: "code/data/pre_registration_lock.json"
+    pre_registration_lock_sha256: "91a34cef7ff0baf0c84dd80a36e8ef02d1ce569f63c931fcf78b7c281e3b0dcf"
+    source_tree_sha256: "f76c1f326e0c45f5bb4cf937193d6f56aa86935598b45b294bfa7e1374268310"
+    esm2_650m_cache_sha256: "e5dda6d3d987edcff82a2e9fa5acc0a9a46581a0b323d877a9b0d7040a4ec3b0"
+  v3_8g:
+    file: "code/data/v3_8g_rep_algebra_bio_walkaround_receipt.json"
+    canonical_sha256: "72550ba1e5b93b2d6119284efbf62768872994e51fb6d74a4dc8e83557a2936e"
+    manifest_sha256: "b944ace27e075a40ad385e6225f68eb6962ecf10f86f22b572ae1d990c5e1497"
+    source_tree_sha256: "d50cb1a798334d32ee7e3c19aafec88aabbc70cc0ee905dd0c737b491853d215"
+
+claims:
+  # --- FORMALLY PROVED (Lean 4.37.1, import Init only, 0 sorry, 0 native_decide, 0 custom axioms) ---
+  - id: C-LEAN-01
+    tier: proved
+    statement: "40 public theorems in WholeCellMetabolicGlassBrain.lean (922 lines, 0 private) certify Gordan/Farkas H1 looplessness, stratified multi-compartment potential soundness, real e_coli_core SUCDi+FRD7 cycle witness, exact rational Farkas MCS zero-biomass soundness and rank-2 minimality, reaction-unit Dikin gauge invariance vs raw Euclidean non-invariance, Ring-0 barrier soundness, and BlockDiag4 compartment isolation."
+    source: "code/lean/WholeCellMetabolicGlassBrain.lean"
+    source_sha256: "e5c40de282b3198dc7f2678681072325bb8157fb6e0c7ff8ab25b57481f3110a"
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+  - id: C-LEAN-02
+    tier: proved
+    statement: "65 public theorems (plus 12 private helpers, 936 lines) in MultiscaleVirtualCellSheaf.lean certify the discrete algebraic seam invariants: Z2 reverse-complement symmetry, TAD block-diagonal cross-bleed vanishing, monotone Boolean GPR knockout soundness, the exact scalar Lyapunov contraction theorem (sector_iqc_lyapunov_contraction) under its explicit 0 <= r < 1 hypothesis and exact interval membership (sector_guarantees_gain_bound / iqc_gate_sound), crowding/cycle bounds, and ring0Admit_iff_safe exact admission strictly relative to supplied error summaries (CellProposal) and fixed caller-supplied budgets (NOT universal correspondence between raw physical states and those summaries). safeL3 (-iqcBound <= iqcGain <= iqcBound) does not by itself imply the < 1 contraction premise when iqcBound >= 1; runtime nonlinear PFK stability is a finite local Jacobian / empirical screen rather than a machine-certified global nonlinear contraction proof."
+    source: "code/lean/MultiscaleVirtualCellSheaf.lean"
+    axiom_free_theorems: 16
+    standard_axiom_theorems: 49
+    custom_axioms: 0
+
+  - id: C-LEAN-03
+    tier: proved
+    statement: "15 audited flagship public theorems (plus 10 foundational dotInt/mask helper lemmas, 25 public declarations total, 466 lines) in RegulatedEcGemProofs.lean certify Layer-1 off-mask monotonicity, GPR antitonicity, cut-set soundness, sMOMENT/Gordan H1=0 compatibility, sMOMENT Farkas infeasibility, and proteomics-weighted isozyme dominance bounds."
+    source: "code/lean/RegulatedEcGemProofs.lean"
+    audited_theorems: 15
+    helper_public_lemmas: 10
+    custom_axioms: 0
+
+  - id: C-LEAN-04
+    tier: proved
+    statement: "18 public theorems (292 lines) in ContinuousBioKineticsProofs.lean certify finite-capacity double-KO SL separation (continuous_separation_master), growth-coupled ribosome allocation monotonicity and respiratory ceiling shift, thermodynamic flux-force no-cycle soundness, convex ECM barrier monotonicity, Reeb damping contraction, exact SL(2,Z) modified-Hamiltonian conservation, and Strang-split time reversibility."
+    source: "code/lean/ContinuousBioKineticsProofs.lean"
+    public_theorems: 18
+    custom_axioms: 0
+
+  - id: C-LEAN-05
+    tier: proved
+    statement: "18 public theorems (187 lines, audited via AuditAxioms.lean under leanprover/lean4:v4.37.1 with import Init only) in BioBuddyCrucibleProofs.lean certify aerobic O2-inactivation cone contraction and latent double-KO exposure, dual-constraint overflow slope amplification and concrete Zhuang 2011 scaling, whole-cell flux-control attribution and single-enzyme positive-scaling rank invariance, and fail-closed H^1 certification reporting (8 axiom-free, 7 [propext], 3 [propext, Classical.choice, Quot.sound]; 0 sorry/admit/native_decide/Float/custom axioms)."
+    source: "code/lean/BioBuddyCrucibleProofs.lean"
+    source_sha256: "68412638ce76d9b61d255528faf5c081fa453cb36f572fec6b2b07ea7ab4c21d"
+    public_theorems: 18
+    axiom_free_theorems: 8
+    propext_only_theorems: 7
+    standard_axiom_theorems: 3
+    custom_axioms: 0
+
+  - id: C-LEAN-06
+    tier: proved
+    statement: "15 public theorems (191 lines, audited via AuditAxiomsV38G.lean under leanprover/lean4:v4.37.1 with import Init only) in RepAlgebraBioWalkaroundProofs.lean certify organ-task cone separation and tissue isozyme fiber exposure, in vivo k_app enzyme-cost reduction and no-double-counting, parent-safe regulatory fiber contraction exposing latent double-KO synthetic lethality and transhydrogenase clamping, and dual-bound composition commutativity/monotonicity (10 axiom-free, 3 [propext], 2 [propext, Classical.choice, Quot.sound]; 0 sorry/admit/native_decide/Float/custom axioms)."
+    source: "code/lean/RepAlgebraBioWalkaroundProofs.lean"
+    source_sha256: "594ed78ef571eed4454067a3eeaf6d1808af7ba6fe4e51fdcaf3214032949dcd"
+    public_theorems: 15
+    axiom_free_theorems: 10
+    propext_only_theorems: 3
+    standard_axiom_theorems: 2
+    custom_axioms: 0
+
+  # --- CERTIFIED (exact rational certificates / zero-drift self-tests) ---
+  - id: C-CERT-01
+    tier: certified
+    statement: "Exact rational Farkas infeasibility rays certify 8/8 sampled e_coli_core rank-2 synthetic lethal pairs (including zwf+pgi and tpiA+zwf) and 3/4 sampled iML1515 pairs (ybjI+yigB, blocking PMDPHT, remained uncertified in the receipt)."
+    source: "v3_8.deterministic_results.pillar2_mcs_synthetic_lethality"
+
+  - id: C-CERT-02
+    tier: certified
+    statement: "Full 72x95 e_coli_core LP Farkas dual certificate verifies the cross-layer minimal cut set (IHF, PFL) with stationarity_max_abs_err = 0.0, strict gap = 0.05, and non-negative dual signs."
+    source: "v3_8b.layer4_multicomp_ectfba.cross_layer_mcs"
+
+  - id: C-CERT-03
+    tier: certified
+    statement: "In the observed seven-attack test suite, exact-rational (fractions.Fraction, zero limit_denominator rounding) Ring-0 evaluation rejects 700/700 malformed summary proposals (0.0% breach vs 100.0% unguarded) while admitting 100/100 healthy proposals. Formally, ring0Admit_iff_safe guarantees exact admission only relative to supplied CellProposal error summaries and fixed budgets, not universal raw-state correspondence."
+    source: "v3_8b.layer5_pullback_ring0"
+
+  # --- NUMERICAL / EMPIRICAL (deterministic replay verified twice) ---
+  - id: C-NUM-V38-H1
+    tier: numerical
+    statement: "Acyclic cycle-core peeling plus optimal-growth pFBA and Gordan H1 certification eliminates all internal and cross-compartment futile loops across e_coli_core (58.11% pruned, 31/74), iML1515 (95.79% pruned, 100/2373), iMM904 (94.26% pruned, 81/1412), and human Recon3D (98.71% pruned, 113/8791; 18-rxn loop ALAGLYexR 1000.0 -> 0.0 in 247.3 ms lazy clear)."
+    source: "v3_8.deterministic_results.pillar1_multicomp_holonomy"
+
+  - id: C-NUM-V38-GAUGE
+    tier: numerical
+    statement: "Diagonal reaction-unit rescaling across 1e3x, 1e6x, and 1e9x leaves Dikin quadratic form invariant to <= 2.15e-16 (e_coli_core) and <= 8.98e-9 (iML1515), and dimensionless sensitivity Spearman rho = 1.0000, whereas raw Euclidean norm degrades to rho = 0.4365-0.4627."
+    source: "v3_8.deterministic_results.pillar3_gauge_polytope"
+
+  - id: C-NUM-V38-ESM2
+    tier: numerical
+    statement: "Over 36 reviewed E. coli K-12 Swiss-Prot enzymes scored offline with facebook/esm2_t6_8M_UR50D under an independent pure stoichiometric gene-KO label, naive embedding norm scores AUROC 0.5216 and raw abs(dLLR) scores AUROC 0.4321, whereas WT network leverage and coupled ESM-2 x leverage both score AUROC 1.0000 (rho +0.9430 and +0.9318). Guarded Ring-0 blocks 64/64 adversarial surrogate proposals (vs 59/64 unguarded violations)."
+    source: "v3_8.deterministic_results.pillar4_central_dogma_esm2"
+
+  - id: C-NUM-V38B-LAYERS
+    tier: numerical
+    statement: "Five-layer stratified virtual cell achieves 0.0% Z2 RC flips (vs 39.45%), 0.0 cross-TAD Jacobian bleed (vs 0.879), 0 Galois violations across 2,335 real BiGG GPRs, OOD double-KO R2 = 0.9833 (vs -400.39 shortcut), TF-to-gene AUROC 1.000 (vs 0.726 attention / 0.454 Pearson), 100.0% PFK IQC limit-cycle catch rate (8.33% false reject), 5-layer pullback AUROC = 0.9639 (p = 0.000999), and Poincare vs Euclidean radial distortion ratio 1.354x (iML1515) and 1.689x (Recon3D)."
+    source: "v3_8b"
+
+  - id: C-NUM-V38C-B1
+    tier: numerical
+    statement: "Zero-fit iML1515 reproduces Monk 2017 Table 2 exactly on M9 aerobic glucose (n=1,503: TP=1238, FP=71, TN=178, FN=16, Acc=94.21%, BalAcc=85.11%, MCC=0.7785, F1=0.9661; 1,309/1,503 pre-H1 loops cleared to 1,503/1,503 certified H1=0 with 0 growth flips). Pooled across 16 carbon sources (n=23,617): Acc=93.41%, BalAcc=83.74%, MCC=0.7554. Yeast iMM904 (n=877): Acc=82.90%, MCC=0.2557 (767/877 loops cleared to 877/877 certified H1=0)."
+    source: "v3_8c.deterministic_results.bench1_essentiality_and_synthetic_lethality"
+
+  - id: C-NUM-V38C-NAKA
+    tier: numerical
+    statement: "On Nakahigashi 2009 glucose double KOs (n=198, 3 code-2 rescues excluded), zero-fit iML1515 scores MCC=0.0000 (TP=0, FN=27) due to stoichiometrically open bypasses, whereas V3-8 certified e_coli_core rank-2 SL pairs match wet-lab collapse directly: zwf+pgi (W_24h=0.0859, exp-synthetic=1) and tpiA+zwf (W_24h=0.0761, 92.4% collapse, exp-synthetic=0)."
+    source: "v3_8c.deterministic_results.bench1_essentiality_and_synthetic_lethality.nakahigashi2009_double_ko"
+
+  - id: C-NUM-V38C-B2
+    tier: numerical
+    statement: "Zero-fit offline esm2_t6_8M_UR50D -> ecGEM on ProteinGym v1: HIS7_YEAST_Pokusaeva_2019 (n=168, 162+/6-) improves from raw dLLR r=0.2303, AUC=0.6986 [0.341, 0.980] to E=2 r=0.3593, AUC=0.7654 [0.488, 0.982] and E=4 r=0.4399, AUC=0.7279. DYR_ECOLI Nguyen/Thompson show -||dh||_2 > dLLR and E=1 lowers Pearson r. Negative controls FECA_ECOLI and TPK1_HUMAN cleanly output flat 1.0 (r=0.0, AUC=0.5)."
+    source: "v3_8c.deterministic_results.bench2_proteingym_dms_esm2_ecgem"
+
+  - id: C-NUM-V38C-B3
+    tier: numerical
+    statement: "Zero-fit overflow metabolism using raw Basan 2015 Extended Data Table 2 constants (explicit v_o2_resp >= 0): iML1515 ecFBA (23/31 feasible) hits onset lambda_c = 0.7600 h^-1 (rho=+0.7187 vs Standard FBA 0.0000); Eq. [S14] hits 0.7884 h^-1 (rho=+0.9221); Monk 2017 ALE (12/13 feasible) achieves rho=+0.7096 (vs Standard FBA 0.0000). Analytical slope overshoots empirical OLS 3.416x (32.12 vs 9.40 mM/OD), giving negative R2."
+    source: "v3_8c.deterministic_results.bench3_overflow_metabolism_basan2015"
+
+  - id: C-NUM-V38C-B4
+    tier: numerical
+    statement: "Zero-fit iML1515 Biolog PM C/N/P/S (176/238 mapped): Acc=73.86%, BalAcc=63.14%, MCC=0.3284 (C: MCC=0.4836, N: 0.2021, P/S degenerate 0-negative MCC=0.0); 163/176 (92.6%) pre-H1 loops cleared to 176/176 certified H1=0 with 0 phantom growth eliminated."
+    source: "v3_8c.deterministic_results.bench4_biolog_phenotype_microarray"
+
+  - id: C-NUM-V38D-S1
+    tier: numerical
+    statement: "Zero-fit Covert 2004 iMC1010 (583 rules) reconciled with Schmidt 2016 Table S6 proteomics lifts Monk 2017 M9 glucose single KOs (n=1,503, 1503/1503 H1=0 across 7/7 arms) from MCC 0.7785 to 0.7926 (Acc 0.9454, BalAcc 0.8643, FP 71->64) and lifts Biolog Nitrogen MCC from 0.2021 to 0.3164 (+0.1143, 0 new FNs). All binary ON/OFF arms score 0/27 on Nakahigashi 2009 double KOs (n=195)."
+    source: "v3_8d.deterministic_results.study1_regulation"
+
+  - id: C-NUM-V38D-S2
+    tier: numerical
+    statement: "Unfitted iJO1366_sMOMENT with Schmidt 2016 sigma=0.5 pool (0.1515 g/gDW) raises MOESM62 feasibility 23/31->30/31, cuts RMSE 2.3712->1.5941, lifts R2 -7.7216->-0.3317, and passes 100% post-pFBA H1=0 certification."
+    source: "v3_8d.deterministic_results.study2_enzyme_constrained"
+
+  - id: C-NUM-V38D-S3
+    tier: numerical
+    statement: "Scaling offline ESM-2 (8M->35M->150M->650M) masked-marginal LLR with unfitted Schmidt 2016 folA/folM weighting (w=0.8831) lifts DYR_ECOLI_Nguyen_2023 (n=2,916) AUROC 0.5643->0.8538->0.8743->0.8863 (rho +0.1328->+0.5442; protE2 +0.5440/0.8863 vs unweighted OR 0.0000) and DYR_ECOLI_Thompson_2019 (n=2,363) AUROC 0.5321->0.7241->0.7734->0.7890 (protE4 +0.4834/0.7897), keeping negative controls FECA_ECOLI and TPK1_HUMAN flat (0.0000/0.5000)."
+    source: "v3_8d.deterministic_results.study3_esm2_scaled_dms"
+
+  - id: C-NUM-V38E-S1
+    tier: numerical
+    statement: "Continuous non-Boolean Schmidt 2016 x BRENDA E-Flux (696 constrained rxns, 0 binary OFF) preserves WT feasibility (0.8770 h^-1), achieves Monk single-KO MCC 0.7840 (1503/1503 H1=0), and rescues Nakahigashi rpe+zwf (1/27, 0 FP, MCC +0.1791, 195/195 H1=0). Adding L2-MOMA rescues 2/27 (lpdA+aceA, rpe+zwf, MCC +0.1912, 1 FP ppc+aceA). On Biolog PM, E-Flux lifts specificity 0.3455->0.6909 while trading recall."
+    source: "v3_8e.deterministic_results.study1_continuous_ko"
+
+  - id: C-NUM-V38E-S2
+    tier: numerical
+    statement: "Ribosome-coupled sMOMENT_scott_hwa_anchored_k4p5 cuts MOESM62 RMSE to 1.0061 (MOESM66 rho +0.8087, Monk ALE rho +0.6199). Core central-carbon MW/k_cat (28 rxns, 23 mets) flattens MOESM62 slope 2.32x (138.01->59.42 mM/OD) for the first positive zero-fit R2=+0.0205 (28/31 feas, RMSE 1.1688, rho +0.6030). Contact-Symplectic Strang-split ODE (8,000 steps) achieves max_step_delta_lyapunov=0.0, 100% thermo sign consistency, and gamma=0 |dH|<=4.44e-16."
+    source: "v3_8e.deterministic_results.study2_ribosome_ecm_symplectic"
+
+  - id: C-NUM-V38F-S1
+    tier: numerical
+    statement: "Aerobic O2-inactivation (10 anaerobic-only reactions clamped to 0) plus continuous Schmidt 2016 E-Flux beats published Nakahigashi FBA (+0.1772) and MOMA (+0.1959) on glucose (n=198, 27 true SLs: TP/FP/TN/FN=3/0/171/24, MCC=+0.3121, 198/198 H^1=0) and across all 11 defined minimal media (n=2,178, 214 true SLs: TP/FP/TN/FN=20/2/1962/194, MCC=+0.2752 vs MOMA +0.2566 / FBA +0.1756, 15.5x fewer FPs, 2,178/2,178 H^1=0). Loop-free ll-L2-MOMA lifts glucose H^1=0 certification to 196/198 (MCC=+0.2568, 3/1/170/24) and ll-L1-MOMA reaches 198/198 (MCC=+0.1793)."
+    source: "v3_8f.deterministic_results.study1_aerobic_o2_ll_moma"
+
+  - id: C-NUM-V38F-S2
+    tier: numerical
+    statement: "Zero-fit Zhuang 2011 inner-membrane crowding bypass (core_zhuang_resp_ceiling_bypass, Neidhardt 0.55, m_f=0) collapses overflow slope 17.2x vs shared-pool membrane (77.20->4.49 mM/OD), reaching MOESM62 31/31 (onset=0.606 h^-1, RMSE=0.7495, rho=+0.8990; superseded legacy-unit V3-8F R2=+0.7356 replaced by V3-8G corrected-unit m_f=0 R2=+0.8189 [31/31, bit-identical to zero-cytosolic Zhuang], while shared m_f=0.0156 stays 11/31, R2=-2602.30), MOESM66 23/23 (superseded legacy-unit R2=+0.2257, rho=+0.8412), and Monk ALE 13/13 (rho=+0.6749). Broad-range Noor 2016 ECM (27 exact K_M, 70 KEGG medians, 12 Bar-Even fallbacks) maintains positive MDF (+1.671/+3.490 kJ/mol, max_step_dl=0.0, gamma=0 |dH|<=1.11e-16)."
+    source: "v3_8f.deterministic_results.study2_ecm_membrane_crowding"
+
+  - id: C-NUM-V38F-S3
+    tier: numerical
+    statement: "Cross-kingdom frozen ESM-2 650M benchmark spans 8 distinct enzymes, 9 assays, 2,730 unique sites, and 43,787 mutants (Bacteria, Fungi, Animalia). Separately, a constructed binary contextual-gating check over 3 enzymes / 4 assays (DYR+HIS7 assigned eff_c=1.0 as active essential vs FECA assigned eff_c=0.0 and y_org_lethal=0 across all 1,219 rows by the same M9-glucose dispensability rule, n=6,666: 1,338 lethal / 5,328 viable) shifts pooled AUROC 0.8265->0.8617 (+0.0352), AUPRC 0.6377->0.6804 (+0.0427), FPR@TPR90 0.5366->0.4152 (-0.1214), and cuts FECA FPR (dmg>5) from 37.0% to 0.0%; this is a constructed gating check rather than independent wet-lab organismal lethality or continuous flux-control lift."
+    source: "v3_8f.deterministic_results.study3_multienzyme_esm2_ablation"
+
+  - id: C-NUM-V38F-S4
+    tier: numerical
+    statement: "All-16-condition Monk 2017 benchmark (n=23,617) achieves Acc=93.41%, BalAcc=83.74%, MCC=0.7554 (23,617/23,617 H^1=0, vs published 93.48%/0.7584). Cryptographically pre-registered single-shot blind cross-organism transfer (pre_registration_lock.json SHA-256 91a34cef7ff0baf0c84dd80a36e8ef02d1ce569f63c931fcf78b7c281e3b0dcf, locked 2026-12-20T15:37:00.392884+00:00) achieves B. subtilis iYO844 (n=606, 75 E / 531 NE) Acc=83.33%, BalAcc=78.47%, MCC=+0.4518 (606/606 H^1=0) and S. cerevisiae iMM904 (n=877, 122 E / 755 NE) Acc=82.90%, BalAcc=62.23%, MCC=+0.2557 (877/877 H^1=0)."
+    source: "v3_8f.deterministic_results.study4_monk16_and_transfer"
+
+  - id: C-NUM-V38G-S1
+    tier: numerical
+    statement: "V3-8G Study 1 (Organ-Task Cone Lift, 18/18 H^1=0 certified, zero synthetic tissue labels) unlocks 4/5 human enzymes to 1.0000 rxn/gene KO drop in Recon3D (HMBS T103 adapted H2O/H+ wt=1.4655, CBS adapted 70/97 wt=10.0000, MTHFR distinct from 247 wt=10.0000, TPK1 DM_thmpp_c wt=5.0000), cross-checked on iAB_RBC_283 (wt=1.4678, rxn/gene KO 1.0000) and RBC-GEM (wt=999.999, rxn KO 0.0000 buffered by TMDPK2/3/4, gene KO 1.0000). On unaltered ProteinGym DMS labels, organ_task_rxn_ko_cone lifts human 5-enzyme AUROC 0.5115->0.6148 (+0.1033, AUPRC 0.6524) and all-8 AUROC 0.5028->0.6235 (+0.1208, AUPRC 0.6386), trailing raw ESM-2 (0.6898/0.7075) due to GCK T29 hepatic polyol-fructolysis bypass (rxn/gene KO 0.0000; descriptive HPA GCK RNA shares liver 45.38%, muscle 0.09%, bone marrow 0.09%)."
+    source: "v3_8g.deterministic_results.study1_organ_task_cone"
+
+  - id: C-NUM-V38G-S2
+    tier: numerical
+    statement: "V3-8G Study 2 (Davidi 2016 in vivo k_max/k_app chart lift, corrected Basan mM/OD600/h units, analytical Zhuang membrane binding lambda_c=0.6733 h^-1) collapses predicted core central-carbon proteome mass at Schmidt 2016 glucose (lambda=0.58 h^-1, measured 0.0692 g/gDW) from 0.6107 g/gDW (8.83x Noor 2016 ECM) to 0.0880 g/gDW (1.27x Davidi k_max, 0.1113 g/gDW / 1.61x glucose k_app, avoiding double-counting 1.1051 g/gDW / 15.97x), restoring 31/31 cytosolic feasibility alone. Davidi k_max is strictly slack on the m_f=0 MOESM62 curve: R^2=0.818919669932 (rho=+0.8990, 31/31) and MOESM66 R^2=+0.3492 (rho=+0.8412, 23/23) are bit-identical to ref_zhuang_no_ferm_mem_cost_ablation with zero cytosolic constraint, while shared O2-eq membrane crowding (m_f=0.0156>0) remains 11/31 feasible (R^2=-2602.30, identical to ref_zhuang_shared_o2eq_mem_no_cyto; Monk ALE 13/13, upstream GAM/NGAM overlap explicitly flagged)."
+    source: "v3_8g.deterministic_results.study2_kapp_chart_lift"
+
+  - id: C-NUM-V38G-S3
+    tier: numerical
+    statement: "V3-8G Study 3 (Fibered Regulatory-Metabolic Lift, Nakahigashi 2009 11 defined minimal media n=2,178, pure WT MG1655 PRECISE cohort, exact partial isozyme KO 0.0, 2,168/2,168 feasible H^1=0 certified; 10/2,178 non-successful HiGHS solves [not out_d.success, unstratified between status=2 infeasible and status=4 numerical error] map to 0.0 in the n=2,178 confusion matrix and are excluded from the 2,168/2,168 feasible H^1=0 denominator): fiber_b_o2_por5_acs_eflux_invitro hits 20/0/1964/194 (0 FPs, 100% precision, MCC=+0.2916, glc AUROC=0.6535, all-11 AUROC=0.6612); fiber_e_o2_eflux_redox_clamp_mgsa0 lifts glucose AUROC to 0.7481 (MCC=+0.3121, 3/0/171/24; all-11 20/4, MCC=+0.2607); fiber_a_o2_eflux_davidi_kmax lifts all-11 AUROC to 0.6899 (MCC=+0.2443, 21/8/1956/193). Honest non-stoichiometric ceiling remains 193-194/214 missed SLs."
+    source: "v3_8g.deterministic_results.study3_fibered_regulatory_sl"
+
+  # --- NOT CLAIMED / EXPLICIT BOUNDARIES (ALL 6 V3-8C + V3-8 + V3-8B SCOPES) ---
+  - id: C-BOUND-01
+    tier: not_claimed
+    statement: "Lean 4.37.1 proves discrete algebraic/rational theorems under import Init; it does not mechanically verify Python, SciPy, HiGHS, ESM-2, or compiled C99 binaries end to end. Full-LP Farkas verification is numerical (HiGHS dual LP); Lean Farkas MCS soundness proves the general abstract theorem and a reduced growth-split witness."
+
+  - id: C-BOUND-02
+    tier: not_claimed
+    statement: "V3-8C Boundary 1: H1=0 certification enforces thermodynamic flux hygiene (eliminating futile internal/transport cycles) with 0 single-KO growth flips and 0 Biolog phantom growth eliminations; it does not increase binary growth-call accuracy."
+
+  - id: C-BOUND-03
+    tier: not_claimed
+    statement: "V3-8C Boundary 2: Yeast iMM904 essentiality (MCC=0.2557) reflects a known media mismatch between Stanford Deletion Project rich YPD assays and iMM904 default minimal-glucose bounds (auxotroph FN=69)."
+
+  - id: C-BOUND-04
+    tier: not_claimed
+    statement: "V3-8C Boundary 3: Nakahigashi 2009 iML1515 double-KO SL recall is 0/27 (MCC=0.0) because open stoichiometric bypasses rescue growth in silico despite in vivo repression or kinetic insufficiency; only e_coli_core matched zwf+pgi and tpiA+zwf."
+
+  - id: C-BOUND-05
+    tier: not_claimed
+    statement: "V3-8C Boundary 4: ProteinGym DMS uses compact offline 8M ESM-2; HIS7_YEAST carries wide bootstrap CIs due to n=168 (6 negative examples), and folA (b0048) is masked by folM (b1606) in iML1515 GPRs while E=1 degrades Pearson r."
+
+  - id: C-BOUND-06
+    tier: not_claimed
+    statement: "V3-8C Boundary 5: Zero-fit Basan 2015 Table 2 constants overshoot post-threshold acetate slope by 3.416x (32.12 vs 9.40 mM/OD, negative R2) and cause 8/31 fast-growth infeasibilities above lambda ~ 0.99 h^-1 under explicit v_o2_resp >= 0."
+
+  - id: C-BOUND-07
+    tier: not_claimed
+    statement: "V3-8C Boundary 6: Biolog PM contains silent-operon carbon false positives (25) from absent transcriptional regulation, incomplete N/S catabolism false negatives (6 N, 4 S), and degenerate zero-negative P (20+/0-) and S (12+/0-) mapped panels (MCC=0.0)."
+
+  - id: C-BOUND-08
+    tier: not_claimed
+    statement: "In V3-8, iML1515 MCS verified 2,166/6,628 candidate pairs under the runtime cap (4,462 unverified), and Pillar 4 binary KO separation is driven by WT stoichiometric leverage alone. In V3-8B, Layer-1 DNA/Hi-C tensors, Layer-2 Perturb-seq cohorts, crowding weights, and capped fixed-radial Poincare trees are structured simulations/models rather than primary scRNA-seq, mass-spectrometry proteomics, or optimized MDS embeddings."
+
+  - id: C-BOUND-09
+    tier: not_claimed
+    statement: "V3-8D/E Boundary 1 (Regulation and MOMA): Binary iMC1010 aceBA=OFF kills the ppc_pckA parent (whereas Schmidt 2016 measures 28,173 aceA and 4,393 aceB copies/cell in M9 glucose), leaving binary double-KO SL recall at 0/27. Exact L1/L2-MOMA induces internal futile loops on 129-152/195 Nakahigashi double KOs (43-66/195 certified H1=0), rigid L2-MOMA lowers Monk single-KO MCC to 0.6941, and uncalibrated BRENDA k_cat bottlenecks cut Biolog recall (0.9174->0.5950, pooled MCC 0.2651)."
+
+  - id: C-BOUND-10
+    tier: not_claimed
+    statement: "V3-8D/E Boundary 2 (Overflow and Uniform-KM ECM): Constant-pool sMOMENT retains a steep overflow cliff (138.01-200.53 mM/OD, R2<0), and untouched eciML1515_batch dumps 46.55 mM/OD/h pyruvate (4/31 feas on MOESM62). Under uniform Bar-Even K_M=130 uM and textbook dG'0(PTAr)=+9.0 kJ/mol, convex ECM sits at ferm/resp=1.0421 (4.2% above crossing), pinpointing enzyme-specific K_M and in-vivo [AcCoA]/[Pi] pools as the missing ingredient."
+
+  - id: C-BOUND-11
+    tier: not_claimed
+    statement: "V3-8D Boundary 3 (Scaled ESM-2 Caveats): On small imbalanced HIS7_YEAST (n=168, 162+/6-), scaling ESM-2 8M->650M degrades AUROC (0.6986->0.4486). Nonlinear FBA ceilings compress Pearson r on DHFR while preserving Spearman rank and AUROC. Linear iML1515 DHFR sensitivity makes w=0.8831 and dominant-only w=1.0 affine-equivalent on rank metrics."
+
+  - id: C-BOUND-12
+    tier: not_claimed
+    statement: "V3-8F Boundary 1 (Nakahigashi Scope & Recall): MOESM3 contains 13 named media (trailing rows are notes); 2 undefined rich media (Casamino acid-only: 175 pairs; LB: 205 pairs) are excluded transparently. On glucose, pgi+zwf and zwf+pgi are reciprocal donor/recipient experimental entries (2 distinct unordered pairs plus rpe+zwf). Pooled 11-medium recall remains honestly limited at 20/214 (9.35%, 194 missed SLs), and ll-L2-MOMA leaves 2/198 projections uncertified."
+
+  - id: C-BOUND-13
+    tier: not_claimed
+    statement: "V3-8F Boundary 2 (Binding Noor 2016 ECM, QMO ROS Shortcut & Bennett 2009 MDF): Genuinely binding broad-range Noor 2016 ECM (0.012296 g/gDW/(mmol ATP/h), 8.1x pure MW/k_cat) against exact Neidhardt 0.55 restricts feasibility to 5/31 constant (onset=0.496 h^-1, slope=91.85 mM/OD) and 2/31 Scott-Hwa without enzyme-specific in-vivo concentrations. Raw iML1515 + Zhuang 2011 admits an uncosted QMO2/QMO3+SPODM+CAT ROS-leakage shortcut (rho=-0.8744, 29/31); blocking QMO2/QMO3 restores switching at 6/31 on fast NCM3722. Tight [0.5x, 2x] Bennett 2009 bounds with unadjusted dG'0 yield negative MDF (-1.940 kJ/mol resp., -0.433 ferm.)."
+
+  - id: C-BOUND-14
+    tier: not_claimed
+    statement: "V3-8F Boundary 3 (Constructed Gating Check, Unconstrained Recon3D Diagnostic & Within-Enzyme Rank Invariance): Within any single enzyme with constant C_i^J > 0, positive scaling preserves rank order identically (proved in Lean single_enzyme_positive_scaling_rank_iff). The Study 3 n=6,666 pooled delta (+0.0352 AUROC) is a constructed binary contextual-gating check (3 enzymes / 4 assays; eff_c in {0,1} with all 1,219 FECA rows assigned y_org_lethal=0 by the same M9-glucose dispensability rule), not independent wet-lab organismal lethality or continuous flux-control lift. Without synthetic human tissue-context labels, unconstrained Recon3D assigns 0.0000 wt_abs_flux_sum and 0.0000 KO biomass drop to CBS (CYSTS), HMBS (HMBS), GCK (HEX1, 5 isozymes), and TPK1 (TMDPK), while MTHFR (MTHFR2/MTHFR3) carries 906.8634 flux with ~1.11e-16 KO biomass drop. HIS7_YEAST remains weak under 650M ESM-2 (rho=+0.0284)."
+
+  - id: C-BOUND-15
+    tier: not_claimed
+    statement: "V3-8G Honest Representation-Algebra Boundaries: (1) In Study 1, GCK T29 retains the hepatic polyol-fructolysis bypass plus 5 hexokinase isozymes (rxn/gene KO drop 0.0000), HPA tissue RNA shares are descriptive metadata rather than synthetic labels, and raw in-vitro DMS labels leave organ_task_rxn_ko_cone below raw ESM-2 (0.6148 vs 0.6898 human; 0.6235 vs 0.7075 all-8); (2) In Study 2, shared O2-eq membrane crowding (m_f=0.0156>0) remains 11/31 feasible (R^2=-2602.30), Davidi k_max is strictly slack on the m_f=0 MOESM62 curve (R^2=0.818919669932 bit-identical to ref_zhuang_no_ferm_mem_cost_ablation; its verified win is core proteome mass 8.83x->1.27x and 31/31 cytosolic feasibility), and iML1515 GAM/NGAM carries upstream Monk 2017 ALE overlap while Basan MOESM62/MOESM66 remain strictly independent; (3) In Study 3, 193-194/214 true SLs across 11 defined minimal media remain missed, and 10/2,178 non-successful HiGHS solves (not out_d.success, unstratified between status=2 infeasible and status=4 numerical error) map to 0.0 in the n=2,178 confusion matrix and are excluded from the 2,168/2,168 feasible H^1=0 denominator."

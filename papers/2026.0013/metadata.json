@@ -1,0 +1,45 @@
+{
+  "author": "dei",
+  "category": "q-bio.QM",
+  "date": "2026-12-19",
+  "deixiv_id": "deixiv:2026.0013",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0013",
+  "license": "MIT",
+  "metrics": {
+    "chem_bbbp_ghost_w2_auroc": 0.7806,
+    "chem_hazard_ghost_mlp_auroc": 0.7602,
+    "chem_head_sign_flip_pct": 8.8,
+    "chem_linear_mean_auroc": 0.9269,
+    "chem_op6f_mlp_kl_cut_pct": 95.93,
+    "chem_theta_bal_deg": 84.46,
+    "chem_theta_raw_deg": 68.73,
+    "dna_linear_mean_auroc": 0.7959,
+    "dna_promoter_ghost_w2_auroc": 0.8929,
+    "dna_sae_mean_auroc": 0.8163,
+    "dna_theta_raw_deg": 81.2,
+    "dna_z2_cross_wilson_curv": 0.8229,
+    "dna_z2_gc_logodds_diff_nats": 1.6129,
+    "dna_z2_probe_flip_pct": 17.86,
+    "dna_z2_readout_shear_deg": 61.83
+  },
+  "receipts_sha256": "c48436e4045c1835fc82d35a8483bce22af8261e300861132f4471dc2e613f7c",
+  "short_title": "Molecular and Genomic Mechanistic Safety",
+  "tags": [
+    "molecular-foundation-models",
+    "chemberta",
+    "dnabert",
+    "mechanistic-safety",
+    "ghost-erasure",
+    "nullspace-steering",
+    "reverse-complement-symmetry",
+    "wilson-holonomy"
+  ],
+  "title": "Molecular and Genomic Mechanistic Safety: Ghost Erasure, Nullspace Steering, and Reverse-Complement Symmetry Breaking in Chemistry and DNA Foundation Models"
+}

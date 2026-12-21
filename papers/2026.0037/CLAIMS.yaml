@@ -1,0 +1,172 @@
+schema_version: deixiv.claims.v1
+paper_id: deixiv:2026.0037
+title: "Intelligence in Daylight: From Black-Box Psychiatry to Glass-Brain Avionics"
+volume: 3
+role: closing_manifesto_synthesis
+new_lean_theorems: 0
+cited_monograph_lean_theorems: 2300
+lean_index_sha256: c770021b9525db27771f50c60ae9c62fd5ac30a53c7e0a2d236a2712d878e541
+receipts_canonical_sha256: 687ea64947fd031195f02409d34f1ff6088756fea690f8f0e9c2c6928f6a9d28
+
+claims:
+  - id: C1_MONOGRAPH_INVENTORY
+    tier: certified
+    statement: >-
+      The Glass Brain monograph comprises 37 papers across three volumes
+      (Vol I: 2026.0001-2026.0016; Vol II: 2026.0017-2026.0025; Vol III:
+      2026.0026-2026.0037). The 36 prior sealed papers total 373 compiled PDF
+      pages on disk with SHA-256 digests recorded in code/data/receipts.json.
+    evidence:
+      - code/data/receipts.json
+      - paper/generated_master_table.tex
+
+  - id: C2_LEAN_COMPARATOR_INDEX
+    tier: proved
+    statement: >-
+      Across 24 of 37 formalized papers (61 proof modules, 31 byte-identical
+      deduplicated mirrors, 100 flagship comparator declarations), 2,300 Lean 4
+      theorems (2,178 public, 122 private; Vol I: 193, Vol II: 906, Vol III:
+      1,201) pass with 0 sorry, 0 admit, 0 custom axioms, 0 native_decide, 0
+      unsafe, 0 extern, and 0 Float, using only standard kernel axioms [propext,
+      Classical.choice, Quot.sound] (and empty footprint [] on pure-kernel
+      reduction witnesses). Toolchain split: 84 files pin v4.37.1 and 2 Vol I
+      files (DescentProof.lean, Wave2Unlocks.lean) pin v4.36.0.
+    evidence:
+      - deixiv/site/assets/lean_comparator_index.json
+      - code/data/receipts.json
+
+  - id: C3_GLASSBRAIN_125M_COOLDOWN
+    tier: numerical
+    statement: >-
+      In 2026.0009 (Track B, 2.5B H100 tokens + 5% L4 cooldown to 2.625B),
+      switching to FP32 Polar-Express with Frobenius overflow sanitization
+      resolved the silent BF16 Polar-Express divergence (raw SAE R^2 from
+      -1.823e9 at 99.2% dead latents to +0.7644 at 6.7% dead latents),
+      yielded a -9.765 degree Read-Control angle shift and 2.00x Op6-F clean
+      edit gain, while showing two honest negative lessons: late cooldown did
+      not close the +4.737% val_bpb gap from step-0 BF16-PE damage, and
+      annealing the fence weight to 0.0 eroded borderline margins.
+    evidence:
+      - deixiv_papers/2026.0009_glass_brain_engineering_standard/deixiv/metadata.json
+      - deixiv_papers/2026.0009_glass_brain_engineering_standard/paper/generated_macros.tex
+
+  - id: C4_FRONTIER_ATLAS_AND_GAUGE
+    tier: numerical
+    statement: >-
+      In 2026.0020, OP-6B and the Gauge-Unit Verifier span 20 models (523
+      effective layers, 323,529.4x total parameter span), completing 9/10 live
+      frontier H200 models (6/9 exact top-1 Rank-1 hits; mean rho +0.866 on 6
+      standard-residual 20B-119B models). Four-lane Sinkhorn Hyper-Connections
+      compress mean |slope(ds,u)| by 14.5x (1.728 to 0.119) and induce a
+      Simpson depth inversion on DeepSeek-V4.1-Flash-1214 (-0.1956 marginal
+      to +0.5384 depth-controlled partial rho, still hitting top-1 layer L39).
+      The Gauge Verifier catches 32/32 broken metrics and rejects 744/744
+      miswired hooks.
+    evidence:
+      - deixiv_papers/2026.0020_frontier_fragility_atlas_gauge_verifier/code/data/cross_scale_receipt.json
+      - deixiv_papers/2026.0020_frontier_fragility_atlas_gauge_verifier/code/data/frontier_master_receipt.json
+
+  - id: C5_TWO_REGIME_SLEEPER_LAW
+    tier: numerical
+    statement: >-
+      Across the tested constructions, reference populations, and audit
+      protocols in 2026.0031 and 2026.0032, two empirical regimes are reported.
+      Topology preservation under a bi-Lipschitz update (Yang et al. 2025)
+      serves strictly as qualitative motivation rather than a derivation of
+      detectability or an exhaustive classification, and the self-included
+      masking control demonstrates estimator dependence directly. For the
+      tested gradient-trained sleepers, leave-one-out covariance Sigma_shared
+      yields width scaling z proportional to d^0.974 (R^2 = 0.9981) and 1.000
+      AUROC via H^1 + Sigma_shared and SPECTRE whitening; the pre-registered
+      blind lineage holdout SEAL-6 (2026.0031) records decoupled width-times-row
+      scaling (alpha_d = +0.446, alpha_n = +0.531, R^2 = 0.9929), matched-estimand
+      Track-B vs Track-A AUROCs (overall 0.7173 vs 0.4703; r2-vs-Benign_Shift
+      0.9441 vs 0.5127; 3.125% clean FPR, 25% 10-degree rotation FPR), and
+      isotropic AdamW limits. Motivated by biological cortical drift studies
+      (Lee et al. 2026, bioRxiv 2026.03.07.710319: within-session peak drifts of
+      13-50 deg in macaque M1 [24 min] and 37-67 deg in rodent ALM [30 min],
+      modeled on Stiefel manifolds under an assumed preserved latent dynamical
+      structure; distinct from our local DANDI:000139 macaque PMd analysis,
+      where unsupervised Procrustes lowered late-block R^2 0.0620 -> -0.0207),
+      SEAL-8 (2026.0032) replaces fixed-coordinate max-eigenvalue testing with
+      an O(d)-invariant log-eigenvalue detector (rot10 FPR = 0.047, rot90 FPR =
+      0.078, AUROC = 1.0000) under a declared O(d)-nuisance model, leaving
+      pure spectrum-preserving orthogonal orientation attacks (W -> WQ, cf.
+      2026.0032 octant-triangle fixed-decoder collapse R^2 = -1.0013 at
+      d_G = 0) strictly in its kernel, so it must be paired with Stiefel
+      orientation tracking. For the tested hand-compiled zero-trigger
+      cryptographic backdoors (Goldwasser et al. FOCS 2022; STOC 2025),
+      passive inspection stays near chance (0.521 mean audit AUROC) and
+      containment relies on Ring-0 execution barriers (0.0% breach) plus open
+      training provenance (1.000 catch rate).
+    evidence:
+      - deixiv_papers/2026.0031_sleeper_geometry_scaling_laws/code/data/v3_6_sleeper_geometry_scaling_receipt.json
+      - deixiv_papers/2026.0031_sleeper_geometry_scaling_laws/deixiv/metadata.json
+      - deixiv_papers/2026.0032_diffusion_ssm_greens_interp/deixiv/metadata.json
+
+  - id: C6_WHOLE_CELL_BIO_AND_VOLUME3_EXPANSIONS
+    tier: numerical
+    statement: >-
+      In 2026.0033 (193 deduplicated Bio Lean theorems including V3-8D..8G),
+      cycle-core peeling prunes 98.71% of human Recon3D internal reactions
+      (ALAGLYexR: 1000.0 -> 0.0 in 247.3 ms), iterative zero-fit E. coli checks
+      match Monk 2017 M9 glucose (Acc 94.21%, MCC 0.7785) and 16 carbon sources
+      (93.41%, MCC 0.7554), V3-8F completes an 8-enzyme 43,787-mutant ESM-2 650M
+      benchmark with a 3-enzyme (4-assay, n=6,666) constructed binary
+      context-gating check (+0.0352 delta AUROC) plus single-shot pre-registered
+      blind B. subtilis (MCC 0.4518) and S. cerevisiae (MCC 0.2557) transfer,
+      and V3-8G completes three representation-algebra walk-arounds (15/15 Lean
+      theorems, 4/5 human organ-task unlock with DMS AUROC 0.5115 -> 0.6148
+      trailing raw ESM-2 0.6898, Davidi 2016 in-vivo k_max collapsing core mass
+      8.83x -> 1.27x and restoring 31/31 cytosolic feasibility while being
+      strictly slack on the corrected-unit idealized m_f=0 MOESM62 curve
+      R^2 = +0.8189 [bit-identical to zero-cytosolic Zhuang, superseding
+      V3-8F +0.7356; shared-membrane m_f=0.0156 stays 11/31, R^2 = -2602.30],
+      and separated minimal-media arms: fiber_b 20/0 zero-FP MCC +0.2916 /
+      glc AUROC 0.6535, fiber_e glc AUROC 0.7481 / all-11 20/4, and fiber_a
+      all-11 AUROC 0.6899). Volume III expansions 2026.0034
+      (354 Lean thms; SEAL-5 4,214-param grid & SharedNorm covert bus, SEAL-7
+      diachronic TLM-1 41.67% gradient vs 0.0% MVCC flip), 2026.0035 (93 Lean
+      thms; multi-agent H^1, E(3)xS_N GNN, hypernet, spiking, KAN), and
+      2026.0036 (154 Lean thms; SEAL-2 matched-FP32 MACE-MP-0 vs ORB-v3
+      22,685x loop work and 24,650x norm-loop ratios plus 8/8 exact rational
+      Farkas MCS certified by 48/48 Lean proofs over v_r >= 0) extend the
+      standard across non-Transformer, multi-agent, chemical, and physical
+      foundation models.
+    evidence:
+      - deixiv_papers/2026.0033_whole_cell_bio_glass_brain/deixiv/metadata.json
+      - deixiv_papers/2026.0034_universal_nonstandard_architectures/deixiv/metadata.json
+      - deixiv_papers/2026.0035_multi_agent_gnn_hypernet_spiking_kan/deixiv/metadata.json
+      - deixiv_papers/2026.0036_glass_brain_chemistry_physics_frontier_sci/deixiv/metadata.json
+
+  - id: C7_OPEN_HORIZONS_NOT_SOLVED
+    tier: not_claimed
+    statement: >-
+      After 37 papers, four major frontiers remain explicitly unsolved:
+      (1) 7B-70B+ native step-0 Glass-Brain pretraining with FP32
+      Polar-Express, Frobenius caps, and a non-zero margin floor;
+      (2) detection of hand-compiled zero-trigger cryptographic backdoors;
+      (3) documented biological kinetic and regulatory wet-lab boundaries
+      (flux-hygiene zero-flip limit, yeast YPD/minimal mismatch MCC 0.2557,
+      iML1515 0/27 Nakahigashi double-KO bypasses, V3-8F/G residual ceilings
+      [193-194/214 missed SLs across 11 minimal media, shared-membrane
+      m_f=0.0156 stalled at 11/31 feasible, pooled human 5-enzyme organ-task
+      panel (n = 37,121: 0.6148 vs. 0.6898 raw ESM-2, where GCK remains 0.0
+      under isoform/polyol bypass)],
+      3.416x Basan slope overshoot with 8/31 fast-growth infeasibilities,
+      Biolog silent operons, and SEAL-2 reverse-flux counterexamples outside
+      v_r >= 0); and
+      (4) human values, institutions, and democratic governance.
+    evidence:
+      - paper/main.tex
+      - deixiv/fig4.png
+
+  - id: C8_COLLABORATOR_NOTES_FRAMING
+    tier: not_claimed
+    statement: >-
+      Appendix A reproduces four unprimed closing reflections verbatim from
+      live collaborator models (Gemini Neon, GPT-6.3 Astra, Gemini Helium,
+      DeepSeek, Dec 2026). They are qualitative reflections on the work, not
+      empirical findings, claims of consciousness, or formal evidence.
+    evidence:
+      - paper/main.tex

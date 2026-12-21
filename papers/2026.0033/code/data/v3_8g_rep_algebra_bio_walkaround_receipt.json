@@ -1,0 +1,2953 @@
+{
+  "canonical_sha256": "72550ba1e5b93b2d6119284efbf62768872994e51fb6d74a4dc8e83557a2936e",
+  "deterministic_results": {
+    "counts": {
+      "readonly_bigg_models": 3,
+      "readonly_covert2004_files": 8,
+      "readonly_v3_8c_files": 18,
+      "readonly_v3_8d_files": 6,
+      "readonly_v3_8f_cache_files": 1,
+      "readonly_v3_8f_raw_files": 6,
+      "v3_8g_raw_files": 16
+    },
+    "manifest_sha256": "b944ace27e075a40ad385e6225f68eb6962ecf10f86f22b572ae1d990c5e1497",
+    "ml_imputed_kapp_used": false,
+    "source_tree_sha256": "d50cb1a798334d32ee7e3c19aafec88aabbc70cc0ee905dd0c737b491853d215",
+    "study1_organ_task_cone": {
+      "esm2_650m_evaluation": {
+        "hpa_hex1_isozyme_context_metadata": {
+          "gck_liver_ntpm_share": 0.453804347826,
+          "gck_muscle_ntpm_share": 0.000877192982,
+          "recon3d_t29_hex1_wt_active_liver": 1.0,
+          "recon3d_t29_rxn_ko_drop_liver": 0.0,
+          "recon3d_t29_rxn_ko_drop_muscle": 0.0,
+          "synthetic_benchmark_removed": true
+        },
+        "microbial_and_generic_recon3d_wt": {
+          "Recon3D:2645_AT1": {
+            "c_j_biomass": 0.0,
+            "gene_ko_biomass_drop": 0.0,
+            "rxn_ko_biomass_drop": 0.0,
+            "wt_abs_flux_sum": 0.0,
+            "wt_biomass": 755.00321479566,
+            "wt_h1_loopless": true
+          },
+          "Recon3D:27010_AT1": {
+            "c_j_biomass": 0.0,
+            "gene_ko_biomass_drop": 0.0,
+            "rxn_ko_biomass_drop": 0.0,
+            "wt_abs_flux_sum": 0.0,
+            "wt_biomass": 755.00321479566,
+            "wt_h1_loopless": true
+          },
+          "Recon3D:3145_AT1": {
+            "c_j_biomass": 0.0,
+            "gene_ko_biomass_drop": -0.0,
+            "rxn_ko_biomass_drop": -0.0,
+            "wt_abs_flux_sum": 0.0,
+            "wt_biomass": 755.00321479566,
+            "wt_h1_loopless": true
+          },
+          "Recon3D:4524_AT1": {
+            "c_j_biomass": 1.0,
+            "gene_ko_biomass_drop": 0.0,
+            "rxn_ko_biomass_drop": 0.0,
+            "wt_abs_flux_sum": 906.863400421291,
+            "wt_biomass": 755.00321479566,
+            "wt_h1_loopless": true
+          },
+          "Recon3D:875_AT1": {
+            "c_j_biomass": 0.0,
+            "gene_ko_biomass_drop": 0.0,
+            "rxn_ko_biomass_drop": 0.0,
+            "wt_abs_flux_sum": 0.0,
+            "wt_biomass": 755.00321479566,
+            "wt_h1_loopless": true
+          },
+          "iML1515:b0048": {
+            "c_j_biomass": 1.0,
+            "gene_ko_biomass_drop": 0.0,
+            "rxn_ko_biomass_drop": 1.0,
+            "wt_abs_flux_sum": 0.023534220226,
+            "wt_biomass": 0.87699721355,
+            "wt_h1_loopless": true
+          },
+          "iML1515:b4291": {
+            "c_j_biomass": 0.0,
+            "gene_ko_biomass_drop": 0.0,
+            "rxn_ko_biomass_drop": 0.0,
+            "wt_abs_flux_sum": 0.0,
+            "wt_biomass": 0.87699721355,
+            "wt_h1_loopless": true
+          },
+          "iMM904:YOR202W": {
+            "c_j_biomass": 1.0,
+            "gene_ko_biomass_drop": 1.0,
+            "rxn_ko_biomass_drop": 1.0,
+            "wt_abs_flux_sum": 0.019085496136,
+            "wt_biomass": 0.287865703416,
+            "wt_h1_loopless": true
+          }
+        },
+        "per_assay": [
+          {
+            "biomass_c_j": 1.0,
+            "biomass_wt_flux": 0.023534220226,
+            "dms_id": "DYR_ECOLI_Nguyen_2023",
+            "model_key": "iML1515",
+            "n": 2916,
+            "raw_esm2": {
+              "auprc": 0.957074894845,
+              "auroc": 0.886307074566,
+              "n": 2916,
+              "n_neg": 611,
+              "n_pos": 2305,
+              "pearson_r": 0.607243680171,
+              "spearman_rho": 0.544218652442
+            },
+            "symbol": "folA",
+            "task_gene_hpa_weight": 1.0,
+            "task_id": "ECOLI_M9_GLC_BIOMASS",
+            "task_rxn_ko_drop": 1.0
+          },
+          {
+            "biomass_c_j": 1.0,
+            "biomass_wt_flux": 0.023534220226,
+            "dms_id": "DYR_ECOLI_Thompson_2019",
+            "model_key": "iML1515",
+            "n": 2363,
+            "raw_esm2": {
+              "auprc": 0.856175807807,
+              "auroc": 0.788993751066,
+              "n": 2363,
+              "n_neg": 721,
+              "n_pos": 1642,
+              "pearson_r": 0.494395158237,
+              "spearman_rho": 0.480029437955
+            },
+            "symbol": "folA",
+            "task_gene_hpa_weight": 1.0,
+            "task_id": "ECOLI_M9_GLC_BIOMASS",
+            "task_rxn_ko_drop": 1.0
+          },
+          {
+            "biomass_c_j": 0.0,
+            "biomass_wt_flux": 0.0,
+            "dms_id": "FECA_ECOLI_Tsuboyama_2023_2D1U",
+            "model_key": "iML1515",
+            "n": 1219,
+            "raw_esm2": {
+              "auprc": 0.810313999525,
+              "auroc": 0.787552405119,
+              "n": 1219,
+              "n_neg": 515,
+              "n_pos": 704,
+              "pearson_r": 0.513683355609,
+              "spearman_rho": 0.534755533285
+            },
+            "symbol": "fecA",
+            "task_gene_hpa_weight": 0.0,
+            "task_id": "ECOLI_M9_GLC_BIOMASS",
+            "task_rxn_ko_drop": 0.0
+          },
+          {
+            "biomass_c_j": 1.0,
+            "biomass_wt_flux": 0.019085496136,
+            "dms_id": "HIS7_YEAST_Pokusaeva_2019",
+            "model_key": "iMM904",
+            "n": 168,
+            "raw_esm2": {
+              "auprc": 0.961562107101,
+              "auroc": 0.448559670782,
+              "n": 168,
+              "n_neg": 6,
+              "n_pos": 162,
+              "pearson_r": 0.103176602003,
+              "spearman_rho": 0.028373586825
+            },
+            "symbol": "HIS3",
+            "task_gene_hpa_weight": 1.0,
+            "task_id": "YEAST_MIN_GLC_BIOMASS",
+            "task_rxn_ko_drop": 1.0
+          },
+          {
+            "biomass_c_j": 0.0,
+            "biomass_wt_flux": 0.0,
+            "dms_id": "CBS_HUMAN_Sun_2020",
+            "model_key": "Recon3D",
+            "n": 7217,
+            "raw_esm2": {
+              "auprc": 0.588660721456,
+              "auroc": 0.692343145973,
+              "n": 7217,
+              "n_neg": 3903,
+              "n_pos": 3314,
+              "pearson_r": 0.342476671995,
+              "spearman_rho": 0.342163316607
+            },
+            "symbol": "CBS",
+            "task_gene_hpa_weight": 1.0,
+            "task_id": "HUMANGEM_T97_T70_HCYS_TO_CYS",
+            "task_rxn_ko_drop": 1.0
+          },
+          {
+            "biomass_c_j": 0.0,
+            "biomass_wt_flux": 0.0,
+            "dms_id": "HEM3_HUMAN_Loggerenberg_2023",
+            "model_key": "Recon3D",
+            "n": 5689,
+            "raw_esm2": {
+              "auprc": 0.646020417633,
+              "auroc": 0.694074699722,
+              "n": 5689,
+              "n_neg": 2841,
+              "n_pos": 2848,
+              "pearson_r": 0.382051600142,
+              "spearman_rho": 0.39323972341
+            },
+            "symbol": "HMBS",
+            "task_gene_hpa_weight": 1.0,
+            "task_id": "HUMANGEM_T103_HEME_DENOVO",
+            "task_rxn_ko_drop": 1.0
+          },
+          {
+            "biomass_c_j": 0.0,
+            "biomass_wt_flux": 0.0,
+            "dms_id": "HXK4_HUMAN_Gersing_2022_activity",
+            "model_key": "Recon3D",
+            "n": 8570,
+            "raw_esm2": {
+              "auprc": 0.729285023498,
+              "auroc": 0.775524508849,
+              "n": 8570,
+              "n_neg": 4285,
+              "n_pos": 4285,
+              "pearson_r": 0.457389070269,
+              "spearman_rho": 0.516610743595
+            },
+            "symbol": "GCK",
+            "task_gene_hpa_weight": 0.0,
+            "task_id": "HUMANGEM_T29_HEPATIC_GLYCOGEN",
+            "task_rxn_ko_drop": 0.0
+          },
+          {
+            "biomass_c_j": 1.0,
+            "biomass_wt_flux": 906.863400421291,
+            "dms_id": "MTHR_HUMAN_Weile_2021",
+            "model_key": "Recon3D",
+            "n": 12464,
+            "raw_esm2": {
+              "auprc": 0.622743114898,
+              "auroc": 0.661220592889,
+              "n": 12464,
+              "n_neg": 6191,
+              "n_pos": 6273,
+              "pearson_r": 0.387692076983,
+              "spearman_rho": 0.347514273455
+            },
+            "symbol": "MTHFR",
+            "task_gene_hpa_weight": 1.0,
+            "task_id": "HUMANGEM_T247_5MTHF_1C_METHIONINE",
+            "task_rxn_ko_drop": 1.0
+          },
+          {
+            "biomass_c_j": 0.0,
+            "biomass_wt_flux": 0.0,
+            "dms_id": "TPK1_HUMAN_Weile_2017",
+            "model_key": "Recon3D",
+            "n": 3181,
+            "raw_esm2": {
+              "auprc": 0.555338716434,
+              "auroc": 0.684355780237,
+              "n": 3181,
+              "n_neg": 1927,
+              "n_pos": 1254,
+              "pearson_r": 0.294796637347,
+              "spearman_rho": 0.338595103404
+            },
+            "symbol": "TPK1",
+            "task_gene_hpa_weight": 1.0,
+            "task_id": "RECON3D_TMDPK_THMPP_SYNTHESIS",
+            "task_rxn_ko_drop": 1.0
+          }
+        ],
+        "pooled_all_8_enzymes_raw_dms_label": {
+          "generic_biomass_only": {
+            "auprc": 0.545850143395,
+            "auroc": 0.502752459109,
+            "fpr_at_tpr90": 0.965857725896,
+            "n": 43787,
+            "n_benign": 22787,
+            "n_dmg": 21000
+          },
+          "organ_task_gene_hpa_fiber": {
+            "auprc": 0.638598197162,
+            "auroc": 0.623542843977,
+            "fpr_at_tpr90": 0.937113266336,
+            "n": 43787,
+            "n_benign": 22787,
+            "n_dmg": 21000
+          },
+          "organ_task_rxn_ko_cone": {
+            "auprc": 0.638598197162,
+            "auroc": 0.623542843977,
+            "fpr_at_tpr90": 0.937113266336,
+            "n": 43787,
+            "n_benign": 22787,
+            "n_dmg": 21000
+          },
+          "raw_esm2": {
+            "auprc": 0.689099196651,
+            "auroc": 0.707460992797,
+            "fpr_at_tpr90": 0.758283231667,
+            "n": 43787,
+            "n_benign": 22787,
+            "n_dmg": 21000
+          }
+        },
+        "pooled_human_5_enzymes_raw_dms_label": {
+          "generic_recon3d_biomass": {
+            "auprc": 0.563086582577,
+            "auroc": 0.511516839993,
+            "fpr_at_tpr90": 0.979748525648,
+            "n": 37121,
+            "n_benign": 17974,
+            "n_dmg": 19147
+          },
+          "organ_task_gene_hpa_fiber": {
+            "auprc": 0.652439559706,
+            "auroc": 0.614789098201,
+            "fpr_at_tpr90": 0.943306998999,
+            "n": 37121,
+            "n_benign": 17974,
+            "n_dmg": 19147
+          },
+          "organ_task_rxn_ko_cone": {
+            "auprc": 0.652439559706,
+            "auroc": 0.614789098201,
+            "fpr_at_tpr90": 0.943306998999,
+            "n": 37121,
+            "n_benign": 17974,
+            "n_dmg": 19147
+          },
+          "raw_esm2": {
+            "auprc": 0.697549783683,
+            "auroc": 0.68977654881,
+            "fpr_at_tpr90": 0.774340714365,
+            "n": 37121,
+            "n_benign": 17974,
+            "n_dmg": 19147
+          }
+        }
+      },
+      "h1_certification": {
+        "certified": 18,
+        "rate": 1.0,
+        "total": 18
+      },
+      "hpa_tissue_rna_summary": {
+        "clinical_genes_bone_marrow_ntpm": {
+          "CBS": 0.4,
+          "GCK": 0.2,
+          "HMBS": 160.0,
+          "MTHFR": 27.2,
+          "TPK1": 2.6
+        },
+        "clinical_genes_liver_ntpm": {
+          "CBS": 177.4,
+          "GCK": 16.7,
+          "HMBS": 21.9,
+          "MTHFR": 11.4,
+          "TPK1": 4.0
+        },
+        "hex1_by_tissue": {
+          "Tissue RNA - bone marrow [nTPM]": {
+            "dominant_isozyme": "HK3",
+            "gck_isozyme_share": 0.000908265213,
+            "ntpm": {
+              "GCK": 0.2,
+              "HK1": 54.5,
+              "HK2": 43.2,
+              "HK3": 122.3,
+              "HKDC1": 0.0
+            },
+            "total_ntpm": 220.2
+          },
+          "Tissue RNA - heart muscle [nTPM]": {
+            "dominant_isozyme": "HK1",
+            "gck_isozyme_share": 0.052404438964,
+            "ntpm": {
+              "GCK": 8.5,
+              "HK1": 142.4,
+              "HK2": 7.6,
+              "HK3": 3.7,
+              "HKDC1": 0.0
+            },
+            "total_ntpm": 162.2
+          },
+          "Tissue RNA - kidney [nTPM]": {
+            "dominant_isozyme": "HK1",
+            "gck_isozyme_share": 0.017123287671,
+            "ntpm": {
+              "GCK": 1.0,
+              "HK1": 41.0,
+              "HK2": 2.5,
+              "HK3": 1.6,
+              "HKDC1": 12.3
+            },
+            "total_ntpm": 58.4
+          },
+          "Tissue RNA - liver [nTPM]": {
+            "dominant_isozyme": "GCK",
+            "gck_isozyme_share": 0.453804347826,
+            "ntpm": {
+              "GCK": 16.7,
+              "HK1": 8.1,
+              "HK2": 2.6,
+              "HK3": 4.7,
+              "HKDC1": 4.7
+            },
+            "total_ntpm": 36.8
+          },
+          "Tissue RNA - pancreas [nTPM]": {
+            "dominant_isozyme": "HK1",
+            "gck_isozyme_share": 0.056034482759,
+            "ntpm": {
+              "GCK": 1.3,
+              "HK1": 11.7,
+              "HK2": 2.7,
+              "HK3": 1.5,
+              "HKDC1": 6.0
+            },
+            "total_ntpm": 23.2
+          },
+          "Tissue RNA - skeletal muscle [nTPM]": {
+            "dominant_isozyme": "HK1",
+            "gck_isozyme_share": 0.000877192982,
+            "ntpm": {
+              "GCK": 0.2,
+              "HK1": 183.7,
+              "HK2": 43.3,
+              "HK3": 0.8,
+              "HKDC1": 0.0
+            },
+            "total_ntpm": 228.0
+          }
+        }
+      },
+      "humangem_tasks_verified": {
+        "total_essential_tasks": 0,
+        "total_full_tasks": 265,
+        "verified_task_descriptions": {
+          "103": "Heme de novo synthesis (minimal substrates, physiological excretion)",
+          "247": "SAM de novo synthesis (minimal substrates, physiological excretion)",
+          "248": "GSH de novo synthesis (minimal substrates, physiological excretion)",
+          "29": "Storage of glucose in Glycogen",
+          "70": "Cysteine de novo synthesis (minimal substrates and AA, minimal excretion)",
+          "97": "Homocysteine degradation"
+        }
+      },
+      "rbc_models_cross_check": {
+        "RBC_GEM.json": {
+          "gck_present_in_erythrocyte": false,
+          "has_biomass_or_obj": true,
+          "n_genes": 820,
+          "n_mets": 2157,
+          "n_rxns": 3290,
+          "targets": {
+            "HEX1": {
+              "gene_id": "HK1",
+              "gene_present": true,
+              "gpr": "HK3 or HK1",
+              "rxn_id": "HEX1",
+              "rxn_present": true
+            },
+            "HMBS": {
+              "gene_id": "HMBS",
+              "gene_present": true,
+              "gpr": "HMBS",
+              "rxn_id": "HMBS",
+              "rxn_present": true
+            },
+            "TPK1": {
+              "gene_id": "TPK1",
+              "gene_present": true,
+              "gpr": "TPK1",
+              "rxn_id": "TMDPK",
+              "rxn_present": true
+            }
+          },
+          "tmdpk_task_fba": {
+            "gene_ko_drop": 1.0,
+            "gene_ko_flux": 0.0,
+            "rxn_ko_drop": 0.0,
+            "rxn_ko_flux": 999.999,
+            "wt_flux": 999.999,
+            "wt_h1_loopless": true
+          }
+        },
+        "iAB_RBC_283.json": {
+          "gck_present_in_erythrocyte": false,
+          "has_biomass_or_obj": true,
+          "n_genes": 346,
+          "n_mets": 342,
+          "n_rxns": 469,
+          "targets": {
+            "HEX1": {
+              "gene_id": "Hk1_AT1",
+              "gene_present": true,
+              "gpr": "Hk2_AT1 or Hk1_AT3 or Hk1_AT1 or Hk1_AT2 or Hk3_AT1 or Flj22761_AT1 or Hk1_AT4 or Hk1_AT5",
+              "rxn_id": "HEX1",
+              "rxn_present": true
+            },
+            "HMBS": {
+              "gene_id": "Hmbs_AT1",
+              "gene_present": true,
+              "gpr": "Hmbs_AT1",
+              "rxn_id": "HMBS",
+              "rxn_present": true
+            },
+            "TPK1": {
+              "gene_id": "Tpk1_AT1",
+              "gene_present": true,
+              "gpr": "Tpk1_AT1",
+              "rxn_id": "TMDPK",
+              "rxn_present": true
+            }
+          },
+          "tmdpk_task_fba": {
+            "gene_ko_drop": 1.0,
+            "gene_ko_flux": 0.0,
+            "rxn_ko_drop": 1.0,
+            "rxn_ko_flux": 0.0,
+            "wt_flux": 1.467779265553,
+            "wt_h1_loopless": true
+          }
+        }
+      },
+      "recon3d_organ_tasks": {
+        "HUMANGEM_T103_HEME_DENOVO": {
+          "citation": "Robinson et al. (2020) Human-GEM metabolicTasks_Full.txt ID 103 (exact minimal substrate set, no exogenous glycine)",
+          "description": "Heme de novo synthesis (minimal substrates: O2, glucose, NH3, Pi, Fe2+ -> heme[e])",
+          "gene_ko_h1_loopless": true,
+          "gene_ko_task_drop": 1.0,
+          "gene_ko_task_flux": 0.0,
+          "gpr_genes": [
+            "3145_AT1"
+          ],
+          "hpa_tissue_key": "Tissue RNA - bone marrow [nTPM]",
+          "humangem_task_num": 103,
+          "isozyme_buffered_under_generic_gpr": false,
+          "n_gpr_genes": 1,
+          "rxn_ko_h1_loopless": true,
+          "rxn_ko_task_drop": 1.0,
+          "rxn_ko_task_flux": 0.0,
+          "target_gene_id": "3145_AT1",
+          "target_rxn_ids": [
+            "HMBS"
+          ],
+          "target_symbol": "HMBS",
+          "wt_feasible": true,
+          "wt_h1_loopless": true,
+          "wt_target_rxn_abs_flux_sum": 1.465515775862,
+          "wt_task_flux": 1.465515775862
+        },
+        "HUMANGEM_T247_5MTHF_1C_METHIONINE": {
+          "citation": "Recon3D MTHFR-dependent folate 1-carbon remethylation cycle (distinct from Human-GEM ID 247 Met->SAM)",
+          "description": "Recon3D folate 1-carbon remethylation: homocysteine + serine -> methionine (catalytic THF/5mTHF cycle)",
+          "gene_ko_h1_loopless": true,
+          "gene_ko_task_drop": 1.0,
+          "gene_ko_task_flux": 0.0,
+          "gpr_genes": [
+            "4524_AT1"
+          ],
+          "hpa_tissue_key": "Tissue RNA - bone marrow [nTPM]",
+          "humangem_task_num": null,
+          "isozyme_buffered_under_generic_gpr": false,
+          "n_gpr_genes": 1,
+          "rxn_ko_h1_loopless": true,
+          "rxn_ko_task_drop": 1.0,
+          "rxn_ko_task_flux": 0.0,
+          "target_gene_id": "4524_AT1",
+          "target_rxn_ids": [
+            "MTHFR2",
+            "MTHFR3"
+          ],
+          "target_symbol": "MTHFR",
+          "wt_feasible": true,
+          "wt_h1_loopless": true,
+          "wt_target_rxn_abs_flux_sum": 9.99999,
+          "wt_task_flux": 9.99999
+        },
+        "HUMANGEM_T29_HEPATIC_GLYCOGEN": {
+          "citation": "Adapted in Recon3D from Robinson et al. (2020) Human-GEM metabolicTasks_Full.txt ID 29",
+          "description": "Recon3D-adapted glycogen storage (glucose[e] + ggn[c] -> glygn2[c]; flexible bounds vs fixed 11:1:1 Human-GEM spec; polyol bypass active)",
+          "gene_ko_h1_loopless": true,
+          "gene_ko_task_drop": 0.0,
+          "gene_ko_task_flux": 3.137251764706,
+          "gpr_genes": [
+            "2645_AT1",
+            "2645_AT2",
+            "2645_AT3",
+            "3098_AT1",
+            "3098_AT2",
+            "3098_AT3",
+            "3098_AT4",
+            "3098_AT5",
+            "3099_AT1",
+            "3101_AT1",
+            "80201_AT1"
+          ],
+          "hpa_tissue_key": "Tissue RNA - liver [nTPM]",
+          "humangem_task_num": 29,
+          "isozyme_buffered_under_generic_gpr": false,
+          "n_gpr_genes": 11,
+          "rxn_ko_h1_loopless": true,
+          "rxn_ko_task_drop": 0.0,
+          "rxn_ko_task_flux": 3.137251764706,
+          "target_gene_id": "2645_AT1",
+          "target_rxn_ids": [
+            "HEX1"
+          ],
+          "target_symbol": "GCK",
+          "wt_feasible": true,
+          "wt_h1_loopless": true,
+          "wt_target_rxn_abs_flux_sum": 9.99999,
+          "wt_task_flux": 3.137251764706
+        },
+        "HUMANGEM_T29_MUSCLE_GLYCOGEN_CTRL": {
+          "citation": "Adapted in Recon3D from Robinson et al. (2020) Human-GEM metabolicTasks_Full.txt ID 29 (HPA skeletal muscle metadata)",
+          "description": "Recon3D-adapted glycogen storage paired with HPA skeletal muscle RNA context (HK1-dominant; identical Recon3D stoichiometry)",
+          "gene_ko_h1_loopless": true,
+          "gene_ko_task_drop": 0.0,
+          "gene_ko_task_flux": 3.137251764706,
+          "gpr_genes": [
+            "2645_AT1",
+            "2645_AT2",
+            "2645_AT3",
+            "3098_AT1",
+            "3098_AT2",
+            "3098_AT3",
+            "3098_AT4",
+            "3098_AT5",
+            "3099_AT1",
+            "3101_AT1",
+            "80201_AT1"
+          ],
+          "hpa_tissue_key": "Tissue RNA - skeletal muscle [nTPM]",
+          "humangem_task_num": 29,
+          "isozyme_buffered_under_generic_gpr": false,
+          "n_gpr_genes": 11,
+          "rxn_ko_h1_loopless": true,
+          "rxn_ko_task_drop": 0.0,
+          "rxn_ko_task_flux": 3.137251764706,
+          "target_gene_id": "2645_AT1",
+          "target_rxn_ids": [
+            "HEX1"
+          ],
+          "target_symbol": "GCK",
+          "wt_feasible": true,
+          "wt_h1_loopless": true,
+          "wt_target_rxn_abs_flux_sum": 9.99999,
+          "wt_task_flux": 3.137251764706
+        },
+        "HUMANGEM_T97_T70_HCYS_TO_CYS": {
+          "citation": "Recon3D transsulfuration reaction chain inspired by Human-GEM IDs 70/97 (not stoichiometrically identical to either single task)",
+          "description": "Recon3D transsulfuration: homocysteine + serine -> cysteine + 2-oxobutanoate (CYSTS -> CYSTGL)",
+          "gene_ko_h1_loopless": true,
+          "gene_ko_task_drop": 1.0,
+          "gene_ko_task_flux": 0.0,
+          "gpr_genes": [
+            "875_AT1"
+          ],
+          "hpa_tissue_key": "Tissue RNA - liver [nTPM]",
+          "humangem_task_num": null,
+          "isozyme_buffered_under_generic_gpr": false,
+          "n_gpr_genes": 1,
+          "rxn_ko_h1_loopless": true,
+          "rxn_ko_task_drop": 1.0,
+          "rxn_ko_task_flux": 0.0,
+          "target_gene_id": "875_AT1",
+          "target_rxn_ids": [
+            "CYSTS"
+          ],
+          "target_symbol": "CBS",
+          "wt_feasible": true,
+          "wt_h1_loopless": true,
+          "wt_target_rxn_abs_flux_sum": 9.99999,
+          "wt_task_flux": 9.99999
+        },
+        "RECON3D_TMDPK_THMPP_SYNTHESIS": {
+          "citation": "Recon3D built-in DM_thmpp_c cofactor demand (Brunk et al., Nat. Biotechnol. 2018)",
+          "description": "Thiamine pyrophosphate (TPP) cofactor biosynthesis: thiamine -> thmpp_c",
+          "gene_ko_h1_loopless": true,
+          "gene_ko_task_drop": 1.0,
+          "gene_ko_task_flux": 0.0,
+          "gpr_genes": [
+            "27010_AT1"
+          ],
+          "hpa_tissue_key": "Tissue RNA - liver [nTPM]",
+          "humangem_task_num": null,
+          "isozyme_buffered_under_generic_gpr": false,
+          "n_gpr_genes": 1,
+          "rxn_ko_h1_loopless": true,
+          "rxn_ko_task_drop": 1.0,
+          "rxn_ko_task_flux": 0.0,
+          "target_gene_id": "27010_AT1",
+          "target_rxn_ids": [
+            "TMDPK"
+          ],
+          "target_symbol": "TPK1",
+          "wt_feasible": true,
+          "wt_h1_loopless": true,
+          "wt_target_rxn_abs_flux_sum": 4.999995,
+          "wt_task_flux": 4.999995
+        }
+      },
+      "rep_algebra_frame": {
+        "synthetic_tissue_labels": false,
+        "track_a": "Factorisation lift: generic Recon3D biomass scalar -> Robinson 2020 Human-GEM physiological organ-task flux cone",
+        "track_b": "Gauge/isozyme fiber: unpruned Recon3D GPR vs Human Protein Atlas (nTPM) tissue expression share"
+      }
+    },
+    "study2_kapp_chart_lift": {
+      "arms": {
+        "davidi_glc_kapp_no_eta_neidhardt_shared_mem": {
+          "c_ferm_atp": 0.001544032183,
+          "c_ratio_ferm_to_resp": 0.703254731113,
+          "c_resp_atp": 0.00219555179,
+          "mem_ferm_atp": 0.0156,
+          "mem_resp_atp": 0.017323076923,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 0.570781496798,
+                "n": 11.0,
+                "r2": -2602.303020302474,
+                "rmse": 1.156817549072,
+                "spearman_rho": 0.571317345065
+              },
+              "n_feasible": 11,
+              "n_total": 31,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 56.967730566964,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 0.025,
+                "n": 2.0,
+                "r2": -1.0,
+                "rmse": 0.035355339059,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 2,
+              "n_total": 23,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 2.865949568155,
+                "n": 4.0,
+                "r2": -46.243069248086,
+                "rmse": 2.952545910397,
+                "spearman_rho": 0.737864787373
+              },
+              "n_feasible": 4,
+              "n_total": 13,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 126.594956815477,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "davidi_glc_kapp_no_eta_no_ferm_mem_ablation": {
+          "c_ferm_atp": 0.001544032183,
+          "c_ratio_ferm_to_resp": 0.703254731113,
+          "c_resp_atp": 0.00219555179,
+          "mem_ferm_atp": 0.0,
+          "mem_resp_atp": 0.017323076923,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 0.423000101352,
+                "n": 31.0,
+                "r2": 0.818919669932,
+                "rmse": 0.620225982808,
+                "spearman_rho": 0.899049892187
+              },
+              "n_feasible": 31,
+              "n_total": 31,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 5.66641725,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 0.770305535602,
+                "n": 23.0,
+                "r2": 0.349227223521,
+                "rmse": 0.898439729787,
+                "spearman_rho": 0.841230696876
+              },
+              "n_feasible": 23,
+              "n_total": 23,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 5.66641725,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 3.002174397142,
+                "n": 13.0,
+                "r2": -1.295056833878,
+                "rmse": 3.38483827295,
+                "spearman_rho": 0.67493369053
+              },
+              "n_feasible": 13,
+              "n_total": 13,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 12.592038333333,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "davidi_kmax_no_eta_neidhardt_no_ferm_mem_ablation": {
+          "c_ferm_atp": 0.001404025966,
+          "c_ratio_ferm_to_resp": 0.808699173849,
+          "c_resp_atp": 0.00173615358,
+          "mem_ferm_atp": 0.0,
+          "mem_resp_atp": 0.017323076923,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 0.423000101352,
+                "n": 31.0,
+                "r2": 0.818919669932,
+                "rmse": 0.620225982808,
+                "spearman_rho": 0.899049892187
+              },
+              "n_feasible": 31,
+              "n_total": 31,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 5.66641725,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 0.770305535602,
+                "n": 23.0,
+                "r2": 0.349227223521,
+                "rmse": 0.898439729787,
+                "spearman_rho": 0.841230696876
+              },
+              "n_feasible": 23,
+              "n_total": 23,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 5.66641725,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 3.002174397142,
+                "n": 13.0,
+                "r2": -1.295056833878,
+                "rmse": 3.38483827295,
+                "spearman_rho": 0.67493369053
+              },
+              "n_feasible": 13,
+              "n_total": 13,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 12.592038333333,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "davidi_kmax_no_eta_neidhardt_no_mem": {
+          "c_ferm_atp": 0.001404025966,
+          "c_ratio_ferm_to_resp": 0.808699173849,
+          "c_resp_atp": 0.00173615358,
+          "mem_ferm_atp": 0.0,
+          "mem_resp_atp": null,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 1.303225806452,
+                "n": 31.0,
+                "r2": -0.786870753271,
+                "rmse": 1.948322686395,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 31,
+              "n_total": 31,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 1.05,
+                "n": 23.0,
+                "r2": -0.724948472274,
+                "rmse": 1.46272378444,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 23,
+              "n_total": 23,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 5.351538461538,
+                "n": 13.0,
+                "r2": -5.736868575043,
+                "rmse": 5.79922872856,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 13,
+              "n_total": 13,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "davidi_kmax_no_eta_neidhardt_shared_mem": {
+          "c_ferm_atp": 0.001404025966,
+          "c_ratio_ferm_to_resp": 0.808699173849,
+          "c_resp_atp": 0.00173615358,
+          "mem_ferm_atp": 0.0156,
+          "mem_resp_atp": 0.017323076923,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 0.570781496798,
+                "n": 11.0,
+                "r2": -2602.303020302474,
+                "rmse": 1.156817549072,
+                "spearman_rho": 0.571317345065
+              },
+              "n_feasible": 11,
+              "n_total": 31,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 56.967730566964,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 0.025,
+                "n": 2.0,
+                "r2": -1.0,
+                "rmse": 0.035355339059,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 2,
+              "n_total": 23,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 2.865949568155,
+                "n": 4.0,
+                "r2": -46.243069248086,
+                "rmse": 2.952545910397,
+                "spearman_rho": 0.737864787373
+              },
+              "n_feasible": 4,
+              "n_total": 13,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 126.594956815477,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "davidi_kmax_no_eta_scott_hwa_no_ferm_mem_ablation": {
+          "c_ferm_atp": 0.001404025966,
+          "c_ratio_ferm_to_resp": 0.808699173849,
+          "c_resp_atp": 0.00173615358,
+          "mem_ferm_atp": 0.0,
+          "mem_resp_atp": 0.017323076923,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 0.423000101352,
+                "n": 31.0,
+                "r2": 0.818919669932,
+                "rmse": 0.620225982808,
+                "spearman_rho": 0.899049892187
+              },
+              "n_feasible": 31,
+              "n_total": 31,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 5.66641725,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 0.770305535602,
+                "n": 23.0,
+                "r2": 0.349227223521,
+                "rmse": 0.898439729787,
+                "spearman_rho": 0.841230696876
+              },
+              "n_feasible": 23,
+              "n_total": 23,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 5.66641725,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 3.002174397142,
+                "n": 13.0,
+                "r2": -1.295056833878,
+                "rmse": 3.38483827295,
+                "spearman_rho": 0.67493369053
+              },
+              "n_feasible": 13,
+              "n_total": 13,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 12.592038333333,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "davidi_kmax_no_eta_smoment_pool_no_mem": {
+          "c_ferm_atp": 0.001404025966,
+          "c_ratio_ferm_to_resp": 0.808699173849,
+          "c_resp_atp": 0.00173615358,
+          "mem_ferm_atp": 0.0,
+          "mem_resp_atp": null,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 1.231502112775,
+                "n": 11.0,
+                "r2": -8117.118314528672,
+                "rmse": 2.042820443649,
+                "spearman_rho": 0.580288583221
+              },
+              "n_feasible": 11,
+              "n_total": 31,
+              "onset_lam": 0.61759024677,
+              "slope_mm_od": 40.917252601576,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 0.638059029825,
+                "n": 2.0,
+                "r2": -1301.781841733005,
+                "rmse": 0.902351733574,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 2,
+              "n_total": 23,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 3.846281350828,
+                "n": 4.0,
+                "r2": -94.494076670353,
+                "rmse": 4.197742786022,
+                "spearman_rho": 0.737864787373
+              },
+              "n_feasible": 4,
+              "n_total": 13,
+              "onset_lam": 0.61759024677,
+              "slope_mm_od": 90.927228003503,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "double_counted_ctrl_kmax_plus_noor_eta_shared_mem": {
+          "c_ferm_atp": 0.010655846537,
+          "c_ratio_ferm_to_resp": 0.488687927753,
+          "c_resp_atp": 0.021805012835,
+          "mem_ferm_atp": 0.0156,
+          "mem_resp_atp": 0.017323076923,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 2.928009602839,
+                "n": 6.0,
+                "r2": -422366.4355798831,
+                "rmse": 3.063648643837,
+                "spearman_rho": 0.210042012604
+              },
+              "n_feasible": 6,
+              "n_total": 31,
+              "onset_lam": 0.243057785687,
+              "slope_mm_od": 11.082111214577,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 0.0,
+                "n": 0.0,
+                "r2": 0.0,
+                "rmse": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 0,
+              "n_total": 23,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 5.284116009007,
+                "n": 1.0,
+                "r2": 0.0,
+                "rmse": 5.284116009007,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 1,
+              "n_total": 13,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "ref_ecm_noor_broad_neidhardt_shared_mem": {
+          "c_ferm_atp": 0.010273191546,
+          "c_ratio_ferm_to_resp": 0.8525609502,
+          "c_resp_atp": 0.01204980306,
+          "mem_ferm_atp": 0.0156,
+          "mem_resp_atp": 0.017323076923,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 1.202194341284,
+                "n": 6.0,
+                "r2": -103817.19469072383,
+                "rmse": 1.5189045372,
+                "spearman_rho": 0.106600358178
+              },
+              "n_feasible": 6,
+              "n_total": 31,
+              "onset_lam": 0.513338911544,
+              "slope_mm_od": 38.432269182905,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 3.330582279243,
+                "n": 1.0,
+                "r2": 0.0,
+                "rmse": 3.330582279243,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 1,
+              "n_total": 23,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 4.411293953873,
+                "n": 2.0,
+                "r2": -283.266168838296,
+                "rmse": 4.552252597156,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 2,
+              "n_total": 13,
+              "onset_lam": 0.513338911544,
+              "slope_mm_od": 85.405042628678,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "ref_mw_kcat_scott_hwa_no_mem": {
+          "c_ferm_atp": 0.001286972595,
+          "c_ratio_ferm_to_resp": 0.871713628542,
+          "c_resp_atp": 0.001476370855,
+          "mem_ferm_atp": 0.0,
+          "mem_resp_atp": null,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 1.070650899093,
+                "n": 14.0,
+                "r2": -175.422676798476,
+                "rmse": 2.042600372844,
+                "spearman_rho": 0.109607678159
+              },
+              "n_feasible": 14,
+              "n_total": 31,
+              "onset_lam": 0.703643957788,
+              "slope_mm_od": 63.980060731821,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 1.431821203544,
+                "n": 3.0,
+                "r2": -10814.876761525815,
+                "rmse": 2.451289542888,
+                "spearman_rho": -0.5
+              },
+              "n_feasible": 3,
+              "n_total": 23,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 2.536811767422,
+                "n": 4.0,
+                "r2": -44.224598367245,
+                "rmse": 2.888783310274,
+                "spearman_rho": 0.258198889747
+              },
+              "n_feasible": 4,
+              "n_total": 13,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "ref_zhuang_no_ferm_mem_cost_ablation": {
+          "c_ferm_atp": 0.0,
+          "c_ratio_ferm_to_resp": null,
+          "c_resp_atp": 0.0,
+          "mem_ferm_atp": 0.0,
+          "mem_resp_atp": 0.017323076923,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 0.423000101352,
+                "n": 31.0,
+                "r2": 0.818919669932,
+                "rmse": 0.620225982808,
+                "spearman_rho": 0.899049892187
+              },
+              "n_feasible": 31,
+              "n_total": 31,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 5.66641725,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 0.770305535602,
+                "n": 23.0,
+                "r2": 0.349227223521,
+                "rmse": 0.898439729787,
+                "spearman_rho": 0.841230696876
+              },
+              "n_feasible": 23,
+              "n_total": 23,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 5.66641725,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 3.002174397142,
+                "n": 13.0,
+                "r2": -1.295056833878,
+                "rmse": 3.38483827295,
+                "spearman_rho": 0.67493369053
+              },
+              "n_feasible": 13,
+              "n_total": 13,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 12.592038333333,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        },
+        "ref_zhuang_shared_o2eq_mem_no_cyto": {
+          "c_ferm_atp": 0.0,
+          "c_ratio_ferm_to_resp": null,
+          "c_resp_atp": 0.0,
+          "mem_ferm_atp": 0.0156,
+          "mem_resp_atp": 0.017323076923,
+          "panels": {
+            "moesm62": {
+              "metrics": {
+                "mae": 0.570781496798,
+                "n": 11.0,
+                "r2": -2602.303020302474,
+                "rmse": 1.156817549072,
+                "spearman_rho": 0.571317345065
+              },
+              "n_feasible": 11,
+              "n_total": 31,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 56.967730566964,
+              "unit": "mM/OD600/h"
+            },
+            "moesm66": {
+              "metrics": {
+                "mae": 0.025,
+                "n": 2.0,
+                "r2": -1.0,
+                "rmse": 0.035355339059,
+                "spearman_rho": 0.0
+              },
+              "n_feasible": 2,
+              "n_total": 23,
+              "onset_lam": null,
+              "slope_mm_od": null,
+              "unit": "mM/OD600/h"
+            },
+            "monk_ale": {
+              "metrics": {
+                "mae": 2.865949568155,
+                "n": 4.0,
+                "r2": -46.243069248086,
+                "rmse": 2.952545910397,
+                "spearman_rho": 0.737864787373
+              },
+              "n_feasible": 4,
+              "n_total": 13,
+              "onset_lam": 0.67326226326,
+              "slope_mm_od": 126.594956815477,
+              "unit": "mmol/gDW/h"
+            }
+          }
+        }
+      },
+      "davidi2016_coverage": {
+        "davidi_s01_kcat_vs_kmax_pairs": 132,
+        "davidi_s01_median_kcat_over_kmax": 1.85,
+        "n_core_reactions": 28,
+        "n_davidi_glc_kapp_direct": 11,
+        "n_davidi_kmax_direct": 11,
+        "n_glc_conditions_matched": 20,
+        "per_reaction": [
+          {
+            "cost_invitro": 0.000592272773,
+            "cost_kmax_chart": 0.000592272773,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "GLCpts",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 1.4924153e-05,
+            "cost_kmax_chart": 0.000240723802,
+            "cost_ratio_kmax_to_invitro": 16.129813353234,
+            "glc_kapp_median_s": 46.482723993738,
+            "kmax_s": 71.0,
+            "rxn_id": "PGI",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 0.000131550136,
+            "cost_kmax_chart": 3.4813813e-05,
+            "cost_ratio_kmax_to_invitro": 0.264642929282,
+            "glc_kapp_median_s": 69.705749756533,
+            "kmax_s": 278.0,
+            "rxn_id": "PFK",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 0.000978096707,
+            "cost_kmax_chart": 0.000978096707,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "FBA",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 6.21925e-07,
+            "cost_kmax_chart": 0.000104056723,
+            "cost_ratio_kmax_to_invitro": 167.313888888889,
+            "glc_kapp_median_s": 31.742922980208,
+            "kmax_s": 72.0,
+            "rxn_id": "TPI",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 8.471837e-05,
+            "cost_kmax_chart": 0.000340345482,
+            "cost_ratio_kmax_to_invitro": 4.017375254332,
+            "glc_kapp_median_s": 12.821168119969,
+            "kmax_s": 29.0,
+            "rxn_id": "GAPD",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 1.3107123e-05,
+            "cost_kmax_chart": 1.3107123e-05,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "PGK",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 4.5613619e-05,
+            "cost_kmax_chart": 4.5613619e-05,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "PGM",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 0.00019796344,
+            "cost_kmax_chart": 0.000528407492,
+            "cost_ratio_kmax_to_invitro": 2.669217569618,
+            "glc_kapp_median_s": 16.741963048767,
+            "kmax_s": 24.0,
+            "rxn_id": "ENO",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 5.285247e-06,
+            "cost_kmax_chart": 5.285247e-06,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "PYK",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 3.6433561e-05,
+            "cost_kmax_chart": 9.982756e-05,
+            "cost_ratio_kmax_to_invitro": 2.739989122238,
+            "glc_kapp_median_s": 78.223233887131,
+            "kmax_s": 155.0,
+            "rxn_id": "G6PDH2r",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 0.000196413373,
+            "cost_kmax_chart": 5.48116e-05,
+            "cost_ratio_kmax_to_invitro": 0.279062466441,
+            "glc_kapp_median_s": 58.874391125224,
+            "kmax_s": 184.0,
+            "rxn_id": "PGL",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 0.000320742922,
+            "cost_kmax_chart": 0.000650008215,
+            "cost_ratio_kmax_to_invitro": 2.026570718378,
+            "glc_kapp_median_s": 9.80748584951,
+            "kmax_s": 22.0,
+            "rxn_id": "GND",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 1.660056e-06,
+            "cost_kmax_chart": 1.660056e-06,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "PPP_REARR",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 0.00044426049,
+            "cost_kmax_chart": 0.00044426049,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "PDH",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 4.8595483e-05,
+            "cost_kmax_chart": 0.000459908744,
+            "cost_ratio_kmax_to_invitro": 9.464022589509,
+            "glc_kapp_median_s": 6.631774188224,
+            "kmax_s": 29.0,
+            "rxn_id": "CS",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 0.000148602838,
+            "cost_kmax_chart": 0.000148602838,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "ACONT",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 0.000122942127,
+            "cost_kmax_chart": 0.001155459194,
+            "cost_ratio_kmax_to_invitro": 9.398399220267,
+            "glc_kapp_median_s": 5.536367375255,
+            "kmax_s": 11.0,
+            "rxn_id": "ICDHyr",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 0.000200645255,
+            "cost_kmax_chart": 0.000200645255,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "AKGDH",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 0.000276434555,
+            "cost_kmax_chart": 0.000276434555,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "SUCOAS",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 0.000278674973,
+            "cost_kmax_chart": 0.000278674973,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "SUCDi",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 3.0042842e-05,
+            "cost_kmax_chart": 3.0042842e-05,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "FUM",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 1.6540585e-05,
+            "cost_kmax_chart": 0.001247565459,
+            "cost_ratio_kmax_to_invitro": 75.424508502942,
+            "glc_kapp_median_s": 2.435458536196,
+            "kmax_s": 7.2,
+            "rxn_id": "MDH",
+            "source": "davidi2016_kmax_direct"
+          },
+          {
+            "cost_invitro": 1.4361417e-05,
+            "cost_kmax_chart": 1.4361417e-05,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "PTAr",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 6.658084e-06,
+            "cost_kmax_chart": 6.658084e-06,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "ACKr",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 9.3994747e-05,
+            "cost_kmax_chart": 9.3994747e-05,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "NADTRHD",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 0.003026888779,
+            "cost_kmax_chart": 0.003026888779,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "RESP_NADH",
+            "source": "invitro_autopacmen_fallback"
+          },
+          {
+            "cost_invitro": 0.001194865305,
+            "cost_kmax_chart": 0.001194865305,
+            "cost_ratio_kmax_to_invitro": 1.0,
+            "glc_kapp_median_s": null,
+            "kmax_s": null,
+            "rxn_id": "RESP_Q8",
+            "source": "invitro_autopacmen_fallback"
+          }
+        ]
+      },
+      "empirical_references": {
+        "moesm62": {
+          "onset_lam": 0.72793114373,
+          "slope_mm_od": 9.084667949782
+        },
+        "moesm66": {
+          "onset_lam": 0.897388731061,
+          "slope_mm_od": 20.910891089109
+        }
+      },
+      "protein_mass_at_lam_058_comparison": {
+        "j_atp_at_058_mmol_gdw_h": 50.6802934,
+        "neidhardt_total_prot_g_per_gdw": 0.55,
+        "predicted_resp_g_per_gdw": {
+          "davidi_glc_kapp_no_eta": 0.111271208872,
+          "davidi_kmax_no_eta": 0.087988772842,
+          "double_counted_kmax_plus_noor": 1.105084448085,
+          "invitro_mw_kcat": 0.074822908102,
+          "noor_ecm_invitro": 0.61068755447
+        },
+        "ratio_to_schmidt_measured": {
+          "davidi_glc_kapp_no_eta": 1.608160060888,
+          "davidi_kmax_no_eta": 1.271667951895,
+          "double_counted_kmax_plus_noor": 15.971361247234,
+          "invitro_mw_kcat": 1.081386763646,
+          "noor_ecm_invitro": 8.826032760245
+        },
+        "schmidt_measured_core_g_per_gdw": 0.069191625622
+      },
+      "rep_algebra_frame": {
+        "analytical_zhuang_membrane_binding_lambda_c_hr": 0.67326226326,
+        "basan_acetate_unit": "mM/OD600/h (exact match to MOESM62 Sheet1!D2 and MOESM66 Sheet1!E12)",
+        "ml_imputed_kapp_used": false,
+        "monk_ale_acetate_unit": "mmol/gDW/h (exact match to Monk 2017 MOESM34 / LaCroix 2015 Table 3)",
+        "monk_ale_overlap_note": "iML1515 GAM=75.55223 and NGAM=6.86 were calibrated upstream using Monk 2017 ALE Supp Data 5; Basan MOESM62/MOESM66 remain strictly independent.",
+        "monk_ale_upstream_gam_ngam_overlap": true,
+        "track_b": "Change of coordinate chart: in vitro k_cat -> empirical in vivo Davidi 2016 k_max / glucose k_app (avoiding eta_thermo * eta_sat double-counting)"
+      },
+      "schmidt2016_core_proteome_anchor": {
+        "condition": "Schmidt 2016 Table S6 BW25113 Glucose",
+        "core_mass_g_per_gdw": 0.069191625622,
+        "core_share_of_total_proteome": 0.125802955675,
+        "matched_core_genes": 58,
+        "schmidt_lam_hr": 0.58,
+        "total_core_genes": 61
+      }
+    },
+    "study3_fibered_regulatory_sl": {
+      "covert2004_boolean_rules_meta": {
+        "anaerobic_only_bnums": [
+          "b4238"
+        ],
+        "glucose_repressed_exact_bnums": [
+          "b0652",
+          "b0653",
+          "b0654",
+          "b0655",
+          "b1594"
+        ],
+        "n_curated_rules": 583
+      },
+      "davidi_kmax_reaction_overrides": 236,
+      "defined_minimal_media": [
+        "Acetate",
+        "Fructose",
+        "Gluconate",
+        "Glucose",
+        "Glucuronate",
+        "Glutamate",
+        "Glycerol",
+        "Mannitol",
+        "Succinate",
+        "Succinate+Glycerol",
+        "Xylose"
+      ],
+      "glucose_arms": {
+        "combined_all_fibers_davidi_kmax": {
+          "continuous_rel_drop_auprc": 0.202573322432,
+          "continuous_rel_drop_auroc": 0.632445310808,
+          "feasible_total": 198,
+          "glucose_false_positives": [
+            "ppc+aceA"
+          ],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 198,
+          "h1_total": 198,
+          "infeasible_count": 0,
+          "metrics": {
+            "accuracy": 0.873737373737,
+            "balanced_accuracy": 0.552631578947,
+            "f1": 0.193548387097,
+            "fn": 24,
+            "fp": 1,
+            "fpr": 0.005847953216,
+            "mcc": 0.256758879269,
+            "n": 198,
+            "precision": 0.75,
+            "recall": 0.111111111111,
+            "specificity": 0.994152046784,
+            "tn": 170,
+            "tp": 3
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.853535353535,
+            "balanced_accuracy": 0.556530214425,
+            "f1": 0.216216216216,
+            "fn": 23,
+            "fp": 6,
+            "fpr": 0.035087719298,
+            "mcc": 0.177178753138,
+            "n": 198,
+            "precision": 0.4,
+            "recall": 0.148148148148,
+            "specificity": 0.964912280702,
+            "tn": 165,
+            "tp": 4
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.858585858586,
+            "balanced_accuracy": 0.559454191033,
+            "f1": 0.222222222222,
+            "fn": 23,
+            "fp": 5,
+            "fpr": 0.029239766082,
+            "mcc": 0.195902622744,
+            "n": 198,
+            "precision": 0.444444444444,
+            "recall": 0.148148148148,
+            "specificity": 0.970760233918,
+            "tn": 166,
+            "tp": 4
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Glucose": 114
+          }
+        },
+        "fiber_a_o2_eflux_davidi_kmax": {
+          "continuous_rel_drop_auprc": 0.224402642846,
+          "continuous_rel_drop_auroc": 0.697639159627,
+          "feasible_total": 198,
+          "glucose_false_positives": [
+            "ppc+aceA"
+          ],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 198,
+          "h1_total": 198,
+          "infeasible_count": 0,
+          "metrics": {
+            "accuracy": 0.873737373737,
+            "balanced_accuracy": 0.552631578947,
+            "f1": 0.193548387097,
+            "fn": 24,
+            "fp": 1,
+            "fpr": 0.005847953216,
+            "mcc": 0.256758879269,
+            "n": 198,
+            "precision": 0.75,
+            "recall": 0.111111111111,
+            "specificity": 0.994152046784,
+            "tn": 170,
+            "tp": 3
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.853535353535,
+            "balanced_accuracy": 0.556530214425,
+            "f1": 0.216216216216,
+            "fn": 23,
+            "fp": 6,
+            "fpr": 0.035087719298,
+            "mcc": 0.177178753138,
+            "n": 198,
+            "precision": 0.4,
+            "recall": 0.148148148148,
+            "specificity": 0.964912280702,
+            "tn": 165,
+            "tp": 4
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.858585858586,
+            "balanced_accuracy": 0.559454191033,
+            "f1": 0.222222222222,
+            "fn": 23,
+            "fp": 5,
+            "fpr": 0.029239766082,
+            "mcc": 0.195902622744,
+            "n": 198,
+            "precision": 0.444444444444,
+            "recall": 0.148148148148,
+            "specificity": 0.970760233918,
+            "tn": 166,
+            "tp": 4
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Glucose": 0
+          }
+        },
+        "fiber_b_o2_por5_acs_eflux_invitro": {
+          "continuous_rel_drop_auprc": 0.207744258097,
+          "continuous_rel_drop_auroc": 0.653454624215,
+          "feasible_total": 198,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 198,
+          "h1_total": 198,
+          "infeasible_count": 0,
+          "metrics": {
+            "accuracy": 0.878787878788,
+            "balanced_accuracy": 0.555555555556,
+            "f1": 0.2,
+            "fn": 24,
+            "fp": 0,
+            "fpr": 0.0,
+            "mcc": 0.31214723679,
+            "n": 198,
+            "precision": 1.0,
+            "recall": 0.111111111111,
+            "specificity": 1.0,
+            "tn": 171,
+            "tp": 3
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.853535353535,
+            "balanced_accuracy": 0.556530214425,
+            "f1": 0.216216216216,
+            "fn": 23,
+            "fp": 6,
+            "fpr": 0.035087719298,
+            "mcc": 0.177178753138,
+            "n": 198,
+            "precision": 0.4,
+            "recall": 0.148148148148,
+            "specificity": 0.964912280702,
+            "tn": 165,
+            "tp": 4
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.858585858586,
+            "balanced_accuracy": 0.559454191033,
+            "f1": 0.222222222222,
+            "fn": 23,
+            "fp": 5,
+            "fpr": 0.029239766082,
+            "mcc": 0.195902622744,
+            "n": 198,
+            "precision": 0.444444444444,
+            "recall": 0.148148148148,
+            "specificity": 0.970760233918,
+            "tn": 166,
+            "tp": 4
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Glucose": 0
+          }
+        },
+        "fiber_c_o2_eflux_precise_rna_trn": {
+          "continuous_rel_drop_auprc": 0.218988340366,
+          "continuous_rel_drop_auroc": 0.689517002382,
+          "feasible_total": 198,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 198,
+          "h1_total": 198,
+          "infeasible_count": 0,
+          "metrics": {
+            "accuracy": 0.878787878788,
+            "balanced_accuracy": 0.555555555556,
+            "f1": 0.2,
+            "fn": 24,
+            "fp": 0,
+            "fpr": 0.0,
+            "mcc": 0.31214723679,
+            "n": 198,
+            "precision": 1.0,
+            "recall": 0.111111111111,
+            "specificity": 1.0,
+            "tn": 171,
+            "tp": 3
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.853535353535,
+            "balanced_accuracy": 0.556530214425,
+            "f1": 0.216216216216,
+            "fn": 23,
+            "fp": 6,
+            "fpr": 0.035087719298,
+            "mcc": 0.177178753138,
+            "n": 198,
+            "precision": 0.4,
+            "recall": 0.148148148148,
+            "specificity": 0.964912280702,
+            "tn": 165,
+            "tp": 4
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.858585858586,
+            "balanced_accuracy": 0.559454191033,
+            "f1": 0.222222222222,
+            "fn": 23,
+            "fp": 5,
+            "fpr": 0.029239766082,
+            "mcc": 0.195902622744,
+            "n": 198,
+            "precision": 0.444444444444,
+            "recall": 0.148148148148,
+            "specificity": 0.970760233918,
+            "tn": 166,
+            "tp": 4
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Glucose": 108
+          }
+        },
+        "fiber_d_o2_eflux_covert2004_boolean": {
+          "continuous_rel_drop_auprc": 0.200487203783,
+          "continuous_rel_drop_auroc": 0.636777128005,
+          "feasible_total": 198,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 198,
+          "h1_total": 198,
+          "infeasible_count": 0,
+          "metrics": {
+            "accuracy": 0.878787878788,
+            "balanced_accuracy": 0.555555555556,
+            "f1": 0.2,
+            "fn": 24,
+            "fp": 0,
+            "fpr": 0.0,
+            "mcc": 0.31214723679,
+            "n": 198,
+            "precision": 1.0,
+            "recall": 0.111111111111,
+            "specificity": 1.0,
+            "tn": 171,
+            "tp": 3
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.853535353535,
+            "balanced_accuracy": 0.556530214425,
+            "f1": 0.216216216216,
+            "fn": 23,
+            "fp": 6,
+            "fpr": 0.035087719298,
+            "mcc": 0.177178753138,
+            "n": 198,
+            "precision": 0.4,
+            "recall": 0.148148148148,
+            "specificity": 0.964912280702,
+            "tn": 165,
+            "tp": 4
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.858585858586,
+            "balanced_accuracy": 0.559454191033,
+            "f1": 0.222222222222,
+            "fn": 23,
+            "fp": 5,
+            "fpr": 0.029239766082,
+            "mcc": 0.195902622744,
+            "n": 198,
+            "precision": 0.444444444444,
+            "recall": 0.148148148148,
+            "specificity": 0.970760233918,
+            "tn": 166,
+            "tp": 4
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Glucose": 6
+          }
+        },
+        "fiber_e_o2_eflux_redox_clamp_mgsa0": {
+          "continuous_rel_drop_auprc": 0.247797622016,
+          "continuous_rel_drop_auroc": 0.748104829976,
+          "feasible_total": 198,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 198,
+          "h1_total": 198,
+          "infeasible_count": 0,
+          "metrics": {
+            "accuracy": 0.878787878788,
+            "balanced_accuracy": 0.555555555556,
+            "f1": 0.2,
+            "fn": 24,
+            "fp": 0,
+            "fpr": 0.0,
+            "mcc": 0.31214723679,
+            "n": 198,
+            "precision": 1.0,
+            "recall": 0.111111111111,
+            "specificity": 1.0,
+            "tn": 171,
+            "tp": 3
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.853535353535,
+            "balanced_accuracy": 0.556530214425,
+            "f1": 0.216216216216,
+            "fn": 23,
+            "fp": 6,
+            "fpr": 0.035087719298,
+            "mcc": 0.177178753138,
+            "n": 198,
+            "precision": 0.4,
+            "recall": 0.148148148148,
+            "specificity": 0.964912280702,
+            "tn": 165,
+            "tp": 4
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.858585858586,
+            "balanced_accuracy": 0.559454191033,
+            "f1": 0.222222222222,
+            "fn": 23,
+            "fp": 5,
+            "fpr": 0.029239766082,
+            "mcc": 0.195902622744,
+            "n": 198,
+            "precision": 0.444444444444,
+            "recall": 0.148148148148,
+            "specificity": 0.970760233918,
+            "tn": 166,
+            "tp": 4
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Glucose": 0
+          }
+        },
+        "v3_8f_ref_o2_eflux_schmidt_invitro": {
+          "continuous_rel_drop_auprc": 0.196837899058,
+          "continuous_rel_drop_auroc": 0.622698722114,
+          "feasible_total": 198,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 198,
+          "h1_total": 198,
+          "infeasible_count": 0,
+          "metrics": {
+            "accuracy": 0.878787878788,
+            "balanced_accuracy": 0.555555555556,
+            "f1": 0.2,
+            "fn": 24,
+            "fp": 0,
+            "fpr": 0.0,
+            "mcc": 0.31214723679,
+            "n": 198,
+            "precision": 1.0,
+            "recall": 0.111111111111,
+            "specificity": 1.0,
+            "tn": 171,
+            "tp": 3
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.853535353535,
+            "balanced_accuracy": 0.556530214425,
+            "f1": 0.216216216216,
+            "fn": 23,
+            "fp": 6,
+            "fpr": 0.035087719298,
+            "mcc": 0.177178753138,
+            "n": 198,
+            "precision": 0.4,
+            "recall": 0.148148148148,
+            "specificity": 0.964912280702,
+            "tn": 165,
+            "tp": 4
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.858585858586,
+            "balanced_accuracy": 0.559454191033,
+            "f1": 0.222222222222,
+            "fn": 23,
+            "fp": 5,
+            "fpr": 0.029239766082,
+            "mcc": 0.195902622744,
+            "n": 198,
+            "precision": 0.444444444444,
+            "recall": 0.148148148148,
+            "specificity": 0.970760233918,
+            "tn": 166,
+            "tp": 4
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Glucose": 0
+          }
+        },
+        "v3_8f_ref_unregulated_iML1515": {
+          "continuous_rel_drop_auprc": 0.172702753333,
+          "continuous_rel_drop_auroc": 0.588044184535,
+          "feasible_total": 198,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "pgi": 1,
+            "rpe": 2,
+            "rpiA": 4,
+            "zwf": 1
+          },
+          "glucose_rescued_true_sls": [],
+          "h1_feasible_certified": 198,
+          "h1_total": 198,
+          "infeasible_count": 0,
+          "metrics": {
+            "accuracy": 0.863636363636,
+            "balanced_accuracy": 0.5,
+            "f1": 0.0,
+            "fn": 27,
+            "fp": 0,
+            "fpr": 0.0,
+            "mcc": 0.0,
+            "n": 198,
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "tn": 171,
+            "tp": 0
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.853535353535,
+            "balanced_accuracy": 0.556530214425,
+            "f1": 0.216216216216,
+            "fn": 23,
+            "fp": 6,
+            "fpr": 0.035087719298,
+            "mcc": 0.177178753138,
+            "n": 198,
+            "precision": 0.4,
+            "recall": 0.148148148148,
+            "specificity": 0.964912280702,
+            "tn": 165,
+            "tp": 4
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.858585858586,
+            "balanced_accuracy": 0.559454191033,
+            "f1": 0.222222222222,
+            "fn": 23,
+            "fp": 5,
+            "fpr": 0.029239766082,
+            "mcc": 0.195902622744,
+            "n": 198,
+            "precision": 0.444444444444,
+            "recall": 0.148148148148,
+            "specificity": 0.970760233918,
+            "tn": 166,
+            "tp": 4
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Glucose": 0
+          }
+        }
+      },
+      "n_defined_minimal_media": 11,
+      "pooled_11_media_arms": {
+        "combined_all_fibers_davidi_kmax": {
+          "continuous_rel_drop_auprc": 0.147002380213,
+          "continuous_rel_drop_auroc": 0.678236290614,
+          "feasible_total": 2168,
+          "glucose_false_positives": [
+            "ppc+aceA"
+          ],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 2168,
+          "h1_total": 2178,
+          "infeasible_count": 10,
+          "metrics": {
+            "accuracy": 0.908172635445,
+            "balanced_accuracy": 0.547283343168,
+            "f1": 0.173553719008,
+            "fn": 193,
+            "fp": 7,
+            "fpr": 0.003564154786,
+            "mcc": 0.249871977689,
+            "n": 2178,
+            "precision": 0.75,
+            "recall": 0.098130841121,
+            "specificity": 0.996435845214,
+            "tn": 1957,
+            "tp": 21
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.895316804408,
+            "balanced_accuracy": 0.550564364162,
+            "f1": 0.185714285714,
+            "fn": 188,
+            "fp": 40,
+            "fpr": 0.020366598778,
+            "mcc": 0.175603533198,
+            "n": 2178,
+            "precision": 0.393939393939,
+            "recall": 0.121495327103,
+            "specificity": 0.979633401222,
+            "tn": 1924,
+            "tp": 26
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.903581267218,
+            "balanced_accuracy": 0.573883643908,
+            "f1": 0.25,
+            "fn": 179,
+            "fp": 31,
+            "fpr": 0.015784114053,
+            "mcc": 0.256588392453,
+            "n": 2178,
+            "precision": 0.530303030303,
+            "recall": 0.163551401869,
+            "specificity": 0.984215885947,
+            "tn": 1933,
+            "tp": 35
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Acetate": 74,
+            "Fructose": 92,
+            "Gluconate": 6,
+            "Glucose": 114,
+            "Glucuronate": 6,
+            "Glutamate": 4,
+            "Glycerol": 88,
+            "Mannitol": 6,
+            "Succinate": 4,
+            "Succinate+Glycerol": 4,
+            "Xylose": 131
+          }
+        },
+        "fiber_a_o2_eflux_davidi_kmax": {
+          "continuous_rel_drop_auprc": 0.154398695549,
+          "continuous_rel_drop_auroc": 0.689913775054,
+          "feasible_total": 2168,
+          "glucose_false_positives": [
+            "ppc+aceA"
+          ],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 2168,
+          "h1_total": 2178,
+          "infeasible_count": 10,
+          "metrics": {
+            "accuracy": 0.907713498623,
+            "balanced_accuracy": 0.547028760683,
+            "f1": 0.172839506173,
+            "fn": 193,
+            "fp": 8,
+            "fpr": 0.004073319756,
+            "mcc": 0.244260899233,
+            "n": 2178,
+            "precision": 0.724137931034,
+            "recall": 0.098130841121,
+            "specificity": 0.995926680244,
+            "tn": 1956,
+            "tp": 21
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.895316804408,
+            "balanced_accuracy": 0.550564364162,
+            "f1": 0.185714285714,
+            "fn": 188,
+            "fp": 40,
+            "fpr": 0.020366598778,
+            "mcc": 0.175603533198,
+            "n": 2178,
+            "precision": 0.393939393939,
+            "recall": 0.121495327103,
+            "specificity": 0.979633401222,
+            "tn": 1924,
+            "tp": 26
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.903581267218,
+            "balanced_accuracy": 0.573883643908,
+            "f1": 0.25,
+            "fn": 179,
+            "fp": 31,
+            "fpr": 0.015784114053,
+            "mcc": 0.256588392453,
+            "n": 2178,
+            "precision": 0.530303030303,
+            "recall": 0.163551401869,
+            "specificity": 0.984215885947,
+            "tn": 1933,
+            "tp": 35
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Acetate": 0,
+            "Fructose": 0,
+            "Gluconate": 0,
+            "Glucose": 0,
+            "Glucuronate": 0,
+            "Glutamate": 0,
+            "Glycerol": 0,
+            "Mannitol": 0,
+            "Succinate": 0,
+            "Succinate+Glycerol": 0,
+            "Xylose": 0
+          }
+        },
+        "fiber_b_o2_por5_acs_eflux_invitro": {
+          "continuous_rel_drop_auprc": 0.141559347165,
+          "continuous_rel_drop_auroc": 0.661150712831,
+          "feasible_total": 2168,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 2168,
+          "h1_total": 2178,
+          "infeasible_count": 10,
+          "metrics": {
+            "accuracy": 0.910927456382,
+            "balanced_accuracy": 0.546728971963,
+            "f1": 0.17094017094,
+            "fn": 194,
+            "fp": 0,
+            "fpr": 0.0,
+            "mcc": 0.291644058157,
+            "n": 2178,
+            "precision": 1.0,
+            "recall": 0.093457943925,
+            "specificity": 1.0,
+            "tn": 1964,
+            "tp": 20
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.895316804408,
+            "balanced_accuracy": 0.550564364162,
+            "f1": 0.185714285714,
+            "fn": 188,
+            "fp": 40,
+            "fpr": 0.020366598778,
+            "mcc": 0.175603533198,
+            "n": 2178,
+            "precision": 0.393939393939,
+            "recall": 0.121495327103,
+            "specificity": 0.979633401222,
+            "tn": 1924,
+            "tp": 26
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.903581267218,
+            "balanced_accuracy": 0.573883643908,
+            "f1": 0.25,
+            "fn": 179,
+            "fp": 31,
+            "fpr": 0.015784114053,
+            "mcc": 0.256588392453,
+            "n": 2178,
+            "precision": 0.530303030303,
+            "recall": 0.163551401869,
+            "specificity": 0.984215885947,
+            "tn": 1933,
+            "tp": 35
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Acetate": 0,
+            "Fructose": 0,
+            "Gluconate": 0,
+            "Glucose": 0,
+            "Glucuronate": 0,
+            "Glutamate": 0,
+            "Glycerol": 0,
+            "Mannitol": 0,
+            "Succinate": 0,
+            "Succinate+Glycerol": 0,
+            "Xylose": 0
+          }
+        },
+        "fiber_c_o2_eflux_precise_rna_trn": {
+          "continuous_rel_drop_auprc": 0.143629483792,
+          "continuous_rel_drop_auroc": 0.652647181986,
+          "feasible_total": 2168,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 2168,
+          "h1_total": 2178,
+          "infeasible_count": 10,
+          "metrics": {
+            "accuracy": 0.910009182736,
+            "balanced_accuracy": 0.546219806993,
+            "f1": 0.169491525424,
+            "fn": 194,
+            "fp": 2,
+            "fpr": 0.001018329939,
+            "mcc": 0.275169334187,
+            "n": 2178,
+            "precision": 0.909090909091,
+            "recall": 0.093457943925,
+            "specificity": 0.998981670061,
+            "tn": 1962,
+            "tp": 20
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.895316804408,
+            "balanced_accuracy": 0.550564364162,
+            "f1": 0.185714285714,
+            "fn": 188,
+            "fp": 40,
+            "fpr": 0.020366598778,
+            "mcc": 0.175603533198,
+            "n": 2178,
+            "precision": 0.393939393939,
+            "recall": 0.121495327103,
+            "specificity": 0.979633401222,
+            "tn": 1924,
+            "tp": 26
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.903581267218,
+            "balanced_accuracy": 0.573883643908,
+            "f1": 0.25,
+            "fn": 179,
+            "fp": 31,
+            "fpr": 0.015784114053,
+            "mcc": 0.256588392453,
+            "n": 2178,
+            "precision": 0.530303030303,
+            "recall": 0.163551401869,
+            "specificity": 0.984215885947,
+            "tn": 1933,
+            "tp": 35
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Acetate": 70,
+            "Fructose": 86,
+            "Gluconate": 0,
+            "Glucose": 108,
+            "Glucuronate": 0,
+            "Glutamate": 0,
+            "Glycerol": 82,
+            "Mannitol": 0,
+            "Succinate": 0,
+            "Succinate+Glycerol": 0,
+            "Xylose": 125
+          }
+        },
+        "fiber_d_o2_eflux_covert2004_boolean": {
+          "continuous_rel_drop_auprc": 0.146810765382,
+          "continuous_rel_drop_auroc": 0.667803167292,
+          "feasible_total": 2168,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 2168,
+          "h1_total": 2178,
+          "infeasible_count": 10,
+          "metrics": {
+            "accuracy": 0.910009182736,
+            "balanced_accuracy": 0.546219806993,
+            "f1": 0.169491525424,
+            "fn": 194,
+            "fp": 2,
+            "fpr": 0.001018329939,
+            "mcc": 0.275169334187,
+            "n": 2178,
+            "precision": 0.909090909091,
+            "recall": 0.093457943925,
+            "specificity": 0.998981670061,
+            "tn": 1962,
+            "tp": 20
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.895316804408,
+            "balanced_accuracy": 0.550564364162,
+            "f1": 0.185714285714,
+            "fn": 188,
+            "fp": 40,
+            "fpr": 0.020366598778,
+            "mcc": 0.175603533198,
+            "n": 2178,
+            "precision": 0.393939393939,
+            "recall": 0.121495327103,
+            "specificity": 0.979633401222,
+            "tn": 1924,
+            "tp": 26
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.903581267218,
+            "balanced_accuracy": 0.573883643908,
+            "f1": 0.25,
+            "fn": 179,
+            "fp": 31,
+            "fpr": 0.015784114053,
+            "mcc": 0.256588392453,
+            "n": 2178,
+            "precision": 0.530303030303,
+            "recall": 0.163551401869,
+            "specificity": 0.984215885947,
+            "tn": 1933,
+            "tp": 35
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Acetate": 4,
+            "Fructose": 6,
+            "Gluconate": 6,
+            "Glucose": 6,
+            "Glucuronate": 6,
+            "Glutamate": 4,
+            "Glycerol": 6,
+            "Mannitol": 6,
+            "Succinate": 4,
+            "Succinate+Glycerol": 4,
+            "Xylose": 6
+          }
+        },
+        "fiber_e_o2_eflux_redox_clamp_mgsa0": {
+          "continuous_rel_drop_auprc": 0.153556514963,
+          "continuous_rel_drop_auroc": 0.683755020271,
+          "feasible_total": 2168,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 2168,
+          "h1_total": 2178,
+          "infeasible_count": 10,
+          "metrics": {
+            "accuracy": 0.909090909091,
+            "balanced_accuracy": 0.545710642024,
+            "f1": 0.168067226891,
+            "fn": 194,
+            "fp": 4,
+            "fpr": 0.002036659878,
+            "mcc": 0.260673254956,
+            "n": 2178,
+            "precision": 0.833333333333,
+            "recall": 0.093457943925,
+            "specificity": 0.997963340122,
+            "tn": 1960,
+            "tp": 20
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.895316804408,
+            "balanced_accuracy": 0.550564364162,
+            "f1": 0.185714285714,
+            "fn": 188,
+            "fp": 40,
+            "fpr": 0.020366598778,
+            "mcc": 0.175603533198,
+            "n": 2178,
+            "precision": 0.393939393939,
+            "recall": 0.121495327103,
+            "specificity": 0.979633401222,
+            "tn": 1924,
+            "tp": 26
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.903581267218,
+            "balanced_accuracy": 0.573883643908,
+            "f1": 0.25,
+            "fn": 179,
+            "fp": 31,
+            "fpr": 0.015784114053,
+            "mcc": 0.256588392453,
+            "n": 2178,
+            "precision": 0.530303030303,
+            "recall": 0.163551401869,
+            "specificity": 0.984215885947,
+            "tn": 1933,
+            "tp": 35
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Acetate": 0,
+            "Fructose": 0,
+            "Gluconate": 0,
+            "Glucose": 0,
+            "Glucuronate": 0,
+            "Glutamate": 0,
+            "Glycerol": 0,
+            "Mannitol": 0,
+            "Succinate": 0,
+            "Succinate+Glycerol": 0,
+            "Xylose": 0
+          }
+        },
+        "v3_8f_ref_o2_eflux_schmidt_invitro": {
+          "continuous_rel_drop_auprc": 0.142617646273,
+          "continuous_rel_drop_auroc": 0.649332851133,
+          "feasible_total": 2168,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "rpe": 1,
+            "rpiA": 4
+          },
+          "glucose_rescued_true_sls": [
+            "pgi+zwf",
+            "rpe+zwf",
+            "zwf+pgi"
+          ],
+          "h1_feasible_certified": 2168,
+          "h1_total": 2178,
+          "infeasible_count": 10,
+          "metrics": {
+            "accuracy": 0.910009182736,
+            "balanced_accuracy": 0.546219806993,
+            "f1": 0.169491525424,
+            "fn": 194,
+            "fp": 2,
+            "fpr": 0.001018329939,
+            "mcc": 0.275169334187,
+            "n": 2178,
+            "precision": 0.909090909091,
+            "recall": 0.093457943925,
+            "specificity": 0.998981670061,
+            "tn": 1962,
+            "tp": 20
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.895316804408,
+            "balanced_accuracy": 0.550564364162,
+            "f1": 0.185714285714,
+            "fn": 188,
+            "fp": 40,
+            "fpr": 0.020366598778,
+            "mcc": 0.175603533198,
+            "n": 2178,
+            "precision": 0.393939393939,
+            "recall": 0.121495327103,
+            "specificity": 0.979633401222,
+            "tn": 1924,
+            "tp": 26
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.903581267218,
+            "balanced_accuracy": 0.573883643908,
+            "f1": 0.25,
+            "fn": 179,
+            "fp": 31,
+            "fpr": 0.015784114053,
+            "mcc": 0.256588392453,
+            "n": 2178,
+            "precision": 0.530303030303,
+            "recall": 0.163551401869,
+            "specificity": 0.984215885947,
+            "tn": 1933,
+            "tp": 35
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Acetate": 0,
+            "Fructose": 0,
+            "Gluconate": 0,
+            "Glucose": 0,
+            "Glucuronate": 0,
+            "Glutamate": 0,
+            "Glycerol": 0,
+            "Mannitol": 0,
+            "Succinate": 0,
+            "Succinate+Glycerol": 0,
+            "Xylose": 0
+          }
+        },
+        "v3_8f_ref_unregulated_iML1515": {
+          "continuous_rel_drop_auprc": 0.128274788306,
+          "continuous_rel_drop_auroc": 0.611139530236,
+          "feasible_total": 2177,
+          "glucose_false_positives": [],
+          "glucose_missed_by_recipient": {
+            "aceE": 6,
+            "aceF": 6,
+            "lpdA": 7,
+            "pgi": 1,
+            "rpe": 2,
+            "rpiA": 4,
+            "zwf": 1
+          },
+          "glucose_rescued_true_sls": [],
+          "h1_feasible_certified": 2177,
+          "h1_total": 2178,
+          "infeasible_count": 1,
+          "metrics": {
+            "accuracy": 0.905417814509,
+            "balanced_accuracy": 0.520773454898,
+            "f1": 0.080357142857,
+            "fn": 205,
+            "fp": 1,
+            "fpr": 0.000509164969,
+            "mcc": 0.182930750674,
+            "n": 2178,
+            "precision": 0.9,
+            "recall": 0.042056074766,
+            "specificity": 0.999490835031,
+            "tn": 1963,
+            "tp": 9
+          },
+          "pub_fba_metrics": {
+            "accuracy": 0.895316804408,
+            "balanced_accuracy": 0.550564364162,
+            "f1": 0.185714285714,
+            "fn": 188,
+            "fp": 40,
+            "fpr": 0.020366598778,
+            "mcc": 0.175603533198,
+            "n": 2178,
+            "precision": 0.393939393939,
+            "recall": 0.121495327103,
+            "specificity": 0.979633401222,
+            "tn": 1924,
+            "tp": 26
+          },
+          "pub_moma_metrics": {
+            "accuracy": 0.903581267218,
+            "balanced_accuracy": 0.573883643908,
+            "f1": 0.25,
+            "fn": 179,
+            "fp": 31,
+            "fpr": 0.015784114053,
+            "mcc": 0.256588392453,
+            "n": 2178,
+            "precision": 0.530303030303,
+            "recall": 0.163551401869,
+            "specificity": 0.984215885947,
+            "tn": 1933,
+            "tp": 35
+          },
+          "reg_blocked_rxns_by_medium": {
+            "Acetate": 0,
+            "Fructose": 0,
+            "Gluconate": 0,
+            "Glucose": 0,
+            "Glucuronate": 0,
+            "Glutamate": 0,
+            "Glycerol": 0,
+            "Mannitol": 0,
+            "Succinate": 0,
+            "Succinate+Glycerol": 0,
+            "Xylose": 0
+          }
+        }
+      },
+      "precise_and_regulondb_trn_meta": {
+        "n_trn_edges": 8325,
+        "n_trn_regulators": 237,
+        "precise_samples_per_medium": {
+          "Acetate": 3,
+          "Fructose": 3,
+          "Glucose": 22,
+          "Glycerol": 3,
+          "Xylose": 1
+        },
+        "precise_wt_sample_ids": {
+          "Acetate": [
+            "cra_crp__wt_ac__1",
+            "cra_crp__wt_ac__2",
+            "ssw__wt_ac__1"
+          ],
+          "Fructose": [
+            "cra_crp__wt_fru__1",
+            "cra_crp__wt_fru__2",
+            "crp__wt_fru__1"
+          ],
+          "Glucose": [
+            "42c__wt_42c__1",
+            "acid__wt_ph5__1",
+            "acid__wt_ph5__2",
+            "control__wt_glc__1",
+            "control__wt_glc__2",
+            "ica__wt_glc__1",
+            "ica__wt_glc__2",
+            "ica__wt_glc__3",
+            "ica__wt_glc__4",
+            "ica__wt_glc__5",
+            "ica__wt_glc__6",
+            "minspan__wt_glc__1",
+            "minspan__wt_glc__2",
+            "minspan__wt_glc__3",
+            "minspan__wt_glc__4",
+            "misc__wt_no_te__1",
+            "misc__wt_no_te__2",
+            "rpoB__wt_031__1",
+            "rpoB__wt_044__1",
+            "ssw__wt_glc__1",
+            "ytf__wt_glc__1",
+            "ytf__wt_glc__2"
+          ],
+          "Glycerol": [
+            "crp__wt_glyc__1",
+            "crp__wt_glyc__2",
+            "ssw__wt_glyc__1"
+          ],
+          "Xylose": [
+            "ssw__wt_xyl__1"
+          ]
+        },
+        "strict_wt_mg1655_only": true,
+        "threshold_log2_tpm": 2.0,
+        "top_regulators": {
+          "arcA": 486,
+          "crp": 625,
+          "fis": 156,
+          "fnr": 489,
+          "fur": 181,
+          "ihf": 222,
+          "lrp": 209,
+          "nac": 566,
+          "rpoD": 1520,
+          "rpoS": 315
+        },
+        "unexpressed_gene_counts": {
+          "Acetate": 295,
+          "Fructose": 352,
+          "Glucose": 380,
+          "Glycerol": 287,
+          "Xylose": 347
+        }
+      },
+      "rep_algebra_frame": {
+        "track_a": "Factorisation lift: unconstrained iML1515 -> fibered regulatory-metabolic cone",
+        "track_c": "Lossy transference fibers: Davidi k_max, POR5/O2, PRECISE+TRN, Covert 2004, redox/MGSA",
+        "zero_fit_to_nakahigashi": true
+      }
+    },
+    "synthetic_labels_used": false,
+    "title": "Representation-Algebra Bio Boundary Walk-Around Crucible",
+    "track": "V3-8G",
+    "zero_fit_guarantee": true
+  },
+  "run1_sha256": "72550ba1e5b93b2d6119284efbf62768872994e51fb6d74a4dc8e83557a2936e",
+  "run2_sha256": "72550ba1e5b93b2d6119284efbf62768872994e51fb6d74a4dc8e83557a2936e",
+  "telemetry_info_only": {
+    "run1_elapsed_s": 214.466,
+    "run2_elapsed_s": 211.043
+  },
+  "track": "V3-8G",
+  "verify_twice_identical": true
+}

@@ -1,0 +1,131 @@
+{
+  "id": "deixiv:2026.0003",
+  "number": "2026.0003",
+  "title": "Beyond Autoregression: Nonlinear Decoder Leaks in I-JEPA and Non-Canonical Denoising Order in DiT-XL/2",
+  "shortTitle": "Nonlinear Decoder Leaks in I-JEPA and Non-Canonical Order in DiT-XL/2",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-19",
+  "categories": [
+    "cs.LG",
+    "cs.CV",
+    "cs.AI"
+  ],
+  "msc2020": [
+    "68T07",
+    "68T45"
+  ],
+  "keywords": [
+    "Mechanistic interpretability",
+    "I-JEPA",
+    "Diffusion Transformer",
+    "DiT-XL/2",
+    "Sparse autoencoders",
+    "Subspace orthogonality",
+    "Activation patching"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pages": 12,
+  "repository": "https://github.com/parcadei",
+  "pdf": "assets/papers/2026.0003/main.pdf",
+  "bib": "assets/papers/2026.0003/citation.bib",
+  "bibtex": "@misc{dei2026beyond,\n  author = {dei},\n  title = {{Beyond Autoregression: Nonlinear Decoder Leaks in I-JEPA and Non-Canonical Denoising Order in DiT-XL/2}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0003},\n  url = {https://deixiv.org/papers/2026.0003/}\n}\n",
+  "structuredAbstract": {
+    "question": "Do non-autoregressive vision models escape the decoding-versus-editing gap and linear-probe failures seen in language models? Specifically, can orthogonal subspaces in frozen I-JEPA prevent cross-factor readout, and does DiT-XL/2 commit to class before layout and detail?",
+    "methods": "We run matched, five-stage live-weight interventions on facebook/ijepa_vith14_1k (630.8M parameters, 768-image exhaustive XOR grid) and facebook/DiT-XL-2-256 (674.8M unique parameters, 16 paired ImageNet trajectories across 30-step DDIM at eta=0 and eta=1), backed by 160-bit MPFR enclosures and deterministic reversible C99/ARM64 and CUDA integer transport witnesses.",
+    "results": "In I-JEPA, a two-token linear probe solves visual XOR at 256/256 by L8 and L13-L31; QR-orthogonal subspaces (2.83e-8 overlap at L24) still leak position from identity coordinates (25.4% linear to 51.6% MLP); linear steering achieves 97.7% surgical edits at L31 versus 0.4% for a 4x TopK-64 SAE. In DiT-XL/2, layout transfer peaks first or tied for first at k=6 (38.9% at eta=0, tied with detail; 46.8% at eta=1) ahead of class transfer at k=19 and k=17; linear probes beat 4x TopK-64 SAEs on accuracy (94.9% vs 92.5%) and layout SSIM (0.661 vs 0.453) at block 14, while both achieve 0/32 clean flips.",
+    "scope": "Results bind one static I-JEPA encoder on synthetic scenes, one class-conditional DiT checkpoint under 30-step DDIM, and one untied TopK-64 SAE family per model. Neither sub-per-mille steering rates nor universal SAE failure follow; MPFR and exact rational certificates cover stored FP32 projections (960/960 positive sigma_2 lower bounds, min >= 0.013127257189810146 at [0,0,10]) and Grams only."
+  },
+  "abstract": "Question. Do non-autoregressive vision models escape the decoding-versus-editing gap and linear-probe failures seen in language models? Specifically, can orthogonal subspaces in frozen I-JEPA prevent cross-factor readout, and does DiT-XL/2 commit to class before layout and detail? Methods. We run matched, five-stage live-weight interventions on facebook/ijepa_vith14_1k (630.8M parameters, 768-image exhaustive XOR grid) and facebook/DiT-XL-2-256 (674.8M unique parameters, 16 paired ImageNet trajectories across 30-step DDIM at eta=0 and eta=1), backed by 160-bit MPFR enclosures and deterministic reversible C99/ARM64 and CUDA integer transport witnesses. Results. In I-JEPA, a two-token linear probe solves visual XOR at 256/256 by L8 and L13-L31; QR-orthogonal subspaces (2.83e-8 overlap at L24) still leak position from identity coordinates (25.4% linear to 51.6% MLP); linear steering achieves 97.7% surgical edits at L31 versus 0.4% for a 4x TopK-64 SAE. In DiT-XL/2, layout transfer peaks first or tied for first at k=6 (38.9% at eta=0, tied with detail; 46.8% at eta=1) ahead of class transfer at k=19 and k=17; linear probes beat 4x TopK-64 SAEs on accuracy (94.9% vs 92.5%) and layout SSIM (0.661 vs 0.453) at block 14, while both achieve 0/32 clean flips. Scope. Results bind one static I-JEPA encoder on synthetic scenes, one class-conditional DiT checkpoint under 30-step DDIM, and one untied TopK-64 SAE family per model. Neither sub-per-mille steering rates nor universal SAE failure follow; MPFR and exact rational certificates cover stored FP32 projections (960/960 positive sigma_2 lower bounds, min >= 0.013127257189810146 at [0,0,10]) and Grams only.",
+  "metrics": {
+    "ijepa": {
+      "paramsActual": 630762240,
+      "xorTwoTokenL8": 256,
+      "leakL24Overlap": 2.829443168650414e-08,
+      "leakL24BfromALin": 0.25390625,
+      "leakL24BfromAMlp": 0.515625,
+      "leakL31Overlap": 2.1248904857884554e-08,
+      "steerL31LinearSurgical": 0.9765625,
+      "steerL31SaeSurgical": 0.00390625,
+      "steerL24LinearSurgical": 0.30859375,
+      "steerL24SaeSurgical": 0.0,
+      "capEigenvalues": 160,
+      "capAngles": 288
+    },
+    "dit": {
+      "paramsUnique": 674834720,
+      "eta0PeakLayout": 6,
+      "eta0PeakClass": 19,
+      "eta1PeakLayout": 6,
+      "eta1PeakClass": 17,
+      "b14LinearAcc": 0.9489583333333333,
+      "b14SaeAcc": 0.925,
+      "b14LinearSsim": 0.6611595982685685,
+      "b14SaeSsim": 0.4533790144487284,
+      "cleanFlipsPerCell": 0,
+      "capProjections": 960,
+      "capPositiveLowerBoundCount": 960,
+      "capMinSigma2LowerBoundDecimal": "0.013127257189810146",
+      "capMinSigma2Index": [
+        0,
+        0,
+        10
+      ],
+      "capInputSha256": "9c669a7bf937a1fffb93405e0ce22c1aa3ad9b3f2e3087eb80f03ed1fdfbe881",
+      "capFullRankVerified": true,
+      "replayImages": 1344
+    },
+    "witnessTamperRejected": 1024
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0003/fig1.png",
+      "width": 1760,
+      "height": 857,
+      "caption": "Visual XOR accuracy across all 32 I-JEPA blocks by readout location"
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0003/fig2.png",
+      "width": 1763,
+      "height": 872,
+      "caption": "Orthogonal subspace decoder leaks and matched-norm identity steering in I-JEPA"
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0003/fig3.png",
+      "width": 1775,
+      "height": 893,
+      "caption": "Single-layer L0 MLP patch recovery and pooled knock-in curves in I-JEPA"
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0003/fig4.png",
+      "width": 1770,
+      "height": 993,
+      "caption": "Paired 30-step DDIM switching curves refuting Class-Layout-Detail order in DiT-XL/2"
+    },
+    {
+      "id": "fig5",
+      "file": "assets/papers/2026.0003/fig5.png",
+      "width": 1815,
+      "height": 893,
+      "caption": "One-step impulse divergence and linear-versus-SAE probe and SSIM race in DiT-XL/2"
+    }
+  ],
+  "leanTheorems": [],
+  "constants": [],
+  "receipts": [
+    {
+      "file": "code/data/receipts.json",
+      "sha256": "a4907a877c221c2a15172958aae7211dbed4599ffab22ab7e063c247ca2230df",
+      "url": "../../assets/papers/2026.0003/code/data/receipts.json"
+    }
+  ]
+}

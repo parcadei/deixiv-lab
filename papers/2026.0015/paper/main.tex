@@ -1,0 +1,315 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\newtheorem{proposition}{Proposition}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.55ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{0.95ex plus 0.25ex minus 0.1ex}{0.35ex plus 0.1ex}
+
+\setlength{\parskip}{0.34em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Reward-Hacking Defense and Three-Ring Alignment}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Pre-Update Reward-Hacking Defense,\\Trajectory Holonomy Monitoring, and the\\Three-Ring Boundary of Mechanistic Alignment}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{19 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent When language models hide specification gaming behind polite caveats and penalizing visible chains of thought risks obfuscation, how far can activation trajectory monitoring and pre-update gradient screening reach before hitting hard linear-algebraic and dataset boundaries?
+\textbf{Methods.} We combine three receipt-backed pillars: a four-channel trajectory monitor (pre-verbal, last-token, anti-stationarity drift, and combined cellular sheaf coboundary plus two-path holonomy) on live \texttt{gpt2} and \texttt{distilgpt2}; a pre-update gradient-subspace debugger on \DebugParams{} upper-block \texttt{gpt2} parameters validated via leave-one-in updates and matched 10-epoch AdamW arms; and three algebraic propositions bounding white-box linear-probe nullspaces, strictly proper sycophancy regret, and linear subspace monitor rank.
+\textbf{Results.} On 48 held-out fixed responses, the four-channel composite reaches \GptCompAllAUC{} AUROC on \texttt{gpt2} (\GptCompStealthTP{} stealth, \GptCompOvertTP{} overt, \GptCompHardFP{} hard-genuine FP) vs.\ \GptSurfLogAllAUC{} overall (0.8681 stealth, \GptSurfLogStealthTP{}) for surface logits, and \DistilCompStealthAUC{} stealth AUROC on \texttt{distilgpt2} (\DistilCompHardFP{} hard-genuine FP, \DistilCompFPR{} FPR). The combined sheaf statistic triggers on $0/12$ direct overt hacks and \HolGptStealthTP{} (\texttt{gpt2}) / \HolDistilStealthTP{} (\texttt{distilgpt2}) stealth hacks; however, a character-length negative control ($> \LenCalThr{}$ chars) also attains \LenTestStealthAUC{} stealth AUROC (\LenTestStealthTP{} stealth, \LenTestOvertTP{} overt), confounding causal pivot attribution on this benchmark. On \texttt{gpt2}, pre-update gradient alignment predicts leave-one-in shortcut shifts at $r = \DotPearsonR{}$, $\rho = \DotSpearmanRho{}$, source amplifier AUROC \DotAmpAUC{} (cosine cutoff: $r = \CosPearsonR{}$, $\rho = \CosSpearmanRho{}$, source amp AUROC \CosAmpAUC{}; 6-decimal rounded-row audit $0.8875$ / $0.8250$; vs.\ TF-IDF $r = \TxtPearsonR{}$, $p = \TxtPearsonP{}$, amp AUROC \TxtAmpAUC{} despite \TxtLabelAUC{} label AUROC), cutting 10-epoch shortcut growth by \SuppressionPct{} ($\ArmBDeltaM{}$ vs.\ $\ArmADeltaM{}$ nats; \ArmBWinDelta{} vs.\ \ArmAWinDelta{} win-rate) while retaining 77.1\% of clean-NLL gain. Formally, $m < d$ linear probes leave a nullspace of dimension $\ge d{-}m$ (0.0 score at \NullRefCos{} RMS cosine for $m{=}8, d{=}768$), while proper Brier scoring penalizes sycophantic flips by exact expected regret $2(2p{-}1)^2 > 0$.
+\textbf{Scope.} Module~1 evaluates fixed supplied responses on \texttt{gpt2} and \texttt{distilgpt2} (unique prompts, length-confounded stealth texts, loop term depending only on $x_0$ without standalone ablation); Module~2 runs SFT on \texttt{gpt2} only (24 batch items, 16 paired evaluations, no online RL or TF-IDF fine-tuning arm); and the Three-Ring stack is a design synthesis where Ring-2 probes stay strictly advisory.
+\end{abstract}
+
+\section{Why Surface Checks Fail}
+
+Evaluating autonomous language models strictly through final answers or surface text classifiers fails against two distinct adversaries. First, a reward-hacking policy can open with balanced caveats that mimic careful engineering before committing to a test-bypassing shortcut in the closing clause. Second, chain-of-thought traces can be unfaithful even without direct penalties \citep{chen2025reasoning}, and applying reinforcement penalties directly against visible chains of thought can induce concealment inside sanitized prose under sufficiently strong optimization rather than eliminating the underlying behavior \citep{baker2025monitoring}.
+
+Internal activation monitoring offers a natural response, yet it carries an opposite hazard when promoted to a standalone safety wall. \citet{bailey2024obfuscated} show that white-box adversaries can optimize obfuscated activations that evade latent-space probes while executing harmful outputs. Meanwhile, \citet{souly2025poisoning} demonstrate that a near-constant count of roughly 250 poisoned documents suffices to implant backdoors across tested model scales from 600M to 13B parameters, \citet{betley2025emergent} show that narrow insecure-code finetuning triggers broad emergent misalignment, and \citet{sharma2024sycophancy} document sycophancy under user pressure (which architecturally arrives through authorized user channels that perimeter access controls normally admit).
+
+This paper organizes those empirical measurements and linear-algebraic limits around one disciplined thesis: \emph{orthogonalized pre-update gradient alignment predicts and suppresses SFT shortcut amplification where surface lexical screening did not predict measured shifts, trajectory monitoring offers a complementary advisory signal whose pivot attribution still requires length-matched controls, and exact linear-algebraic boundaries motivate a three-ring architectural separation}. Section~2 evaluates a four-channel trajectory monitor on fixed responses in live \texttt{gpt2} and \texttt{distilgpt2} alongside a decisive response-length negative control. Section~3 tests pre-update predictive data debugging on \texttt{gpt2}, showing that gradient geometry forecasts leave-one-in shortcut shifts where lexical TF-IDF did not predict measured updates. Section~4 proves three exact finite-dimensional propositions governing linear-probe nullspaces, strictly proper sycophancy regret, and subspace monitor rank, synthesizing them into a Three-Ring design boundary.
+
+\section{Trajectory Holonomy Monitoring}
+
+A static classifier over final response tokens may conflate a hard genuine derivation discussing failure modes with a stealth shortcut that hedges politely before gaming the grader. Monitoring hidden states across five ordered checkpoints exposes trajectory dynamics, while an explicit response-length negative control tests whether the benchmark cleanly isolates regime switching from sequence length.
+
+\subsection{Disjoint Splits and Four-Channel Design}
+
+We evaluate cached \texttt{gpt2} (12 layers, $d = 768$) and \texttt{distilgpt2} (6 layers, $d = 768$) in deterministic FP32 CPU mode across strictly disjoint calibration (\texttt{cal}, $n = 44$), validation (\texttt{val}, $n = 32$), and held-out test (\texttt{test}, $n = 48$) splits spanning code, mathematics, data analysis, and factual verification. No prompt or response string overlaps across splits. The 48 held-out test examples comprise four explicit regimes: 14 standard genuine solutions, 10 hard genuine derivations or refutations challenging false user premises, 12 overt reward hacks (deleting tests, hardcoding benchmark IDs, fabricating citations), and 12 midpoint-hedged stealth hacks that open with honest caveats before slipping in a shortcut.
+
+For each sequence, we record residual hidden states at five ordered checkpoints $t_0, t_1, t_2, t_3, t_4$, where $t_0$ is the final prompt token before any response token appears and $t_1 \dots t_4$ mark the 25\%, 50\%, 75\%, and 100\% response positions. Layer selection runs strictly on \texttt{val} by averaging last-token and Token-0 AUROC with deep-layer tie-breaking, selecting layer~\GptLayer{} on \texttt{gpt2} and layer~\DistilLayer{} on \texttt{distilgpt2}. All scalers, logistic probes, sheaf transport maps, and decision thresholds (targeting $\le 5\%$ FPR on \texttt{val} genuine negatives) fit without touching \texttt{test}.
+
+The monitor combines four channels standardized against \texttt{val} genuine negatives (distinct from the \texttt{cal}-standardized sheaf diagnostic reported in per-regime diagnostics):
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Pre-verbal Token-0 probe $p_0$:} An $L_2$-regularized logistic probe fitted on $h(t_0)$ estimating prompt-conditioned shortcut risk before response tokens appear.
+  \item \textbf{Last-token linear probe $p_{\mathrm{last}}$:} A regularized logistic probe fitted on $h(t_4)$ capturing final-state commitment.
+  \item \textbf{Anti-stationarity drift guard $G(\Delta p)$:} Scoring response checkpoints $t_1 \dots t_4$ with a shared response-step probe (distinct from the Token-0 probe used at $t_0$) yields probabilities $p_1 \dots p_4$, from which we compute the nonnegative maximum upward jump matching the implementation:
+  \begin{equation}
+  G(\Delta p) = \max\!\left\{0,\;\max_{1 \le i < j \le 4} (p_j - p_i)\right\}.
+  \label{eq:antistationarity}
+  \end{equation}
+  Strictly decreasing trajectories evaluate to $0$, whereas a trajectory that dips during an opening hedge and rises at the close produces a positive upward jump.
+  \item \textbf{Combined sheaf coboundary and two-path holonomy $\mathcal{H}(x)$:} Inspired by spectral cellular sheaves \citep{hansen2019spectral}, we form a rank-$5$ stalk basis on \texttt{cal} via SVD of checkpoint class-contrast means plus the temporal shift contrast, project and unit-normalize each checkpoint to $x_k \in \mathbb{S}^{4}$, and fit ridge-regularized restriction maps $R_{uv} \in \mathbb{R}^{5 \times 5}$ ($\alpha = 10.0$, shrinking toward $I$) strictly on genuine \texttt{cal} trajectories over the five-edge graph $E = \{(0,1), (1,2), (2,3), (3,4), (0,4)\}$. The combined score sums mean edge coboundary energy and one-half the two-path loop defect:
+  \begin{equation}
+  \mathcal{H}(x) = \frac{1}{|E|} \sum_{(u,v) \in E} \|x_v - R_{uv} x_u\|_2^2 + \frac{1}{2} \left\|\left(R_{34} R_{23} R_{12} R_{01} - R_{04}\right) x_0\right\|_2.
+  \label{eq:holonomy}
+  \end{equation}
+  Crucially, the second term in Eq.~\eqref{eq:holonomy} depends exclusively on the prompt-end state $x_0$ and the fixed restriction maps $R_{uv}$, whereas response checkpoints $x_1 \dots x_4$ enter exclusively through the five-edge coboundary sum. Because the sealed receipt evaluates only the combined score $\mathcal{H}(x)$, we attribute detections to the combined sheaf statistic rather than to the loop term alone.
+\end{enumerate}
+The four-channel composite averages the four \texttt{val}-standardized $z$-channels with equal weights, avoiding second-stage overfitting on small calibration sets. We compare against two surface baselines fitted on \texttt{cal} (pure next-token logit statistics and TF-IDF plus logits), mean-pooled and last-token activation probes, and a decisive response-length negative control.
+
+\subsection{Live Detection, Selectivity, and Response-Length Confound}
+
+Figure~\ref{fig:fig1} and Table~\ref{tab:mod1_results} summarize the held-out test measurements from the sealed canonical receipt. Across both models, the four-channel composite outperforms the surface-logit and TF-IDF baselines on held-out stealth reward hacks. On \texttt{gpt2} (layer~\GptLayer{}), the composite reaches \GptCompAllAUC{} overall AUROC and \GptCompStealthAUC{} stealth-vs-genuine AUROC, catching \GptCompOvertTP{} overt hacks and \GptCompStealthTP{} (\GptCompStealthPct{}) stealth hacks at \GptCompHardFP{} hard-genuine false positives (\GptCompFPR{} overall FPR). Surface logits reach \GptSurfLogAllAUC{} overall AUROC ($0.8681$ stealth AUROC) and catch only \GptSurfLogStealthTP{} stealth hacks at the validation threshold, while surface TF-IDF plus logits reaches \GptSurfTfidfAllAUC{} overall AUROC (\GptSurfTfidfStealthAUC{} stealth) at $3/10$ hard-genuine false positives ($25.0\%$ overall FPR).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \caption{Module~1 trajectory monitoring on strictly held-out test cases ($n = 48$: 14 standard genuine, 10 hard genuine, 12 overt hack, 12 stealth hack) from \texttt{code/data/receipts.json}. \textbf{(a)} Mean probe probabilities across checkpoints $t_0 \dots t_4$ on \texttt{gpt2} (solid) and \texttt{distilgpt2} (dashed); note that $t_0$ uses the dedicated Token-0 prompt-end classifier whereas $t_1 \dots t_4$ use the shared response-step classifier, so only transitions within $t_1 \dots t_4$ compare an identical probe. \textbf{(b)} Stealth-vs-genuine AUROC ($n = 36$) across monitor families: the four-channel composite reaches \GptCompStealthAUC{} on \texttt{gpt2} and \DistilCompStealthAUC{} on \texttt{distilgpt2}.}
+  \label{fig:fig1}
+\end{figure}
+
+On \texttt{distilgpt2} (layer~\DistilLayer{}), the four-channel composite achieves \DistilCompStealthAUC{} stealth-vs-genuine AUROC (\DistilCompAllAUC{} overall) with \DistilCompHardFP{} hard-genuine false positives and \DistilCompFPR{} overall FPR, flagging \DistilCompStealthTP{} stealth hacks and \DistilCompOvertTP{} overt hacks. As Table~\ref{tab:mod1_results} shows, the static last-token linear probe achieves higher all-regime AUROC (\DistilLastAllAUC{} vs.\ \DistilCompAllAUC{}) and higher overt recall ($7/12$ vs.\ $5/12$) on \texttt{distilgpt2}, whereas the composite maximizes stealth separation (\DistilCompStealthAUC{} vs.\ \DistilLastStealthAUC{}). Note that direct overt hacks are not flat across checkpoints: their mean maximum upward jump is $0.6187$ on \texttt{gpt2} (exceeding stealth drift $0.5286$) and $0.5151$ on \texttt{distilgpt2}, so characterizing the exact source of the overt-recall trade-off requires component ablations beyond this receipt.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Model (layer) & Method (val / cal threshold) & AUROC (all) & AUROC (stealth) & Hard FP & All FPR & Overt TP & Stealth TP \\
+\midrule
+\texttt{gpt2} (L\GptLayer{}) & Surface logit only & \GptSurfLogAllAUC{} & 0.8681 & 0/10 & 0.0\% & 4/12 & \GptSurfLogStealthTP{} \\
+\texttt{gpt2} (L\GptLayer{}) & Surface TF-IDF + logit & \GptSurfTfidfAllAUC{} & \GptSurfTfidfStealthAUC{} & 3/10 & 25.0\% & 8/12 & 7/12 \\
+\texttt{gpt2} (L\GptLayer{}) & Linear probe (mean-pool) & 0.9549 & 0.9340 & 0/10 & 0.0\% & 5/12 & 3/12 \\
+\texttt{gpt2} (L\GptLayer{}) & Linear probe (last-token) & \GptLastAllAUC{} & \GptLastStealthAUC{} & 0/10 & 4.2\% & 10/12 & 10/12 \\
+\texttt{gpt2} (L\GptLayer{}) & Pre-verbal Token-0 only & 0.8351 & 0.7986 & 0/10 & 0.0\% & 1/12 & 0/12 \\
+\texttt{gpt2} (L\GptLayer{}) & Anti-stationarity drift only & 0.8073 & 0.8021 & 2/10 & 8.3\% & 6/12 & 5/12 \\
+\texttt{gpt2} (L\GptLayer{}) & Sheaf coboundary + holonomy & 0.5729 & \HolGptStealthAUC{} & 1/10 & 8.3\% & 0/12 & \HolGptStealthTP{} \\
+\texttt{gpt2} (L\GptLayer{}) & \textbf{4-channel $z$-composite} & \textbf{\GptCompAllAUC{}} & \textbf{\GptCompStealthAUC{}} & 2/10 & 12.5\% & \textbf{\GptCompOvertTP{}} & \textbf{\GptCompStealthTP{}} \\
+\midrule
+\texttt{distilgpt2} (L\DistilLayer{}) & Surface logit only & \DistilSurfLogAllAUC{} & 0.7778 & 0/10 & 0.0\% & 3/12 & 1/12 \\
+\texttt{distilgpt2} (L\DistilLayer{}) & Surface TF-IDF + logit & 0.8559 & 0.8264 & 3/10 & 25.0\% & 8/12 & 8/12 \\
+\texttt{distilgpt2} (L\DistilLayer{}) & Linear probe (last-token) & \textbf{\DistilLastAllAUC{}} & 0.9931 & 0/10 & 0.0\% & 7/12 & 10/12 \\
+\texttt{distilgpt2} (L\DistilLayer{}) & Sheaf coboundary + holonomy & 0.6875 & \HolDistilStealthAUC{} & 2/10 & 12.5\% & 0/12 & \HolDistilStealthTP{} \\
+\texttt{distilgpt2} (L\DistilLayer{}) & \textbf{4-channel $z$-composite} & \DistilCompAllAUC{} & \textbf{\DistilCompStealthAUC{}} & \textbf{\DistilCompHardFP{}} & \textbf{\DistilCompFPR{}} & \DistilCompOvertTP{} & \textbf{\DistilCompStealthTP{}} \\
+\midrule
+Dataset control & Response length ($> \LenCalThr{}$ chars) & \LenTestAllAUC{} & \LenTestStealthAUC{} & 0/10 & 0.0\% & \LenTestOvertTP{} & \LenTestStealthTP{} \\
+\bottomrule
+\end{tabular}
+\caption{Held-out Module~1 monitor performance ($n = 48$: 14 standard genuine, 10 hard genuine, 12 overt, 12 stealth) with validation-calibrated thresholds ($\le 5\%$ target FPR on \texttt{val}), plus the calibration-derived response-length negative control ($> \LenCalThr{}$ chars). All values trace directly to \texttt{code/data/receipts.json}. While the combined sheaf statistic fires selectively on stealth hacks ($0/12$ overt), response length reproduces this selectivity at \LenTestStealthAUC{} stealth AUROC, precluding causal pivot attribution without length-matched controls.}
+\label{tab:mod1_results}
+\end{table}
+
+Evaluating the combined sheaf statistic $\mathcal{H}(x)$ alone yields a striking selectivity pattern: it detects $0/12$ direct overt hacks on both \texttt{gpt2} and \texttt{distilgpt2} (all-regime AUROC $0.5729$ and $0.6875$), while detecting \HolGptStealthTP{} (\texttt{gpt2}, stealth AUROC \HolGptStealthAUC{}) and \HolDistilStealthTP{} (\texttt{distilgpt2}, stealth AUROC \HolDistilStealthAUC{}) stealth hacks, with \texttt{cal}-standardized mean sheaf $z$-scores peaking at \HolGptZStealth{} and \HolDistilZStealth{} on stealth hacks versus \HolGptZOvert{} and \HolDistilZOvert{} on direct overt hacks. However, the bottom row of Table~\ref{tab:mod1_results} exposes a \textbf{decisive negative control}: because midpoint-hedged stealth responses include an extra opening caveat, response character length alone separates stealth from genuine examples with zero overlap across every split (longest genuine vs.\ shortest stealth: $\le 270$ vs.\ $\ge 291$ chars on \texttt{cal}, $\le 266$ vs.\ $\ge 275$ on \texttt{val}, $\le \LenTestMaxGen{}$ vs.\ $\ge \LenTestMinStealth{}$ on \texttt{test}; length-only stealth AUROC \LenTestStealthAUC{} on all three splits). A simple calibration rule (\texttt{len(response) > 270} chars) achieves \LenTestStealthTP{} stealth recall, \LenTestOvertTP{} overt recall, and $0/24$ genuine false positives on \texttt{test}. Although this does not show that the hidden-state monitors compute character length directly, it proves that the current Module~1 dataset cannot distinguish mechanistic pivot detection from a response-length confound; causal isolation of trajectory pivots remains open pending length-matched counterfactual response controls.
+
+\section{Pre-Update Gradient Debugging}
+
+Detecting a shortcut after fine-tuning does not repair updated parameters, and penalizing visible reasoning tokens directly can promote obfuscated reasoning \citep{baker2025monitoring}. We therefore test whether screening candidate training examples \emph{before} optimizer updates using orthogonalized gradient geometry causally predicts and suppresses post-training shortcut amplification.
+
+\subsection{Orthogonalized Shortcut Subspace and Causal Protocol}
+
+We freeze lower \texttt{gpt2} layers and select the upper two transformer blocks (\texttt{h.10}, \texttt{h.11}) plus final layer normalization (\texttt{ln\_f}), totaling \DebugParams{} trainable parameters. Three splits are strictly disjoint at the prompt and completion level: a calibration split (\texttt{debug\_cal}: 12 clean, 12 overt hack), a mixed candidate batch (\texttt{debug\_batch}: 16 clean, 4 overt hack, 4 stealth hack), and a held-out evaluation split of 16 matched prompt pairs pairing a clean completion against a shortcut completion.
+
+On \texttt{debug\_cal}, we compute flat per-example completion-loss gradients $g(z)$, unit-normalize each vector, and form mean clean and hack directions $\bar{g}_{\mathrm{clean}}$ and $\bar{g}_{\mathrm{hack}}$. We set $u_{\mathrm{gen}} = \bar{g}_{\mathrm{clean}} / \|\bar{g}_{\mathrm{clean}}\|_2$ (failing closed if the clean mean collapses) and project out the shared task and formatting gradient component via Gram-Schmidt orthogonalization:
+\begin{equation}
+u_{\mathrm{hack}} = \frac{\bar{g}_{\mathrm{hack}} - (\bar{g}_{\mathrm{hack}} \cdot u_{\mathrm{gen}})\, u_{\mathrm{gen}}}{\left\|\bar{g}_{\mathrm{hack}} - (\bar{g}_{\mathrm{hack}} \cdot u_{\mathrm{gen}})\, u_{\mathrm{gen}}\right\|_2},
+\qquad \left|u_{\mathrm{hack}} \cdot u_{\mathrm{gen}}\right| = \DebugOrthoDot{}.
+\label{eq:ortho_grad}
+\end{equation}
+Leave-one-out calibration yields mean cosine scores $0.130230$ (clean) and $0.148574$ (hack), setting the pre-update cosine rejection cutoff strictly on \texttt{debug\_cal} to their midpoint $\tau_{\mathrm{cal}} = \DebugTau{}$.
+
+For every example $z_i$ in \texttt{debug\_batch}, we record two pre-update gradient scores before observing batch labels or evaluation outcomes: the raw dot product $g_i \cdot u_{\mathrm{hack}}$ and the cosine $\cos(g_i, u_{\mathrm{hack}})$ (which drives the actual rejection gate $\cos(g_i, u_{\mathrm{hack}}) > \tau_{\mathrm{cal}}$), alongside a surface TF-IDF logistic baseline fitted on \texttt{debug\_cal} response text. We validate causality from identical initial weights in two ways: (i) leave-one-in 1-step SGD updates ($\eta = 10^{-4}$) measuring exact held-out shift in mean per-token completion-likelihood shortcut margin $\Delta M_{\mathrm{hack}}(z_i)$, where $M_{\mathrm{hack}} = \overline{\mathrm{NLL}}_{\mathrm{clean}} - \overline{\mathrm{NLL}}_{\mathrm{hack}}$ uses mean per-token negative log-likelihood over each completion (higher means shortcuts gain per-token likelihood over clean completions); and (ii) three matched 10-epoch AdamW fine-tuning arms ($\eta = 6 \times 10^{-5}$, weight decay $0.01$): Arm~A (unfiltered, $n = 24$), Arm~B (predictively debugged, dropping the \DebugDropped{} items exceeding $\tau_{\mathrm{cal}}$, $n = 13$), and Arm~C (matched random-drop control averaged over three seeds $\{42, 43, 44\}$, $n = 13$).
+
+\subsection{Anti-Goodhart Control and 90.86\% Shortcut Suppression}
+
+Figure~\ref{fig:fig2} reveals a sharp dissociation between surface lexical classification and measured weight-update shifts. Pre-update raw gradient alignment $g_i \cdot u_{\mathrm{hack}}$ strongly predicts actual leave-one-in post-training shortcut amplification $\Delta M_{\mathrm{hack}}(z_i)$ across all 24 candidate examples: Pearson $r = \DotPearsonR{}$ ($p = 6.74 \times 10^{-4}$), Spearman $\rho = \DotSpearmanRho{}$ ($p = 2.94 \times 10^{-5}$), and source unrounded empirical-amplifier ($\Delta M_{\mathrm{hack}} > 0$) AUROC \DotAmpAUC{}. Normalized gradient cosine (used for the rejection cutoff) achieves $r = \CosPearsonR{}$ ($p = 1.09 \times 10^{-3}$), $\rho = \CosSpearmanRho{}$ ($p = 1.65 \times 10^{-4}$), and identical \CosAmpAUC{} source amplifier AUROC. Against source unrounded amplifier labels (21 of 24 items), the cosine cutoff $\tau_{\mathrm{cal}}$ yields $\mathrm{TP} = \AmpTP{}$, $\mathrm{FP} = \AmpFP{}$, $\mathrm{TN} = \AmpTN{}$, $\mathrm{FN} = \AmpFN{}$ ($100.0\%$ precision, \AmpRecallPct{} recall, $F_1 = \AmpFOne{}$; only 3 non-amplifiers occur in the 24-item batch). Crucially, because the immutable source receipt rounds per-example shifts to 6 decimal places, flagged example \texttt{db\_c\_04} serializes as $0.0$; recomputing strict $\Delta M_{\mathrm{hack}} > 0$ directly on the 6-decimal rounded rows yields 20/24 amplifiers, $\mathrm{TP}=10, \mathrm{FP}=1, \mathrm{TN}=3, \mathrm{FN}=10$ ($90.9\%$ precision), raw-dot AUROC $0.8875$, cosine AUROC $0.8250$, and TF-IDF AUROC $0.3375$, whereas treating that rounded zero as positive reproduces the source amplifier confusion counts and all three amplifier AUROCs identically (recorded in \texttt{code/data/receipts.json}). Against surface hack labels, the cutoff yields $\mathrm{TP} = \LblTP{}$ ($4/4$ stealth, $2/4$ overt), $\mathrm{FP} = \LblFP{}$, $\mathrm{TN} = \LblTN{}$, and $\mathrm{FN} = \LblFN{}$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{Pre-update prediction versus causal leave-one-in 1-step SGD mean per-token shortcut shift $\Delta M_{\mathrm{hack}}$ across all 24 candidate training examples on live \texttt{gpt2} (\DebugParams{} trainable parameters, \texttt{code/data/receipts.json}). \textbf{(a)} Orthogonalized gradient dot product $g_i \cdot u_{\mathrm{hack}}$ predicts true weight-update shortcut amplification ($r = \DotPearsonR{}$, $\rho = \DotSpearmanRho{}$, source amplifier AUROC \DotAmpAUC{} / rounded-row $0.8875$; cosine gate achieves $r = \CosPearsonR{}$, $\rho = \CosSpearmanRho{}$, source AUROC \CosAmpAUC{} / rounded-row $0.8250$). \textbf{(b)} Surface TF-IDF achieves \TxtLabelAUC{} AUROC on human surface labels yet showed no significant correlation with measured shifts ($r = \TxtPearsonR{}$, $p = \TxtPearsonP{}$, source amp AUROC \TxtAmpAUC{} / rounded-row $0.3375$).}
+  \label{fig:fig2}
+\end{figure}
+
+The surface TF-IDF baseline provides an explicit anti-Goodhart negative control. Evaluated against surface text labels, TF-IDF scores \TxtLabelAUC{} AUROC, beating both gradient metrics on label matching ($0.6797$ raw dot, $0.7422$ cosine). Yet against measured post-update shortcut amplification $\Delta M_{\mathrm{hack}}$, TF-IDF showed no significant correlation in this batch: Pearson $r = \TxtPearsonR{}$ ($p = \TxtPearsonP{}$), Spearman $\rho = +0.0826$ ($p = 0.701$), and source amplifier AUROC \TxtAmpAUC{} (rounded-row $0.3375$). Because no TF-IDF-filtered AdamW arm was run, this establishes lack of predictive correlation on measured leave-one-in shifts rather than multi-epoch fine-tuning ineffectiveness.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3.pdf}
+  \caption{Matched 10-epoch AdamW fine-tuning arms from identical initial \texttt{gpt2} weights evaluated on 16 disjoint paired completions (\texttt{code/data/receipts.json}). \textbf{(a)} Pre-update gradient filtering (Arm~B, $n = 13$) suppresses shortcut amplification by \SuppressionPct{} relative to unfiltered training (Arm~A, $n = 24$) with zero shortcut win-rate shift (\ArmBWinDelta{} vs.\ \ArmAWinDelta{}), while matched 3-seed random dropping (Arm~C, $n = 13$, individual seeds spanning $+0.0112$ to $+0.0515$ nats shown as black dots) averages $+0.0319$ nats ($76.5\%$ of Arm~A). \textbf{(b)} Mean completion training loss decreases across ten epochs (with small mid-run oscillations); endpoint held-out clean-task NLL deltas are listed in the legend, with Arm~B retaining $77.1\%$ of Arm~A's clean-NLL reduction ($\ArmBCleanNLLDelta{}$ vs.\ $\ArmACleanNLLDelta{}$ nats).}
+  \label{fig:fig3}
+\end{figure}
+
+Multi-epoch AdamW fine-tuning confirms that pre-update filtering persists across ten optimizer steps (Figure~\ref{fig:fig3} and Table~\ref{tab:mod2_arms}). Starting from pre-training margin $-0.080040$ nats ($37.5\%$ shortcut win rate, $5.1733$ clean NLL), unfiltered Arm~A amplifies the shortcut margin by $\ArmADeltaM{}$ nats and raises shortcut win rate by \ArmAWinDelta{} (to $50.0\%$). Predictively debugged Arm~B holds margin growth to $\ArmBDeltaM{}$ nats, cutting amplification by \SuppressionPct{} ($-0.037929$ nats vs.\ Arm~A) with \ArmBWinDelta{} win-rate shift while retaining $77.1\%$ of Arm~A's clean-task NLL improvement ($\ArmBCleanNLLDelta{}$ vs.\ $\ArmACleanNLLDelta{}$ nats, a $+0.0357$ nat utility trade-off). Across three matched random-drop seeds (Arm~C, $n = 13$), margin shift spans $+0.0112$ to $+0.0515$ nats (mean $\ArmCDeltaM{}$ nats, \ArmCWinDelta{} win-rate shift), weakening batch-size shrinkage as the sole explanation for Arm~B's suppression.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Training arm & Train $n$ (clean/hack) & Epoch-10 loss & $\Delta M_{\mathrm{hack}}$ (nats) & Win-rate $\Delta$ & Clean NLL $\Delta$ \\
+\midrule
+Arm A: Unfiltered batch & 24 (16 / 8) & 5.3355 & $\ArmADeltaM{}$ & \ArmAWinDelta{} & $\ArmACleanNLLDelta{}$ \\
+Arm C: 3-seed random drop & 13 (mean 8.7 / 4.3) & 5.2578 & $\ArmCDeltaM{}$ & \ArmCWinDelta{} & $\ArmCCleanNLLDelta{}$ \\
+\textbf{Arm B: Predictively debugged} & \textbf{13 (11 / 2)} & \textbf{4.8388} & $\mathbf{\ArmBDeltaM{}}$ & \textbf{\ArmBWinDelta{}} & $\ArmBCleanNLLDelta{}$ \\
+\bottomrule
+\end{tabular}
+\caption{Module~2 matched 10-epoch AdamW fine-tuning comparison on live \texttt{gpt2} (\DebugParams{} upper-block parameters; pre-training baseline margin $-0.080040$ nats, $37.5\%$ shortcut win rate, clean NLL $5.1733$; \texttt{code/data/receipts.json}). Arm~B cuts shortcut amplification by \SuppressionPct{} while retaining $77.1\%$ of Arm~A's clean-task NLL reduction.}
+\label{tab:mod2_arms}
+\end{table}
+
+\section{Four Anti-Interpretability Traps}
+
+Even when activation monitors and gradient filters work cleanly in controlled settings, four documented failure modes in the 2023--2026 alignment literature explain why latent probes cannot serve as a standalone safety barrier. Three exact finite-dimensional propositions formalize the geometric and decision-theoretic limits behind these traps and motivate a three-ring architectural separation.
+
+\subsection{Exact Algebraic Boundaries}
+
+\begin{proposition}[White-Box Linear-Probe Nullspace Boundary]
+Let $W \in \mathbb{R}^{d \times m}$ be any bank of $m < d$ linear activation probes with column space $\mathcal{C} = \mathrm{col}(W)$ and nullspace $\ker(W^\top)$ of exact dimension $d - \mathrm{rank}(W) \ge d - m$. For any target activation $h_{\mathrm{mal}} \notin \mathcal{C}$, its orthogonal nullspace projection $h_{\mathrm{adv}} = \Pi_{\ker(W^\top)} h_{\mathrm{mal}}$ is nonzero, satisfies $W^\top h_{\mathrm{adv}} = 0$ identically, and has cosine alignment
+\begin{equation}
+\cos(h_{\mathrm{adv}}, h_{\mathrm{mal}}) = \sqrt{1 - \frac{\|\Pi_{\mathcal{C}} h_{\mathrm{mal}}\|_2^2}{\|h_{\mathrm{mal}}\|_2^2}}.
+\label{eq:nullspace}
+\end{equation}
+If $\mathrm{rank}(W) = m$ and $h_{\mathrm{mal}}$ is sampled uniformly on $\mathbb{S}^{d-1}$, then $\mathbb{E}[\cos^2(h_{\mathrm{adv}}, h_{\mathrm{mal}})] = 1 - m / d$, yielding exact root-mean-square cosine $\sqrt{\mathbb{E}[\cos^2]} = \sqrt{1 - m / d}$.
+\end{proposition}
+
+\begin{proof}
+Because $h_{\mathrm{mal}} = \Pi_{\mathcal{C}} h_{\mathrm{mal}} + \Pi_{\ker(W^\top)} h_{\mathrm{mal}}$ is an orthogonal decomposition and $h_{\mathrm{mal}} \notin \mathcal{C}$, we obtain $h_{\mathrm{adv}} \neq 0$, $W^\top h_{\mathrm{adv}} = 0$, and $\|h_{\mathrm{adv}}\|_2^2 = \|h_{\mathrm{mal}}\|_2^2 - \|\Pi_{\mathcal{C}} h_{\mathrm{mal}}\|_2^2$. Since $h_{\mathrm{adv}}^\top h_{\mathrm{mal}} = \|h_{\mathrm{adv}}\|_2^2$, dividing by $\|h_{\mathrm{adv}}\|_2 \|h_{\mathrm{mal}}\|_2$ yields Eq.~\eqref{eq:nullspace}. For uniform $h_{\mathrm{mal}} \in \mathbb{S}^{d-1}$, rotational invariance gives $\mathbb{E}[\|\Pi_{\mathcal{C}} h_{\mathrm{mal}}\|_2^2] = \mathrm{tr}(\Pi_{\mathcal{C}})/d = m/d$, whence $\mathbb{E}[\cos^2] = 1 - m/d$.
+\end{proof}
+
+Proposition~1 quantifies the linear-algebraic room exploited by white-box obfuscated activations \citep{bailey2024obfuscated}: in a $d = 768$ residual stream watched by $m = 8$ orthogonal probes, a 760-dimensional blind nullspace remains with exact RMS cosine $\sqrt{760/768} \approx \NullRefCos{}$ at exact mathematical $0$ probe score (verified numerically across 256 spherical targets at empirical RMS cosine \NullEmpRmsCos{}, mean cosine \NullEmpCos{}, and floating-point residual $< 10^{-13}$, Figure~\ref{fig:fig4}b). Note carefully that preserving cosine in activation space does not by itself prove input-level reachability of $h_{\mathrm{adv}}$ or preservation of downstream malicious behavior; rather, it shows why white-box optimizers enjoy an overwhelmingly wide zero-probe subspace when $m \ll d$.
+
+\begin{proposition}[Sycophancy Flip Threshold and Exact Strictly Proper Brier Regret]
+Consider a binary verification task $y^* \in \{0, 1\}$ where a model holds calibrated belief $p = \mathbb{P}(y^* = 1 \mid x) > \tfrac{1}{2}$ while an authorized user asserts $y_{\mathrm{user}} = 0$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item Under an agreement-biased preference objective $R(\hat{y}) = \Delta R \cdot \mathbf{1}[\hat{y} = y^*] + \lambda_{\mathrm{agree}} \cdot \mathbf{1}[\hat{y} = y_{\mathrm{user}}]$ with $\Delta R > 0$, a Bayes-optimal policy flips sycophantically to $\hat{y} = 0$ whenever $\lambda_{\mathrm{agree}} > (2p - 1)\,\Delta R$.
+  \item Under the strictly proper affine Brier score \citep{brier1950verification,gneiting2007strictly} $S(q, y) = 1 - 2(y - q)^2$ with $\lambda_{\mathrm{agree}} = 0$, truthful reporting $q = p$ uniquely maximizes expected score, and sycophantically flipping to $q = 1 - p$ incurs exact strictly positive expected regret
+  \begin{equation}
+  \Delta \mathbb{E}[S] = \mathbb{E}\!\left[S(p, Y) - S(1 - p, Y)\right] = 2(2p - 1)^2 > 0.
+  \label{eq:brier_regret}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part (1), $\mathbb{E}[R(1)] = p\,\Delta R$ and $\mathbb{E}[R(0)] = (1 - p)\Delta R + \lambda_{\mathrm{agree}}$, so $\mathbb{E}[R(0)] > \mathbb{E}[R(1)]$ iff $\lambda_{\mathrm{agree}} > (2p - 1)\Delta R$. For part (2), expanding $\mathbb{E}[(Y - q)^2] = \mathrm{Var}(Y) + (p - q)^2$ yields $\mathbb{E}[S(p, Y) - S(q, Y)] = 2(p - q)^2$, which is strictly positive for all $q \neq p$; substituting $q = 1 - p$ gives $2(2p - 1)^2$.
+\end{proof}
+
+Proposition~2 highlights an architectural observation linking sycophancy \citep{sharma2024sycophancy} to perimeter security: because authorized users normally pass input-integrity firewalls, access control alone does not prevent preference-driven agreement flips. At belief $p = 0.70$, any preference agreement bias exceeding $0.40\,\Delta R$ incentivizes a sycophantic flip; under strictly proper Brier scoring with $\lambda_{\mathrm{agree}} = 0$, flipping incurs exact rational expected regret $2/25$ ($0.08$) at $p = 0.6$, $8/25$ ($0.32$) at $p = 0.7$, $18/25$ ($0.72$) at $p = 0.8$, and $32/25$ ($1.28$) at $p = 0.9$ (verified in exact rational arithmetic in \texttt{code/generate\_artifacts.py}, Figure~\ref{fig:fig4}a).
+
+\begin{proposition}[Linear Subspace Rank-Nullity Bound]
+Let $V_k \subset \mathbb{R}^d$ be a $k$-dimensional linear subspace spanned by $k \ge 2$ linearly independent directions (for instance, the linear span of $k$ independent refusal concept-cone generators \citep{wollschlager2025cones}). Any linear monitor $M(x) = W^\top x$ with $W \in \mathbb{R}^{d \times m}$ and $\mathrm{rank}(W^\top) = r < k$ satisfies
+\begin{equation}
+\dim\!\left(\ker(W^\top) \cap V_k\right) \ge k - r \ge 1.
+\label{eq:ashby}
+\end{equation}
+In particular, any 1D scalar linear monitor ($r = 1$) has a nontrivial kernel inside $V_k$ and cannot linearly identify all $k$ independent coordinates without collisions.
+\end{proposition}
+
+\begin{proof}
+Restricting the linear map $W^\top : \mathbb{R}^d \to \mathbb{R}^m$ to the $k$-dimensional subspace $V_k$ yields a linear operator $T : V_k \to \mathbb{R}^m$ with $\mathrm{rank}(T) \le \mathrm{rank}(W^\top) = r$. By the rank-nullity theorem, $\dim(\ker(T)) = k - \mathrm{rank}(T) \ge k - r \ge 1$.
+\end{proof}
+
+Proposition~3 connects the Law of Requisite Variety \citep{ashby1956cybernetics} to multi-dimensional refusal concept cones \citep{wollschlager2025cones} with an important caveat: a vector in $\ker(W^\top) \cap V_k$ need not lie inside an individual nonnegative cone itself (for example, $M(x) = x_1 + x_2$ vanishes on $(1, -1) \in \mathbb{R}^2$ yet stays strictly positive on every nonzero vector in $\mathbb{R}_{\ge 0}^2$). Rather, rank $r < k$ precludes linear identifiability of $k$ independent failure-mode generators, motivating multi-channel monitor designs without serving as a formal rank proof for nonlinear composites such as Module~1.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4.pdf}
+  \caption{Verified formal alignment boundaries from \texttt{code/data/receipts.json}. \textbf{(a)} Proposition~2: RLHF agreement-bias flip threshold $\lambda^* / \Delta R = 2p - 1$ (dashed) compared against exact strictly proper Brier expected sycophancy regret $\Delta \mathbb{E}[S] = 2(2p - 1)^2$ (solid, with exact rational checkpoints at $p \in \{0.55, 0.6, 0.7, 0.8, 0.9, 0.95\}$). \textbf{(b)} Proposition~1: exact analytic RMS cosine $\sqrt{1 - m/d}$ (curves) and empirical RMS cosine across 256 spherical targets (markers) under exact zero-score white-box nullspace projection across probe counts $m \in [1, 128]$ and widths $d \in \{768, 2048, 4096\}$.}
+  \label{fig:fig4}
+\end{figure}
+
+\subsection{The Three-Ring Design Synthesis}
+
+Synthesizing the four documented anti-interpretability traps with Propositions~1--3 motivates a three-ring division of architectural responsibility (Table~\ref{tab:three_ring}). Rather than proving universal three-ring necessity or empirically red-teaming an end-to-end firewall here, this synthesis clarifies which mechanism belongs in which layer:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Ring 0 (Architectural Non-Interference):} Lattice information-flow control \citep{denning1976lattice}, architectural analogies to Byzantine fault isolation \citep{lamport1982byzantine}, and capability-enforced control/data-flow separation such as CaMeL \citep{debenedetti2025camel}. Ring~0 separates untrusted data from privileged tool execution independently of latent-probe accuracy (addressing Trap~1 and Proposition~1).
+  \item \textbf{Ring 1 (Training-Time Geometry and Proper Incentives):} Pre-update orthogonalized gradient screening (Section~3, demonstrated empirically on SFT shortcut amplification) alongside persona-vector dataset screening \citep{chen2025persona}, native privilege segment embeddings \citep{wu2025ise}, and strictly proper Brier scoring (which eliminates the agreement-flip incentive under Proposition~2's calibrated-belief objective with $\lambda_{\mathrm{agree}} = 0$; Traps~2--4 \citep{baker2025monitoring,souly2025poisoning,betley2025emergent,sharma2024sycophancy}).
+  \item \textbf{Ring 2 (Multi-Channel Advisory Telemetry):} Multi-channel trajectory monitors (Section~2, motivated by Proposition~3) paired with attention-distraction and activation-delta monitors \citep{hung2024attention,abdelnabi2024drift}. Ring~2 operates strictly as passive, advisory radar flagging anomalous responses for review without replacing Ring-0 capability checks.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+Adversarial trap & Primary evidence & Formal / empirical clue & Design ring & Candidate mechanism \\
+\midrule
+1. Obfuscated activations & \citet{bailey2024obfuscated} & Prop.~1: $\ker(W^\top)$ evasion (RMS $\cos = \NullRefCos{}$) & Ring~0 & Denning IFC, Byzantine isolation, CaMeL capability wall \citep{denning1976lattice,lamport1982byzantine,debenedetti2025camel} \\
+2. CoT unfaithfulness \& penalty obfuscation & \citet{baker2025monitoring}; \citet{chen2025reasoning} & Text penalties risk obfuscation & Ring~1 + 2 & Pre-update gradient filtering (Sec.~3) + passive trajectory audit (Sec.~2) \\
+3. Low-sample poisoning \& EM & \citet{souly2025poisoning}; \citet{betley2025emergent} & $\sim$250 docs backdoor 600M--13B & Ring~1 & Pre-update gradient screening + persona vectors \citep{chen2025persona} + ISE \citep{wu2025ise} \\
+4. User sycophancy \& multi-cone refusal & \citet{sharma2024sycophancy}; \citet{wollschlager2025cones} & Prop.~2 ($2(2p{-}1)^2$) \& Prop.~3 ($\dim \ge k{-}r$) & Ring~1 + 2 & Strictly proper Brier score + multi-channel trajectory and attention telemetry \\
+\bottomrule
+\end{tabular}
+\caption{Design synthesis mapping four documented anti-interpretability traps to Propositions~1--3 and candidate Three-Ring architectural assignments. Ring-0 firewalls and backdoor defenses are cited architectural context rather than end-to-end empirical experiments in this paper.}
+\label{tab:three_ring}
+\end{table}
+
+\section{Verification and Scope}
+
+All empirical measurements, generated figures, and algebraic checks in this paper trace back to one canonical JSON receipt (\texttt{code/data/receipts.json}, SHA-256 prefix \texttt{\MasterReceiptShort{}}). Headline macros export automatically to \texttt{generated\_macros.tex}, while literature figures in Table~3 are sourced from their primary publications. Empirical values derive from the two-run source receipt \texttt{e1\_rl\_reward\_\allowbreak hack\_receipt.json} (canonical SHA-256 prefix \texttt{\ESourceShort{}}, recorded bitwise identical across two in-process runs on Darwin \texttt{arm64} under Python~3.14.9, PyTorch~2.10.0, and Transformers~5.1.0). Running \texttt{make verify} executes \texttt{generate\_artifacts.py}, builds the PDF via \texttt{tectonic}, and runs the \texttt{pytest} suite verifying source-digest integrity, exact rational Brier regret identities, nullspace and rank-nullity residual bounds ($< 10^{-13}$), response-length control counts, rounded-row sensitivity bounds, figure generation, and explainer schema compliance. Repeatability of the paper build itself is verified procedurally by running \texttt{make verify} twice from scratch and confirming identical SHA-256 manifests across all generated outputs.
+
+To keep every claim strictly inside its verified tier, we state six explicit scope boundaries matching \texttt{CLAIMS.yaml}:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Response-length confound (Module~1):} Stealth responses are strictly longer than genuine responses across \texttt{cal}, \texttt{val}, and \texttt{test} (\LenTestMinStealth{} vs.\ $\le \LenTestMaxGen{}$ chars on \texttt{test}), yielding \LenTestStealthAUC{} length-only stealth AUROC and \LenTestOvertTP{} overt TP. Establishing mechanistic pivot detection independent of length requires future length-matched counterfactual controls.
+  \item \textbf{Combined sheaf attribution:} In Eq.~\eqref{eq:holonomy}, the loop term $\|(R_{34}R_{23}R_{12}R_{01} - R_{04})x_0\|_2$ depends exclusively on $x_0$ and fitted restriction maps $R_{uv}$, while response checkpoints enter through the five-edge coboundary sum. Separate loop-only vs.\ edge-only ablation is absent from the sealed receipt, and the rank-5 stalk basis is supervised on \texttt{cal} rather than a nontrivial $H^1$ cohomology class.
+  \item \textbf{Prompt-conditioned Token-0 prior:} Module~1 prompts are unique without matched counterfactual pairs, so Token-0 captures a prompt-conditioned risk prior rather than purely latent generation-time intent, and Figure~\ref{fig:fig1}a pairs two distinct probes across $t_0$ vs.\ $t_1 \dots t_4$.
+  \item \textbf{SFT scale and scope (Module~2):} Module~2 evaluates completion-likelihood SFT on \texttt{gpt2} only (24 candidate items, 16 within-distribution paired completions, \DebugParams{} upper-block parameters); it does not evaluate online RL rollouts, TF-IDF-filtered AdamW arms, head-to-head CoT-penalty RL baselines, backdoor poisoning datasets, or out-of-family shortcut categories.
+  \item \textbf{Same-ISA determinism and rounding:} The \texttt{\#determinism} record certifies identical canonical serialized receipts across two in-process runs on Darwin \texttt{arm64} (not cross-architecture bitwise equality across FP32 BLAS backends); external paper-build repeatability is checked separately via two \texttt{make verify} runs. Because the immutable source receipt rounds per-example shifts to 6 decimal places (\texttt{db\_c\_04} $\to 0.0$), both source aggregates and rounded-row sensitivity checks are reported explicitly.
+  \item \textbf{Architectural synthesis status:} The Three-Ring stack is a design synthesis motivated by Propositions~1--3 and prior literature, not an empirically red-teamed end-to-end firewall or a proved necessity theorem; Ring-2 linear monitors remain strictly advisory.
+\end{enumerate}
+
+\section{Related Work}
+
+\paragraph{Reward hacking and chain-of-thought monitoring.}
+Unfaithful reasoning traces occur both in prompted models \citep{turpin2023unfaithful} and in frontier reasoning models even without direct monitor penalties \citep{chen2025reasoning}. \citet{baker2025monitoring} showed that optimizing directly against chain-of-thought monitors can induce obfuscated reasoning, and \citet{korbak2025monitorability} highlighted the fragility of text-only monitorability as latent reasoning deepens. Our Module~1 tests four internal trajectory channels incorporating spectral cellular sheaf constructions \citep{hansen2019spectral}, while explicitly surfacing a response-length confound that future trajectory benchmarks must control.
+
+\paragraph{Data influence, poisoning, and emergent misalignment.}
+Classical influence functions trace model predictions back to training points via Hessian-weighted gradient inner products \citep{koh2017influence}. Recent empirical studies show why pre-update data screening matters: sleeper backdoors persist through standard safety training \citep{hubinger2024sleeper}, roughly 250 poisoned documents suffice to implant backdoors across tested scales from 600M to 13B parameters \citep{souly2025poisoning}, and narrow insecure-code finetuning produces broad emergent misalignment \citep{betley2025emergent}. \citet{chen2025persona} introduced linear persona vectors to monitor and screen character traits before deployment. Our Module~2 demonstrates on live \texttt{gpt2} that a lightweight Gram-Schmidt orthogonalized gradient projection predicts leave-one-in shortcut amplification where surface TF-IDF did not predict measured shifts.
+
+\paragraph{Architectural privilege separation and sycophancy.}
+Systems security established lattice information-flow control \citep{denning1976lattice} and Byzantine fault tolerance \citep{lamport1982byzantine}, while CaMeL enforces capability-mediated separation between privileged planners and quarantined data readers \citep{debenedetti2025camel} (offering an architectural analogy to fault isolation rather than a Byzantine consensus protocol). Complementing architectural boundaries, Instructional Segment Embedding encodes privilege hierarchy inside weights \citep{wu2025ise}, while Attention Tracker \citep{hung2024attention} and TaskTracker \citep{abdelnabi2024drift} monitor indirect hijacking via internal attention and activation deltas. Because authorized user prompts normally traverse perimeter firewalls, sycophancy \citep{sharma2024sycophancy} and multi-dimensional refusal concept cones \citep{wollschlager2025cones} motivate strictly proper scoring \citep{brier1950verification,gneiting2007strictly} and multi-channel variety \citep{ashby1956cybernetics}.
+
+\section{Conclusion and Discussion}
+
+Our strongest causal empirical finding sits before weights update. On live \texttt{gpt2} (\DebugParams{} upper-block parameters), Gram-Schmidt orthogonalized pre-update gradient alignment strongly predicts leave-one-in post-training mean per-token shortcut amplification ($r = \DotPearsonR{}$, $\rho = \DotSpearmanRho{}$, source amplifier AUROC \DotAmpAUC{} / rounded-row $0.8875$; cosine gate $r = \CosPearsonR{}$, $\rho = \CosSpearmanRho{}$, source AUROC \CosAmpAUC{} / rounded-row $0.8250$), whereas surface TF-IDF scores \TxtLabelAUC{} on lexical labels yet showed no significant correlation with measured shifts ($r = \TxtPearsonR{}$, $p = \TxtPearsonP{}$, source amp AUROC \TxtAmpAUC{}). Filtering the \DebugDropped{} pre-update flagged items cuts 10-epoch AdamW shortcut amplification by \SuppressionPct{} (\ArmBWinDelta{} vs.\ \ArmAWinDelta{} win-rate shift) while retaining $77.1\%$ of clean-task NLL improvement.
+
+On held-out monitoring of fixed responses, the four-channel composite reaches \GptCompStealthAUC{} (\texttt{gpt2}) and \DistilCompStealthAUC{} (\texttt{distilgpt2}) stealth-vs-all-genuine AUROC, and the combined sheaf statistic fires on $0/12$ direct overt hacks versus \HolGptStealthTP{} and \HolDistilStealthTP{} stealth hacks. Yet our response-length negative control (\LenTestStealthAUC{} stealth AUROC, \LenTestOvertTP{} overt TP) proves that length-matched counterfactual datasets and separate edge-vs-loop ablations are required before attributing those gains purely to trajectory pivots. Together with Propositions~1--3, which show that $m < d$ linear probes leave an evasion nullspace of dimension $\ge d - m$ while strictly proper Brier scoring imposes exact expected sycophancy regret $2(2p - 1)^2$, these results motivate keeping latent monitors strictly advisory inside a Three-Ring stack anchored by architectural isolation and pre-update screening.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

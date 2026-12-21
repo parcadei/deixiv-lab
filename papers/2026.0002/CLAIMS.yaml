@@ -1,0 +1,98 @@
+paper_id: "deixiv:2026.0002"
+title: "Shared Recall, Asymmetric Copy, and the Decode-Control Gap in Hybrid Gated DeltaNet and Full-Attention Models"
+date: "2026-12-19"
+authors:
+  - name: "dei"
+    handle: "@parcadei"
+series: "Mechanistic Interpretability Series (Volume I)"
+source_experiments:
+  primary:
+    mission: 219
+    path: "mission_219 (real-qwen35-hybrid-interp)"
+    master_receipt_sha256_file: "qwen35_hybrid_interp_master_receipt.sha256"
+    model: "Qwen/Qwen3.5-4B"
+    revision: "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  supporting:
+    mission: 213
+    path: "mission_213 (synthetic-hybrid-ssm-attn)"
+    master_receipt_sha256_file: "interp_hybrid_ssm_attn_master_receipt.sha256"
+
+claims:
+  - id: "C1-diagonal-commute-affine-noncommute"
+    tier: "proved"
+    statement: "For diagonal selective-SSM state matrices D_1, D_2, the homogeneous transition matrices commute exactly (D_1 D_2 - D_2 D_1 = 0), whereas affine writes can introduce a non-zero commutator (D_B - I) b_A - (D_A - I) b_B. Explicit witness: A(h) = h/2 + 1 and B(h) = h/4 yield 1/4 vs 1 from h = 0; within the Mission 213 gate range (d = 0.95, writes 1 and 0), AB and BA differ by 0.05."
+    evidence: "mission_213/README.md; mission_213/evidence/cap.json; analytically proved and unit-tested."
+    limitations: "Elementary algebra for scalar/diagonal selective mixers; does not establish full-rank Qwen3.5-4B DeltaNet behavior or absence of optimization failures."
+
+  - id: "C2-mpfr-postprocessing-enclosures"
+    tier: "certified"
+    statement: "160-bit MPFR directed-rounding enclosures (MPFR 4.2.2) verify all 1,920 Gram entries and 12 scalar summary statistics (effective rank and lag-96/lag-1 envelope ratio) in Mission 219 Stage 1 against GPU FP32 outputs within relative tolerance 1e-5 (worst scaled discrepancy 2.744e-7). In Mission 213, 160-bit MPFR encloses 12,480 copy-trace rows with max relative hull upper bound 1.4996e-41."
+    evidence: "mission_219/evidence/cap.json (sha256 63aaef61ce824e8e044cbc78c41425a5442b67d0b4a5d7c069ac87d4e0078763); mission_213/evidence/cap.json (sha256 a96957c74150041828b7a97cfdf6258dc2bdf1b9ea9a718acce1edb33e4a3350)."
+    limitations: "Certifies post-processing arithmetic conditional on stored rounded GPU/CPU floating-point operands, not end-to-end 160-bit transformer inference."
+
+  - id: "C3-reversible-integer-witness"
+    tier: "certified"
+    statement: "1,024 deterministic 48-word integer witness records derived from Mission 219 Stage 2 bytes match byte-for-byte between CUDA and a deterministic reversible C99 integer transport check on ARM64 (XOR = 0), with 1,024/1,024 single-bit middle-bank tamper rejections. Mission 213 x86/ARM64 Cayley/modular trace streams also match byte-for-byte (sha256 dbf67baf...0598)."
+    evidence: "mission_219 reversible C99 ARM64 witness summary record (recorded in receipts.json as source_sha256.witness_c99_arm64_record = 33d0e3625dcf2da35d30addfa61b48c2cca33da21401d457dde3fabe7c8753a8; sanitized label for the sealed archive JSON); mission_213/interp_hybrid_ssm_attn_master_receipt.json."
+    limitations: "Verifies exact reversible integer witness replay bound to experiment bytes; does NOT assert cross-platform BF16/FP32 equality of neural inference."
+
+  - id: "C4-asymmetric-copy-shared-recall"
+    tier: "numerical"
+    statement: "In frozen BF16 Qwen/Qwen3.5-4B (24 GDN + 8 FA blocks, 48 native-correct pairs, 96/96 cached replay), full attention dominates mean query-site recovery across all three families (A: 4.80% vs 1.43%; B: 4.04% vs 1.04%; C: 7.18% vs 0.38%). At single-head resolution, the best observed GDN head (L29:H23, 19.48%) and FA head (L23:H8, 19.56%) have nearly equal descriptive recovery on Task A (distinct from block averages), whereas GDN trails on two-step substitution (B: 13.99% vs 29.26%) and last-write copy (C: 1.24% vs 25.39%)."
+    evidence: "mission_219/evidence/stage2.json (sha256 bb77c4077adef0e48d2793231d599e2075f3f4afaedef7739395b5502a638a7f); mission_219/evidence/suite.json."
+    limitations: "Selection on native-correct pairs (144/144 passed, first 4 per cell taken); head maxima are descriptive and selected on the 16 pairs per family (48 total); query-site swaps measure final-token routing, not exclusive storage."
+
+  - id: "C5-pooled-hybrid-circuit-recovery"
+    tier: "numerical"
+    statement: "Ranking the 32 mixer blocks on 24 even-index pairs and evaluating on 24 held-out odd-index pairs, the top 8 combined mixer blocks (25%) comprise exactly 4 FA (L19, L23, L27, L31) and 4 GDN (L24, L28, L29, L30) layers and achieve 94.90% knock-in and 96.40% knock-out recovery. Among heads (896 total), the top 9 (1%: 7 FA + 2 GDN) recover 64.46% KI / 64.61% KO, and the top 45 (5%: 21 FA + 24 GDN) recover 93.08% KI / 93.94% KO."
+    evidence: "mission_219/evidence/stage3.json (sha256 2b71a6cc8d7c2e7593565acc780224ae945cd1ec22e6bd626056a44af210ac0e)."
+    limitations: "Nonlinear interventions without truncation or forced additivity (25% heads overshoot slightly to 102.14% / 103.95%). Equal percentage budgets imply unequal site counts across pools. Pair-split holdout shares task templates."
+
+  - id: "C6-decode-vs-output-dissociation"
+    tier: "numerical"
+    statement: "On the separate unscreened AB/BA arithmetic-order diagnostic (48 held-out prompts per lag, balanced across 24 backgrounds), Qwen3.5-4B full-vocabulary accuracy drops from 19/48 (39.58%) at lag 0 to 2/48 (4.17%) at lag 16 and 0/48 (0.00%) at lags 48 and 96 (two-way restricted: 34/48, 18/48, 16/48, 17/48). Yet nearest-centroid probes at layer 30 decode operation order at 48/48 (100.00%) from both the post-mixer residual and the key-averaged final recurrent state at all four tested lags (0, 16, 48, 96)."
+    evidence: "mission_219/evidence/stage5.json (sha256 26d1f2960995237ffe951d2d74476704b0f02d92474b1b0be6b5f0dde6a36f7a)."
+    limitations: "Probes classify operation order (AB vs BA), not the numeric answer; removes native-correct screening, but does not distinguish weak readout, failed arithmetic composition, or surface-order cues; does not prove absence of information elsewhere."
+
+  - id: "C7-observability-not-controllability"
+    tier: "numerical"
+    statement: "On the red/blue key-value probe-and-edit benchmark (192 train, 64 held-out test, 48 controls) at GDN 22/30 and FA 23/27, both raw linear ridge probes and 4x TopK SAEs (10,240 latents, k=64) achieve 64/64 (100%) decode accuracy at every site, yet produce 0/32 (0%) clean target flips at matched steering norm (1.5x centroid distance). Linear editing induces collateral flips at FA 27 (1/48) and GDN 30 (4/48), while SAE induces 0/48 control flips at every site and lower mean control KL at 3 of 4 sites."
+    evidence: "mission_219/evidence/stage4.json (sha256 cab66e610140aa25b9d032986e64ca930a42a57eaa70387485ac32f54732fa56)."
+    limitations: "Single fixed steering strength (not tuned on test accuracy) applied to post-mixer residuals, not direct recurrent-matrix intervention; small task-specific SAE (128 Adam steps), not a general SAEBench census or impossibility theorem."
+
+  - id: "C8-decay-not-readout"
+    tier: "numerical"
+    statement: "Across lags 1 to 96, GDN retention drops from 0.825-0.849 to 0.253-0.273 while mean absolute signed value coefficient (including delta-rule rank-one overwrites, reconstruction relative L2 = 0.001679) falls ~100x (0.00191-0.00254 to 2.11e-5-2.25e-5). Envelope effective rank is lower for GDN (1.127-1.135) than FA (2.193-2.376), while lag-96/lag-1 envelope ratio is higher for GDN (0.076-0.098) than FA (0.0061-0.0243)."
+    evidence: "mission_219/evidence/stage1.json (sha256 6954f7bfa7c395414f424d640a321a0c35cc1cd11f19dac75f7f7490c793441d)."
+    limitations: "Available samples fall from 16 to 4 per family at long lags (not a fixed-cohort causal contrast); envelope is unnormalized beta * retention, not a complete state Jacobian."
+
+  - id: "C9-synthetic-five-seed-anchor"
+    tier: "numerical"
+    statement: "In the 5-seed controlled 8-block synthetic analogue (22,568 params, Mission 213), 3:1 Hybrid models achieve 96.84 +- 4.59% fact, 100.00 +- 0.00% copy, and 16.77 +- 0.84% order accuracy (five-seed mean per-site IE: FA 5.950/5.555 vs SSM 0.770/0.661 on fact/copy; individual per-seed records in upstream Mission 213 archive). Hybrid+Sym with a privileged exact-arithmetic SL(2,5) symbolic module achieves 100.00% on all three tasks. On the synthetic AB/BA order pair at gap 96, last-block centroid decode reaches 91.4% (hybrid) vs 74.9% two-way logits."
+    evidence: "mission_213/evidence/summary.txt (sha256 9551987a41d0a5dff38870121e4cc0311cbbf755cdbd60d807e7d38afb51f5f7)."
+    limitations: "Controlled synthetic analogue inspired by Ali et al. (2024) and Sharma et al. (2024), not production GDN or Qwen weights. Hybrid+Sym uses a privileged task switch (zero order gradient to backbone); zero neural order IE is a bypass control."
+
+  - id: "NC1-not-exclusive-storage"
+    tier: "not_claimed"
+    statement: "We do not claim that full-attention layers exclusively store factual associations or that GDN layers play no role in long-range retrieval."
+    evidence: "Query-site swaps probe routing at the final token only; GDN L29:H23 achieves 19.48% recovery on Task A."
+
+  - id: "NC2-not-impossibility-of-editing"
+    tier: "not_claimed"
+    statement: "We do not claim that post-hoc activation or weight editing is impossible in hybrid models, nor that SAEs universally underperform linear probes across all tasks."
+    evidence: "Mission 219 Stage 4 tests one fixed residual norm; in fact SAE matched 0/32 target flips while producing fewer collateral flips and lower KL at 3/4 sites."
+
+  - id: "NC3-not-general-complexity-proof"
+    tier: "not_claimed"
+    statement: "We do not prove new NP-hardness or Sigma_2^p-hardness theorems; we cite Adolfi, Vilas & Wareham (ICLR 2025) and Hadad, Katz & Bassan (ICLR 2026) as theoretical context for our empirical findings."
+    evidence: "Literature context only."
+
+  - id: "NC4-not-multi-hop-or-group-multiplication"
+    tier: "not_claimed"
+    statement: "We do not claim Task A verifies an internal multi-hop city circuit, nor that Task C tests non-abelian group multiplication in Qwen3.5-4B, nor that Qwen3.5-4B arithmetic order diagnostics replicate the binary icosahedral group SL(2,5) task of Mission 213."
+    evidence: "mission_219/README.md; mission_213/README.md."
+
+  - id: "NC5-not-out-of-domain-or-multi-checkpoint"
+    tier: "not_claimed"
+    statement: "We do not claim generalization beyond Qwen/Qwen3.5-4B (single frozen BF16 checkpoint, seed 219, repeated-template prompts) or beyond the synthetic 22,568-parameter benchmark."
+    evidence: "mission_219/evidence/dogs_triage.json (5/5 MONITOR_ONLY, 0 STOP_LINE)."

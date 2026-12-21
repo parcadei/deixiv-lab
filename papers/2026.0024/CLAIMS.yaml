@@ -1,0 +1,110 @@
+paper_id: "deixiv:2026.0024"
+title: "Scale-Invariant Transfer, Developmental Phase Radar, and Gauge-Invariant Circuit Equivalence"
+author: "dei (@parcadei)"
+date: "2026-12-20"
+license: "MIT"
+volume: "Volume II — Glass-Brain Engineering at Trillion-Parameter Scale"
+receipts:
+  op8:
+    path: "code/data/op8_scale_transfer_receipt.json"
+    file_sha256: "0a2d71a222d527213ef338b9227d9e58d6f0fe15a41c535d4382f0684b0a1559"
+    canonical_sha256: "128dbcb549c8e6533b0e7d51984c32d9f5e0a6be3f24cd889d32e03dd750ba37"
+    verify_twice_identical: true
+  h2_2:
+    path: "code/data/h2_2_developmental_slt_receipt.json"
+    file_sha256: "9c032cb02d0dacde2836981ece3ae6c02b1de083f28c70f5f0cb8ae494106d1e"
+    canonical_sha256: "2c8c8ebc9c46acadbb990e2490b23df5270ae4be0ee680db4347a4fd90282b7b"
+    verify_twice_identical: true
+  h2_5:
+    path: "code/data/h2_5_gauge_equiv_receipt.json"
+    file_sha256: "f0bbb72e7f3b1e7c6d4ee4f169fbab5b6b6c9b370c40b72510cdd3522b35e4a4"
+    canonical_sha256: "7418901323e5f00fb9c8ef77b6dc50d3314b04d4d70e793a794e62d352dfb8cc"
+    verify_twice_identical: true
+  seal1:
+    path: "code/data/seal1_clock_tournament_receipt.json"
+    file_sha256: "df7a9758a9af2becc5fe3e9b14d9363c08d602a5aa92de962fd1ffbbed9e35c1"
+    canonical_sha256: "6d0bdee12d80ad742d4d02eccbe074c863219433798eb93248dd2769f6d29a12"
+    verify_twice_identical: true
+  lean_audit:
+    path: "code/data/lean_audit_summary.json"
+    toolchain: "leanprover/lean4:v4.37.1"
+    public_theorems_total: 203
+    private_helpers_total: 1
+    sorry_count: 0
+    custom_axiom_count: 0
+
+claims:
+  - id: C1_lean_scale_invariance
+    tier: proved
+    statement: "ScaleInvariance.lean verifies 57 public Lean 4.37.1 theorems (including 7 zero-axiom constructive witnesses) covering scaling-weight-zero CompleteP-inspired/Spectral-muP regularizers, OAS-KFAC effective-dimension scale invariance, arbitrary-width Jacobi-Cayley SO orthogonality, arbitrary-width/depth BlockDiag4 decoupling, MVCC 0-ULP preservation, and exact rational Welch-bound interference scaling from d=1024 to d=8192."
+    evidence: "code/data/lean_audit_summary.json; code/data/op8_scale_transfer_receipt.json (lean_certificates)"
+
+  - id: C2_lean_developmental_slt
+    tier: proved
+    statement: "DevelopmentalSltRlct.lean verifies 82 public Lean 4.37.1 theorems (64 main theorems plus 18 @[simp] rational projection lemmas) covering spectral LLC monotonicity, scale invariance, Lipschitz bounds, Kronecker factor bounds, blow-up coercivity, OAS shrinkage trace preservation, and strictly causal prefix-detector invariance (plus non-causality of lookahead detectors)."
+    evidence: "code/data/lean_audit_summary.json; code/data/h2_2_developmental_slt_receipt.json (lean_verification)"
+
+  - id: C3_lean_gauge_equivalence
+    tier: proved
+    statement: "GaugeInvariantCircuitEquiv.lean verifies 64 public Lean 4.37.1 theorems (plus 1 private helper sum_sq_pos) covering exact gauge-action function preservation over Int/Q for compatible homogeneous blocks, trace/determinant/characteristic-polynomial/Wilson-loop/Read-Control invariants, raw weight-metric failure witnesses, functional-vs-mechanistic separation, and constructive completeness of (trace, det, frobSq) for 2x2 orthogonal similarity (Specht n=2)."
+    evidence: "code/data/lean_audit_summary.json"
+
+  - id: C4_op8_rung1_width_stationarity
+    tier: numerical
+    statement: "With fixed CompleteP-inspired + Spectral-muP hyperparameters (1/d readout/router, 1/sqrt(d) hidden init, 1/sqrt(2L) branch gain, depth exponent 1/2) across widths d in {192, 384, 768} (21.98M to 119.77M total params) on disjoint WikiText-2 splits, Glass-Brain training reduces Read-Control angle by 7.84, 6.69, and 5.95 deg (GB-Std: -7.84, -6.69, -5.95 deg), raises router margin-over-RMS ratio by 4.98x, 7.62x, and 8.36x, keeps Val BPB tax in [-0.008372, +0.002148], and scales OAS-KFAC spectral dimension with log-log exponent 0.800453 (< 1.0) and scale-invariance error <= 1.455e-11."
+    evidence: "code/data/op8_scale_transfer_receipt.json (rung1_completep_width_stationarity)"
+
+  - id: C5_op8_rung2_multiscale_surgical_graft
+    tier: numerical
+    statement: "Across 5 locally cached open-weight models spanning 4 distinct architecture families and 0.75B to 27.0B parameters (d=1024 to 5120, 36.0x span), 20-fact MVCC + Op6-F + WTA surgical grafts achieve 69.0%-82.0% unseen transfer, 0/40 calibration flips (0.0 KL) vs 32-38/40 naive cumulative flips, 0-ULP bit-exact rollback on all 9,773,568 checked logit words, and within the Qwen3.5 family (0.75B->27.0B) reduce held-out flips 5x (5/40 to 1/40) and mean off-diagonal key cosine by 28.3% (0.150790 to 0.108111)."
+    evidence: "code/data/op8_scale_transfer_receipt.json (rung2_multiscale_surgical_graft)"
+
+  - id: C6_op8_rung3_frontier_bridge
+    tier: numerical
+    statement: "Zero-shot fragility-calibration transfer from the cryptographically linked 82M-600M OP-6B calibration suite (11 models, 141 layers, 9 families) to 8 live H200 frontier checkpoints (up to 1.1T, d=8192) yields positive Spearman rank correlation on 8/8 models for both output-KL targets (mean kl_rank1 rho=+0.7654, mean kl_op6f rho=+0.7396), while log-relative drift R^2 is negative on Qwen3.8-27B (-1.8560, rho=-0.4681) and Qwen4-35B-A3B (-1.0385, rho=-0.0110)."
+    evidence: "code/data/op8_scale_transfer_receipt.json (rung3_frontier_fragility_bridge)"
+
+  - id: C7_h22_grokking_early_warning
+    tier: numerical
+    statement: "Across 3 transitioning seeds of modular-addition grokking (n=63 checkpoints, train_acc 95% at steps 200, 100, and 200; mean 167; val_acc>=50% transitions at 1300, 1200, and 1000; +98.30 pp mean val_acc jump), uniform Gauss-Newton OAS-KFAC lambda_spec agrees with multi-chain localized SGLD (pooled Spearman rho=+0.8037, p=0.0005) while outperforming point categorical Fisher (rho=+0.2881). Retrospective prefix-alarm temporal precedence triggers before val_acc>=50% on 3/3 seeds with mean lead +866.7 steps (F_plaq, firing at steps 300/300/300), +666.7 (eta_spec and 2-of-4 vote, firing at steps 500/500/500), and +200.0 (lambda_spec_oas, firing at steps 1200/900/800). Because F_plaq and eta_spec/composite fire deterministically at steps 300 and 500 across all 3 transitioning trajectories, constant-clock baselines reproduce those 3-seed lead distributions; the frozen clock-baseline comparison on variable-onset and absent transitions is resolved in C10_seal1_clock_tournament (with timescale/specificity caveats in NC5_seal1_timescale_and_specificity_limits)."
+    evidence: "code/data/h2_2_developmental_slt_receipt.json (module_a_grokking_slt)"
+
+  - id: C8_h22_moe_desingularization_and_scaling
+    tier: numerical
+    statement: "In 3 paired Standard vs Glass-Brain 4-layer MoE seeds, Glass-Brain reduces Read-Control angle by 7.23 deg (GB-Std: -7.23 deg, 3/3 seeds) and accelerates stabilization by 3.5x (32.0 vs 112.0 steps) at +0.0009 nats val_loss parity; aggregate spec shock variance drops 17.0% (concentrated on seed 303). Across 5 pretrained models (7.5M-595.8M, 79.3x span), timed lambda_spec scales sub-linearly (alpha=0.6365 run1, 0.6622 run2) and runs 242.0x-973.1x faster (run1; 187.0x-758.8x run2) than extrapolated 300-step SGLD."
+    evidence: "code/data/h2_2_developmental_slt_receipt.json (module_b_glassbrain_desingularization, module_c_pretrained_scaling, runtime_telemetry)"
+
+  - id: C9_h25_pretrained_and_algorithmic_equivalence
+    tier: numerical
+    statement: "Four-channel Phi(M) achieves AUROC=1.0000 (p=0.001, 0.0% FNR, min_neg=0.1757 vs max_pos=0.0) across 1,128 layer pairs and 66 model pairs from 4 pretrained models (where raw cosine has 100.0% FNR at cos>=0.5), verifies exact 0.0 drift under the full homogeneous group on a 3-layer RMSNormUnit-ReLU network, and across 18 trained algorithmic transformers reaches AUROC=1.0000 on exact clones (Task 1), 0.9825 cross-seed same-algorithm recovery (Task 2), 0.9278 Fourier-vs-others (Task 2b), and 1.0000 on Fourier-vs-memorizer separation including norm-matched Task 3b (where hard I/O discrimination AUROC on S_train is 0.5000)."
+    evidence: "code/data/h2_5_gauge_equiv_receipt.json"
+
+  - id: C10_seal1_clock_tournament
+    tier: numerical
+    statement: "In a frozen 24-trajectory mod-53 clock and absent-transition tournament (16 variable-onset runs with grok_step_50 in 400..4300 [10.75x span], 4 calibration + 12 held-out; 8 memorization-only nulls with wd in {0.00, 0.02, 0.05}, 2 calibration + 6 held-out), constant clocks (300/500/700) and post_mem_clock_plus_600 fail (Spearman rho = 0.000 / -0.184, null FPR = 1.000, J_rel in [-0.750, -0.688]). Frozen eta_spec wins cleanly (rho = +0.943 all / +0.950 held-out, 16/16 strict EW, +650 median lead, 0/8 null FPR, J_abs600 = +0.500, J_rel = +0.375 all / +0.417 held-out; all_causality_verified = true). Secondary past-only f_plaq_rolling_cliff achieves rho = +0.964 (+0.981 held-out), 12 unique steps, and 0/8 null FPR, but with contemporaneous median lead 0.0 steps (7/16 strict EW, 3/16 contemporaneous, 6/16 late)."
+    evidence: "code/data/seal1_clock_tournament_receipt.json"
+
+  - id: NC1_no_native_70b_pretraining
+    tier: not_claimed
+    statement: "We do NOT claim empirical observation of multi-trillion-token native 70B from-scratch pretraining (OP-8 R2 lineage boundary), nor do we claim canonical depth-exponent-1 CompleteP."
+    evidence: "code/data/op8_scale_transfer_receipt.json (honest_boundary_r2)"
+
+  - id: NC2_no_extrapolated_sgld_full_run
+    tier: not_claimed
+    statement: "Module C speedups (up to 973.1x run1 / 758.8x run2; min 242.0x run1 / 187.0x run2) compare timed lambda_spec passes against 300x timed single-step SGLD baselines, not executed 300-step SGLD chains on 596M models."
+    evidence: "code/data/h2_2_developmental_slt_receipt.json (runtime_telemetry)"
+
+  - id: NC3_no_general_nonlinear_completeness
+    tier: not_claimed
+    statement: "Formal completeness certifies (trace, det, frobSq) for 2x2 orthogonal similarity (Specht n=2), not the full four-channel Phi(M) on arbitrary high-dimensional deep nonlinear orbits. Coordinate-wise LayerNorm and GELU break arbitrary residual O(d) and positive MLP neuron-rescaling subgroups."
+    evidence: "code/data/h2_5_gauge_equiv_receipt.json (honest_limits)"
+
+  - id: NC4_no_causal_claim_on_topological_threshold
+    tier: not_claimed
+    statement: "We cite Yang et al. (2025, arXiv:2510.02670) as theoretical framing under its compactness hypothesis (eta > eta* permits breakdown into a quotient map rather than universally forcing mergers); we do not directly measure or estimate the Lipschitz constant K or critical learning rate eta* = 1/K inside our empirical runs."
+    evidence: "Scope discussion in paper/main.tex"
+
+  - id: NC5_seal1_timescale_and_specificity_limits
+    tier: not_claimed
+    statement: "In SEAL-1, eta_spec's partial Spearman controlling for 1/(lr*wd) is -0.021 (+0.062 held-out), showing onset timing tracks the effective weight-decay timescale across (lr, wd) regimes rather than seed-level onset jitter at fixed (lr, wd); transitioning vs. null regimes are also separable by weight_decay alone. Thus BEATS_CLOCK is established against elapsed-time constant clocks and post-memorization stopwatches, not against a hyperparameter-conditioned decay clock. Null controls expose false positives on frozen composite_2of4_causal (7/8 = 0.875), theta_deg (7/8 = 0.875), lambda_spec_oas (8/8 = 1.000, sole substantial positive partial rho = +0.471), and f_plaq (3/8 = 0.375, firing on 3/3 wd=0.05 nulls, matching weight_rms_drop)."
+    evidence: "code/data/seal1_clock_tournament_receipt.json"

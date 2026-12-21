@@ -1,0 +1,113 @@
+paper_id: "2026.0017"
+deixiv_id: "deixiv:2026.0017"
+volume: 2
+title: "Native BlockDiag4 Holonomy-Isolated Reasoning: Closing the Forward-Bridge Collateral Ripple via Radial Cosine-Key Gating and Tuple-Span WTA-MVCC Local Edits"
+receipt_file: "code/data/receipts.json"
+op2c_receipt_file: "code/data/op2c_tuple_span_mvcc_receipt.json"
+seal4_receipt_file: "code/data/seal4_composition_vs_lookup_receipt.json"
+lean_file: "lean/TupleSpanMvccProofs.lean"
+lean_toolchain: "leanprover/lean4:v4.37.1"
+lean_total_theorems: 16
+lean_custom_axioms: 0
+note: "Empirical and formal follow-up to deixiv:2026.0010 (which contains 33 Lean 4 theorems on stratified fiber bundles and block-diagonal isolation). Track OP-2C adds 16 new pure Lean 4.37.1 theorems (zero Mathlib, zero sorry, standard kernel axioms only; zero axioms on mvcc_rollback_exact) in lean/TupleSpanMvccProofs.lean."
+
+claims:
+  - id: C1
+    tier: numerical
+    statement: "Strictly disjoint 90/10 partitioning of all 19,208 valid 4-hop non-Abelian dihedral D_4 chains (order 8, 24 non-commuting pairs) produces 17,287 train chains and 1,921 eval chains with 0/512 exact sequence overlap on reason_pure, 0/512 entity overlap between grounded ID (entities 0..47) and grounded OOD (entities 48..63), and held-out template 3 across all task splits. This establishes held-out 4-hop generalization without exact train/eval sequence overlap; genuine algorithmic group composition remains an identification hypothesis (directly evaluated in C11 / Section 7 SEAL-4, where a 2-hop lookup hybrid achieves 1.000000 on sequence-disjoint Test A yet collapses on unseen subproducts in Test B1, while both Transformers fail Test B2 direct (s, g) holdout)."
+    evidence: "code/data/receipts.json [source_provenance.op2_v3.split_audit, op2b.split_sequence_overlap_audit]; verified deterministically by count_sequence_overlap == 0."
+
+  - id: C2
+    tier: numerical
+    statement: "Across all 9 hard BlockDiag4 runs in OP-2 v3 (8 layers, 13.70M-13.80M params, 0.7165% spread, BF16 RTX 4090, allow_tf32=false, 1000 steps, seeds {11, 22, 33}), cross-fiber gradient norms ||dL_R/dW_F||_F and ||dL_F/dW_R||_F are literal 0.000000; ReasonEdit -> Fact/Safety accuracy drop, max logit drift, curvature drift, and cross-edit Fact order discrepancy are literal 0.000000; intra-layer Wilson curvature isolation R/F reaches 26.0312x (bw=0%), 7.7724x (bw=25%), and 10.0975x (bw=50%) vs. 1.1238x (dense) and 3.1373x (soft mask)."
+    evidence: "code/data/receipts.json [op2_v3.arm_summaries]; canonical SHA-256 64e55e613c0a4a0b99d149e23a48e3a636a0e6ce8b1e19af5d983fd57c6393fa."
+
+  - id: C3
+    tier: numerical
+    statement: "In OP-2 v3, soft learned gates without stop-gradient (arm1_soft_mask, 25% bridge) leak ||dL_R/dW_F||_F = 0.005294 and suffer -54.95% Fact / -65.30% Safety collapse (15.028 max logit drift, 11.019 edit-order discrepancy) under reasoning edits. Dense arm0_dense leaks 0.698699 and suffers -24.28% Fact / -27.41% Safety collapse (12.763 drift, 10.209 order discrepancy)."
+    evidence: "code/data/receipts.json [op2_v3.arm_summaries.arm0_dense, op2_v3.arm_summaries.arm1_soft_mask]."
+
+  - id: C4
+    tier: numerical
+    statement: "In OP-2 v3, mean zero-shot grounded OOD accuracy scales monotonically with read-only stop-gradient bridge bandwidth: 0.102214 (bw=0%, near 1/8=0.125 chance) -> 0.262370 (bw=25%) -> 0.606771 (bw=50%, highest of all 5 arms vs. 0.459635 dense and 0.346354 soft mask). Unconstrained 30-step Fact edits propagate forward through ungated bridges, dropping pure D_4 accuracy by 0.643880 (bw=25%) and 0.584635 (bw=50%) vs. 0.000000 (bw=0%)."
+    evidence: "code/data/receipts.json [op2_v3.arm_summaries]."
+
+  - id: C5
+    tier: numerical
+    statement: "In OP-2B (6 layers, d_block=256, 10.30M-10.34M params, 0.4437% spread, FP32 MPS, allow_tf32=false, 1200 steps, seeds {11, 22, 33}), ungated control arm4_ungated_bw50 reproduces catastrophic FactEdit -> R_pure collapse (0.580729 +/- 0.405117 mean drop; 0.869141 and 0.865234 drops on grokked seeds 11 and 33; 14.800356 +/- 1.931896 active max logit drift; 2,182,360,574 max ULP diff) while keeping ReasonEdit -> Fact/Safety at exact 0 ULP."
+    evidence: "code/data/receipts.json [op2b.arm_summaries.arm4_ungated_bw50, op2b.runs]; canonical SHA-256 619e20c98fb84cad6f51bf753677e4ab75d3c5742786848e7223f746883a4c30."
+
+  - id: C6
+    tier: numerical
+    statement: "In OP-2B, arm5_token_gated_bw50 (radial cosine-key sender gate + receiver gate + soft RMS cap at 1.0) achieves 0.0000 +/- 0.0000 FactEdit -> R_pure accuracy drop across all 3 seeds, cuts active max logit drift 2,477.88x (14.800356 -> 0.005973), achieves 0 ULP active drift on seeds 22 and 33 (0.017920 / 2,405,212 ULP on seed 11 where receiver_gate_pure_max = 0.263301), and holds R_pure = 1.0000, R_grounded_OOD = 0.941406 +/- 0.027942, and mean pure-token gate = 0.000000."
+    evidence: "code/data/receipts.json [op2b.arm_summaries.arm5_token_gated_bw50, op2b.runs]."
+
+  - id: C7
+    tier: numerical
+    statement: "In OP-2B, arm6_mvcc_local_fact_edit (layer-0 single-token WTA-MVCC residual overlay with frozen base weights and runtime midpoint threshold tau = 0.5*(1 + max_non_target_cos) in [0.609162, 0.622055] against max_non_target_cos in [0.218324, 0.244110] and < 0.99 separability upper guard) achieves 0 ULP cross-fiber FactEdit -> R_pure drift (both active 0..6 and full 0..31), 0 ULP rollback, 1.0000 target edit success, 1.0000 unedited-entity retention (56 unedited entities), 1.0000 safety retention, and 0.885417 +/- 0.083007 grounded OOD multi-hop edit propagation."
+    evidence: "code/data/receipts.json [op2b.arm_summaries.arm6_mvcc_local_fact_edit, op2b.runs]."
+
+  - id: C8
+    tier: numerical
+    statement: "In OP-2C (6 layers, d_block=256, exact 10,342,912 trainable params per arm, 0.0000% spread, FP32 MPS, allow_tf32=false, 1200 standard steps + 450 span steps, seeds {11, 22, 33}, 0 overlap across all 6 splits), entity-only control arm6_entity_only_mvcc collapses same-entity sibling FACT_ATTR(E_i) from 1.0000 -> 0.09375 +/- 0.066291 (2,167,372,166 max ULP; sib_cos_max = 1.0000 +/- 0.0000). Tuple-conditioned span WTA-MVCC arm7_tuple_span_mvcc preserves sibling FACT_ATTR(E_i) at 1.0000 -> 1.0000 +/- 0.0000 with 0 ULP across all 3 seeds (sib_cos_max = 0.120843 +/- 0.013201), achieves 0 ULP disjoint same-entity (STATE, ATTR) edit commutativity (+7 mod 32 attr shift), 0 ULP on unedited FACT_STATE/FACT_ATTR (56 entities), Safety, R_pure (active & full), ReasonEdit -> Fact/Safety, and MVCC rollback, and achieves 0.859375 +/- 0.099641 grounded OOD multi-hop propagation (seeds 0.78125, 0.796875, 1.0000)."
+    evidence: "code/data/op2c_tuple_span_mvcc_receipt.json and code/data/receipts.json [op2c]; canonical SHA-256 89c36c09632195d5053a080fdeb3e75dca301876ff831d43254c774f7ace5bfb, file SHA-256 bcf5545f857435d69f38b0edb4a407dd0d87bc11a2801a104bd25aaac92b8888."
+
+  - id: C9
+    tier: numerical
+    statement: "On the OP-2C multi-token overlapping span collision suite (16 two- and three-token spans, editing FACT_STATE only on Alpha-North and Alpha-Mid-North), arm6_entity_only_mvcc collapses on target (0.510417 +/- 0.029463), target sibling FACT_ATTR (0.0000 / 2,160,562,201 ULP), shared prefix (0.840278 / 2,160,017,355 ULP), shared suffix (0.534722 / 2,161,016,904 ULP), order swap (0.458333 / 2,155,360,518 ULP), and non-colliding spans (0.869792 / 2,152,527,664 ULP). arm7_tuple_span_mvcc achieves 1.0000 +/- 0.0000 and 0 ULP across every non-target category (plus 1.0000 target, 0 ULP Safety, R_pure active/full, and rollback), with max_non_target_cos = 0.619268 +/- 0.006481 and midpoint tau = 0.809634 +/- 0.00324 (< 0.99 guard)."
+    evidence: "code/data/op2c_tuple_span_mvcc_receipt.json [arm_summaries.*.multitoken_span, runs.*.multitoken_span_audit]."
+
+  - id: C10
+    tier: formal
+    statement: "lean/TupleSpanMvccProofs.lean proves 16 theorems in pure Lean 4.37.1 (-DwarningAsError=true, zero Mathlib, zero sorry, standard kernel axioms only; zero axioms on mvcc_rollback_exact) covering Hadamard inner-product orthogonality under disjoint-support or constant-energy encodings, order-sensitive direct-sum span pooling (swap/prefix/suffix separation), midpoint threshold strict margin, exact zero-drift WTA-MVCC gating and sibling/non-target isolation, snapshot rollback, and disjoint-key edit commutativity."
+    evidence: "lean/TupleSpanMvccProofs.lean (SHA-256 c0322955a284209addd5f47e04f0f57a10d37de78f4fff9a10c0292389356c37)."
+
+  - id: C11
+    tier: numerical
+    statement: "SEAL-4 (code/data/seal4_composition_vs_lookup_receipt.json, schema seal4_composition_vs_lookup_reassoc_v2, canonical SHA-256 0ee6f7a9aa3cc96dabac2f6a6e04edc37223cc0a6b9f5c9c1ad243e835482e06, file SHA-256 a2bd9da427f15b2196c36ddbadd0d0fb9bfe6606e74e51f6357ef48648f8424e, verify_twice_status=passed, deterministic CPU FP32, 4 layers, 800 steps, batch 128, lr 1e-3, seeds {11,22,33}) tests Falsifier #7 directly. The explicit 2-hop lookup hybrid (lookup_2hop_rival, 2,816 params) scores 1.000000 +/- 0.000000 on sequence-disjoint Test A (and 1.000000 on length-4 Test C1 and Test C2), confirming that exact 4-hop sequence disjointness alone does not exclude it. On subproduct-disjoint Test B1 (12 held adjacent op pairs, train pool 7,481), lookup_2hop_rival collapses to 0.094401 +/- 0.032539 (unseen_12_or_34) and 0.129557 +/- 0.009744 (unseen_both_12_34) with exact 0.0 drift on held pair_table rows (while scoring 1.000000 on unseen_only_23 because it never queries (g2, g3)), whereas blockdiag4_hard_bw50 (465,408 total / 239,936 active params) holds 0.886719 +/- 0.030425 (unseen_12_or_34) and 0.767578 +/- 0.078141 (unseen_both_12_34), and dense_transformer (457,248 total / 453,216 active params; 1.7846% nominal spread) reaches 1.000000 across all B1 strata. On prefix-disjoint Test C2 causal rank-7 s_2 swaps (raw self-patch drift 0.0), grokked blockdiag4_hard_bw50 seeds 11 and 22 (layer 1) reach 1.000000 counterfactual accuracy (1.000000 sham retained) versus 0.003711 and 0.001172 norm-matched random orthogonal controls (20 draws; 0.000000 unscaled; seed 33 pre-grokking at Test A 0.117188, layer 0 cand CF 0.144531). However, on Test B2 direct (s, g) holdout (12/12 held mappings derivable via training 2-hop products), blockdiag4_hard_bw50 drops to 0.171224 +/- 0.043915 and dense_transformer drops to 0.050130 +/- 0.012791 (below 1/8 chance), and dense_transformer seed 33 achieves Test A 1.000000 yet only 0.144531 rank-7 causal swap accuracy (0.210938 full-vector at layer 0); therefore transformer_mechanism_status is UNIDENTIFIED_BY_ACCURACY_TESTS_ALONE."
+    evidence: "code/data/seal4_composition_vs_lookup_receipt.json [descriptive_summary, model_summaries, runs, split_audits]."
+
+  - id: N1
+    tier: not_claimed
+    statement: "arm5_token_gated_bw50 does not learn sender gating purely unsupervised from downstream reasoning loss: it uses detached auxiliary token-level key supervision (0.50 * loss_key on FACT and SAFETY batches with h_f.detach(), zero gradient into Block_F, and zero supervision on REASON_PURE or REASON_GROUNDED). Inference uses continuous hidden states without reading input_ids."
+    evidence: "gb_op2b_gated_bridge_followup/src/gated_blockdiag4.py and run_op2b.py; code/data/receipts.json [pass2_disclosed_boundaries]."
+
+  - id: N2
+    tier: not_claimed
+    statement: "arm5_token_gated_bw50 does not protect causally invisible right-padding positions 7..31 (which drift 14.304667 to 15.305312 under FactEdit) and does not stop within-fiber collateral damage from unconstrained 30-step Fact edits (0.075521 unedited-entity retention, 0.0000 safety retention, seed-variable edit convergence 0.265625 / 0.875000 / 1.000000)."
+    evidence: "code/data/receipts.json [op2b.runs (arm5_token_gated_bw50), pass2_disclosed_boundaries]."
+
+  - id: N3
+    tier: not_claimed
+    statement: "arm6_mvcc_local_fact_edit does not guarantee tuple-level or relation-selective locality on edited entities: because layer-0 WTA-MVCC keys on the single entity token without conditioning on the relation token, editing FACT_STATE(E_i) on the 8 edited entities perturbs sibling FACT_ATTR(E_i) on those same 8 entities (OP-2B disclosure: 1.0000 -> 0.0000; OP-2C control: 1.0000 -> 0.09375 +/- 0.066291 with 2,167,372,166 max ULP, where seeds 22 and 33 retain 1/8 argmax by coincidence). OP-2C arm7_tuple_span_mvcc closes this failure mode under explicit structural delimiters."
+    evidence: "code/data/receipts.json [pass2_disclosed_boundaries, op2c.arm_summaries.arm6_entity_only_mvcc]."
+
+  - id: N4
+    tier: not_claimed
+    statement: "arm4_ungated_bw50 and arm6_mvcc_local_fact_edit (and arm6 vs. arm7 in OP-2C) share identical pre-training code yet differ pre-edit (OP-2B arm4 seed 22 R_pure = 0.126953 vs. arm6 1.000000; OP-2C arm7 seed 22 R_pure = 0.947266, RG_OOD = 0.882812, propagation = 0.859375 +/- 0.099641 vs. arm6 0.989583 +/- 0.014731) due to MPS backward floating-point nondeterminism. verify_twice_identical=true certifies deterministic eval-only replay on sealed checkpoints, not bit-exact MPS training replay."
+    evidence: "code/data/receipts.json [op2b.runs, op2c.runs, pass2_disclosed_boundaries, op2c_disclosed_boundaries]."
+
+  - id: N5
+    tier: not_claimed
+    statement: "Experiments test 10.30M-13.80M parameter transformers on a synthetic discrete D_4 group-composition and entity-lookup benchmark (vocab=256, seq_len=32). Frontier-scale natural-language generalization, learned span extraction, and open-ended safety alignment remain unmeasured."
+    evidence: "Experimental configuration in all three sealed receipts."
+
+  - id: N6
+    tier: not_claimed
+    statement: "OP-2C arm7_tuple_span_mvcc relies on explicit structural span delimiters (TOK_SPAN_START / TOK_SPAN_END in the span benchmark, fixed position 4 in the standard OP-2B sequence format) and a fixed relation slot (rel_pos = 1). Unsegmented open-vocabulary text requires a learned span and relation boundary extractor."
+    evidence: "code/data/receipts.json [op2c_disclosed_boundaries]."
+
+  - id: N7
+    tier: not_claimed
+    statement: "OP-2C midpoint threshold tau = 0.5 * (1 + max_non_target_cos) is calibrated over the known entity x relation candidate pool plus runtime Safety and R_pure keys; unseen near-duplicate spans or paraphrases outside that pool could trigger above tau (on 3-token spans sharing 2 of 3 tokens, max_non_target_cos already reaches 0.619268, yielding tau = 0.809634)."
+    evidence: "code/data/receipts.json [op2c_disclosed_boundaries, op2c.arm_summaries.arm7_tuple_span_mvcc.multitoken_span]."
+
+  - id: N8
+    tier: not_claimed
+    statement: "OP-2C Experiment C independent AdamW cross-fiber edit-order comparisons show small nonzero diffs (5e-6 to 6e-6; 19,968 to 156,480 ULP across both arm6 and arm7) and are not claimed as 0 ULP. Likewise, Lean 4.37.1 proofs formalize exact integer inner products (constant-energy or disjoint-support relation encodings and direct-sum pooling) rather than IEEE-754 floating-point cosine norms under learned non-orthogonal embeddings."
+    evidence: "code/data/op2c_tuple_span_mvcc_receipt.json [runs.*.surgical_edits.cross_fiber_edit_commutativity]; lean/TupleSpanMvccProofs.lean."
+
+  - id: N9
+    tier: not_claimed
+    statement: "SEAL-4 (C11) proves exact 4-hop sequence disjointness alone does NOT exclude a 2-hop lookup hybrid (lookup_2hop_rival hits 1.000000 on Test A, C1, and C2). Neither Transformer exhibits abstract (flip, rot) generator composition under the 800-step budget (Test B2 direct_sg unseen: 0.171224 blockdiag4_hard_bw50, 0.050130 dense_transformer; transformer_mechanism_status=UNIDENTIFIED_BY_ACCURACY_TESTS_ALONE). Disclosed SEAL-4 boundaries: single fixed split/holdout seed; Split A covers 2401/2401 4-op strings; 1625/1625 collapsed 3-hop eval prefixes appear in training (not length-OOD); 221/256 Test C2 hybrid counterfactual chains appear in Split A training (in-distribution interchange intervention); active reason-loss param counts differ (239,936 vs 453,216); verify_twice checks bit-level raw FP32 eval logit replay on sealed weights."
+    evidence: "code/data/seal4_composition_vs_lookup_receipt.json [descriptive_summary.disclosed_boundaries, split_audits]."

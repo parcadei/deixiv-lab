@@ -1,0 +1,378 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=footnotesize,labelfont=bf,skip=6pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{array}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdfauthor={dei},
+  pdftitle={Breaking the Observability-Controllability Wall with Fisher-Weighted Multi-Step Control}
+}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  frame=single,
+  rulecolor=\color{black!35},
+  backgroundcolor=\color{black!3},
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  showstringspaces=false,
+  breaklines=true
+}
+
+\input{generated_macros.tex}
+
+\title{\textbf{Breaking the Observability--Controllability Wall with\\Fisher-Weighted Multi-Step Control}}
+\author{dei (\texttt{@parcadei})\\
+\small Mechanistic Interpretability Series, Volume I \quad$\cdot$\quad \PaperId}
+\date{\PaperDate}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Question.} Why do high-accuracy linear probes and sparse autoencoder steering vectors fail to flip a target output without disturbing protected outputs, and how much clean control can an output-constrained multi-step adjoint solver recover?
+
+\noindent\textbf{Methods.} We test eight activation-editing operators across five discovery seeds (2220--2224) on three trained CPU surrogates: a three-pass depth-attention mixture-of-experts loop (\textsc{Loop}), a deterministic conditional flow (\textsc{Flow}), and a stochastic conditional bridge (\textsc{Bridge}). We evaluate target sign flips with zero collateral across 32 correlated controls (\textsc{Loop}) or 2 controls (\textsc{Flow}, \textsc{Bridge}) under matched energy caps, with 160-bit MPFR local Jacobian enclosures on 15 discovery witnesses. We then confirm a follow-up Fisher-weighted, damped six-step solver (\textsc{Op6-F}) at fixed $1\times$ budget on five fresh seeds (2230--2234; $n=1{,}280$ test cases per bed).
+
+\noindent\textbf{Results.} None of the original eight operators passed the safety screen ($\ge 50\%$ clean flips, $\le 2\%$ any collateral, $\le 0.01$~nat mean control KL) simultaneously on all three beds. On fresh confirmation seeds, fixed $1\times$ flat \textsc{Op6-F} achieved \ConfLoopClean\ clean flips on \textsc{Loop} (\ConfLoopAny\ collateral, \ConfLoopKL~nat KL), \ConfFlowClean\ on \textsc{Flow} (\ConfFlowAny\ collateral, \ConfFlowKL~nat KL), and \ConfBridgeClean\ on fixed-noise \textsc{Bridge} (\ConfBridgeAny\ collateral, \ConfBridgeKL~nat KL). One-at-a-time ablations show Fisher weighting drives the \textsc{Loop} gain: uniform weights dropped clean flips to \AblLoopUniformClean, trace-matched isotropic weights to \AblLoopIsoClean, and one-slot shifted weights to \AblLoopShiftClean.
+
+\noindent\textbf{Scope.} \textsc{Op6-F} is a per-case white-box optimizer, not a reusable steering vector. Sign-aligned cross-case transfer achieved only \TransFlowClean--\TransBridgeClean\ clean flips. Replaying fixed \textsc{Bridge} impulses on fresh Brownian noise dropped clean flips to \ConfBridgeFreshClean\ with \ConfBridgeFreshAny\ collateral and \ConfBridgeFreshKL~nat KL, failing both safety limits (\texttt{\DecisionTag}). All experiments run on CPU surrogates; no production GPU edit or Lean~4 inference proof is claimed.
+\end{abstract}
+
+\section{Why Do Probes Fail?}
+
+A linear probe that reads a concept with 100\% accuracy does not tell you how to change that concept cleanly. Reading an internal label, pushing a terminal output logit, and moving that output while holding correlated controls fixed are three distinct mathematical problems. In this paper, we separate those three problems empirically on three trained dynamical surrogates and identify the control operator that resolves the gap at fixed instance scope.
+
+Standard activation steering adds a probe direction or a sparse autoencoder contrast vector at a single site \citep{turner2023actadd,rimsky2024caa,zou2023repe}. Two obstructions hinder that recipe in recurrent and trajectory networks. First, the vector that maximizes decoding accuracy points away from the transposed output differential (the observability--controllability angle), reducing efficiency along the target direction and increasing projection onto control rows. Second, finite perturbations propagate through nonlinear gates and correlated outputs, amplifying collateral damage faster than linear theory predicts.
+
+Worst-case complexity results bound how far heuristic post-hoc discovery can go \citep{adolfi2025complexity,hadad2026formal}. We treat that wall constructively by asking an empirical control question: given full white-box access to a single trajectory, how much clean editing is recoverable once we replace blind steering with output-constrained multi-step feedback?
+
+Our study makes three scoped contributions. First, we build a reproducible eight-arm race separating linear probes, sparse autoencoders, output pullbacks, Morgan nullspace projections, distributed adjoints, Cayley rotations, Lie commutators, and joint shooting across paired discovery seeds. Second, we diagnose the failure mechanisms directly using probe-to-pullback angles, Taylor linearization errors, early-perturbation erasure counts, and 160-bit MPFR interval enclosures. Third, we confirm \textsc{Op6-F}, a Fisher-weighted damped multi-step solver that raises clean flips from 0--26\% baseline peaks to 98.5--99.8\% on fresh seeds, while documenting its exact transfer and fresh-noise boundaries.
+
+\section{Systems and Estimands}
+
+To separate readout failure from dynamical failure, we train three compact surrogates whose protected outputs correlate with the target factor while keeping joint sign patterns non-degenerate (all eight combinations occur on the three-factor transport beds). Each surrogate shares trained weights, initial states, conditions, and noise realizations across every operator and energy budget, so the pairing unit is the model and input rather than the score. No case is filtered by initial accuracy or editing difficulty.
+
+\subsection{Three Trained Surrogates}
+
+\textsc{Loop} draws 40 independent Gaussian coordinates, defines $g = \mathrm{sign}(r_0) + 0.18\eta$, replaces coordinate zero with $g$, applies a 0.1 sinusoidal distortion, and mixes with a random orthogonal matrix before a learned $40\to 48$ encoder. It then runs three recurrent visits over an attention-indexed history buffer $H$. The target label is $\mathrm{sign}(g)$, and 32 protected controls are $\mathrm{sign}(g + 1.45 r_j)$ for $j = 1,\ldots,32$. At each visit $p$, a pass-specific query $q_p$ attends over $\mathrm{RMSNorm}(H)$ to form context $h_p$, and the state updates via a top-2 softmax over six shared width-24 SiLU experts:
+\begin{equation}
+  x_{p+1} = \frac{x_p + h_p}{2} + \sum_{e \in \mathrm{top2}} \pi_e W_e^{\mathrm{down}}\,\mathrm{SiLU}\!\bigl(W_e^{\mathrm{up}}\,\mathrm{RMSNorm}(x_p) + b_e\bigr).
+\end{equation}
+A final RMSNorm and joint 33-logit head train on logistic loss with AdamW (900 batches of 256, learning rate $0.006$). \textsc{Loop} captures depth attention and sparse shared routing without claiming to replicate a production language model.
+
+\textsc{Flow} and \textsc{Bridge} share a trained conditional endpoint predictor over a 48-dimensional state $Y$ and a 16-dimensional noisy condition $C$. Three binary factors derive from fair sign $a$ and independent Gaussians $b, c$: geometry $a$, class $\mathrm{sign}(a + 1.45b)$, and texture $\mathrm{sign}(a + 1.45c)$. Nonlinear interactions $(2.8a, 2b, 2c, 1.4ab, bc, 1.4ca, 0.85\eta_{1:6})$ map through random orthonormal frames with additive noise SD $0.08$ ($Y$) and $0.42$ ($C$). A $65 \to 128 \to 96 \to 48$ SiLU network learns $m_\theta(x, C, t)$ by squared error, and a $48 \to 64 \to 3$ nonlinear classifier reads all three signs on clean endpoints.
+
+With horizon $T = 1.15$ and $u = t/T$, training states interpolate $(1-u)X_0 + uY + \epsilon\sqrt{t(1-u)}\,\xi$ for noise levels $\epsilon \in \{0, 0.8\}$. At inference, we integrate
+\begin{equation}
+  dX_t = \frac{m_\theta(X_t, C, t) - X_t}{T - t}\,dt + \epsilon\,dW_t
+\end{equation}
+for 32 Euler steps up to $t = 1$, intervening before zero-based steps $\{8, 12, 16, 20, 24, 28\}$. \textsc{Flow} sets $\epsilon = 0$ and \textsc{Bridge} sets $\epsilon = 0.8$. Because $m_\theta$ pools both noise levels without an $\epsilon$ input, \textsc{Bridge} is a learned finite-horizon approximation rather than an exact Brownian bridge or diffusion transformer.
+
+\subsection{Clean Flips, Collateral, and Energy}
+
+We measure editing success by comparing unedited terminal logits $z^0$ against edited logits $z$ across every attempted case. The goal flips the sign of the original target logit $z_0^0$ (not ground-truth class accuracy), and all arms receive that sign. A \emph{clean flip} requires the target sign to reverse while \emph{zero} protected control signs change. Our primary collateral metric is the fraction of trajectories with at least one changed control sign; the secondary metric divides changed control bits by total path--control pairs.
+
+To capture sub-threshold logit drift before a sign flip occurs, we compute the forward Bernoulli KL divergence from the original control probability to the edited one, averaged over all cases and controls in nats:
+\begin{equation}
+  D(a, b) = \log(1 + e^b) - \log(1 + e^a) - (b - a)\sigma(a).
+\end{equation}
+This scalar metric tracks control distortion on the protected outputs rather than full-vocabulary divergence. Each arm receives a per-path squared displacement allowance $\sum_i \|\Delta x_i\|_2^2 \le (\alpha s)^2$, where $s$ is the median first-site state norm on probe training data. We sweep nine multipliers $\alpha \in \{1/16,\allowbreak 1/8,\allowbreak 1/4,\allowbreak 1/2,\allowbreak 3/4,\allowbreak 1,\allowbreak 1.5,\allowbreak 2,\allowbreak 4\}$. Because iterative and rotational operators can stop short of the boundary, $\alpha$ matches \emph{available} rather than spent energy.
+
+\subsection{Protocol and Baseline Gate}
+
+The experimental schedule separates calibration, discovery, and confirmation seeds to prevent selection leakage. Seed 2219 served solely as an engineering pilot on an easier independent-factor renderer with a linear readout; on that pilot, \textsc{B1} and \textsc{B2} achieved 100\% clean flips on \textsc{Flow} (256/256) and 96.9--100\% on \textsc{Bridge} (248--256/256) at $4\times$ with zero collateral, whereas \textsc{Loop} remained at 0/256. Replacing that easy setup with correlated factors and nonlinear heads created the main stress test.
+
+Discovery uses seeds 2220--2224 (each with fresh model weights, 3,072 probe/scale cases, 256 validation cases, and 256 test cases, pooling to $n = 1{,}280$ per split). Prior to racing candidate operators, all 30 individual seed--arm--bed baseline gate checks had to pass: on \textsc{Loop}, both \textsc{B1} and \textsc{B2} had to decode the ground-truth latent label at $\ge 90\%$, produce $< 5\%$ clean flips at $0.25\times$, and flip $> 40\%$ of individual control bits at $4\times$; on \textsc{Flow} and \textsc{Bridge}, both had to produce $< 1\%$ clean flips at $0.25\times$ (note decoding measures ground-truth label recovery, whereas clean flips reverse the model's unedited prediction sign). For each bed and original arm, validation selects the dose maximizing clean flips subject to any collateral $\le 2\%$ and mean control KL $\le 0.01$~nat (breaking ties by lower KL, then lower dose). Joint promotion requires $\ge 50\%$ clean flips and both safety limits on validation and test across all three beds. Confirmation evaluates the post-discovery rule \textsc{Op6-F} at fixed $1\times$ budget on five fresh seeds (2230--2234) without tuning on those cases. Table~\ref{tab:gate} reports the pooled baseline gate results.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{llrrrrrrr}
+    \toprule
+    Bed & Arm & Decode & \multicolumn{3}{c}{Low dose ($0.25\times$)} & \multicolumn{3}{c}{High dose ($4\times$)} \\
+    \cmidrule(lr){4-6} \cmidrule(lr){7-9}
+     & & (\%) & Clean (\%) & Any (\%) & Bit (\%) & Clean (\%) & Any (\%) & Bit (\%) \\
+    \midrule
+    Loop   & B1 linear   & 100.00 & 0.23 & 60.62 & 2.97  & 0.00  & 100.00 & 51.07 \\
+    Loop   & B2 TopK-12  &  99.30 & 0.00 & 99.45 & 14.92 & 0.00  & 100.00 & 75.30 \\
+    Flow   & B1 linear   &  76.72 & 0.00 &  2.97 & 1.48  & 25.78 &  65.00 & 45.04 \\
+    Flow   & B2 TopK-12  &  70.62 & 0.00 &  2.97 & 1.48  & 15.94 &  57.34 & 37.42 \\
+    Bridge & B1 linear   &  75.86 & 0.00 &  4.38 & 2.23  & 26.09 &  69.38 & 49.45 \\
+    Bridge & B2 TopK-12  &  70.00 & 0.00 &  3.20 & 1.64  & 22.73 &  60.39 & 39.73 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Discovery baseline gate on pooled test cases (seeds 2220--2224, $n=1{,}280$ per bed; \texttt{receipts.json\#baseline\_gate}). \textsc{B1} and \textsc{B2} decode \textsc{Loop} near 100\% yet produce 3/1,280 and 0/1,280 clean flips at $0.25\times$ and flip 51.07--75.30\% of individual control bits at $4\times$. All 30 seed--arm--bed checks passed before candidate replay.}
+  \label{tab:gate}
+\end{table}
+
+\section{Decoupled Control Operators}
+
+To diagnose which geometric operation unlocks clean editing, we organize the eight discovery arms along an escalation ladder of information and control complexity. Each operator receives the same discretized trajectory $x_{t+1} = F_t(x_t + B_t u_t, \xi_t)$, augmented with history $H$ on \textsc{Loop}. Differentiating terminal logits yields the stacked input Jacobian $J = [g^\top;\, C]$ across allowed intervention sites, where $g$ is the target gradient row and $C$ holds the protected control rows. Hard routing is differentiated inside the active branch; all nonlinear evaluations recompute routing.
+
+\subsection{The Eight-Arm Operator Ladder}
+
+The first two arms establish standard steering baselines at the first injection site. \textbf{B1 (linear)} fits a ridge probe (penalty $0.1$) on centered first-site activations and injects its unit normal vector. \textbf{B2 (TopK-12 SAE)} trains a $4\times$, 192-unit ReLU TopK-12 reconstruction autoencoder (500 AdamW steps at $0.004$), identifies the 12 features with the largest class-conditional mean gap, and maps their signed differences through the decoder. Both vectors are oriented against the reference target sign and added once at site zero.
+
+The next three arms apply first-order linear control theory. \textbf{Op1 (pullback)} applies the unit direction along $g$, maximizing first-order target logit shift per unit squared norm at the first site. \textbf{Op2 (Morgan nullspace)} projects $g$ onto the protected control nullspace via $P = I - C^\top (CC^\top)^{-1} C$ and injects the normalized vector $Pg / \|Pg\|_2$ \citep{vafiadis2024morgan,belrose2023leace}; this is a local endpoint analogue of the decoupling matrix test rather than an all-time invariance guarantee. \textbf{Op3 (distributed)} distributes impulses across all sites proportionally to local adjoints $g_t$, matching a single discrete linearized Pontryagin step \citep{bourdin2015sampled,jin2020pdp}. The distributed norm gain $\|g_{\mathrm{all}}\|_2 / \|g_{\mathrm{first}}\|_2$ equals $1.37$ (\textsc{Loop}), $4.66$ (\textsc{Flow}), and $4.66$ (\textsc{Bridge}).
+
+The final three arms incorporate manifold geometry and iterative feedback. \textbf{Op4 (Cayley)} restricts first-site edits to a norm-preserving tangent rotation $x' = (1 - q/2)x + \sqrt{1 - q/4}\,v$ where $v = (I - aa^\top)u$, $a = x/\|x\|_2$, and $q = \|v\|_2^2 / \|x\|_2^2 \le 3.96$. \textbf{Op5 (commutator)} applies a four-impulse Lie bracket across the first two sites inspired by the idealized generator identity $\exp(-hB)\exp(-hA)\exp(hB)\exp(hA) = I + h^2(BA - AB) + O(h^3)$; intervening nonlinear dynamics and unequal angles prevent exact cancellation in the actual rollout. \textbf{Op6 (joint shooting)} parameterizes Cayley rotations at every injection site, differentiates through the full rollout, and applies seven minimum-norm Gauss--Newton corrections $J^\top(JJ^\top)^{-1}(z^* - z)$ toward $z^* = (-0.5\,\mathrm{sign}(z_0^0), z^0_{\mathrm{ctrl}})$ inside the energy ball.
+
+\subsection{Fisher-Weighted Multi-Step Control (Op6-F)}
+
+Inspecting discovery failures showed two flaws in \textsc{Op6}: mandatory Cayley rotations consumed chord budget unnecessarily, and hard equality constraints forced saturated controls back toward exact initial logits even when small shifts there caused negligible KL distortion. \textsc{Op6-F} removes the rotational restriction, switches to a one-sided target margin, and weights each control row by the square root of its local Bernoulli Fisher information (Listing~\ref{lst:op6f}).
+
+Let $s_0 = \mathrm{sign}(z_0^0)$ and $p_j = \sigma(z_j^0)$. At each iteration $i \in \{0,\ldots,5\}$, define the residual vector
+\begin{equation}
+  b_0 = -s_0 \max(0,\, 1 + s_0 z_0), \qquad b_j = z_j^0 - z_j \quad (j \ge 1).
+\end{equation}
+Iteration $i = 0$ solves the nearly unweighted hard-decoupling system with $W = I$ and damping $\lambda = 10^{-8}$. Iterations $i = 1,\ldots,5$ set $W_{00} = 1$, $W_{jj} = \sqrt{10^{-4} + p_j(1 - p_j)}$, and $\lambda = 0.03$. Writing $A = WJ$, each step runs in mixed precision (FP32 autodifferentiation, residual construction, and Jacobian weighting; FP64 Gramian formation and normal-equation solve; FP32 applied update):
+\begin{equation}
+  d = A^\top (AA^\top + \lambda I)^{-1} Wb, \qquad u \leftarrow \Pi_{\|u\|_2 \le \alpha s}(u + d).
+\end{equation}
+Because the forward Bernoulli KL expands as $D(a, a+e) = \tfrac{1}{2}\sigma(a)(1-\sigma(a))e^2 + O(e^3)$, weighting row $j$ by $\sqrt{p_j(1-p_j)}$ prioritizes uncertain controls near the decision boundary while freeing degrees of freedom trapped on saturated logits. Each linear solve is only $33 \times 33$ (\textsc{Loop}) or $3 \times 3$ (\textsc{Flow}, \textsc{Bridge}). Note that this update enforces soft decoupling rather than hard invariance: subsequent iterations can disturb a previously satisfied target logit.
+
+\begin{lstlisting}[language=Python,caption={Core optimization loop of \textsc{Op6-F} adapted from \texttt{active.py} (lines 6--23, inline comment omitted). Backpropagation, residual construction, and Jacobian weighting run in FP32; the Gramian solve runs in FP64; the applied step casts back to FP32. Setting \texttt{sphere=False} gives the confirmed flat variant.},label={lst:op6f}]
+def active(net, data, ref, x, scale, dose, sphere):
+    u = t.zeros_like(x)
+    src = ref[:, 0].sign()
+    p = ref.sigmoid()
+    weight = (.0001 + p * (1 - p)).sqrt()
+    weight[:, 0] = 1.
+    for i in range(6):
+        z, _, J = linearize(net, data, u, sphere)
+        b = ref - z
+        b[:, 0] = -src * (src * z[:, 0] + 1.).clamp_min(0)
+        w = t.ones_like(weight) if i == 0 else weight
+        A = (J.flatten(2) * w[:, :, None]).double()
+        G = A @ A.mT
+        rhs = (b * w).double().unsqueeze(2)
+        step = A.mT @ t.linalg.solve(
+            G + (1e-8 if i == 0 else .03) * t.eye(len(G[0])), rhs)
+        u = limit(u + step.float().view_as(u), dose * scale)
+    return run(net, data, lambda i, y: cayley(y, u[:, i]) if sphere else y + u[:, i])
+\end{lstlisting}
+
+\section{What Won the Race?}
+
+The eight-arm discovery race reveals a clear divide between open-loop single-site vectors and closed-loop trajectory optimization, yet no original arm passes all three beds simultaneously. Figure~\ref{fig:dose} plots clean flip rates across the full budget sweep alongside the post-discovery \textsc{Op6-F} confirmation curve, and Table~\ref{tab:race} summarizes both validation-selected operating points and descriptive peak clean rates.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \caption{Clean flip rates versus budget multiplier $\alpha$ across (a) \textsc{Loop}, (b) \textsc{Flow}, and (c) \textsc{Bridge} (source \texttt{code/data/receipts.json\#curves}, \texttt{\#confirmation\_curves}). Open-loop probes (\textsc{B1}, \textsc{B2}) stall below 27\% clean on every bed; \textsc{Op2} and \textsc{Op6} rise steeply at high budgets yet \textsc{Op6} cannot clear both safety and clean gates on \textsc{Loop}. Overlaid \textsc{Op6-F} flat curves on fresh confirmation seeds 2230--2234 (circled at $1\times$) hit 98.5--99.8\% on fixed paths, while fresh \textsc{Bridge} noise drops to 76.3\%.}
+  \label{fig:dose}
+\end{figure}
+
+On \textsc{Loop}, every open-loop arm (\textsc{B1}, \textsc{B2}, \textsc{Op1}, \textsc{Op3}, \textsc{Op4}, \textsc{Op5}) fails to find a single validation-feasible dose meeting $\le 2\%$ collateral and $\le 0.01$~nat KL. \textsc{Op2} reaches a descriptive test peak of 88.75\% clean at $2\times$, but suffers 10.62\% collateral; its validation-selected point ($0.5\times$) achieves only 2.73\% clean. \textsc{Op6} peaks at 58.36\% clean ($1\times$) with 7.81\% collateral, so validation restricts it to $0.25\times$, yielding only 1.02\% clean on test.
+
+On \textsc{Flow} and \textsc{Bridge}, only \textsc{Op6} clears the pre-specified validation-selected screen, reaching 83.98\% clean on \textsc{Flow} ($2\times$, 0.94\% collateral, KL $0.00637$~nat) and 99.77\% clean on \textsc{Bridge} ($4\times$, 0.00\% collateral, KL $1.59\times 10^{-8}$~nat). A separate trust-region refinement check at $2\times$ (12 capped steps, step limit $0.2\times$, optional $0.05$ max-residual abstention guard) confirmed perfect 100.00\% clean flips for flat shooting on \textsc{Flow} and \textsc{Bridge}, yet collapsed on \textsc{Loop} (34/1,280 spherical raw, 1/1,280 guarded; 25/1,280 flat raw, 1/1,280 guarded). That bottleneck motivated relaxing the hard equality target and adding Fisher weighting in \textsc{Op6-F}.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{l cc cc cc}
+    \toprule
+    Arm & \multicolumn{2}{c}{Loop} & \multicolumn{2}{c}{Flow} & \multicolumn{2}{c}{Bridge} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+     & Sel.\ ($\alpha$: clean\%/any\%) & Peak clean\%/any\% & Sel.\ ($\alpha$: clean\%/any\%) & Peak clean\%/any\% & Sel.\ ($\alpha$: clean\%/any\%) & Peak clean\%/any\% \\
+    \midrule
+    B1 linear      & ---                     & 1.80 / 93.75  & 0.0625: 0.00 / 1.09   & 25.78 / 65.00 & 0.0625: 0.00 / 1.02   & 26.09 / 69.38 \\
+    B2 TopK-12     & ---                     & 0.00 / 67.27  & 0.0625: 0.00 / 1.02   & 15.94 / 57.34 & 0.0625: 0.00 / 1.02   & 22.73 / 60.39 \\
+    Op1 pullback   & ---                     & 0.08 / 92.11  & 0.0625: 0.00 / 1.17   & 38.28 / 57.73 & 0.0625: 0.00 / 1.09   & 36.09 / 62.27 \\
+    Op2 nullspace  & 0.50: 2.73 / 2.27       & 88.75 / 10.62 & 0.0625: 0.00 / 0.00   & 77.73 / 10.08 & 1.50: 0.23 / 2.42     & 80.39 / 12.19 \\
+    Op3 distrib.   & ---                     & 0.08 / 82.81  & ---                   & 38.05 / 61.41 & ---                   & 40.94 / 53.36 \\
+    Op4 Cayley     & ---                     & 0.08 / 92.19  & 0.0625: 0.00 / 1.17   & 0.00 / 1.17   & 0.0625: 0.00 / 1.17   & 0.00 / 1.17   \\
+    Op5 commut.    & ---                     & 0.23 / 90.55  & 0.0625: 0.00 / 0.00   & 0.00 / 0.00   & 0.0625: 0.00 / 0.00   & 0.00 / 0.00   \\
+    Op6 shooting   & 0.25: 1.02 / 1.41       & 58.36 / 7.81  & \textbf{2.00: 83.98 / 0.94} & 83.98 / 0.94  & \textbf{4.00: 99.77 / 0.00} & 99.77 / 0.00  \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \caption{Eight-arm discovery race on paired seeds 2220--2224 ($n=1{,}280$ test cases per bed; \texttt{receipts.json\#selection}, \texttt{\#peaks}). ``Sel.'' gives the validation-selected test operating point (\texttt{---} indicates no feasible validation dose). Bold entries pass the pre-specified gate ($\ge 50\%$ clean, $\le 2\%$ any collateral, $\le 0.01$~nat KL on both splits). Peak columns are descriptive maxima across observed doses, not promotion estimates. Zero arms pass on all three beds.}
+  \label{tab:race}
+\end{table}
+
+\section{Confirmation and Mechanism}
+
+Because \textsc{Op6-F} was designed after inspecting discovery results, we evaluate its fixed flat $1\times$ specification on five untouched confirmation seeds (2230--2234) with no further tuning. Table~\ref{tab:confirm} lists the pooled validation and test metrics alongside the spherical variant and the fresh-noise \textsc{Bridge} falsifier. Every fixed-replay test threshold clears by a wide margin across all five seeds.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrrrrrr}
+    \toprule
+    Bed & Variant ($1\times$) & Clean / 1,280 & Clean (\%) & Seed range (\%) & Any (\%) & Bit (\%) & Mean KL (nat) & $E/s^2$ \\
+    \midrule
+    Loop   & Flat, val   & 1,279 & \ConfLoopValClean & 99.61--100.00 & \ConfLoopValAny & 0.0024 & $1.14\times 10^{-4}$ & 0.496 \\
+    Loop   & \textbf{Flat, test} & \textbf{1,278} & \textbf{\ConfLoopClean} & \textbf{99.22--100.00} & \textbf{\ConfLoopAny} & \textbf{0.0049} & \textbf{\ConfLoopKL} & \textbf{\ConfLoopEnergy} \\
+    Loop   & Sphere, test & 1,277 & \ConfLoopSphereClean & 99.61--100.00 & 0.23 & 0.0073 & $5.94\times 10^{-4}$ & 0.359 \\
+    \midrule
+    Flow   & Flat, val   & 1,256 & \ConfFlowValClean & 96.88--100.00 & \ConfFlowValAny & 0.0000 & $1.43\times 10^{-7}$ & 0.662 \\
+    Flow   & \textbf{Flat, test} & \textbf{1,261} & \textbf{\ConfFlowClean} & \textbf{96.88--99.22} & \textbf{\ConfFlowAny} & \textbf{0.0000} & \textbf{\ConfFlowKL} & \textbf{\ConfFlowEnergy} \\
+    Flow   & Sphere, test & 1,193 & \ConfFlowSphereClean & 89.06--97.27 & 0.55 & 0.2734 & $6.77\times 10^{-3}$ & 0.770 \\
+    \midrule
+    Bridge & Flat, val   & 1,266 & \ConfBridgeValClean & 97.66--100.00 & \ConfBridgeValAny & 0.0000 & $7.62\times 10^{-7}$ & 0.571 \\
+    Bridge & \textbf{Flat, test} & \textbf{1,270} & \textbf{\ConfBridgeClean} & \textbf{98.44--99.61} & \textbf{\ConfBridgeAny} & \textbf{0.0000} & \textbf{\ConfBridgeKL} & \textbf{\ConfBridgeEnergy} \\
+    Bridge & Sphere, test & 1,251 & \ConfBridgeSphereClean & 96.09--98.83 & 0.23 & 0.1172 & $2.46\times 10^{-3}$ & 0.590 \\
+    \midrule
+    Bridge & Flat, fresh noise & 977 & \ConfBridgeFreshClean & 71.09--79.30 & \ConfBridgeFreshAny & 1.8359 & \ConfBridgeFreshKL & --- \\
+    Bridge & Sphere, fresh noise & 804 & \ConfBridgeSphereFreshClean & 58.98--66.80 & 5.08 & 2.5781 & 0.0616 & --- \\
+    \bottomrule
+  \end{tabular}
+  \caption{Fresh confirmation of fixed $1\times$ \textsc{Op6-F} on seeds 2230--2234 ($n=1{,}280$ per split/bed; source \texttt{code/data/receipts.json\#confirmation}). Bold rows are the pre-designated flat $1\times$ test results; all three pass with average spent energies $0.499$--$0.652\,s^2$ inside the $1.0\,s^2$ cap. Both fresh-noise \textsc{Bridge} rows replay identical impulses on new Brownian noise and fail both safety thresholds ($\le 2\%$ any collateral, $\le 0.01$~nat KL).}
+  \label{tab:confirm}
+\end{table}
+
+Average spent squared displacement energies for the confirmed flat $1\times$ solver stay strictly inside the $1.0\,s^2$ cap: \ConfLoopEnergy\ (\textsc{Loop}), \ConfFlowEnergy\ (\textsc{Flow}), and \ConfBridgeEnergy\ (\textsc{Bridge}). On discovery seeds (2220--2224), the same flat $1\times$ rule reached 99.84\% (\textsc{Loop}), 97.66\% (\textsc{Flow}), and 99.06\% (\textsc{Bridge}), whereas the spherical variant failed the \textsc{Flow} discovery KL limit (0.01273~nat). Removing mandatory Cayley rotations therefore improves both clean flips and control KL while simplifying the parameterization.
+
+One-at-a-time ablations on confirmation seeds 2230--2234 isolate \emph{which} part of \textsc{Op6-F} produces the jump from 8.05\% to 99.84\% on \textsc{Loop} (Figure~\ref{fig:ablation} and Table~\ref{tab:ablation}). Replacing the one-sided hinge with an exact target logit ($b_0 = -s_0(1 + s_0 z_0)$) yields identical aggregate clean rates within each bed: \AblLoopEqClean\ (\textsc{Loop}), 98.52\% (\textsc{Flow}), and 99.22\% (\textsc{Bridge}), so we observe no aggregate clean-rate difference from the stopping rule alone. Instead, local Bernoulli Fisher weighting accounts for the primary \textsc{Loop} gain. Removing it (uniform weights, same damping) reduces \textsc{Loop} clean flips from \ConfLoopClean\ to \AblLoopUniformClean. Equalizing the Fisher weights while preserving their exact trace (isotropic controls) reaches only \AblLoopIsoClean, and cyclically shifting the true Fisher weights onto neighboring controls drops clean flips to \AblLoopShiftClean\ with \AblLoopShiftAny\ collateral.
+
+Site placement splits cleanly by architecture. On \textsc{Loop}, a single first-site fit achieves \AblLoopFirstClean\ clean flips (0/1,280 collateral), showing the 3-pass recurrent network can be steered cleanly from its entry state once control weighting is matched to logit uncertainty. On \textsc{Flow} and \textsc{Bridge}, however, first-site-only control achieves only \AblFlowFirstClean\ and \AblBridgeFirstClean\ clean flips, while last-site-only recovers 65.62\% and 77.97\%; distributing control across all six trajectory steps adds $+32.9$ and $+21.3$ percentage points. Finally, stopping after a single Newton update drops clean flips to 86.25--94.14\% and raises collateral to 2.73--3.98\%, exceeding the 2\% safety gate on every bed.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3.pdf}
+  \caption{One-at-a-time confirmation ablations at fixed $1\times$ budget (seeds 2230--2234, $n=1{,}280$ per bed; source \texttt{code/data/receipts.json\#ablations}; selected \textsc{Loop} bar labels rounded to one decimal place). Correct Fisher weight assignment governs \textsc{Loop} performance (99.84\% full vs.\ 45.31\% shifted, 29.30\% isotropic, 8.05\% uniform), whereas multi-site distribution governs \textsc{Flow} and \textsc{Bridge} (first site only gives 0.00\% and 0.08\%). Cross-case transfer without refitting collapses to 24.14--27.42\% on every bed.}
+  \label{fig:ablation}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular}{l rr rr rr}
+    \toprule
+    Variant ($1\times$ confirmation test) & \multicolumn{2}{c}{Loop} & \multicolumn{2}{c}{Flow} & \multicolumn{2}{c}{Bridge} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+     & Clean (\%) & Any (\%) & Clean (\%) & Any (\%) & Clean (\%) & Any (\%) \\
+    \midrule
+    Op6-F flat (6-step, weighted)   & 99.84 & 0.16 & 98.52 & 0.00 & 99.22 & 0.00 \\
+    Exact target logit ($-1$ or $+1$) & 99.84 & 0.16 & 98.52 & 0.00 & 99.22 & 0.00 \\
+    Uniform weights (same $\lambda$) &  8.05 & 3.44 & 97.66 & 0.00 & 98.59 & 0.00 \\
+    Isotropic controls (same sum)   & 29.30 & 16.48 & 98.52 & 0.00 & 99.22 & 0.00 \\
+    Shifted Fisher weights (1 slot) & 45.31 & 54.69 & 98.44 & 0.08 & 98.91 & 0.31 \\
+    First site only                 & 99.92 & 0.00 &  0.00 & 0.55 &  0.08 & 2.50 \\
+    Last site only                  & 92.03 & 2.19 & 65.62 & 0.23 & 77.97 & 0.31 \\
+    Single update only ($i = 0$)    & 86.25 & 3.36 & 94.06 & 2.73 & 94.14 & 3.98 \\
+    Cross-case transfer (no refit)  & 26.95 & 51.88 & 24.14 & 9.53 & 27.42 & 10.70 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Ablation rates rounded to two decimal places on confirmation seeds 2230--2234 ($n=1{,}280$ per bed; source \texttt{receipts.json\#ablations}). Both target-rule rows are identical to two decimal places; weighting controls \textsc{Loop} (where 32 controls compete for degrees of freedom), while site placement controls \textsc{Flow}/\textsc{Bridge} (where early impulses are erased).}
+  \label{tab:ablation}
+\end{table}
+
+\section{Why Baselines Broke}
+
+The baseline failure rests on four interacting geometric and dynamical mechanisms rather than a single bug. Figure~\ref{fig:diag} visualizes the probe-to-pullback misalignment with 160-bit interval witness ranges alongside finite-dose Taylor linearization errors, and Table~\ref{tab:diag} compiles the paired discovery means and CAP enclosures.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{(a) Mean linear-probe-to-pullback angle across five discovery seeds with whiskers showing min--max 160-bit MPFR computer-assisted proof (CAP) witness intervals (15 discovery witnesses total) and annotated mean probe leakage ratios $\|Cv\|_2 / |g_1^\top v|$ (source \texttt{receipts.json\#diagnostics}, \texttt{\#taylor}, \texttt{\#cap}). (b) Relative target Taylor linearization error $\mathrm{MAE}/|g^\top \Delta x|$ versus dose for single-site \textsc{Op1} (dashed) and distributed \textsc{Op3} (solid), showing nonlinear drift rising to 31.8\% at $1\times$ and 58.2\% at $2\times$ on \textsc{Loop}.}
+  \label{fig:diag}
+\end{figure}
+
+First, the linear probe direction sits nearly orthogonal to the target pullback on \textsc{Loop} (\AngLoop) and roughly midway to orthogonal on \textsc{Flow} (\AngFlow) and \textsc{Bridge} (\AngBridge); note that these diagnostics are computed specifically on the linear probe rather than the SAE vector. Radial energy along the state vector is only \RadLoop\ on \textsc{Loop} (\RadFlow\ and \RadBridge\ on transport beds), ruling out RMSNorm radial projection as the dominant cause. Second, the joint probe leakage ratio $\|Cv\|_2 / \max(|g_1^\top v|, 10^{-8})$ reaches \LeakLoop\ (\textsc{Loop}), \LeakFlow\ (\textsc{Flow}), and \LeakBridge\ (\textsc{Bridge}), meaning the combined control-logit sensitivity norm along the linear probe is 1.5--3.4$\times$ the target response norm (rather than the shift of any single control). Projecting out the control rows retains only \ProjGainLoop\ of the linear target gain on \textsc{Loop} (versus \ProjGainFlow\ and \ProjGainBridge\ on transport beds).
+
+Third, finite edits break local linearization quickly, especially on \textsc{Loop} where hard top-2 expert routing switches discontinuously. At $1\times$, relative target linearization error climbs from \TayLoopOpOne\ (single-site \textsc{Op1}) to \TayLoopOpThree\ (distributed \textsc{Op3}) on \textsc{Loop}, from \TayFlowOpOne\ to \TayFlowOpThree\ on \textsc{Flow}, and from \TayBridgeOpOne\ to \TayBridgeOpThree\ on \textsc{Bridge}. Fourth, early trajectory edits on \textsc{Bridge} vanish even without diffusion noise: applying the endpoint classifier immediately after a $0.5\times$ probe impulse flips \EarlyDetImm/1,280 deterministic and \EarlyNoisyImm/1,280 noisy paths, yet \emph{zero} of either survive to the final state ($0/961$ and $0/929$). Attraction toward the learned conditional endpoint alone suffices to erase early single-site impulses. Because these four mechanisms interact, our data do not assign causal percentages to historical LLM or diffusion editing failures.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \begin{tabular}{l rrr}
+    \toprule
+    Diagnostic or 160-bit CAP bound & Loop & Flow & Bridge \\
+    \midrule
+    Mean probe/pullback angle (deg)        & 63.89 & 44.31 & 44.35 \\
+    CAP witness angle range (deg, $n=5$)   & 58.80--70.68 & 31.19--49.49 & 29.48--50.64 \\
+    Mean radial probe energy (\%)          & 0.42  & 3.08  & 2.88 \\
+    Mean probe leakage ratio               & 1.49  & 3.39  & 3.38 \\
+    Projected fraction of target gain (\%) & 36.85 & 83.96 & 83.11 \\
+    Schedule norm gain ($\|g_{\mathrm{all}}\|/\|g_{\mathrm{first}}\|$) & 1.37 & 4.66 & 4.66 \\
+    $1\times$ relative Taylor error: Op1 / Op3 (\%) & 20.2 / 31.8 & 2.5 / 14.1 & 3.0 / 15.3 \\
+    $2\times$ relative Taylor error: Op1 / Op3 (\%) & 46.6 / 58.2 & 5.6 / 24.8 & 6.4 / 25.8 \\
+    CAP full Gramian $\kappa_2$ upper bound & \CapLoopCondHi & \CapFlowCondHi & \CapBridgeCondHi \\
+    CAP projected control residual upper   & \CapLoopProjRes & \CapFlowProjRes & \CapBridgeProjRes \\
+    CAP Cayley coeff.\ Frobenius defect    & $\le 2.13\times 10^{-48}$ & $\le 1.85\times 10^{-48}$ & $\le 1.77\times 10^{-48}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Paired discovery diagnostics (five seeds, $n=1{,}280$ per bed) and outward-rounded 160-bit GMP/MPFR interval enclosures across the 15 first-test discovery witnesses (five per bed; source \texttt{receipts.json\#diagnostics}, \texttt{\#taylor}, \texttt{\#cap}). The ratio of maximum witness Gramian condition bounds is roughly $46\times$ between \textsc{Loop} ($\le 2{,}837.34$) and the transport beds ($\le 61.99$, $\le 61.98$).}
+  \label{tab:diag}
+\end{table}
+
+\section{Scope and Boundaries}
+
+Our confirmation evidence licenses a single narrow verdict: \textbf{\texttt{\DecisionTag}}. Figure~\ref{fig:boundary} displays both negative boundaries directly on per-seed clean flips and the joint safety plane.
+
+First, \textsc{Op6-F} fails as a reusable direction. Moving sign-aligned $1\times$ edits computed on validation cases directly onto disjoint test cases without refitting drops clean flips to \TransLoopClean\ (\textsc{Loop}), \TransFlowClean\ (\textsc{Flow}), and \TransBridgeClean\ (\textsc{Bridge}), while spiking collateral to 51.88\%, 9.53\%, and 10.70\% (with mean KL up to 0.187~nat on \textsc{Bridge}). Protecting 32 correlated logits of one input is fundamentally different from protecting 32 unseen prompts under a single shared vector.
+
+Second, fixed-replay stochastic control fails under fresh noise. Replaying the exact $1\times$ additive \textsc{Bridge} impulses against resampled Brownian innovations (same source and condition) drops clean flips from \ConfBridgeClean\ to \ConfBridgeFreshClean\ (seed range 71.09--79.30\%), raises any collateral from 0\% to \ConfBridgeFreshAny\ (46/1,280), and lifts mean control KL by four orders of magnitude to \ConfBridgeFreshKL~nat. Both safety gates fail, confirming that open-loop impulses fitted to one realized stochastic path do not transfer safely to another.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4.pdf}
+  \caption{(a) Per-seed clean flip rates across all five confirmation seeds (2230--2234, $n=256$ each; horizontal bars show means; source \texttt{receipts.json\#confirmation}, \texttt{\#ablations}). All five seeds cluster tightly at 96.88--100.00\% for fixed-replay \textsc{Op6-F}, drop to 71.09--79.30\% on fresh \textsc{Bridge} noise, and fall to 16.02--35.55\% under cross-case transfer. (b) Safety plane plotting any collateral (\%) against mean control KL (nat, log scale). Only confirmed fixed-replay \textsc{Op6-F} points sit inside the green safe box ($\le 2\%$, $\le 0.01$~nat); single-update, shifted-weight, transfer, fresh-noise, and baseline runs lie outside.}
+  \label{fig:boundary}
+\end{figure}
+
+Third, compute and access are unmatched. \textsc{Op6-F} exploits full white-box endpoint Jacobians, original control probabilities, and six FP64 solves per instance. Do not read Table~\ref{tab:confirm} as an equal-compute comparison against a blind probe vector. Fourth, all empirical runs used 48-dimensional CPU surrogates; no GPU run or production LLM/DiT checkpoint edit is reported here. DOGS~2.0 four-axis resilience triage flags 0 \texttt{STOP\_LINE}, 1 stable \texttt{STRENGTHEN\_BOUNDARY} (fresh-noise containment), and 3 \texttt{MONITOR\_ONLY} notes (model alias logging, finite-dose linearization limits, and surrogate-to-production gap). An unexecuted A100 verification plan estimates roughly 3.1~h plus 0.98~h (excluding overhead, assuming backward costs twice forward) to test fixed-replay \textsc{Op6-F} on layer-17 looped hooks and DiT-XL-2 sampling loops.
+
+\section{Verification and Receipts}
+
+All numerical results, table cells, and plotted values trace deterministically to \texttt{receipts.json} (SHA-256 prefix \texttt{\ReceiptsShaShort}), which records hashes of 14 read-only archival files from the underlying run. Architecture hyperparameters, unexecuted GPU cost assumptions, and pytest execution logs reside in the upstream scripts and receipts.
+
+\paragraph{160-bit MPFR enclosures.}
+On the first test witness of each discovery seed and bed (15 discovery witnesses total; not the confirmation cohort), exact fraction-free leading minors over GMP rationals enclose the full Jacobian Gramian condition numbers at $\le 2{,}837.34$ (\textsc{Loop}), $\le 61.99$ (\textsc{Flow}), and $\le 61.98$ (\textsc{Bridge}). Outward-rounded 160-bit MPFR intervals bound first-site \textsc{Op2} projected control residuals below $3.51\times 10^{-14}$ (\textsc{Loop}), $6.38\times 10^{-16}$ (\textsc{Flow}), and $7.19\times 10^{-16}$ (\textsc{Bridge}), and bound the ideal rank-two Cayley coefficient Frobenius orthogonality defect at $0.25\times$ below $2.13\times 10^{-48}$. These enclosures certify local witness linear algebra and ideal rotation coefficients only; they do not certify 160-bit neural inference, FP32 autograd rollouts, or router-switch invariance.
+
+\paragraph{Deterministic reversible C99 transport check.}
+To verify native numerical transport integrity independently of PyTorch, we compared a deterministic reversible C99 integer-shear transport routine compiled on ARM64 against a scalar C99 reference compiled on x86-64. Both emitted byte-identical 4,352-byte traces (34 states $\times$ 32 little-endian words), produced bit-exact zero rewind XOR defect across 32 shears plus a quarter turn, and detected 1,024/1,024 single-bit corruptions on rewind. This check certifies integer shear reversibility, not floating-point model inference.
+
+\paragraph{Infrastructure and automated tests.}
+Training and evaluation ran on one ephemeral x86-64 sandbox (\texttt{bx\_65zhe893}, sampled usage \$0.02575 over 2,575~s), deleted on \texttt{2026-12-19} at \texttt{11:54:47.127Z}. The upstream lab suite passes 13/13 pytest checks, and our artifact suite (\texttt{test\_artifacts.py}) passes 7/7 invariant tests covering provenance SHA-256 digests, confirmation safety gates, negative controls, Fisher ablation ordering, CAP and parity bounds, and stealth hygiene. No Lean~4 proof covers neural network inference in this study.
+
+\section{Related Work}
+
+\paragraph{Activation steering and concept erasure.}
+Contrastive activation addition and representation engineering steer language models by injecting mean-difference or probe vectors at a chosen residual layer \citep{turner2023actadd,rimsky2024caa,zou2023repe}. Fine-grained atomic-unit steering narrows those edits to selected dimensions to reduce collateral drift \citep{feng2026finegrained}. Orthogonal concept-erasure operators such as INLP project representations onto a classifier nullspace iteratively \citep{ravfogel2020inlp}, while LEACE computes an optimal, generally oblique projection that removes linear predictability with minimum distortion \citep{belrose2023leace}. Whereas INLP and LEACE erase linear decodability, our \textsc{Op2} projection preserves specified output logits locally, and \textsc{Op6-F} relaxes hard nullspace equality into Fisher-weighted multi-step tracking.
+
+\paragraph{Control, decoupling, and adjoint methods.}
+Our escalation ladder adapts three classical control ideas. Output decoupling under state feedback originates in Morgan's problem and the decoupling-matrix rank test \citep{vafiadis2024morgan}; nullspace projection in operational-space robotics similarly isolates primary constraints from secondary goals \citep{lin2016nullspace}. Distributing impulses across time follows the sampled-data Pontryagin maximum principle and differentiable adjoint shooting \citep{bourdin2015sampled,jin2020pdp}. Pseudospectral transient-growth bounds motivate inspecting finite-horizon amplification rather than asymptotic eigenvalues alone \citep{hood2016pseudospectral}. Unlike rank-one weight editors such as ROME \citep{meng2022rome}, \textsc{Op6-F} leaves network weights fixed and optimizes trajectory-level activation impulses.
+
+\paragraph{Complexity limits of post-hoc interpretability.}
+Formal analyses show that finding minimal sufficient circuits in unconstrained neural networks is NP-hard and deciding whether a bounded-size globally sufficient circuit exists is $\Sigma_2^p$-hard \citep{adolfi2025complexity}, while automated verification of cardinal-minimal circuits reduces to NP-hard piecewise-linear verification \citep{hadad2026formal}. Although worst-case circuit-discovery hardness does not itself cause the transfer failure measured on our surrogates, these theoretical bounds reinforce why we frame \textsc{Op6-F} strictly as a per-instance diagnostic optimizer rather than a general safety guarantee.
+
+\section{Conclusion and Discussion}
+
+High probe accuracy measures observability, not clean controllability. On three correlated nonlinear surrogates, the linear probe sits $44^\circ$--$64^\circ$ off the output pullback direction with joint control-to-target sensitivity ratios of 1.5--3.4$\times$, and both \textsc{B1} linear and \textsc{B2} TopK-12 SAE vectors achieve at most 0--26.09\% peak clean flips. Replacing open-loop steering with six mixed-precision steps of Fisher-weighted, damped multi-site adjoint optimization (\textsc{Op6-F}) overcomes that local bottleneck, recovering \ConfLoopClean\ (\textsc{Loop}), \ConfFlowClean\ (\textsc{Flow}), and \ConfBridgeClean\ (\textsc{Bridge}) clean flips on five fresh confirmation seeds with at most \ConfLoopAny\ collateral.
+
+The ablation signature identifies \emph{what} matters in practice. Where many correlated controls compete for degrees of freedom (\textsc{Loop}), local Bernoulli Fisher weighting accounts for the main observed jump over uniform Newton steps (\ConfLoopClean\ vs.\ \AblLoopUniformClean). Where iterative trajectory dynamics erase early impulses (\textsc{Flow}, \textsc{Bridge}), distributing impulses across multiple steps accounts for the jump from 0--0.08\% (first site) to 98.52--99.22\%.
+
+Equally important are the two negative boundaries that cap deployment claims. \textsc{Op6-F} does not produce a universal steering vector (cross-case transfer yields only \TransFlowClean--\TransBridgeClean\ clean flips), and fixed impulses do not survive fresh stochastic noise (\ConfBridgeFreshClean\ clean, \ConfBridgeFreshAny\ collateral, \ConfBridgeFreshKL~nat KL). Post-hoc adjoint editing can audit whether a clean intervention trajectory exists for a single saved case. Whether online closed-loop feedback or architectural modularity by construction resolves multi-input and sequential editing remains an open hypothesis. Next steps are running the pre-scoped fixed-replay A100 check on real looped and diffusion checkpoints and comparing \textsc{Op6-F} against modular architectures.
+
+\begingroup\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

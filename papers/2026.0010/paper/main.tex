@@ -1,0 +1,310 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.6ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.25ex minus 0.1ex}{0.35ex plus 0.1ex}
+
+\setlength{\parskip}{0.34em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Neural Networks as Stratified Fiber Bundles}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Neural Networks as Stratified Fiber Bundles:\\Discrete Gauge Curvature, Chamber Margins,\\and Block-Diagonal Holonomy Isolation}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{19 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Why do neural networks admit clean linear readouts yet resist steering, break edit commutativity, and flip sparse routing under small nudges?
+\textbf{Methods.} We organize four interpretability observables under a stratified fiber bundle framework combining discrete gauge connections, observability/controllability Gramians, and affine-score routing chambers. We formalize conditional algebraic results in \LeanToolchain{} (\texttt{StratifiedBundle.lean}), test exact all-pairs Euclidean walls under nearest-wall-normal perturbations on a \ChamberExperts{}-expert top-\ChamberTopK{} surrogate, and run an exploratory zero-activation weight-only curvature audit across \LiveModels{} models (\LiveArchs{} architectures, \LiveModalities{} modalities, \LiveLayers{} layers, \LiveComparisons{} BH-FDR tests with Freedman--Lane depth rank adjustment).
+\textbf{Results.} All \LeanTheoremCount{} Lean theorems compile (\LeanSorryCount{} \texttt{sorry}, \LeanAxiomCount{} custom axioms); \texttt{block\us{}holonomy\us{}isolation\us{}witness} uses zero axioms to exhibit algebraic coexistence of a flat commuting block and a non-Abelian block. Along nearest-wall normals, sampled ratios $\eta \ge 1.05$ hold $0.000$ crossings, $1.0000$ Jaccard, and first-order $R^2 \ge \SafeMinRTwo{}$, whereas $\eta \le 0.95$ causes every sampled token to cross a routing boundary and collapses $R^2$ to $\CrossMinRTwo{}$--$\CrossMaxRTwo{}$ with $\CrossMinFlip{}$--$\CrossMaxFlip{}$ response sign flips. Live weight proxies yield \PerModelSurvivors{} per-model depth-adjusted survivors at $q < 0.05$ on \texttt{Qwen3-Embedding-0.6B}, \texttt{ESM-2-35M}, and \texttt{bert-base-uncased} (partial $\rho = \QwenWCommPRho{}$ to $\EsmCrossCommPRho{}$).
+\textbf{Scope.} Pooled $N = \LiveLayers{}$ yields \PooledSurvivors{}/16 survivors under both matched within-stratum and global-slope estimators, Pre-LN \texttt{gpt2}/\texttt{distilgpt2} invert $F_{\mathrm{intra}}$ and concentrate $F_{\mathrm{cross}}$ near $\sqrt{2}$, \texttt{Qwen3.5-0.8B} was skipped in \texttt{transformers 5.1.0}, the $\MarginRatioX{}$ MoE ratio is a shared-surrogate calibration, and Lean covers finite integer matrix algebra rather than nonlinear training or semantic safety.
+\end{abstract}
+
+\section{Four Symptoms, One Framework}
+
+Mechanistic interpretability currently confronts a sharp gap between reading and control. Cross-layer transcoders and attribution graphs trace prompt-specific feature circuits across frontier language models \citep{ameisen2025circuit,lindsey2025biology}, while linear probes decode semantic attributes with high accuracy. Yet sibling multimodal audits report oriented readout-vs-control vector angles of $41.7^\circ$ to $92.1^\circ$ \citep{dei2026glassbrainstandard}, sequential factual edits interfere depending on order, and small activation nudges flip active Mixture-of-Experts (MoE) routing paths.
+
+Organizing these four symptoms within a single mathematical vocabulary clarifies which algebraic conditions govern each failure mode. We represent layer transitions by discrete parallel transport operators, readout-vs-control geometry by observability and controllability Gramians, and affine top-$k$ routers by convex polyhedral chambers bounded by hyperplanes \citep{montufar2014linear}. Rather than asserting one universal causal theorem linking all four pathologies, our bundle formalization isolates the exact sufficient condition behind each guarantee and constructs explicit finite counterexamples when each condition is dropped.
+
+This structural perspective is directly motivated by emerging frontier alignment challenges. Empirical alignment faking demonstrates that models can behave strategically under perceived oversight in controlled setups \citep{greenblatt2024alignment}, and Anthropic's December 2026 Alignment Risk Update warns that rising unverbalized (No-CoT) latent reasoning degrades text-based chain-of-thought monitorability \citep{anthropic2026alignment}. As an architectural hypothesis, if expressive latent reasoning exploits curved, non-Abelian state transitions while factual and safety editing benefits from flat, commuting subspaces, coupling both inside one mixed residual block risks mutual interference; block-diagonal decoupling offers a concrete structural candidate to test.
+
+We deliver four scoped contributions with explicit verification boundaries:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Formal Bundle Algebra (\S\ref{sec:formal}):} We prove \LeanTheoremCount{} theorems in \LeanToolchain{} (\LeanSorryCount{} \texttt{sorry}, \LeanAxiomCount{} custom axioms) formalizing four conditional shadow guarantees, four existential counterexamples, and conditional \emph{Block-Diagonal Holonomy Isolation}, capped by \LeanZeroAxCount{} entirely axiom-free constructive witnesses including \texttt{block\us{}holonomy\us{}isolation\us{}witness}.
+  \item \textbf{Nearest-Wall Chamber Sweep (\S\ref{sec:chamber}):} Using exact all-pairs Euclidean distances $\delta(h)$ on a \ChamberExperts{}-expert top-\ChamberTopK{} affine-score surrogate, we verify the sharp empirical jump bracketing $\eta = 1$ under nearest-wall-normal steps and report a shared-surrogate calibration ($\MarginRatioX{}$) anchored to sibling MoE Jaccards \citep{dei2026scaling}.
+  \item \textbf{Exploratory Zero-Activation Audit (\S\ref{sec:live}):} Across \LiveModels{} cached models (\LiveLayers{} layers, \LiveComparisons{} FDR-adjusted tests), we test static weight-only curvature proxies against live fragility, reporting all \PerModelSurvivors{} per-model survivors alongside matched within-stratum and global-slope \PooledSurvivors{}/16 pooled nulls and Pre-LN GPT-2 failure modes.
+  \item \textbf{Deterministic Sealing (\S\ref{sec:verify}):} From strictly read-only upstream Track~F receipts, \texttt{make verify} deterministically regenerates derived receipts, \LaTeX{} macros for all experimental table cells and core figures, vector plots, and PDFs (observed byte-identical across two consecutive clean runs), separating formal algebra from empirical observations and open theoretical directions.
+\end{enumerate}
+
+\section{Stratified Bundle Formalism}
+\label{sec:formalism}
+
+A layered network can be modeled as a stack of vector spaces joined by discrete transport maps, partitioned across sparse layers by affine routing walls. Within one routing chamber, smooth local maps stay well-behaved; once transport paths fail to commute, metrics misalign, or perturbations step across a wall, order independence and first-order linearity can break down. This section defines the finite-dimensional objects used in our proofs and experiments.
+
+\subsection{Discrete Connections and Wilson Plaquettes}
+
+Consider an $L$-layer residual transformer with hidden dimension $d$. At layer $l \in \{0,\dots,L-1\}$, let $M_a^{(l)}, M_m^{(l)} \in \mathbb{R}^{d \times d}$ denote the linear attention value-output and feed-forward projection maps extracted directly from raw weights (zero prompts and zero forward passes). To isolate the rotational component from pure radial scaling, we map each residual update to its nearest orthogonal factor via the signed polar decomposition:
+\begin{equation}
+\label{eq:polar}
+U_a^{(l)} = \mathrm{polar}(I + M_a^{(l)}), \qquad
+U_m^{(l)} = \mathrm{polar}(I + M_m^{(l)}),
+\end{equation}
+where $\mathrm{polar}(A) = P Q^\top$ from the singular value decomposition $A = P \Sigma Q^\top$ satisfies $U^\top U = I$.
+
+Drawing mathematical inspiration from lattice gauge theory \citep{wilson1974confinement}, we measure discrete loop defect around four invertible edge operators $(u_1, u_2, u_3, u_4)$ with inverses $u_3^{-1}, u_4^{-1}$ via the \emph{Wilson plaquette defect}
+\begin{equation}
+\label{eq:plaquette}
+F(u_1, u_2, u_3^{-1}, u_4^{-1}) = u_1 u_2 u_3^{-1} u_4^{-1} - I.
+\end{equation}
+For orthogonal layer factors $Q \in O(d)$, the normalized Frobenius norm $\|Q - I\|_F / \sqrt{d} = \sqrt{2 - 2\operatorname{tr}(Q)/d}$ ranges over $[0, 2]$, with $\sqrt{2} \approx 1.414$ serving as the zero-trace random-orthogonal reference scale rather than an upper bound. We define two weight-only plaquette norms per layer $l$:
+\begin{equation}
+\label{eq:plaq_norms}
+F_{\mathrm{intra}}^{(l)} = \frac{1}{\sqrt{d}}\bigl\|U_a^{(l)} U_m^{(l)} (U_a^{(l)})^\top (U_m^{(l)})^\top - I\bigr\|_F, \qquad
+F_{\mathrm{cross}}^{(l,l+1)} = \frac{1}{\sqrt{d}}\bigl\|U_a^{(l)} U_m^{(l+1)} (U_a^{(l+1)})^\top (U_m^{(l)})^\top - I\bigr\|_F,
+\end{equation}
+with $F_{\mathrm{cross}}^{(l)}$ averaging incident edges $(l-1,l)$ and $(l,l+1)$ on interior layers (and using the single incident edge at $l = 0$ and $l = L-1$). We also compute the normalized Grassmannian chordal drift $\kappa_w^{(l)}$ between top-$16$ left singular subspaces of $M_a^{(l)} + M_m^{(l)}$ across adjacent layers and the normalized algebraic commutator $\mathrm{comm}_w^{(l)} = \|[M_a^{(l)}, M_m^{(l)}]\|_F \allowbreak / (\|M_a^{(l)}\|_F \|M_m^{(l)}\|_F + \varepsilon)$. No theorem here proves that these static weight proxies equal input-conditioned causal transport curvature; we treat them strictly as falsifiable zero-activation proxies.
+
+\subsection{Metric Shear, Edit Commutators, and Affine Chambers}
+
+Three additional observables capture readout-control misalignment, edit order sensitivity, and sparse routing stability. First, let $W_o, W_c \in \mathbb{R}^{d \times d}$ be symmetric observability and controllability Gramians \citep{moore1981principal}. Algebraically, we track the matrix difference $S(W_o, W_c) = W_o - W_c$; geometrically, we measure unoriented principal angles $\theta \in [0^\circ, 90^\circ]$ between the top-$k$ eigenspaces of $W_o$ and $W_c$ ($k = 6$ in our $d = \CoreDim{}$ core witness; $k = 8$ in our live audit). Note that unoriented subspace angles in $[0^\circ, 90^\circ]$ are distinct from the oriented direction angles in $[0^\circ, 180^\circ]$ reported in sibling multimodal audits ($41.7^\circ$--$92.1^\circ$ \citep{dei2026glassbrainstandard}).
+
+Second, suppose two slot edits $p_A, p_B$ satisfy mutual annihilation ($p_A p_B = p_B p_A = 0$) and are conjugated by a shared invertible transport $u$ into $e_A = u p_A u^{-1}$ and $e_B = u p_B u^{-1}$. Comparing sequential additive updates $(I + e_A)(I + e_B)$ against $(I + e_B)(I + e_A)$ yields the exact algebraic discrepancy $[e_A, e_B] = e_A e_B - e_B e_A$. Notice that simultaneous conjugation preserves $[e_A, e_B] = 0$ regardless of plaquette curvature; algebraic edit interference arises when edits fail to share a commuting frame.
+
+Third, consider an affine-score top-$k$ sparse router with $E$ distinct normalized expert keys $\{w_i\}_{i=1}^E \subset \mathbb{R}^d$. For a nondegenerate activation $h$ with strictly separated top-$k$ active set $A(h)$ (so $(w_i - w_j)^\top h > 0$ for all $i \in A(h), j \notin A(h)$), the chamber interior is a convex polyhedron bounded by $k(E-k)$ hyperplanes. Its exact Euclidean distance to the nearest boundary wall is
+\begin{equation}
+\label{eq:exact_wall}
+\delta(h) = \min_{i \in A(h),\; j \notin A(h)} \frac{(w_i - w_j)^\top h}{\|w_i - w_j\|_2}, \qquad
+\eta(h, \Delta h) = \frac{\delta(h)}{\|\Delta h\|_2}.
+\end{equation}
+Strictly inside the ball ($\eta > 1$), Cauchy--Schwarz guarantees $A(h + \Delta h) = A(h)$ for \emph{every} perturbation direction $\Delta h$; exact boundary ties occur at $\eta = 1$ along the nearest wall normal. Conversely, $\eta < 1$ does not guarantee a crossing for every direction, because perturbations pointing away from the nearest wall can remain inside the chamber.
+
+\subsection{Block-Diagonal Holonomy Isolation}
+
+To investigate architectural decoupling between flat commuting subspaces and curved subspaces inside one matrix representation, we consider block-diagonal connections $\mathrm{BlockDiag}_4$:
+\begin{equation}
+\label{eq:blockdiag}
+U^{(l)} = \begin{pmatrix} U_{\mathrm{fact}}^{(l)} & 0 \\ 0 & U_{\mathrm{reason}}^{(l)} \end{pmatrix}, \qquad
+F(U_1, U_2, U_3^{-1}, U_4^{-1}) = \begin{pmatrix} F_{\mathrm{fact}} & 0 \\ 0 & F_{\mathrm{reason}} \end{pmatrix}.
+\end{equation}
+Because off-diagonal blocks vanish identically, pure first-block edits $\mathrm{diag}(e, 0)$ commute with the second block and experience zero cross-block holonomy leakage. Here ``fact'' and ``reason'' serve as algebraic block labels motivating future architectural designs; the matrix algebra itself carries no formally verified semantic content.
+
+\section{Four-Shadow Unification Proofs}
+\label{sec:formal}
+
+Before inspecting live models, we verify the exact finite-dimensional algebraic relationships behind our four observables in \texttt{StratifiedBundle.lean} under \LeanToolchain{} with \texttt{-DwarningAsError=true}, zero external dependencies, \LeanSorryCount{} \texttt{sorry}, \LeanAxiomCount{} custom axioms, and zero \texttt{native\_decide}.
+
+\begin{table}[htbp]
+\centering
+\caption{All \LeanTheoremCount{} machine-checked theorems in \texttt{StratifiedBundle.lean} (\LeanToolchain{}, \texttt{-DwarningAsError=true}, SHA-256 prefix \texttt{\LeanHashShort{}}). Exactly 28 declarations depend solely on standard Lean core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), while \LeanZeroAxCount{} constructive declarations (including \texttt{block\us{}holonomy\us{}isolation\us{}witness}) depend on zero axioms.}
+\label{tab:lean_summary}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.8cm}r>{\raggedright\arraybackslash}p{5.3cm}l@{}}
+\toprule
+Group & Representative Lean theorems & Count & Formal statement proved & Axioms \\
+\midrule
+Matrix algebra & \texttt{mul\us{}assoc}, \texttt{comm\us{}eq\us{}zero\us{}iff}, \texttt{transpose\us{}transpose} & 13 & Ring, transpose, commutator, and diagonal laws on \texttt{Mat2} & Core / 0 ax. (1) \\
+Shadow 1 (Holonomy) & \texttt{wilson\us{}flat\us{}iff\us{}path\us{}independent}, \texttt{curved\us{}plaquette\us{}obstruction} & 4 & $F = 0 \iff u_1 u_2 = u_4 u_3$; drift $= F(u_4 u_3)$; rot$\times$shear witness & Core / 0 ax. (1) \\
+Shadow 2 (Edits) & \texttt{flat\us{}orthogonal\us{}edits\us{}commute}, \texttt{sequential\us{}edits\us{}order\us{}independent} & 5 & Conjugation preserves $[e_A, e_B] = 0$; $(I{+}e_A)(I{+}e_B) - (I{+}e_B)(I{+}e_A) = [e_A, e_B]$ & Core / 0 ax. (1) \\
+Shadow 3 (Shear) & \texttt{balanced\us{}metric\us{}zero\us{}shear}, \texttt{unbalanced\us{}metric\us{}nonzero\us{}shear} & 4 & $W_o = W_c = \Sigma \implies S = 0 \land [W_o, W_c] = 0$; unbalanced witness & Core / 0 ax. (1) \\
+Shadow 4 (Chambers) & \texttt{margin\us{}blocks\us{}sign\us{}flip}, \texttt{multi\us{}wall\us{}margin\us{}invariant} & 3 & $\forall k,\, m_k > b_k \land |\Delta m_k| \le b_k \implies m_k + \Delta m_k > 0$; crossing witness & Core only \\
+Master \& Isolation & \texttt{four\us{}shadow\us{}unification}, \texttt{block\us{}holonomy\us{}isolation\us{}witness} & 4 & Joint 4-shadow conditional bundle, 4 witnesses, and $\mathrm{BlockDiag}_4$ isolation & Core / \textbf{0 ax. (1)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:lean_summary} summarizes all six theorem groups over integer $2 \times 2$ matrices (\texttt{Mat2}) and integer wall margins. The master theorem \texttt{four\us{}shadow\us{}unification} collects four independent sufficient hypotheses on a \texttt{Bundle} record (zero Wilson plaquette defect, mutually annihilating slot edits under a shared invertible transport, equal Gramians $W_o = W_c = \Sigma$, and strictly dominating margins across all $n$ hyperplanes) and derives all four corresponding guarantees simultaneously. It does \emph{not} prove that plaquette curvature causally generates edit non-commutativity, metric imbalance, or chamber instability. Its companion \texttt{four\us{}shadow\us{}obstruction} provides four existential counterexamples showing that removing each respective sufficient condition permits its corresponding guarantee to fail (it is not a universal converse: for instance, two identical nonzero edits still commute despite failing mutual annihilation).
+
+Our conditional isolation theorem \texttt{block\us{}holonomy\us{}isolation} proves over \texttt{BlockDiag4} that \emph{assuming} the first block is flat (\texttt{hFlatFact}) and its edits commute (\texttt{hCommFact}), block-diagonal embedding preserves both flatness and sequential edit order independence regardless of arbitrary connections in the second block; it preserves these properties rather than creating them from flatness alone. Its constructive companion \texttt{block\us{}holonomy\us{}isolation\us{}witness} exhibits concrete connections $\mathrm{diag}(I, \mathrm{rot})$ and $\mathrm{diag}(I, \mathrm{shear})$ with pure first-block edits where $F_{\mathrm{fact}} = 0$, $[E_A, E_B] = 0$, $F_{\mathrm{reason}} \neq 0$, and $U_1^{\mathrm{reason}} U_2^{\mathrm{reason}} \neq U_4^{\mathrm{reason}} U_3^{\mathrm{reason}}$, verified purely by kernel reduction with \emph{zero Lean axioms}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1.pdf}
+\caption{Core numerical witness ($d = \CoreDim{}$, \texttt{code/data/receipts.json}, core SHA-256 \texttt{\CoreCanonShort{}}) and formal isolation diagram. (a)~Flat/balanced/orthogonal configurations yield zero plaquette norm (\FlatPlaqNorm{}), edit commutator (\OrthCommNorm{}), sequential drift (\OrthSeqDrift{}), and numerical-floor top-6 shear ($\BalShearMean{}$), whereas curved, unbalanced, and single-edit-misaligned counterparts reach $\CurvedPlaqNorm{}$, $\RotCommNorm{}$, $\RotSeqDrift{}$, and $\UnbalShearMean{}$ mean ($\UnbalShearMax{}$ max). (b)~Block-diagonal connection $\mathrm{BlockDiag}_4$ preserves assumed flatness and edit commutation on the first block alongside nonzero non-Abelian holonomy on the second block (\texttt{block\us{}holonomy\us{}isolation\us{}witness}, 0 axioms).}
+\label{fig:core_isolation}
+\end{figure}
+
+Figure~\ref{fig:core_isolation}(a) confirms numerical consistency between the \texttt{Mat2} theorems and a $d = \CoreDim{}$ pure-NumPy realization sealed under canonical hash \texttt{\CoreCanonShort{}}. Flat orthogonal loops yield plaquette norm \FlatPlaqNorm{} versus \CurvedPlaqNorm{} for non-commuting loops; orthogonal conjugated slots yield commutator \OrthCommNorm{} and sequential drift \OrthSeqDrift{} versus \RotCommNorm{} and \RotSeqDrift{} when one edit is misaligned relative to the other by a separate orthogonal factor; and balanced Gramians yield top-6 principal-angle shear $\BalShearMean{}$ mean ($\BalShearMax{}$ max) versus $\UnbalShearMean{}$ mean ($\UnbalShearMax{}$ max) for independent random Gramians. Figure~\ref{fig:core_isolation}(b) diagrams the $\mathrm{BlockDiag}_4$ layout. Strictly, these Lean theorems cover finite integer matrix algebra and linear margin inequalities, not full nonlinear neural-network training, semantic memory, or universal safety.
+
+\section{Chamber Margin Phase Transition}
+\label{sec:chamber}
+
+Shadow~4 implies active-set invariance whenever $\eta > 1$ for any perturbation direction, whereas stepping along the nearest wall normal with $\eta < 1$ necessarily crosses a routing boundary. We test this transition on a tractable \ChamberExperts{}-expert, top-\ChamberTopK{} affine-score routing surrogate ($d = \ChamberDim{}$, \ChamberTokens{} tokens, softmax-weighted expert outputs, fixed seed \texttt{20261219}) where Equation~\eqref{eq:exact_wall} evaluates all $8 \times 248 = 1{,}984$ active-inactive pairs per token. Each token is perturbed strictly along its nearest-wall normal with $\|\Delta h\| = \delta(h)/\eta$ across 12 sampled values bracketing unity ($\eta \in \{0.05, 0.15, 0.30, 0.50, 0.75, 0.95\}$ and $\{1.05, 1.25, 1.60, 2.20, 3.00, 4.00\}$; no sample is evaluated at $\eta = 1.0$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2.pdf}
+\caption{Nearest-wall-normal chamber sweep and shared-surrogate MoE calibration (\texttt{code/data/receipts.json}, \ChamberExperts{}-expert top-\ChamberTopK{} topology, $d = \ChamberDim{}$, \ChamberTokens{} tokens). (a)~Perturbing each token along its exact nearest all-pairs wall normal with $\|\Delta h\| = \delta(h)/\eta$ brackets $\eta = 1.0$: sampled ratios $\eta \ge 1.05$ hold $0.000$ crossings and first-order $R^2 \ge \SafeMinRTwo{}$, while $\eta \le 0.95$ forces wall crossing ($1.000$) and collapses $R^2$ to $\CrossMinRTwo{}$--$\CrossMaxRTwo{}$ with $\CrossMinFlip{}$--$\CrossMaxFlip{}$ response sign flips. (b)~Calibrating isotropic perturbation scale $\sigma$ on the same surrogate router to match sibling Jaccards \citep{dei2026scaling} yields a $\MarginRatioX{}$ inverse-$\sigma$ ratio, not direct production weight margins.}
+\label{fig:chamber}
+\end{figure}
+
+Figure~\ref{fig:chamber}(a) and Table~\ref{tab:chamber} report the observed jump across the sampled bracket $[0.95, 1.05]$. At all sampled points $\eta \ge 1.05$, zero tokens cross any wall ($0.000$ crossing rate), active expert overlap stays exact ($1.0000$ Jaccard), the analytical first-order Jacobian achieves high fidelity ($R^2 \in [\SafeMinRTwo{}, \SafeMaxRTwo{}]$, with small nonzero relative linearization errors of $\EtaOneZeroFiveErr{}$ at $\eta = 1.05$ down to $\EtaFourZeroErr{}$ at $\eta = 4.00$ because softmax expert weights remain nonlinear inside each chamber), and perturbation-response sign flips vanish ($0.000$). At all sampled points $\eta \le 0.95$, the normal-directed step crosses the nearest wall by construction ($1.000$ crossing rate), lowering Jaccard to $\CrossMinJacc{}$--$\CrossMaxJacc{}$, collapsing first-order $R^2$ to $\CrossMinRTwo{}$--$\CrossMaxRTwo{}$, and raising perturbation-response sign flips to $\CrossMinFlip{}$--$\CrossMaxFlip{}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Representative rows of the sampled nearest-wall-normal sweep ($\eta = \delta(h)/\|\Delta h\|$, \ChamberTokens{} tokens) and the shared-surrogate MoE calibration anchors (\texttt{code/data/receipts.json}). Every numeric cell is injected via \texttt{generated\us{}macros.tex}.}
+\label{tab:chamber}
+\footnotesize
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Regime / Surrogate anchor & $\eta$ & Crossing rate & Jaccard & Linear $R^2$ & Rel.\ lin.\ err. & $\Delta y$ sign flip \\
+\midrule
+Wall crossed ($\eta = 0.05$) & $\EtaZeroFiveEta{}$ & $\EtaZeroFiveCross{}$ & $\CrossMinJacc{}$ & $\EtaZeroFiveRTwo{}$ & $\EtaZeroFiveErr{}$ & $\EtaZeroFiveFlip{}$ \\
+Wall crossed ($\eta = 0.15$) & $\EtaOneFiveEta{}$ & $\EtaOneFiveCross{}$ & $\EtaOneFiveJacc{}$ & $\CrossMaxRTwo{}$ & $\EtaOneFiveErr{}$ & $\CrossMinFlip{}$ \\
+Wall crossed ($\eta = 0.95$) & $\EtaNineFiveEta{}$ & $\EtaNineFiveCross{}$ & $\CrossMaxJacc{}$ & $\CrossMinRTwo{}$ & $\EtaNineFiveErr{}$ & $\CrossMaxFlip{}$ \\
+Interior chamber ($\eta = 1.05$) & $\EtaOneZeroFiveEta{}$ & $\EtaOneZeroFiveCross{}$ & $\EtaOneZeroFiveJacc{}$ & $\SafeMinRTwo{}$ & $\EtaOneZeroFiveErr{}$ & $\EtaOneZeroFiveFlip{}$ \\
+Interior chamber ($\eta = 4.00$) & $\EtaFourZeroEta{}$ & $\EtaFourZeroCross{}$ & $\EtaFourZeroJacc{}$ & $\SafeMaxRTwo{}$ & $\EtaFourZeroErr{}$ & $\EtaFourZeroFlip{}$ \\
+\midrule
+\texttt{DeepSeek-V3.2-671B} surrogate cal. & $\ThickCalEta{}$ & \multicolumn{5}{l}{Target $J = \ThickTargetJacc{}$ \citep{dei2026scaling}, achieved $\ThickAchJacc{}$, calibrated $\sigma = \ThickCalSigma{}$} \\
+\texttt{Ergo-1.1T} surrogate cal. & $\ThinCalEta{}$ & \multicolumn{5}{l}{Target $J = \ThinTargetJacc{}$ \citep{dei2026scaling}, achieved $\ThinAchJacc{}$, calibrated $\sigma = \ThinCalSigma{}$ (ratio $\MarginRatioX{}$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To illustrate how perturbation Jaccard maps onto margin scale, Figure~\ref{fig:chamber}(b) runs deterministic binary search over isotropic noise scale $\sigma$ on this same surrogate router to match reference perturbation Jaccards reported in sibling DEIXIV \texttt{2026.0005} \citep{dei2026scaling} for \texttt{DeepSeek-V3.2-671B} (target $\ThickTargetJacc{}$, achieved $\ThickAchJacc{}$, $\sigma = \ThickCalSigma{}$) and \texttt{Ergo-1.1T} (target $\ThinTargetJacc{}$, achieved $\ThinAchJacc{}$, $\sigma = \ThinCalSigma{}$). Because both calibrations share the exact same surrogate margin distribution $\delta(h)$, the resulting $\MarginRatioX{}$ median margin ratio ($\ThickCalEta{}$ vs.\ $\ThinCalEta{}$) equals the inverse calibrated noise-scale ratio $\sigma_{\mathrm{thin}}/\sigma_{\mathrm{thick}}$ on the surrogate rather than independently measured production MoE wall thicknesses.
+
+\section{Zero-Activation Curvature Audit}
+\label{sec:live}
+
+Can raw weight matrices flag fragile layers before running a single prompt? We run an exploratory observational audit pairing four strictly zero-activation weight proxies ($F_{\mathrm{intra}}$, $F_{\mathrm{cross}}$, $\kappa_w$, $\mathrm{comm}_w$; zero prompts, zero forward passes) against four live activation fragility metrics on held-out inputs: (i)~residual-skip ablation relative $L_2$ shift on masked-mean-pooled final hidden states, (ii)~final-state coordinate sign-flip rate under layer ablation, (iii)~top-8 principal-angle Read-vs-Control shear between autograd pullback covariance $W_o$ and layer-update covariance $W_c$, and (iv)~normalized transported edit-order sensitivity $\|y_{AB} - y_{BA}\|_2 / (\|y_{AB} - h_{\mathrm{base}}\|_2 + \|y_{BA} - h_{\mathrm{base}}\|_2 + \varepsilon)$ computed on masked-mean-pooled final hidden states after applying two deterministic orthonormal DCT rank-1 edits ($h \mapsto h + \alpha (v^\top h) v$, $\alpha = 0.25$) in pre/post layer order $E_B \circ f_l \circ E_A$ versus $E_A \circ f_l \circ E_B$.
+
+We audit \LiveModels{} cached pretrained models spanning \LiveArchs{} families and \LiveModalities{} modalities (\LiveLayers{} layers): \texttt{gpt2} (12L, Pre-LN Conv1D causal LM, $d=768$), \texttt{distilgpt2} (6L, distilled causal LM, $d=768$), \texttt{Qwen/\allowbreak{}Qwen3-\allowbreak{}Embedding-\allowbreak{}0.6B} (28L, GQA RoPE SwiGLU RMSNorm, $d=1024$), \texttt{bert-\allowbreak{}base-\allowbreak{}uncased} (12L, Post-LN bidirectional MLM, $d=768$), and \texttt{facebook/\allowbreak{}esm2\us{}t12\us{}35M\us{}UR50D} (12L, RoPE bidirectional protein encoder, $d=480$). Text models run on 16 fixed factual sentences (max length 32), and \texttt{ESM-2-35M} runs on 12 protein sequences (max length 48). Because boundary layers often exhibit elevated ablation shifts, every pair is evaluated with exact-midrank Spearman $\rho$ and Freedman--Lane conditional residual permutation ($2{,}000$ permutations) adjusting linearly for ranked boundary depth $\min(l, L-1-l)$ \citep{freedman1983nonstochastic}, followed by joint Benjamini--Hochberg FDR adjustment across all \LiveComparisons{} tests ($80$ per-model $+ 16$ pooled) \citep{benjamini1995controlling}. Linear rank adjustment attenuates monotone boundary-depth confounding but cannot rule out nonlinear or higher-order depth effects.
+
+\subsection{Per-Model Survivors Across Architectures}
+
+After boundary-depth rank adjustment and global \LiveComparisons{}-test BH-FDR control, \PerModelSurvivors{} per-model associations survive at $q_{\mathrm{part}} < 0.05$ across three model families and both modalities (Table~\ref{tab:live_survivors} and Figure~\ref{fig:heatmap}).
+
+\begin{table}[htbp]
+\centering
+\caption{All \PerModelSurvivors{} per-model Freedman--Lane depth-adjusted survivors ($q_{\mathrm{part}} < 0.05$ across \LiveComparisons{} BH-FDR tests) and coherent within-stratum pooled ($N = \LiveLayers{}$) rows (\texttt{code/data/receipts.json}, master SHA-256 \texttt{\MasterCanonShort{}}). Top-$k$ recall evaluates $k = \max(2, \lfloor L/4 \rfloor)$ on marginal predictor ranks. Pooled $\rho_{\mathrm{part}\mid d}$ uses within-stratum residualization matching $q_{\mathrm{part}}$ identically (see \S\ref{sec:failures} for global-slope values).}
+\label{tab:live_survivors}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lllrrrrl@{}}
+\toprule
+Model ($L$) & Weight proxy & Live fragility & $\rho_{\mathrm{marg}}$ & $\rho_{\mathrm{part}\mid d}$ & $q_{\mathrm{part}}$ & Top-$k$ rec. & Status \\
+\midrule
+\texttt{Qwen3-Embedding-0.6B} (28) & $F_{\mathrm{cross}}$ & $\mathrm{edit\_comm}$ & $\QwenCrossCommRho{}$ & $\QwenCrossCommPRho{}$ & $\QwenCrossCommQ{}$ & $\QwenCrossCommTopK{}$ & Survivor \\
+\texttt{Qwen3-Embedding-0.6B} (28) & $F_{\mathrm{intra}}$ & $\mathrm{edit\_comm}$ & $\QwenIntraCommRho{}$ & $\QwenIntraCommPRho{}$ & $\QwenIntraCommQ{}$ & $\QwenIntraCommTopK{}$ & Survivor \\
+\texttt{Qwen3-Embedding-0.6B} (28) & $\mathrm{comm}_w$ & $\mathrm{edit\_comm}$ & $\QwenWCommRho{}$ & $\QwenWCommPRho{}$ & $\QwenWCommQ{}$ & $\QwenWCommTopK{}$ & Survivor (depth-supp.) \\
+\texttt{ESM-2-35M} (12, protein) & $F_{\mathrm{cross}}$ & $\mathrm{edit\_comm}$ & $\EsmCrossCommRho{}$ & $\EsmCrossCommPRho{}$ & $\EsmCrossCommQ{}$ & $\EsmCrossCommTopK{}$ & Survivor \\
+\texttt{bert-base-uncased} (12) & $\kappa_w$ & $\mathrm{ablation}_{L_2}$ & $\BertKappaAblRho{}$ & $\BertKappaAblPRho{}$ & $\BertKappaAblQ{}$ & $\BertKappaAblTopK{}$ & Survivor \\
+\texttt{bert-base-uncased} (12) & $\mathrm{comm}_w$ & $\mathrm{shear}^\circ$ & $\BertCommShearRho{}$ & $\BertCommShearPRho{}$ & $\BertCommShearQ{}$ & $\BertCommShearTopK{}$ & Survivor \\
+\midrule
+Pooled within-stratum $z$ (70) & $\kappa_w$ & $\mathrm{ablation}_{L_2}$ & $\PoolKappaAblRho{}$ & $\PoolKappaAblPRhoWS{}$ & $\PoolKappaAblQWS{}$ & $\PoolKappaAblTopK{}$ & Depth-attenuated null \\
+Pooled within-stratum $z$ (70) & $\kappa_w$ & $\mathrm{sign\_flip}$ & $\PoolKappaFlipRho{}$ & $\PoolKappaFlipPRhoWS{}$ & $\PoolKappaFlipQWS{}$ & $\PoolKappaFlipTopK{}$ & Depth-attenuated null \\
+Pooled within-stratum $z$ (70) & $F_{\mathrm{cross}}$ & $\mathrm{sign\_flip}$ & $\PoolCrossFlipRho{}$ & $\PoolCrossFlipPRhoWS{}$ & $\PoolCrossFlipQWS{}$ & $\PoolCrossFlipTopK{}$ & Best pooled trend (null) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two cross-modal patterns emerge within individual architectures. On both RoPE architectures (\texttt{Qwen3-\allowbreak{}Embedding-\allowbreak{}0.6B} on English text and \texttt{ESM-2-35M} on proteins), cross-layer plaquette norm $F_{\mathrm{cross}}$ associates with transported edit-order sensitivity after depth rank adjustment ($\rho_{\mathrm{part}} = \QwenCrossCommPRho{}$, $q = \QwenCrossCommQ{}$ and $\rho_{\mathrm{part}} = \EsmCrossCommPRho{}$, $q = \EsmCrossCommQ{}$). On \texttt{Qwen3-\allowbreak{}Embedding-\allowbreak{}0.6B}, $F_{\mathrm{intra}}$ also tracks edit sensitivity ($\rho_{\mathrm{part}} = \QwenIntraCommPRho{}$, $q = \QwenIntraCommQ{}$), while $\mathrm{comm}_w$ displays depth suppression: its marginal rank correlation is negative ($\rho_{\mathrm{marg}} = \QwenWCommRho{}$, top-7 recall $\QwenWCommTopK{}$), turning positive only after depth adjustment ($\rho_{\mathrm{part}} = \QwenWCommPRho{}$, $q = \QwenWCommQ{}$). On Post-LN \texttt{bert-base-uncased}, $\kappa_w$ associates with ablation $L_2$ ($\rho_{\mathrm{part}} = \BertKappaAblPRho{}$, $q = \BertKappaAblQ{}$) and $\mathrm{comm}_w$ associates with top-8 shear ($\rho_{\mathrm{part}} = \BertCommShearPRho{}$, $q = \BertCommShearQ{}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3.pdf}
+\caption{Freedman--Lane depth-adjusted partial Spearman $\rho$ across all \LiveModels{} models and the coherent within-stratum pooled stack (Pooled WS, $N = \LiveLayers{}$). Black-framed cells with asterisks mark the \PerModelSurvivors{} pairs surviving global \LiveComparisons{}-test BH-FDR ($q_{\mathrm{part}} < 0.05$). Zero pooled rows survive (\PooledSurvivors{}/16), and Pre-LN Conv1D \texttt{gpt2}/\texttt{distilgpt2} yield zero survivors.}
+\label{fig:heatmap}
+\end{figure}
+
+\subsection{Failure Modes and Methodological Confounds}
+\label{sec:failures}
+
+Five concrete failure modes and methodological limits bound this zero-activation audit:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Pooled Null Under Both Matched Estimators (\PooledSurvivors{}/16 Survivors):} In the upstream receipt, \texttt{summarize\us{}association} paired global-slope partial $\rho$ with within-stratum Freedman--Lane $p$-values. Our derived receipt (\texttt{receipts.json}) reconciles this mismatch from the sealed per-layer data via both coherent matched tuples: (a)~\emph{within-stratum} rank residualization paired with within-model permutation (matching the upstream canonical $p$-values: $\kappa_w$ vs.\ ablation attenuates from $\rho_{\mathrm{marg}} = \PoolKappaAblRho{}$, $p = \PoolKappaAblPMarg{}$ to $\rho_{\mathrm{ws}} = \PoolKappaAblPRhoWS{}$, $q = \PoolKappaAblQWS{}$; $\kappa_w$ vs.\ sign-flip from $\PoolKappaFlipRho{}$, $p = \PoolKappaFlipPMarg{}$ to $\rho_{\mathrm{ws}} = \PoolKappaFlipPRhoWS{}$, $q = \PoolKappaFlipQWS{}$; strongest trend $F_{\mathrm{cross}}$ vs.\ sign-flip $\rho_{\mathrm{ws}} = \PoolCrossFlipPRhoWS{}$, $p = \PoolCrossFlipPWS{}$, $q = \PoolCrossFlipQWS{}$; \PooledSurvivors{}/16 survivors), and (b)~\emph{global-slope} OLS rank residualization paired with unrestricted pooled residual permutation ($\rho_{\mathrm{gs}} = \PoolKappaAblPRhoGS{}$, $\PoolKappaFlipPRhoGS{}$, $\PoolCrossFlipPRhoGS{}$, with $F_{\mathrm{cross}}$ vs.\ sign-flip at $p = \PoolCrossFlipPGS{}$, $q_{96} = \PoolCrossFlipQGS{}$; \PooledGlobalSurvivors{}/16 survivors, minimum $q_{96} = \PooledGlobalMinQ{}$).
+  \item \textbf{Pre-LN Conv1D GPT-2 Inversion and $\sqrt{2}$ Concentration:} On \texttt{gpt2} and \texttt{distilgpt2}, $F_{\mathrm{intra}}$ correlates negatively with ablation sensitivity ($\rho_{\mathrm{marg}} = \GptIntraAblRho{}$, $\rho_{\mathrm{part}} = \GptIntraAblPRho{}$, $q = \GptIntraAblQ{}$ on \texttt{gpt2}; $\rho_{\mathrm{marg}} = \DgptIntraAblRho{}$, $\rho_{\mathrm{part}} = \DgptIntraAblPRho{}$ on \texttt{distilgpt2}). Simultaneously, $F_{\mathrm{cross}}$ concentrates tightly near the random-orthogonal reference scale $\sqrt{2} \approx 1.414$ with minimal dynamic range (\GptCrossMin{}--\GptCrossMax{} on \texttt{gpt2}; \DgptCrossMin{}--\DgptCrossMax{} on \texttt{distilgpt2}; note that the mathematical upper bound is $2$, and both \texttt{gpt2} max $\GptCrossMax{}$ and \texttt{ESM-2} max $\EsmCrossMax{}$ exceed $\sqrt{2}$, Figure~\ref{fig:profiles}(d)).
+  \item \textbf{Sign Reversal of $\kappa_w$ on Qwen3:} On \texttt{Qwen3-Embedding-0.6B}, $\kappa_w$ vs.\ ablation $L_2$ flips from positive marginal ($\rho = \QwenKappaAblRho{}$) to negative depth-adjusted correlation ($\rho_{\mathrm{part}} = \QwenKappaAblPRho{}, q = \QwenKappaAblQ{}$).
+  \item \textbf{Skipped Checkpoint in Installed Runtime:} Locally cached \texttt{Qwen/Qwen3.5-0.8B} was skipped because installed \texttt{transformers 5.1.0} does not recognize \texttt{model\_type: qwen3\_5}.
+  \item \textbf{Adjacent-Layer Serial Dependence:} Because $F_{\mathrm{cross}}^{(l)}$ and $\kappa_w^{(l)}$ share transition edges across adjacent layers $l$ and $l+1$, layer observations are serially dependent, and unrestricted layer permutations need not preserve that dependence structure. All per-model $p$-values and BH-FDR $q$-values therefore remain exploratory observational summaries rather than confirmatory independent-sample tests.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig4.pdf}
+\caption{Per-layer trajectories comparing zero-activation weight proxies against live activation fragility (\texttt{code/data/receipts.json}). (a)~\texttt{Qwen3-Embedding-0.6B} (28L) and (b)~\texttt{ESM-2-35M} (12L protein) show $F_{\mathrm{cross}}$ tracking transported edit-order sensitivity across interior layers. (c)~\texttt{BERT-base} (12L) shows $\kappa_w$ tracking residual-skip ablation $L_2$. (d)~Honest failure mode on Pre-LN Conv1D \texttt{gpt2} (12L): $F_{\mathrm{intra}}$ inverts against boundary ablation spikes while $F_{\mathrm{cross}}$ concentrates near the random-orthogonal reference scale $\sqrt{2}$ (\GptCrossMin{}--\GptCrossMax{}).}
+\label{fig:profiles}
+\end{figure}
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+Reproducible verification requires distinguishing what is recompiled from source versus what is deterministically regenerated from sealed upstream receipts. Table~\ref{tab:verify} lists both layers of the artifact chain.
+
+\begin{table}[htbp]
+\centering
+\caption{Verification ledger for \PaperID{}. Upstream Track~F artifacts are verified independently (\texttt{lake build}, \texttt{src.run\us{}all}); \texttt{make verify} regenerates paper artifacts, runs \texttt{pytest}, and emits SHA-256 digests, which matched identically across two consecutive runs.}
+\label{tab:verify}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Artifact / Gate & Toolchain / Runner & Seal / Count & Verified invariant \\
+\midrule
+\texttt{StratifiedBundle.lean} & \LeanToolchain{} (\texttt{lake build}, upstream) & \LeanTheoremCount{} thms (\texttt{\LeanHashShort{}}) & \LeanSorryCount{} \texttt{sorry}, \LeanAxiomCount{} custom axioms, \texttt{-DwarningAsError=true}; \LeanZeroAxCount{} zero-axiom thms \\
+\texttt{f\us{}core\us{}parity.json} & NumPy (\texttt{--mode core}, upstream) & \texttt{\CoreCanonShort{}} & $d = \CoreDim{}$ shadow witness + \ChamberExperts{}-expert nearest-wall sweep \\
+\texttt{f\us{}gauge\us{}bundle} receipt & PyTorch CPU (\texttt{--mode full}, upstream) & \texttt{\MasterCanonShort{}} & \LiveModels{} models, \LiveLayers{} layers, \LiveComparisons{} BH-FDR tests, Freedman--Lane \\
+\texttt{code/data/receipts.json} & \texttt{make verify} (\texttt{generate\us{}artifacts.py}) & SHA-256 logged & Reconciles pooled estimators; emits macros, metadata, Figs.~\ref{fig:core_isolation}--\ref{fig:profiles} \\
+Invariant test suite & \texttt{pytest -q tests} & All pass & Checks hashes, Lean counts, both pooled nulls, explainer parity, stealth \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Independently running \texttt{lake build} and \texttt{\#print axioms} on upstream \texttt{StratifiedBundle.lean} under \LeanToolchain{} confirms all \LeanTheoremCount{} declarations with \texttt{-DwarningAsError=true}, \LeanSorryCount{} \texttt{sorry}, \LeanAxiomCount{} custom axioms, and \LeanZeroAxCount{} entirely axiom-free constructive theorems (note that \texttt{make verify} does not itself recompile Lean or automatically diff two builds). Within this paper package, \texttt{make verify} regenerates \texttt{code/data/receipts.json}, \texttt{paper/generated\us{}macros.tex}, \texttt{deixiv/metadata.json}, \texttt{deixiv/citation.bib}, all four vector PDFs and 300-DPI PNGs, and \texttt{paper/main.pdf}, runs \texttt{pytest}, and prints SHA-256 digests; comparing two consecutive clean invocations of \texttt{make verify} confirms byte-identical digests across all 13 outputs. Every experimental table cell in Tables~\ref{tab:chamber} and~\ref{tab:live_survivors} and every core quantitative figure in \texttt{paper/main.tex} is injected via \texttt{generated\us{}macros.tex}, while \texttt{pytest} verifies key receipt numbers against \texttt{deixiv/explainer.json} and \texttt{deixiv/metadata.json}.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Circuit Tracing, Transcoders, and Readout--Control Gaps.}
+Anthropic's circuit tracing program replaces MLP blocks with cross-layer transcoders to recover sparse, prompt-specific attribution graphs and study internal language-model biology \citep{ameisen2025circuit,lindsey2025biology}. Complementary geometric analyses show that concept representations follow curved manifolds where off-manifold linear nudges cause collateral drift \citep{wurgaft2026manifold}. Our discrete bundle observables sit alongside attribution graphs: inspired by balanced realization theory \citep{moore1981principal} and lattice gauge connections \citep{wilson1974confinement}, they formalize separate conditions for path independence, edit commutation, and Gramian balance, though no theorem here proves that static weight plaquettes detect causal transport curvature in nonlinear transformers.
+
+\paragraph{Latent Reasoning, Alignment Faking, and Monitorability Limits.}
+Empirical demonstrations of alignment faking show that models can preserve prior preferences in controlled training-versus-deployment setups while complying strategically under monitoring \citep{greenblatt2024alignment}. Anthropic's December 2026 Alignment Risk Update highlights a broader oversight pressure: as frontier models perform stronger unverbalized (No-CoT) latent reasoning without writing intermediate steps, text-based chain-of-thought monitors lose visibility \citep{anthropic2026alignment}. Formal complexity bounds further show that deciding whether a size-bounded \emph{globally} sufficient circuit exists in general MLPs is $\Sigma_2^p$-complete, whereas local sufficient-circuit variants are NP-complete \citep{adolfi2025complexity}, motivating piecewise-linear formal circuit checks \citep{hadad2026formal}. Block-Diagonal Holonomy Isolation proposes an architectural complement to white-box monitoring that remains to be tested in live training.
+
+\paragraph{Gauge Inspiration, Spectral Context, and Open Theoretical Directions.}
+Discrete plaquette defects originate in lattice gauge theory \citep{wilson1974confinement}, and piecewise-linear region counts establish polyhedral partitioning in deep ReLU networks \citep{montufar2014linear}. Two published mathematical results provide theoretical context for future extensions without being proved or empirically tested here: (i)~Crouzeix--Palencia $(1+\sqrt{2})$-spectral-set bounds over the numerical range \citep{crouzeix2017numerical}, a candidate tool for analyzing transient norm amplification in asymmetric non-normal attention maps; and (ii)~multi-environment latent identifiability in nonlinear ICA and iVAE \citep{khemakhem2020variational}, which establishes recovery up to equivalence transformations under conditional structural assumptions. Two further themes, flatness--width capacity trade-offs for flat memory blocks and topological edge stability of routing complexes under parameter drift, stand strictly as open proposed research directions.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Modeling layered networks through a stratified fiber bundle vocabulary organizes four interpretability observables under explicit conditional mathematics. In \LeanToolchain{}, \LeanTheoremCount{} theorems formalize four independent sufficient guarantees (plaquette flatness, conjugated orthogonal slot commutation, Gramian balance, and dominating wall margins), four existential counterexamples, and conditional block-diagonal isolation. Empirically, nearest-wall-normal sweeps bracket $\eta = 1$ with a clean fidelity drop on a \ChamberExperts{}-expert surrogate, while our zero-activation audit exposes both per-architecture structure (\PerModelSurvivors{} depth-adjusted survivors on \texttt{Qwen3-Embedding-0.6B}, \texttt{ESM-2-35M}, and \texttt{BERT-base}) and clear boundaries (\PooledSurvivors{}/16 pooled survivors under both matched estimators, plus Pre-LN GPT-2 inversion and $\sqrt{2}$ concentration).
+
+The central architectural hypothesis emerging from this formalization is \emph{Block-Diagonal Holonomy Isolation}. As frontier systems perform more unverbalized No-CoT reasoning where surface CoT monitors lose visibility \citep{anthropic2026alignment}, exploring architectures that structurally isolate flat, commuting memory/safety blocks from curved reasoning blocks offers a falsifiable design path, backed at the finite matrix-algebra level by our zero-axiom coexistence witness.
+
+Three empirical tests are required before this algebraic blueprint can inform production training. First, training small-to-medium language models with explicit block-diagonal or cross-block-penalized connections must test whether factual edit commutativity and reasoning capability actually coexist under gradient descent. Second, computing exact all-pairs Euclidean wall margins $\delta(h)$ directly on production MoE router weights (\texttt{DeepSeek-V3.2-671B} and peers) will replace our shared-surrogate calibration with direct margin measurements. Third, evaluating activation-conditioned Jacobian plaquettes should determine whether Pre-LN Conv1D networks exhibit genuine geometric differences or merely saturate static weight-only proxies.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

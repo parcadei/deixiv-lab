@@ -1,0 +1,312 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.60in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{0.5pt}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.1ex plus 0.25ex minus 0.15ex}{0.45ex plus 0.1ex}
+\titlespacing*{\subsection}{0pt}{0.82ex plus 0.18ex minus 0.1ex}{0.28ex plus 0.08ex}
+
+\setlength{\parskip}{0.24em}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6.5pt plus 2pt minus 2pt}
+\emergencystretch=1.8em
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Flow-Matching Adjoints \& Selective SSM Green's Functions}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Beyond Transformers: Time-Varying Diffusion/Flow-Matching Adjoints\\and Selective Mamba/SSM Green's Functions}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Can mechanistic interpretability move beyond self-attention to continuous-time Flow-Matching trajectories and attention-free selective state-space models (SSMs) with exact algebraic guarantees?
+\textbf{Methods.} We formalize \LeanDeclCount{} zero-dependency \LeanToolchain{} declarations (zero proof gaps, zero custom axioms) covering discrete ODE adjoint duality, \texttt{BlockDiag4} Euler and true unscaled Heun isolation, selective SSM Green's-function expansion, $\mathrm{GL}(d,\mathbb{Z})$ gauge invariance, and overwrite bounds. We run deterministic 3-seed PyTorch benchmarks across $K{=}\FlowSteps{}$ Flow-Matching steps and $T{=}\SSMSeqLen{}$ pure Selective SSM tokens (zero attention layers), plus a read-only check on all \LfmNumLayers{} ShortConv layers of \texttt{LiquidAI/LFM2.5-1.2B-Instruct} (\LfmHidden{} channels).
+\textbf{Results.} With zero gauge weight and held-out $\varepsilon{=}\FlowEps{}$ prototype shifts, strict \texttt{BlockDiag4} Flow-Matching reaches Spearman $\rho_{\mathrm{sem}}{=}\StrictRhoSem{}\pm\StrictRhoSemStd{}$ and $\rho_{\mathrm{tex}}{=}\StrictRhoTex{}\pm\StrictRhoTexStd{}$ (population std; peaks at steps 9 and 24), aggregate adjoint parity max $\FlowAdjointErr{}$ (strict-only $1.00{\times}10^{-9}$), and exact $0.0$ bidirectional Euler/Heun bleed and early texture drift (vs.\ $\DenseHeunPRBleed{}$ dense bleed). In pure Selective SSMs, fixed-gate Green's patching on an externally gated linear core achieves $R^2{=}1.000$ (signed vector error $\SSMGreensErr{}$; naive state-norm $R^2{=}\SSMNaiveRtwo{}$), $\mathrm{GL}(8)$ drift $\SSMGlDrift{}$, $0/\SSMBoundChecks{}$ bound violations, unconfounded $\mathrm{GL}(8)$ equivalence AUROC $1.000$ (vs.\ $\SSMAurocRaw{}$ raw cosine), and $0.0$ overwrite bleed in the 4-cell \texttt{BlockDiag4} network (vs.\ $\SSMDenseOwBleed{}$ in 2-cell dense). Across all \LfmNumLayers{} \texttt{LFM2.5} ShortConv layers, fixed-gate Green's $R^2{=}1.000$ (error $\LfmPatchErr{}$, $\mathrm{GL}(32)$ drift $\LfmGlDrift{}$), while full \LfmHidden{}-channel squared-norm FIR weight energy shifts from \LfmLzeroDelayed{} delayed lag at L0 to \LfmLfifteenLagZero{} lag-0 at L15. Extending gauge invariance to biological representational drift \citep{lee2026smds} (\StiefelLeanDeclCount{}/\StiefelLeanDeclCount{} additional \LeanToolchain{} theorems), an exact horizontal Berry-phase loop on $\mathrm{St}(3,2){\to}\mathrm{Gr}(3,2)$ ($\max\|W_{\mathrm{step}}\|_F{=}\StiefelMaxStepWFro{}$) closes at $d_G{=}0.00{\times}10^{0}$ yet accumulates $90.000000^\circ$ fiber holonomy that collapses a fixed decoder to $R^2{=}\StiefelNaiveRtwo{}$ (restored to $\StiefelCompErr{}$ by $C_K W_{\mathrm{loop}}^\top$); real macaque PMd recordings (\texttt{DANDI:000139}, \PmdUnits{} units, \PmdTrials{} trials) and $O(d)$-invariant spectral detectors confirm both the Grassmann blind spot and its cure ($\mathrm{AUROC}{=}\SmdsSvAuroc{}$, $\mathrm{FPR}{=}\SmdsSvFpr{}$).
+\textbf{Scope.} Module~A studies 16-D MLP velocity fields rather than frontier image diffusion transformers. Exact $R^2{=}1.000$ Green's parity assumes input-dependent gates fixed at baseline; dense \texttt{LFM2.5} checks use a 32-channel slice, and Lean theorems cover exact $\mathbb{Z}$ and $\mathbb{Q}$ rather than floating-point arithmetic.
+\end{abstract}
+
+\section{Why Leave Attention Behind?}
+
+Many residual-stream interpretability tools assume a discrete stack of layers writing to a shared residual stream. That assumption breaks on two model families outside standard autoregressive Transformers: continuous-time generative flows integrate a velocity field over noise levels $t\in[0,1]$, while selective state-space models (SSMs) compress history into a time-varying hidden state with zero attention matrices. Volume~I diagnosed these limits directly in \texttt{DiT-XL/2} \citep{dei_2026_0003}, where layout transfer peaked ahead of class transfer and confounded static probes failed to isolate generative phases.
+
+This paper supplies a constructive algebraic and empirical analysis for both non-Transformer regimes. Rather than re-deriving existing monograph machinery, we cite \texttt{BlockDiag4} fiber partitioning from \citet{dei_2026_0010,dei_2026_0017} (isolating protected fact and safety fibers $(F,S)$ from nuisance and texture fibers $(P,R)$) and \texttt{OP-6B} pullback sensitivity from \citet{dei_2026_0020} (here evaluated with zero gauge weight). Our new contributions are exact discrete ODE adjoint pullback laws, causal Green's-function attribution with $\mathrm{GL}(d)$ gauge invariance for selective SSMs, \LeanDeclCount{} machine-checked \LeanToolchain{} declarations, and deterministic empirical tests across synthetic and pretrained weights.
+
+We organize the evidence around two independent benchmarks and one real-weight cross-check. First, Module~A tests whether time-indexed adjoint pullbacks locate semantic and texture bifurcations without peeking at held-out edits, and whether \texttt{BlockDiag4} eliminates bidirectional bleed across $K{=}\FlowSteps{}$ ODE steps. Second, Module~B tests whether causal Green's kernels explain token influence and basis-invariant model equivalence in attention-free SSMs across $T{=}\SSMSeqLen{}$ tokens. Finally, we evaluate exact ShortConv Green's parity and lag-weight energy profiles across all \LfmNumLayers{} convolutional layers of pretrained \texttt{LiquidAI/LFM2.5-1.2B-Instruct} \citep{liquidai2025lfm25,liquidai2025lfm2}.
+
+\section{Exact Algebraic Foundations}
+
+Before running neural experiments, we verify every core identity in \LeanToolchain{} \citep{demoura2021lean4} using only \texttt{import Init}, exact integer ($\mathbb{Z}$) and rational ($\mathbb{Q}$) arithmetic, and \texttt{-DwarningAsError=true}. All \LeanDeclCount{} audited declarations pass with zero proof gaps, zero floating-point types, zero compiler-trust tactics, and zero custom axioms. Table~\ref{tab:lean} summarizes the public theorems, anti-vacuity counterexamples, and concrete witnesses.
+
+\subsection{Flow-Matching Adjoints and Isolation}
+
+A linearized discrete ODE rollout propagates an initial perturbation $\delta x_0$ to $\delta x_K$ through step Jacobian matrices $M_k$, giving $\delta x_{k+1} = M_k \delta x_k$ (distinct from continuous-time adjoint ODEs). Pulling a terminal probe covector $w$ backward through the transposed step operators yields an exact duality between forward perturbations and backward sensitivity:
+\begin{equation}
+  \langle w,\, \delta x_K \rangle = \bigl\langle M_0^\top M_1^\top \cdots M_{K-1}^\top w,\, \delta x_0 \bigr\rangle.
+  \label{eq:flow_adjoint}
+\end{equation}
+For Euler steps $M_k = I + h J_k$, \texttt{euler\_ode\_time\_pullback\_chain} proves Equation~\eqref{eq:flow_adjoint} inductively over $\mathbb{Z}$ for arbitrary horizon $K$. For second-order Heun steps, \texttt{flow\_ode\_time\_pullback\_chain} proves exact duality for the scaled step $2I + h(J_0 + J_1) + h^2 J_1 J_0$ over $\mathbb{Z}$, avoiding division inside integer rings (matching the Lean definition directly; the upstream docstring carries an extra factor $h$).
+
+To separate semantic and texture windows, \texttt{flow\_bifurcation\_sensitivity\_separation} proves a conditional product bound over $\mathbb{Q}$: given nonempty matched-length windows with strictly positive, pointwise dominated gains (semantic over texture early, reversed late), cumulative product sensitivity separates strictly in both windows. For architectural isolation, we partition states into four fibers $(f, s, p, r)$ where protected velocity blocks $v_f, v_s$ ignore $(p, r)$ while nuisance blocks $v_p, v_r$ may read $(f, s)$ unilaterally. Assuming matched initial protected coordinates $(f,s)$ and identical protected velocity blocks $(v_f, v_s)$, two inductive theorems prove exact zero nuisance-induced bleed on $(f, s)$ across arbitrary horizon $K$: \texttt{blockdiag4\_flow\_\allowbreak concept\_\allowbreak isolation} covers Euler steps over $\mathbb{Z}$, and \texttt{blockdiag4\_heun\_\allowbreak flow\_concept\_\allowbreak isolation\_rat} covers true unscaled Heun predictor-corrector steps $x_{k+1} = x_k + \frac{h}{2}(v(x_k, k) + v(x_k + h v(x_k, k), k{+}1))$ over $\mathbb{Q}$. An anti-vacuity theorem, \texttt{dense\_flow\_\allowbreak bleeds\_after\_\allowbreak one\_step}, proves that coupling texture into the semantic block causes strictly nonzero bleed after one step.
+
+\subsection{SSM Green's Functions and Gauge}
+
+Consider a time-varying selective SSM layer governed by $h_t = A_t h_{t-1} + B_t x_t$ with zero initial state and readout $y_t = C_t h_t$. Because $A_t, B_t, C_t$ depend on the input sequence, global convolutions no longer apply, yet holding the gate trajectory fixed leaves an exact causal linear operator linking input token $s$ to output token $t$:
+\begin{equation}
+  y_t = \sum_{s=0}^{t} G_{t \leftarrow s}\, x_s, \qquad
+  G_{t \leftarrow s} =
+  \begin{cases}
+    C_t \bigl(A_t A_{t-1} \cdots A_{s+1}\bigr) B_s, & s \le t,\\
+    0, & s > t,
+  \end{cases}
+  \label{eq:ssm_greens}
+\end{equation}
+with the empty product equal to $I$ at $s{=}t$. Theorem~\texttt{ssm\_greens\_function\_exact\_decomposition} proves Equation~\eqref{eq:ssm_greens} over $\mathbb{Z}$ for arbitrary sequence lengths, arbitrary state dimension $d$, and arbitrary matrices $(A_k, B_k, C_k)$. Transforming latent coordinates by any invertible basis matrix $P \in \mathrm{GL}(d, \mathbb{Z})$ sends $A_k' = P A_k P^{-1}$, $B_k' = P B_k$, and $C_k' = C_k P^{-1}$. Adjacent factors $P^{-1} P = I$ cancel at every step inside the propagator $A_t A_{t-1}\cdots A_{s+1}$, so \texttt{ssm\_greens\_gauge\_invariance} proves $G'_{t\leftarrow s} = G_{t\leftarrow s}$ exactly.
+
+Two final theorems bound selective overwriting and isolate protected slots from nuisance changes. Over $\mathbb{Q}$, theorem \texttt{ssm\_selective\_\allowbreak overwrite\_bound} proves $|G_{t\leftarrow s}| \le |C_t|\,\rho^{t-s}\,|B_s|$ when $0 \le \alpha_k \le \rho$ (exponential decay for $\rho < 1$). Over $\mathbb{Z}$, assuming matched protected inputs, states, and layer parameters, \texttt{blockdiag4\_ssm\_zero\_overwrite} (at $T{=}64$ via the suffix-\texttt{\_64} corollary) proves zero nuisance-induced overwrite and readout bleed on $(f, s)$ slots, without claiming retention against intrinsic protected-channel decay. A one-token dense counterexample is proved in \texttt{dense\_ssm\_overwrites\_protected\_slot}. Of the six concrete witnesses, two ($K{=}32$ Euler isolation and $T{=}64$ SSM zero-overwrite) require zero axioms, and four require only \texttt{propext} despite upstream \texttt{\_zero\_axiom} suffixes.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.40\textwidth}p{0.39\textwidth}l@{}}
+\toprule
+Declaration (\texttt{DiffusionAndSSMInterp.lean}) & Scope and proved statement & Axioms \\
+\midrule
+\texttt{flow\_ode\_time\_pullback\_chain} & Euler and scaled Heun adjoint duality over $\mathbb{Z}$, any $K$ & \texttt{propext, choice, Quot} \\
+\texttt{flow\_bifurcation\_sensitivity\_separation} & Conditional early/late product dominance over $\mathbb{Q}$ & \texttt{propext, choice, Quot} \\
+\texttt{blockdiag4\_flow\_concept\_isolation} & Exact $0$ bleed on $(F,S)$, Euler over $\mathbb{Z}$, any $K$ & \texttt{propext, choice, Quot} \\
+\texttt{blockdiag4\_heun\_flow\_concept\_isolation\_rat} & Exact $0$ bleed on $(F,S)$, unscaled Heun over $\mathbb{Q}$ & \texttt{propext, choice, Quot} \\
+\texttt{dense\_flow\_bleeds\_after\_one\_step} & Coupled dense Euler step leaks strictly nonzero bleed & \texttt{[]} (zero axioms) \\
+\texttt{ssm\_greens\_function\_exact\_decomposition} & Causal $y_t = \sum_{s\le t} G_{t\leftarrow s} x_s$ over $\mathbb{Z}$, any $d$ & \texttt{propext, choice, Quot} \\
+\texttt{ssm\_greens\_gauge\_invariance} & Exact $G'_{t\leftarrow s} = G_{t\leftarrow s}$ for $P \in \mathrm{GL}(d,\mathbb{Z})$ & \texttt{propext, choice, Quot} \\
+\texttt{ssm\_selective\_overwrite\_bound} & $|G_{t\leftarrow s}| \le |C_t|\,\rho^{t-s}\,|B_s|$ over $\mathbb{Q}$ & \texttt{propext, choice, Quot} \\
+\texttt{blockdiag4\_ssm\_zero\_overwrite\_64} & Exact $0$ overwrite and readout bleed at $T{=}64$ & \texttt{propext, choice, Quot} \\
+\texttt{dense\_ssm\_overwrites\_protected\_slot} & Dense SSM overwrites protected slot in 1 token & \texttt{[]} (zero axioms) \\
+\texttt{witness\_blockdiag4\_*\_zero\_axiom} (2) & Concrete $K{=}32$ flow and $T{=}64$ SSM witnesses & \texttt{[]} (zero axioms) \\
+\texttt{witness\_*\_zero\_axiom} (4) & $\mathrm{GL}(2,\mathbb{Z})$ shear, adjoint, $y_2$ Green's, gauge & \texttt{propext} \\
+\bottomrule
+\end{tabular}
+\caption{Selected theorems from the \LeanDeclCount{}-declaration audited \LeanToolchain{} suite (\texttt{code/DiffusionAndSSMInterp.lean}, SHA-256 \LeanShaShort{}). Across all \LeanDeclCount{} declarations, \LeanZeroAx{} require zero axioms, \LeanPropextOnly{} use only \texttt{propext}, \LeanPropextQuot{} uses \texttt{propext, Quot.sound}, and \LeanStdThree{} use the standard triple. Four concrete witnesses carry upstream \texttt{\_zero\_axiom} suffixes yet report \texttt{[propext]} under \texttt{\#print axioms}; the upstream file is kept byte-identical to preserve its digest.}
+\label{tab:lean}
+\end{table}
+
+\section{Time-Varying Flow Matching}
+
+We now test whether continuous-time adjoint pullbacks recover generative bifurcation timing and whether \texttt{BlockDiag4} prevents cross-fiber bleed inside trained PyTorch velocity networks. All measurements derive from the canonical three-seed receipt (\texttt{seeds = [11, 29, 47]}) with zero overlap across train, calibration, and evaluation splits.
+
+\subsection{Benchmark and Controls}
+
+Each trajectory moves in $\mathbb{R}^{16}$, partitioned into four 4-D fibers: semantic macro-layout ($F$), safety ($S$), nuisance palette ($P$), and fine texture ($R$). Normalized logistic interpolation schedules place peak semantic velocity slope early (center $0.26$, width $0.065$), safety mid-trajectory (center $0.45$, width $0.14$), nuisance linearly, and texture late (center $0.74$, width $0.065$), with moderate empirical correlation ($+0.35 x_F$) added to $R$ so unconstrained models naturally learn cross-fiber coupling. We generate strictly disjoint splits ($384$ train, $128$ cal, $128$ eval; zero overlap across all pairs) and integrate $K{=}\FlowSteps{}$ steps with AdamW ($\text{lr}{=}3.5\times 10^{-3}$, weight decay $10^{-4}$, $420$ steps, batch size $64$).
+
+We compare three SiLU MLP velocity architectures using 16-D sinusoidal time embeddings: \texttt{dense} (hidden width $64$, fully coupled), \texttt{blockdiag4\_unilateral} (hidden width $48$ per fiber, unilateral $(F,S)\to(P,R)$ bridge), and \texttt{blockdiag4\_strict} (width $48$ per fiber, zero cross-fiber edges in both directions). All $9/9$ trained models reduce MSE loss from start to end. To avoid tautological validation, time-indexed pullback sensitivity $F_k = \mathbb{E}[\|\Pi h J_v(x_k, t_k)^\top g_{k+1}\|_2]$ (with $g_{k+1}=\nabla_{x_{k+1}}\langle w, x_K\rangle$, $h{=}1/32$, left-endpoint $t_k{=}k/32$, and fiber projector $\Pi$) sets gauge weight to $0.0$. Live causal validation injects the step-$k$ velocity difference $h\bigl(v(x_k{+}\delta, t_k){-}v(x_k, t_k)\bigr)$ into the next Heun state $x_{k+1}$ using held-out finite prototype shifts ($\varepsilon{=}\FlowEps{}$) along $[0.6,-1.1,0.9,0.4]$ on $F$ and $[-0.5,1.0,0.7,-0.8]$ on $R$ (not a full perturbed corrector step). We report an untrained random-init control, a nonconstant state-norm control, and a constant time-averaged probe baseline (undefined Spearman returned as $0.0$ by convention), plus reverse bleed via the terminal-output coordinatewise Jacobian over $j\in\{0,\dots,7\}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig1_flow_bifurcation.pdf}
+\caption{Module~A time-indexed pullback sensitivity across $K{=}\FlowSteps{}$ Flow-Matching ODE steps (\texttt{code/data/v3\_7\_diffusion\_ssm\_receipt.json}, seeds $[11,29,47]$). \textbf{(a)} Mean $\pm$ population std fiber-projected pullback sensitivity $F_k$ for strict \texttt{BlockDiag4} with zero gauge weight, peaking at $k{=}9$ (left-endpoint $t_9{=}0.281$, midpoint $0.297$) for semantic fiber $F$ and $k{=}24$ ($t_{24}{=}0.750$, midpoint $0.766$) for texture fiber $R$. \textbf{(b)} Spearman rank correlation predicting live held-out velocity-difference causal damage ($\varepsilon{=}\FlowEps{}$) across all 32 steps. Strict \texttt{BlockDiag4} reaches $\rho_{\mathrm{sem}}{=}\StrictRhoSem{}$ and $\rho_{\mathrm{tex}}{=}\StrictRhoTex{}$; the constant baseline returns $0.0$ by convention.}
+\label{fig1}
+\end{figure}
+
+\subsection{Bifurcation and Isolation Results}
+
+Figure~\ref{fig1} shows that time-indexed adjoint pullbacks accurately track causal perturbation damage across the full denoising trajectory. In \texttt{float64}, empirical discrete adjoint parity agrees with centered finite differences with aggregate maximum error $\FlowAdjointErr{}$ (dense Euler seed~47; strict-only max $1.00{\times}10^{-9}$) across all Euler and Heun rollouts, and the algebraic $\mathrm{GL}(16)$ covector-vector pairing $\langle w P^{-1}, P x\rangle = \langle w, x\rangle$ (condition number $6.0$) holds to $\FlowGaugeErr{}$. Every trained model separates early semantic from late texture windows above $1.2\times$ on both ratios, whereas the untrained random-init control stays near chance ($\UntrEarlyRatio{}\pm\UntrEarlyStd{}$ early, $\UntrLateRatio{}\pm\UntrLateStd{}$ late). On strict \texttt{BlockDiag4}, the nonconstant state-norm control yields negative semantic correlations ($-0.746$, $-0.545$, $-0.630$) and weaker texture correlations ($0.517$, $0.298$, $0.257$).
+
+Architecture strongly governs both ranking precision and cross-fiber bleed (Table~\ref{tab:flow} and Figure~\ref{fig2}). Strict \texttt{BlockDiag4} reaches $\rho_{\mathrm{sem}}{=}\StrictRhoSem{}\pm\StrictRhoSemStd{}$ and $\rho_{\mathrm{tex}}{=}\StrictRhoTex{}\pm\StrictRhoTexStd{}$ with peak steps locked at $9.0\pm 0.0$ and $24.0\pm 0.0$ across every seed, while driving Euler and Heun bleed in both directions, coordinatewise reverse Jacobian bleed, reverse parameter gradient bleed, and early semantic surgery texture drift to exact $0.0$. By contrast, \texttt{dense} suffers $\DenseHeunPRBleed{}$ Heun $P,R\to F,S$ bleed, $\DenseHeunFSBleed{}$ $F,S\to P,R$ bleed, and $\DenseRevJacBleed{}$ reverse Jacobian bleed, with early semantic surgery drifting texture by $0.542$ to $1.044$. In \texttt{blockdiag4\_unilateral}, reverse bleed onto $(F,S)$ vanishes exactly ($0.0$), while the allowed forward bridge produces $\UnilHeunFSBleed{}$ $F,S\to P,R$ bleed and degrades unprojected 16-D texture pullback rank correlation to $0.516$--$0.654$ (versus $\UnilRhoTex{}$ when projected onto $R$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Architecture & $\rho_{\mathrm{sem}}$ (mean$\pm$std) & $\rho_{\mathrm{tex}}$ (mean$\pm$std) & Peak $k_{\mathrm{sem}}/k_{\mathrm{tex}}$ & $P,R{\to}F,S$ & $F,S{\to}P,R$ & Rev.\ Jac. & Rev.\ Param. \\
+\midrule
+\texttt{dense} & $\DenseRhoSem{}\pm\DenseRhoSemStd{}$ & $\DenseRhoTex{}\pm\DenseRhoTexStd{}$ & $9.3 / 24.0$ & $\DenseHeunPRBleed{}$ & $\DenseHeunFSBleed{}$ & $\DenseRevJacBleed{}$ & $10.156$ \\
+\texttt{blockdiag4\_unilateral} & $\UnilRhoSem{}\pm\UnilRhoSemStd{}$ & $\UnilRhoTex{}\pm\UnilRhoTexStd{}$ & $9.0 / 24.3$ & $\mathbf{0.0}$ & $\UnilHeunFSBleed{}$ & $\mathbf{0.0}$ & $\mathbf{0.0}$ \\
+\texttt{blockdiag4\_strict} & $\mathbf{\StrictRhoSem{}\pm\StrictRhoSemStd{}}$ & $\mathbf{\StrictRhoTex{}\pm\StrictRhoTexStd{}}$ & $9.0 / 24.0$ & $\mathbf{0.0}$ & $\mathbf{0.0}$ & $\mathbf{0.0}$ & $\mathbf{0.0}$ \\
+\bottomrule
+\end{tabular}
+\caption{Module~A three-seed summary ($K{=}\FlowSteps{}$ steps, held-out $\varepsilon{=}\FlowEps{}$ shifts, \texttt{code/data/v3\_7\_diffusion\_ssm\_receipt.json}). Bleed columns report maxima over all seeds, steps, and protected coordinates under Heun integration; Euler bleed is identically $0.0$ in both directions for \texttt{blockdiag4\_strict} (and $0.0$ on $P,R{\to}F,S$ for unilateral). Dense reverse parameter gradient bleed peaks at $10.156$ (seed~29).}
+\label{tab:flow}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig2_flow_isolation.pdf}
+\caption{Cross-fiber bleed and semantic surgery collateral drift in Module~A ($K{=}\FlowSteps{}$ ODE steps, \texttt{code/data/v3\_7\_diffusion\_ssm\_receipt.json}). \textbf{(a)} Maximum Heun forward bleed ($P,R\to F,S$ and $F,S\to P,R$) and terminal-output coordinatewise reverse input Jacobian bleed across all eight protected coordinates. \textbf{(b)} Mean (with early-edit maximum-seed ticks) texture $R$ $L_2$ drift caused by semantic surgery on $F$ at the early semantic peak versus the late texture peak. Strict \texttt{BlockDiag4} drives every measured bleed and drift path to exact $0.0$.}
+\label{fig2}
+\end{figure}
+
+\section{Pure Selective SSMs}
+
+Module~B removes self-attention entirely and evaluates Green's-function attribution, basis-change gauge invariance, and protected-slot isolation across $T{=}\SSMSeqLen{}$-token sequences.
+
+\subsection{Recurrence and Recall Task}
+
+Each token $x_t \in \mathbb{R}^{16}$ holds four 4-D partitions: a protected fact emitted at $t{=}0$ ($F$), a protected safety vector emitted at $t{=}1$ ($S$), a continuous distractor stream ($P$, $\sigma{=}0.85$), and an associative memory stream ($R$) containing an early value at $t_{\mathrm{wr}}\in[4,19]$ and a selective overwrite event at $t_{\mathrm{ow}}\in[36,51]$. Splits contain $256$ train, $64$ cal, and $64$ eval sequences with zero overlap both over full length $T{=}64$ and after truncating to prefix length $24$. We train pure input-gated selective SSMs (zero attention layers) with AdamW ($\text{lr}{=}4\times 10^{-3}$, weight decay $10^{-4}$, $45$ epochs, batch size $32$, gradient clip $2.0$): \texttt{DensePureSSMNet} (two sequential SSM cells, state dim $32$, LayerNorm residual skip) and \texttt{BlockDiag4PureSSMNet} (four interconnected SSM cells, state dim $8$ per fiber, with paths $F/S\to P\to R$ reaching three sequential cell applications, so depths are not matched). All $6/6$ models decrease training loss, and every \texttt{ssm\_p} parameter receives nonzero gradients.
+
+To test exact operator theory alongside nonlinear training, we run three checks per seed. First, an \emph{externally gated}, time-varying linear SSM core ($d{=}8$, $T{=}64$, one trajectory per seed, non-diagonal base spectrum $0.60$--$0.95$) applies scalar gate multipliers sampled independently from the 4-D input stream, verifying exact decomposition, causal token-patching $R^2$ ($96$ patch pairs per seed at $t\in\{31,63\}$), the scalar-bound numerical check ($288$ total checks; tolerance $10^{-9}$ rel.\ $+ 10^{-12}$ abs.), and $\mathrm{GL}(8)$ invariance (condition number $6.0$). Second, we test unconfounded gauge-equivalence detection on $12$ positive twins and $12$ perturbed negatives ($A_t + 0.03\,\mathcal{N}(0,1)$) per seed, scrambling \emph{both} classes with independent random $\mathrm{GL}(8)$ matrices (minimum singular value $0.3$) so raw state cosine cannot rely on unscrambled negatives. Third, we test diagonal Green's attribution on one randomly initialized, genuinely input-gated SiLU \texttt{PureSelectiveSSMCell} (gates fixed at baseline) and measure adversarial overwrite stress ($24$ eval sequences: $P{+}3.0$, $-2.5R{+}2.0$), baseline-input reverse Jacobians, and unfixed nonlinear causal patching ($12$ eval sequences).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Module~B Metric (3-Seed Summary, $T{=}\SSMSeqLen{}$) & Value & Baseline / Contrast & Source / Condition \\
+\midrule
+Exact decomposition error $|y_t - \sum_{s\le t} G_{t\leftarrow s} x_s|$ & $\SSMDecompErr{}$ & --- & \texttt{float64}, $d{=}8$ core \\
+Green's causal patching $R^2$ (norm / signed vec.) & $1.000 / 1.000$ & $\SSMNaiveRtwo{}\pm\SSMNaiveRtwoStd{}$ (state norm) & Fixed gates, $T{=}64$ \\
+Green's max signed vector error & $\SSMGreensErr{}$ & $\rho{=}0.010$ (state norm) & Fixed gates, $t\in\{31,63\}$ \\
+SiLU-gated cell Green's $R^2$ (norm / signed vec.) & $1.000 / 1.000$ & --- & Fixed gates, max err $2.98{\times}10^{-16}$ \\
+$\mathrm{GL}(8)$ gauge drift $|G' - G|$ ($\mathrm{cond}{=}6.0$) & $\SSMGlDrift{}$ & --- & Non-orthogonal basis \\
+Overwrite decay bound violations & $0 / \SSMBoundChecks{}$ & --- & $\rho_u \in [0.832, 0.893]$ \\
+Unconfounded $\mathrm{GL}(8)$ equivalence AUROC & $\mathbf{1.000\pm 0.000}$ & $\SSMAurocRaw{}\pm\SSMAurocRawStd{}$ (raw cos.) & Both classes scrambled \\
+\texttt{BlockDiag4} $(F,S)$ overwrite / rev.\ Jac.\ / param. & $\mathbf{0.0 / 0.0 / 0.0}$ & $\SSMDenseOwBleed{} / \SSMDenseRevJac{} / \SSMDenseRevParam{}$ & Dense stress contrast \\
+\bottomrule
+\end{tabular}
+\caption{Module~B pure Selective SSM verification across seeds $[11, 29, 47]$ with zero attention layers (\texttt{code/data/v3\_7\_diffusion\_ssm\_receipt.json}). Fixed-gate Green's attribution attains exact $R^2{=}1.000$ on both norms and signed vectors, and survives independent $\mathrm{GL}(8)$ basis scrambling with zero loss in equivalence AUROC.}
+\label{tab:ssm}
+\end{table}
+
+\subsection{Attribution, Gauge, and Overwrite}
+
+Table~\ref{tab:ssm} and Figure~\ref{fig3} match the tested algebraic predictions. On fixed-gate trajectories of the externally gated linear core, Green's causal patching achieves $R^2{=}1.000$ for both perturbation norms and signed output vectors (max signed-vector error $\SSMGreensErr{}$), and the single randomly initialized SiLU-gated cell matches to $2.98\times 10^{-16}$ ($R^2{=}1.000$), whereas the best affine fit to naive state norm $\|h_s\|_2$ explains just $\SSMNaiveRtwo{}\pm\SSMNaiveRtwoStd{}$ of variance (population std; Spearman $\rho{=}0.010\pm 0.065$). Under independent $\mathrm{GL}(8)$ scrambling of both positive and negative pairs, Green's distance achieves AUROC $1.000$ on every seed while raw state cosine collapses to $\SSMAurocRaw{}\pm\SSMAurocRawStd{}$ ($0.431$, $0.632$, $0.569$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig3_ssm_greens_gauge.pdf}
+\caption{Module~B pure Selective SSM verification across $T{=}\SSMSeqLen{}$ tokens with zero attention layers (\texttt{code/data/v3\_7\_diffusion\_ssm\_receipt.json}). \textbf{(a)} Causal patching $R^2$ comparing fixed-gate Green's attribution (externally gated linear core norm, signed vector, and randomly initialized SiLU cell) against the naive state-norm affine baseline. \textbf{(b)} Unconfounded $\mathrm{GL}(8)$ gauge-equivalence AUROC per seed when both equivalent and perturbed pairs undergo independent random basis scrambling. \textbf{(c)} Protected $(F,S)$ overwrite bleed (24 stressed sequences) and baseline-input coordinatewise reverse Jacobian bleed.}
+\label{fig3}
+\end{figure}
+
+On trained nonlinear networks, the 4-cell \texttt{BlockDiag4} model eliminates protected-slot interference completely: even as the unclipped mutable recall branch $R$ responds by magnitudes of $975$ to $53{,}937$ under aggressive stress, protected $(F,S)$ overwrite bleed, baseline-input coordinatewise reverse Jacobian bleed, and reverse parameter gradient bleed all stay identically $0.0$ (versus $\SSMDenseOwBleed{}$, $\SSMDenseRevJac{}$, and $\SSMDenseRevParam{}$ for the 2-cell \texttt{dense} baseline). Notably, \texttt{BlockDiag4} also achieves lower evaluation MSE ($0.434$, $0.317$, $0.497$ vs.\ \texttt{dense} $1.019$, $1.060$, $1.106$) despite slightly higher final training loss ($0.231$--$0.309$ vs.\ $0.206$--$0.233$), though sequential depths are not matched ($3$ vs.\ $2$). With gates left \emph{unfixed}, live nonlinear token patching on \texttt{BlockDiag4} ($12$ eval sequences) separates the overwrite event ($0.389$, $0.754$, $0.594$) from the early write ($0.232$, $0.328$, $0.199$) and background token $t{=}2$ ($0.0044$, $0.0024$, $0.0029$), demonstrating selective recency without claiming linear $R^2{=}1.000$ across stacked nonlinear cells.
+
+\section{Real ShortConv Cross-Check}
+
+To verify that our Green's-function and gauge framework transfers beyond synthetic recurrences to production pretrained weights, we inspect all \LfmNumLayers{} ShortConv layers (indices $0,1,3,4,6,7,9,11,13,15$; hidden size $\LfmHidden{}$; causal kernel width $L_{\mathrm{cache}}{=}3$) of \texttt{LiquidAI/LFM2.5-1.2B-Instruct} \citep{liquidai2025lfm25,liquidai2025lfm2} read-only via \texttt{safetensors}. Each layer acts as a double-gated causal finite-impulse-response (FIR) filter $y_t = \bigl(C_t \sum_{\ell=0}^{2} k_\ell \odot (B_{t-\ell} u_{t-\ell})\bigr) W_{\mathrm{out}}^\top$. On a leading 32-channel slice ($T{=}16$, one synthetic Gaussian input, final output token $t{=}15$, $\mathrm{GL}(32)$ condition number $6.0$, value-stream $u$ ablation with input-dependent gates $B,C$ held fixed at baseline), $13/16$ source positions lie structurally outside the 3-tap horizon and all $3$ active lags satisfy exact Green's patching $R^2{=}1.000$ for norms and signed vectors across all ten layers, with global max signed vector error $\LfmPatchErr{}$ and max $\mathrm{GL}(32)$ gauge drift $\LfmGlDrift{}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig4_lfm2_shortconv.pdf}
+\caption{Full \LfmHidden{}-channel squared-norm FIR weight tap energy fractions $\|k_\ell\|_2^2 / \sum_{j=0}^{2} \|k_j\|_2^2$ across all \LfmNumLayers{} ShortConv layers of \texttt{LiquidAI/LFM2.5-1.2B-Instruct} (\texttt{code/data/lfm2\_shortconv\_crosscheck.json}). Early layers place most filter weight on previous tokens (L0 puts \LfmLzeroDelayed{} on lags 1--2), L3 crosses past $50\%$ current-token weight (\LfmLthreeLagZero{}), and L15 concentrates \LfmLfifteenLagZero{} on lag~0.}
+\label{fig4}
+\end{figure}
+
+Figure~\ref{fig4} and Table~\ref{tab:lfm2} aggregate the squared-norm FIR weight energy fractions $\|k_\ell\|_2^2 / \sum_{j=0}^{2} \|k_j\|_2^2$ over all \LfmHidden{} real channels (measuring static filter weights rather than input-dependent token influence). The profile reveals a pronounced depth transition: layer~0 places just \LfmLzeroLagZero{} of weight energy on lag~0 and $90.64\%$ on lag~1 ($8.24\%$ on lag~2), layer~1 still allocates $92.99\%$ to delayed lags~1--2, layer~3 flips sharply to \LfmLthreeLagZero{} lag-0 dominance, and layer~15 concentrates \LfmLfifteenLagZero{} on the current token ($4.24\%$ lag~1, $0.28\%$ lag~2).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Layer & Lag~0 (\%) & Lag~1 (\%) & Lag~2 (\%) & $R^2$ (norm / vec.) & Max patch err. & Max $\mathrm{GL}(32)$ drift \\
+\midrule
+L0  & $1.12$ & $90.64$ & $8.24$ & $1.000 / 1.000$ & $3.39{\times}10^{-21}$ & $4.02{\times}10^{-21}$ \\
+L1  & $7.01$ & $74.86$ & $18.13$ & $1.000 / 1.000$ & $6.25{\times}10^{-21}$ & $6.25{\times}10^{-21}$ \\
+L3  & $68.57$ & $23.52$ & $7.92$ & $1.000 / 1.000$ & $4.24{\times}10^{-21}$ & $9.32{\times}10^{-21}$ \\
+L4  & $68.06$ & $24.69$ & $7.25$ & $1.000 / 1.000$ & $5.08{\times}10^{-21}$ & $3.97{\times}10^{-21}$ \\
+L6  & $85.00$ & $11.17$ & $3.83$ & $1.000 / 1.000$ & $3.39{\times}10^{-21}$ & $7.62{\times}10^{-21}$ \\
+L7  & $80.57$ & $14.28$ & $5.15$ & $1.000 / 1.000$ & $1.36{\times}10^{-20}$ & $8.79{\times}10^{-21}$ \\
+L9  & $81.30$ & $13.36$ & $5.35$ & $1.000 / 1.000$ & $5.93{\times}10^{-21}$ & $6.78{\times}10^{-21}$ \\
+L11 & $87.63$ & $10.24$ & $2.13$ & $1.000 / 1.000$ & $3.39{\times}10^{-21}$ & $5.51{\times}10^{-21}$ \\
+L13 & $94.34$ & $5.22$ & $0.44$ & $1.000 / 1.000$ & $5.08{\times}10^{-21}$ & $3.97{\times}10^{-21}$ \\
+L15 & $95.48$ & $4.24$ & $0.28$ & $1.000 / 1.000$ & $8.47{\times}10^{-21}$ & $7.94{\times}10^{-21}$ \\
+\bottomrule
+\end{tabular}
+\caption{Per-layer \texttt{LiquidAI/LFM2.5-1.2B-Instruct} ShortConv cross-check (\texttt{code/data/lfm2\_shortconv\_crosscheck.json}, SHA-256 \texttt{eb622a58b8df...}). Tap energy fractions aggregate all \LfmHidden{} channels; dense Green's patching and $\mathrm{GL}(32)$ drift tests evaluate the leading 32-channel slice in \texttt{float64}.}
+\label{tab:lfm2}
+\end{table}
+
+\section{Stiefel-Bundle Holonomy and Cortical Representational Drift}
+
+Gauge-equivalent latent dynamics also appear in biological cortex. \citet{lee2026smds} introduced Stiefel Manifold Dynamical Systems (SMDS) to track representational drift in biological cortical populations, which exhibit within-session peak drifts of $13^\circ$--$50^\circ$ in macaque M1 (24~min) and $37^\circ$--$67^\circ$ in rodent ALM (30~min), modeled on Stiefel manifolds $\mathrm{St}(N,D)$ under an assumed preserved latent dynamical structure (distinct from our separate macaque PMd \texttt{DANDI:000139} analysis below). However, tracking drift solely through the Grassmann geodesic distance $d_G(C^{(0)}, C^{(K)})$ on the quotient projector $P = C C^\top$ quotients out right multiplication by $O(D)$, leaving a principal-$O(D)$-bundle blind spot: a closed loop can return to $d_G{=}0$ while accumulating non-trivial fiber holonomy $W_{\mathrm{loop}} = (C^{(0)})^\top C^{(K)} \in O(D)$---even when every local step is strictly horizontal ($W_{\mathrm{step}}{=}0$).
+
+\paragraph{Exact Berry-phase holonomy and \LeanToolchain{} verification.}
+We bundle an independent pure-\texttt{Init} \LeanToolchain{} module (\texttt{code/StiefelHolonomyBundleProofs.lean}, SHA-256 \StiefelLeanShaShort{}) auditing \StiefelLeanDeclCount{}/\StiefelLeanDeclCount{} public theorems with zero proof gaps, zero floating-point types, and zero custom axioms (\StiefelLeanZeroAx{} axiom-free, \StiefelLeanPropextOnly{} \texttt{[propext]}, \StiefelLeanPropextQuot{} \texttt{[propext, Quot.sound]}, \StiefelLeanStdThree{} standard triple). Over $\mathbb{Z}$, the suite proves right-$O(D)$ invariance of $P = C C^\top$, orthogonality of $W_{\mathrm{loop}}$, exact frame restoration $C_K W_{\mathrm{loop}}^\top = C_0$, Procrustes dynamics gauge invariance, and non-Abelian $\mathrm{SO}(3)$ commutator witnesses. Empirically (\texttt{code/data/stiefel\_holonomy\_smds\_receipt.json}, canonical SHA-256 \StiefelCanonicalShaShort{}, verified identically across two independent cold runs), transporting a frame along the geodesic octant spherical triangle on $\mathrm{St}(3,2) \to \mathrm{Gr}(3,2)$ ($M{=}512$ steps/edge, $1{,}536$ total steps) preserves strict horizontality ($\max\|W_{\mathrm{step}}\|_F = \StiefelMaxStepWFro{}$), closes at $d_G = 0.00{\times}10^{0}$, and produces an exact $90.000000^\circ$ fiber holonomy (solid angle $\Omega{=}\pi/2$, error $0.00{\times}10^{0}$~rad). A naive fixed decoder collapses to $R^2 = \StiefelNaiveRtwo{}$ (relative MSE $2.0000$), whereas the holonomy-compensated frame $C_K W_{\mathrm{loop}}^\top$ restores max error $\StiefelCompErr{}$ ($R^2{=}1.0000$). Pure Cayley fiber twists on $\mathrm{St}(10,2)$ ($45^\circ/90^\circ/180^\circ$) similarly yield $d_G{=}0.0$ with naive $R^2{=}+0.4129/{-}1.0044/{-}3.0087$ (compensated $\StiefelCompErr{}$), and two closed horizontal loops on $\mathrm{St}(10,4)$ and $\mathrm{St}(24,8)$ exhibit non-Abelian commutator $\|[W_1,W_2]\|_F = 2.4495$ ($\sqrt{6}$) at $d_G(C_{12}, C_{21}){=}0.0$.
+
+\paragraph{Real macaque PMd recordings (\texttt{DANDI:000139}).}
+To test these diagnostics on biological data, we analyze public macaque dorsal premotor cortex (PMd) recordings from \texttt{DANDI:000139} (\texttt{MC\_Maze\_Medium}: \PmdUnits{}/\PmdUnits{} sorted single units, \PmdTrials{} successful delayed-reaching trials, $770.2$~s) partitioned into $10$ strictly disjoint chronological blocks ($25$ trials/block; readout trained on blocks $0$--$1$, future drift evaluated on blocks $2$--$9$). Full-space ridge hand-velocity decoding achieves train $R^2{=}0.3623$ and held-out late $R^2{=}0.1429$. At $D{=}10$, unaligned PCA sign-flips inflate mean max drift to $\PmdUnalignedDrift{}$ versus $\PmdAlignedDrift{}$ for parallel-transport-aligned Stiefel frames. Closing a path over real PMd subspaces ($0{\to}4{\to}9{\to}0$, closure imposed by construction with $d_G \in [2.57, 4.01]{\times}10^{-15}$) yields accumulated horizontal-lift rotations of $35.36^\circ$ ($D{=}6$), $75.33^\circ$ ($D{=}8$), $84.60^\circ$ ($D{=}10$), and $158.72^\circ$ ($D{=}12$). Predicting future per-dimension stability (Spearman $\rho$, positive = higher score predicts less drift), \texttt{OP-6B} dominates at $D{=}6$ ($\rho{=}\PmdOpSixBDsix{}$, $p{=}0.0048$, vs.\ raw neural variance $\PmdNvarDsix{}$, behavioral $R^2{=}+0.771$) and edges neural variance at $D{=}8$ ($+0.429$, coupled $+0.476$, vs.\ $+0.405$), whereas raw neural variance clearly wins at $D{=}10$ ($\PmdNvarDten{}$ vs.\ $+0.370$) and $D{=}12$ ($\PmdNvarDtwelve{}$ vs.\ $+0.329$). Honestly, unsupervised Procrustes transport without behavioral labels lowers late-block PMd decoder $R^2$ from $0.0620$ to $-0.0207$ at $D{=}10$.
+
+\paragraph{Abrupt regime-shift detection and $O(d)$-invariant rotation-cliff cure.}
+Table~\ref{tab:smds} compares Grassmann, Procrustes, and $O(D)$-invariant spectral detectors on two synthetic controls (split-conformal $\alpha{=}0.05$). Under full-Stiefel abrupt $A(t)$ shifts ($V{\neq}0, W{\neq}0$, distinct damping spectrum $[0.96,0.92,0.78,0.65]$), \texttt{grassmann\_dist} is blind ($\mathrm{AUROC}{=}\SmdsGrAuroc{}$) and \texttt{procrustes\_quotiented\_dyn\_fro} drops from $1.0000$ ($W{=}0$) to $0.8917$ ($\mathrm{TPR}{=}0.010$), while $O(D)$-invariant \texttt{sv\_dist\_fro} holds $\mathrm{AUROC}{=}\SmdsSvAuroc{}$ ($\mathrm{FPR}{=}\SmdsSvFpr{}$, $\mathrm{TPR}{=}1.000$). On the rotation-cliff control ($d{=}64, m{=}128$, stretch $3.5\times$), fixed-coordinate \texttt{mahal\_maxeig} hits $\mathrm{FPR}{=}1.000$ at $90^\circ$ rotation and \texttt{h1\_trace} reaches $0.5625$ ($\mathrm{TPR}_{r2b}{=}0.156$), whereas $O(d)$-invariant \texttt{log\_eig\_max\_dev} eliminates the cliff ($\mathrm{rot10\ FPR}{=}\RotCliffTenFpr{}$, $\mathrm{rot90\ FPR}{=}\RotCliffNinetyFpr{}$, clean $\mathrm{FPR}{=}0.000$, $\mathrm{TPR}{=}1.000$, $\mathrm{AUROC}{=}\RotCliffAuroc{}$; population $10^\circ$ shift delta $2.48{\times}10^{-16}$ vs.\ $8.41{\times}10^{-4}$). Crucially, quotienting out $O(d)$ satisfies $s(WQ){=}s(W)$ for all $Q{\in}O(d)$: it certifies spectral shifts strictly under a declared $O(d)$-nuisance model and leaves pure spectrum-preserving orthogonal/orientation-only attacks ($W{\mapsto}WQ$, cf.\ the octant-triangle fixed-decoder collapse $R^2{=}\StiefelNaiveRtwo{}$ at $d_G{=}0$ above) strictly in its kernel unless orientation is tracked or re-aligned.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Control Suite & Detector & AUROC & Benign FPR & Regime TPR & Notes \\
+\midrule
+Full-Stiefel $A(t)$ shift & \texttt{grassmann\_dist} & $\SmdsGrAuroc{}$ & $0.060$ & $0.070$ & Blind to $W{\neq}0$ and $A(t)$ \\
+Full-Stiefel $A(t)$ shift & \texttt{procrustes\_quotiented\_dyn\_fro} & $0.8917$ & $0.000$ & $0.010$ & Collapses from $1.000$ ($W{=}0$) \\
+Full-Stiefel $A(t)$ shift & \texttt{eig\_dist\_fro} & $1.0000$ & $0.080$ & $1.000$ & $O(D)$-similarity invariant \\
+Full-Stiefel $A(t)$ shift & \texttt{sv\_dist\_fro} & $\mathbf{\SmdsSvAuroc{}}$ & $\mathbf{\SmdsSvFpr{}}$ & $\mathbf{1.000}$ & $O(D)$-invariant singular spec. \\
+\midrule
+Rotation cliff ($10^\circ / 90^\circ$) & \texttt{fixed\_coord\_mahal\_maxeig} & $1.0000$ & $0.031 / 1.000$ & $1.000$ & Complete cliff at $90^\circ$ \\
+Rotation cliff ($10^\circ / 90^\circ$) & \texttt{fixed\_coord\_h1\_trace} & $0.9988$ & $0.063 / 0.563$ & $1.000 / 0.156$ & Misses random-orth R2b \\
+Rotation cliff ($10^\circ / 90^\circ$) & \texttt{o\_d\_invariant\_log\_eig\_max\_dev} & $\mathbf{\RotCliffAuroc{}}$ & $\mathbf{\RotCliffTenFpr{} / \RotCliffNinetyFpr{}}$ & $\mathbf{1.000 / 1.000}$ & Clean FPR $0.000$; cures cliff \\
+\bottomrule
+\end{tabular}
+\caption{Summary of synthetic Stiefel-holonomy regime-shift and rotation-cliff controls (\texttt{code/data/stiefel\_holonomy\_smds\_receipt.json}, split-conformal $\alpha{=}0.05$). Abrupt $A(t)$ shifts vary damping eigenvalues (not energy-matched), demonstrating $O(D)$ invariance rather than universal detection of orthogonal similarity rotations of $A$. Likewise, \texttt{log\_eig\_max\_dev} cures benign rotation cliffs under a declared $O(d)$-nuisance model while leaving pure orientation-only orthogonal attacks ($W{\mapsto}WQ$) strictly in its kernel.}
+\label{tab:smds}
+\end{table}
+
+\section{Verification and Reproducibility}
+
+All generated macros, figures, the receipt manifest, \texttt{metadata.json}, and \texttt{citation.bib} derive from three immutable JSON receipts in \texttt{code/data/} via \texttt{build\_artifacts.py}; prose paragraphs and hand-formatted tables are cross-checked against those receipts. The upstream canonical run executes twice independently on local CPU ($\$0.00$/hr paid cloud spend) with single-threaded BLAS settings and deterministic PyTorch algorithms, producing byte-identical canonical digests (\texttt{verify\_twice\_identical: true}, canonical SHA-256 \CanonicalShaShort{}, receipt file SHA-256 \ReceiptFileShaShort{}, runtimes \RunOneSec{}~s and \RunTwoSec{}~s) and passing $20/20$ automated verification gates. Atomic temp-file replacement ensures receipts persist only after every gate and repeat-hash check succeeds.
+
+The formal suite \texttt{code/\allowbreak DiffusionAndSSMInterp.lean} (SHA-256 \LeanShaShort{}) compiles with \texttt{lean4:v4.37.1}, flag \texttt{-DwarningAsError=true}, and zero external dependencies. Independent axiom auditing (\texttt{AuditAxioms.lean}) prints the axiom footprint of all \LeanDeclCount{} declarations: \LeanZeroAx{} axiom-free, \LeanPropextOnly{} using only \texttt{propext}, \LeanPropextQuot{} using \texttt{propext} and \texttt{Quot.sound}, and \LeanStdThree{} using the standard Lean triple (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero custom axioms or compiler-trust tactics. Five automated pytest checks verify receipt SHA-256 digests, recomputed canonical digest identity, exact named bindings for six key generated macros, explainer/plate schema completeness, and absence of restricted tokens (text and binary) or cache directories across the distribution.
+
+\section{Related Work}
+
+\paragraph{Continuous-depth flows and generative order.} Neural ODEs \citep{chen2018neuralode} introduced continuous-time adjoint sensitivity for constant-memory backpropagation, while Flow Matching \citep{lipman2023flow} and Rectified Flow \citep{liu2023rectified} replaced simulation-based training with direct velocity regression along conditional probability paths. Scaling diffusion transformers \citep{peebles2023dit} raised the question of when semantic versus detail decisions crystallize along denoising time. Volume~I \citep{dei_2026_0003} falsified the assumed Class-Layout-Detail order in pretrained \texttt{DiT-XL/2}; our Module~A supplies exact discrete Euler and Heun adjoint laws paired with an isolated \texttt{BlockDiag4} flow architecture that recovers whichever bifurcation schedule the learned velocity field implements.
+
+\paragraph{Selective state-space duality and implicit attention.} Mamba \citep{gu2023mamba} replaced time-invariant state-space convolutions with input-dependent selective gates, and Structured State Space Duality \citep{dao2024ssd} connected linear SSMs to masked attention via semiseparable matrices. \citet{ali2024hidden} extracted implicit attention maps from Mamba layers to visualize token influence. Our Green's-function formulation generalizes that impulse-response view into an exact matrix-valued causal operator $G_{t\leftarrow s}$ with machine-checked $\mathrm{GL}(d,\mathbb{Z})$ gauge invariance, explicit overwrite decay bounds, and empirical validation on both pure selective SSMs and all \LfmNumLayers{} ShortConv layers of \texttt{LFM2.5-1.2B-Instruct} \citep{liquidai2025lfm25,liquidai2025lfm2}.
+
+\paragraph{Architectural isolation and formal verification.} Post-hoc interpretability relies on recovering structure from unconstrained representations, leaving opaque coupling across concept fibers. Building on stratified fiber-bundle isolation \citep{dei_2026_0010,dei_2026_0017} and activation-coupled pullback sensitivity \citep{dei_2026_0020}, we demonstrate that \texttt{BlockDiag4} extends directly beyond Transformer blocks to both ODE denoising steps and selective SSM recurrences, while our Stiefel-holonomy analysis bridges directly to biological representational drift tracking in \citet{lee2026smds}---backed by zero-dependency \LeanToolchain{} \citep{demoura2021lean4} proofs ($52$ core + $\StiefelLeanDeclCount{}$ Stiefel-bundle declarations) rather than informal sketches.
+
+\section{Conclusion and Discussion}
+
+Mechanistic interpretability does not require attention weights to yield exact local laws. Discrete adjoint pullbacks give continuous-time generative flows a verifiable map of when each attribute crystallizes, while causal Green's kernels turn attention-free selective SSMs and gated ShortConv blocks into basis-invariant linear response operators. Wiring \texttt{BlockDiag4} isolation directly into those dynamics converts post-hoc leakage diagnosis into exact zero nuisance-bleed guarantees that hold identically across arbitrary ODE horizons and sequence lengths (given matched protected inputs, states, and parameters).
+
+Three clear boundaries mark where our evidence stops and open work begins. First, Module~A trains 16-D MLP velocity fields on multi-attribute manifolds rather than multi-billion-parameter image or video diffusion transformers; applying time-indexed adjoints and unilateral or strict \texttt{BlockDiag4} constraints to latent DiT checkpoints at scale remains an immediate test. Second, exact $R^2{=}1.000$ Green's parity requires holding input-dependent gates fixed at baseline. When gates vary freely under large token interventions inside stacked nonlinear SSMs, gate-switching terms contribute additional nonlinear curvature beyond the fixed-gate kernel; decomposing that gate-Jacobian channel separately from value transport is a natural next step. Third, dense $\mathrm{GL}(32)$ invariance tests on \texttt{LFM2.5-1.2B-Instruct} inspect a 32-channel slice rather than full $\LfmHidden{}\times\LfmHidden{}$ operators, and our Lean proofs verify exact $\mathbb{Z}$ and $\mathbb{Q}$ algebra rather than finite-precision rounding. Scaling our Lean-audited operators to full-width hybrid Mamba-Transformer checkpoints will test whether depthwise shifts from delayed mixing to lag-0 refinement hold universally across modern edge models.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

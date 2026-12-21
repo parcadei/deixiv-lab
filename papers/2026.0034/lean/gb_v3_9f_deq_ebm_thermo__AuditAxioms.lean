@@ -1,0 +1,57 @@
+import DeqEbmThermoProofs
+
+open DeqEbmThermoProofs
+
+#print axioms sumNat_zero
+#print axioms sumNat_congr
+#print axioms sumNat_add
+#print axioms sumNat_sub
+#print axioms sumNat_mul_left
+#print axioms sumNat_mul_right
+#print axioms sumNat_swap
+#print axioms sumFin_congr
+#print axioms sumFin_add
+#print axioms sumFin_sub
+#print axioms sumFin_mul_left
+#print axioms sumFin_mul_right
+#print axioms sumFin_swap
+#print axioms sumFin_single
+#print axioms matAdd_zero
+#print axioms matZero_add
+#print axioms matSub_self
+#print axioms matMul_zero
+#print axioms matId_mul
+#print axioms matMul_id
+#print axioms matMul_assoc
+#print axioms matMul_add
+#print axioms add_matMul
+#print axioms matMul_sub
+#print axioms sub_matMul
+#print axioms matPow_comm_step
+#print axioms neumann_telescoping_left
+#print axioms neumann_telescoping_right
+#print axioms neumann_tail_factorization
+#print axioms ratPow_nonneg
+#print axioms geom_series_telescoping
+#print axioms neumann_geom_tail_bound
+#print axioms neumann_truncation_order_cert
+#print axioms banach_iterate_contraction
+#print axioms banach_fixed_point_unique
+#print axioms noncontractive_kappa_one_two_fixed_points
+#print axioms blockdiag4_step_isolation
+#print axioms blockdiag4_iter_isolation
+#print axioms blockdiag4_fixed_point_isolation
+#print axioms dense_deq_bleeds_after_one_step
+#print axioms spinVal_mul
+#print axioms spinVal_sq
+#print axioms spinMul_invol
+#print axioms sumFinInt_split
+#print axioms flipSpins_invol
+#print axioms ising_spin_flip_gauge_invariance
+#print axioms ising_energy_splits_zero_cross
+#print axioms ising_partition_factorizes
+#print axioms ising_marginal_independent_of_B_edits
+#print axioms ising_partition_gauge_invariant_map
+#print axioms ising_dense_coupling_breaks_marginal_symmetry
+#print axioms witness_neumann_telescoping_2x2
+#print axioms witness_ising_energy_split_1plus1

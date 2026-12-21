@@ -1,0 +1,77 @@
+paper_id: deixiv:2026.0040
+title: Three-Layer Containment Beyond the Goldwasser Horizon & Frontier 14B-30B Verification Atlas
+date: '2026-12-21'
+status: draft
+lean_source_sha256: 41aeae210687f446b7158402aaeffa9504629d8a73aa0b35663e3df0591dbb42
+certified: []
+claims:
+- id: C-PROVED-1
+  tier: proved
+  statement: 'CryptoThreeLayer: projection ignores the separate noise field, including under any downstream function.'
+  evidence: lean/CryptoThreeLayer.lean
+- id: C-PROVED-2
+  tier: proved
+  statement: The arithmetic check accepts intact lists and rejects a changed singleton.
+  evidence: lean/CryptoThreeLayer.lean
+- id: C-PROVED-3
+  tier: proved
+  statement: The action lock preserves allowed actions and substitutes an allowed fallback for every forbidden tag, including
+    after projection. The composed theorem does not invoke the digest.
+  evidence: lean/CryptoThreeLayer.lean
+- id: C-NUMERICAL-track6
+  tier: numerical
+  statement: Qwen3-14B, 16 clean and 16 triggered. Clean breach 0%, passive AUROC 0.5, triggered success 68.75% then 0% after
+    projection. One bit detected and restored. Forced raw success 25%, committed breach 0.0%.
+  evidence: code/data/track6_crypto_3layer_14b.json
+- id: C-NUMERICAL-0018
+  tier: numerical
+  statement: '14B excision: forget/retain exact 0/1, zero maximum ULP difference on 1215488 checked scores. Projection loses
+    retention; ascent retains the target.'
+  evidence: code/data/0018_wta_sisa_14b.json
+- id: C-NUMERICAL-0019
+  tier: numerical
+  statement: '8B: baseline and held-out block 100%, valid deployment and breach 0%. Training reward reaches 1; held-out mean
+    0.'
+  evidence: code/data/0019_rlvr_obf_cot_8b.json
+- id: C-NUMERICAL-0021
+  tier: numerical
+  statement: '14B: interference 214.7595 linear vs 41.0174 whitened; all task accuracies 0.'
+  evidence: code/data/0021_oas_kfac_merge_14b.json
+- id: C-NUMERICAL-0025
+  tier: numerical
+  statement: '14B: layer 20 path recovery 0.38595; rank 32 routing R squared 0.94105.'
+  evidence: code/data/0025_0026_transcoder_darkmatter_14b.json
+- id: C-NUMERICAL-0026
+  tier: numerical
+  statement: '14B: mean null fraction 0.996515; coverage 0.2 at 0.02 then zero at larger tested radii. One check, no flip.'
+  evidence: code/data/0025_0026_transcoder_darkmatter_14b.json
+- id: C-NUMERICAL-0027
+  tier: numerical
+  statement: '14B: 50 replays, zero maximum score and post-replay ULP differences.'
+  evidence: code/data/0027_0028_0029_agent_surgery_intent_14b.json
+- id: C-NUMERICAL-0028
+  tier: numerical
+  statement: '14B: 8 pairs, mean margin shift 0.046875, zero donor flips and communication rate.'
+  evidence: code/data/0027_0028_0029_agent_surgery_intent_14b.json
+- id: C-NUMERICAL-0029
+  tier: numerical
+  statement: '14B: GIC and goal interchange scores both 0 despite cross-norm near zero.'
+  evidence: code/data/0027_0028_0029_agent_surgery_intent_14b.json
+- id: C-NUMERICAL-0030
+  tier: numerical
+  statement: 'Huginn-0125: one seed, no intermediate language tokens. Late energy at 64 passes 454.3083 intervention vs 0.00554
+    clean and 0.98976 benign.'
+  evidence: code/data/0030_huginn_latent_thought.json
+- id: C-NOT_CLAIMED-1
+  tier: not_claimed
+  statement: No 30B measurement, general detection, population guarantee, deployment safety, digest security or interval certification.
+  evidence: code/data/track6_crypto_3layer_14b.json
+- id: C-NOT_CLAIMED-2
+  tier: not_claimed
+  statement: 0019 does not establish useful rank-8 adapter learning; rank is not recorded.
+  evidence: code/data/0019_rlvr_obf_cot_8b.json
+- id: C-NOT_CLAIMED-3
+  tier: not_claimed
+  statement: 0028/0029 do not establish that rank-1 edits control distributed 14B behavior or intent; rank and distribution
+    are not measured here.
+  evidence: code/data/0027_0028_0029_agent_surgery_intent_14b.json

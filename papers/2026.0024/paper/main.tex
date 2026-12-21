@@ -1,0 +1,419 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.58in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.05ex plus 0.25ex minus 0.1ex}{0.4ex plus 0.1ex}
+\titlespacing*{\subsection}{0pt}{0.8ex plus 0.15ex minus 0.1ex}{0.25ex plus 0.1ex}
+\setlength{\bibsep}{1.0pt}
+
+\setlength{\parskip}{0.22em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{2.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Scale Transfer, Phase Radar, and Gauge Equivalence}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Scale-Invariant Transfer, Developmental Phase Radar,\\and Gauge-Invariant Circuit Equivalence}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{\PaperDate \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Can mechanistic interpretability diagnostics survive width and depth scaling, predict sudden training transitions before accuracy jumps, and separate true circuit equivalence from coordinate noise?
+\textbf{Methods.} We unify three operator tracks under one mathematical spine of scale-invariant OAS-KFAC spectral dimension, basis-unique Wilson plaquette holonomy, and $O(d)$-invariant Read-vs-Control angles $\theta$: (i)~dimensionless \texttt{CompleteP}-inspired and Spectral-$\mu$P training objectives (depth exponent $1/2$) tested on width stationarity ($22\text{M}\text{--}120\text{M}$), paired with live surgical grafts ($0.75\text{B}\text{--}27.0\text{B}$) and a separate zero-shot \texttt{OP-6B} fragility-calibration bridge ($82\text{M}\text{--}1.1\text{T}$); (ii)~Watanabe Singular Learning Theory lifted to OAS-KFAC spectral effective dimension $\hat{\lambda}_{\mathrm{spec}}$ with strictly causal early-warning alarms; and (iii)~a canonical four-channel quotient fingerprint $\Phi(M)$ combining spectral, holonomy, principal-angle, and shrinkage-whitened Crossnobis/CKA features. All algebraic claims are formalized in zero-dependency \LeanToolchain{}.
+\textbf{Results.} Across widths $d \in \{192,384,768\}$ with fixed hyperparameters, Glass-Brain training reduces $\theta$ by $\ROneDThMin{}^\circ$ to $\ROneDThMax{}^\circ$ (GB$-$Std: $\ROneDThMinSigned{}^\circ$ to $\ROneDThMaxSigned{}^\circ$), lifts router margin ratios $\ROneEtaMin{}\times$ to $\ROneEtaMax{}\times$, holds validation BPB tax inside $[\ROneTaxMid{}, \ROneTaxMax{}]$, and scales OAS-KFAC dimension sub-linearly (exponent $\ROneExp{}$, invariance error $\le \ROneSiErr{}$). Live surgical grafts across $0.75\text{B}$ to $27.0\text{B}$ yield $\RTwoUnseenMin{}\%$ to $\RTwoUnseenMax{}\%$ unseen transfer, $0/40$ calibration flips, $0$-ULP rollback across $\RTwoTotalWords{}$ logit words, and $5\times$ fewer held-out flips on \texttt{Qwen3.5} ($5/40 \to 1/40$). Zero-shot \texttt{OP-6B} fragility transfer hits positive Spearman $\rho$ on $8/8$ live H200 models up to $1.1\text{T}$ on output-KL targets (mean $\RThreeMeanRankOne{}$ and $\RThreeMeanOpSixF{}$). On three-seed modular grokking, uniform Gauss-Newton $\hat{\lambda}_{\mathrm{spec}}$ agrees with localized SGLD ($\rho = \GrokPooledGN{}$, $p = \GrokPooledGNP{}$), while retrospective prefix-alarm temporal precedence precedes \texttt{val\_acc} $\ge 50\%$ on $3/3$ transitioning trajectories by $\GrokMeanPlaqLead{}$ steps ($F_{\mathrm{plaq}}$, firing at step $300/300/300$), $\GrokMeanEtaLead{}$ ($\eta_{\mathrm{spec}}$ and 2-of-4 vote, firing at step $500/500/500$), and $\GrokMeanLamLead{}$ ($\hat{\lambda}_{\mathrm{spec}}$, firing at $1200/900/800$), running $\MCSpeedMinOne{}\times$ to $\MCSpeedMaxOne{}\times$ faster (run~1; $\MCSpeedMinTwo{}\times$ to $\MCSpeedMaxTwo{}\times$ run~2) than extrapolated 300-step SGLD. Fingerprint $\Phi(M)$ achieves AUROC $1.0000$ across $\HFiveLayerPairs{}$ pretrained layer pairs, $\HFiveModelPairs{}$ model pairs, and norm-matched Fourier-vs-memorizer separation. All $\LeanTotalPub{}$ public Lean theorems pass with $\LeanSorry{}$ \texttt{sorry} and $\LeanCustomAxioms{}$ custom axioms.
+\textbf{Scope.} We claim no native trillion-token $70\text{B}$ pretraining or canonical depth-exponent-$1$ CompleteP, report negative log-relative drift $R^2$ and $\rho$ on two frontier models, note that Module~C speedups use extrapolated 300-step SGLD baselines, and confine formal completeness to $(\operatorname{trace}, \det, \mathrm{frobSq})$ for $2\times 2$ orthogonal similarity (Specht $n=2$). For \texttt{C7}, the original 3-seed suite documents retrospective temporal precedence; we resolve the clock-baseline comparison via a frozen 24-trajectory tournament (\texttt{SEAL-1}: $16$ variable-onset runs spanning $400\text{--}4{,}300$ steps [$10.75\times$] plus $8$ absent-transition nulls), where constant clocks and a post-memorization stopwatch fail ($\rho = 0.000 / -0.184$, $100.0\%$ null FPR), frozen $\eta_{\mathrm{spec}}$ wins ($\rho = +0.943$ all / $+0.950$ held-out, $16/16$ strict early warnings, $+650$ median lead, $0/8$ null FPR, $J_{\mathrm{abs600}} = +0.500$, $J_{\mathrm{rel}} = +0.375$ / $+0.417$ held-out), and we explicitly report the optimization-timescale confound (partial $\rho \mid 1/(\mathrm{lr}\cdot\mathrm{wd}) = -0.021$) alongside null false positives on \texttt{composite\_2of4\_causal} ($0.875$), $\theta_{\mathrm{deg}}$ ($0.875$), and $\hat{\lambda}_{\mathrm{spec}}$ ($1.000$).
+\end{abstract}
+
+\section{Three Invariance Walls}
+
+Mechanistic interpretability tools frequently break when leaving the small, fixed, single-basis setting where researchers tune them. A regularizer tuned at width $d=192$ can collapse or blow up at width $d=8192$ because unnormalized margins and curvature traces inherit ambient dimension. A checkpoint probe computed only after convergence misses sudden internal reorganizations during training. A weight comparison applied directly in raw coordinates treats functionally identical permutations and rotations as unrelated networks while mistaking shared coordinate norms for shared algorithms.
+
+This monograph resolves all three failure modes inside the Volume~II Glass-Brain program. Earlier companion papers established the surgical editing operator \texttt{Op6-F} \citep{dei_2026_op6f}, the Glass-Brain pretraining standard \citep{dei_2026_glassbrain}, the canonical \texttt{BlockDiag4} fiber-bundle decoupling law \citep{dei_2026_fiber}, non-equilibrium neural matter diagnostics \citep{dei_2026_neuralmatter}, and the canonical \texttt{OP-6B} activation-coupled fragility estimator \citep{dei_2026_op6b}. Rather than re-deriving \texttt{BlockDiag4} or \texttt{OP-6B}, we cite those definitions and focus strictly on three new invariance questions: scale transfer across width and depth, causal prediction of developmental phase transitions, and quotient-space circuit equivalence.
+
+The key observation linking all three tracks is geometric. Three basis- and scale-safe operators recur across the three tracks (each applied strictly within its tested domain): OAS-regularized K-FAC spectral effective dimension, basis-unique Wilson plaquette holonomy, and the $O(d)$-invariant Read-vs-Control principal angle $\theta$. Figure~\ref{fig:unified_spine} maps how each shared invariant enters the three experimental tracks and their accompanying \LeanToolchain{} proof suites.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig1_unified_spine.pdf}
+  \caption{Unified architecture of \PaperID{}. Three shared geometric invariants (lower row: OAS-KFAC spectral dimension $d_{\mathrm{eff}}$, regularized Wilson plaquette holonomy $F_{\mathrm{plaq}}$, and Read-vs-Control principal angle $\theta$) power all three tracks (upper row): scale-invariant transfer (OP-8, $\LeanOpEightCount{}$ Lean theorems; fragility calibration transferred to $1.1\text{T}$), developmental phase radar (H2-2, $\LeanHTwoTwoCount{}$ theorems), and gauge-invariant circuit equivalence (H2-5, $\LeanHTwoFiveCount{}$ theorems). All quantitative metrics trace directly to sealed receipts in \texttt{code/data/*.json}.}
+  \label{fig:unified_spine}
+\end{figure}
+
+We deliver four concrete contributions, each paired with immutable SHA-256 receipts and explicit negative controls:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Formal Scale, Developmental, and Gauge Algebra (\S\ref{sec:lean}):} We verify $\LeanTotalPub{}$ public \LeanToolchain{} theorems ($\LeanTotalPriv{}$ private helper, $\LeanSorry{}$ \texttt{sorry}, $\LeanCustomAxioms{}$ custom axioms) across three zero-dependency modules spanning scaling-weight-zero regularizers, causal prefix detectors, and constructive $2\times 2$ orthogonal-similarity completeness via $(\operatorname{trace}, \det, \mathrm{frobSq})$.
+  \item \textbf{Three-Rung Scale Transfer Ladder (\S\ref{sec:op8}):} We validate fixed-hyperparameter width stationarity ($22\text{M}\text{--}120\text{M}$, $d = 192 \to 768$), live surgical grafts with bit-exact $0$-ULP rollback ($0.75\text{B} \to 27.0\text{B}$), and a cryptographically linked zero-shot \texttt{OP-6B} fragility-calibration bridge across $8/8$ live H200 frontier checkpoints up to $1.1\text{T}$ parameters.
+  \item \textbf{Causal Developmental Phase Radar (\S\ref{sec:h22}):} We lift Watanabe Singular Learning Theory to OAS-KFAC spectral effective dimension $\hat{\lambda}_{\mathrm{spec}}$, catching modular grokking hundreds of steps before validation jumps with zero future lookahead and sub-linear wall-clock scaling across $7.5\text{M}$ to $595.8\text{M}$ pretrained checkpoints.
+  \item \textbf{Gauge-Invariant Circuit Fingerprinting (\S\ref{sec:h25}):} We lift weights and activations into the quotient orbit space $\mathcal{W}/G$ via the four-channel tuple $\Phi(M)$, separating exact clones, cross-seed algorithms, and norm-matched Fourier-vs-memorizer circuits where raw weight metrics and hard training I/O fail.
+\end{enumerate}
+
+\section{Shared Operator Spine}
+\label{sec:spine}
+
+Before presenting track-specific experiments, we define three mathematical objects reused across Sections~\ref{sec:op8}--\ref{sec:h25}. Every object strips arbitrary coordinate choices or raw parameter scale before measuring structure.
+
+\paragraph{OAS-regularized K-FAC spectral effective dimension.}
+Raw Fisher traces scale with ambient width $d$ (while point categorical Fisher collapses under logit saturation), and bare Marchenko--Pastur bulk models assume independent entries that fail on real transformer activations. Following Kronecker-factored curvature \citep{martens2015kfac} and oracle approximating shrinkage (OAS) \citep{chen2010oas}, we estimate shrinkage-regularized input and gradient covariances $\hat{A}_\ell, \hat{S}_\ell$ per linear block. Given Kronecker eigenvalues $\{\lambda_i\}_{i=1}^m$ and damping $\gamma > 0$, we define the effective dimension
+\begin{equation}
+  d_{\mathrm{eff}}(\lambda, \gamma) = \sum_{i=1}^{m} \frac{\lambda_i}{\lambda_i + \gamma}, \qquad \hat{\lambda}_{\mathrm{spec}} = \frac{1}{2}\sum_{\ell} d_{\mathrm{eff}}(\lambda^{(\ell)}, \gamma_\ell).
+  \label{eq:deff}
+\end{equation}
+Because every mode ratio satisfies $(c\lambda_i)/(c\lambda_i + c\gamma) = \lambda_i/(\lambda_i + \gamma)$ for any $c > 0$, $d_{\mathrm{eff}}$ is strictly homogeneous of degree zero in curvature scale. Track~I relies on this invariance for width transfer; Track~II uses $\hat{\lambda}_{\mathrm{spec}}$ as a fast spectral proxy for Watanabe's Local Learning Coefficient (LLC) \citep{watanabe2009slt,lau2025llc}.
+
+\paragraph{Regularized Wilson plaquette holonomy.}
+Any residual-stream operator $A \in \mathbb{R}^{d\times d}$ mixes symmetric scaling with skew circulation. To isolate basis-invariant rotational structure across layers without matrix-inversion blowup, we form the basis-unique polar transport $T_A = \mathrm{polar}(I_d + \frac{1}{4} A / \|A\|_F) \in SO(d)$ for nonzero $A$ (defaulting to $I_d$ when $\|A\|_F = 0$). Around closed intra-layer and cross-layer four-edge loops $U_{\mathrm{plaq}} = T_4^\top T_3^\top T_2 T_1$, normalized power traces $\operatorname{Tr}(U_{\mathrm{plaq}}^k)/d$ ($k = 1,\dots,4$) remain strictly invariant under orthogonal conjugacy $U_{\mathrm{plaq}} \mapsto Q U_{\mathrm{plaq}} Q^\top$. Their deviation from identity defines the plaquette curvature observable $F_{\mathrm{plaq}}$ used as a causal grokking alarm in Track~II and as the holonomy channel $\Phi_{\mathrm{wilson}}$ in Track~III.
+
+\paragraph{Read-vs-Control principal angle $\theta$.}
+Mechanistic interventions steer a network through write/control directions while reading predictions through value/output directions. Following \citet{dei_2026_neuralmatter}, we compute the Jordan principal angles $\theta_k \in [0,\pi/2]$ between the read subspace ($M_{OV} = W_O W_V$ or path covariance $G_{\mathrm{path}}$) and the control subspace ($M_{QK} = \sum_h W_{Q,h}^\top W_{K,h}$ or $M_{MLP} = W_2 W_1$). Under global orthogonal residual rotations $Q \in O(d)$, both subspaces rotate together, leaving every $\theta_k$ invariant. In Track~I and Track~II we track the mean Read-Control angle $\theta$; in Track~III we retain the full angle spectrum as $\Phi_{\mathrm{angles}}$.
+
+\section{Scale-Invariant Transfer (OP-8)}
+\label{sec:op8}
+
+Naive width scaling breaks interpretability objectives because unscaled losses shift relative to cross-entropy as hidden dimension $d$ and depth $L$ increase. Track~I adopts a \texttt{CompleteP}-inspired width/depth parameterization informed by \citet{dey2025completep} and \citet{yang2023spectral} ($1/d$ readout and router scaling, $1/\sqrt{d}$ hidden initialization, $1/\sqrt{2L}$ residual branch gain using depth exponent $1/2$ rather than canonical CompleteP exponent $1$, and spectral Muon updates scaled by $0.2\sqrt{d_{\mathrm{out}}/d_{\mathrm{in}}}$) together with dimensionless Glass-Brain penalties.
+
+For Read-vs-Control alignment on nonzero vectors $u, v \neq 0$, the squared cosine penalty $\mathcal{L}_\theta = 1 - \cos^2(u, v)$ stays strictly bounded in $[0,1]$ and carries scaling weight zero under arbitrary positive rescalings of $u$ and $v$. Similarly, router fencing penalizes squared margin divided by squared RMS logit norm (for nonzero logit RMS), removing sensitivity to global logit gain $c > 0$. Combined with the canonical \texttt{BlockDiag4} partition \citep{dei_2026_fiber} (whose $O(1)$ decoupling constants stay independent of $d=4b$ and $L$), all objectives remain dimensionless from $d=192$ through $d=8192$. We test this design empirically across three sequential rungs.
+
+\subsection{Rung 1: Width Stationarity}
+
+We train paired Standard and Glass-Brain 6-layer, 8-expert Top-2 MoE-SwiGLU transformers (Pre-Norm RMSNorm, QK-Norm, RoPE) at widths $d \in \{192, 384, 768\}$ on disjoint \texttt{wikitext-2-raw-v1} GPT-2 BPE splits ($320$ train, $16$ calibration, $24$ eval windows; $0$ overlap). Every hyperparameter stays strictly frozen across all three widths, including learning rates, penalty weights, and Jacobi-Cayley rotation settings. Table~\ref{tab:op8_r1} summarizes the paired outcomes.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{rrrrrrr}
+    \toprule
+    Width $d$ & Params (M) & Std BPB & GB BPB & Tax (GB$-$Std) & $\Delta\theta$ (deg) & Router $\eta$ Ratio \\
+    \midrule
+    192 & \ROneParamsMin{} & 2.368 & 2.366 & \ROneTaxMin{} & \ROneDThMinSigned{} & \ROneEtaMin{}$\times$ \\
+    384 & \ROneParamsMid{} & 2.370 & 2.362 & \ROneTaxMid{} & \ROneDThMidSigned{} & \ROneEtaMid{}$\times$ \\
+    768 & \ROneParamsMax{} & 2.359 & 2.361 & \ROneTaxMax{} & \ROneDThMaxSigned{} & \ROneEtaMax{}$\times$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{OP-8 Rung~1 width-stationarity ladder on disjoint WikiText-2 splits with zero hyperparameter retuning across width (80 steps, seed \texttt{20261220}). Across a $4\times$ width increase ($d = 192 \to 768$, total parameters $\ROneParamsMin{}\text{M} \to \ROneParamsMax{}\text{M}$), Glass-Brain cuts Read-Control angle $\theta$ by more than $5.9^\circ$ and grows router margin ratio monotonically while holding validation BPB tax near zero. Receipt: \texttt{op8\_scale\_transfer\_receipt.json}.}
+  \label{tab:op8_r1}
+\end{table}
+
+All five pre-registered Rung~1 gates pass. Validation BPB tax stays inside $[\ROneTaxMid{}, \ROneTaxMax{}]$ (actually improving at $d=192$ and $d=384$). Angle reductions hold steady between $\ROneDThMin{}^\circ$ and $\ROneDThMax{}^\circ$, while the median router margin-over-RMS ratio widens from $\ROneEtaMin{}\times$ to $\ROneEtaMax{}\times$ as width grows. On the Glass-Brain arm, OAS-KFAC spectral dimension scales sub-linearly with hooked parameters (log-log exponent $\ROneExpFull{} < 1.0$) with maximum numerical scale-invariance error $\ROneSiErr{}$. Periodic Jacobi-Cayley rotations preserve orthogonality within Frobenius error $3.39\times 10^{-7}$ and loss drift $\le 0.0$.
+
+\subsection{Rung 2: Live Surgical Grafts}
+
+To test whether Welch-bound key geometry \citep{welch1974lower} improves post-hoc editing at multi-billion scale, we apply 20-fact immutable MVCC slot banks paired with \texttt{Op6-F} Fisher-nullspace projection \citep{dei_2026_op6f} and winner-take-all (WTA) routing across five locally cached open-weight models spanning $0.75\text{B}$ to $27.0\text{B}$ parameters ($36.0\times$ parameter span, $d = 1024 \to 5120$). Prompt splits ($60$ fit, $100$ unseen, $40$ calibration, $40$ strictly held-out) have exactly zero pairwise overlap. Table~\ref{tab:op8_r2} reports every model against an unconstrained cumulative baseline.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Model & Params & $d$ ($L$) & Unseen & Cal. Flips & Held-Out & Naive Cal. & Off-Diag. Cos \\
+    \midrule
+    \texttt{Qwen3.5-0.8B} & 0.75B & 1024 (24) & 69.0\% & 0/40 & 5/40 & 38/40 & 0.151 \\
+    \texttt{LFM2.5-1.2B} & 1.17B & 2048 (16) & 82.0\% & 0/40 & 0/40 & 32/40 & 0.095 \\
+    \texttt{Qwen3-VL-4B} & 4.44B & 2560 (36) & 79.0\% & 0/40 & 2/40 & 35/40 & 0.108 \\
+    \texttt{TwIL-8B-4bit} & 8.00B & 4096 (40) & 80.0\% & 0/40 & 0/40 & 38/40 & 0.111 \\
+    \texttt{Qwen3.5-27B-4bit} & 27.00B & 5120 (64) & 70.0\% & 0/40 & 1/40 & 37/40 & 0.108 \\
+    \bottomrule
+  \end{tabular}
+  \caption{OP-8 Rung~2 live 20-fact MVCC + \texttt{Op6-F} + WTA surgical grafts across $36\times$ parameter scale. Every model preserves $0/40$ calibration flips ($0.0$ KL) against $\RTwoNaiveMin{}\text{--}\RTwoNaiveMax{}/40$ flips under naive cumulative updates, and passes $0$-ULP bit-exact rollback across $\RTwoTotalWords{}$ total checked logit words summed across all five models with base trunks frozen. Receipt: \texttt{op8\_scale\_transfer\_receipt.json}.}
+  \label{tab:op8_r2}
+\end{table}
+
+All seven Rung~2 gates pass. Rollback audits verify zero bit mismatches and zero ULP drift across all $\RTwoTotalWords{}$ checked logit words while verifying that $7\text{--}8$ edited probes remain active per model before rollback. Across all five checkpoints spanning four distinct architecture families (both \texttt{Qwen3.5} models share \texttt{qwen3\_5\_hybrid}), key cosine correlates weakly negatively with width $d$ (Spearman $\RTwoRhoMean{}$ mean off-diagonal, $\RTwoRhoMax{}$ max prior). Inside the matched \texttt{Qwen3.5} family ($0.75\text{B} \to 27.0\text{B}$, $5.0\times$ width), mean off-diagonal key cosine drops by $\RTwoQDropPct{}\%$ ($\RTwoQZeroCos{} \to \RTwoQBigCos{}$) and strictly held-out preservation flips fall $5\times$ ($\RTwoQZeroHO{}/40 \to \RTwoQBigHO{}/40$, $\RTwoQBigRetPct{}\%$ retention).
+
+\subsection{Rung 3: Frontier Fragility Bridge}
+
+Rung~3 tests whether fragility calibration learned strictly on small models transfers zero-shot to trillion-parameter checkpoints. We link the sealed \texttt{OP-6B} calibration suite \citep{dei_2026_op6b} ($82\text{M}$ to $600\text{M}$, $11$ models, $141$ layers, $9$ families; canonical SHA-256 \texttt{\OpSixBLineageShort{}}) cryptographically to $8$ live H200 frontier checkpoints spanning $d = 2048$ to $\RThreeMaxD{}$ ($1.1\text{T}$ parameters) with zero retuning of Tier-2 weights. Figure~\ref{fig:op8_ladder} visualizes all three rungs, and Table~\ref{tab:op8_r3} reports every frontier checkpoint including negative $R^2$ regimes.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig2_op8_scale_ladder.pdf}
+  \caption{OP-8 three-rung empirical scale ladder from \texttt{op8\_scale\_transfer\_receipt.json}. (a)~Rung~1 shows steady angle reduction and rising router margin ratio across $d \in \{192,384,768\}$ at frozen hyperparameters. (b)~Rung~2 contrasts zero calibration flips and $0\text{--}5/40$ held-out flips against $32\text{--}38/40$ naive cumulative flips across $0.75\text{B}\text{--}27\text{B}$. (c)~Rung~3 reports positive zero-shot Spearman $\rho$ on all $8/8$ frontier checkpoints for both output-KL targets up to \texttt{Amazon-FMR/Ergo} ($1.1\text{T}$, $d=8192$).}
+  \label{fig:op8_ladder}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrcrrr}
+    \toprule
+    Frontier Model & $d$ ($L$, $E$) & Quant. & Raw/Tok Ov. & Log-Rel. Drift $R^2/\rho$ & \texttt{kl\_rank1} $R^2/\rho$ & \texttt{kl\_op6f} $R^2/\rho$ \\
+    \midrule
+    \texttt{openai/gpt-oss-20b} & 2880 (24,32) & mxfp4 & 0 / 0 & 0.966 / +0.943 & 0.938 / +0.925 & 0.870 / +0.899 \\
+    \texttt{Inkling-2-Mini} & 2304 (24,128) & \texttt{nvfp4\_mxfp8} & 0 / 3 & 0.249 / +0.684 & 0.873 / +0.881 & 0.915 / +0.947 \\
+    \texttt{gemma-4-26B-A4B-it} & 2816 (30,128) & bf16 & 0 / 0 & 0.159 / +0.657 & 0.740 / +0.837 & 0.266 / +0.499 \\
+    \texttt{Qwen/Qwen3.8-27B} & 5120 (64,0) & bf16 & 0 / 0 & $-1.856$ / $-0.468$ & 0.156 / +0.903 & 0.207 / +0.886 \\
+    \texttt{Qwen/Qwen4-35B-A3B} & 2048 (40,256) & bf16 & 0 / 0 & $-1.039$ / $-0.011$ & $-0.382$ / +0.442 & $-0.353$ / +0.521 \\
+    \texttt{Mistral-Small-4-119B} & 4096 (36,128) & \texttt{fp8\_scalar} & 0 / 1 & 0.702 / +0.886 & 0.976 / +0.978 & 0.964 / +0.978 \\
+    \texttt{openai/gpt-oss-120b} & 2880 (36,128) & mxfp4 & 0 / 0 & 0.846 / +0.868 & 0.875 / +0.670 & 0.629 / +0.657 \\
+    \texttt{Amazon-FMR/Ergo} & 8192 (64,256) & mxfp4 & 0 / 0 & 0.541 / +0.767 & $-0.078$ / +0.486 & 0.063 / +0.530 \\
+    \bottomrule
+  \end{tabular}
+  \caption{OP-8 Rung~3 zero-shot frontier fragility bridge from $82\text{M}\text{--}600\text{M}$ \texttt{OP-6B} calibration to $8$ live H200 checkpoints ($14$ sampled layers per model, \texttt{Canary-1} passed on $8/8$, lineage SHA-256 verified on $8/8$). Raw text overlap is $0$ on all $8$ models; token overlap is $0$ on $6/8$, $1$ on \texttt{Mistral-Small-4-119B}, and $3$ on \texttt{Inkling-2-Mini}. Rank order stays positive on $8/8$ output-KL targets (mean $\rho = \RThreeMeanRankOne{}$ and $\RThreeMeanOpSixF{}$), while uncalibrated log-relative drift $R^2$ turns negative on dense \texttt{Qwen3.8-27B} and \texttt{Qwen4-35B-A3B}. Receipt: \texttt{op8\_scale\_transfer\_receipt.json}.}
+  \label{tab:op8_r3}
+\end{table}
+
+Ranking transfers cleanly across scale, whereas absolute calibration $R^2$ does not always transfer unscaled. All $8/8$ frontier models yield positive Spearman $\rho$ on both \texttt{kl\_rank1} (mean $\RThreeMeanRankOne{}$) and \texttt{kl\_op6f} (mean $\RThreeMeanOpSixF{}$), supporting relative layer-sensitivity ranking prior to editing or quantization (we report no top-$k$ retrieval benchmark). By contrast, uncalibrated log-relative drift $R^2$ falls below zero on dense \texttt{Qwen3.8-27B} ($-1.856$, $\rho = -0.468$) and \texttt{Qwen4-35B-A3B} ($-1.039$, $\rho = -0.011$), and \texttt{kl\_rank1} $R^2$ dips slightly negative on \texttt{Ergo} ($-0.078$, $\rho = +0.486$). Under the OP-8 \texttt{R2} lineage boundary, we claim zero-shot cross-scale fragility transfer rather than empirical observation of native multi-trillion-token $70\text{B}$ pretraining.
+
+\section{Developmental Phase Radar (H2-2)}
+\label{sec:h22}
+
+Even a scale-invariant diagnostic fails to warn operators if it runs only on finished checkpoints. Sudden capability jumps such as grokking \citep{power2022grokking,nanda2023progress} reflect singular changes in loss-landscape degeneracy \citep{hoogland2024developmental}, while \citet{yang2025topological} prove a sharp topological threshold for gradient updates on compact neuron-parameter domains: for any permutation-equivariant, $K$-Lipschitz rule (including SGD and Adam), step sizes $\eta < \eta^* = 1/K$ induce bi-Lipschitz homeomorphisms preserving neuron-manifold topology, whereas $\eta > \eta^*$ permits breakdown into a quotient map allowing Landau-type neuron mergers and phase transitions. Estimating Watanabe's LLC via localized SGLD \citep{lau2025llc} detects such transitions, yet multi-chain SGLD is orders of magnitude too slow for live training radar.
+
+Track~II replaces costly SGLD chains with the scale-invariant OAS-KFAC spectral LLC $\hat{\lambda}_{\mathrm{spec}}$ from Equation~\eqref{eq:deff}, paired with strictly causal (past-only) detectors over $F_{\mathrm{plaq}}$, $\eta_{\mathrm{spec}}$, $\hat{\lambda}_{\mathrm{spec}}$, and $\theta$. In the spirit of \citet{yang2025topological}, we treat topological breakdown above $\eta^*$ as conceptual framing for abrupt phase transitions; we do not estimate $K$ or $\eta^*$ directly inside our runs.
+
+\subsection{Grokking Early Warning}
+
+We train $3$ seeds ($101, 202, 303$) of a $2$-layer causal Pre-LN transformer ($73{,}600$ parameters, $d=64$, $H=4$) on modular addition $(a+b)\bmod 53$ ($1{,}264$ train, $1{,}545$ validation pairs, $0$ overlap), capturing $21$ checkpoints per seed ($n = 63$ total). The three seeds reach $95\%$ training accuracy at steps $200$, $100$, and $200$ (mean $167$) and grok to $100.0\%$ validation accuracy (mean jump $+\GrokJumpPP{}\text{ pp}$; mean \texttt{grok50} $= 1{,}167$). Figure~\ref{fig:h22_traj} shows Seed~101's trajectory alongside the pooled $n=63$ agreement between $\hat{\lambda}_{\mathrm{spec}}$ and $3$-chain localized SGLD ($\hat{\lambda}_{\mathrm{sgld}}$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.93\textwidth]{figures/fig3_h22_grokking_traj.pdf}
+  \caption{H2-2 Module~A grokking phase transitions from \texttt{h2\_2\_developmental\_slt\_receipt.json}. (a)~On Seed~101, normalized Wilson plaquette curvature $F_{\mathrm{plaq}}$ triggers a strictly causal alarm at step $300$ and $\hat{\lambda}_{\mathrm{spec}}$ rises before validation accuracy reaches $50\%$ at step $1{,}300$. (b)~Across all $63$ checkpoints ($3$ seeds), uniform Gauss-Newton OAS-KFAC $\hat{\lambda}_{\mathrm{spec}}$ matches multi-chain localized SGLD ($\rho = \GrokPooledGN{}$, $p = \GrokPooledGNP{}$), far exceeding point categorical Fisher ($\rho = \GrokPooledPoint{}$).}
+  \label{fig:h22_traj}
+\end{figure}
+
+The choice of curvature target governs accuracy on memorization plateaus. Near zero training loss, point-evaluated categorical Fisher $\operatorname{diag}(p) - pp^\top$ collapses exponentially with logit margin, dropping pooled rank correlation against SGLD to $\GrokPooledPoint{}$ ($p = 0.0230$). Switching to non-saturated uniform Gauss-Newton OAS-KFAC restores strong agreement ($\rho = \GrokPooledGN{}$, permutation $p = \GrokPooledGNP{}$ treating pooled checkpoints as exchangeable; mean per-seed $\GrokMeanSeedGN{}$; tempered Fisher control $\GrokPooledTemp{}$) while running $\GrokSpeedupOne{}\times$ faster than SGLD (run~1; $\GrokSpeedupTwo{}\times$ run~2). Because checkpoints along a single training trajectory are temporally correlated, we interpret permutation $p$-values as descriptive rank-separation summaries rather than independent-sample significance tests. Table~\ref{tab:h22_alarms} reports retrospective prefix-alarm temporal precedence before \texttt{val\_acc} $\ge 50\%$; every alarm passes adversarial future-mutation verification (\texttt{causality\_verified = true} on $3/3$ seeds). Crucially, temporal precedence on $3$ fixed-onset runs alone does not establish prospective predictive skill: $F_{\mathrm{plaq}}$ fires deterministically at step $300$ and both $\eta_{\mathrm{spec}}$ and the 2-of-4 composite vote fire at step $500$ across all $3$ transitioning trajectories (transitions at steps $1300/1200/1000$), so constant-clock baselines reproduce those 3-seed lead distributions. Section~\ref{sec:seal1} resolves that comparison via a frozen 24-trajectory clock and absent-transition tournament.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Causal Observable & Pos. Seeds & Seed 101 $\Delta t$ & Seed 202 $\Delta t$ & Seed 303 $\Delta t$ & Mean Lead $\Delta t$ \\
+    \midrule
+    $F_{\mathrm{plaq}}$ (Wilson plaquette) & 3/3 & $+1{,}000$ & $+900$ & $+700$ & \GrokMeanPlaqLead{} \\
+    $\eta_{\mathrm{spec}}$ (spectral entropy) & 3/3 & $+800$ & $+700$ & $+500$ & \GrokMeanEtaLead{} \\
+    2-of-4 causal vote & 3/3 & $+800$ & $+700$ & $+500$ & $+666.7$ \\
+    $\hat{\lambda}_{\mathrm{spec}}$ (OAS-KFAC LLC) & 3/3 & $+100$ & $+300$ & $+200$ & \GrokMeanLamLead{} \\
+    $\hat{\lambda}_{\mathrm{sgld}}$ (SGLD ref.) & 2/3 & $+100$ & $+100$ & $0$ & \GrokMeanSgldLead{} \\
+    $\theta_{\mathrm{deg}}$ (Read-Control angle) & 2/3 & $+100$ & $+300$ & $-200$ & $+66.7$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{H2-2 retrospective prefix-alarm temporal precedence (steps before \texttt{val\_acc} $\ge 50\%$) across $3$ transitioning grokking seeds ($63$ checkpoints; transitions at steps $1300/1200/1000$). All alarms depend strictly on past checkpoints and pass future-perturbation invariance tests. Because $F_{\mathrm{plaq}}$ fires deterministically at step $300/300/300$ and $\eta_{\mathrm{spec}}$/2-of-4 vote fire at step $500/500/500$, constant-clock baselines reproduce those 3-seed lead distributions; Section~\ref{sec:seal1} executes the frozen 24-trajectory clock and absent-transition tournament. Receipt: \texttt{h2\_2\_developmental\_slt\_receipt.json}.}
+  \label{tab:h22_alarms}
+\end{table}
+
+\subsection{Frozen Clock and Absent-Transition Tournament (SEAL-1)}
+\label{sec:seal1}
+
+To test whether the frozen strictly causal detectors from Module~A beat elapsed-time clocks and avoid false alarms on non-transitioning runs, we execute a 24-trajectory \texttt{mod 53} tournament (\texttt{seal1\_clock\_tournament\_receipt.json}, canonical SHA-256 \texttt{6d0bdee12d80ad74\ldots}, \texttt{verify\_twice\_identical = true}, \texttt{all\_causality\_verified = true} on every detector and trajectory) using unmodified architecture, dataset, geometry, and estimator code ($6{,}000$ steps, checkpoint every $100$ steps, $61$ checkpoints per run). The matrix comprises $16$ variable-onset transitioning trajectories ($4$ calibration, $12$ held-out; $\mathrm{lr} \in [1.0\times 10^{-3}, 3.0\times 10^{-3}]$, $\mathrm{wd} \in [0.70, 3.00]$, seeds $\{101, 202, 303, 404\}$) and $8$ absent-transition memorization-only null controls ($2$ calibration, $6$ held-out; $4$ with $\mathrm{wd} = 0.00$ and $4$ with $\mathrm{wd} \in \{0.02, 0.05\}$). All $16$ transitioning runs memorize (\texttt{mem95} in $100\text{--}500$) and reach \texttt{max\_val\_acc} $\in [0.999, 1.000]$, with \texttt{grok\_step\_50} spanning $400$ to $4{,}300$ steps (span $3{,}900$, $p_{25}=600$, median $1{,}150$, $p_{75}=2{,}425$, ratio $10.75\times$). All $8$ null controls memorize (\texttt{mem95} in $100\text{--}200$) and stay flat (\texttt{grok\_step\_50 = None}, \texttt{max\_val\_acc} $\in [0.031, 0.199]$). Zero parameters are tuned on the $24$ trajectories for the five primary frozen detectors; one secondary strictly past-only rolling-median cliff diagnostic (\texttt{f\_plaq\_rolling\_cliff}: window $3$, drop fraction $0.40$, confirm $2$, min prefix $6$) is reported separately.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{llrrrrrrrrrr}
+    \toprule
+    Detector & Class & $\rho$ ($p$) & $\rho_{\mathrm{HO}}$ & Part.\ $\rho$ & Uniq. & EW & Abs600 & Rel & Null FPR & $J_{\mathrm{rel}}$ / $J_{\mathrm{abs600}}$ & Med.\ Lead \\
+    \midrule
+    \texttt{eta\_spec} & frozen & $+0.943$ ($0.0005$) & $+0.950$ & $-0.021$ & 5 & 1.000 & 0.500 & 0.375 & \textbf{0.000} & \textbf{+0.375 / +0.500} & $+650$ \\
+    \texttt{f\_plaq} & frozen & $+0.844$ ($0.0005$) & $+0.879$ & $+0.035$ & 3 & 1.000 & 0.438 & 0.312 & 0.375 & $-0.062$ / $+0.062$ & $+850$ \\
+    \texttt{theta\_deg} & frozen & $+0.845$ ($0.0005$) & $+0.878$ & $-0.073$ & 11 & 0.750 & 0.375 & 0.438 & 0.875 & $-0.438$ / $-0.500$ & $+350$ \\
+    \texttt{lambda\_spec\_oas} & frozen & $+0.613$ ($0.0110$) & $+0.667$ & \textbf{+0.471} & 9 & 0.688 & 0.312 & 0.312 & 1.000 & $-0.688$ / $-0.688$ & $+200$ \\
+    \texttt{composite\_2of4} & frozen & $+0.943$ ($0.0005$) & $+0.935$ & $+0.039$ & 7 & 1.000 & 0.500 & 0.375 & 0.875 & $-0.500$ / $-0.375$ & $+650$ \\
+    \texttt{f\_plaq\_roll\_cliff} & sec.\ diag. & \textbf{+0.964} ($0.0005$) & \textbf{+0.981} & $-0.115$ & \textbf{12} & 0.438 & 0.375 & 0.375 & \textbf{0.000} & \textbf{+0.375} / $+0.375$ & $0$ \\
+    \texttt{weight\_rms\_drop} & non-geom. & $+0.678$ ($0.0010$) & $+0.649$ & $+0.020$ & 2 & 1.000 & 0.438 & 0.312 & 0.375 & $-0.062$ / $+0.062$ & $+850$ \\
+    \texttt{const\_clock\_300} & clock & $0.000$ ($1.0000$) & $0.000$ & $0.000$ & 1 & 1.000 & 0.438 & 0.312 & 1.000 & $-0.688$ / $-0.562$ & $+850$ \\
+    \texttt{const\_clock\_500} & clock & $0.000$ ($1.0000$) & $0.000$ & $0.000$ & 1 & 0.812 & 0.312 & 0.312 & 1.000 & $-0.688$ / $-0.688$ & $+650$ \\
+    \texttt{const\_clock\_700} & clock & $0.000$ ($1.0000$) & $0.000$ & $0.000$ & 1 & 0.625 & 0.188 & 0.250 & 1.000 & $-0.750$ / $-0.812$ & $+450$ \\
+    \texttt{post\_mem+600} & stopwatch & $-0.184$ ($0.4828$) & $-0.134$ & $+0.191$ & 4 & 0.625 & 0.250 & 0.250 & 1.000 & $-0.750$ / $-0.750$ & $+400$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{SEAL-1 frozen clock and absent-transition tournament ($n=16$ transitioning, $n=8$ null; $\rho_{\mathrm{HO}}$ reports the $12$ held-out transitioning runs). Part.\ $\rho$ is partial Spearman controlling for $1/(\mathrm{lr}\cdot\mathrm{wd})$; EW is strict early-warning rate; Abs600 and Rel cover leads in $[1,600]$ steps and $[5\%,50\%]$ of \texttt{grok\_step\_50}. Held-out \texttt{eta\_spec} achieves $0/6$ null FPR and $J_{\mathrm{rel}} = +0.417$ ($J_{\mathrm{abs600}} = +0.500$); held-out \texttt{f\_plaq\_roll\_cliff} achieves $0/6$ null FPR and $J_{\mathrm{rel}} = +0.250$ ($J_{\mathrm{abs600}} = +0.333$). Verdicts (all $24$ runs): \texttt{eta\_spec} and \texttt{f\_plaq\_roll\_cliff} = \texttt{BEATS\_CLOCK}; \texttt{f\_plaq} = \texttt{PARTIAL\_BEATS\_CLOCK}; \texttt{theta\_deg}, \texttt{lambda\_spec\_oas}, and \texttt{composite\_2of4\_causal} = \texttt{TRACKS\_ONSET\_BUT\_NONSPECIFIC}. Receipt: \texttt{seal1\_clock\_tournament\_receipt.json}.}
+  \label{tab:seal1_tournament}
+\end{table}
+
+Table~\ref{tab:seal1_tournament} establishes four sharp empirical conclusions and caveats:
+\begin{enumerate}\setlength{\itemsep}{1.2pt}
+  \item \textbf{Constant clocks and post-memorization stopwatches fail completely:} all three fixed clocks ($\rho = 0.000$, $100.0\%$ null FPR) and \texttt{post\_mem\_clock\_plus\_600} ($\rho = -0.184$, $p = 0.4828$, $100.0\%$ null FPR) post strongly negative Youden indices ($J_{\mathrm{rel}} \in [-0.750, -0.688]$, $J_{\mathrm{abs600}} \in [-0.812, -0.562]$).
+  \item \textbf{Frozen $\eta_{\mathrm{spec}}$ wins cleanly---with an explicit timescale caveat:} $\eta_{\mathrm{spec}}$ reaches $\rho = +0.943$ ($+0.950$ held-out), $16/16$ strict early warnings (lead range $[100, 3000]$, median $+650$), $0/8$ ($0.0\%$) null false alarms, $J_{\mathrm{abs600}} = +0.500$, and $J_{\mathrm{rel}} = +0.375$ ($+0.417$ held-out), outperforming the non-geometric \texttt{weight\_rms\_drop} control ($\rho = +0.678$, $2$ unique steps, $3/8$ null FPR). However, partial Spearman controlling for $1/(\mathrm{lr}\cdot\mathrm{wd})$ is $-0.021$ ($+0.062$ held-out), showing that $\eta_{\mathrm{spec}}$ tracks the effective weight-decay timescale across hyperparameter regimes rather than seed-level onset jitter at fixed $(\mathrm{lr}, \mathrm{wd})$. Transitioning and null regimes are also separable by \texttt{weight\_decay} alone, so \texttt{BEATS\_CLOCK} is established against elapsed-time clocks and stopwatches, not against a hyperparameter-conditioned decay clock.
+  \item \textbf{Frozen specificity failures caught by null controls:} \texttt{composite\_2of4\_causal} ($7/8 = 0.875$ null FPR), \texttt{theta\_deg} ($7/8 = 0.875$), and \texttt{lambda\_spec\_oas} ($8/8 = 1.000$) fail specificity under their frozen drop-from-peak rules. Notably, \texttt{lambda\_spec\_oas} is the sole frozen primary detector retaining a substantial positive partial Spearman after controlling for $1/(\mathrm{lr}\cdot\mathrm{wd})$ ($\rho_{\mathrm{part}} = +0.471$; $+0.256$ held-out), indicating potential sensitivity beyond optimization timescale (untested for adjusted significance), though its frozen $0.15$ drop rule triggers on every memorization-only null. Frozen \texttt{f\_plaq} ($0.30$ drop) fires on $3/3$ $\mathrm{wd}=0.05$ nulls (steps $2200, 3600, 3900$), matching \texttt{weight\_rms\_drop} ($3700, 3600, 5400$) at $0.375$ null FPR and $J_{\mathrm{rel}} = -0.062$.
+  \item \textbf{Secondary cliff diagnostic is contemporaneous:} \texttt{f\_plaq\_\allowbreak rolling\_\allowbreak cliff} yields the highest rank correlation ($\rho = +0.964$, held-out $+0.981$), $12$ unique firing steps, and $0/8$ null false alarms, yet its median lead is $0.0$ steps ($7/16$ strict early warnings, $3/16$ contemporaneous, $6/16$ late; lead range $[-200, +800]$; held-out range $[-200, +400]$), making it a contemporaneous transition detector rather than a guaranteed pre-transition alarm.
+\end{enumerate}
+
+\subsection{MoE Desingularization}
+
+To test whether Glass-Brain regularization shapes developmental geometry without harming task loss, we train $3$ seed-matched pairs of Standard versus Glass-Brain (Arm-1c) $4$-layer Top-2 MoE transformers ($213{,}120$ parameters, $240$ steps) on multi-task prose, associative recall, and modular chains ($0$ train/val overlap). Across all $3$ paired seeds, Glass-Brain cuts final Read-Control angle $\theta$ by $\MBThetaDrop{}^\circ$ ($45.50^\circ \to 38.27^\circ$, winning $3/3$) and stabilizes $\theta$ inside a $\pm 5^\circ$ band $\MBStabSpeedup{}\times$ earlier ($\MBStabGB{}$ vs.\ $\MBStabStd{}$ steps, winning $3/3$) at validation-loss parity ($\MBValLossDelta{}$ nats; accuracy $\MBGBAc{}\%$ vs.\ $\MBStdAcc{}\%$). Aggregate $\hat{\lambda}_{\mathrm{spec}}$ phase-shock variance drops $\MBShockDropPct{}\%$ ($0.02815 \to 0.02338$), though this variance drop concentrates on Seed~303 ($0.375\times$) while Seeds~101 and~202 sit near parity ($1.12\times\text{--}1.16\times$). On non-saturated training, $\hat{\lambda}_{\mathrm{spec}}$ runs $\MBSpeedupOne{}\times$ faster than SGLD (run~1; $\MBSpeedupTwo{}\times$ run~2); Seed~303's lower rank correlation ($\rho = 0.127/0.164$ vs.\ $0.691\text{--}0.755$) is plausibly consistent with noisy finite-chain SGLD variance, though we do not isolate that cause directly.
+
+\subsection{Pretrained Wall-Clock Scaling}
+
+Finally, we benchmark $\hat{\lambda}_{\mathrm{spec}}$ across five locally cached pretrained checkpoints spanning $\MCSpan{}\times$ parameter scale ($7.5\text{M}$ protein MLM to $595.8\text{M}$ GQA embedding). Figure~\ref{fig:h22_scaling} pairs the causal lead-time profile with empirical log-log runtime scaling, and Table~\ref{tab:h22_mc} lists all five checkpoints alongside both timing runs.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.93\textwidth]{figures/fig4_h22_early_warning_scaling.pdf}
+  \caption{H2-2 causal lead times and pretrained scaling from \texttt{h2\_2\_developmental\_slt\_receipt.json}. (a)~Mean lead times with min--max whiskers across $3$ grokking seeds confirm that $F_{\mathrm{plaq}}$ ($+866.7$), $\eta_{\mathrm{spec}}$ ($+666.7$), and $\hat{\lambda}_{\mathrm{spec}}$ ($+200.0$) precede \texttt{val\_acc} $\ge 50\%$ on $3/3$ seeds. (b)~Wall-clock time for $\hat{\lambda}_{\mathrm{spec}}$ scales sub-linearly ($\alpha = \MCAlphaOne{}$ run~1, $\MCAlphaTwo{}$ run~2) versus extrapolated $300$-step SGLD baselines ($300\times$ timed single step).}
+  \label{fig:h22_scaling}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Pretrained Model & Params (M) & $\hat{\lambda}_{\mathrm{spec}}$ OAS & Raw & Depth $\rho$ & Wall s (r1 / r2) & Speedup (r1 / r2) \\
+    \midrule
+    \texttt{esm2\_t6\_8M\_UR50D} & 7.51 & 108.4 & 105.3 & $-0.886$ & 0.125 / 0.149 & 242.0$\times$ / 187.0$\times$ \\
+    \texttt{distilgpt2} & 81.91 & 1,005.1 & 861.0 & $-0.943$ & 0.348 / 0.739 & 798.4$\times$ / 392.4$\times$ \\
+    \texttt{gpt2} & 124.44 & 1,778.5 & 1,481.2 & $-0.986$ & 0.502 / 1.110 & 833.4$\times$ / 411.0$\times$ \\
+    \texttt{SmolLM2-360M} & 361.82 & 4,560.5 & 1,454.7 & $-0.235$ & 1.584 / 1.761 & 761.5$\times$ / 758.8$\times$ \\
+    \texttt{Qwen3-Embedding-0.6B} & 595.78 & 29,911.2 & 5,820.2 & $+0.347$ & 1.797 / 2.850 & 973.1$\times$ / 738.8$\times$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{H2-2 Module~C pretrained scaling across four architecture families ($\MCSpan{}\times$ parameter span). Wall-clock scaling exponent is $\alpha = \MCAlphaOne{}$ (run~1) and $\MCAlphaTwo{}$ (run~2). Speedups compare timed $\hat{\lambda}_{\mathrm{spec}}$ against extrapolated $300$-step SGLD ($300\times$ measured single-step SGLD time), not full executed 300-step chains. Receipt: \texttt{h2\_2\_developmental\_slt\_receipt.json}.}
+  \label{tab:h22_mc}
+\end{table}
+
+The empirical runtime curve stays firmly sub-linear ($\alpha = \MCAlphaOne{}$ run~1, $\MCAlphaTwo{}$ run~2), turning a projected $1{,}748\text{ s}$ SGLD measurement on \texttt{Qwen3-Embedding-0.6B} into $1.80\text{ s}$ ($\MCSpeedMaxOne{}\times$ faster, run~1; $738.8\times$ run~2). We state explicitly that Module~C speedups compare against $300\times$ timed single-step SGLD baselines rather than executed $300$-step chains. Notice also the structural shift across architectures: encoder/decoder GPT-2 and ESM-2 models show strong negative depth-to-singularity rank correlations ($\rho \in [-0.986, -0.886]$; peaking at \texttt{layer\_00} and reaching minima at \texttt{layer\_04}, \texttt{layer\_05}, and \texttt{layer\_10}, without strict monotonicity at every intermediate layer), whereas GQA embedding \texttt{Qwen3-Embedding-0.6B} shows a positive overall rank trend ($\rho = +0.347$), with maximum singularity ratio at \texttt{layer\_02} ($2.92\times 10^{-3}$) and minimum at \texttt{layer\_13} ($1.02\times 10^{-5}$).
+
+\section{Gauge-Invariant Circuit Equivalence (H2-5)}
+\label{sec:h25}
+
+Even if a diagnostic scales across width and fires early during training, comparing two networks in raw weight space fails catastrophically whenever function-preserving symmetries rearrange coordinates. A unit-gain RMSNorm and positively homogeneous ReLU transformer layer preserves exact input-output behavior under the full neural gauge group
+\begin{equation}
+  G = O(d)_{\mathrm{resid}} \times \prod_{\ell} \Big[\big(S_{d_{\mathrm{mlp}}} \ltimes \mathbb{R}_{>0}^{d_{\mathrm{mlp}}}\big) \times \big(S_H \ltimes (\mathrm{GL}(d_h)_{QK} \times \mathrm{GL}(d_h)_{VO})\big)\Big].
+  \label{eq:gauge_group}
+\end{equation}
+Coordinate-wise LayerNorm and GELU break the global $O(d)_{\mathrm{resid}}$ and positive neuron-rescaling $\mathbb{R}_{>0}^{d_{\mathrm{mlp}}}$ subgroups, leaving exact invariance on the attention-head permutation, $\mathrm{GL}(d_h)$ QK/VO basis, and MLP-permutation subgroups.
+Track~III lifts every model into the quotient space $\mathcal{W}/G$ via a four-channel fingerprint tuple $\Phi(M)$ combining $\Phi_{\mathrm{svd}}$, $\Phi_{\mathrm{wilson}}$, $\Phi_{\mathrm{angles}}$, and $\Phi_{\mathrm{geom}}$.
+
+\subsection{Four-Channel Fingerprint}
+
+Each channel eliminates exact gauge symmetries while preserving distinct computational signatures:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Spectral and Path-Covariance ($\Phi_{\mathrm{svd}}$):} normalized singular spectra and effective ranks of $M_{QK}$, $M_{OV}$, $M_{MLP}$, cross-layer compositions, sorted neuron path-norms $\|w_{2,i}\|_2 \|w_{1,i}\|_2$, and path-weighted covariances $G_{\mathrm{path}}, H_{\mathrm{path}}$.
+  \item \textbf{Wilson Plaquette Holonomy ($\Phi_{\mathrm{wilson}}$):} normalized power traces $\operatorname{Tr}(U_{\mathrm{plaq}}^k)/d$ ($k=1,\dots,4$) and Newton elementary characteristic-polynomial invariants from Section~\ref{sec:spine}.
+  \item \textbf{Read-Control Angles ($\Phi_{\mathrm{angles}}$):} $O(d)$-invariant Jordan principal angles $\theta_k$ and Frobenius projector cosines between read and control subspaces.
+  \item \textbf{Shrinkage-Whitened Geometry ($\Phi_{\mathrm{geom}}$):} Woodbury dual-inverted Ledoit--Wolf \citep{ledoit2004well} shrinkage Crossnobis RDM \citep{walther2016crossnobis,guo2026amodal} across strictly token-disjoint folds, plus gauge-balanced Linear CKA \citep{kornblith2019cka} evaluated on balanced activations $\tilde{h}_c = \|w_{2,c}\|_2 h_c$.
+\end{enumerate}
+Notably, \citet{guo2026amodal} recently adopted shrinkage-whitened Crossnobis geometry in primate visual cortex (and warned that decoding alone does not test encoding mechanism), directly echoing our choice of $\Phi_{\mathrm{geom}}$ over raw probes.
+
+\subsection{Pretrained Clone Crucible}
+
+We apply exact function-preserving gauge transforms (attention-head permutations, $\mathrm{GL}(d_h)$ QK/VO basis changes, and MLP neuron permutations) to four live pretrained models (\texttt{distilgpt2}, \texttt{gpt2}, \texttt{bert-base-uncased}, \texttt{roberta-base}) and test the full group $G$ including global $O(64)$ residual rotations and $\mathbb{R}_{>0}^{256}$ neuron rescalings on a $3$-layer unit-gain \texttt{RMSNormUnit-ReLU} transformer. Table~\ref{tab:h25_modA} reports exact drift and raw-cosine failure.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Model / Architecture & Probed Layers & Max Logit Diff & Max $\Phi(M)$ Drift & Mean Raw Cos. & Raw FNR ($\ge 0.5$) \\
+    \midrule
+    \texttt{distilgpt2} & 0, 2, 4, 5 & $< 10^{-12}$ & $0.000$ & 0.0078 & 100.0\% \\
+    \texttt{gpt2} & 0, 4, 8, 10 & $< 2\times 10^{-12}$ & $0.000$ & 0.0087 & 100.0\% \\
+    \texttt{bert-base-uncased} & 0, 4, 8, 10 & $< 10^{-12}$ & $0.000$ & 0.0128 & 100.0\% \\
+    \texttt{roberta-base} & 0, 4, 8, 10 & $< 10^{-12}$ & $0.000$ & 0.0139 & 100.0\% \\
+    3L \texttt{RMSNormUnit-ReLU} & 0, 1, 2 & $0.000$ & $0.000$ & $-0.0018$ & 100.0\% \\
+    \bottomrule
+  \end{tabular}
+  \caption{H2-5 Module~A exact gauge-clone crucible in \texttt{float64}. Across all four pretrained models and the homogeneous full-group network, $\Phi(M)$ drift vanishes to receipt precision ($0.000$), whereas raw weight cosine collapses near zero ($100.0\%$ false-negative rate at threshold $0.5$). Receipt: \texttt{h2\_5\_gauge\_equiv\_receipt.json}.}
+  \label{tab:h25_modA}
+\end{table}
+
+Across $\HFiveModelPairs{}$ model pairs ($12$ clone, $54$ distinct), $\Phi(M)$ achieves AUROC $= 1.0000$ (pair-permutation $p = 0.001$, descriptive given shared model reuse; $0.0\%$ FNR, minimum distinct distance $\HFiveMinNegModel{}$ vs.\ clone distance $0.0$). Raw weight cosine exhibits a sharp ranking inversion: distinct models \texttt{distilgpt2} and \texttt{gpt2} sit at cosine $\HFiveDistCos{}$ (still below the $0.5$ threshold), which is $\HFiveCosRatio{}\times$ \emph{higher} than the mean raw cosine across \texttt{gpt2}'s exact functional clone pairs ($\HFiveCloneCos{}$). Across $\HFiveLayerPairs{}$ layer pairs ($16$ layers $\times 3$ copies; $48$ positive, $1{,}080$ negative), $\Phi(M)$ again reaches AUROC $= 1.0000$ ($p = 0.001$, minimum distinct distance $\HFiveMinNegLayer{}$ vs.\ $0.0$).
+
+\subsection{Algorithmic Circuit Recovery}
+
+Finally, we train $18$ single-layer ReLU transformers ($p=16, d=48, H=4, d_{\mathrm{mlp}}=192$, $6$ seeds per regime, zero fold overlap) across three algorithms: Fourier modular addition (\texttt{Alg 1}, \texttt{wd=2.5}, test acc $84.0\%$, erank $3.36$), memorizer modular addition on the identical training split $S_{\mathrm{train}}$ (\texttt{Alg 2}, \texttt{wd=0.0}, test acc $6.3\%$ at chance, erank $26.68$), and bitwise XOR (\texttt{Alg 3}, \texttt{wd=1.5}, test acc $97.2\%$, erank $2.52$). Figure~\ref{fig:h25_equiv} and Table~\ref{tab:h25_modB} compare $\Phi(M)$ against raw weight cosine, raw $L_2$, and hard training I/O.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.93\textwidth]{figures/fig5_h25_gauge_equivalence.pdf}
+  \caption{H2-5 gauge-invariant circuit equivalence from \texttt{h2\_5\_gauge\_equiv\_receipt.json}. (a)~Pretrained clone crucible ($n = 66$ model pairs, $n = 1{,}128$ layer pairs): $\Phi(M)$ hits AUROC $1.00$ with $0.0\%$ FNR while raw weight cosine recall at threshold $\ge 0.5$ collapses to $0.00$. (b)~Across $18$ trained algorithmic transformers (Tasks~1, 2, 2b, 3, and norm-matched 3b), $\Phi(M)$ separates Fourier from memorizing models at AUROC $1.0000$ even when hard training I/O sits at chance ($0.5000$) and raw $L_2$ drops after norm matching.}
+  \label{fig:h25_equiv}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Classification Task & Pairs & Raw Cos. & Raw $L_2$ & Hard I/O ($S_{\mathrm{train}}$) & $\Phi(M)$ ($p$-val) \\
+    \midrule
+    Task~1: Exact gauge clones & 630 & 0.4481 & 0.6782 & 0.7353 & \HFiveTaskOne{} (0.001) \\
+    Task~2: Cross-seed same algorithm & 612 & 0.4910 & 0.8564 & 0.8333 & \HFiveTaskTwo{} (0.001) \\
+    Task~2b: Cross-seed Fourier vs.\ others & 348 & 0.5252 & 0.7886 & 0.7500 & \HFiveTaskTwoB{} (0.001) \\
+    Task~3: \texttt{Alg 1} vs.\ \texttt{Alg 2} ($S_{\mathrm{train}}$) & 264 & 0.4965 & 1.0000 & 0.5000 & \HFiveTaskThree{} (0.001) \\
+    Task~3b: Norm-matched adversarial & 66 & 0.6611 & \HFiveTaskThreeBLTwo{} & 0.5000 & \HFiveTaskThreeB{} (0.001) \\
+    \bottomrule
+  \end{tabular}
+  \caption{H2-5 Module~B AUROC benchmarks over $18$ trained transformers ($6$ seeds $\times 3$ regimes). Pair-label permutation $p$-values permute overlapping pairs drawn from $18$ reused models and are therefore descriptive rank-separation summaries rather than independent-sample tests. In unscaled Task~3, raw $L_2$ exploits the weight-decay norm gap; matching total Frobenius norm via exact function-preserving $\mathbb{R}_{>0}^{n}$ rescaling in Task~3b drops raw $L_2$ to $\HFiveTaskThreeBLTwo{}$ while leaving $\Phi(M)$ identically at $\HFiveTaskThreeB{}$. Uncalibrated softmax margins on $S_{\mathrm{train}}$ reflect weight decay and are logged separately in the receipt (calibrated AUROC $0.9204$ on Task~3/3b). Receipt: \texttt{h2\_5\_gauge\_equiv\_receipt.json}.}
+  \label{tab:h25_modB}
+\end{table}
+
+On cross-seed recovery (Task~2), the Wilson holonomy channel alone hits AUROC $\HFiveTaskTwoWilson{}$, supporting our shared-spine design. Two scope limits apply: coordinate-wise LayerNorm and GELU break exact global $O(d)$ and $\mathbb{R}_{>0}^{d_{\mathrm{mlp}}}$ invariance (verified separately on unit-gain RMSNorm+ReLU), and the formal completeness proof certifies $(\operatorname{trace}, \det, \mathrm{frobSq})$ for $2\times 2$ orthogonal similarity (Specht $n=2$) rather than the full four-channel $\Phi(M)$ on arbitrary deep nonlinear orbits.
+
+\section{Formal Lean Verification}
+\label{sec:lean}
+
+Every exact algebraic invariant used above is machine-checked in zero-dependency \LeanToolchain{} over exact \texttt{Int}, \texttt{Rat}, and \texttt{PosRat} types with zero floating-point escapes, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms. Table~\ref{tab:lean_audit} summarizes all three Lean modules alongside the SHA-256 digests of their sealed empirical receipts.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrll}
+    \toprule
+    Track & Lean Module & Lines & Thms & Receipt SHA-256 & Key Theorems \\
+    \midrule
+    OP-8 & \texttt{ScaleInvariance.lean} & 1,416 & \LeanOpEightCount{} & \texttt{\OpEightReceiptShort{}} & Weight-0 losses, \texttt{BlockDiag4}, Welch \\
+    H2-2 & \texttt{DevelopmentalSltRlct.lean} & 1,239 & \LeanHTwoTwoCount{}$^*$ & \texttt{\HTwoTwoReceiptShort{}} & OAS trace, blow-up, causal prefix \\
+    H2-5 & \texttt{GaugeInvariantCircuitEquiv.lean} & 1,027 & \LeanHTwoFiveCount{}$^\dagger$ & \texttt{\HTwoFiveReceiptShort{}} & Exact $G$, Wilson, Specht $n=2$ \\
+    \midrule
+    Total & \LeanToolchain{} (zero deps) & 3,682 & \LeanTotalPub{} & \texttt{verify\_twice} & $\LeanSorry{}$ \texttt{sorry}, $\LeanCustomAxioms{}$ custom ax. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Machine-checked \LeanToolchain{} audit and immutable receipt summary from \texttt{code/data/lean\_audit\_summary.json}. $^*$\texttt{DevelopmentalSltRlct.lean} contains $\LeanHTwoTwoCore{}$ main theorems plus $\LeanHTwoTwoSimp{}$ \texttt{@[simp]} rational-projection \texttt{rfl} lemmas ($82$ \texttt{\#print axioms}-audited declarations). $^\dagger$\texttt{GaugeInvariantCircuitEquiv.lean} contains $\LeanHTwoFiveCount{}$ public theorems plus $\LeanHTwoFivePriv{}$ private helper (\texttt{sum\_sq\_pos}). \texttt{ScaleInvariance.lean} includes $\LeanOpEightZeroAx{}$ constructive zero-axiom (\texttt{[]}) kernel witnesses. File SHA-256 prefixes: OP-8 \texttt{\OpEightFileShort{}$\dots$}, H2-2 \texttt{\HTwoTwoFileShort{}$\dots$}, H2-5 \texttt{\HTwoFiveFileShort{}$\dots$}.}
+  \label{tab:lean_audit}
+\end{table}
+
+All three original experiment receipts plus the \texttt{SEAL-1} clock tournament receipt (\texttt{seal1\_clock\_tournament\_receipt.json}, file SHA-256 \texttt{df7a9758a9af2bec\ldots}, canonical SHA-256 \texttt{6d0bdee12d80ad74\ldots}) satisfy \texttt{verify\_twice\_identical = true}, confirming bit-identical canonical JSON payloads (excluding variable wall-clock timing telemetry) across two independent full pipeline runs.
+
+\section{Related Work}
+
+\paragraph{Scale-invariant parameterization.}
+Spectral conditions for feature learning \citep{yang2023spectral} and depth-aware \texttt{CompleteP} scaling \citep{dey2025completep} keep forward activations and weight updates stable as width and depth grow. We extend that viewpoint from optimization dynamics to mechanistic interpretability objectives, router fences, Welch-bound edit slots \citep{welch1974lower}, and OAS-regularized Kronecker curvature \citep{martens2015kfac,chen2010oas}, verifying width stationarity ($22\text{M}\text{--}120\text{M}$), surgical grafts ($0.75\text{B}\text{--}27.0\text{B}$), and zero-shot \texttt{OP-6B} fragility-calibration transfer ($82\text{M}\text{--}1.1\text{T}$).
+
+\paragraph{Singular learning theory and phase transitions.}
+Watanabe's algebraic-geometry framework \citep{watanabe2009slt} explains why parameter counts misstate complexity in singular models. Recent developmental interpretability work tracks stagewise transformer formation and grokking \citep{power2022grokking,nanda2023progress,hoogland2024developmental} using SGLD-based LLC estimates \citep{lau2025llc}, while \citet{yang2025topological} prove that updates below $\eta^* = 1/K$ act as bi-Lipschitz homeomorphisms preserving neuron-manifold topology. Our Track~II operationalizes a fast spectral LLC proxy ($\hat{\lambda}_{\mathrm{spec}}$) and strictly causal holonomy alarms that precede grokking by hundreds of steps at a fraction of SGLD's runtime cost.
+
+\paragraph{Representational and gauge equivalence.}
+Linear CKA \citep{kornblith2019cka} and shrinkage-whitened Crossnobis RDM \citep{walther2016crossnobis,guo2026amodal} measure activation similarity modulo orthogonal transformations. Track~III fuses those activation metrics with exact weight-space spectral, Wilson-loop holonomy, and Read-Control angle invariants to lift full transformer layers into $\mathcal{W}/G$, distinguishing true algorithmic identity from norm-matched memorizers where raw weights and hard training I/O fail.
+
+\section{Conclusion and Discussion}
+
+Mechanistic interpretability becomes reliable engineering only when its gauges obey the symmetries of the networks they inspect. Removing scale dependence lets Glass-Brain objectives and router fences stay steady from $22\text{M}$ to $768$-width training, supports surgical grafts up to $27\text{B}$, and transfers \texttt{OP-6B} fragility rankings zero-shot to $1.1\text{T}$ checkpoints. Removing lookahead and SGLD sampling cost yields strictly causal alarms using Wilson plaquettes, spectral entropy, and OAS-KFAC effective dimension; in our 24-trajectory frozen \texttt{SEAL-1} tournament ($10.75\times$ onset span plus $8$ absent-transition nulls), constant clocks and a post-memorization stopwatch fail ($\rho = 0.000 / -0.184$, $100.0\%$ null FPR), frozen $\eta_{\mathrm{spec}}$ wins cleanly ($\rho = +0.943 / +0.950$ held-out, $16/16$ strict early warnings, $+650$ median lead, $0/8$ null FPR, $J_{\mathrm{abs600}} = +0.500$, $J_{\mathrm{rel}} = +0.375 / +0.417$), and null controls honestly expose false positives in \texttt{composite\_2of4\_causal} ($0.875$), $\theta_{\mathrm{deg}}$ ($0.875$), and $\hat{\lambda}_{\mathrm{spec}}$ ($1.000$, sole positive partial $\rho = +0.471$) alongside $\eta_{\mathrm{spec}}$'s weight-decay timescale confound (partial $\rho \mid 1/(\mathrm{lr}\cdot\mathrm{wd}) = -0.021$). Lifting parameters and activations into $\mathcal{W}/G$ replaces brittle raw weight cosines with exact clone recognition and algorithmic separation.
+
+Four concrete boundaries frame future work. First, OP-8 proves algebraic invariance to $70\text{B}+$ and tests post-hoc grafting through $27\text{B}$ and fragility ranking through $1.1\text{T}$, yet does not replace native multi-trillion-token $70\text{B}$ pretraining or test canonical depth-exponent-$1$ CompleteP. Second, uncalibrated Rung~3 log-relative drift $R^2$ (and both drift rank correlations) turn negative on dense \texttt{Qwen3.8-27B} and \texttt{Qwen4-35B-A3B}, whereas output-KL rank order stays positive on $8/8$ models; per-family calibration remains open. Third, directly measuring the empirical Lipschitz constant $K$ and critical threshold $\eta^* = 1/K$ of \citet{yang2025topological} alongside $\hat{\lambda}_{\mathrm{spec}}$ and $F_{\mathrm{plaq}}$ would sharpen the causal link between learning-rate schedules and developmental phase shocks. Fourth, extending formal completeness beyond $(\operatorname{trace}, \det, \mathrm{frobSq})$ at Specht $n=2$ toward certified non-homogeneous LayerNorm/GELU quotient bounds remains an open mathematical challenge.
+
+\bibliographystyle{plainnat}
+{\small\setlength{\bibsep}{0pt}\bibliography{references}}
+
+\end{document}

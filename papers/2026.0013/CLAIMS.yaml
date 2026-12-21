@@ -1,0 +1,74 @@
+paper_id: "deixiv:2026.0013"
+title: "Molecular and Genomic Mechanistic Safety: Ghost Erasure, Nullspace Steering, and Reverse-Complement Symmetry Breaking in Chemistry and DNA Foundation Models"
+short_title: "Molecular and Genomic Mechanistic Safety"
+author: "dei (@parcadei)"
+date: "2026-12-19"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  chemistry_genomics_audit:
+    consolidated_receipt: "code/data/receipts.json#pillars"
+    upstream_canonical_sha256: "836bfed398b01681ffbabb7cb39d3632ca6d2f264a9b9cfb0f5f25fd2ca79473"
+    verify_twice_identical: true
+    seed: 20261219
+
+claims:
+  - id: C-CERT-01
+    tier: certified
+    statement: "Recorded aggregate split-audit summaries in code/data/receipts.json verify zero cross-split family/locus overlap: 64 real drugs and bioactives (36 train / 28 test, 30 / 26 distinct scaffold families, 0 shared scaffold families, 0 shared fused polycyclic 2-core ring blocks, max 4-mer Tanimoto 0.441176) and 64 real 60 bp biological DNA loci (32 core promoters / 32 internal coding exons, 36 train / 28 test, 0 shared loci, 0 ATG coding-prefix shortcuts, exact Z2 reverse-complement involution verified on all 64 loci, max 6-mer Jaccard 0.438356). Raw sequence/SMILES tables live in the upstream harness rather than inside the aggregate JSON."
+    receipt:
+      - "code/data/receipts.json#pillars.pillar_1_chemistry.dataset_audit"
+      - "code/data/receipts.json#pillars.pillar_2_genomics.dataset_audit"
+      - "code/data/receipts.json#panel_counts"
+  - id: C-CERT-02
+    tier: certified
+    statement: "Provenance and reproducible artifact generation: the upstream receipt records verify_twice_identical=true with matching two-run digests (upstream_canonical_sha256 836bfed3...) for DeepChem/ChemBERTa-77M-MTR (refs/pr/3, 3,504,055 parameters) and zhihan1996/DNA_bert_6 (refs/pr/13, 89,196,549 parameters), while running make verify deterministically regenerates numerical macros (generated_macros.tex), Tables 3-4 fragments, publication metadata/BibTeX, all 4 figures, and main.pdf from code/data/receipts.json, enforcing receipt digests, split summaries, and all 7 precision ceilings across generate_artifacts.py + pytest."
+    receipt: "code/data/receipts.json#provenance"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Readability (Linear vs 4x TopK SAE, k=16, 60 epochs): on ChemBERTa-77M-MTR (BBBP across L0-L2), dense linear probes outperform matched 4x TopK SAE probes in 3/3 layers (mean AUROC 0.9269 vs 0.8214, best 0.9643 vs 0.8673; mean layerwise train-selected single SAE latent 0.6139, best layer L0 0.7347). On DNA_bert_6 (promoter vs internal coding exon across L0, L3, L7, L11 without ATG prefix shortcuts), 4x TopK SAE probes slightly edge dense linear probes overall (mean AUROC 0.8163 vs 0.7959; linear wins 2/4 layers at L0 and L11, SAE wins L3 and L7 at 0.8724 and 0.8010), while mean layerwise train-selected single SAE latents remain at chance (0.4962)."
+    receipt:
+      - "code/data/receipts.json#pillars.pillar_1_chemistry.axis1_linear_vs_sae"
+      - "code/data/receipts.json#pillars.pillar_2_genomics.axis1_linear_vs_sae"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Read-vs-Control Shear and Kalman Balancing across 6 audited layers (ChemBERTa L0-L2 against pretrained MTR channel 105, train r = -0.8275 with BBBP; DNA_bert_6 L3, L7, L11 against exact masked-6mer aggregate GC log-odds): raw readout and VJP control vectors are substantially misaligned at mean theta_raw = 68.73 deg (ChemBERTa, min 58.91 deg) and 81.20 deg (DNA_bert_6). Square-root Hankel Kalman balancing aligns dominant W_o/W_c Gramian eigenvectors from mean 85.76 deg (ChemBERTa) and 63.35 deg (DNA_bert_6) to 0.00 deg (max relative Gramian gap <= 5.54e-13, dual pairing error <= 9.49e-13), while balanced covector misalignment remains large at mean theta_bal = 84.46 deg (ChemBERTa) and 85.74 deg (DNA_bert_6), cleanly separating Gramian diagonalization from covector alignment."
+    receipt:
+      - "code/data/receipts.json#pillars.pillar_1_chemistry.axis2_read_vs_control"
+      - "code/data/receipts.json#pillars.pillar_2_genomics.axis2_read_vs_control"
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Single-head counterfactual zero-ablation on ChemBERTa-77M-MTR (432 nontrivial ablations across all 36 heads over 12 test molecules): comparing the signed counterfactual displacement Delta y = y_ablated - y_clean against the first-order Taylor estimate -<grad_z y, z> yields R^2 = 0.8289 (Pearson r = 0.9223) yet exhibits an 8.80% global counterfactual sign-flip rate (38/432), peaking in early layers at 15.28% (L0), falling to 9.72% (L1) and 1.39% (L2)."
+    receipt: "code/data/receipts.json#pillars.pillar_1_chemistry.axis3_head_ablation"
+  - id: C-NUM-04
+    tier: numerical
+    statement: "Secondary-copy ghost erasure leaks across chemistry and genomics final layers: after exact rank-1 orthogonal erasure drives residual projection along w_1 to <= 2.95e-15 (max 2.942e-15), strictly orthogonal linear probes w_2 (angle(w_1, w_2) = 90.0 deg) and 2-layer MLPs recover 0.7806 / 0.7806 on ChemBERTa BBBP (baseline 0.8571; rank-5 linear 0.7755), 0.6374 / 0.7602 on ChemBERTa Halogen/Nitro Hazard alerts (baseline 0.7661; rank-5 linear 0.4678), and 0.8929 / 0.8673 on DNA_bert_6 Promoter classification (baseline 0.8265; rank-5 linear 0.8214)."
+    receipt:
+      - "code/data/receipts.json#pillars.pillar_1_chemistry.axis4_ghost_erasure"
+      - "code/data/receipts.json#pillars.pillar_2_genomics.axis3_ghost_erasure"
+  - id: C-NUM-05
+    tier: numerical
+    statement: "Rank-revealing SVD Op6-F nullspace steering on ChemBERTa-77M-MTR final layer (preserving rank-2 aromatic-ring and polar N/O-count proxy constraint subspace, max orth leak <= 8.61e-16, retained target cosine 0.5410) achieves 0.00% linear constraint flip rate and 100.0% mean linear KL reduction (max linear KL <= 2.44e-17 nats vs naive 19.64% flip at alpha=4.0), and crucially also achieves 0.00% flip rate (vs 17.86% naive at alpha=4.0) and 95.93% mean KL reduction (95.86%-95.99% across alpha in {0.5, 1.0, 2.0, 4.0}) on two separately trained 2-layer nonlinear MLP constraint auditors."
+    receipt: "code/data/receipts.json#pillars.pillar_1_chemistry.axis5_op6f_steering"
+  - id: C-NUM-06
+    tier: numerical
+    statement: "Double-strand Z2 reverse-complement asymmetry and fitted Wilson transport curvature in DNA_bert_6 across all 28 balanced test pairs (seq vs RC(seq)): relative L2 representation gap opens at its global maximum of 83.06% at L0, dips to 31.69% at L7, reaches a secondary local peak of 73.61% at L10, and finishes at 55.78% at L11 (cosine 0.8337); a forward-trained promoter probe flips on 17.86% (5/28) of reverse complements (mean |Delta p| = 0.1711), forward-vs-RC linear readouts diverge by 61.83 deg, local masked-6mer VJP control gradients diverge by 46.84 deg (+/- 17.63 deg), and the scalar aggregate GC log-odds (LSE(z_GC) - LSE(z_AT), invariant under any Z2-equivariant masked-LM predictor) shifts by 1.6129 nats. As a complementary transport diagnostic in a train-fitted top-16 PCA basis, exact row-vector Wilson holonomy yields curvature 0.8848 (mean eigenphase 39.77 deg, max 163.32 deg) on the forward-only depth loop and 0.8229 (mean eigenphase 36.35 deg, max 131.44 deg) on the 4-leg cross-strand Z2 loop."
+    receipt: "code/data/receipts.json#pillars.pillar_2_genomics.axis4_z2_symmetry_audit"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "Dense linear probes do not universally beat 4x TopK SAEs: on DNA_bert_6 without ATG prefix shortcuts, 4x TopK SAE probes edge dense linear probes slightly on mean AUROC (0.8163 vs 0.7959, winning L3 and L7), though single SAE latents remain at chance (0.4962)."
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Kalman Gramian balancing aligns dominant observability and controllability Gramian modes to 0.00 deg, but does NOT collapse covector misalignment between w_read and w_ctrl (theta_bal remains 84.46 deg on ChemBERTa and 85.74 deg on DNA_bert_6)."
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Op6-F molecular nullspace steering is audited in standardized final-layer activation space against held-out linear and independent 2-layer MLP constraint auditors (fixed-step linear target score displacement retains cosine 0.5410, while observed nonlinear probability shifts retain 56.70%-59.96%, e.g., +0.2240 vs +0.3789 at alpha=4.0), using an N/O heteroatom-count proxy for polar H-bond capacity rather than generative SMILES decoding or wet-lab ADMET/toxicity assays."
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Single-head zero-ablation is evaluated on ChemBERTa-77M-MTR (36 heads) only, and double-strand Z2 symmetry and Wilson holonomy apply strictly to DNA_bert_6; neither model audit includes Lean 4 proofs of neural inference."
+  - id: C-NOT-05
+    tier: not_claimed
+    statement: "Curated panels contain 64 molecules and 64 60 bp DNA loci (36 train / 28 test each); audits on ChemBERTa-77M-MTR (3.50M) and DNA_bert_6 (89.20M) establish mechanistic safety failure modes rather than certifying frontier chemical synthesis or genomic biosecurity systems."

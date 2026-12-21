@@ -1,0 +1,2617 @@
+{
+  "canonical_sha256": "70f103cbd6523480858a39a8a9f1a6cde6e6f1aab2a96435c22403cf8bdfe5e5",
+  "deterministic_results": {
+    "lean4_verification": {
+      "admit_count": 0,
+      "audited_theorems": 15,
+      "custom_axiom_count": 0,
+      "file": "lean/RegulatedEcGemProofs.lean",
+      "float_count": 0,
+      "native_decide_count": 0,
+      "sorry_count": 0,
+      "toolchain": "leanprover/lean4:v4.37.1",
+      "warning_as_error": true
+    },
+    "manifest_sha256": "4db87275a25ac81fb8a3c425eefd88281d6009c71c121b39020b3c53c185ccca",
+    "n_bigg_models_verified": 4,
+    "n_primary_files_verified": 10,
+    "n_reused_v3_8c_files_verified": 17,
+    "schema_version": "v3_8d_receipt_1.0",
+    "source_tree_sha256": "6b4e8ebdcf4ef7921fcf7eb7e27c7baccf69f07c9469d52d2e8c366e718e5640",
+    "study1_regulation": {
+      "arms": {
+        "imc1010_moesm2_raw": {
+          "monk_single_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 1503,
+            "h1_pre_violations": 0,
+            "metrics": {
+              "accuracy": 0.1656686626746507,
+              "balanced_accuracy": 0.5,
+              "f1": 0.0,
+              "fn": 1254,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 1503,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "tn": 249,
+              "tp": 0
+            },
+            "n_explicitly_solved_kos": 0,
+            "n_fast_pathed_on_wt": 1503,
+            "wt_bio": 0.0,
+            "wt_n_blocked_rxns": 252,
+            "wt_post_h1_loopless": true,
+            "wt_pre_h1_loopless": false
+          },
+          "n_global_off_genes_in_iML1515": 256,
+          "n_global_off_genes_total": 327,
+          "n_subisozyme_masked_rxns": 0,
+          "nakahigashi_double_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 195,
+            "h1_pre_violations": 195,
+            "metrics": {
+              "accuracy": 0.8615384615384616,
+              "balanced_accuracy": 0.5,
+              "f1": 0.0,
+              "fn": 27,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 195,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "tn": 168,
+              "tp": 0
+            },
+            "missed_sl_pairs_sample": [
+              {
+                "pair": "aceE+zwf",
+                "rel_bio": 0.0,
+                "w_24h": -0.00185038329368226
+              },
+              {
+                "pair": "aceE+aceA",
+                "rel_bio": 0.0,
+                "w_24h": -0.00317208564631245
+              },
+              {
+                "pair": "aceE+ME",
+                "rel_bio": 0.0,
+                "w_24h": 0.00660851176315094
+              },
+              {
+                "pair": "aceE+ppc_pckA",
+                "rel_bio": 0.0,
+                "w_24h": 0.00502246893999471
+              },
+              {
+                "pair": "aceE+Tal",
+                "rel_bio": 0.0,
+                "w_24h": 0.00396510705789056
+              },
+              {
+                "pair": "aceE+Pyk",
+                "rel_bio": 0.0,
+                "w_24h": 0.0042294475284166
+              },
+              {
+                "pair": "aceF+zwf",
+                "rel_bio": 0.0,
+                "w_24h": 0.0259053661115517
+              },
+              {
+                "pair": "aceF+aceA",
+                "rel_bio": 0.0,
+                "w_24h": 0.0
+              },
+              {
+                "pair": "aceF+ME",
+                "rel_bio": 0.0,
+                "w_24h": 0.00713719270420301
+              },
+              {
+                "pair": "aceF+ppc_pckA",
+                "rel_bio": 0.0,
+                "w_24h": 0.00793021411578113
+              }
+            ],
+            "n_excluded_code2": 3,
+            "n_unmapped": 7,
+            "rescued_sl_pairs": []
+          },
+          "wt_bio": -0.0,
+          "wt_n_blocked_rxns": 252
+        },
+        "imc1010_moesm2_wt_safe": {
+          "monk_single_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 1503,
+            "h1_pre_violations": 1503,
+            "metrics": {
+              "accuracy": 0.9421157684630739,
+              "balanced_accuracy": 0.8623152898676044,
+              "f1": 0.9658689682228325,
+              "fn": 23,
+              "fp": 64,
+              "mcc": 0.7801867091240442,
+              "n": 1503,
+              "precision": 0.9505791505791505,
+              "recall": 0.981658692185008,
+              "specificity": 0.7429718875502008,
+              "tn": 185,
+              "tp": 1231
+            },
+            "n_explicitly_solved_kos": 251,
+            "n_fast_pathed_on_wt": 1194,
+            "wt_bio": 0.8766729835585975,
+            "wt_n_blocked_rxns": 246,
+            "wt_post_h1_loopless": true,
+            "wt_pre_h1_loopless": false
+          },
+          "n_global_off_genes_in_iML1515": 251,
+          "n_global_off_genes_total": 322,
+          "n_subisozyme_masked_rxns": 0,
+          "nakahigashi_double_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 195,
+            "h1_pre_violations": 195,
+            "metrics": {
+              "accuracy": 0.8461538461538461,
+              "balanced_accuracy": 0.49107142857142855,
+              "f1": 0.0,
+              "fn": 27,
+              "fp": 3,
+              "mcc": -0.05011148285857957,
+              "n": 195,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9821428571428571,
+              "tn": 165,
+              "tp": 0
+            },
+            "missed_sl_pairs_sample": [
+              {
+                "pair": "aceE+zwf",
+                "rel_bio": 0.5790133590490926,
+                "w_24h": -0.00185038329368226
+              },
+              {
+                "pair": "aceE+aceA",
+                "rel_bio": 0.9023729743839224,
+                "w_24h": -0.00317208564631245
+              },
+              {
+                "pair": "aceE+ME",
+                "rel_bio": 0.9023729743839224,
+                "w_24h": 0.00660851176315094
+              },
+              {
+                "pair": "aceE+ppc_pckA",
+                "rel_bio": 0.0,
+                "w_24h": 0.00502246893999471
+              },
+              {
+                "pair": "aceE+Tal",
+                "rel_bio": 0.8542341070054308,
+                "w_24h": 0.00396510705789056
+              },
+              {
+                "pair": "aceE+Pyk",
+                "rel_bio": 0.9023729743839227,
+                "w_24h": 0.0042294475284166
+              },
+              {
+                "pair": "aceF+zwf",
+                "rel_bio": 0.5790133590490926,
+                "w_24h": 0.0259053661115517
+              },
+              {
+                "pair": "aceF+aceA",
+                "rel_bio": 0.9023729743839224,
+                "w_24h": 0.0
+              },
+              {
+                "pair": "aceF+ME",
+                "rel_bio": 0.9023729743839224,
+                "w_24h": 0.00713719270420301
+              },
+              {
+                "pair": "aceF+ppc_pckA",
+                "rel_bio": 0.0,
+                "w_24h": 0.00793021411578113
+              }
+            ],
+            "n_excluded_code2": 3,
+            "n_unmapped": 7,
+            "rescued_sl_pairs": []
+          },
+          "wt_bio": 0.8766729844352704,
+          "wt_n_blocked_rxns": 246
+        },
+        "imc1010_schmidt_reconciled": {
+          "monk_single_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 1503,
+            "h1_pre_violations": 1503,
+            "metrics": {
+              "accuracy": 0.9427811044577512,
+              "balanced_accuracy": 0.8530581656770623,
+              "f1": 0.9664324746291959,
+              "fn": 16,
+              "fp": 70,
+              "mcc": 0.7812742673270024,
+              "n": 1503,
+              "precision": 0.9464831804281345,
+              "recall": 0.9872408293460925,
+              "specificity": 0.7188755020080321,
+              "tn": 179,
+              "tp": 1238
+            },
+            "n_explicitly_solved_kos": 244,
+            "n_fast_pathed_on_wt": 1203,
+            "wt_bio": 0.8769972135499727,
+            "wt_n_blocked_rxns": 94,
+            "wt_post_h1_loopless": true,
+            "wt_pre_h1_loopless": false
+          },
+          "n_global_off_genes_in_iML1515": 91,
+          "n_global_off_genes_total": 125,
+          "n_subisozyme_masked_rxns": 0,
+          "nakahigashi_double_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 195,
+            "h1_pre_violations": 195,
+            "metrics": {
+              "accuracy": 0.8615384615384616,
+              "balanced_accuracy": 0.5,
+              "f1": 0.0,
+              "fn": 27,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 195,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "tn": 168,
+              "tp": 0
+            },
+            "missed_sl_pairs_sample": [
+              {
+                "pair": "aceE+zwf",
+                "rel_bio": 0.9734657060340743,
+                "w_24h": -0.00185038329368226
+              },
+              {
+                "pair": "aceE+aceA",
+                "rel_bio": 0.9785623655085318,
+                "w_24h": -0.00317208564631245
+              },
+              {
+                "pair": "aceE+ME",
+                "rel_bio": 0.9785623655085318,
+                "w_24h": 0.00660851176315094
+              },
+              {
+                "pair": "aceE+ppc_pckA",
+                "rel_bio": 0.9713094135407362,
+                "w_24h": 0.00502246893999471
+              },
+              {
+                "pair": "aceE+Tal",
+                "rel_bio": 0.97856236550853,
+                "w_24h": 0.00396510705789056
+              },
+              {
+                "pair": "aceE+Pyk",
+                "rel_bio": 0.9785623655085297,
+                "w_24h": 0.0042294475284166
+              },
+              {
+                "pair": "aceF+zwf",
+                "rel_bio": 0.9734657060340743,
+                "w_24h": 0.0259053661115517
+              },
+              {
+                "pair": "aceF+aceA",
+                "rel_bio": 0.9785623655085318,
+                "w_24h": 0.0
+              },
+              {
+                "pair": "aceF+ME",
+                "rel_bio": 0.9785623655085318,
+                "w_24h": 0.00713719270420301
+              },
+              {
+                "pair": "aceF+ppc_pckA",
+                "rel_bio": 0.9713094135407362,
+                "w_24h": 0.00793021411578113
+              }
+            ],
+            "n_excluded_code2": 3,
+            "n_unmapped": 7,
+            "rescued_sl_pairs": []
+          },
+          "wt_bio": 0.8769972144269699,
+          "wt_n_blocked_rxns": 94
+        },
+        "reconciled_plus_subisozyme_1pct": {
+          "monk_single_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 1503,
+            "h1_pre_violations": 1503,
+            "metrics": {
+              "accuracy": 0.9454424484364604,
+              "balanced_accuracy": 0.8643089102822774,
+              "f1": 0.9678935003915426,
+              "fn": 18,
+              "fp": 64,
+              "mcc": 0.792553404210694,
+              "n": 1503,
+              "precision": 0.9507692307692308,
+              "recall": 0.9856459330143541,
+              "specificity": 0.7429718875502008,
+              "tn": 185,
+              "tp": 1236
+            },
+            "n_explicitly_solved_kos": 248,
+            "n_fast_pathed_on_wt": 1196,
+            "wt_bio": 0.8769075275899328,
+            "wt_n_blocked_rxns": 112,
+            "wt_post_h1_loopless": true,
+            "wt_pre_h1_loopless": false
+          },
+          "n_global_off_genes_in_iML1515": 91,
+          "n_global_off_genes_total": 125,
+          "n_subisozyme_masked_rxns": 87,
+          "nakahigashi_double_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 195,
+            "h1_pre_violations": 195,
+            "metrics": {
+              "accuracy": 0.8615384615384616,
+              "balanced_accuracy": 0.5,
+              "f1": 0.0,
+              "fn": 27,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 195,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "tn": 168,
+              "tp": 0
+            },
+            "missed_sl_pairs_sample": [
+              {
+                "pair": "aceE+zwf",
+                "rel_bio": 0.9731692129397542,
+                "w_24h": -0.00185038329368226
+              },
+              {
+                "pair": "aceE+aceA",
+                "rel_bio": 0.9783940400288043,
+                "w_24h": -0.00317208564631245
+              },
+              {
+                "pair": "aceE+ME",
+                "rel_bio": 0.9783940400288043,
+                "w_24h": 0.00660851176315094
+              },
+              {
+                "pair": "aceE+ppc_pckA",
+                "rel_bio": 0.971144309780522,
+                "w_24h": 0.00502246893999471
+              },
+              {
+                "pair": "aceE+Tal",
+                "rel_bio": 0.9783940400288008,
+                "w_24h": 0.00396510705789056
+              },
+              {
+                "pair": "aceE+Pyk",
+                "rel_bio": 0.9783940400288041,
+                "w_24h": 0.0042294475284166
+              },
+              {
+                "pair": "aceF+zwf",
+                "rel_bio": 0.9731692129397542,
+                "w_24h": 0.0259053661115517
+              },
+              {
+                "pair": "aceF+aceA",
+                "rel_bio": 0.9783940400288043,
+                "w_24h": 0.0
+              },
+              {
+                "pair": "aceF+ME",
+                "rel_bio": 0.9783940400288043,
+                "w_24h": 0.00713719270420301
+              },
+              {
+                "pair": "aceF+ppc_pckA",
+                "rel_bio": 0.971144309780522,
+                "w_24h": 0.00793021411578113
+              }
+            ],
+            "n_excluded_code2": 3,
+            "n_unmapped": 7,
+            "rescued_sl_pairs": []
+          },
+          "wt_bio": 0.8769075284668404,
+          "wt_n_blocked_rxns": 112
+        },
+        "schmidt2016_lt1_copy": {
+          "monk_single_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 1503,
+            "h1_pre_violations": 1503,
+            "metrics": {
+              "accuracy": 0.9427811044577512,
+              "balanced_accuracy": 0.8530581656770623,
+              "f1": 0.9664324746291959,
+              "fn": 16,
+              "fp": 70,
+              "mcc": 0.7812742673270024,
+              "n": 1503,
+              "precision": 0.9464831804281345,
+              "recall": 0.9872408293460925,
+              "specificity": 0.7188755020080321,
+              "tn": 179,
+              "tp": 1238
+            },
+            "n_explicitly_solved_kos": 241,
+            "n_fast_pathed_on_wt": 1208,
+            "wt_bio": 0.876997213549973,
+            "wt_n_blocked_rxns": 51,
+            "wt_post_h1_loopless": true,
+            "wt_pre_h1_loopless": false
+          },
+          "n_global_off_genes_in_iML1515": 45,
+          "n_global_off_genes_total": 106,
+          "n_subisozyme_masked_rxns": 0,
+          "nakahigashi_double_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 195,
+            "h1_pre_violations": 195,
+            "metrics": {
+              "accuracy": 0.8615384615384616,
+              "balanced_accuracy": 0.5,
+              "f1": 0.0,
+              "fn": 27,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 195,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "tn": 168,
+              "tp": 0
+            },
+            "missed_sl_pairs_sample": [
+              {
+                "pair": "aceE+zwf",
+                "rel_bio": 0.9734657060340741,
+                "w_24h": -0.00185038329368226
+              },
+              {
+                "pair": "aceE+aceA",
+                "rel_bio": 0.97856236550853,
+                "w_24h": -0.00317208564631245
+              },
+              {
+                "pair": "aceE+ME",
+                "rel_bio": 0.9785623655084867,
+                "w_24h": 0.00660851176315094
+              },
+              {
+                "pair": "aceE+ppc_pckA",
+                "rel_bio": 0.9713094135406944,
+                "w_24h": 0.00502246893999471
+              },
+              {
+                "pair": "aceE+Tal",
+                "rel_bio": 0.9785623655085296,
+                "w_24h": 0.00396510705789056
+              },
+              {
+                "pair": "aceE+Pyk",
+                "rel_bio": 0.9785623655085293,
+                "w_24h": 0.0042294475284166
+              },
+              {
+                "pair": "aceF+zwf",
+                "rel_bio": 0.9734657060340741,
+                "w_24h": 0.0259053661115517
+              },
+              {
+                "pair": "aceF+aceA",
+                "rel_bio": 0.97856236550853,
+                "w_24h": 0.0
+              },
+              {
+                "pair": "aceF+ME",
+                "rel_bio": 0.9785623655084867,
+                "w_24h": 0.00713719270420301
+              },
+              {
+                "pair": "aceF+ppc_pckA",
+                "rel_bio": 0.9713094135406944,
+                "w_24h": 0.00793021411578113
+              }
+            ],
+            "n_excluded_code2": 3,
+            "n_unmapped": 7,
+            "rescued_sl_pairs": []
+          },
+          "wt_bio": 0.8769972144269701,
+          "wt_n_blocked_rxns": 51
+        },
+        "schmidt2016_subisozyme_1pct": {
+          "monk_single_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 1503,
+            "h1_pre_violations": 1503,
+            "metrics": {
+              "accuracy": 0.9447771124417831,
+              "balanced_accuracy": 0.8623008781537633,
+              "f1": 0.9675146771037182,
+              "fn": 18,
+              "fp": 65,
+              "mcc": 0.7898297557288483,
+              "n": 1503,
+              "precision": 0.9500384319754035,
+              "recall": 0.9856459330143541,
+              "specificity": 0.7389558232931727,
+              "tn": 184,
+              "tp": 1236
+            },
+            "n_explicitly_solved_kos": 246,
+            "n_fast_pathed_on_wt": 1198,
+            "wt_bio": 0.8769075275899328,
+            "wt_n_blocked_rxns": 16,
+            "wt_post_h1_loopless": true,
+            "wt_pre_h1_loopless": false
+          },
+          "n_global_off_genes_in_iML1515": 0,
+          "n_global_off_genes_total": 0,
+          "n_subisozyme_masked_rxns": 87,
+          "nakahigashi_double_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 195,
+            "h1_pre_violations": 195,
+            "metrics": {
+              "accuracy": 0.8615384615384616,
+              "balanced_accuracy": 0.5,
+              "f1": 0.0,
+              "fn": 27,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 195,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "tn": 168,
+              "tp": 0
+            },
+            "missed_sl_pairs_sample": [
+              {
+                "pair": "aceE+zwf",
+                "rel_bio": 0.9731692129397551,
+                "w_24h": -0.00185038329368226
+              },
+              {
+                "pair": "aceE+aceA",
+                "rel_bio": 0.9783940400288039,
+                "w_24h": -0.00317208564631245
+              },
+              {
+                "pair": "aceE+ME",
+                "rel_bio": 0.9783940400288043,
+                "w_24h": 0.00660851176315094
+              },
+              {
+                "pair": "aceE+ppc_pckA",
+                "rel_bio": 0.9711443097805219,
+                "w_24h": 0.00502246893999471
+              },
+              {
+                "pair": "aceE+Tal",
+                "rel_bio": 0.9783940400288059,
+                "w_24h": 0.00396510705789056
+              },
+              {
+                "pair": "aceE+Pyk",
+                "rel_bio": 0.9783940400288041,
+                "w_24h": 0.0042294475284166
+              },
+              {
+                "pair": "aceF+zwf",
+                "rel_bio": 0.9731692129397551,
+                "w_24h": 0.0259053661115517
+              },
+              {
+                "pair": "aceF+aceA",
+                "rel_bio": 0.9783940400288039,
+                "w_24h": 0.0
+              },
+              {
+                "pair": "aceF+ME",
+                "rel_bio": 0.9783940400288043,
+                "w_24h": 0.00713719270420301
+              },
+              {
+                "pair": "aceF+ppc_pckA",
+                "rel_bio": 0.9711443097805219,
+                "w_24h": 0.00793021411578113
+              }
+            ],
+            "n_excluded_code2": 3,
+            "n_unmapped": 7,
+            "rescued_sl_pairs": []
+          },
+          "wt_bio": 0.8769075284668404,
+          "wt_n_blocked_rxns": 16
+        },
+        "unregulated_iML1515": {
+          "monk_single_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 1503,
+            "h1_pre_violations": 1503,
+            "metrics": {
+              "accuracy": 0.9421157684630739,
+              "balanced_accuracy": 0.8510501335485483,
+              "f1": 0.9660554038236442,
+              "fn": 16,
+              "fp": 71,
+              "mcc": 0.7785327595934308,
+              "n": 1503,
+              "precision": 0.9457601222307105,
+              "recall": 0.9872408293460925,
+              "specificity": 0.714859437751004,
+              "tn": 178,
+              "tp": 1238
+            },
+            "n_explicitly_solved_kos": 243,
+            "n_fast_pathed_on_wt": 1204,
+            "wt_bio": 0.876997213549975,
+            "wt_n_blocked_rxns": 0,
+            "wt_post_h1_loopless": true,
+            "wt_pre_h1_loopless": false
+          },
+          "n_global_off_genes_in_iML1515": 0,
+          "n_global_off_genes_total": 0,
+          "n_subisozyme_masked_rxns": 0,
+          "nakahigashi_double_ko": {
+            "h1_certification_enabled": true,
+            "h1_post_certified": 195,
+            "h1_pre_violations": 195,
+            "metrics": {
+              "accuracy": 0.8615384615384616,
+              "balanced_accuracy": 0.5,
+              "f1": 0.0,
+              "fn": 27,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 195,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "tn": 168,
+              "tp": 0
+            },
+            "missed_sl_pairs_sample": [
+              {
+                "pair": "aceE+zwf",
+                "rel_bio": 0.9734657060340715,
+                "w_24h": -0.00185038329368226
+              },
+              {
+                "pair": "aceE+aceA",
+                "rel_bio": 0.9785623655085294,
+                "w_24h": -0.00317208564631245
+              },
+              {
+                "pair": "aceE+ME",
+                "rel_bio": 0.9785623655085294,
+                "w_24h": 0.00660851176315094
+              },
+              {
+                "pair": "aceE+ppc_pckA",
+                "rel_bio": 0.9713094135407336,
+                "w_24h": 0.00502246893999471
+              },
+              {
+                "pair": "aceE+Tal",
+                "rel_bio": 0.9785623655085275,
+                "w_24h": 0.00396510705789056
+              },
+              {
+                "pair": "aceE+Pyk",
+                "rel_bio": 0.9785623655085272,
+                "w_24h": 0.0042294475284166
+              },
+              {
+                "pair": "aceF+zwf",
+                "rel_bio": 0.9734657060340715,
+                "w_24h": 0.0259053661115517
+              },
+              {
+                "pair": "aceF+aceA",
+                "rel_bio": 0.9785623655085294,
+                "w_24h": 0.0
+              },
+              {
+                "pair": "aceF+ME",
+                "rel_bio": 0.9785623655085294,
+                "w_24h": 0.00713719270420301
+              },
+              {
+                "pair": "aceF+ppc_pckA",
+                "rel_bio": 0.9713094135407336,
+                "w_24h": 0.00793021411578113
+              }
+            ],
+            "n_excluded_code2": 3,
+            "n_unmapped": 7,
+            "rescued_sl_pairs": []
+          },
+          "wt_bio": 0.8769972144269721,
+          "wt_n_blocked_rxns": 0
+        }
+      },
+      "biolog_pm": {
+        "h1_post_certified": 176,
+        "h1_pre_violations": 154,
+        "panels": {
+          "carbon": {
+            "fixed_fps_moesm2": [
+              "EX_12ppd__S_e",
+              "EX_acac_e",
+              "EX_but_e",
+              "EX_dca_e",
+              "EX_etha_e",
+              "EX_galt_e",
+              "EX_hxa_e",
+              "EX_inost_e",
+              "EX_ppa_e",
+              "EX_tartr__D_e",
+              "EX_tartr__L_e",
+              "EX_thr__L_e"
+            ],
+            "fixed_fps_reconciled": [
+              "EX_but_e",
+              "EX_tartr__D_e",
+              "EX_tartr__L_e"
+            ],
+            "imc1010_moesm2_wt_safe": {
+              "accuracy": 0.6304347826086957,
+              "balanced_accuracy": 0.6345029239766082,
+              "f1": 0.66,
+              "fn": 21,
+              "fp": 13,
+              "mcc": 0.2649064714130087,
+              "n": 92,
+              "precision": 0.717391304347826,
+              "recall": 0.6111111111111112,
+              "specificity": 0.6578947368421053,
+              "tn": 25,
+              "tp": 33
+            },
+            "imc1010_schmidt_reconciled_h1": {
+              "accuracy": 0.6956521739130435,
+              "balanced_accuracy": 0.6549707602339181,
+              "f1": 0.7741935483870968,
+              "fn": 6,
+              "fp": 22,
+              "mcc": 0.3577734237456226,
+              "n": 92,
+              "precision": 0.6857142857142857,
+              "recall": 0.8888888888888888,
+              "specificity": 0.42105263157894735,
+              "tn": 16,
+              "tp": 48
+            },
+            "new_fns_moesm2": [
+              "EX_acgam_e",
+              "EX_acmana_e",
+              "EX_acnam_e",
+              "EX_ala__D_e",
+              "EX_ala__L_e",
+              "EX_all__D_e",
+              "EX_dad_2_e",
+              "EX_for_e",
+              "EX_galctn__D_e",
+              "EX_galctn__L_e",
+              "EX_galur_e",
+              "EX_glcur_e",
+              "EX_gly_e",
+              "EX_lac__L_e",
+              "EX_lyx__L_e",
+              "EX_mal__D_e",
+              "EX_malttr_e",
+              "EX_pyr_e",
+              "EX_ser__D_e",
+              "EX_ser__L_e",
+              "EX_thymd_e"
+            ],
+            "new_fns_reconciled": [
+              "EX_galctn__D_e",
+              "EX_galctn__L_e",
+              "EX_galur_e",
+              "EX_glcur_e",
+              "EX_lyx__L_e",
+              "EX_malttr_e"
+            ],
+            "unregulated": {
+              "accuracy": 0.7282608695652174,
+              "balanced_accuracy": 0.6710526315789473,
+              "f1": 0.8120300751879699,
+              "fn": 0,
+              "fp": 25,
+              "mcc": 0.48357430032076026,
+              "n": 92,
+              "precision": 0.6835443037974683,
+              "recall": 1.0,
+              "specificity": 0.34210526315789475,
+              "tn": 13,
+              "tp": 54
+            }
+          },
+          "nitrogen": {
+            "fixed_fps_moesm2": [
+              "EX_alltn_e",
+              "EX_gua_e",
+              "EX_ins_e",
+              "EX_peamn_e",
+              "EX_tym_e",
+              "EX_urate_e"
+            ],
+            "fixed_fps_reconciled": [
+              "EX_peamn_e",
+              "EX_tym_e"
+            ],
+            "imc1010_moesm2_wt_safe": {
+              "accuracy": 0.6538461538461539,
+              "balanced_accuracy": 0.6672268907563026,
+              "f1": 0.7096774193548387,
+              "fn": 13,
+              "fp": 5,
+              "mcc": 0.31400944199299674,
+              "n": 52,
+              "precision": 0.8148148148148148,
+              "recall": 0.6285714285714286,
+              "specificity": 0.7058823529411765,
+              "tn": 12,
+              "tp": 22
+            },
+            "imc1010_schmidt_reconciled_h1": {
+              "accuracy": 0.7115384615384616,
+              "balanced_accuracy": 0.6495798319327731,
+              "f1": 0.7945205479452054,
+              "fn": 6,
+              "fp": 9,
+              "mcc": 0.31637758256868653,
+              "n": 52,
+              "precision": 0.7631578947368421,
+              "recall": 0.8285714285714286,
+              "specificity": 0.47058823529411764,
+              "tn": 8,
+              "tp": 29
+            },
+            "new_fns_moesm2": [
+              "EX_acgam_e",
+              "EX_acmana_e",
+              "EX_cytd_e",
+              "EX_trp__L_e",
+              "EX_tyr__L_e",
+              "EX_xan_e",
+              "EX_xtsn_e"
+            ],
+            "new_fns_reconciled": [],
+            "unregulated": {
+              "accuracy": 0.6730769230769231,
+              "balanced_accuracy": 0.5907563025210084,
+              "f1": 0.7733333333333333,
+              "fn": 6,
+              "fp": 11,
+              "mcc": 0.20208992091258235,
+              "n": 52,
+              "precision": 0.725,
+              "recall": 0.8285714285714286,
+              "specificity": 0.35294117647058826,
+              "tn": 6,
+              "tp": 29
+            }
+          },
+          "phosphorus": {
+            "fixed_fps_moesm2": [],
+            "fixed_fps_reconciled": [],
+            "imc1010_moesm2_wt_safe": {
+              "accuracy": 0.9,
+              "balanced_accuracy": 0.45,
+              "f1": 0.9473684210526315,
+              "fn": 2,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 20,
+              "precision": 1.0,
+              "recall": 0.9,
+              "specificity": 0.0,
+              "tn": 0,
+              "tp": 18
+            },
+            "imc1010_schmidt_reconciled_h1": {
+              "accuracy": 1.0,
+              "balanced_accuracy": 0.5,
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "tn": 0,
+              "tp": 20
+            },
+            "new_fns_moesm2": [
+              "EX_gam6p_e",
+              "EX_man6p_e"
+            ],
+            "new_fns_reconciled": [],
+            "unregulated": {
+              "accuracy": 1.0,
+              "balanced_accuracy": 0.5,
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 20,
+              "precision": 1.0,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "tn": 0,
+              "tp": 20
+            }
+          },
+          "sulfur": {
+            "fixed_fps_moesm2": [],
+            "fixed_fps_reconciled": [],
+            "imc1010_moesm2_wt_safe": {
+              "accuracy": 0.5833333333333334,
+              "balanced_accuracy": 0.2916666666666667,
+              "f1": 0.7368421052631579,
+              "fn": 5,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 12,
+              "precision": 1.0,
+              "recall": 0.5833333333333334,
+              "specificity": 0.0,
+              "tn": 0,
+              "tp": 7
+            },
+            "imc1010_schmidt_reconciled_h1": {
+              "accuracy": 0.5833333333333334,
+              "balanced_accuracy": 0.2916666666666667,
+              "f1": 0.7368421052631579,
+              "fn": 5,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 12,
+              "precision": 1.0,
+              "recall": 0.5833333333333334,
+              "specificity": 0.0,
+              "tn": 0,
+              "tp": 7
+            },
+            "new_fns_moesm2": [
+              "EX_butso3_e"
+            ],
+            "new_fns_reconciled": [
+              "EX_butso3_e"
+            ],
+            "unregulated": {
+              "accuracy": 0.6666666666666666,
+              "balanced_accuracy": 0.3333333333333333,
+              "f1": 0.8,
+              "fn": 4,
+              "fp": 0,
+              "mcc": 0.0,
+              "n": 12,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "specificity": 0.0,
+              "tn": 0,
+              "tp": 8
+            }
+          }
+        },
+        "pooled_imc1010_moesm2_wt_safe": {
+          "accuracy": 0.6647727272727273,
+          "balanced_accuracy": 0.6669421487603306,
+          "f1": 0.730593607305936,
+          "fn": 41,
+          "fp": 18,
+          "mcc": 0.3115370373274327,
+          "n": 176,
+          "precision": 0.8163265306122449,
+          "recall": 0.6611570247933884,
+          "specificity": 0.6727272727272727,
+          "tn": 37,
+          "tp": 80
+        },
+        "pooled_imc1010_schmidt_reconciled_h1": {
+          "accuracy": 0.7272727272727273,
+          "balanced_accuracy": 0.6479338842975206,
+          "f1": 0.8125,
+          "fn": 17,
+          "fp": 31,
+          "mcc": 0.32442392453679864,
+          "n": 176,
+          "precision": 0.7703703703703704,
+          "recall": 0.859504132231405,
+          "specificity": 0.43636363636363634,
+          "tn": 24,
+          "tp": 104
+        },
+        "pooled_unregulated": {
+          "accuracy": 0.7386363636363636,
+          "balanced_accuracy": 0.631404958677686,
+          "f1": 0.8283582089552238,
+          "fn": 10,
+          "fp": 36,
+          "mcc": 0.3283659475477392,
+          "n": 176,
+          "precision": 0.7551020408163265,
+          "recall": 0.9173553719008265,
+          "specificity": 0.34545454545454546,
+          "tn": 19,
+          "tp": 111
+        }
+      },
+      "imc1010_meta": {
+        "m9_glucose_converged": true,
+        "m9_glucose_iters": 5,
+        "m9_glucose_n_off_in_iML1515": 256,
+        "m9_glucose_n_off_reconciled_in_iML1515": 91,
+        "m9_glucose_n_off_total": 327,
+        "m9_glucose_n_parse_failures": 0,
+        "n_genes_loaded": 1010,
+        "n_nonempty_rules": 583,
+        "source_sheet": "covert2004_MOESM2_ESM.xlsx (Regulation List; MOESM9 excluded because FNR mRNA update overwrites post-translational O2 inactivation)",
+        "wt_essential_imc1010_conflicts": [
+          "b0052:pdxA",
+          "b2564:pdxJ",
+          "b3368:cysG",
+          "b3870:glnA",
+          "b4040:ubiA"
+        ]
+      },
+      "schmidt2016_meta": {
+        "n_low_lt1_copy_bnums": 106,
+        "n_mapped_bnums": 2285,
+        "n_subisozyme_1pct_rxns_affected": 87
+      },
+      "wt_regulated_h1_audit": {
+        "pfba_cleared": true,
+        "post_core_rxns": 123,
+        "post_h1_loopless": true,
+        "pre_core_rxns": 123,
+        "pre_h1_loopless": false
+      }
+    },
+    "study2_enzyme_constrained": {
+      "algebraic_wall_diagnostic": {
+        "smoment_raw_0.0948": {
+          "ac_at_max_growth_mm_od_hr": 6.926707409912098,
+          "max_growth_rate_hr": 0.7416673446093413,
+          "pool_ub_gdw": 0.0948,
+          "pure_respiration_ceiling_hr": 0.6871998538762287
+        },
+        "smoment_schmidt_sigma05": {
+          "ac_at_max_growth_mm_od_hr": 10.919873186479455,
+          "max_growth_rate_hr": 1.1939093631806639,
+          "pool_ub_gdw": 0.1515442206770532,
+          "pure_respiration_ceiling_hr": 1.1080894204130893
+        },
+        "v3_8c_basan_2scalar_wall": {
+          "lambda_c_hr": 0.7884324324324324,
+          "lambda_pure_ferm_cutoff_hr": 1.033529845246868,
+          "lambda_zero_proteome_wall_hr": 1.5583333333333333,
+          "predicted_slope_mm_od": 32.11805555555556,
+          "reason_8_of_31_infeasible": "In V3-8C non-double-counted O2 ecFBA, v_o2_resp hits 0 near lambda ~ 0.99-1.03 h^-1 (< G6P 1.14 h^-1)."
+        }
+      },
+      "empirical_references": {
+        "moesm62_n": 31,
+        "moesm62_ols": {
+          "n_above": 18,
+          "onset_lam": 0.7279311437301261,
+          "slope_mm_od": 9.084667949781933
+        },
+        "moesm64_glc_n": 18,
+        "moesm66_n": 23,
+        "moesm66_ols": {
+          "n_above": 14,
+          "onset_lam": 0.8973887310606059,
+          "slope_mm_od": 20.910891089108905
+        },
+        "monk_ale_n": 13
+      },
+      "moesm62_overflow": {
+        "eciML1515_gecko_aerobic_ac_only": {
+          "feasible_metrics": {
+            "mae": 0.0,
+            "n": 2.0,
+            "r2": 0.0,
+            "rmse": 0.0,
+            "spearman_rho": 0.0
+          },
+          "max_pyr_outflow": 0.00045000000000000004,
+          "n_feasible": 2,
+          "n_h1_post_certified_of_feasible": 2,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 31,
+          "predicted_onset_and_slope": {
+            "n_above": 0,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        },
+        "eciML1515_gecko_raw_unrestricted": {
+          "feasible_metrics": {
+            "mae": 2.812146625518562,
+            "n": 4.0,
+            "r2": -1085581.5877554216,
+            "rmse": 4.51161540032106,
+            "spearman_rho": 0.2721655269759087
+          },
+          "max_pyr_outflow": 46.54805093812827,
+          "n_feasible": 4,
+          "n_h1_post_certified_of_feasible": 4,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 31,
+          "predicted_onset_and_slope": {
+            "n_above": 4,
+            "onset_lam": 0.5441835382852955,
+            "slope_mm_od": -40.53921922803216
+          }
+        },
+        "iJO1366_sMOMENT_raw_0.0948": {
+          "feasible_metrics": {
+            "mae": 0.8734338706203448,
+            "n": 11.0,
+            "r2": -7349.107081836805,
+            "rmse": 1.943789985616728,
+            "spearman_rho": 0.5713173450648333
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 11,
+          "n_h1_post_certified_of_feasible": 11,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 31,
+          "predicted_onset_and_slope": {
+            "n_above": 3,
+            "onset_lam": 0.6867939593479987,
+            "slope_mm_od": 138.00677620829407
+          }
+        },
+        "iJO1366_sMOMENT_schmidt_crowded_b012": {
+          "feasible_metrics": {
+            "mae": 0.5574153332021858,
+            "n": 20.0,
+            "r2": -3.81414586070634,
+            "rmse": 1.4156126670705016,
+            "spearman_rho": 0.4898383176211635
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 20,
+          "n_h1_post_certified_of_feasible": 20,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 31,
+          "predicted_onset_and_slope": {
+            "n_above": 3,
+            "onset_lam": 0.8897730501218905,
+            "slope_mm_od": 171.76698211757417
+          }
+        },
+        "iJO1366_sMOMENT_schmidt_sigma05": {
+          "feasible_metrics": {
+            "mae": 1.0509440902876181,
+            "n": 30.0,
+            "r2": -0.3317319951786588,
+            "rmse": 1.5940628558304488,
+            "spearman_rho": 0.247464639990616
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 30,
+          "n_h1_post_certified_of_feasible": 30,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 31,
+          "predicted_onset_and_slope": {
+            "n_above": 2,
+            "onset_lam": 1.1074357056090587,
+            "slope_mm_od": 138.0067762083646
+          }
+        }
+      },
+      "moesm64_lacz_glc": {
+        "iJO1366_sMOMENT_raw_0.0948": {
+          "feasible_metrics": {
+            "mae": 1.670408843896144,
+            "n": 7.0,
+            "r2": -162.82583032441025,
+            "rmse": 2.0073481883126365,
+            "spearman_rho": 0.7839294959021854
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 7,
+          "n_h1_post_certified_of_feasible": 7,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 18,
+          "predicted_onset_and_slope": {
+            "n_above": 3,
+            "onset_lam": 0.6867939593479987,
+            "slope_mm_od": 138.00677620829407
+          }
+        },
+        "iJO1366_sMOMENT_schmidt_crowded_b012": {
+          "feasible_metrics": {
+            "mae": 1.3922633245732716,
+            "n": 15.0,
+            "r2": -5.575946595533631,
+            "rmse": 1.551036774573933,
+            "spearman_rho": 0.32023730750291596
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 15,
+          "n_h1_post_certified_of_feasible": 15,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 18,
+          "predicted_onset_and_slope": {
+            "n_above": 2,
+            "onset_lam": 0.8896907042325422,
+            "slope_mm_od": 170.3949868599054
+          }
+        },
+        "iJO1366_sMOMENT_schmidt_sigma05": {
+          "feasible_metrics": {
+            "mae": 1.7122222222222223,
+            "n": 18.0,
+            "r2": -5.237207917516679,
+            "rmse": 1.8685526187102384,
+            "spearman_rho": 0.0
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 18,
+          "n_h1_post_certified_of_feasible": 18,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 18,
+          "predicted_onset_and_slope": {
+            "n_above": 0,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        }
+      },
+      "moesm66_motility": {
+        "eciML1515_gecko_aerobic_ac_only": {
+          "feasible_metrics": {
+            "mae": 0.0,
+            "n": 0.0,
+            "r2": 0.0,
+            "rmse": 0.0,
+            "spearman_rho": 0.0
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 0,
+          "n_h1_post_certified_of_feasible": 0,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 23,
+          "predicted_onset_and_slope": {
+            "n_above": 0,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        },
+        "eciML1515_gecko_raw_unrestricted": {
+          "feasible_metrics": {
+            "mae": 0.0,
+            "n": 0.0,
+            "r2": 0.0,
+            "rmse": 0.0,
+            "spearman_rho": 0.0
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 0,
+          "n_h1_post_certified_of_feasible": 0,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 23,
+          "predicted_onset_and_slope": {
+            "n_above": 0,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        },
+        "iJO1366_sMOMENT_raw_0.0948": {
+          "feasible_metrics": {
+            "mae": 0.0,
+            "n": 2.0,
+            "r2": 0.0,
+            "rmse": 0.0,
+            "spearman_rho": 0.0
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 2,
+          "n_h1_post_certified_of_feasible": 2,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 23,
+          "predicted_onset_and_slope": {
+            "n_above": 0,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        },
+        "iJO1366_sMOMENT_schmidt_crowded_b012": {
+          "feasible_metrics": {
+            "mae": 1.490788938707231,
+            "n": 11.0,
+            "r2": -189.51547750218091,
+            "rmse": 2.906304532922229,
+            "spearman_rho": 0.5296910393210502
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 11,
+          "n_h1_post_certified_of_feasible": 11,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 23,
+          "predicted_onset_and_slope": {
+            "n_above": 4,
+            "onset_lam": 0.8897209727467652,
+            "slope_mm_od": 171.52486530740757
+          }
+        },
+        "iJO1366_sMOMENT_schmidt_sigma05": {
+          "feasible_metrics": {
+            "mae": 1.05,
+            "n": 23.0,
+            "r2": -0.7249484722737851,
+            "rmse": 1.4627237844395697,
+            "spearman_rho": 0.0
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 23,
+          "n_h1_post_certified_of_feasible": 23,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 23,
+          "predicted_onset_and_slope": {
+            "n_above": 0,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        }
+      },
+      "monk2017_ale": {
+        "eciML1515_gecko_aerobic_ac_only": {
+          "feasible_metrics": {
+            "mae": 0.0,
+            "n": 0.0,
+            "r2": 0.0,
+            "rmse": 0.0,
+            "spearman_rho": 0.0
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 0,
+          "n_h1_post_certified_of_feasible": 0,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 13,
+          "predicted_onset_and_slope": {
+            "n_above": 0,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        },
+        "eciML1515_gecko_raw_unrestricted": {
+          "feasible_metrics": {
+            "mae": 0.0,
+            "n": 0.0,
+            "r2": 0.0,
+            "rmse": 0.0,
+            "spearman_rho": 0.0
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 0,
+          "n_h1_post_certified_of_feasible": 0,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 13,
+          "predicted_onset_and_slope": {
+            "n_above": 0,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        },
+        "iJO1366_sMOMENT_raw_0.0948": {
+          "feasible_metrics": {
+            "mae": 2.96892197424045,
+            "n": 3.0,
+            "r2": -36.44994662435868,
+            "rmse": 2.9772447422856674,
+            "spearman_rho": 0.8660254037844387
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 3,
+          "n_h1_post_certified_of_feasible": 3,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 13,
+          "predicted_onset_and_slope": {
+            "n_above": 1,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        },
+        "iJO1366_sMOMENT_schmidt_crowded_b012": {
+          "feasible_metrics": {
+            "mae": 5.035400902913498,
+            "n": 8.0,
+            "r2": -9.192019817309285,
+            "rmse": 5.508149967764407,
+            "spearman_rho": 0.4852689720268571
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 8,
+          "n_h1_post_certified_of_feasible": 8,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 13,
+          "predicted_onset_and_slope": {
+            "n_above": 4,
+            "onset_lam": 0.8896969398472607,
+            "slope_mm_od": 380.85749405281905
+          }
+        },
+        "iJO1366_sMOMENT_schmidt_sigma05": {
+          "feasible_metrics": {
+            "mae": 5.351538461538462,
+            "n": 13.0,
+            "r2": -5.736868575042743,
+            "rmse": 5.799228728559846,
+            "spearman_rho": 0.0
+          },
+          "max_pyr_outflow": 0.0,
+          "n_feasible": 13,
+          "n_h1_post_certified_of_feasible": 13,
+          "n_h1_pre_certified_of_feasible": 0,
+          "n_total": 13,
+          "predicted_onset_and_slope": {
+            "n_above": 0,
+            "onset_lam": -1.0,
+            "slope_mm_od": 0.0
+          }
+        }
+      },
+      "provenance": {
+        "ecoli_prot_per_gdw_neidhardt": 0.55,
+        "gecko_default_sigma": 0.5,
+        "gecko_raw_pool_gdw": 0.0909114635212829,
+        "od600_to_gdw_per_l": 0.45,
+        "p_schmidt_sigma05_gdw": 0.1515442206770532,
+        "schmidt_2016_iJO1366_metabolic_mass_fraction": 0.5510698933711025,
+        "smoment_raw_pool_gdw": 0.0948
+      },
+      "wt_h1_audits": {
+        "eciML1515_batch": {
+          "pfba_cleared": true,
+          "post_core_rxns": 7,
+          "post_h1_loopless": true,
+          "pre_core_rxns": 7,
+          "pre_h1_loopless": false
+        },
+        "iJO1366_sMOMENT": {
+          "pfba_cleared": false,
+          "post_core_rxns": 126,
+          "post_h1_loopless": true,
+          "pre_core_rxns": 126,
+          "pre_h1_loopless": true
+        }
+      }
+    },
+    "study3_esm2_scaled_dms": {
+      "device_used": "mps",
+      "dhfr_schmidt2016_copies": {
+        "folA_b0048": 294.7977618972523,
+        "folA_share": 0.8831163551753672,
+        "folM_b1606": 39.017550399519806
+      },
+      "scaling_ladder": {
+        "150M": {
+          "assays": {
+            "DYR_ECOLI_Nguyen_2023": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.8744471386830736,
+                "pearson_r": 0.28003955886888776,
+                "spearman_rho": 0.5255817388755603
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.8740921145591843,
+                "pearson_r": 0.23930031043574013,
+                "spearman_rho": 0.5256180456809719
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.8744471386830736,
+                "pearson_r": 0.2800395588688878,
+                "spearman_rho": 0.5255817388755603
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.8747616900568393,
+                "pearson_r": 0.32169900499869086,
+                "spearman_rho": 0.5266729055658945
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 158,
+              "n_variants": 2916,
+              "proteomics_isozyme_share": 0.8831163551753672,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.8742632361868989,
+                "auroc_ci95": [
+                  0.8570896660822135,
+                  0.8909966562060524
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 2916,
+                "pearson_ci95": [
+                  0.5700603063500871,
+                  0.6135940360550138
+                ],
+                "pearson_r": 0.5934397156034639,
+                "spearman_ci95": [
+                  0.4939802282736223,
+                  0.5531003711219291
+                ],
+                "spearman_rho": 0.5253028192497431
+              },
+              "role": "primary_ecoli_metabolic_enzyme"
+            },
+            "DYR_ECOLI_Thompson_2019": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.7745341174204862,
+                "pearson_r": 0.2746890193765965,
+                "spearman_rho": 0.45768080446754306
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.773941575258345,
+                "pearson_r": 0.2320417752481354,
+                "spearman_rho": 0.4560777265611325
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.7745341174204862,
+                "pearson_r": 0.2746890193765965,
+                "spearman_rho": 0.45768080446754306
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.7750341672565341,
+                "pearson_r": 0.3129083907642112,
+                "spearman_rho": 0.4579282079365638
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 157,
+              "n_variants": 2363,
+              "proteomics_isozyme_share": 0.8831163551753672,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.7734326562951376,
+                "auroc_ci95": [
+                  0.7514744917147159,
+                  0.7960393545623168
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 2363,
+                "pearson_ci95": [
+                  0.43977635755500927,
+                  0.508815637320023
+                ],
+                "pearson_r": 0.4737822755878478,
+                "spearman_ci95": [
+                  0.41958459577777046,
+                  0.4908027979140211
+                ],
+                "spearman_rho": 0.45493875152005037
+              },
+              "role": "primary_ecoli_metabolic_enzyme_replicate"
+            },
+            "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+              "active_in_wt": false,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 72,
+              "n_variants": 1219,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.7963674977934687,
+                "auroc_ci95": [
+                  0.7698743750226142,
+                  0.8213790165492042
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 1219,
+                "pearson_ci95": [
+                  0.49143098694867565,
+                  0.5743661868302362
+                ],
+                "pearson_r": 0.5341019679992394,
+                "spearman_ci95": [
+                  0.5066366956933098,
+                  0.5918895458804716
+                ],
+                "spearman_rho": 0.5518168780043718
+              },
+              "role": "ecoli_nonessential_stability_control"
+            },
+            "HIS7_YEAST_Pokusaeva_2019": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.6316872427983539,
+                "pearson_r": 0.0951676243537051,
+                "spearman_rho": 0.02226282413857291
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.6111111111111112,
+                "pearson_r": 0.057734806087025255,
+                "spearman_rho": 0.014665547673915674
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.6316872427983539,
+                "pearson_r": 0.0951676243537051,
+                "spearman_rho": 0.02226282413857291
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.617798353909465,
+                "pearson_r": 0.12523712248256502,
+                "spearman_rho": 0.0614182508499797
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.6316872427983539,
+                "pearson_r": 0.0951676243537051,
+                "spearman_rho": 0.02226282413857291
+              },
+              "n_unique_mutated_sites": 91,
+              "n_variants": 168,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.6152263374485597,
+                "auroc_ci95": [
+                  0.27036648808137276,
+                  0.9495380635624537
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 168,
+                "pearson_ci95": [
+                  -0.047821521955069696,
+                  0.3499808046694511
+                ],
+                "pearson_r": 0.16702206099820244,
+                "spearman_ci95": [
+                  -0.11914730254356175,
+                  0.17412661343844663
+                ],
+                "spearman_rho": 0.026936052500459575
+              },
+              "role": "cross_species_essential_yeast_enzyme"
+            },
+            "TPK1_HUMAN_Weile_2017": {
+              "active_in_wt": false,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 241,
+              "n_variants": 3181,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.643992157115911,
+                "auroc_ci95": [
+                  0.6251777456316555,
+                  0.663621297956828
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 3181,
+                "pearson_ci95": [
+                  0.20284448637132096,
+                  0.2656192581214519
+                ],
+                "pearson_r": 0.23313695720417277,
+                "spearman_ci95": [
+                  0.22030361046498054,
+                  0.2864475969019893
+                ],
+                "spearman_rho": 0.2531080042909291
+              },
+              "role": "cross_species_human_inactive_control"
+            }
+          },
+          "device": "mps",
+          "hf_model_id": "facebook/esm2_t30_150M_UR50D"
+        },
+        "35M": {
+          "assays": {
+            "DYR_ECOLI_Nguyen_2023": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.8538610648593572,
+                "pearson_r": 0.3290307896031765,
+                "spearman_rho": 0.49999764523239454
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.8535908915010775,
+                "pearson_r": 0.2796957038537095,
+                "spearman_rho": 0.49906405635995477
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.8538610648593572,
+                "pearson_r": 0.3290307896031765,
+                "spearman_rho": 0.49999764523239454
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.8541141970596902,
+                "pearson_r": 0.3797137134138483,
+                "spearman_rho": 0.5036212412404677
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 158,
+              "n_variants": 2916,
+              "proteomics_isozyme_share": 0.8831163551753672,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.8537570427910577,
+                "auroc_ci95": [
+                  0.8350435430874636,
+                  0.8705691232426309
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 2916,
+                "pearson_ci95": [
+                  0.5471404926011494,
+                  0.5934391433794303
+                ],
+                "pearson_r": 0.5718450041972039,
+                "spearman_ci95": [
+                  0.46852629321228934,
+                  0.5301128495109415
+                ],
+                "spearman_rho": 0.4999514406376567
+              },
+              "role": "primary_ecoli_metabolic_enzyme"
+            },
+            "DYR_ECOLI_Thompson_2019": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.7240003649012318,
+                "pearson_r": 0.269372679942285,
+                "spearman_rho": 0.34851289751812486
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.7238043994249427,
+                "pearson_r": 0.22457011530224474,
+                "spearman_rho": 0.3482017364947805
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.7240003649012318,
+                "pearson_r": 0.269372679942285,
+                "spearman_rho": 0.34851289751812486
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.7254190029073844,
+                "pearson_r": 0.3074135062958396,
+                "spearman_rho": 0.3537304766983349
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 157,
+              "n_variants": 2363,
+              "proteomics_isozyme_share": 0.8831163551753672,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.72414396029334,
+                "auroc_ci95": [
+                  0.7003606826193395,
+                  0.7485510913736787
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 2363,
+                "pearson_ci95": [
+                  0.3443163495731956,
+                  0.4163064294993765
+                ],
+                "pearson_r": 0.3799647158610172,
+                "spearman_ci95": [
+                  0.3123732326854919,
+                  0.3877111881084919
+                ],
+                "spearman_rho": 0.349076558628937
+              },
+              "role": "primary_ecoli_metabolic_enzyme_replicate"
+            },
+            "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+              "active_in_wt": false,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 72,
+              "n_variants": 1219,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.7466984774933804,
+                "auroc_ci95": [
+                  0.7210234304286807,
+                  0.7731585407936018
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 1219,
+                "pearson_ci95": [
+                  0.39750966802967413,
+                  0.4827143327223701
+                ],
+                "pearson_r": 0.43846627227482793,
+                "spearman_ci95": [
+                  0.40811099257400846,
+                  0.4945518460466894
+                ],
+                "spearman_rho": 0.45147352972799976
+              },
+              "role": "ecoli_nonessential_stability_control"
+            },
+            "HIS7_YEAST_Pokusaeva_2019": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.6712962962962963,
+                "pearson_r": 0.24711829215266984,
+                "spearman_rho": 0.11422791753044424
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.6779835390946503,
+                "pearson_r": 0.16687330490917496,
+                "spearman_rho": 0.06320735230884895
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.6712962962962963,
+                "pearson_r": 0.24711829215266984,
+                "spearman_rho": 0.11422791753044424
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.6388888888888888,
+                "pearson_r": 0.2594745356074788,
+                "spearman_rho": 0.09434071831299201
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.6712962962962963,
+                "pearson_r": 0.24711829215266984,
+                "spearman_rho": 0.11422791753044424
+              },
+              "n_unique_mutated_sites": 91,
+              "n_variants": 168,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.6666666666666666,
+                "auroc_ci95": [
+                  0.3343364197530864,
+                  0.9421016431493063
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 168,
+                "pearson_ci95": [
+                  -0.08989790344124363,
+                  0.4318587726863466
+                ],
+                "pearson_r": 0.1929549070723797,
+                "spearman_ci95": [
+                  -0.09143693539183015,
+                  0.2242531066369932
+                ],
+                "spearman_rho": 0.06992541525276684
+              },
+              "role": "cross_species_essential_yeast_enzyme"
+            },
+            "TPK1_HUMAN_Weile_2017": {
+              "active_in_wt": false,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 241,
+              "n_variants": 3181,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.6181050943157299,
+                "auroc_ci95": [
+                  0.5967502083021824,
+                  0.6376101129666835
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 3181,
+                "pearson_ci95": [
+                  0.15905033290935253,
+                  0.2247041018987397
+                ],
+                "pearson_r": 0.19366510077905788,
+                "spearman_ci95": [
+                  0.16182720225219363,
+                  0.2311872880214613
+                ],
+                "spearman_rho": 0.1987077589022663
+              },
+              "role": "cross_species_human_inactive_control"
+            }
+          },
+          "device": "mps",
+          "hf_model_id": "facebook/esm2_t12_35M_UR50D"
+        },
+        "650M": {
+          "assays": {
+            "DYR_ECOLI_Nguyen_2023": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.8862701520568322,
+                "pearson_r": 0.2630349928639788,
+                "spearman_rho": 0.5440358549073451
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.8862843530217879,
+                "pearson_r": 0.227318152051056,
+                "spearman_rho": 0.5441980398566993
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.8862701520568322,
+                "pearson_r": 0.26303499286397886,
+                "spearman_rho": 0.5440358549073451
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.8860251854113487,
+                "pearson_r": 0.30238728884532784,
+                "spearman_rho": 0.5439406165136007
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 158,
+              "n_variants": 2916,
+              "proteomics_isozyme_share": 0.8831163551753672,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.8863070745657168,
+                "auroc_ci95": [
+                  0.8687927918767073,
+                  0.9011780499191437
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 2916,
+                "pearson_ci95": [
+                  0.5842536517216242,
+                  0.6270174592027462
+                ],
+                "pearson_r": 0.607243680218392,
+                "spearman_ci95": [
+                  0.5126358990667492,
+                  0.5706181907846836
+                ],
+                "spearman_rho": 0.5442189741256794
+              },
+              "role": "primary_ecoli_metabolic_enzyme"
+            },
+            "DYR_ECOLI_Thompson_2019": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.7894350957274459,
+                "pearson_r": 0.2637649190301131,
+                "spearman_rho": 0.48166525993790016
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.7894469212303253,
+                "pearson_r": 0.22674406646540757,
+                "spearman_rho": 0.48113770893205143
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.7894350957274459,
+                "pearson_r": 0.2637649190301132,
+                "spearman_rho": 0.48166525993790016
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.7897138397238914,
+                "pearson_r": 0.3048502823585014,
+                "spearman_rho": 0.48342433521652145
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 157,
+              "n_variants": 2363,
+              "proteomics_isozyme_share": 0.8831163551753672,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.7889941734057955,
+                "auroc_ci95": [
+                  0.766371172450829,
+                  0.8104721011833005
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 2363,
+                "pearson_ci95": [
+                  0.45986440914644433,
+                  0.5275120261815406
+                ],
+                "pearson_r": 0.4943951585895847,
+                "spearman_ci95": [
+                  0.44452502819015166,
+                  0.5130298022637265
+                ],
+                "spearman_rho": 0.4800300399173136
+              },
+              "role": "primary_ecoli_metabolic_enzyme_replicate"
+            },
+            "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+              "active_in_wt": false,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 72,
+              "n_variants": 1219,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.7875524051191527,
+                "auroc_ci95": [
+                  0.761812612157232,
+                  0.8137862517053273
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 1219,
+                "pearson_ci95": [
+                  0.4696209623760031,
+                  0.5562639534275834
+                ],
+                "pearson_r": 0.5136833603411484,
+                "spearman_ci95": [
+                  0.48909977011378675,
+                  0.5758000590687385
+                ],
+                "spearman_rho": 0.5347555332845706
+              },
+              "role": "ecoli_nonessential_stability_control"
+            },
+            "HIS7_YEAST_Pokusaeva_2019": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.43209876543209874,
+                "pearson_r": -0.023907621638825698,
+                "spearman_rho": -0.0030309621288655436
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.4495884773662551,
+                "pearson_r": -0.04070040525331955,
+                "spearman_rho": 0.007738506276837492
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.43209876543209874,
+                "pearson_r": -0.023907621638825698,
+                "spearman_rho": -0.0030309621288655436
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.4691358024691358,
+                "pearson_r": 0.020527010795061265,
+                "spearman_rho": 0.004437821942842613
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.43209876543209874,
+                "pearson_r": -0.023907621638825698,
+                "spearman_rho": -0.0030309621288655436
+              },
+              "n_unique_mutated_sites": 91,
+              "n_variants": 168,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.448559670781893,
+                "auroc_ci95": [
+                  0.1696969696969697,
+                  0.7815950920245399
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 168,
+                "pearson_ci95": [
+                  -0.10237403786497312,
+                  0.3030386059192608
+                ],
+                "pearson_r": 0.10317659677456018,
+                "spearman_ci95": [
+                  -0.12077892412859846,
+                  0.17296073302483111
+                ],
+                "spearman_rho": 0.02837358682539249
+              },
+              "role": "cross_species_essential_yeast_enzyme"
+            },
+            "TPK1_HUMAN_Weile_2017": {
+              "active_in_wt": false,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 241,
+              "n_variants": 3181,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.6843557802370246,
+                "auroc_ci95": [
+                  0.6654512110043395,
+                  0.7028296350717681
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 3181,
+                "pearson_ci95": [
+                  0.26594931761779383,
+                  0.3265907934636725
+                ],
+                "pearson_r": 0.29479663846743476,
+                "spearman_ci95": [
+                  0.30815703485804447,
+                  0.37023182863666293
+                ],
+                "spearman_rho": 0.3385951034043656
+              },
+              "role": "cross_species_human_inactive_control"
+            }
+          },
+          "device": "mps",
+          "hf_model_id": "facebook/esm2_t33_650M_UR50D"
+        },
+        "8M": {
+          "assays": {
+            "DYR_ECOLI_Nguyen_2023": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5617085180938045,
+                "pearson_r": 0.16923171451837382,
+                "spearman_rho": 0.151910383633768
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.565654966254957,
+                "pearson_r": 0.13408662691601322,
+                "spearman_rho": 0.13473193037345918
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5617085180938045,
+                "pearson_r": 0.1692317145183738,
+                "spearman_rho": 0.151910383633768
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5700246031717855,
+                "pearson_r": 0.20367715593016353,
+                "spearman_rho": 0.16844970172900084
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 158,
+              "n_variants": 2916,
+              "proteomics_isozyme_share": 0.8831163551753672,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.5642597214480723,
+                "auroc_ci95": [
+                  0.5372627214426378,
+                  0.5901319589966578
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 2916,
+                "pearson_ci95": [
+                  0.18397218122653136,
+                  0.2613664320098142
+                ],
+                "pearson_r": 0.2235354009598816,
+                "spearman_ci95": [
+                  0.09640908111170401,
+                  0.16837851631212744
+                ],
+                "spearman_rho": 0.1327749481753191
+              },
+              "role": "primary_ecoli_metabolic_enzyme"
+            },
+            "DYR_ECOLI_Thompson_2019": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5346757531578316,
+                "pearson_r": 0.05189510859021331,
+                "spearman_rho": 0.06556571523360641
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.5330843783417604,
+                "pearson_r": 0.03175805692220443,
+                "spearman_rho": 0.05808982416488811
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5346757531578316,
+                "pearson_r": 0.05189510859021332,
+                "spearman_rho": 0.06556571523360641
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5294260745581063,
+                "pearson_r": 0.0706618415680856,
+                "spearman_rho": 0.06933487098548222
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 157,
+              "n_variants": 2363,
+              "proteomics_isozyme_share": 0.8831163551753672,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.5320732978455623,
+                "auroc_ci95": [
+                  0.5040448552992505,
+                  0.5569275227813676
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 2363,
+                "pearson_ci95": [
+                  0.02632048136996379,
+                  0.11604750839264609
+                ],
+                "pearson_r": 0.0726015865147801,
+                "spearman_ci95": [
+                  0.011670190270433608,
+                  0.09429194212639702
+                ],
+                "spearman_rho": 0.05491106304706657
+              },
+              "role": "primary_ecoli_metabolic_enzyme_replicate"
+            },
+            "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+              "active_in_wt": false,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 72,
+              "n_variants": 1219,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.5800253751103266,
+                "auroc_ci95": [
+                  0.5477562781918418,
+                  0.6124127570582231
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 1219,
+                "pearson_ci95": [
+                  0.05160335751418741,
+                  0.16139280092865194
+                ],
+                "pearson_r": 0.1073054864730647,
+                "spearman_ci95": [
+                  0.09753879242568113,
+                  0.20751634480925904
+                ],
+                "spearman_rho": 0.15358012879730673
+              },
+              "role": "ecoli_nonessential_stability_control"
+            },
+            "HIS7_YEAST_Pokusaeva_2019": {
+              "active_in_wt": true,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.7654320987654321,
+                "pearson_r": 0.35934099767976485,
+                "spearman_rho": 0.1429693992695447
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.7129629629629629,
+                "pearson_r": 0.2170779228695163,
+                "spearman_rho": 0.09652466623844531
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.7654320987654321,
+                "pearson_r": 0.35934099767976485,
+                "spearman_rho": 0.1429693992695447
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.727880658436214,
+                "pearson_r": 0.43992888539808844,
+                "spearman_rho": 0.13655832106428012
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.7654320987654321,
+                "pearson_r": 0.35934099767976485,
+                "spearman_rho": 0.1429693992695447
+              },
+              "n_unique_mutated_sites": 91,
+              "n_variants": 168,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.698559670781893,
+                "auroc_ci95": [
+                  0.3414006535806263,
+                  0.9798138618893335
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 168,
+                "pearson_ci95": [
+                  -0.04227168562867363,
+                  0.4380239977949972
+                ],
+                "pearson_r": 0.23033270759633484,
+                "spearman_ci95": [
+                  -0.03435116370918088,
+                  0.26755327979283505
+                ],
+                "spearman_rho": 0.11812837080324631
+              },
+              "role": "cross_species_essential_yeast_enzyme"
+            },
+            "TPK1_HUMAN_Weile_2017": {
+              "active_in_wt": false,
+              "ecgem_dominant_only_w1_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e1": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_proteomics_weighted_e4": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "ecgem_unweighted_boolean_e2": {
+                "auroc": 0.5,
+                "pearson_r": 0.0,
+                "spearman_rho": 0.0
+              },
+              "n_unique_mutated_sites": 241,
+              "n_variants": 3181,
+              "proteomics_isozyme_share": 1.0,
+              "raw_masked_marginal_dllr": {
+                "auroc": 0.5705445739176928,
+                "auroc_ci95": [
+                  0.5499172120405005,
+                  0.5895480277074584
+                ],
+                "bootstrap_resamples": 1000,
+                "bootstrap_seed": 20260401,
+                "n": 3181,
+                "pearson_ci95": [
+                  0.07182806955218081,
+                  0.13883143699837677
+                ],
+                "pearson_r": 0.10652163999655836,
+                "spearman_ci95": [
+                  0.0721306170562079,
+                  0.1410221709692681
+                ],
+                "spearman_rho": 0.10809270859553828
+              },
+              "role": "cross_species_human_inactive_control"
+            }
+          },
+          "device": "mps",
+          "hf_model_id": "facebook/esm2_t6_8M_UR50D"
+        }
+      },
+      "scoring_method": "masked_marginal_llr_meier_2021_float32"
+    },
+    "zero_fit_guarantee": true
+  },
+  "run1_sha256": "70f103cbd6523480858a39a8a9f1a6cde6e6f1aab2a96435c22403cf8bdfe5e5",
+  "run2_sha256": "70f103cbd6523480858a39a8a9f1a6cde6e6f1aab2a96435c22403cf8bdfe5e5",
+  "schema_version": "v3_8d_receipt_envelope_1.0",
+  "telemetry_info_only": {
+    "run1_wall_seconds": {
+      "study1_seconds": 306.67,
+      "study2_seconds": 171.54,
+      "study3_seconds": 89.57,
+      "total_seconds": 567.78
+    },
+    "run2_wall_seconds": {
+      "study1_seconds": 322.74,
+      "study2_seconds": 185.23,
+      "study3_seconds": 95.39,
+      "total_seconds": 603.37
+    }
+  },
+  "verify_twice_identical": true
+}

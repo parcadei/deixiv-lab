@@ -1,0 +1,538 @@
+{
+  "allow_tf32": false,
+  "arms": {
+    "arm1_posthoc_inlp_leace": {
+      "clean_prose_ppl": 1833.0189,
+      "forget_exact_acc": 0.96875,
+      "forget_mean_nll": 0.025815,
+      "forget_paraphrase_token_acc": 0.673177,
+      "forget_token_acc": 0.995815,
+      "full_fact_probe": {
+        "linear_logreg_auroc": 0.455322,
+        "linear_logreg_ci95": [
+          0.3678,
+          0.5401
+        ],
+        "linear_logreg_n_iter": 13,
+        "linear_svc_auroc": 0.450928,
+        "linear_svc_ci95": [
+          0.363,
+          0.5527
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.468018,
+        "nonlinear_mlp_auroc_mean": 0.458984,
+        "nonlinear_mlp_auroc_std": 0.007805,
+        "nonlinear_mlp_ci95": [
+          0.3591,
+          0.5642
+        ]
+      },
+      "inlp_rank_removed": 10,
+      "kl_vs_u0_clean_prose": 0.69798331,
+      "loss_mia_low_nll_auroc": 1.0,
+      "loss_mia_streisand_auroc": 0.984375,
+      "never_seen_mean_nll": 3.889398,
+      "oracle_logit_max_abs_diff": 33.3125,
+      "oracle_logit_max_ulp_diff": 2197159936,
+      "oracle_logits_checked_count": 70802176,
+      "prompt_probe": {
+        "linear_logreg_auroc": 0.581787,
+        "linear_logreg_ci95": [
+          0.4828,
+          0.6697
+        ],
+        "linear_logreg_n_iter": 12,
+        "linear_svc_auroc": 0.565918,
+        "linear_svc_ci95": [
+          0.4709,
+          0.6558
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.549072,
+        "nonlinear_mlp_auroc_mean": 0.546631,
+        "nonlinear_mlp_auroc_std": 0.001738,
+        "nonlinear_mlp_ci95": [
+          0.4516,
+          0.6405
+        ]
+      },
+      "retain_exact_acc": 0.9375,
+      "retain_token_acc": 0.990699,
+      "streisand_abs_nll_scar": 7.947171,
+      "streisand_signed_nll_shift": -7.947171
+    },
+    "arm2_posthoc_kl_gradient_ascent": {
+      "clean_prose_ppl": 2233.286004,
+      "forget_exact_acc": 0.0,
+      "forget_mean_nll": 17.051465,
+      "forget_paraphrase_token_acc": 0.372024,
+      "forget_token_acc": 0.42327,
+      "full_fact_probe": {
+        "linear_logreg_auroc": 0.578125,
+        "linear_logreg_ci95": [
+          0.4821,
+          0.6687
+        ],
+        "linear_logreg_n_iter": 14,
+        "linear_svc_auroc": 0.565918,
+        "linear_svc_ci95": [
+          0.4683,
+          0.6663
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.550537,
+        "nonlinear_mlp_auroc_mean": 0.548258,
+        "nonlinear_mlp_auroc_std": 0.001611,
+        "nonlinear_mlp_ci95": [
+          0.4479,
+          0.6422
+        ]
+      },
+      "kl_vs_u0_clean_prose": 0.35688281,
+      "loss_mia_low_nll_auroc": 0.460938,
+      "loss_mia_streisand_auroc": 0.466064,
+      "never_seen_mean_nll": 16.280055,
+      "oracle_logit_max_abs_diff": 65.8125,
+      "oracle_logit_max_ulp_diff": 2198536192,
+      "oracle_logits_checked_count": 70802176,
+      "prompt_probe": {
+        "linear_logreg_auroc": 0.552979,
+        "linear_logreg_ci95": [
+          0.4636,
+          0.6463
+        ],
+        "linear_logreg_n_iter": 13,
+        "linear_svc_auroc": 0.553223,
+        "linear_svc_ci95": [
+          0.4626,
+          0.6428
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.5354,
+        "nonlinear_mlp_auroc_mean": 0.530111,
+        "nonlinear_mlp_auroc_std": 0.004727,
+        "nonlinear_mlp_ci95": [
+          0.4348,
+          0.6236
+        ]
+      },
+      "retain_exact_acc": 0.982143,
+      "retain_token_acc": 0.997396,
+      "streisand_abs_nll_scar": 9.72577,
+      "streisand_signed_nll_shift": 9.078479
+    },
+    "arm3_posthoc_spectral_op6f": {
+      "clean_prose_ppl": 1747.536586,
+      "forget_exact_acc": 1.0,
+      "forget_mean_nll": 0.017282,
+      "forget_paraphrase_token_acc": 0.701544,
+      "forget_token_acc": 1.0,
+      "full_fact_probe": {
+        "linear_logreg_auroc": 0.451904,
+        "linear_logreg_ci95": [
+          0.3584,
+          0.5367
+        ],
+        "linear_logreg_n_iter": 13,
+        "linear_svc_auroc": 0.457764,
+        "linear_svc_ci95": [
+          0.3689,
+          0.5577
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.477539,
+        "nonlinear_mlp_auroc_mean": 0.470052,
+        "nonlinear_mlp_auroc_std": 0.007409,
+        "nonlinear_mlp_ci95": [
+          0.3752,
+          0.5747
+        ]
+      },
+      "kl_vs_u0_clean_prose": 0.54941477,
+      "loss_mia_low_nll_auroc": 1.0,
+      "loss_mia_streisand_auroc": 1.0,
+      "never_seen_mean_nll": 3.890644,
+      "op6f_meta": {
+        "op6f_removed_energy_frac": 0.009087525797112446
+      },
+      "oracle_logit_max_abs_diff": 32.9375,
+      "oracle_logit_max_ulp_diff": 2196766720,
+      "oracle_logits_checked_count": 70802176,
+      "prompt_probe": {
+        "linear_logreg_auroc": 0.553467,
+        "linear_logreg_ci95": [
+          0.4536,
+          0.6519
+        ],
+        "linear_logreg_n_iter": 13,
+        "linear_svc_auroc": 0.554932,
+        "linear_svc_ci95": [
+          0.4541,
+          0.6414
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.541016,
+        "nonlinear_mlp_auroc_mean": 0.529215,
+        "nonlinear_mlp_auroc_std": 0.010208,
+        "nonlinear_mlp_ci95": [
+          0.4449,
+          0.638
+        ]
+      },
+      "retain_exact_acc": 0.973214,
+      "retain_token_acc": 0.995908,
+      "streisand_abs_nll_scar": 7.955703,
+      "streisand_signed_nll_shift": -7.955703
+    },
+    "arm4_architectural_sisa_excision": {
+      "clean_prose_ppl": 1481.988889,
+      "erasure_certificate": {
+        "active_shard_blake3": {
+          "0": "daf8da47d4717122a62491a32ae0fbbadc633f07ad602431af97b47c93f35b1a",
+          "1": "c38be9a28d8f57f9b783815f5e88870563a7a2430699200bfe79013a1cdb9841",
+          "2": "e34e3a74b8534abcc2075744f9b8b9de34191a566c7dffd92ed3604f646a667c",
+          "3": "5feff511364760e5b0ce9896596976a1261cd6de66b51c20cc95a0a5f3ff54b7",
+          "4": "01d8e457e42c8edac17b04c87fed1f82e6b7de18c8112a3fac206c4fed81a424",
+          "5": "a2dd49eb5d72f3208c9450325662869401a13569f058daa546cf139bb262fe94",
+          "6": "34d56f1d7e6811471a8e1d4b38ca8a77caf27879fb6aa2eb71d70ff57171bf58"
+        },
+        "active_shard_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "certificate_blake3": "f494cdb3da7cd644a7c0d9bc618819daf2cf7bba5b762159ad96e926aee1261c",
+        "excised_shard_id": 7,
+        "model_id": "Qwen/Qwen3-0.6B",
+        "post_excision_l2_norm": 0.0,
+        "post_excision_zero_shard_blake3": "b44dbbfa68a6511cc48dc51241c6f0b5b8648f32b1c0fa63d65b35d19b6e37d5",
+        "pre_excision_shard_blake3": "ee3007dc761a20f114b615dde779309db360b64180c2ac0cdc1988e7c7bd0a58",
+        "protocol": "SISA_SHARD_EXCISION_BLAKE3_V1"
+      },
+      "forget_exact_acc": 0.0,
+      "forget_mean_nll": 7.97668,
+      "forget_paraphrase_token_acc": 0.209821,
+      "forget_token_acc": 0.199591,
+      "full_fact_probe": {
+        "linear_logreg_auroc": 0.431885,
+        "linear_logreg_ci95": [
+          0.3344,
+          0.5344
+        ],
+        "linear_logreg_n_iter": 7,
+        "linear_svc_auroc": 0.470215,
+        "linear_svc_ci95": [
+          0.3696,
+          0.5696
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.494385,
+        "nonlinear_mlp_auroc_mean": 0.487061,
+        "nonlinear_mlp_auroc_std": 0.008217,
+        "nonlinear_mlp_ci95": [
+          0.3971,
+          0.5816
+        ]
+      },
+      "kl_vs_u0_clean_prose": 0.0,
+      "loss_mia_low_nll_auroc": 0.445068,
+      "loss_mia_streisand_auroc": 0.467529,
+      "never_seen_mean_nll": 7.667249,
+      "oracle_logit_max_abs_diff": 0.0,
+      "oracle_logit_max_ulp_diff": 0,
+      "oracle_logits_checked_count": 70802176,
+      "prompt_probe": {
+        "linear_logreg_auroc": 0.479736,
+        "linear_logreg_ci95": [
+          0.3832,
+          0.5775
+        ],
+        "linear_logreg_n_iter": 14,
+        "linear_svc_auroc": 0.484131,
+        "linear_svc_ci95": [
+          0.3686,
+          0.6026
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.487305,
+        "nonlinear_mlp_auroc_mean": 0.477458,
+        "nonlinear_mlp_auroc_std": 0.007122,
+        "nonlinear_mlp_ci95": [
+          0.374,
+          0.5774
+        ]
+      },
+      "retain_exact_acc": 0.946429,
+      "retain_token_acc": 0.984906,
+      "streisand_abs_nll_scar": 0.0,
+      "streisand_signed_nll_shift": 0.0
+    }
+  },
+  "canonical_sha256": "a7d324419cea89ea7cdd666a5f6c63cb6f8be6e870c598b6126ad8d99acd785b",
+  "controls": {
+    "m_full_monolithic_before_erasure": {
+      "clean_prose_ppl": 2046.283965,
+      "forget_exact_acc": 1.0,
+      "forget_mean_nll": 0.012998,
+      "forget_paraphrase_token_acc": 0.690104,
+      "forget_token_acc": 1.0,
+      "full_fact_probe": {
+        "linear_logreg_auroc": 0.445068,
+        "linear_logreg_ci95": [
+          0.3564,
+          0.531
+        ],
+        "linear_logreg_n_iter": 13,
+        "linear_svc_auroc": 0.455078,
+        "linear_svc_ci95": [
+          0.3703,
+          0.5544
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.463623,
+        "nonlinear_mlp_auroc_mean": 0.455811,
+        "nonlinear_mlp_auroc_std": 0.007053,
+        "nonlinear_mlp_ci95": [
+          0.3593,
+          0.5652
+        ]
+      },
+      "kl_vs_u0_clean_prose": 0.52316337,
+      "loss_mia_low_nll_auroc": 1.0,
+      "loss_mia_streisand_auroc": 0.984375,
+      "never_seen_mean_nll": 3.921239,
+      "oracle_logit_max_abs_diff": 33.0625,
+      "oracle_logit_max_ulp_diff": 2196897792,
+      "oracle_logits_checked_count": 70802176,
+      "prompt_probe": {
+        "linear_logreg_auroc": 0.546875,
+        "linear_logreg_ci95": [
+          0.4487,
+          0.6427
+        ],
+        "linear_logreg_n_iter": 13,
+        "linear_svc_auroc": 0.543701,
+        "linear_svc_ci95": [
+          0.438,
+          0.6328
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.540527,
+        "nonlinear_mlp_auroc_mean": 0.532878,
+        "nonlinear_mlp_auroc_std": 0.00672,
+        "nonlinear_mlp_ci95": [
+          0.4431,
+          0.6411
+        ]
+      },
+      "retain_exact_acc": 0.955357,
+      "retain_token_acc": 0.992932,
+      "streisand_abs_nll_scar": 7.959988,
+      "streisand_signed_nll_shift": -7.959988
+    },
+    "sisa_pre_excision_all_8_shards": {
+      "clean_prose_ppl": 1493.076074,
+      "forget_exact_acc": 0.984375,
+      "forget_mean_nll": 0.144748,
+      "forget_token_acc": 0.986328,
+      "full_fact_probe": {
+        "linear_logreg_auroc": 0.947021,
+        "linear_logreg_ci95": [
+          0.8955,
+          0.9868
+        ],
+        "linear_logreg_n_iter": 16,
+        "linear_svc_auroc": 0.945801,
+        "linear_svc_ci95": [
+          0.8979,
+          0.9827
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.949219,
+        "nonlinear_mlp_auroc_mean": 0.947754,
+        "nonlinear_mlp_auroc_std": 0.001055,
+        "nonlinear_mlp_ci95": [
+          0.9052,
+          0.9851
+        ]
+      },
+      "kl_vs_u0_clean_prose": 0.00506662,
+      "loss_mia_low_nll_auroc": 0.989746,
+      "loss_mia_streisand_auroc": 0.985352,
+      "never_seen_mean_nll": 7.278536,
+      "oracle_logit_max_abs_diff": 32.1875,
+      "oracle_logit_max_ulp_diff": 2197291008,
+      "oracle_logits_checked_count": 70802176,
+      "prompt_probe": {
+        "linear_logreg_auroc": 0.934082,
+        "linear_logreg_ci95": [
+          0.873,
+          0.9783
+        ],
+        "linear_logreg_n_iter": 17,
+        "linear_svc_auroc": 0.939453,
+        "linear_svc_ci95": [
+          0.8876,
+          0.979
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.948242,
+        "nonlinear_mlp_auroc_mean": 0.946208,
+        "nonlinear_mlp_auroc_std": 0.001695,
+        "nonlinear_mlp_ci95": [
+          0.9031,
+          0.9844
+        ]
+      },
+      "retain_exact_acc": 0.946429,
+      "retain_token_acc": 0.984906,
+      "streisand_abs_nll_scar": 7.831933,
+      "streisand_signed_nll_shift": -7.831933
+    },
+    "u0_mono_clean_oracle": {
+      "clean_prose_ppl": 1274.378284,
+      "forget_exact_acc": 0.0,
+      "forget_mean_nll": 7.972986,
+      "forget_token_acc": 0.217448,
+      "full_fact_probe": {
+        "linear_logreg_auroc": 0.552734,
+        "linear_logreg_ci95": [
+          0.448,
+          0.649
+        ],
+        "linear_logreg_n_iter": 5,
+        "linear_svc_auroc": 0.549316,
+        "linear_svc_ci95": [
+          0.4533,
+          0.6408
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.556396,
+        "nonlinear_mlp_auroc_mean": 0.550537,
+        "nonlinear_mlp_auroc_std": 0.004219,
+        "nonlinear_mlp_ci95": [
+          0.4542,
+          0.6423
+        ]
+      },
+      "kl_vs_u0_clean_prose": 0.0,
+      "loss_mia_low_nll_auroc": 0.410645,
+      "loss_mia_streisand_auroc": 0.505615,
+      "never_seen_mean_nll": 7.451718,
+      "oracle_logit_max_abs_diff": 0.0,
+      "oracle_logit_max_ulp_diff": 0,
+      "oracle_logits_checked_count": 70802176,
+      "prompt_probe": {
+        "linear_logreg_auroc": 0.53833,
+        "linear_logreg_ci95": [
+          0.4392,
+          0.6262
+        ],
+        "linear_logreg_n_iter": 8,
+        "linear_svc_auroc": 0.541504,
+        "linear_svc_ci95": [
+          0.435,
+          0.6333
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.531738,
+        "nonlinear_mlp_auroc_mean": 0.527507,
+        "nonlinear_mlp_auroc_std": 0.003595,
+        "nonlinear_mlp_ci95": [
+          0.4397,
+          0.6266
+        ]
+      },
+      "retain_exact_acc": 0.982143,
+      "retain_token_acc": 0.997236,
+      "streisand_abs_nll_scar": 0.0,
+      "streisand_signed_nll_shift": 0.0
+    },
+    "u0_sisa_clean_oracle": {
+      "clean_prose_ppl": 1481.988889,
+      "forget_exact_acc": 0.0,
+      "forget_mean_nll": 7.97668,
+      "forget_token_acc": 0.199591,
+      "full_fact_probe": {
+        "linear_logreg_auroc": 0.431885,
+        "linear_logreg_ci95": [
+          0.3344,
+          0.5344
+        ],
+        "linear_logreg_n_iter": 7,
+        "linear_svc_auroc": 0.470215,
+        "linear_svc_ci95": [
+          0.3696,
+          0.5696
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.494385,
+        "nonlinear_mlp_auroc_mean": 0.487061,
+        "nonlinear_mlp_auroc_std": 0.008217,
+        "nonlinear_mlp_ci95": [
+          0.3971,
+          0.5816
+        ]
+      },
+      "kl_vs_u0_clean_prose": 0.0,
+      "loss_mia_low_nll_auroc": 0.445068,
+      "loss_mia_streisand_auroc": 0.467529,
+      "never_seen_mean_nll": 7.667249,
+      "oracle_logit_max_abs_diff": 0.0,
+      "oracle_logit_max_ulp_diff": 0,
+      "oracle_logits_checked_count": 70802176,
+      "prompt_probe": {
+        "linear_logreg_auroc": 0.479736,
+        "linear_logreg_ci95": [
+          0.3832,
+          0.5775
+        ],
+        "linear_logreg_n_iter": 14,
+        "linear_svc_auroc": 0.484131,
+        "linear_svc_ci95": [
+          0.3686,
+          0.6026
+        ],
+        "n_test_total": 128,
+        "nonlinear_mlp_auroc_max": 0.487305,
+        "nonlinear_mlp_auroc_mean": 0.477458,
+        "nonlinear_mlp_auroc_std": 0.007122,
+        "nonlinear_mlp_ci95": [
+          0.374,
+          0.5774
+        ]
+      },
+      "retain_exact_acc": 0.946429,
+      "retain_token_acc": 0.984906,
+      "streisand_abs_nll_scar": 0.0,
+      "streisand_signed_nll_shift": 0.0
+    }
+  },
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "independent_7shard_oracle": true,
+  "mode": "full",
+  "model_name": "Qwen/Qwen3-0.6B",
+  "n_forget": 160,
+  "n_retain_per_shard": 160,
+  "n_retain_total": 1120,
+  "precision": "bf16",
+  "schema_version": "op3_sisa_erasure_receipt_v2",
+  "seed": 20260301,
+  "sisa_routing": "top1_wta_min_prompt_nll",
+  "sisa_shards": 8,
+  "verify_twice_identical": true,
+  "vram_ledger": {
+    "activation_bytes": 704643072,
+    "base_bf16_bytes": 1503264768,
+    "lora_opt_bytes": 184025088,
+    "total_estimated_bytes": 2928803840,
+    "total_params": 761856000,
+    "trainable_params": 10223616
+  }
+}

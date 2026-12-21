@@ -1,0 +1,56 @@
+import DiffusionAndSSMInterp
+
+open DiffusionAndSSMInterp
+
+#print axioms sumInt_zero
+#print axioms sumInt_congr
+#print axioms sumInt_add
+#print axioms sumInt_mul_left
+#print axioms sumInt_mul_right
+#print axioms sumInt_swap
+#print axioms sumFin_zero
+#print axioms sumFin_congr
+#print axioms sumFin_add
+#print axioms sumFin_mul_left
+#print axioms sumFin_mul_right
+#print axioms sumFin_swap
+#print axioms sumFin_single
+#print axioms matMul_assoc
+#print axioms matId_mul
+#print axioms matMul_id
+#print axioms matVec_zero
+#print axioms matVec_add
+#print axioms matVec_matMul
+#print axioms matVec_id
+#print axioms matVec_transpose_adjoint
+#print axioms dotI_add_right
+#print axioms dotI_scale_left
+#print axioms euler_ode_time_pullback_chain
+#print axioms flow_ode_time_pullback_chain
+#print axioms prodRat_nonneg
+#print axioms prodRat_append
+#print axioms prodRat_strict_dom
+#print axioms flow_bifurcation_sensitivity_separation
+#print axioms blockdiag4_euler_flow_concept_isolation
+#print axioms blockdiag4_flow_concept_isolation
+#print axioms blockdiag4_heun_flow_concept_isolation_rat
+#print axioms dense_flow_bleeds_after_one_step
+#print axioms sumVec_add
+#print axioms matVec_sumVec
+#print axioms ssm_state_greens_decomposition
+#print axioms ssm_greens_function_exact_decomposition
+#print axioms ssm_propagator_gauge_conjugation
+#print axioms ssm_greens_gauge_invariance
+#print axioms ratAbs_nonneg
+#print axioms ratAbs_mul
+#print axioms ratPow_nonneg
+#print axioms ssm_selective_overwrite_bound
+#print axioms blockdiag4_ssm_zero_overwrite
+#print axioms blockdiag4_ssm_zero_overwrite_64
+#print axioms dense_ssm_overwrites_protected_slot
+#print axioms witness_gl2_shear_inverse_zero_axiom
+#print axioms witness_flow_euler_adjoint_zero_axiom
+#print axioms witness_blockdiag4_flow_isolation_zero_axiom
+#print axioms witness_ssm_greens_exact_zero_axiom
+#print axioms witness_ssm_gauge_invariance_zero_axiom
+#print axioms witness_blockdiag4_ssm_zero_overwrite_zero_axiom

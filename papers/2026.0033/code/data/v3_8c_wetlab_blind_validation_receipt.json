@@ -1,0 +1,3062 @@
+{
+  "canonical_sha256": "310c00bc33ddd892eb482286daae39278348f4f13540fd070cdc745fb5f40eaa",
+  "deterministic_results": {
+    "bench1_essentiality_and_synthetic_lethality": {
+      "glucose_single_ko": {
+        "carveme_keio_essential_recall": {
+          "n_mapped_essential_genes": 234,
+          "predicted_essential": 173,
+          "recall": 0.7393162393162394
+        },
+        "condition": "M9_aerobic_glucose",
+        "cutoff_sensitivity": {
+          "frac_0.01": {
+            "accuracy": 0.9421157684630739,
+            "balanced_accuracy": 0.8510501335485483,
+            "f1": 0.9660554038236442,
+            "fn": 16,
+            "fp": 71,
+            "mcc": 0.7785327595934308,
+            "n": 1503,
+            "precision": 0.9457601222307105,
+            "recall": 0.9872408293460925,
+            "specificity": 0.714859437751004,
+            "tn": 178,
+            "tp": 1238
+          },
+          "frac_0.10": {
+            "accuracy": 0.9421157684630739,
+            "balanced_accuracy": 0.8510501335485483,
+            "f1": 0.9660554038236442,
+            "fn": 16,
+            "fp": 71,
+            "mcc": 0.7785327595934308,
+            "n": 1503,
+            "precision": 0.9457601222307105,
+            "recall": 0.9872408293460925,
+            "specificity": 0.714859437751004,
+            "tn": 178,
+            "tp": 1238
+          }
+        },
+        "h1_audit": {
+          "growth_prediction_flips_h1_vs_fba": 0,
+          "kos_cleared_by_pfba": 1309,
+          "kos_post_h1_certified": 1503,
+          "kos_with_pre_h1_violation": 1309,
+          "max_abs_bio_delta_h1_vs_fba": 8.770365544918945e-10
+        },
+        "h1_loopless_fba_metrics": {
+          "accuracy": 0.9421157684630739,
+          "balanced_accuracy": 0.8510501335485483,
+          "f1": 0.9660554038236442,
+          "fn": 16,
+          "fp": 71,
+          "mcc": 0.7785327595934308,
+          "n": 1503,
+          "precision": 0.9457601222307105,
+          "recall": 0.9872408293460925,
+          "specificity": 0.714859437751004,
+          "tn": 178,
+          "tp": 1238
+        },
+        "monk2017_published_table2_counts": {
+          "FN": 16,
+          "FP": 71,
+          "TN": 178,
+          "TP": 1238
+        },
+        "n_false_negatives": 16,
+        "n_false_positives": 71,
+        "standard_fba_metrics": {
+          "accuracy": 0.9421157684630739,
+          "balanced_accuracy": 0.8510501335485483,
+          "f1": 0.9660554038236442,
+          "fn": 16,
+          "fp": 71,
+          "mcc": 0.7785327595934308,
+          "n": 1503,
+          "precision": 0.9457601222307105,
+          "recall": 0.9872408293460925,
+          "specificity": 0.714859437751004,
+          "tn": 178,
+          "tp": 1238
+        },
+        "top_false_negatives_sample": [
+          {
+            "blocked_rxns": [
+              "ACOATA",
+              "KAS15",
+              "OGMEACPS"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b1091",
+            "measured_growth": 1.113333333,
+            "n_blocked_rxns": 3,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Cofactor and Prosthetic Group Biosynthesis",
+              "Membrane Lipid Metabolism"
+            ],
+            "symbol": "fabH"
+          },
+          {
+            "blocked_rxns": [
+              "ZN2tpp",
+              "FE2tpp",
+              "MN2tpp",
+              "CU2tpp"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b3040",
+            "measured_growth": 1.056666667,
+            "n_blocked_rxns": 5,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Inorganic Ion Transport and Metabolism"
+            ],
+            "symbol": "zupT"
+          },
+          {
+            "blocked_rxns": [
+              "MALCOAMT"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b0777",
+            "measured_growth": 1.05,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Cofactor and Prosthetic Group Biosynthesis"
+            ],
+            "symbol": "bioC"
+          },
+          {
+            "blocked_rxns": [
+              "KDOPP"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b3198",
+            "measured_growth": 1.026666667,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Lipopolysaccharide Biosynthesis / Recycling"
+            ],
+            "symbol": "kdsC"
+          },
+          {
+            "blocked_rxns": [
+              "PMEACPE"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b3412",
+            "measured_growth": 1.016666667,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Cofactor and Prosthetic Group Biosynthesis"
+            ],
+            "symbol": "bioH"
+          },
+          {
+            "blocked_rxns": [
+              "CAt6pp"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b3196",
+            "measured_growth": 0.996666667,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Inorganic Ion Transport and Metabolism"
+            ],
+            "symbol": "yrbG"
+          },
+          {
+            "blocked_rxns": [
+              "AMAOTr"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b0774",
+            "measured_growth": 0.988333333,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Cofactor and Prosthetic Group Biosynthesis"
+            ],
+            "symbol": "bioA"
+          },
+          {
+            "blocked_rxns": [
+              "AOXSr2"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b0776",
+            "measured_growth": 0.95,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Cofactor and Prosthetic Group Biosynthesis"
+            ],
+            "symbol": "bioF"
+          },
+          {
+            "blocked_rxns": [
+              "RHCCE"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b2687",
+            "measured_growth": 0.941666667,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Methionine Metabolism"
+            ],
+            "symbol": "luxS"
+          },
+          {
+            "blocked_rxns": [
+              "DBTS"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b0778",
+            "measured_growth": 0.93,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Cofactor and Prosthetic Group Biosynthesis"
+            ],
+            "symbol": "bioD"
+          },
+          {
+            "blocked_rxns": [
+              "ASP1DC"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b0131",
+            "measured_growth": 0.833333333,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Cofactor and Prosthetic Group Biosynthesis"
+            ],
+            "symbol": "panD"
+          },
+          {
+            "blocked_rxns": [
+              "ADCS"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b3360",
+            "measured_growth": 0.825,
+            "n_blocked_rxns": 1,
+            "obs_viable": 1,
+            "pred_bio_fba": -0.0,
+            "pred_viable": 0,
+            "subsystems": [
+              "Cofactor and Prosthetic Group Biosynthesis"
+            ],
+            "symbol": "pabA"
+          }
+        ],
+        "top_false_positives_sample": [
+          {
+            "blocked_rxns": [
+              "CBPS"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b0032",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 1,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [
+              "Arginine and Proline Metabolism"
+            ],
+            "symbol": "carA"
+          },
+          {
+            "blocked_rxns": [
+              "CBPS"
+            ],
+            "dataset": "Monk 2015",
+            "gene": "b0033",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 1,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [
+              "Arginine and Proline Metabolism"
+            ],
+            "symbol": "carB"
+          },
+          {
+            "blocked_rxns": [],
+            "dataset": "LB_essential",
+            "gene": "b0048",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 0,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [],
+            "symbol": "folA"
+          },
+          {
+            "blocked_rxns": [],
+            "dataset": "Monk 2015",
+            "gene": "b0073",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 0,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [],
+            "symbol": "leuB"
+          },
+          {
+            "blocked_rxns": [],
+            "dataset": "LB_essential",
+            "gene": "b0126",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 0,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [],
+            "symbol": "can"
+          },
+          {
+            "blocked_rxns": [],
+            "dataset": "LB_essential",
+            "gene": "b0171",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 0,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [],
+            "symbol": "pyrH"
+          },
+          {
+            "blocked_rxns": [
+              "ADK4",
+              "ADK1",
+              "ADK3",
+              "DADK"
+            ],
+            "dataset": "LB_essential",
+            "gene": "b0474",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 5,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769949942192916,
+            "pred_viable": 1,
+            "subsystems": [
+              "Nucleotide Salvage Pathway"
+            ],
+            "symbol": "adk"
+          },
+          {
+            "blocked_rxns": [],
+            "dataset": "LB_essential",
+            "gene": "b0475",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 0,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [],
+            "symbol": "hemH"
+          },
+          {
+            "blocked_rxns": [
+              "MTHFC",
+              "MTHFD"
+            ],
+            "dataset": "LB_essential",
+            "gene": "b0529",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 2,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8675361014257943,
+            "pred_viable": 1,
+            "subsystems": [
+              "Folate Metabolism"
+            ],
+            "symbol": "folD"
+          },
+          {
+            "blocked_rxns": [
+              "ENTCS"
+            ],
+            "dataset": "LB_essential",
+            "gene": "b0583",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 1,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [
+              "Cofactor and Prosthetic Group Biosynthesis"
+            ],
+            "symbol": "entD"
+          },
+          {
+            "blocked_rxns": [
+              "ALPATE160pp",
+              "ALPATG160pp"
+            ],
+            "dataset": "LB_essential",
+            "gene": "b0657",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 2,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [
+              "Unassigned"
+            ],
+            "symbol": "lnt"
+          },
+          {
+            "blocked_rxns": [],
+            "dataset": "LB_essential",
+            "gene": "b0684",
+            "measured_growth": 0.0,
+            "n_blocked_rxns": 0,
+            "obs_viable": 0,
+            "pred_bio_fba": 0.8769972144269721,
+            "pred_viable": 1,
+            "subsystems": [],
+            "symbol": "fldA"
+          }
+        ],
+        "wt_bio_fba": 0.8769972144269721,
+        "wt_post_h1_loopless": true,
+        "wt_pre_h1_loopless": false,
+        "zero_fit_cutoff_frac_wt": 0.05
+      },
+      "nakahigashi2009_double_ko": {
+        "confirmed_sl_true_positives": [],
+        "double_ko_viability_metrics": {
+          "accuracy": 0.7626262626262627,
+          "balanced_accuracy": 0.4575757575757576,
+          "f1": 0.8653295128939829,
+          "fn": 14,
+          "fp": 33,
+          "mcc": -0.12335879094879224,
+          "n": 198,
+          "precision": 0.8206521739130435,
+          "recall": 0.9151515151515152,
+          "specificity": 0.0,
+          "tn": 0,
+          "tp": 151
+        },
+        "e_coli_core_pair_check": [
+          {
+            "core_bio_pair": 0.0,
+            "core_wt_bio": 0.8739215069684304,
+            "pair": [
+              "zwf",
+              "pgi"
+            ]
+          },
+          {
+            "core_bio_pair": 0.0,
+            "core_wt_bio": 0.8739215069684304,
+            "pair": [
+              "zwf",
+              "tpiA"
+            ]
+          },
+          {
+            "core_bio_pair": -0.0,
+            "core_wt_bio": 0.8739215069684304,
+            "pair": [
+              "tktA",
+              "tktB"
+            ]
+          },
+          {
+            "core_bio_pair": 0.8647591548314764,
+            "core_wt_bio": 0.8739215069684304,
+            "pair": [
+              "talA",
+              "talB"
+            ]
+          }
+        ],
+        "n_mapped_glucose_double_kos": 198,
+        "n_synthetic_rescue_code2_excluded_from_sl": 3,
+        "sl_false_negatives_sample": [
+          {
+            "g1_ids": [
+              "b0114"
+            ],
+            "g1_tok": "aceE",
+            "g2_ids": [
+              "b1852"
+            ],
+            "g2_tok": "zwf",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.853726713385793,
+            "pred_fba_sl": 0,
+            "w_24h": -0.00185038329368226
+          },
+          {
+            "g1_ids": [
+              "b0114"
+            ],
+            "g1_tok": "aceE",
+            "g2_ids": [
+              "b4015"
+            ],
+            "g2_tok": "aceA",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.8581964695522452,
+            "pred_fba_sl": 0,
+            "w_24h": -0.00317208564631245
+          },
+          {
+            "g1_ids": [
+              "b0114"
+            ],
+            "g1_tok": "aceE",
+            "g2_ids": [
+              "b1479",
+              "b2463"
+            ],
+            "g2_tok": "ME",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.8581964695522452,
+            "pred_fba_sl": 0,
+            "w_24h": 0.00660851176315094
+          },
+          {
+            "g1_ids": [
+              "b0114"
+            ],
+            "g1_tok": "aceE",
+            "g2_ids": [
+              "b3403",
+              "b3956"
+            ],
+            "g2_tok": "ppc_pckA",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.8518356508737549,
+            "pred_fba_sl": 0,
+            "w_24h": 0.00502246893999471
+          },
+          {
+            "g1_ids": [
+              "b0114"
+            ],
+            "g1_tok": "aceE",
+            "g2_ids": [
+              "b0008",
+              "b2464"
+            ],
+            "g2_tok": "Tal",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.8581964695522435,
+            "pred_fba_sl": 0,
+            "w_24h": 0.00396510705789056
+          },
+          {
+            "g1_ids": [
+              "b0114"
+            ],
+            "g1_tok": "aceE",
+            "g2_ids": [
+              "b1676",
+              "b1854"
+            ],
+            "g2_tok": "Pyk",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.8581964695522433,
+            "pred_fba_sl": 0,
+            "w_24h": 0.0042294475284166
+          },
+          {
+            "g1_ids": [
+              "b0115"
+            ],
+            "g1_tok": "aceF",
+            "g2_ids": [
+              "b1852"
+            ],
+            "g2_tok": "zwf",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.853726713385793,
+            "pred_fba_sl": 0,
+            "w_24h": 0.0259053661115517
+          },
+          {
+            "g1_ids": [
+              "b0115"
+            ],
+            "g1_tok": "aceF",
+            "g2_ids": [
+              "b4015"
+            ],
+            "g2_tok": "aceA",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.8581964695522452,
+            "pred_fba_sl": 0,
+            "w_24h": 0.0
+          },
+          {
+            "g1_ids": [
+              "b0115"
+            ],
+            "g1_tok": "aceF",
+            "g2_ids": [
+              "b1479",
+              "b2463"
+            ],
+            "g2_tok": "ME",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.8581964695522452,
+            "pred_fba_sl": 0,
+            "w_24h": 0.00713719270420301
+          },
+          {
+            "g1_ids": [
+              "b0115"
+            ],
+            "g1_tok": "aceF",
+            "g2_ids": [
+              "b3403",
+              "b3956"
+            ],
+            "g2_tok": "ppc_pckA",
+            "obs_exp_rescue_code2": 0,
+            "obs_exp_synthetic": 1,
+            "pred_bio_pair": 0.8518356508737549,
+            "pred_fba_sl": 0,
+            "w_24h": 0.00793021411578113
+          }
+        ],
+        "sl_false_positives": [],
+        "synthetic_lethal_prediction_metrics": {
+          "accuracy": 0.8636363636363636,
+          "balanced_accuracy": 0.5,
+          "f1": 0.0,
+          "fn": 27,
+          "fp": 0,
+          "mcc": 0.0,
+          "n": 198,
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "tn": 171,
+          "tp": 0
+        },
+        "unmapped_gene_tokens": [
+          "gpmB"
+        ],
+        "v3_8_certified_sl_cross_reference": {
+          "available": true,
+          "v3_8_core_example_pairs": 8,
+          "v3_8_core_tested_in_nakahigashi_glucose": [
+            {
+              "g1_ids": [
+                "b3919"
+              ],
+              "g1_tok": "tpiA",
+              "g2_ids": [
+                "b1852"
+              ],
+              "g2_tok": "zwf",
+              "obs_exp_rescue_code2": 0,
+              "obs_exp_synthetic": 0,
+              "pred_bio_pair": 0.8145003634745702,
+              "pred_fba_sl": 0,
+              "w_24h": 0.0761300555114988
+            },
+            {
+              "g1_ids": [
+                "b1852"
+              ],
+              "g1_tok": "zwf",
+              "g2_ids": [
+                "b4025"
+              ],
+              "g2_tok": "pgi",
+              "obs_exp_rescue_code2": 0,
+              "obs_exp_synthetic": 1,
+              "pred_bio_pair": 0.8642288869496924,
+              "pred_fba_sl": 0,
+              "w_24h": 0.0859106529209622
+            }
+          ],
+          "v3_8_iml1515_sample_pairs": 12,
+          "v3_8_iml1515_tested_in_nakahigashi_glucose": []
+        }
+      },
+      "sixteen_condition_single_ko": {
+        "n_conditions": 16,
+        "per_condition": {
+          "Acetate": {
+            "accuracy": 0.9261477045908184,
+            "balanced_accuracy": 0.8276389185234858,
+            "exchange_rxn": "EX_ac_e",
+            "f1": 0.9562475364603863,
+            "fn": 25,
+            "fp": 86,
+            "mcc": 0.7291033261181549,
+            "n": 1503,
+            "precision": 0.9337952270977675,
+            "recall": 0.9798061389337641,
+            "specificity": 0.6754716981132075,
+            "tn": 179,
+            "tp": 1213,
+            "wt_bio": 0.21009920466530865
+          },
+          "Galactose": {
+            "accuracy": 0.9347970725216235,
+            "balanced_accuracy": 0.8379837858848354,
+            "exchange_rxn": "EX_gal_e",
+            "f1": 0.9615384615384616,
+            "fn": 17,
+            "fp": 81,
+            "mcc": 0.7587561287402975,
+            "n": 1503,
+            "precision": 0.9379785604900459,
+            "recall": 0.9863123993558777,
+            "specificity": 0.6896551724137931,
+            "tn": 180,
+            "tp": 1225,
+            "wt_bio": 0.8675930236571882
+          },
+          "Gluconate": {
+            "accuracy": 0.936127744510978,
+            "balanced_accuracy": 0.8381969800111393,
+            "exchange_rxn": "EX_glcn_e",
+            "f1": 0.9623824451410659,
+            "fn": 15,
+            "fp": 81,
+            "mcc": 0.7630469678205785,
+            "n": 1503,
+            "precision": 0.9381207028265852,
+            "recall": 0.9879324215607401,
+            "specificity": 0.6884615384615385,
+            "tn": 179,
+            "tp": 1228,
+            "wt_bio": 0.7971370674613675
+          },
+          "Glucose": {
+            "accuracy": 0.9421157684630739,
+            "balanced_accuracy": 0.8510501335485483,
+            "exchange_rxn": "EX_glc__D_e",
+            "f1": 0.9660554038236442,
+            "fn": 16,
+            "fp": 71,
+            "mcc": 0.7785327595934308,
+            "n": 1503,
+            "precision": 0.9457601222307105,
+            "recall": 0.9872408293460925,
+            "specificity": 0.714859437751004,
+            "tn": 178,
+            "tp": 1238,
+            "wt_bio": 0.8769972144269721
+          },
+          "Glycerol": {
+            "accuracy": 0.9374584165003327,
+            "balanced_accuracy": 0.8428383241228634,
+            "exchange_rxn": "EX_glyc_e",
+            "f1": 0.9633385335413417,
+            "fn": 20,
+            "fp": 74,
+            "mcc": 0.7590954254611317,
+            "n": 1503,
+            "precision": 0.9434682964094728,
+            "recall": 0.9840637450199203,
+            "specificity": 0.7016129032258065,
+            "tn": 174,
+            "tp": 1235,
+            "wt_bio": 0.49471349241790513
+          },
+          "L-Alanine": {
+            "accuracy": 0.9314703925482368,
+            "balanced_accuracy": 0.8330448175349718,
+            "exchange_rxn": "EX_ala__L_e",
+            "f1": 0.9597499023055881,
+            "fn": 24,
+            "fp": 79,
+            "mcc": 0.7377443147890486,
+            "n": 1503,
+            "precision": 0.9395562356541699,
+            "recall": 0.9808306709265175,
+            "specificity": 0.6852589641434262,
+            "tn": 172,
+            "tp": 1228,
+            "wt_bio": 0.3800212788913813
+          },
+          "Lactate": {
+            "accuracy": 0.9354624085163007,
+            "balanced_accuracy": 0.8398260869565217,
+            "exchange_rxn": "EX_lac__D_e",
+            "f1": 0.9620649198279233,
+            "fn": 20,
+            "fp": 77,
+            "mcc": 0.755155079477396,
+            "n": 1503,
+            "precision": 0.9410864575363428,
+            "recall": 0.984,
+            "specificity": 0.6956521739130435,
+            "tn": 176,
+            "tp": 1230,
+            "wt_bio": 0.3773557550515622
+          },
+          "Maltose": {
+            "accuracy": 0.9347014925373134,
+            "balanced_accuracy": 0.8481570512820513,
+            "exchange_rxn": "EX_malt_e",
+            "f1": 0.9606741573033708,
+            "fn": 9,
+            "fp": 61,
+            "mcc": 0.780878910471927,
+            "n": 1072,
+            "precision": 0.9334061135371179,
+            "recall": 0.9895833333333334,
+            "specificity": 0.7067307692307693,
+            "tn": 147,
+            "tp": 855,
+            "wt_bio": 1.7797995283262302
+          },
+          "Mannitol": {
+            "accuracy": 0.9394544244843646,
+            "balanced_accuracy": 0.8455361728666814,
+            "exchange_rxn": "EX_mnl_e",
+            "f1": 0.9642436149312377,
+            "fn": 12,
+            "fp": 79,
+            "mcc": 0.7792134305732681,
+            "n": 1503,
+            "precision": 0.9395099540581929,
+            "recall": 0.9903147699757869,
+            "specificity": 0.7007575757575758,
+            "tn": 185,
+            "tp": 1227,
+            "wt_bio": 0.9428265498154594
+          },
+          "N-acetyl-glucosamine": {
+            "accuracy": 0.9387890884896873,
+            "balanced_accuracy": 0.844938641790216,
+            "exchange_rxn": "EX_acgam_e",
+            "f1": 0.9638932496075353,
+            "fn": 14,
+            "fp": 78,
+            "mcc": 0.7743694207474807,
+            "n": 1503,
+            "precision": 0.9402756508422665,
+            "recall": 0.9887278582930756,
+            "specificity": 0.7011494252873564,
+            "tn": 183,
+            "tp": 1228,
+            "wt_bio": 1.1313124713033162
+          },
+          "Oxoglutarate": {
+            "accuracy": 0.9241516966067864,
+            "balanced_accuracy": 0.8179243711477595,
+            "exchange_rxn": "EX_akg_e",
+            "f1": 0.9552941176470588,
+            "fn": 24,
+            "fp": 90,
+            "mcc": 0.7168259030627753,
+            "n": 1503,
+            "precision": 0.9311926605504587,
+            "recall": 0.9806763285024155,
+            "specificity": 0.6551724137931034,
+            "tn": 171,
+            "tp": 1218,
+            "wt_bio": 0.5473895816373119
+          },
+          "Pyruvate": {
+            "accuracy": 0.9354624085163007,
+            "balanced_accuracy": 0.8390803879808383,
+            "exchange_rxn": "EX_pyr_e",
+            "f1": 0.9620054837446141,
+            "fn": 18,
+            "fp": 79,
+            "mcc": 0.7582150846356706,
+            "n": 1503,
+            "precision": 0.9395562356541699,
+            "recall": 0.985553772070626,
+            "specificity": 0.6926070038910506,
+            "tn": 178,
+            "tp": 1228,
+            "wt_bio": 0.3139404722479055
+          },
+          "Ribose": {
+            "accuracy": 0.9288090485695276,
+            "balanced_accuracy": 0.8254310999811574,
+            "exchange_rxn": "EX_rib__D_e",
+            "f1": 0.9579567779960707,
+            "fn": 18,
+            "fp": 89,
+            "mcc": 0.7392537568495077,
+            "n": 1503,
+            "precision": 0.9319571865443425,
+            "recall": 0.9854486661277284,
+            "specificity": 0.6654135338345865,
+            "tn": 177,
+            "tp": 1219,
+            "wt_bio": 0.6889133990312889
+          },
+          "Sorbitol": {
+            "accuracy": 0.9334664005322688,
+            "balanced_accuracy": 0.8377647304869873,
+            "exchange_rxn": "EX_sbt__D_e",
+            "f1": 0.960691823899371,
+            "fn": 19,
+            "fp": 81,
+            "mcc": 0.7545597319559497,
+            "n": 1503,
+            "precision": 0.9378357636224098,
+            "recall": 0.984689766317486,
+            "specificity": 0.6908396946564885,
+            "tn": 181,
+            "tp": 1222,
+            "wt_bio": 0.9428265498154202
+          },
+          "Succinate": {
+            "accuracy": 0.9314703925482368,
+            "balanced_accuracy": 0.8347868998994401,
+            "exchange_rxn": "EX_succ_e",
+            "f1": 0.9595602669807617,
+            "fn": 22,
+            "fp": 81,
+            "mcc": 0.7445113416584496,
+            "n": 1503,
+            "precision": 0.9378357636224098,
+            "recall": 0.9823151125401929,
+            "specificity": 0.6872586872586872,
+            "tn": 178,
+            "tp": 1222,
+            "wt_bio": 0.45008625725639057
+          },
+          "Xylose": {
+            "accuracy": 0.9354624085163007,
+            "balanced_accuracy": 0.8371533127889059,
+            "exchange_rxn": "EX_xyl__D_e",
+            "f1": 0.9619159795838241,
+            "fn": 14,
+            "fp": 83,
+            "mcc": 0.7636139715632038,
+            "n": 1503,
+            "precision": 0.9365443425076453,
+            "recall": 0.9887005649717514,
+            "specificity": 0.6856060606060606,
+            "tn": 181,
+            "tp": 1225,
+            "wt_bio": 0.7171259713406439
+          }
+        },
+        "pooled_metrics": {
+          "accuracy": 0.9340729135792014,
+          "balanced_accuracy": 0.8373568841434573,
+          "f1": 0.9611129149079647,
+          "fn": 287,
+          "fp": 1270,
+          "mcc": 0.7553754534884322,
+          "n": 23617,
+          "precision": 0.938082004777924,
+          "recall": 0.9853031544448996,
+          "specificity": 0.6894106138420152,
+          "tn": 2819,
+          "tp": 19241
+        }
+      },
+      "yeast_imm904_single_ko": {
+        "h1_audit": {
+          "growth_prediction_flips_h1_vs_fba": 0,
+          "kos_post_h1_certified": 877,
+          "kos_with_pre_h1_violation": 767,
+          "max_abs_bio_delta_h1_vs_fba": 2.878680627205199e-10
+        },
+        "h1_loopless_fba_metrics": {
+          "accuracy": 0.8289623717217788,
+          "balanced_accuracy": 0.6223374226468353,
+          "f1": 0.9014454664914586,
+          "fn": 69,
+          "fp": 81,
+          "mcc": 0.25565170235442886,
+          "n": 877,
+          "precision": 0.894393741851369,
+          "recall": 0.9086092715231788,
+          "specificity": 0.3360655737704918,
+          "tn": 41,
+          "tp": 686
+        },
+        "media_note": "Stanford yeast deletion inviable ORFs were assayed on rich YPD media, whereas iMM904 default bounds represent minimal glucose media; auxotrophic biosynthetic genes therefore appear as expected false negatives.",
+        "model_id": "iMM904",
+        "n_inviable_in_model": 122,
+        "n_mapped_verified_orfs": 877,
+        "standard_fba_metrics": {
+          "accuracy": 0.8289623717217788,
+          "balanced_accuracy": 0.6223374226468353,
+          "f1": 0.9014454664914586,
+          "fn": 69,
+          "fp": 81,
+          "mcc": 0.25565170235442886,
+          "n": 877,
+          "precision": 0.894393741851369,
+          "recall": 0.9086092715231788,
+          "specificity": 0.3360655737704918,
+          "tn": 41,
+          "tp": 686
+        },
+        "wt_bio_fba": 0.28786570370401654,
+        "wt_post_h1_loopless": true,
+        "wt_pre_h1_loopless": false
+      }
+    },
+    "bench2_proteingym_dms_esm2_ecgem": {
+      "assays": {
+        "DYR_ECOLI_Nguyen_2023": {
+          "delta_ecgem_minus_dllr": {
+            "auroc_E1": 0.0013952448068846879,
+            "note": "Because the reaction-level FBA ceiling mu(r) is monotonically non-decreasing in capacity r, it preserves ranks below saturation (so Spearman rho can tie or drop from flat plateau ties) while testing whether stoichiometric saturation improves linear correlation (Pearson r) with real cellular growth fitness.",
+            "pearson_r_E1": -0.08944869585197826,
+            "pearson_r_E2": -0.054303328651967214,
+            "spearman_rho_E1": 0.001956978271637433
+          },
+          "dllr_summary": {
+            "frac_strictly_negative": 0.7465706447187929,
+            "math_sanity_finite": true,
+            "max": 4.614683628082275,
+            "median": -0.6027489900588989,
+            "min": -9.708246231079102,
+            "n_finite": 2916
+          },
+          "dms_id": "DYR_ECOLI_Nguyen_2023",
+          "gene_id": "b0048",
+          "gpr_ko_blocked_rxns": [],
+          "gpr_ko_rel_bio": 1.0,
+          "metrics_ecgem_ceiling_E1": {
+            "auroc": 0.5656542562067093,
+            "auroc_ci95": [
+              0.538103635502998,
+              0.5931752499669142
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260402,
+            "n": 2916,
+            "pearson_ci95": [
+              0.09683233428090228,
+              0.17256418350832603
+            ],
+            "pearson_r": 0.13408664349035482,
+            "spearman_ci95": [
+              0.09753428471164387,
+              0.17138155931951962
+            ],
+            "spearman_rho": 0.13473144987968877
+          },
+          "metrics_ecgem_ceiling_E2": {
+            "auroc": 0.5617078080455566,
+            "auroc_ci95": [
+              0.5361769627472909,
+              0.5863284300267031
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260403,
+            "n": 2916,
+            "pearson_ci95": [
+              0.1276651727926005,
+              0.20966388073074269
+            ],
+            "pearson_r": 0.16923201069036586,
+            "spearman_ci95": [
+              0.1136519461637686,
+              0.1860892675517345
+            ],
+            "spearman_rho": 0.15190986495809447
+          },
+          "metrics_ecgem_ceiling_E4": {
+            "auroc": 0.5700246031717855,
+            "auroc_ci95": [
+              0.5483243299987897,
+              0.5922658933616193
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260404,
+            "n": 2916,
+            "pearson_ci95": [
+              0.15868093086342133,
+              0.24648928762454106
+            ],
+            "pearson_r": 0.20367743064469498,
+            "spearman_ci95": [
+              0.12965210364050458,
+              0.20518713984469564
+            ],
+            "spearman_rho": 0.16844970172900084
+          },
+          "metrics_ecgem_logistic_ceiling": {
+            "auroc": 0.5642590113998246,
+            "auroc_ci95": [
+              0.5366336220760178,
+              0.5916852758487259
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260405,
+            "n": 2916,
+            "pearson_ci95": [
+              0.10630122822992508,
+              0.176521760861261
+            ],
+            "pearson_r": 0.141405691782898,
+            "spearman_ci95": [
+              0.09427558221482339,
+              0.16905968602274282
+            ],
+            "spearman_rho": 0.13277447160805134
+          },
+          "metrics_raw_esm2_dllr": {
+            "auroc": 0.5642590113998246,
+            "auroc_ci95": [
+              0.5372627214426378,
+              0.5901318889950689
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260401,
+            "n": 2916,
+            "pearson_ci95": [
+              0.18397223332607784,
+              0.26136635304273115
+            ],
+            "pearson_r": 0.22353533934233308,
+            "spearman_ci95": [
+              0.09641248872649641,
+              0.16837951366312995
+            ],
+            "spearman_rho": 0.13277447160805134
+          },
+          "metrics_raw_esm2_neg_embed_shift": {
+            "auroc": 0.6158809391098126,
+            "auroc_ci95": [
+              0.5883548096408483,
+              0.6411382053869659
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260406,
+            "n": 2916,
+            "pearson_ci95": [
+              0.18247350127110515,
+              0.2661318991951036
+            ],
+            "pearson_r": 0.2263399268416526,
+            "spearman_ci95": [
+              0.16674287380909428,
+              0.2344840995208393
+            ],
+            "spearman_rho": 0.20146848996263725
+          },
+          "model_id": "iML1515",
+          "n_single_mutants": 2916,
+          "reaction_ceiling_active_in_wt": true,
+          "reaction_ceiling_wt_fluxes": {
+            "DHFR": 0.023534220249147798
+          },
+          "reaction_ceiling_zero_flux_rel_bio": -0.0,
+          "role": "primary_ecoli_metabolic_enzyme",
+          "rxn_ids": [
+            "DHFR"
+          ],
+          "selection_type": "OrganismalFitness",
+          "seq_len": 159,
+          "symbol": "folA",
+          "wt_bio": 0.8769972144269721
+        },
+        "DYR_ECOLI_Thompson_2019": {
+          "delta_ecgem_minus_dllr": {
+            "auroc_E1": 0.0010110804961981357,
+            "note": "Because the reaction-level FBA ceiling mu(r) is monotonically non-decreasing in capacity r, it preserves ranks below saturation (so Spearman rho can tie or drop from flat plateau ties) while testing whether stoichiometric saturation improves linear correlation (Pearson r) with real cellular growth fitness.",
+            "pearson_r_E1": -0.040843285450551874,
+            "pearson_r_E2": -0.020706433466769487,
+            "spearman_rho_E1": 0.0031787877570845086
+          },
+          "dllr_summary": {
+            "frac_strictly_negative": 0.7338129496402878,
+            "math_sanity_finite": true,
+            "max": 3.6142420768737793,
+            "median": -0.5544383525848389,
+            "min": -9.708246231079102,
+            "n_finite": 2363
+          },
+          "dms_id": "DYR_ECOLI_Thompson_2019",
+          "gene_id": "b0048",
+          "gpr_ko_blocked_rxns": [],
+          "gpr_ko_rel_bio": 1.0,
+          "metrics_ecgem_ceiling_E1": {
+            "auroc": 0.5330852230205375,
+            "auroc_ci95": [
+              0.5078665961950225,
+              0.5594349586683064
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260402,
+            "n": 2363,
+            "pearson_ci95": [
+              -0.011977334594271628,
+              0.07501622992953895
+            ],
+            "pearson_r": 0.03175785757750744,
+            "spearman_ci95": [
+              0.017558175041479558,
+              0.09900899506604101
+            ],
+            "spearman_rho": 0.058092635612713425
+          },
+          "metrics_ecgem_ceiling_E2": {
+            "auroc": 0.5346765978366087,
+            "auroc_ci95": [
+              0.512089499321023,
+              0.5579787098930551
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260403,
+            "n": 2363,
+            "pearson_ci95": [
+              0.012712115657808453,
+              0.09168017500211124
+            ],
+            "pearson_r": 0.051894709561289824,
+            "spearman_ci95": [
+              0.02562942418796593,
+              0.10585533796671391
+            ],
+            "spearman_rho": 0.06556877993166975
+          },
+          "metrics_ecgem_ceiling_E4": {
+            "auroc": 0.5294260745581063,
+            "auroc_ci95": [
+              0.5081925647179462,
+              0.5498599291837182
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260404,
+            "n": 2363,
+            "pearson_ci95": [
+              0.02827422197909774,
+              0.11279421022147611
+            ],
+            "pearson_r": 0.07066132933508612,
+            "spearman_ci95": [
+              0.026454751336441183,
+              0.10950081751675969
+            ],
+            "spearman_rho": 0.06933487098548222
+          },
+          "metrics_ecgem_logistic_ceiling": {
+            "auroc": 0.5320741425243394,
+            "auroc_ci95": [
+              0.5057678338796566,
+              0.5586081859155436
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260405,
+            "n": 2363,
+            "pearson_ci95": [
+              -0.005538207705438807,
+              0.07400628946744144
+            ],
+            "pearson_r": 0.03219674631563843,
+            "spearman_ci95": [
+              0.016022722919345603,
+              0.09691201365205433
+            ],
+            "spearman_rho": 0.05491384785562892
+          },
+          "metrics_raw_esm2_dllr": {
+            "auroc": 0.5320741425243394,
+            "auroc_ci95": [
+              0.5040456901052672,
+              0.5569324680035223
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260401,
+            "n": 2363,
+            "pearson_ci95": [
+              0.026319997912289776,
+              0.11604712657685913
+            ],
+            "pearson_r": 0.07260114302805931,
+            "spearman_ci95": [
+              0.011683333857361236,
+              0.09429197418536911
+            ],
+            "spearman_rho": 0.05491384785562892
+          },
+          "metrics_raw_esm2_neg_embed_shift": {
+            "auroc": 0.5875298382778014,
+            "auroc_ci95": [
+              0.5615030849732242,
+              0.6107276486051694
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260406,
+            "n": 2363,
+            "pearson_ci95": [
+              0.08554999874704208,
+              0.16391792039730216
+            ],
+            "pearson_r": 0.12724931063081893,
+            "spearman_ci95": [
+              0.0655385033369761,
+              0.14812599442103067
+            ],
+            "spearman_rho": 0.10799030912540304
+          },
+          "model_id": "iML1515",
+          "n_single_mutants": 2363,
+          "reaction_ceiling_active_in_wt": true,
+          "reaction_ceiling_wt_fluxes": {
+            "DHFR": 0.023534220249147798
+          },
+          "reaction_ceiling_zero_flux_rel_bio": -0.0,
+          "role": "primary_ecoli_metabolic_enzyme_replicate",
+          "rxn_ids": [
+            "DHFR"
+          ],
+          "selection_type": "OrganismalFitness",
+          "seq_len": 159,
+          "symbol": "folA",
+          "wt_bio": 0.8769972144269721
+        },
+        "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+          "delta_ecgem_minus_dllr": {
+            "auroc_E1": -0.08002537511032659,
+            "note": "Because the reaction-level FBA ceiling mu(r) is monotonically non-decreasing in capacity r, it preserves ranks below saturation (so Spearman rho can tie or drop from flat plateau ties) while testing whether stoichiometric saturation improves linear correlation (Pearson r) with real cellular growth fitness.",
+            "pearson_r_E1": -0.10730553889001831,
+            "pearson_r_E2": -0.10730553889001831,
+            "spearman_rho_E1": -0.15358058896405713
+          },
+          "dllr_summary": {
+            "frac_strictly_negative": 0.7112387202625102,
+            "math_sanity_finite": true,
+            "max": 3.8731863498687744,
+            "median": -0.5759294033050537,
+            "min": -4.753468990325928,
+            "n_finite": 1219
+          },
+          "dms_id": "FECA_ECOLI_Tsuboyama_2023_2D1U",
+          "gene_id": "b4291",
+          "gpr_ko_blocked_rxns": [
+            "FE3DCITtonex"
+          ],
+          "gpr_ko_rel_bio": 0.999999999999955,
+          "metrics_ecgem_ceiling_E1": {
+            "auroc": 0.5,
+            "auroc_ci95": [
+              0.5,
+              0.5
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260402,
+            "n": 1219,
+            "pearson_ci95": [
+              0.0,
+              0.0
+            ],
+            "pearson_r": 0.0,
+            "spearman_ci95": [
+              0.0,
+              0.0
+            ],
+            "spearman_rho": 0.0
+          },
+          "metrics_ecgem_ceiling_E2": {
+            "auroc": 0.5,
+            "auroc_ci95": [
+              0.5,
+              0.5
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260403,
+            "n": 1219,
+            "pearson_ci95": [
+              0.0,
+              0.0
+            ],
+            "pearson_r": 0.0,
+            "spearman_ci95": [
+              0.0,
+              0.0
+            ],
+            "spearman_rho": 0.0
+          },
+          "metrics_ecgem_ceiling_E4": {
+            "auroc": 0.5,
+            "auroc_ci95": [
+              0.5,
+              0.5
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260404,
+            "n": 1219,
+            "pearson_ci95": [
+              0.0,
+              0.0
+            ],
+            "pearson_r": 0.0,
+            "spearman_ci95": [
+              0.0,
+              0.0
+            ],
+            "spearman_rho": 0.0
+          },
+          "metrics_ecgem_logistic_ceiling": {
+            "auroc": 0.5,
+            "auroc_ci95": [
+              0.5,
+              0.5
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260405,
+            "n": 1219,
+            "pearson_ci95": [
+              0.0,
+              0.0
+            ],
+            "pearson_r": 0.0,
+            "spearman_ci95": [
+              0.0,
+              0.0
+            ],
+            "spearman_rho": 0.0
+          },
+          "metrics_raw_esm2_dllr": {
+            "auroc": 0.5800253751103266,
+            "auroc_ci95": [
+              0.5477562781918418,
+              0.6124127570582231
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260401,
+            "n": 1219,
+            "pearson_ci95": [
+              0.05160346317954836,
+              0.16139286435324468
+            ],
+            "pearson_r": 0.10730553889001831,
+            "spearman_ci95": [
+              0.09754002277505741,
+              0.2075163837610899
+            ],
+            "spearman_rho": 0.15358058896405713
+          },
+          "metrics_raw_esm2_neg_embed_shift": {
+            "auroc": 0.5089392100617829,
+            "auroc_ci95": [
+              0.47711334753820284,
+              0.5407608665846702
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260406,
+            "n": 1219,
+            "pearson_ci95": [
+              -0.07386545176584437,
+              0.05245607974624893
+            ],
+            "pearson_r": -0.01055954342316301,
+            "spearman_ci95": [
+              -0.05824319583748183,
+              0.05416266146896019
+            ],
+            "spearman_rho": -0.0006656828008601858
+          },
+          "model_id": "iML1515",
+          "n_single_mutants": 1219,
+          "reaction_ceiling_active_in_wt": false,
+          "reaction_ceiling_wt_fluxes": {
+            "FE3DCITtonex": -0.0
+          },
+          "reaction_ceiling_zero_flux_rel_bio": 1.0,
+          "role": "ecoli_iML1515_nonessential_stability_control",
+          "rxn_ids": [
+            "FE3DCITtonex"
+          ],
+          "selection_type": "Stability",
+          "seq_len": 72,
+          "symbol": "fecA",
+          "wt_bio": 0.8769972144269721
+        },
+        "HIS7_YEAST_Pokusaeva_2019": {
+          "delta_ecgem_minus_dllr": {
+            "auroc_E1": 0.014403292181069949,
+            "note": "Because the reaction-level FBA ceiling mu(r) is monotonically non-decreasing in capacity r, it preserves ranks below saturation (so Spearman rho can tie or drop from flat plateau ties) while testing whether stoichiometric saturation improves linear correlation (Pearson r) with real cellular growth fitness.",
+            "pearson_r_E1": -0.013254718220891665,
+            "pearson_r_E2": 0.12900837487890834,
+            "spearman_rho_E1": -0.021603704564801
+          },
+          "dllr_summary": {
+            "frac_strictly_negative": 0.5535714285714286,
+            "math_sanity_finite": true,
+            "max": 3.2331748008728027,
+            "median": -0.17010903358459473,
+            "min": -3.863738775253296,
+            "n_finite": 168
+          },
+          "dms_id": "HIS7_YEAST_Pokusaeva_2019",
+          "gene_id": "YOR202W",
+          "gpr_ko_blocked_rxns": [
+            "IGPDH"
+          ],
+          "gpr_ko_rel_bio": -0.0,
+          "metrics_ecgem_ceiling_E1": {
+            "auroc": 0.7129629629629629,
+            "auroc_ci95": [
+              0.4107469512195122,
+              0.9862804878048781
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260402,
+            "n": 168,
+            "pearson_ci95": [
+              0.00341127110429097,
+              0.40423835443267486
+            ],
+            "pearson_r": 0.21707771052812086,
+            "spearman_ci95": [
+              -0.05357252649337621,
+              0.23639868785198864
+            ],
+            "spearman_rho": 0.09652466623844531
+          },
+          "metrics_ecgem_ceiling_E2": {
+            "auroc": 0.7654320987654321,
+            "auroc_ci95": [
+              0.48774374012595495,
+              0.9818181818181818
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260403,
+            "n": 168,
+            "pearson_ci95": [
+              0.090481842974794,
+              0.5746474812529397
+            ],
+            "pearson_r": 0.35934080362792087,
+            "spearman_ci95": [
+              -0.004980867645812939,
+              0.28504188091940935
+            ],
+            "spearman_rho": 0.1429693992695447
+          },
+          "metrics_ecgem_ceiling_E4": {
+            "auroc": 0.727880658436214,
+            "auroc_ci95": [
+              0.47305389221556887,
+              0.9801896705309646
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260404,
+            "n": 168,
+            "pearson_ci95": [
+              0.05338195666888486,
+              0.7122489836730623
+            ],
+            "pearson_r": 0.43992808022140695,
+            "spearman_ci95": [
+              -0.02263822123020663,
+              0.28770492078791243
+            ],
+            "spearman_rho": 0.13655832106428012
+          },
+          "metrics_ecgem_logistic_ceiling": {
+            "auroc": 0.698559670781893,
+            "auroc_ci95": [
+              0.3474402225378788,
+              0.9849397590361446
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260405,
+            "n": 168,
+            "pearson_ci95": [
+              -0.045749547994721265,
+              0.3562346115757696
+            ],
+            "pearson_r": 0.17626065841818228,
+            "spearman_ci95": [
+              -0.027055326408383425,
+              0.2777356088419225
+            ],
+            "spearman_rho": 0.11812837080324631
+          },
+          "metrics_raw_esm2_dllr": {
+            "auroc": 0.698559670781893,
+            "auroc_ci95": [
+              0.3414006535806263,
+              0.9798138618893335
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260401,
+            "n": 168,
+            "pearson_ci95": [
+              -0.042271919866139415,
+              0.4380230776082239
+            ],
+            "pearson_r": 0.23033242874901252,
+            "spearman_ci95": [
+              -0.03435116370918088,
+              0.26755327979283505
+            ],
+            "spearman_rho": 0.11812837080324631
+          },
+          "metrics_raw_esm2_neg_embed_shift": {
+            "auroc": 0.6337448559670782,
+            "auroc_ci95": [
+              0.2888760721679976,
+              0.9117177914110428
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260406,
+            "n": 168,
+            "pearson_ci95": [
+              -0.035232715844611635,
+              0.36577398051442434
+            ],
+            "pearson_r": 0.1689172924483173,
+            "spearman_ci95": [
+              -0.19298961552918512,
+              0.11228930462238305
+            ],
+            "spearman_rho": -0.040415467666996045
+          },
+          "model_id": "iMM904",
+          "n_single_mutants": 168,
+          "reaction_ceiling_active_in_wt": true,
+          "reaction_ceiling_wt_fluxes": {
+            "IGPDH": 0.019085496155576295
+          },
+          "reaction_ceiling_zero_flux_rel_bio": -0.0,
+          "role": "cross_species_essential_yeast_enzyme",
+          "rxn_ids": [
+            "IGPDH"
+          ],
+          "selection_type": "OrganismalFitness",
+          "seq_len": 220,
+          "symbol": "HIS3",
+          "wt_bio": 0.28786570370401654
+        },
+        "TPK1_HUMAN_Weile_2017": {
+          "delta_ecgem_minus_dllr": {
+            "auroc_E1": -0.07054457391769275,
+            "note": "Because the reaction-level FBA ceiling mu(r) is monotonically non-decreasing in capacity r, it preserves ranks below saturation (so Spearman rho can tie or drop from flat plateau ties) while testing whether stoichiometric saturation improves linear correlation (Pearson r) with real cellular growth fitness.",
+            "pearson_r_E1": -0.10652173057917358,
+            "pearson_r_E2": -0.10652173057917358,
+            "spearman_rho_E1": -0.10809270859553828
+          },
+          "dllr_summary": {
+            "frac_strictly_negative": 0.6636277900031436,
+            "math_sanity_finite": true,
+            "max": 4.323136806488037,
+            "median": -0.34610700607299805,
+            "min": -5.032655715942383,
+            "n_finite": 3181
+          },
+          "dms_id": "TPK1_HUMAN_Weile_2017",
+          "gene_id": "27010_AT1",
+          "gpr_ko_blocked_rxns": [
+            "TMDPK"
+          ],
+          "gpr_ko_rel_bio": 0.9999999999999996,
+          "metrics_ecgem_ceiling_E1": {
+            "auroc": 0.5,
+            "auroc_ci95": [
+              0.5,
+              0.5
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260402,
+            "n": 3181,
+            "pearson_ci95": [
+              0.0,
+              0.0
+            ],
+            "pearson_r": 0.0,
+            "spearman_ci95": [
+              0.0,
+              0.0
+            ],
+            "spearman_rho": 0.0
+          },
+          "metrics_ecgem_ceiling_E2": {
+            "auroc": 0.5,
+            "auroc_ci95": [
+              0.5,
+              0.5
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260403,
+            "n": 3181,
+            "pearson_ci95": [
+              0.0,
+              0.0
+            ],
+            "pearson_r": 0.0,
+            "spearman_ci95": [
+              0.0,
+              0.0
+            ],
+            "spearman_rho": 0.0
+          },
+          "metrics_ecgem_ceiling_E4": {
+            "auroc": 0.5,
+            "auroc_ci95": [
+              0.5,
+              0.5
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260404,
+            "n": 3181,
+            "pearson_ci95": [
+              0.0,
+              0.0
+            ],
+            "pearson_r": 0.0,
+            "spearman_ci95": [
+              0.0,
+              0.0
+            ],
+            "spearman_rho": 0.0
+          },
+          "metrics_ecgem_logistic_ceiling": {
+            "auroc": 0.5,
+            "auroc_ci95": [
+              0.5,
+              0.5
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260405,
+            "n": 3181,
+            "pearson_ci95": [
+              0.0,
+              0.0
+            ],
+            "pearson_r": 0.0,
+            "spearman_ci95": [
+              0.0,
+              0.0
+            ],
+            "spearman_rho": 0.0
+          },
+          "metrics_raw_esm2_dllr": {
+            "auroc": 0.5705445739176928,
+            "auroc_ci95": [
+              0.5499172120405005,
+              0.5895480277074584
+            ],
+            "bootstrap_resamples": 1000,
+            "bootstrap_seed": 20260401,
+            "n": 3181,
+            "pearson_ci95": [
+              0.07182816576626887,
+              0.1388315275279308
+            ],
+            "pearson_r": 0.10652173057917358,
+            "spearman_ci95": [
+              0.0721306170562079,
+              0.1410221709692681
+            ],
+            "spearman_rho": 0.10809270859553828
+          },
+          "metrics_raw_esm2_neg_embed_shift": null,
+          "model_id": "Recon3D",
+          "n_single_mutants": 3181,
+          "reaction_ceiling_active_in_wt": false,
+          "reaction_ceiling_wt_fluxes": {
+            "TMDPK": 0.0
+          },
+          "reaction_ceiling_zero_flux_rel_bio": 1.0,
+          "role": "cross_species_human_recon3d_enzyme",
+          "rxn_ids": [
+            "TMDPK"
+          ],
+          "selection_type": "OrganismalFitness",
+          "seq_len": 243,
+          "symbol": "TPK1",
+          "wt_bio": 755.0032155506632
+        }
+      },
+      "device": "cpu",
+      "esm2_model_id": "facebook/esm2_t6_8M_UR50D",
+      "local_files_only": true,
+      "zero_fit_mapping": "r = min(1, E_over * exp(\u0394LLR)) -> HiGHS FBA exact reaction ceiling mu(r)/mu_WT"
+    },
+    "bench3_overflow_metabolism_basan2015": {
+      "basan2015_parameters_zero_fit": {
+        "b_hr": 0.12,
+        "b_hr_sd": 0.014,
+        "e_f": 2.0,
+        "e_r": 4.4,
+        "eps_f_mm_od_hr": 750.0,
+        "eps_f_sd": 30.0,
+        "eps_r_mm_od_hr": 390.0,
+        "eps_r_sd": 10.0,
+        "phi_e_max": 0.187,
+        "phi_e_max_sd": 0.012,
+        "published_lambda_ac": 0.76,
+        "published_s_ac_emp": 10.0,
+        "s_ac_stoich": 0.3333333333333333,
+        "sigma_mm_od": 45.7,
+        "sigma_mm_od_sd": 2.8
+      },
+      "empirical_moesm62_fit": {
+        "n_high": 16.0,
+        "ols_intercept": -6.947980754210016,
+        "ols_lambda_c": 0.7388738009881156,
+        "ols_slope_mm_od": 9.403474240009993
+      },
+      "honest_slope_discrepancy_note": "Raw zero-fit Basan 2015 Extended Data Table 2 parameters accurately predict the overflow switch threshold lambda_c (0.788 vs 0.76 published / 0.739 OLS), and capture monotonic rank ordering (Spearman rho), but overshoot the acetate-line slope by ~3x (32.1 vs 9.4-12.0 mM/OD), yielding negative R^2 without empirical recalibration of (eps_f, eps_r, phi_E,max, b).",
+      "metrics_2pathway_proteome_lp_zero_fit": {
+        "mae": 1.887708781362007,
+        "n": 31.0,
+        "r2": -2.5887047311494387,
+        "rmse": 2.7611066430806974,
+        "spearman_rho": 0.9220541192601243
+      },
+      "metrics_basan_eq_s14_zero_fit": {
+        "mae": 2.3005577956989245,
+        "n": 31.0,
+        "r2": -5.267482534455732,
+        "rmse": 3.6488909424880727,
+        "spearman_rho": 0.9220541192601243
+      },
+      "metrics_iml1515_proteome_crowded_ecfba": {
+        "mae": 1.4416069667924958,
+        "n": 23.0,
+        "n_feasible": 23,
+        "n_total": 31,
+        "predicted_onset_lambda_c": 0.76,
+        "r2": -7.721617820683242,
+        "rmse": 2.371159357476849,
+        "spearman_rho": 0.7187039494907567
+      },
+      "metrics_standard_fba_no_proteome": {
+        "mae": 1.303225806451613,
+        "n": 31.0,
+        "r2": -0.7868707532709567,
+        "rmse": 1.9483226863952954,
+        "spearman_rho": 0.0
+      },
+      "moesm62_n_points": 31,
+      "moesm62_panel_counts": {
+        "seven_amino_acids": 6,
+        "titratable_uptake_and_mutants": 13,
+        "wt_carbon_sources": 12
+      },
+      "moesm64_lacz_glucose_check": {
+        "mae": 3.457892877810847,
+        "n": 12.0,
+        "n_points": 12,
+        "r2": -241.58178944258748,
+        "rmse": 3.6099906924393865,
+        "spearman_rho": 0.43782904271146644
+      },
+      "moesm66_motility_deletion_check": {
+        "direction_matches_theory": true,
+        "empirical_flhd_flia_lambda_c": 0.8973887310606059,
+        "n_points": 23,
+        "shift_vs_wt_0p76": 0.1373887310606059
+      },
+      "monk2017_ale_glucose_mmol_gdw_hr": {
+        "metrics_iml1515_ecfba": {
+          "mae": 6.1964326637419305,
+          "n": 12.0,
+          "r2": -7.724286145982449,
+          "rmse": 6.865825934447521,
+          "spearman_rho": 0.7095838344090658
+        },
+        "metrics_standard_fba": {
+          "mae": 5.351538461538462,
+          "n": 13.0,
+          "r2": -5.736868575042743,
+          "rmse": 5.799228728559846,
+          "spearman_rho": 0.0
+        },
+        "n_ecfba_feasible": 12,
+        "n_points": 13,
+        "rows": [
+          {
+            "ecfba_ac": 0.0,
+            "gr": 0.69,
+            "obs_ac": 3.91,
+            "std_fba_ac": 0.0,
+            "strain": "WT_glucose_1",
+            "sur": 8.59
+          },
+          {
+            "ecfba_ac": 17.88672629769144,
+            "gr": 0.98,
+            "obs_ac": 8.43,
+            "std_fba_ac": 0.0,
+            "strain": "glucose_3",
+            "sur": 13.51
+          },
+          {
+            "ecfba_ac": 15.730919557520025,
+            "gr": 0.96,
+            "obs_ac": 7.89,
+            "std_fba_ac": 0.0,
+            "strain": "glucose_4",
+            "sur": 12.19
+          },
+          {
+            "ecfba_ac": 13.007027436393987,
+            "gr": 0.93,
+            "obs_ac": 7.11,
+            "std_fba_ac": 0.0,
+            "strain": "glucose_6",
+            "sur": 12.77
+          },
+          {
+            "ecfba_ac": null,
+            "gr": 1.01,
+            "obs_ac": 5.12,
+            "std_fba_ac": 0.0,
+            "strain": "glucose_7",
+            "sur": 13.13
+          },
+          {
+            "ecfba_ac": 16.63888359789882,
+            "gr": 0.97,
+            "obs_ac": 3.97,
+            "std_fba_ac": 0.0,
+            "strain": "glucose_7A",
+            "sur": 11.01
+          },
+          {
+            "ecfba_ac": 12.099063396014628,
+            "gr": 0.92,
+            "obs_ac": 2.36,
+            "std_fba_ac": 0.0,
+            "strain": "glucose_7B",
+            "sur": 10.43
+          },
+          {
+            "ecfba_ac": 9.762552766216956,
+            "gr": 0.89,
+            "obs_ac": 5.05,
+            "std_fba_ac": 0.0,
+            "strain": "glucose_8",
+            "sur": 12.59
+          },
+          {
+            "ecfba_ac": 12.099063396014628,
+            "gr": 0.92,
+            "obs_ac": 6.99,
+            "std_fba_ac": 0.0,
+            "strain": "glucose_9",
+            "sur": 13.13
+          },
+          {
+            "ecfba_ac": 14.822955517152677,
+            "gr": 0.95,
+            "obs_ac": 9.27,
+            "std_fba_ac": 0.0,
+            "strain": "glucose_10",
+            "sur": 13.98
+          },
+          {
+            "ecfba_ac": 0.0,
+            "gr": 0.59,
+            "obs_ac": 3.26,
+            "std_fba_ac": 0.0,
+            "strain": "WT_glucose_2",
+            "sur": 7.81
+          },
+          {
+            "ecfba_ac": 0.0,
+            "gr": 0.61,
+            "obs_ac": 2.72,
+            "std_fba_ac": 0.0,
+            "strain": "WT_glucose_3",
+            "sur": 7.54
+          },
+          {
+            "ecfba_ac": 0.0,
+            "gr": 0.73,
+            "obs_ac": 3.49,
+            "std_fba_ac": 0.0,
+            "strain": "WT_glucose_4",
+            "sur": 9.67
+          }
+        ]
+      },
+      "monte_carlo_table2_uncertainty": {
+        "lambda_c_ci95": [
+          0.6501606489612214,
+          0.9516813264258482
+        ],
+        "slope_ci95": [
+          27.182413429943995,
+          38.385384766806176
+        ]
+      },
+      "od600_to_gdw_per_l": 0.45,
+      "predicted_lambda_c_abs_err_vs_ols": 0.049558631444316825,
+      "predicted_lambda_c_abs_err_vs_published_0p76": 0.02843243243243243,
+      "predicted_lambda_c_analytical": 0.7884324324324324,
+      "predicted_slope_analytical_mm_od": 32.11805555555556,
+      "slope_ratio_predicted_over_empirical": 3.41555203276884
+    },
+    "bench4_biolog_phenotype_microarray": {
+      "all_false_negatives_sample": [
+        {
+          "bigg_id": "his__L",
+          "compound": "L-Histidine",
+          "element": "nitrogen",
+          "exchange_rxn": "EX_his__L_e",
+          "obs_token": "+",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        },
+        {
+          "bigg_id": "ile__L",
+          "compound": "L-Isoleucine",
+          "element": "nitrogen",
+          "exchange_rxn": "EX_ile__L_e",
+          "obs_token": "+",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        },
+        {
+          "bigg_id": "leu__L",
+          "compound": "L-Leucine",
+          "element": "nitrogen",
+          "exchange_rxn": "EX_leu__L_e",
+          "obs_token": "++",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        },
+        {
+          "bigg_id": "lys__L",
+          "compound": "L-Lysine",
+          "element": "nitrogen",
+          "exchange_rxn": "EX_lys__L_e",
+          "obs_token": "++",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        },
+        {
+          "bigg_id": "met__L",
+          "compound": "L-Methionine",
+          "element": "nitrogen",
+          "exchange_rxn": "EX_met__L_e",
+          "obs_token": "++",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        },
+        {
+          "bigg_id": "phe__L",
+          "compound": "L-Phenylalanine",
+          "element": "nitrogen",
+          "exchange_rxn": "EX_phe__L_e",
+          "obs_token": "++",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        },
+        {
+          "bigg_id": "met__D",
+          "compound": "D-Methionine",
+          "element": "sulfur",
+          "exchange_rxn": "EX_met__D_e",
+          "obs_token": "++",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        },
+        {
+          "bigg_id": "met__L",
+          "compound": "L-Methionine",
+          "element": "sulfur",
+          "exchange_rxn": "EX_met__L_e",
+          "obs_token": "++",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        },
+        {
+          "bigg_id": "metsox_S__L",
+          "compound": "L-MethionineSulfoxide",
+          "element": "sulfur",
+          "exchange_rxn": "EX_metsox_S__L_e",
+          "obs_token": "++",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        },
+        {
+          "bigg_id": "tsul",
+          "compound": "Thiosulfate",
+          "element": "sulfur",
+          "exchange_rxn": "EX_tsul_e",
+          "obs_token": "++",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": -0.0,
+          "pred_bio_h1": 0.0
+        }
+      ],
+      "all_false_positives_sample": [
+        {
+          "bigg_id": "12ppd__S",
+          "compound": "1,2-Propanediol",
+          "element": "carbon",
+          "exchange_rxn": "EX_12ppd__S_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.47558827364222767,
+          "pred_bio_h1": 0.47558827316663943
+        },
+        {
+          "bigg_id": "4abut",
+          "compound": "\u03b3-Amino ButyricAcid",
+          "element": "carbon",
+          "exchange_rxn": "EX_4abut_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.5668502465134836,
+          "pred_bio_h1": 0.5668502459466334
+        },
+        {
+          "bigg_id": "acac",
+          "compound": "Acetoacetic Acid",
+          "element": "carbon",
+          "exchange_rxn": "EX_acac_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.4838625464739734,
+          "pred_bio_h1": 0.4838625459901109
+        },
+        {
+          "bigg_id": "arg__L",
+          "compound": "L-Arginine",
+          "element": "carbon",
+          "exchange_rxn": "EX_arg__L_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.7268336827433615,
+          "pred_bio_h1": 0.7268336820165278
+        },
+        {
+          "bigg_id": "asn__L",
+          "compound": "L-Asparagine",
+          "element": "carbon",
+          "exchange_rxn": "EX_asn__L_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.41184112190541655,
+          "pred_bio_h1": 0.41184112149357543
+        },
+        {
+          "bigg_id": "but",
+          "compound": "Butyric Acid",
+          "element": "carbon",
+          "exchange_rxn": "EX_but_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.5240619151634294,
+          "pred_bio_h1": 0.5240619146393675
+        },
+        {
+          "bigg_id": "cellb",
+          "compound": "D-Cellobiose",
+          "element": "carbon",
+          "exchange_rxn": "EX_cellb_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 1.7797995283262302,
+          "pred_bio_h1": 1.7797995265464308
+        },
+        {
+          "bigg_id": "cit",
+          "compound": "Citric Acid",
+          "element": "carbon",
+          "exchange_rxn": "EX_cit_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.6349625735801285,
+          "pred_bio_h1": 0.634962572945166
+        },
+        {
+          "bigg_id": "dca",
+          "compound": "Capric Acid",
+          "element": "carbon",
+          "exchange_rxn": "EX_dca_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 1.4056812321879195,
+          "pred_bio_h1": 1.4056812307822384
+        },
+        {
+          "bigg_id": "dha",
+          "compound": "DihydroxyAcetone",
+          "element": "carbon",
+          "exchange_rxn": "EX_dha_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.4255960574773431,
+          "pred_bio_h1": 0.425596057051747
+        },
+        {
+          "bigg_id": "etha",
+          "compound": "2-Aminoethanol",
+          "element": "carbon",
+          "exchange_rxn": "EX_etha_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.3016427190741844,
+          "pred_bio_h1": 0.3016427187725417
+        },
+        {
+          "bigg_id": "galt",
+          "compound": "Dulcitol",
+          "element": "carbon",
+          "exchange_rxn": "EX_galt_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.9356077794580947,
+          "pred_bio_h1": 0.935607778522487
+        },
+        {
+          "bigg_id": "glu__L",
+          "compound": "L-Glutamic Acid",
+          "element": "carbon",
+          "exchange_rxn": "EX_glu__L_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.6155019087039443,
+          "pred_bio_h1": 0.6155019080884424
+        },
+        {
+          "bigg_id": "glyc",
+          "compound": "Glycerol",
+          "element": "carbon",
+          "exchange_rxn": "EX_glyc_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.49471349241790513,
+          "pred_bio_h1": 0.49471349192319164
+        },
+        {
+          "bigg_id": "glyc3p",
+          "compound": "D,L-\u03b1-Glycerol-Phosphate",
+          "element": "carbon",
+          "exchange_rxn": "EX_glyc3p_e",
+          "obs_token": "--",
+          "pre_h1_loopless": false,
+          "pred_bio_fba": 0.5315351239210209,
+          "pred_bio_h1": 0.5315351233894857
+        }
+      ],
+      "growth_threshold_mmol_gdw_hr": 0.001,
+      "model_id": "iML1515",
+      "per_panel": {
+        "carbon": {
+          "drop_exchange": "EX_glc__D_e",
+          "false_negatives": [],
+          "false_positives": [
+            {
+              "bigg_id": "12ppd__S",
+              "compound": "1,2-Propanediol",
+              "element": "carbon",
+              "exchange_rxn": "EX_12ppd__S_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.47558827364222767,
+              "pred_bio_h1": 0.47558827316663943
+            },
+            {
+              "bigg_id": "4abut",
+              "compound": "\u03b3-Amino ButyricAcid",
+              "element": "carbon",
+              "exchange_rxn": "EX_4abut_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.5668502465134836,
+              "pred_bio_h1": 0.5668502459466334
+            },
+            {
+              "bigg_id": "acac",
+              "compound": "Acetoacetic Acid",
+              "element": "carbon",
+              "exchange_rxn": "EX_acac_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.4838625464739734,
+              "pred_bio_h1": 0.4838625459901109
+            },
+            {
+              "bigg_id": "arg__L",
+              "compound": "L-Arginine",
+              "element": "carbon",
+              "exchange_rxn": "EX_arg__L_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.7268336827433615,
+              "pred_bio_h1": 0.7268336820165278
+            },
+            {
+              "bigg_id": "asn__L",
+              "compound": "L-Asparagine",
+              "element": "carbon",
+              "exchange_rxn": "EX_asn__L_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.41184112190541655,
+              "pred_bio_h1": 0.41184112149357543
+            },
+            {
+              "bigg_id": "but",
+              "compound": "Butyric Acid",
+              "element": "carbon",
+              "exchange_rxn": "EX_but_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.5240619151634294,
+              "pred_bio_h1": 0.5240619146393675
+            },
+            {
+              "bigg_id": "cellb",
+              "compound": "D-Cellobiose",
+              "element": "carbon",
+              "exchange_rxn": "EX_cellb_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 1.7797995283262302,
+              "pred_bio_h1": 1.7797995265464308
+            },
+            {
+              "bigg_id": "cit",
+              "compound": "Citric Acid",
+              "element": "carbon",
+              "exchange_rxn": "EX_cit_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.6349625735801285,
+              "pred_bio_h1": 0.634962572945166
+            },
+            {
+              "bigg_id": "dca",
+              "compound": "Capric Acid",
+              "element": "carbon",
+              "exchange_rxn": "EX_dca_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 1.4056812321879195,
+              "pred_bio_h1": 1.4056812307822384
+            },
+            {
+              "bigg_id": "dha",
+              "compound": "DihydroxyAcetone",
+              "element": "carbon",
+              "exchange_rxn": "EX_dha_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.4255960574773431,
+              "pred_bio_h1": 0.425596057051747
+            },
+            {
+              "bigg_id": "etha",
+              "compound": "2-Aminoethanol",
+              "element": "carbon",
+              "exchange_rxn": "EX_etha_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.3016427190741844,
+              "pred_bio_h1": 0.3016427187725417
+            },
+            {
+              "bigg_id": "galt",
+              "compound": "Dulcitol",
+              "element": "carbon",
+              "exchange_rxn": "EX_galt_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.9356077794580947,
+              "pred_bio_h1": 0.935607778522487
+            },
+            {
+              "bigg_id": "glu__L",
+              "compound": "L-Glutamic Acid",
+              "element": "carbon",
+              "exchange_rxn": "EX_glu__L_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.6155019087039443,
+              "pred_bio_h1": 0.6155019080884424
+            },
+            {
+              "bigg_id": "glyc",
+              "compound": "Glycerol",
+              "element": "carbon",
+              "exchange_rxn": "EX_glyc_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.49471349241790513,
+              "pred_bio_h1": 0.49471349192319164
+            },
+            {
+              "bigg_id": "glyc3p",
+              "compound": "D,L-\u03b1-Glycerol-Phosphate",
+              "element": "carbon",
+              "exchange_rxn": "EX_glyc3p_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.5315351239210209,
+              "pred_bio_h1": 0.5315351233894857
+            },
+            {
+              "bigg_id": "hxa",
+              "compound": "Caproic Acid",
+              "element": "carbon",
+              "exchange_rxn": "EX_hxa_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.829936308088828,
+              "pred_bio_h1": 0.8299363072588918
+            },
+            {
+              "bigg_id": "inost",
+              "compound": "M-Inositol",
+              "element": "carbon",
+              "exchange_rxn": "EX_inost_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.695066633741808,
+              "pred_bio_h1": 0.6950666330467414
+            },
+            {
+              "bigg_id": "orn",
+              "compound": "L-Ornithine",
+              "element": "carbon",
+              "exchange_rxn": "EX_orn_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.702876817111432,
+              "pred_bio_h1": 0.7028768164085553
+            },
+            {
+              "bigg_id": "peamn",
+              "compound": "Phenylethylamine",
+              "element": "carbon",
+              "exchange_rxn": "EX_peamn_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 1.0825578657323793,
+              "pred_bio_h1": 1.0825578646498215
+            },
+            {
+              "bigg_id": "ppa",
+              "compound": "Propionic Acid",
+              "element": "carbon",
+              "exchange_rxn": "EX_ppa_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.377355755051562,
+              "pred_bio_h1": 0.37735575467420623
+            },
+            {
+              "bigg_id": "pro__L",
+              "compound": "L-Proline",
+              "element": "carbon",
+              "exchange_rxn": "EX_pro__L_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.7138413724638714,
+              "pred_bio_h1": 0.71384137175003
+            },
+            {
+              "bigg_id": "ptrc",
+              "compound": "Putrescine",
+              "element": "carbon",
+              "exchange_rxn": "EX_ptrc_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.6905665250705206,
+              "pred_bio_h1": 0.6905665243799541
+            },
+            {
+              "bigg_id": "tartr__D",
+              "compound": "D-Tartaric Acid",
+              "element": "carbon",
+              "exchange_rxn": "EX_tartr__D_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.3430526004373875,
+              "pred_bio_h1": 0.3430526000943349
+            },
+            {
+              "bigg_id": "tartr__L",
+              "compound": "L-Tartaric Acid",
+              "element": "carbon",
+              "exchange_rxn": "EX_tartr__L_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.3430526004373875,
+              "pred_bio_h1": 0.3430526000943349
+            },
+            {
+              "bigg_id": "thr__L",
+              "compound": "L-Threonine",
+              "element": "carbon",
+              "exchange_rxn": "EX_thr__L_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.5268249740959494,
+              "pred_bio_h1": 0.5268249735691245
+            }
+          ],
+          "h1_audit": {
+            "phantom_growth_eliminated": 0,
+            "substrates_cleared_by_pfba": 79,
+            "substrates_post_h1_certified": 92,
+            "substrates_with_pre_h1_violation": 79
+          },
+          "h1_loopless_fba_metrics": {
+            "accuracy": 0.7282608695652174,
+            "balanced_accuracy": 0.6710526315789473,
+            "f1": 0.8120300751879699,
+            "fn": 0,
+            "fp": 25,
+            "mcc": 0.48357430032076026,
+            "n": 92,
+            "precision": 0.6835443037974683,
+            "recall": 1.0,
+            "specificity": 0.34210526315789475,
+            "tn": 13,
+            "tp": 54
+          },
+          "n_mapped_iML1515": 92,
+          "n_raw_rows": 122,
+          "n_unmapped": 30,
+          "standard_fba_metrics": {
+            "accuracy": 0.7282608695652174,
+            "balanced_accuracy": 0.6710526315789473,
+            "f1": 0.8120300751879699,
+            "fn": 0,
+            "fp": 25,
+            "mcc": 0.48357430032076026,
+            "n": 92,
+            "precision": 0.6835443037974683,
+            "recall": 1.0,
+            "specificity": 0.34210526315789475,
+            "tn": 13,
+            "tp": 54
+          },
+          "unmapped_sample": [
+            "2obut",
+            "4hbz",
+            "4hphac",
+            "abt",
+            "acglu",
+            "actn__R",
+            "ad",
+            "arab__D"
+          ]
+        },
+        "nitrogen": {
+          "drop_exchange": "EX_nh4_e",
+          "false_negatives": [
+            {
+              "bigg_id": "his__L",
+              "compound": "L-Histidine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_his__L_e",
+              "obs_token": "+",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            },
+            {
+              "bigg_id": "ile__L",
+              "compound": "L-Isoleucine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_ile__L_e",
+              "obs_token": "+",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            },
+            {
+              "bigg_id": "leu__L",
+              "compound": "L-Leucine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_leu__L_e",
+              "obs_token": "++",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            },
+            {
+              "bigg_id": "lys__L",
+              "compound": "L-Lysine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_lys__L_e",
+              "obs_token": "++",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            },
+            {
+              "bigg_id": "met__L",
+              "compound": "L-Methionine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_met__L_e",
+              "obs_token": "++",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            },
+            {
+              "bigg_id": "phe__L",
+              "compound": "L-Phenylalanine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_phe__L_e",
+              "obs_token": "++",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            }
+          ],
+          "false_positives": [
+            {
+              "bigg_id": "adn",
+              "compound": "Adenosine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_adn_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 2.034978211805182,
+              "pred_bio_h1": 2.034978209770204
+            },
+            {
+              "bigg_id": "alltn",
+              "compound": "Allantoin",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_alltn_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 1.055084237621676,
+              "pred_bio_h1": 1.0550842365665918
+            },
+            {
+              "bigg_id": "etha",
+              "compound": "Ethanolamine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_etha_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.9259332133632521,
+              "pred_bio_h1": 0.9259332124373189
+            },
+            {
+              "bigg_id": "gua",
+              "compound": "Guanine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_gua_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 1.1641823318619045,
+              "pred_bio_h1": 1.1641823306977221
+            },
+            {
+              "bigg_id": "ins",
+              "compound": "Inosine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_ins_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 2.022370400470218,
+              "pred_bio_h1": 2.0223703984478476
+            },
+            {
+              "bigg_id": "no3",
+              "compound": "Nitrate",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_no3_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.7678206130762228,
+              "pred_bio_h1": 0.7678206123084023
+            },
+            {
+              "bigg_id": "peamn",
+              "compound": "\u03b2-Phenylethyl-amine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_peamn_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.9259332133632324,
+              "pred_bio_h1": 0.9259332124372992
+            },
+            {
+              "bigg_id": "tym",
+              "compound": "Tyramine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_tym_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.8769972144269687,
+              "pred_bio_h1": 0.8769972135499715
+            },
+            {
+              "bigg_id": "ura",
+              "compound": "Uracil",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_ura_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 0.8096259619951993,
+              "pred_bio_h1": 0.8096259611855734
+            },
+            {
+              "bigg_id": "urate",
+              "compound": "UricAcid",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_urate_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 1.0550998628747614,
+              "pred_bio_h1": 1.0550998618196616
+            },
+            {
+              "bigg_id": "uri",
+              "compound": "Uridine",
+              "element": "nitrogen",
+              "exchange_rxn": "EX_uri_e",
+              "obs_token": "--",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": 1.5374194152737317,
+              "pred_bio_h1": 1.5374194137363124
+            }
+          ],
+          "h1_audit": {
+            "phantom_growth_eliminated": 0,
+            "substrates_cleared_by_pfba": 52,
+            "substrates_post_h1_certified": 52,
+            "substrates_with_pre_h1_violation": 52
+          },
+          "h1_loopless_fba_metrics": {
+            "accuracy": 0.6730769230769231,
+            "balanced_accuracy": 0.5907563025210084,
+            "f1": 0.7733333333333333,
+            "fn": 6,
+            "fp": 11,
+            "mcc": 0.20208992091258235,
+            "n": 52,
+            "precision": 0.725,
+            "recall": 0.8285714285714286,
+            "specificity": 0.35294117647058826,
+            "tn": 6,
+            "tp": 29
+          },
+          "n_mapped_iML1515": 52,
+          "n_raw_rows": 61,
+          "n_unmapped": 9,
+          "standard_fba_metrics": {
+            "accuracy": 0.6730769230769231,
+            "balanced_accuracy": 0.5907563025210084,
+            "f1": 0.7733333333333333,
+            "fn": 6,
+            "fp": 11,
+            "mcc": 0.20208992091258235,
+            "n": 52,
+            "precision": 0.725,
+            "recall": 0.8285714285714286,
+            "specificity": 0.35294117647058826,
+            "tn": 6,
+            "tp": 29
+          },
+          "unmapped_sample": [
+            "ad",
+            "asp__D",
+            "citr__L",
+            "frmd",
+            "glu__D",
+            "ham",
+            "hista",
+            "lys__D"
+          ]
+        },
+        "phosphorus": {
+          "drop_exchange": "EX_pi_e",
+          "false_negatives": [],
+          "false_positives": [],
+          "h1_audit": {
+            "phantom_growth_eliminated": 0,
+            "substrates_cleared_by_pfba": 20,
+            "substrates_post_h1_certified": 20,
+            "substrates_with_pre_h1_violation": 20
+          },
+          "h1_loopless_fba_metrics": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 0.5,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "mcc": 0.0,
+            "n": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "tn": 0,
+            "tp": 20
+          },
+          "n_mapped_iML1515": 20,
+          "n_raw_rows": 36,
+          "n_unmapped": 16,
+          "standard_fba_metrics": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 0.5,
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "mcc": 0.0,
+            "n": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "tn": 0,
+            "tp": 20
+          },
+          "unmapped_sample": [
+            "2ameph",
+            "2doxg6p",
+            "2pg",
+            "2pglyc",
+            "35ccmp",
+            "3pg",
+            "6pgc",
+            "amp2p"
+          ]
+        },
+        "sulfur": {
+          "drop_exchange": "EX_so4_e",
+          "false_negatives": [
+            {
+              "bigg_id": "met__D",
+              "compound": "D-Methionine",
+              "element": "sulfur",
+              "exchange_rxn": "EX_met__D_e",
+              "obs_token": "++",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            },
+            {
+              "bigg_id": "met__L",
+              "compound": "L-Methionine",
+              "element": "sulfur",
+              "exchange_rxn": "EX_met__L_e",
+              "obs_token": "++",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            },
+            {
+              "bigg_id": "metsox_S__L",
+              "compound": "L-MethionineSulfoxide",
+              "element": "sulfur",
+              "exchange_rxn": "EX_metsox_S__L_e",
+              "obs_token": "++",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            },
+            {
+              "bigg_id": "tsul",
+              "compound": "Thiosulfate",
+              "element": "sulfur",
+              "exchange_rxn": "EX_tsul_e",
+              "obs_token": "++",
+              "pre_h1_loopless": false,
+              "pred_bio_fba": -0.0,
+              "pred_bio_h1": 0.0
+            }
+          ],
+          "false_positives": [],
+          "h1_audit": {
+            "phantom_growth_eliminated": 0,
+            "substrates_cleared_by_pfba": 12,
+            "substrates_post_h1_certified": 12,
+            "substrates_with_pre_h1_violation": 12
+          },
+          "h1_loopless_fba_metrics": {
+            "accuracy": 0.6666666666666666,
+            "balanced_accuracy": 0.3333333333333333,
+            "f1": 0.8,
+            "fn": 4,
+            "fp": 0,
+            "mcc": 0.0,
+            "n": 12,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "specificity": 0.0,
+            "tn": 0,
+            "tp": 8
+          },
+          "n_mapped_iML1515": 12,
+          "n_raw_rows": 19,
+          "n_unmapped": 7,
+          "standard_fba_metrics": {
+            "accuracy": 0.6666666666666666,
+            "balanced_accuracy": 0.3333333333333333,
+            "f1": 0.8,
+            "fn": 4,
+            "fp": 0,
+            "mcc": 0.0,
+            "n": 12,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "specificity": 0.0,
+            "tn": 0,
+            "tp": 8
+          },
+          "unmapped_sample": [
+            "3sala",
+            "cysam",
+            "cyst__L",
+            "hyptaur",
+            "Lcyst",
+            "tchola",
+            "tet"
+          ]
+        }
+      },
+      "pooled_h1_audit": {
+        "phantom_growth_eliminated": 0,
+        "substrates_cleared_by_pfba": 163,
+        "substrates_post_h1_certified": 176,
+        "substrates_with_pre_h1_violation": 163
+      },
+      "pooled_h1_loopless_fba_metrics": {
+        "accuracy": 0.7386363636363636,
+        "balanced_accuracy": 0.631404958677686,
+        "f1": 0.8283582089552238,
+        "fn": 10,
+        "fp": 36,
+        "mcc": 0.3283659475477392,
+        "n": 176,
+        "precision": 0.7551020408163265,
+        "recall": 0.9173553719008265,
+        "specificity": 0.34545454545454546,
+        "tn": 19,
+        "tp": 111
+      },
+      "pooled_standard_fba_metrics": {
+        "accuracy": 0.7386363636363636,
+        "balanced_accuracy": 0.631404958677686,
+        "f1": 0.8283582089552238,
+        "fn": 10,
+        "fp": 36,
+        "mcc": 0.3283659475477392,
+        "n": 176,
+        "precision": 0.7551020408163265,
+        "recall": 0.9173553719008265,
+        "specificity": 0.34545454545454546,
+        "tn": 19,
+        "tp": 111
+      },
+      "total_mapped_iML1515": 176,
+      "total_raw_rows": 238
+    },
+    "models_loaded": {
+      "Recon3D": {
+        "genes": 2248,
+        "mets": 5835,
+        "rxns": 10600,
+        "sha256": "aba925f17547a42f9fdb4c1f685d89364cbf4979bbe7862e9f793af7169b26d5"
+      },
+      "e_coli_core": {
+        "genes": 137,
+        "mets": 72,
+        "rxns": 95,
+        "sha256": "7bedec10576cfe935b19218dc881f3fb14f890a1871448fc19a9b4ee15b448d8"
+      },
+      "iML1515": {
+        "genes": 1516,
+        "mets": 1877,
+        "rxns": 2712,
+        "sha256": "b0f9199f048779bb08a14dfa6c09ec56d35b8750d2f99681980d0f098355fbf5"
+      },
+      "iMM904": {
+        "genes": 905,
+        "mets": 1226,
+        "rxns": 1577,
+        "sha256": "1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f"
+      }
+    },
+    "n_bigg_models_verified": 4,
+    "n_wetlab_files_verified": 26,
+    "schema_version": "v3_8c_wetlab_blind_validation_1.0",
+    "source_tree_sha256": "50c739232be09a5aed14603c58edf84c33f5c7b3a84a388878314e86e6f94de6",
+    "wetlab_manifest_sha256": "fcd5403519a12174fb5a89d4b2869e87ecff6ed1b657ed8ec48c4e283e02d7f9",
+    "zero_fit_guarantee": true
+  },
+  "run1_sha256": "310c00bc33ddd892eb482286daae39278348f4f13540fd070cdc745fb5f40eaa",
+  "run2_sha256": "310c00bc33ddd892eb482286daae39278348f4f13540fd070cdc745fb5f40eaa",
+  "verify_twice_identical": true,
+  "wall_clock_telemetry": {
+    "run1": {
+      "bench1_ms": 178738.86,
+      "bench2_ms": 50411.28,
+      "bench3_ms": 4426.86,
+      "bench4_ms": 24216.54,
+      "total_ms": 258203.48
+    },
+    "run2": {
+      "bench1_ms": 173309.25,
+      "bench2_ms": 47120.8,
+      "bench3_ms": 4465.78,
+      "bench4_ms": 24648.85,
+      "total_ms": 249884.69
+    }
+  }
+}

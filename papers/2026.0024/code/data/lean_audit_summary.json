@@ -1,0 +1,51 @@
+{
+  "files": {
+    "h2_2": {
+      "audited_declarations": 82,
+      "custom_axiom_count": 0,
+      "explicit_non_simp_theorems": 64,
+      "explicit_public_theorems": 82,
+      "file": "DevelopmentalSltRlct.lean",
+      "lines": 1239,
+      "native_decide_count": 0,
+      "private_helper_theorems": 0,
+      "projection_simp_lemmas_in_audit": 18,
+      "sorry_count": 0,
+      "source_sha256": "125a70b4793c2724324aa40361b23167e22b09abb69a4229fbe25c66118a5857"
+    },
+    "h2_5": {
+      "audited_declarations": 64,
+      "custom_axiom_count": 0,
+      "explicit_public_theorems": 64,
+      "file": "GaugeInvariantCircuitEquiv.lean",
+      "lines": 1027,
+      "native_decide_count": 0,
+      "private_helper_theorems": 1,
+      "projection_simp_lemmas_in_audit": 0,
+      "sorry_count": 0,
+      "source_sha256": "6fbad5670bae1148f788b5643870381fff985880e7c665fa5be991ecfcedc87a"
+    },
+    "op8": {
+      "audited_declarations": 57,
+      "custom_axiom_count": 0,
+      "explicit_public_theorems": 57,
+      "file": "ScaleInvariance.lean",
+      "lines": 1416,
+      "native_decide_count": 0,
+      "private_helper_theorems": 0,
+      "projection_simp_lemmas_in_audit": 0,
+      "sorry_count": 0,
+      "source_sha256": "02c7c623cfc282f5f4bc3743eca91b4eb4f876b5e4958a81a1d2277243116472"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "totals": {
+    "audited_declarations": 203,
+    "custom_axiom_count": 0,
+    "explicit_public_theorems": 203,
+    "native_decide_count": 0,
+    "private_helper_theorems": 1,
+    "sorry_count": 0,
+    "zero_axiom_witnesses_op8": 7
+  }
+}

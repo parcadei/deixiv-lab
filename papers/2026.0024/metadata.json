@@ -1,0 +1,63 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0024",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png",
+    "fig5.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0024",
+  "lean_custom_axiom_count": 0,
+  "lean_private_helper_count": 1,
+  "lean_sorry_count": 0,
+  "lean_theorem_count": 203,
+  "license": "MIT",
+  "metrics": {
+    "h2_2_grokking_pooled_spearman_rho": 0.80371544,
+    "h2_2_max_speedup_run1_x": 973.07,
+    "h2_2_max_speedup_run2_x": 758.8,
+    "h2_2_plaq_mean_lead_steps": 866.66666667,
+    "h2_5_layer_level_pairs": 1128,
+    "h2_5_layer_level_phi_auroc": 1.0,
+    "h2_5_task3b_phi_auroc": 1.0,
+    "lean_public_theorem_count": 203,
+    "op8_oas_kfac_log_log_exponent": 0.800453,
+    "op8_rung2_param_span_x": 36.0,
+    "op8_rung3_mean_kl_rank1_rho": 0.765385,
+    "seal1_eta_spec_heldout_rho": 0.9496358,
+    "seal1_eta_spec_j_abs600": 0.5,
+    "seal1_eta_spec_j_rel": 0.375,
+    "seal1_eta_spec_null_fpr": 0.0,
+    "seal1_eta_spec_partial_rho_inv_lr_wd": -0.02142932,
+    "seal1_eta_spec_spearman_rho": 0.94311551,
+    "seal1_f_plaq_rolling_cliff_med_lead": 0.0,
+    "seal1_f_plaq_rolling_cliff_rho": 0.96364438,
+    "seal1_lambda_spec_partial_rho_inv_lr_wd": 0.47075912
+  },
+  "receipts_sha256": {
+    "h2_2_canonical": "2c8c8ebc9c46acadbb990e2490b23df5270ae4be0ee680db4347a4fd90282b7b",
+    "h2_2_file": "9c032cb02d0dacde2836981ece3ae6c02b1de083f28c70f5f0cb8ae494106d1e",
+    "h2_5_canonical": "7418901323e5f00fb9c8ef77b6dc50d3314b04d4d70e793a794e62d352dfb8cc",
+    "h2_5_file": "f0bbb72e7f3b1e7c6d4ee4f169fbab5b6b6c9b370c40b72510cdd3522b35e4a4",
+    "op8_canonical": "128dbcb549c8e6533b0e7d51984c32d9f5e0a6be3f24cd889d32e03dd750ba37",
+    "op8_file": "0a2d71a222d527213ef338b9227d9e58d6f0fe15a41c535d4382f0684b0a1559",
+    "seal1_canonical": "6d0bdee12d80ad742d4d02eccbe074c863219433798eb93248dd2769f6d29a12",
+    "seal1_file": "df7a9758a9af2becc5fe3e9b14d9363c08d602a5aa92de962fd1ffbbed9e35c1"
+  },
+  "scope_note": "C7 documents retrospective prefix-alarm temporal precedence on 3 seeds. SEAL-1 resolves the clock-baseline test on 24 mod-53 trajectories (16 variable-onset runs spanning 400..4300 [10.75x] + 8 absent-transition nulls): constant clocks (300/500/700) and post-mem stopwatch fail (rho=0.000/-0.184, 100% null FPR), frozen eta_spec wins (rho=+0.943/+0.950 held-out, 16/16 strict EW, +650 median lead, 0/8 null FPR, J_abs600=+0.500, J_rel=+0.375/+0.417). Honest caveats: eta_spec partial_rho|1/(lr*wd)=-0.021 (tracks decay timescale across regimes, not fixed-(lr,wd) seed jitter); null FPs hit composite_2of4_causal (0.875), theta_deg (0.875), lambda_spec_oas (1.000, sole positive partial_rho=+0.471), and f_plaq (0.375); secondary f_plaq_rolling_cliff is contemporaneous (rho=+0.964/+0.981, 0/8 null FP, median lead=0).",
+  "short_title": "Scale Transfer, Phase Radar, and Gauge Equivalence",
+  "tags": [
+    "scale-invariance",
+    "completep",
+    "singular-learning-theory",
+    "grokking",
+    "gauge-invariance",
+    "lean4"
+  ],
+  "title": "Scale-Invariant Transfer, Developmental Phase Radar, and Gauge-Invariant Circuit Equivalence"
+}

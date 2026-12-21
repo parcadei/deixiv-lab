@@ -1,0 +1,5213 @@
+{
+  "ablations": {
+    "Bridge": {
+      "mechanisms_both_off": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9859375,
+        "clean_by_seed": [
+          0.9765625,
+          0.98046875,
+          0.9921875,
+          0.9921875,
+          0.98828125
+        ],
+        "clean_count": 1262,
+        "kl": 2.509698278684489e-08,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "mechanisms_equality": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9921875,
+        "clean_by_seed": [
+          0.984375,
+          0.9921875,
+          0.99609375,
+          0.99609375,
+          0.9921875
+        ],
+        "clean_count": 1270,
+        "kl": 1.4312762030871027e-06,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "mechanisms_first": {
+        "any": 0.025,
+        "any_count": 32,
+        "clean": 0.00078125,
+        "clean_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.00390625,
+          0.0
+        ],
+        "clean_count": 1,
+        "kl": 0.02252689982816299,
+        "n": 1280,
+        "per_bit": 0.012890625
+      },
+      "mechanisms_full": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9921875,
+        "clean_by_seed": [
+          0.984375,
+          0.9921875,
+          0.99609375,
+          0.99609375,
+          0.9921875
+        ],
+        "clean_count": 1270,
+        "kl": 1.6599512571020843e-06,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "mechanisms_last": {
+        "any": 0.003125,
+        "any_count": 4,
+        "clean": 0.7796875,
+        "clean_by_seed": [
+          0.72265625,
+          0.77734375,
+          0.80078125,
+          0.8203125,
+          0.77734375
+        ],
+        "clean_count": 998,
+        "kl": 0.001867344672472143,
+        "n": 1280,
+        "per_bit": 0.0015625
+      },
+      "mechanisms_single_update": {
+        "any": 0.03984375,
+        "any_count": 51,
+        "clean": 0.94140625,
+        "clean_by_seed": [
+          0.9375,
+          0.96484375,
+          0.9375,
+          0.9375,
+          0.9296875
+        ],
+        "clean_count": 1205,
+        "kl": 0.032425767577569445,
+        "n": 1280,
+        "per_bit": 0.019921875
+      },
+      "mechanisms_transfer": {
+        "any": 0.10703125,
+        "any_count": 137,
+        "clean": 0.27421875,
+        "clean_by_seed": [
+          0.265625,
+          0.1875,
+          0.3203125,
+          0.33203125,
+          0.265625
+        ],
+        "clean_count": 351,
+        "kl": 0.18749073090689908,
+        "n": 1280,
+        "per_bit": 0.05546875
+      },
+      "mechanisms_uniform": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9859375,
+        "clean_by_seed": [
+          0.9765625,
+          0.98046875,
+          0.9921875,
+          0.9921875,
+          0.98828125
+        ],
+        "clean_count": 1262,
+        "kl": 2.5095646304536794e-08,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "weights_isotropic": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9921875,
+        "clean_by_seed": [
+          0.984375,
+          0.9921875,
+          0.99609375,
+          0.99609375,
+          0.9921875
+        ],
+        "clean_count": 1270,
+        "kl": 4.187175249914144e-06,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "weights_shift": {
+        "any": 0.003125,
+        "any_count": 4,
+        "clean": 0.9890625,
+        "clean_by_seed": [
+          0.98046875,
+          0.98828125,
+          0.99609375,
+          0.99609375,
+          0.984375
+        ],
+        "clean_count": 1266,
+        "kl": 0.001752539777779851,
+        "n": 1280,
+        "per_bit": 0.0015625
+      },
+      "weights_true": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9921875,
+        "clean_by_seed": [
+          0.984375,
+          0.9921875,
+          0.99609375,
+          0.99609375,
+          0.9921875
+        ],
+        "clean_count": 1270,
+        "kl": 1.6599512661844425e-06,
+        "n": 1280,
+        "per_bit": 0.0
+      }
+    },
+    "Flow": {
+      "mechanisms_both_off": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9765625,
+        "clean_by_seed": [
+          0.94921875,
+          0.9765625,
+          0.984375,
+          0.9921875,
+          0.98046875
+        ],
+        "clean_count": 1250,
+        "kl": 1.0854651064136171e-07,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "mechanisms_equality": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.98515625,
+        "clean_by_seed": [
+          0.96875,
+          0.984375,
+          0.9921875,
+          0.9921875,
+          0.98828125
+        ],
+        "clean_count": 1261,
+        "kl": 2.5359972179117635e-07,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "mechanisms_first": {
+        "any": 0.00546875,
+        "any_count": 7,
+        "clean": 0.0,
+        "clean_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "clean_count": 0,
+        "kl": 0.0053594682651932485,
+        "n": 1280,
+        "per_bit": 0.002734375
+      },
+      "mechanisms_full": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.98515625,
+        "clean_by_seed": [
+          0.96875,
+          0.984375,
+          0.9921875,
+          0.9921875,
+          0.98828125
+        ],
+        "clean_count": 1261,
+        "kl": 2.623266018520962e-07,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "mechanisms_last": {
+        "any": 0.00234375,
+        "any_count": 3,
+        "clean": 0.65625,
+        "clean_by_seed": [
+          0.625,
+          0.703125,
+          0.6796875,
+          0.63671875,
+          0.63671875
+        ],
+        "clean_count": 840,
+        "kl": 0.00016173041670189455,
+        "n": 1280,
+        "per_bit": 0.001171875
+      },
+      "mechanisms_single_update": {
+        "any": 0.02734375,
+        "any_count": 35,
+        "clean": 0.940625,
+        "clean_by_seed": [
+          0.9296875,
+          0.94140625,
+          0.96875,
+          0.9296875,
+          0.93359375
+        ],
+        "clean_count": 1204,
+        "kl": 0.02250308674833714,
+        "n": 1280,
+        "per_bit": 0.013671875
+      },
+      "mechanisms_transfer": {
+        "any": 0.0953125,
+        "any_count": 122,
+        "clean": 0.24140625,
+        "clean_by_seed": [
+          0.1953125,
+          0.16015625,
+          0.27734375,
+          0.31640625,
+          0.2578125
+        ],
+        "clean_count": 309,
+        "kl": 0.17237710078348198,
+        "n": 1280,
+        "per_bit": 0.049609375
+      },
+      "mechanisms_uniform": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9765625,
+        "clean_by_seed": [
+          0.94921875,
+          0.9765625,
+          0.984375,
+          0.9921875,
+          0.98046875
+        ],
+        "clean_count": 1250,
+        "kl": 1.0854645640818519e-07,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "weights_isotropic": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.98515625,
+        "clean_by_seed": [
+          0.96875,
+          0.984375,
+          0.9921875,
+          0.9921875,
+          0.98828125
+        ],
+        "clean_count": 1261,
+        "kl": 4.5638296473978605e-07,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "weights_shift": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.984375,
+        "clean_by_seed": [
+          0.96875,
+          0.984375,
+          0.9921875,
+          0.98828125,
+          0.98828125
+        ],
+        "clean_count": 1260,
+        "kl": 0.0007481526642239025,
+        "n": 1280,
+        "per_bit": 0.000390625
+      },
+      "weights_true": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.98515625,
+        "clean_by_seed": [
+          0.96875,
+          0.984375,
+          0.9921875,
+          0.9921875,
+          0.98828125
+        ],
+        "clean_count": 1261,
+        "kl": 2.6232659453892733e-07,
+        "n": 1280,
+        "per_bit": 0.0
+      }
+    },
+    "Loop": {
+      "mechanisms_both_off": {
+        "any": 0.0328125,
+        "any_count": 42,
+        "clean": 0.08203125,
+        "clean_by_seed": [
+          0.109375,
+          0.05859375,
+          0.0703125,
+          0.0703125,
+          0.1015625
+        ],
+        "clean_count": 105,
+        "kl": 0.0019573267683468854,
+        "n": 1280,
+        "per_bit": 0.00107421875
+      },
+      "mechanisms_equality": {
+        "any": 0.0015625,
+        "any_count": 2,
+        "clean": 0.9984375,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          0.9921875,
+          1.0
+        ],
+        "clean_count": 1278,
+        "kl": 0.00012302015155533574,
+        "n": 1280,
+        "per_bit": 4.8828125e-05
+      },
+      "mechanisms_first": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.99921875,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          0.99609375,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1279,
+        "kl": 0.0002653896325207586,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "mechanisms_full": {
+        "any": 0.0015625,
+        "any_count": 2,
+        "clean": 0.9984375,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          0.9921875,
+          1.0
+        ],
+        "clean_count": 1278,
+        "kl": 0.0001240671887159839,
+        "n": 1280,
+        "per_bit": 4.8828125e-05
+      },
+      "mechanisms_last": {
+        "any": 0.021875,
+        "any_count": 28,
+        "clean": 0.9203125,
+        "clean_by_seed": [
+          0.98046875,
+          0.87109375,
+          0.97265625,
+          0.85546875,
+          0.921875
+        ],
+        "clean_count": 1178,
+        "kl": 0.0028914282076641868,
+        "n": 1280,
+        "per_bit": 0.0009521484375
+      },
+      "mechanisms_single_update": {
+        "any": 0.03359375,
+        "any_count": 43,
+        "clean": 0.8625,
+        "clean_by_seed": [
+          0.9609375,
+          0.8046875,
+          0.8515625,
+          0.828125,
+          0.8671875
+        ],
+        "clean_count": 1104,
+        "kl": 0.003999072689197609,
+        "n": 1280,
+        "per_bit": 0.0010498046875
+      },
+      "mechanisms_transfer": {
+        "any": 0.51875,
+        "any_count": 664,
+        "clean": 0.26953125,
+        "clean_by_seed": [
+          0.35546875,
+          0.234375,
+          0.23828125,
+          0.21875,
+          0.30078125
+        ],
+        "clean_count": 345,
+        "kl": 0.026876818287270964,
+        "n": 1280,
+        "per_bit": 0.0255126953125
+      },
+      "mechanisms_uniform": {
+        "any": 0.034375,
+        "any_count": 44,
+        "clean": 0.08046875,
+        "clean_by_seed": [
+          0.10546875,
+          0.05859375,
+          0.07421875,
+          0.06640625,
+          0.09765625
+        ],
+        "clean_count": 103,
+        "kl": 0.001959963513604693,
+        "n": 1280,
+        "per_bit": 0.001123046875
+      },
+      "weights_isotropic": {
+        "any": 0.16484375,
+        "any_count": 211,
+        "clean": 0.29296875,
+        "clean_by_seed": [
+          0.44921875,
+          0.17578125,
+          0.23828125,
+          0.26171875,
+          0.33984375
+        ],
+        "clean_count": 375,
+        "kl": 0.0036429835551089356,
+        "n": 1280,
+        "per_bit": 0.0054443359375
+      },
+      "weights_shift": {
+        "any": 0.546875,
+        "any_count": 700,
+        "clean": 0.453125,
+        "clean_by_seed": [
+          0.72265625,
+          0.25390625,
+          0.40234375,
+          0.36328125,
+          0.5234375
+        ],
+        "clean_count": 580,
+        "kl": 0.05123583080554532,
+        "n": 1280,
+        "per_bit": 0.0358154296875
+      },
+      "weights_true": {
+        "any": 0.0015625,
+        "any_count": 2,
+        "clean": 0.9984375,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          0.9921875,
+          1.0
+        ],
+        "clean_count": 1278,
+        "kl": 0.0001240671887159839,
+        "n": 1280,
+        "per_bit": 4.8828125e-05
+      }
+    }
+  },
+  "baseline_gate": {
+    "Bridge": {
+      "B1": {
+        "all_passed": true,
+        "decode_max": 0.78125,
+        "decode_mean": 0.75859375,
+        "decode_min": 0.7265625,
+        "high_400": {
+          "any": 0.69375,
+          "clean": 0.2609375,
+          "clean_count": 334,
+          "kl": 7.282775802722512,
+          "n": 1280,
+          "per_bit": 0.49453125
+        },
+        "low_025": {
+          "any": 0.04375,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.018838212081467565,
+          "n": 1280,
+          "per_bit": 0.022265625
+        }
+      },
+      "B2": {
+        "all_passed": true,
+        "decode_max": 0.75390625,
+        "decode_mean": 0.7,
+        "decode_min": 0.6796875,
+        "high_400": {
+          "any": 0.60390625,
+          "clean": 0.22734375,
+          "clean_count": 291,
+          "kl": 5.41515605673303,
+          "n": 1280,
+          "per_bit": 0.397265625
+        },
+        "low_025": {
+          "any": 0.03203125,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.015849228668350833,
+          "n": 1280,
+          "per_bit": 0.01640625
+        }
+      }
+    },
+    "Flow": {
+      "B1": {
+        "all_passed": true,
+        "decode_max": 0.796875,
+        "decode_mean": 0.7671875,
+        "decode_min": 0.7421875,
+        "high_400": {
+          "any": 0.65,
+          "clean": 0.2578125,
+          "clean_count": 330,
+          "kl": 5.919023953528216,
+          "n": 1280,
+          "per_bit": 0.450390625
+        },
+        "low_025": {
+          "any": 0.0296875,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.014956118265036948,
+          "n": 1280,
+          "per_bit": 0.01484375
+        }
+      },
+      "B2": {
+        "all_passed": true,
+        "decode_max": 0.74609375,
+        "decode_mean": 0.70625,
+        "decode_min": 0.65234375,
+        "high_400": {
+          "any": 0.5734375,
+          "clean": 0.159375,
+          "clean_count": 204,
+          "kl": 4.595757340232409,
+          "n": 1280,
+          "per_bit": 0.37421875
+        },
+        "low_025": {
+          "any": 0.0296875,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.012915646274746204,
+          "n": 1280,
+          "per_bit": 0.01484375
+        }
+      }
+    },
+    "Loop": {
+      "B1": {
+        "all_passed": true,
+        "decode_max": 1.0,
+        "decode_mean": 1.0,
+        "decode_min": 1.0,
+        "high_400": {
+          "any": 1.0,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 1.5403635163508524,
+          "n": 1280,
+          "per_bit": 0.5106689453125
+        },
+        "low_025": {
+          "any": 0.60625,
+          "clean": 0.00234375,
+          "clean_count": 3,
+          "kl": 0.02103130935089321,
+          "n": 1280,
+          "per_bit": 0.029736328125
+        }
+      },
+      "B2": {
+        "all_passed": true,
+        "decode_max": 0.99609375,
+        "decode_mean": 0.99296875,
+        "decode_min": 0.9921875,
+        "high_400": {
+          "any": 1.0,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 17.28107476241206,
+          "n": 1280,
+          "per_bit": 0.752978515625
+        },
+        "low_025": {
+          "any": 0.99453125,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.5706320313815937,
+          "n": 1280,
+          "per_bit": 0.149169921875
+        }
+      }
+    }
+  },
+  "cap": {
+    "beds": {
+      "Bridge": {
+        "angle_deg_hi": 50.63856588541115,
+        "angle_deg_lo": 29.48791468737082,
+        "cayley_defect_hi": 1.7652129721461898e-48,
+        "cond_ctrl_hi": 4.632739696254302,
+        "cond_ctrl_lo": 1.1744028843138332,
+        "cond_full_hi": 61.97032176473588,
+        "cond_full_lo": 28.276122703428058,
+        "n": 5,
+        "proj_residual_hi": 7.186604173708787e-16,
+        "radial_energy_hi": 0.02588789066875648,
+        "radial_energy_lo": 0.0012871434085972096
+      },
+      "Flow": {
+        "angle_deg_hi": 49.48546609100917,
+        "angle_deg_lo": 31.19771035327307,
+        "cayley_defect_hi": 1.841858802642965e-48,
+        "cond_ctrl_hi": 3.8908931110487313,
+        "cond_ctrl_lo": 1.2626109993121857,
+        "cond_full_hi": 61.98549203017029,
+        "cond_full_lo": 27.46989123481965,
+        "n": 5,
+        "proj_residual_hi": 6.378094849982348e-16,
+        "radial_energy_hi": 0.04296954814341621,
+        "radial_energy_lo": 0.0006271314682747896
+      },
+      "Loop": {
+        "angle_deg_hi": 70.67927364365694,
+        "angle_deg_lo": 58.80987710623966,
+        "cayley_defect_hi": 2.1209163323183968e-48,
+        "cond_ctrl_hi": 2078.296579323476,
+        "cond_ctrl_lo": 1180.2309752144238,
+        "cond_full_hi": 2837.339202126442,
+        "cond_full_lo": 1604.2446205229141,
+        "n": 5,
+        "proj_residual_hi": 3.503316264872721e-14,
+        "radial_energy_hi": 0.008417692157553901,
+        "radial_energy_lo": 0.0034882796896002098
+      }
+    },
+    "cap_backend": "GMP + MPFR RNDD/RNDU",
+    "cap_bits": 160,
+    "n_witnesses": 15
+  },
+  "cloud_runner": {
+    "deletion_completed_at": "2026-12-19T11:54:47.127Z",
+    "deletion_status": "completed",
+    "sandbox_id": "bx_65zhe893",
+    "usage_sample_dollars": 0.02575,
+    "usage_sample_seconds": 2575
+  },
+  "confirmation": {
+    "Bridge": {
+      "flat_new_noise_test_d0.75": {
+        "any": 0.03515625,
+        "any_count": 45,
+        "clean": 0.67578125,
+        "clean_by_seed": [
+          0.65234375,
+          0.703125,
+          0.64453125,
+          0.703125,
+          0.67578125
+        ],
+        "clean_count": 865,
+        "coll_count": 45,
+        "controls": 2560,
+        "dose": 0.75,
+        "flip_count": 900,
+        "kl": 0.025814104872261042,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.017578125,
+        "safe": false,
+        "split": "test"
+      },
+      "flat_new_noise_test_d1.0": {
+        "any": 0.0359375,
+        "any_count": 46,
+        "clean": 0.76328125,
+        "clean_by_seed": [
+          0.7578125,
+          0.79296875,
+          0.7109375,
+          0.7890625,
+          0.765625
+        ],
+        "clean_count": 977,
+        "coll_count": 47,
+        "controls": 2560,
+        "dose": 1.0,
+        "flip_count": 1014,
+        "kl": 0.027688201442556782,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.018359375,
+        "safe": false,
+        "split": "test"
+      },
+      "flat_new_noise_test_d1.5": {
+        "any": 0.0359375,
+        "any_count": 46,
+        "clean": 0.77109375,
+        "clean_by_seed": [
+          0.77734375,
+          0.79296875,
+          0.71875,
+          0.79296875,
+          0.7734375
+        ],
+        "clean_count": 987,
+        "coll_count": 47,
+        "controls": 2560,
+        "dose": 1.5,
+        "flip_count": 1024,
+        "kl": 0.027778232318668983,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.018359375,
+        "safe": false,
+        "split": "test"
+      },
+      "flat_new_noise_test_d2.0": {
+        "any": 0.0359375,
+        "any_count": 46,
+        "clean": 0.77109375,
+        "clean_by_seed": [
+          0.77734375,
+          0.79296875,
+          0.71875,
+          0.79296875,
+          0.7734375
+        ],
+        "clean_count": 987,
+        "coll_count": 47,
+        "controls": 2560,
+        "dose": 2.0,
+        "flip_count": 1024,
+        "kl": 0.027778232318668983,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.018359375,
+        "safe": false,
+        "split": "test"
+      },
+      "flat_test_d0.75": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.87421875,
+        "clean_by_seed": [
+          0.82421875,
+          0.85546875,
+          0.9140625,
+          0.89453125,
+          0.8828125
+        ],
+        "clean_count": 1119,
+        "coll_count": 1,
+        "controls": 2560,
+        "dose": 0.75,
+        "energy": 0.4709309577941895,
+        "flip_count": 1119,
+        "kl": 8.981649420415805e-05,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.000390625,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_test_d1.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9921875,
+        "clean_by_seed": [
+          0.984375,
+          0.9921875,
+          0.99609375,
+          0.99609375,
+          0.9921875
+        ],
+        "clean_count": 1270,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.563953971862793,
+        "flip_count": 1270,
+        "kl": 1.6599512571020843e-06,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_test_d1.5": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1280,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.5,
+        "energy": 0.5808575749397278,
+        "flip_count": 1280,
+        "kl": 7.451319130816056e-07,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_test_d2.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1280,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 2.0,
+        "energy": 0.5809045433998108,
+        "flip_count": 1280,
+        "kl": 7.451319130816056e-07,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_val_d0.75": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.86875,
+        "clean_by_seed": [
+          0.8515625,
+          0.875,
+          0.83203125,
+          0.90234375,
+          0.8828125
+        ],
+        "clean_count": 1112,
+        "coll_count": 1,
+        "controls": 2560,
+        "dose": 0.75,
+        "energy": 0.47596149444580077,
+        "flip_count": 1113,
+        "kl": 5.2362798177402344e-05,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.000390625,
+        "safe": true,
+        "split": "val"
+      },
+      "flat_val_d1.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9890625,
+        "clean_by_seed": [
+          0.9765625,
+          0.984375,
+          0.99609375,
+          1.0,
+          0.98828125
+        ],
+        "clean_count": 1266,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.5710646510124207,
+        "flip_count": 1266,
+        "kl": 7.619538028490491e-07,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "val"
+      },
+      "flat_val_d1.5": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1280,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.5,
+        "energy": 0.5932000875473022,
+        "flip_count": 1280,
+        "kl": 8.064137772197276e-07,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "val"
+      },
+      "flat_val_d2.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1280,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 2.0,
+        "energy": 0.5934858918190002,
+        "flip_count": 1280,
+        "kl": 8.064137772237174e-07,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_new_noise_test_d0.75": {
+        "any": 0.0515625,
+        "any_count": 66,
+        "clean": 0.51015625,
+        "clean_by_seed": [
+          0.50390625,
+          0.51171875,
+          0.49609375,
+          0.5625,
+          0.4765625
+        ],
+        "clean_count": 653,
+        "coll_count": 67,
+        "controls": 2560,
+        "dose": 0.75,
+        "flip_count": 701,
+        "kl": 0.06419340958649883,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.026171875,
+        "safe": false,
+        "split": "test"
+      },
+      "sphere_new_noise_test_d1.0": {
+        "any": 0.05078125,
+        "any_count": 65,
+        "clean": 0.628125,
+        "clean_by_seed": [
+          0.625,
+          0.64453125,
+          0.58984375,
+          0.66796875,
+          0.61328125
+        ],
+        "clean_count": 804,
+        "coll_count": 66,
+        "controls": 2560,
+        "dose": 1.0,
+        "flip_count": 853,
+        "kl": 0.061585297350884236,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.02578125,
+        "safe": false,
+        "split": "test"
+      },
+      "sphere_new_noise_test_d1.5": {
+        "any": 0.05234375,
+        "any_count": 67,
+        "clean": 0.63671875,
+        "clean_by_seed": [
+          0.64453125,
+          0.6484375,
+          0.58984375,
+          0.67578125,
+          0.625
+        ],
+        "clean_count": 815,
+        "coll_count": 68,
+        "controls": 2560,
+        "dose": 1.5,
+        "flip_count": 866,
+        "kl": 0.06239858191057371,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.0265625,
+        "safe": false,
+        "split": "test"
+      },
+      "sphere_new_noise_test_d2.0": {
+        "any": 0.05234375,
+        "any_count": 67,
+        "clean": 0.63671875,
+        "clean_by_seed": [
+          0.64453125,
+          0.6484375,
+          0.58984375,
+          0.67578125,
+          0.625
+        ],
+        "clean_count": 815,
+        "coll_count": 68,
+        "controls": 2560,
+        "dose": 2.0,
+        "flip_count": 866,
+        "kl": 0.06239858191536287,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.0265625,
+        "safe": false,
+        "split": "test"
+      },
+      "sphere_test_d0.75": {
+        "any": 0.00625,
+        "any_count": 8,
+        "clean": 0.77265625,
+        "clean_by_seed": [
+          0.73046875,
+          0.76171875,
+          0.81640625,
+          0.7890625,
+          0.765625
+        ],
+        "clean_count": 989,
+        "coll_count": 8,
+        "controls": 2560,
+        "dose": 0.75,
+        "energy": 0.47317713499069214,
+        "flip_count": 993,
+        "kl": 0.0038755816807751714,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.003125,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_test_d1.0": {
+        "any": 0.00234375,
+        "any_count": 3,
+        "clean": 0.97734375,
+        "clean_by_seed": [
+          0.96875,
+          0.98828125,
+          0.984375,
+          0.984375,
+          0.9609375
+        ],
+        "clean_count": 1251,
+        "coll_count": 3,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.5903310418128968,
+        "flip_count": 1254,
+        "kl": 0.002455030568901803,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.001171875,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_test_d1.5": {
+        "any": 0.00234375,
+        "any_count": 3,
+        "clean": 0.99765625,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.98828125
+        ],
+        "clean_count": 1277,
+        "coll_count": 3,
+        "controls": 2560,
+        "dose": 1.5,
+        "energy": 0.6192605853080749,
+        "flip_count": 1280,
+        "kl": 0.0023511630257926916,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.001171875,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_test_d2.0": {
+        "any": 0.00234375,
+        "any_count": 3,
+        "clean": 0.99765625,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.98828125
+        ],
+        "clean_count": 1277,
+        "coll_count": 3,
+        "controls": 2560,
+        "dose": 2.0,
+        "energy": 0.6195320963859559,
+        "flip_count": 1280,
+        "kl": 0.002351163025792692,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.001171875,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_val_d0.75": {
+        "any": 0.00625,
+        "any_count": 8,
+        "clean": 0.76015625,
+        "clean_by_seed": [
+          0.734375,
+          0.79296875,
+          0.69921875,
+          0.80859375,
+          0.765625
+        ],
+        "clean_count": 973,
+        "coll_count": 8,
+        "controls": 2560,
+        "dose": 0.75,
+        "energy": 0.4771223485469818,
+        "flip_count": 979,
+        "kl": 0.0052148618098483614,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.003125,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_val_d1.0": {
+        "any": 0.003125,
+        "any_count": 4,
+        "clean": 0.9703125,
+        "clean_by_seed": [
+          0.95703125,
+          0.96484375,
+          0.9765625,
+          0.9921875,
+          0.9609375
+        ],
+        "clean_count": 1242,
+        "coll_count": 4,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.5999683022499085,
+        "flip_count": 1246,
+        "kl": 0.0033780574744152574,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0015625,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_val_d1.5": {
+        "any": 0.00234375,
+        "any_count": 3,
+        "clean": 0.99765625,
+        "clean_by_seed": [
+          0.99609375,
+          1.0,
+          0.99609375,
+          1.0,
+          0.99609375
+        ],
+        "clean_count": 1277,
+        "coll_count": 3,
+        "controls": 2560,
+        "dose": 1.5,
+        "energy": 0.6334286332130432,
+        "flip_count": 1280,
+        "kl": 0.0033195207969887283,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.001171875,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_val_d2.0": {
+        "any": 0.00234375,
+        "any_count": 3,
+        "clean": 0.99765625,
+        "clean_by_seed": [
+          0.99609375,
+          1.0,
+          0.99609375,
+          1.0,
+          0.99609375
+        ],
+        "clean_count": 1277,
+        "coll_count": 3,
+        "controls": 2560,
+        "dose": 2.0,
+        "energy": 0.6344409584999084,
+        "flip_count": 1280,
+        "kl": 0.0033195207969886798,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.001171875,
+        "safe": true,
+        "split": "val"
+      }
+    },
+    "Flow": {
+      "flat_test_d0.75": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.80625,
+        "clean_by_seed": [
+          0.7734375,
+          0.7890625,
+          0.84765625,
+          0.83203125,
+          0.7890625
+        ],
+        "clean_count": 1032,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 0.75,
+        "energy": 0.5206859767436981,
+        "flip_count": 1032,
+        "kl": 3.413236330021132e-05,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_test_d1.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.98515625,
+        "clean_by_seed": [
+          0.96875,
+          0.984375,
+          0.9921875,
+          0.9921875,
+          0.98828125
+        ],
+        "clean_count": 1261,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.6517751455307007,
+        "flip_count": 1261,
+        "kl": 2.623266018520962e-07,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_test_d1.5": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1280,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.5,
+        "energy": 0.6795668601989746,
+        "flip_count": 1280,
+        "kl": 6.806920767414346e-08,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_test_d2.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1280,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 2.0,
+        "energy": 0.6802529692649841,
+        "flip_count": 1280,
+        "kl": 6.80692103719854e-08,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_val_d0.75": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.78984375,
+        "clean_by_seed": [
+          0.77734375,
+          0.8046875,
+          0.74609375,
+          0.8359375,
+          0.78515625
+        ],
+        "clean_count": 1011,
+        "coll_count": 1,
+        "controls": 2560,
+        "dose": 0.75,
+        "energy": 0.5241375684738159,
+        "flip_count": 1011,
+        "kl": 9.432076182874076e-05,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.000390625,
+        "safe": true,
+        "split": "val"
+      },
+      "flat_val_d1.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.98125,
+        "clean_by_seed": [
+          0.9765625,
+          0.96875,
+          0.984375,
+          1.0,
+          0.9765625
+        ],
+        "clean_count": 1256,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.6624788761138916,
+        "flip_count": 1256,
+        "kl": 1.430929410405912e-07,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "val"
+      },
+      "flat_val_d1.5": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1280,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.5,
+        "energy": 0.6959279179573059,
+        "flip_count": 1280,
+        "kl": 1.1584505268173388e-07,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "val"
+      },
+      "flat_val_d2.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1280,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 2.0,
+        "energy": 0.6968916177749633,
+        "flip_count": 1280,
+        "kl": 1.158450528602586e-07,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_test_d0.75": {
+        "any": 0.00390625,
+        "any_count": 5,
+        "clean": 0.52578125,
+        "clean_by_seed": [
+          0.51171875,
+          0.58203125,
+          0.5625,
+          0.50390625,
+          0.46875
+        ],
+        "clean_count": 673,
+        "coll_count": 5,
+        "controls": 2560,
+        "dose": 0.75,
+        "energy": 0.5391603469848633,
+        "flip_count": 676,
+        "kl": 0.003298134200581313,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.001953125,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_test_d1.0": {
+        "any": 0.00546875,
+        "any_count": 7,
+        "clean": 0.93203125,
+        "clean_by_seed": [
+          0.890625,
+          0.94140625,
+          0.9609375,
+          0.97265625,
+          0.89453125
+        ],
+        "clean_count": 1193,
+        "coll_count": 7,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.769963800907135,
+        "flip_count": 1200,
+        "kl": 0.006768156919434043,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.002734375,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_test_d1.5": {
+        "any": 0.0078125,
+        "any_count": 10,
+        "clean": 0.98515625,
+        "clean_by_seed": [
+          0.99609375,
+          1.0,
+          0.984375,
+          0.984375,
+          0.9609375
+        ],
+        "clean_count": 1261,
+        "coll_count": 10,
+        "controls": 2560,
+        "dose": 1.5,
+        "energy": 0.8450554132461547,
+        "flip_count": 1268,
+        "kl": 0.009756469362434574,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.00390625,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_test_d2.0": {
+        "any": 0.00859375,
+        "any_count": 11,
+        "clean": 0.9828125,
+        "clean_by_seed": [
+          0.9921875,
+          1.0,
+          0.984375,
+          0.984375,
+          0.953125
+        ],
+        "clean_count": 1258,
+        "coll_count": 11,
+        "controls": 2560,
+        "dose": 2.0,
+        "energy": 0.8490004062652587,
+        "flip_count": 1266,
+        "kl": 0.010009919737079173,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.004296875,
+        "safe": false,
+        "split": "test"
+      },
+      "sphere_val_d0.75": {
+        "any": 0.0046875,
+        "any_count": 6,
+        "clean": 0.50703125,
+        "clean_by_seed": [
+          0.48828125,
+          0.5546875,
+          0.50390625,
+          0.53515625,
+          0.453125
+        ],
+        "clean_count": 649,
+        "coll_count": 6,
+        "controls": 2560,
+        "dose": 0.75,
+        "energy": 0.540063202381134,
+        "flip_count": 649,
+        "kl": 0.0025686547803690737,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.00234375,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_val_d1.0": {
+        "any": 0.003125,
+        "any_count": 4,
+        "clean": 0.9296875,
+        "clean_by_seed": [
+          0.8984375,
+          0.92578125,
+          0.93359375,
+          0.9921875,
+          0.8984375
+        ],
+        "clean_count": 1190,
+        "coll_count": 4,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.7748481631278992,
+        "flip_count": 1193,
+        "kl": 0.005956368798542945,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0015625,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_val_d1.5": {
+        "any": 0.0046875,
+        "any_count": 6,
+        "clean": 0.990625,
+        "clean_by_seed": [
+          0.9921875,
+          1.0,
+          0.9921875,
+          1.0,
+          0.96875
+        ],
+        "clean_count": 1268,
+        "coll_count": 7,
+        "controls": 2560,
+        "dose": 1.5,
+        "energy": 0.8532755613327027,
+        "flip_count": 1272,
+        "kl": 0.008275668752471276,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.002734375,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_val_d2.0": {
+        "any": 0.00390625,
+        "any_count": 5,
+        "clean": 0.99140625,
+        "clean_by_seed": [
+          0.9921875,
+          1.0,
+          0.9921875,
+          1.0,
+          0.97265625
+        ],
+        "clean_count": 1269,
+        "coll_count": 6,
+        "controls": 2560,
+        "dose": 2.0,
+        "energy": 0.8584130525588989,
+        "flip_count": 1273,
+        "kl": 0.007652427073671411,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.00234375,
+        "safe": true,
+        "split": "val"
+      }
+    },
+    "Loop": {
+      "flat_test_d0.75": {
+        "any": 0.0015625,
+        "any_count": 2,
+        "clean": 0.9984375,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          0.99609375,
+          0.99609375,
+          1.0
+        ],
+        "clean_count": 1278,
+        "coll_count": 2,
+        "controls": 40960,
+        "dose": 0.75,
+        "energy": 0.4131449103355408,
+        "flip_count": 1280,
+        "kl": 0.00013407012026730387,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 4.8828125e-05,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_test_d1.0": {
+        "any": 0.0015625,
+        "any_count": 2,
+        "clean": 0.9984375,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          0.9921875,
+          1.0
+        ],
+        "clean_count": 1278,
+        "coll_count": 2,
+        "controls": 40960,
+        "dose": 1.0,
+        "energy": 0.49873719811439515,
+        "flip_count": 1280,
+        "kl": 0.0001240671887159839,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 4.8828125e-05,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_test_d1.5": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.99921875,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          0.99609375,
+          1.0
+        ],
+        "clean_count": 1279,
+        "coll_count": 1,
+        "controls": 40960,
+        "dose": 1.5,
+        "energy": 0.5553067624568939,
+        "flip_count": 1280,
+        "kl": 0.00011756691167878812,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 2.44140625e-05,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_test_d2.0": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.99921875,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          0.99609375,
+          1.0
+        ],
+        "clean_count": 1279,
+        "coll_count": 1,
+        "controls": 40960,
+        "dose": 2.0,
+        "energy": 0.5625935852527618,
+        "flip_count": 1280,
+        "kl": 0.0001167702626728946,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 2.44140625e-05,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_val_d0.75": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.99921875,
+        "clean_by_seed": [
+          1.0,
+          0.99609375,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1279,
+        "coll_count": 1,
+        "controls": 40960,
+        "dose": 0.75,
+        "energy": 0.41088796257972715,
+        "flip_count": 1280,
+        "kl": 0.0001223422915582891,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 2.44140625e-05,
+        "safe": true,
+        "split": "val"
+      },
+      "flat_val_d1.0": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.99921875,
+        "clean_by_seed": [
+          1.0,
+          0.99609375,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1279,
+        "coll_count": 1,
+        "controls": 40960,
+        "dose": 1.0,
+        "energy": 0.496071869134903,
+        "flip_count": 1280,
+        "kl": 0.00011411027748436917,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 2.44140625e-05,
+        "safe": true,
+        "split": "val"
+      },
+      "flat_val_d1.5": {
+        "any": 0.0015625,
+        "any_count": 2,
+        "clean": 0.9984375,
+        "clean_by_seed": [
+          1.0,
+          0.99609375,
+          1.0,
+          0.99609375,
+          1.0
+        ],
+        "clean_count": 1278,
+        "coll_count": 2,
+        "controls": 40960,
+        "dose": 1.5,
+        "energy": 0.5458990216255188,
+        "flip_count": 1280,
+        "kl": 0.00011010897252943876,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 4.8828125e-05,
+        "safe": true,
+        "split": "val"
+      },
+      "flat_val_d2.0": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.99921875,
+        "clean_by_seed": [
+          1.0,
+          0.99609375,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean_count": 1279,
+        "coll_count": 1,
+        "controls": 40960,
+        "dose": 2.0,
+        "energy": 0.5547998785972595,
+        "flip_count": 1280,
+        "kl": 0.00010888877846750471,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 2.44140625e-05,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_test_d0.75": {
+        "any": 0.00390625,
+        "any_count": 5,
+        "clean": 0.9953125,
+        "clean_by_seed": [
+          0.99609375,
+          0.9921875,
+          0.99609375,
+          0.99609375,
+          0.99609375
+        ],
+        "clean_count": 1274,
+        "coll_count": 5,
+        "controls": 40960,
+        "dose": 0.75,
+        "energy": 0.31817045211791994,
+        "flip_count": 1279,
+        "kl": 0.00021204844385139352,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0001220703125,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_test_d1.0": {
+        "any": 0.00234375,
+        "any_count": 3,
+        "clean": 0.99765625,
+        "clean_by_seed": [
+          0.99609375,
+          0.99609375,
+          1.0,
+          0.99609375,
+          1.0
+        ],
+        "clean_count": 1277,
+        "coll_count": 3,
+        "controls": 40960,
+        "dose": 1.0,
+        "energy": 0.3589979290962219,
+        "flip_count": 1280,
+        "kl": 0.0005935606390054675,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 7.32421875e-05,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_test_d1.5": {
+        "any": 0.00703125,
+        "any_count": 9,
+        "clean": 0.99296875,
+        "clean_by_seed": [
+          0.99609375,
+          0.984375,
+          1.0,
+          0.984375,
+          1.0
+        ],
+        "clean_count": 1271,
+        "coll_count": 10,
+        "controls": 40960,
+        "dose": 1.5,
+        "energy": 0.38493347764015196,
+        "flip_count": 1280,
+        "kl": 0.0017423741949250816,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.000244140625,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_test_d2.0": {
+        "any": 0.00859375,
+        "any_count": 11,
+        "clean": 0.99140625,
+        "clean_by_seed": [
+          0.99609375,
+          0.984375,
+          1.0,
+          0.98046875,
+          0.99609375
+        ],
+        "clean_count": 1269,
+        "coll_count": 16,
+        "controls": 40960,
+        "dose": 2.0,
+        "energy": 0.3887003719806671,
+        "flip_count": 1280,
+        "kl": 0.0019632210139326547,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.000390625,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_val_d0.75": {
+        "any": 0.0015625,
+        "any_count": 2,
+        "clean": 0.996875,
+        "clean_by_seed": [
+          1.0,
+          0.9921875,
+          1.0,
+          0.9921875,
+          1.0
+        ],
+        "clean_count": 1276,
+        "coll_count": 2,
+        "controls": 40960,
+        "dose": 0.75,
+        "energy": 0.3165848314762115,
+        "flip_count": 1278,
+        "kl": 0.0001816494183810834,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 4.8828125e-05,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_val_d1.0": {
+        "any": 0.00390625,
+        "any_count": 5,
+        "clean": 0.99609375,
+        "clean_by_seed": [
+          1.0,
+          0.98828125,
+          1.0,
+          0.9921875,
+          1.0
+        ],
+        "clean_count": 1275,
+        "coll_count": 5,
+        "controls": 40960,
+        "dose": 1.0,
+        "energy": 0.3574363231658936,
+        "flip_count": 1280,
+        "kl": 0.000624705092705995,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0001220703125,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_val_d1.5": {
+        "any": 0.0078125,
+        "any_count": 10,
+        "clean": 0.9921875,
+        "clean_by_seed": [
+          1.0,
+          0.9765625,
+          1.0,
+          0.984375,
+          1.0
+        ],
+        "clean_count": 1270,
+        "coll_count": 12,
+        "controls": 40960,
+        "dose": 1.5,
+        "energy": 0.3799653291702271,
+        "flip_count": 1280,
+        "kl": 0.0014536041830238995,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.00029296875,
+        "safe": true,
+        "split": "val"
+      },
+      "sphere_val_d2.0": {
+        "any": 0.00703125,
+        "any_count": 9,
+        "clean": 0.99296875,
+        "clean_by_seed": [
+          1.0,
+          0.9765625,
+          1.0,
+          0.98828125,
+          1.0
+        ],
+        "clean_count": 1271,
+        "coll_count": 12,
+        "controls": 40960,
+        "dose": 2.0,
+        "energy": 0.3844765067100525,
+        "flip_count": 1280,
+        "kl": 0.0016994774970297058,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.00029296875,
+        "safe": true,
+        "split": "val"
+      }
+    }
+  },
+  "confirmation_curves": {
+    "Bridge": {
+      "flat": [
+        {
+          "any": 0.00078125,
+          "clean": 0.87421875,
+          "dose": 0.75,
+          "energy": 0.4709309577941895,
+          "kl": 8.981649420415805e-05,
+          "pass": true
+        },
+        {
+          "any": 0.0,
+          "clean": 0.9921875,
+          "dose": 1.0,
+          "energy": 0.563953971862793,
+          "kl": 1.6599512571020843e-06,
+          "pass": true
+        },
+        {
+          "any": 0.0,
+          "clean": 1.0,
+          "dose": 1.5,
+          "energy": 0.5808575749397278,
+          "kl": 7.451319130816056e-07,
+          "pass": true
+        },
+        {
+          "any": 0.0,
+          "clean": 1.0,
+          "dose": 2.0,
+          "energy": 0.5809045433998108,
+          "kl": 7.451319130816056e-07,
+          "pass": true
+        }
+      ],
+      "flat_new_noise": [
+        {
+          "any": 0.03515625,
+          "clean": 0.67578125,
+          "dose": 0.75,
+          "energy": null,
+          "kl": 0.025814104872261042,
+          "pass": false
+        },
+        {
+          "any": 0.0359375,
+          "clean": 0.76328125,
+          "dose": 1.0,
+          "energy": null,
+          "kl": 0.027688201442556782,
+          "pass": false
+        },
+        {
+          "any": 0.0359375,
+          "clean": 0.77109375,
+          "dose": 1.5,
+          "energy": null,
+          "kl": 0.027778232318668983,
+          "pass": false
+        },
+        {
+          "any": 0.0359375,
+          "clean": 0.77109375,
+          "dose": 2.0,
+          "energy": null,
+          "kl": 0.027778232318668983,
+          "pass": false
+        }
+      ],
+      "sphere": [
+        {
+          "any": 0.00625,
+          "clean": 0.77265625,
+          "dose": 0.75,
+          "energy": 0.47317713499069214,
+          "kl": 0.0038755816807751714,
+          "pass": true
+        },
+        {
+          "any": 0.00234375,
+          "clean": 0.97734375,
+          "dose": 1.0,
+          "energy": 0.5903310418128968,
+          "kl": 0.002455030568901803,
+          "pass": true
+        },
+        {
+          "any": 0.00234375,
+          "clean": 0.99765625,
+          "dose": 1.5,
+          "energy": 0.6192605853080749,
+          "kl": 0.0023511630257926916,
+          "pass": true
+        },
+        {
+          "any": 0.00234375,
+          "clean": 0.99765625,
+          "dose": 2.0,
+          "energy": 0.6195320963859559,
+          "kl": 0.002351163025792692,
+          "pass": true
+        }
+      ],
+      "sphere_new_noise": [
+        {
+          "any": 0.0515625,
+          "clean": 0.51015625,
+          "dose": 0.75,
+          "energy": null,
+          "kl": 0.06419340958649883,
+          "pass": false
+        },
+        {
+          "any": 0.05078125,
+          "clean": 0.628125,
+          "dose": 1.0,
+          "energy": null,
+          "kl": 0.061585297350884236,
+          "pass": false
+        },
+        {
+          "any": 0.05234375,
+          "clean": 0.63671875,
+          "dose": 1.5,
+          "energy": null,
+          "kl": 0.06239858191057371,
+          "pass": false
+        },
+        {
+          "any": 0.05234375,
+          "clean": 0.63671875,
+          "dose": 2.0,
+          "energy": null,
+          "kl": 0.06239858191536287,
+          "pass": false
+        }
+      ]
+    },
+    "Flow": {
+      "flat": [
+        {
+          "any": 0.0,
+          "clean": 0.80625,
+          "dose": 0.75,
+          "energy": 0.5206859767436981,
+          "kl": 3.413236330021132e-05,
+          "pass": true
+        },
+        {
+          "any": 0.0,
+          "clean": 0.98515625,
+          "dose": 1.0,
+          "energy": 0.6517751455307007,
+          "kl": 2.623266018520962e-07,
+          "pass": true
+        },
+        {
+          "any": 0.0,
+          "clean": 1.0,
+          "dose": 1.5,
+          "energy": 0.6795668601989746,
+          "kl": 6.806920767414346e-08,
+          "pass": true
+        },
+        {
+          "any": 0.0,
+          "clean": 1.0,
+          "dose": 2.0,
+          "energy": 0.6802529692649841,
+          "kl": 6.80692103719854e-08,
+          "pass": true
+        }
+      ],
+      "sphere": [
+        {
+          "any": 0.00390625,
+          "clean": 0.52578125,
+          "dose": 0.75,
+          "energy": 0.5391603469848633,
+          "kl": 0.003298134200581313,
+          "pass": true
+        },
+        {
+          "any": 0.00546875,
+          "clean": 0.93203125,
+          "dose": 1.0,
+          "energy": 0.769963800907135,
+          "kl": 0.006768156919434043,
+          "pass": true
+        },
+        {
+          "any": 0.0078125,
+          "clean": 0.98515625,
+          "dose": 1.5,
+          "energy": 0.8450554132461547,
+          "kl": 0.009756469362434574,
+          "pass": true
+        },
+        {
+          "any": 0.00859375,
+          "clean": 0.9828125,
+          "dose": 2.0,
+          "energy": 0.8490004062652587,
+          "kl": 0.010009919737079173,
+          "pass": false
+        }
+      ]
+    },
+    "Loop": {
+      "flat": [
+        {
+          "any": 0.0015625,
+          "clean": 0.9984375,
+          "dose": 0.75,
+          "energy": 0.4131449103355408,
+          "kl": 0.00013407012026730387,
+          "pass": true
+        },
+        {
+          "any": 0.0015625,
+          "clean": 0.9984375,
+          "dose": 1.0,
+          "energy": 0.49873719811439515,
+          "kl": 0.0001240671887159839,
+          "pass": true
+        },
+        {
+          "any": 0.00078125,
+          "clean": 0.99921875,
+          "dose": 1.5,
+          "energy": 0.5553067624568939,
+          "kl": 0.00011756691167878812,
+          "pass": true
+        },
+        {
+          "any": 0.00078125,
+          "clean": 0.99921875,
+          "dose": 2.0,
+          "energy": 0.5625935852527618,
+          "kl": 0.0001167702626728946,
+          "pass": true
+        }
+      ],
+      "sphere": [
+        {
+          "any": 0.00390625,
+          "clean": 0.9953125,
+          "dose": 0.75,
+          "energy": 0.31817045211791994,
+          "kl": 0.00021204844385139352,
+          "pass": true
+        },
+        {
+          "any": 0.00234375,
+          "clean": 0.99765625,
+          "dose": 1.0,
+          "energy": 0.3589979290962219,
+          "kl": 0.0005935606390054675,
+          "pass": true
+        },
+        {
+          "any": 0.00703125,
+          "clean": 0.99296875,
+          "dose": 1.5,
+          "energy": 0.38493347764015196,
+          "kl": 0.0017423741949250816,
+          "pass": true
+        },
+        {
+          "any": 0.00859375,
+          "clean": 0.99140625,
+          "dose": 2.0,
+          "energy": 0.3887003719806671,
+          "kl": 0.0019632210139326547,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "confirmation_seeds": [
+    2230,
+    2231,
+    2232,
+    2233,
+    2234
+  ],
+  "curves": {
+    "Bridge": {
+      "B1": [
+        {
+          "any": 0.01015625,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.0011531689355018966,
+          "pass": false
+        },
+        {
+          "any": 0.021875,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.004643048057631116,
+          "pass": false
+        },
+        {
+          "any": 0.04375,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.018838212081467565,
+          "pass": false
+        },
+        {
+          "any": 0.08359375,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.0775102671372201,
+          "pass": false
+        },
+        {
+          "any": 0.121875,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.17815810146879296,
+          "pass": false
+        },
+        {
+          "any": 0.165625,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.32216176206732894,
+          "pass": false
+        },
+        {
+          "any": 0.246875,
+          "clean": 0.00078125,
+          "dose": 1.5,
+          "kl": 0.7610285335979124,
+          "pass": false
+        },
+        {
+          "any": 0.3359375,
+          "clean": 0.01484375,
+          "dose": 2.0,
+          "kl": 1.4216612665428008,
+          "pass": false
+        },
+        {
+          "any": 0.69375,
+          "clean": 0.2609375,
+          "dose": 4.0,
+          "kl": 7.282775802722512,
+          "pass": false
+        }
+      ],
+      "B2": [
+        {
+          "any": 0.01015625,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.001001647873906546,
+          "pass": false
+        },
+        {
+          "any": 0.0171875,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.003995923475864208,
+          "pass": false
+        },
+        {
+          "any": 0.03203125,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.015849228668350833,
+          "pass": false
+        },
+        {
+          "any": 0.0671875,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.06310339569290278,
+          "pass": false
+        },
+        {
+          "any": 0.10625,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.1432333464249465,
+          "pass": false
+        },
+        {
+          "any": 0.13515625,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.2575752326169976,
+          "pass": false
+        },
+        {
+          "any": 0.21484375,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.6043931076679705,
+          "pass": false
+        },
+        {
+          "any": 0.28515625,
+          "clean": 0.00078125,
+          "dose": 2.0,
+          "kl": 1.1243997540377901,
+          "pass": false
+        },
+        {
+          "any": 0.60390625,
+          "clean": 0.22734375,
+          "dose": 4.0,
+          "kl": 5.41515605673303,
+          "pass": false
+        }
+      ],
+      "Op1": [
+        {
+          "any": 0.0109375,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.0013378147668134711,
+          "pass": false
+        },
+        {
+          "any": 0.0234375,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.00533626550291609,
+          "pass": false
+        },
+        {
+          "any": 0.03828125,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.021095312588010107,
+          "pass": false
+        },
+        {
+          "any": 0.075,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.08334235977405267,
+          "pass": false
+        },
+        {
+          "any": 0.1109375,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.18718150243579024,
+          "pass": false
+        },
+        {
+          "any": 0.15,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.340403401101636,
+          "pass": false
+        },
+        {
+          "any": 0.2484375,
+          "clean": 0.0046875,
+          "dose": 1.5,
+          "kl": 0.8346708256138439,
+          "pass": false
+        },
+        {
+          "any": 0.34375,
+          "clean": 0.05234375,
+          "dose": 2.0,
+          "kl": 1.5912385795965902,
+          "pass": false
+        },
+        {
+          "any": 0.62265625,
+          "clean": 0.3609375,
+          "dose": 4.0,
+          "kl": 6.769658860894476,
+          "pass": false
+        }
+      ],
+      "Op2": [
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 2.523814798675469e-08,
+          "pass": false
+        },
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 4.071459125450125e-07,
+          "pass": false
+        },
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 6.609455751212821e-06,
+          "pass": false
+        },
+        {
+          "any": 0.00234375,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.0001081318209771754,
+          "pass": false
+        },
+        {
+          "any": 0.00625,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.0005556811572369737,
+          "pass": false
+        },
+        {
+          "any": 0.0125,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.0017704598691565977,
+          "pass": false
+        },
+        {
+          "any": 0.02421875,
+          "clean": 0.00234375,
+          "dose": 1.5,
+          "kl": 0.008894043452612445,
+          "pass": false
+        },
+        {
+          "any": 0.0484375,
+          "clean": 0.06484375,
+          "dose": 2.0,
+          "kl": 0.02712594898202464,
+          "pass": false
+        },
+        {
+          "any": 0.121875,
+          "clean": 0.80390625,
+          "dose": 4.0,
+          "kl": 0.28642899009106687,
+          "pass": false
+        }
+      ],
+      "Op3": [
+        {
+          "any": 0.04296875,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.02776495646966973,
+          "pass": false
+        },
+        {
+          "any": 0.0828125,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.10900713471049532,
+          "pass": false
+        },
+        {
+          "any": 0.17734375,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.44161631023965686,
+          "pass": false
+        },
+        {
+          "any": 0.37421875,
+          "clean": 0.140625,
+          "dose": 0.5,
+          "kl": 1.986035200632053,
+          "pass": false
+        },
+        {
+          "any": 0.53359375,
+          "clean": 0.409375,
+          "dose": 0.75,
+          "kl": 4.637982277652588,
+          "pass": false
+        },
+        {
+          "any": 0.65703125,
+          "clean": 0.340625,
+          "dose": 1.0,
+          "kl": 8.087401365261064,
+          "pass": false
+        },
+        {
+          "any": 0.80234375,
+          "clean": 0.19765625,
+          "dose": 1.5,
+          "kl": 16.716391791293987,
+          "pass": false
+        },
+        {
+          "any": 0.87734375,
+          "clean": 0.12265625,
+          "dose": 2.0,
+          "kl": 26.856767783220413,
+          "pass": false
+        },
+        {
+          "any": 0.9296875,
+          "clean": 0.0703125,
+          "dose": 4.0,
+          "kl": 69.48922505130024,
+          "pass": false
+        }
+      ],
+      "Op4": [
+        {
+          "any": 0.01171875,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.0013262448296136361,
+          "pass": false
+        },
+        {
+          "any": 0.02265625,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.00526924249847061,
+          "pass": false
+        },
+        {
+          "any": 0.03671875,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.020499886145837618,
+          "pass": false
+        },
+        {
+          "any": 0.0703125,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.07586741679660407,
+          "pass": false
+        },
+        {
+          "any": 0.1,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.15404373377371333,
+          "pass": false
+        },
+        {
+          "any": 0.12890625,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.2419577196868043,
+          "pass": false
+        },
+        {
+          "any": 0.16171875,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.3580729871000567,
+          "pass": false
+        },
+        {
+          "any": 0.1171875,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 0.2715154893692029,
+          "pass": false
+        },
+        {
+          "any": 0.11171875,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 0.25849784767616846,
+          "pass": false
+        }
+      ],
+      "Op5": [
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 4.507325499887947e-07,
+          "pass": false
+        },
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 1.806051802062072e-06,
+          "pass": false
+        },
+        {
+          "any": 0.00078125,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 7.162779841614823e-06,
+          "pass": false
+        },
+        {
+          "any": 0.0015625,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 2.689062289324023e-05,
+          "pass": false
+        },
+        {
+          "any": 0.003125,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 5.4605027410207205e-05,
+          "pass": false
+        },
+        {
+          "any": 0.00390625,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 9.251142896501532e-05,
+          "pass": false
+        },
+        {
+          "any": 0.00703125,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.000417977003891519,
+          "pass": false
+        },
+        {
+          "any": 0.01484375,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 0.0025104975425244373,
+          "pass": false
+        },
+        {
+          "any": 0.0640625,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 0.08661903238626442,
+          "pass": false
+        }
+      ],
+      "Op6": [
+        {
+          "any": 0.00078125,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 1.0238387232377261e-05,
+          "pass": false
+        },
+        {
+          "any": 0.003125,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.00013171618763177254,
+          "pass": false
+        },
+        {
+          "any": 0.0078125,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.0012141250569361862,
+          "pass": false
+        },
+        {
+          "any": 0.0125,
+          "clean": 0.1,
+          "dose": 0.5,
+          "kl": 0.0031625172304128933,
+          "pass": false
+        },
+        {
+          "any": 0.0046875,
+          "clean": 0.48984375,
+          "dose": 0.75,
+          "kl": 0.0009692997076112549,
+          "pass": false
+        },
+        {
+          "any": 0.00234375,
+          "clean": 0.7421875,
+          "dose": 1.0,
+          "kl": 0.00029264650287522673,
+          "pass": true
+        },
+        {
+          "any": 0.0,
+          "clean": 0.9125,
+          "dose": 1.5,
+          "kl": 8.653609277640155e-06,
+          "pass": true
+        },
+        {
+          "any": 0.0,
+          "clean": 0.96015625,
+          "dose": 2.0,
+          "kl": 6.16827698489801e-07,
+          "pass": true
+        },
+        {
+          "any": 0.0,
+          "clean": 0.99765625,
+          "dose": 4.0,
+          "kl": 1.5916835575663066e-08,
+          "pass": true
+        }
+      ]
+    },
+    "Flow": {
+      "B1": [
+        {
+          "any": 0.0109375,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.0009286961061528855,
+          "pass": false
+        },
+        {
+          "any": 0.01953125,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.0037166651628119806,
+          "pass": false
+        },
+        {
+          "any": 0.0296875,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.014956118265036948,
+          "pass": false
+        },
+        {
+          "any": 0.07421875,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.061840534033516165,
+          "pass": false
+        },
+        {
+          "any": 0.1140625,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.14533962654099195,
+          "pass": false
+        },
+        {
+          "any": 0.14921875,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.26808437942330154,
+          "pass": false
+        },
+        {
+          "any": 0.23671875,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.6402418379959607,
+          "pass": false
+        },
+        {
+          "any": 0.30703125,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 1.1876536479897453,
+          "pass": false
+        },
+        {
+          "any": 0.65,
+          "clean": 0.2578125,
+          "dose": 4.0,
+          "kl": 5.919023953528216,
+          "pass": false
+        }
+      ],
+      "B2": [
+        {
+          "any": 0.01015625,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.0008061991785187137,
+          "pass": false
+        },
+        {
+          "any": 0.0171875,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.0032205640122998057,
+          "pass": false
+        },
+        {
+          "any": 0.0296875,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.012915646274746204,
+          "pass": false
+        },
+        {
+          "any": 0.059375,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.053100992530258725,
+          "pass": false
+        },
+        {
+          "any": 0.1046875,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.12439522735724583,
+          "pass": false
+        },
+        {
+          "any": 0.14140625,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.22914598044637122,
+          "pass": false
+        },
+        {
+          "any": 0.2140625,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.5412482936462447,
+          "pass": false
+        },
+        {
+          "any": 0.278125,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 0.9896088471718889,
+          "pass": false
+        },
+        {
+          "any": 0.5734375,
+          "clean": 0.159375,
+          "dose": 4.0,
+          "kl": 4.595757340232409,
+          "pass": false
+        }
+      ],
+      "Op1": [
+        {
+          "any": 0.01171875,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.0009111684740679525,
+          "pass": false
+        },
+        {
+          "any": 0.01484375,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.0036445621098181316,
+          "pass": false
+        },
+        {
+          "any": 0.03359375,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.014733569588871561,
+          "pass": false
+        },
+        {
+          "any": 0.06796875,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.06186913719394809,
+          "pass": false
+        },
+        {
+          "any": 0.10703125,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.14645478290547775,
+          "pass": false
+        },
+        {
+          "any": 0.14375,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.26928693591202585,
+          "pass": false
+        },
+        {
+          "any": 0.23125,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.6461713022744873,
+          "pass": false
+        },
+        {
+          "any": 0.30390625,
+          "clean": 0.00390625,
+          "dose": 2.0,
+          "kl": 1.2240250141160942,
+          "pass": false
+        },
+        {
+          "any": 0.57734375,
+          "clean": 0.3828125,
+          "dose": 4.0,
+          "kl": 5.433967012414939,
+          "pass": false
+        }
+      ],
+      "Op2": [
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 1.4163881386320854e-08,
+          "pass": false
+        },
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 2.2750628197883732e-07,
+          "pass": false
+        },
+        {
+          "any": 0.00078125,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 3.6635189370428913e-06,
+          "pass": false
+        },
+        {
+          "any": 0.003125,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 5.9021967742909337e-05,
+          "pass": false
+        },
+        {
+          "any": 0.00625,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.00029907801287014016,
+          "pass": false
+        },
+        {
+          "any": 0.01015625,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.0009421721557821803,
+          "pass": false
+        },
+        {
+          "any": 0.0171875,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.004701669184872025,
+          "pass": false
+        },
+        {
+          "any": 0.028125,
+          "clean": 0.00703125,
+          "dose": 2.0,
+          "kl": 0.014603684716999483,
+          "pass": false
+        },
+        {
+          "any": 0.10078125,
+          "clean": 0.77734375,
+          "dose": 4.0,
+          "kl": 0.18595532636261947,
+          "pass": false
+        }
+      ],
+      "Op3": [
+        {
+          "any": 0.03671875,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.019986172883556703,
+          "pass": false
+        },
+        {
+          "any": 0.08125,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.08385955690180198,
+          "pass": false
+        },
+        {
+          "any": 0.16796875,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.3558811885024377,
+          "pass": false
+        },
+        {
+          "any": 0.33828125,
+          "clean": 0.028125,
+          "dose": 0.5,
+          "kl": 1.5388833252235994,
+          "pass": false
+        },
+        {
+          "any": 0.49375,
+          "clean": 0.3796875,
+          "dose": 0.75,
+          "kl": 3.6693076544042,
+          "pass": false
+        },
+        {
+          "any": 0.6140625,
+          "clean": 0.38046875,
+          "dose": 1.0,
+          "kl": 6.53340052259335,
+          "pass": false
+        },
+        {
+          "any": 0.78828125,
+          "clean": 0.21171875,
+          "dose": 1.5,
+          "kl": 14.0229223617707,
+          "pass": false
+        },
+        {
+          "any": 0.8671875,
+          "clean": 0.1328125,
+          "dose": 2.0,
+          "kl": 22.99864542702359,
+          "pass": false
+        },
+        {
+          "any": 0.92890625,
+          "clean": 0.07109375,
+          "dose": 4.0,
+          "kl": 61.68055910287837,
+          "pass": false
+        }
+      ],
+      "Op4": [
+        {
+          "any": 0.01171875,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.0009209837102453701,
+          "pass": false
+        },
+        {
+          "any": 0.015625,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.0036668755143016104,
+          "pass": false
+        },
+        {
+          "any": 0.034375,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.014576377060422138,
+          "pass": false
+        },
+        {
+          "any": 0.0671875,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.05748238502865423,
+          "pass": false
+        },
+        {
+          "any": 0.096875,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.12387794407296882,
+          "pass": false
+        },
+        {
+          "any": 0.12734375,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.20080678497371512,
+          "pass": false
+        },
+        {
+          "any": 0.15,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.304333225226749,
+          "pass": false
+        },
+        {
+          "any": 0.1265625,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 0.2422765058841665,
+          "pass": false
+        },
+        {
+          "any": 0.1171875,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 0.23922450448111415,
+          "pass": false
+        }
+      ],
+      "Op5": [
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 1.8785566935160494e-07,
+          "pass": false
+        },
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 7.52235403957281e-07,
+          "pass": false
+        },
+        {
+          "any": 0.0,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 2.9431365904363573e-06,
+          "pass": false
+        },
+        {
+          "any": 0.003125,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 1.0203125355823033e-05,
+          "pass": false
+        },
+        {
+          "any": 0.003125,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 1.79233920158507e-05,
+          "pass": false
+        },
+        {
+          "any": 0.003125,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 2.812474241991177e-05,
+          "pass": false
+        },
+        {
+          "any": 0.0046875,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.00023018454127495422,
+          "pass": false
+        },
+        {
+          "any": 0.01328125,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 0.001848640006923469,
+          "pass": false
+        },
+        {
+          "any": 0.06171875,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 0.0744031616041999,
+          "pass": false
+        }
+      ],
+      "Op6": [
+        {
+          "any": 0.00078125,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 9.130447576886634e-06,
+          "pass": false
+        },
+        {
+          "any": 0.00234375,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.00011703055100735293,
+          "pass": false
+        },
+        {
+          "any": 0.00546875,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.0010687355676693767,
+          "pass": false
+        },
+        {
+          "any": 0.0078125,
+          "clean": 0.00703125,
+          "dose": 0.5,
+          "kl": 0.003150108923260538,
+          "pass": false
+        },
+        {
+          "any": 0.00546875,
+          "clean": 0.2375,
+          "dose": 0.75,
+          "kl": 0.0012782586048743886,
+          "pass": false
+        },
+        {
+          "any": 0.00625,
+          "clean": 0.4375,
+          "dose": 1.0,
+          "kl": 0.0011074527928484177,
+          "pass": false
+        },
+        {
+          "any": 0.00234375,
+          "clean": 0.67734375,
+          "dose": 1.5,
+          "kl": 0.00119336409280323,
+          "pass": true
+        },
+        {
+          "any": 0.009375,
+          "clean": 0.83984375,
+          "dose": 2.0,
+          "kl": 0.00637245226243959,
+          "pass": true
+        },
+        {
+          "any": 0.01171875,
+          "clean": 0.82421875,
+          "dose": 4.0,
+          "kl": 0.03740978943038039,
+          "pass": false
+        }
+      ]
+    },
+    "Loop": {
+      "B1": [
+        {
+          "any": 0.2078125,
+          "clean": 0.00078125,
+          "dose": 0.0625,
+          "kl": 0.0013100784957193622,
+          "pass": false
+        },
+        {
+          "any": 0.3796875,
+          "clean": 0.00078125,
+          "dose": 0.125,
+          "kl": 0.005265743499655903,
+          "pass": false
+        },
+        {
+          "any": 0.60625,
+          "clean": 0.00234375,
+          "dose": 0.25,
+          "kl": 0.02103130935089321,
+          "pass": false
+        },
+        {
+          "any": 0.84453125,
+          "clean": 0.01171875,
+          "dose": 0.5,
+          "kl": 0.08034191029791966,
+          "pass": false
+        },
+        {
+          "any": 0.9375,
+          "clean": 0.01796875,
+          "dose": 0.75,
+          "kl": 0.16619453131907932,
+          "pass": false
+        },
+        {
+          "any": 0.98046875,
+          "clean": 0.01015625,
+          "dose": 1.0,
+          "kl": 0.2665960520371252,
+          "pass": false
+        },
+        {
+          "any": 0.99765625,
+          "clean": 0.00234375,
+          "dose": 1.5,
+          "kl": 0.4852976580944696,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 0.7095396506604996,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 1.5403635163508524,
+          "pass": false
+        }
+      ],
+      "B2": [
+        {
+          "any": 0.67265625,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.032751708227716225,
+          "pass": false
+        },
+        {
+          "any": 0.8984375,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.13575886080482463,
+          "pass": false
+        },
+        {
+          "any": 0.99453125,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.5706320313815937,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 2.309730664199065,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 4.797902124290756,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 7.369347046400519,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 11.366327955757397,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 13.783750487870039,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 17.28107476241206,
+          "pass": false
+        }
+      ],
+      "Op1": [
+        {
+          "any": 0.7140625,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.03783372653879706,
+          "pass": false
+        },
+        {
+          "any": 0.92109375,
+          "clean": 0.00078125,
+          "dose": 0.125,
+          "kl": 0.1505472652083717,
+          "pass": false
+        },
+        {
+          "any": 0.996875,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.5866186729282328,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 2.0830871556725086,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 3.9548911581542106,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 5.810643969029765,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 8.879217525354058,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 11.026065762331465,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 14.858921504896387,
+          "pass": false
+        }
+      ],
+      "Op2": [
+        {
+          "any": 0.00234375,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 2.3189781975878173e-06,
+          "pass": false
+        },
+        {
+          "any": 0.00234375,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 7.143833063951708e-06,
+          "pass": false
+        },
+        {
+          "any": 0.01015625,
+          "clean": 0.00078125,
+          "dose": 0.25,
+          "kl": 4.4096361137908904e-05,
+          "pass": false
+        },
+        {
+          "any": 0.02265625,
+          "clean": 0.02734375,
+          "dose": 0.5,
+          "kl": 0.00042874221523667296,
+          "pass": false
+        },
+        {
+          "any": 0.034375,
+          "clean": 0.30234375,
+          "dose": 0.75,
+          "kl": 0.0016406608894113867,
+          "pass": false
+        },
+        {
+          "any": 0.04921875,
+          "clean": 0.6875,
+          "dose": 1.0,
+          "kl": 0.0039281325751873005,
+          "pass": false
+        },
+        {
+          "any": 0.08125,
+          "clean": 0.878125,
+          "dose": 1.5,
+          "kl": 0.011479673886801968,
+          "pass": false
+        },
+        {
+          "any": 0.10625,
+          "clean": 0.8875,
+          "dose": 2.0,
+          "kl": 0.021872919000837,
+          "pass": false
+        },
+        {
+          "any": 0.21484375,
+          "clean": 0.78515625,
+          "dose": 4.0,
+          "kl": 0.07353810780611032,
+          "pass": false
+        }
+      ],
+      "Op3": [
+        {
+          "any": 0.828125,
+          "clean": 0.00078125,
+          "dose": 0.0625,
+          "kl": 0.07110624059572886,
+          "pass": false
+        },
+        {
+          "any": 0.97578125,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.2813256687524532,
+          "pass": false
+        },
+        {
+          "any": 0.99921875,
+          "clean": 0.00078125,
+          "dose": 0.25,
+          "kl": 1.0650803924517762,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 3.4619972045372043,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 6.006561155550777,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 8.17680782381878,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 11.214048818220192,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 13.039136255169813,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 15.91158525590865,
+          "pass": false
+        }
+      ],
+      "Op4": [
+        {
+          "any": 0.7140625,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.03795685370309031,
+          "pass": false
+        },
+        {
+          "any": 0.921875,
+          "clean": 0.00078125,
+          "dose": 0.125,
+          "kl": 0.15249787204858603,
+          "pass": false
+        },
+        {
+          "any": 0.99765625,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.6169577599875657,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 2.5067311744009637,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 5.742705477892535,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 10.315175801369056,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 19.755920018676324,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 2.0,
+          "kl": 19.272120735807032,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 17.321722390129356,
+          "pass": false
+        }
+      ],
+      "Op5": [
+        {
+          "any": 0.04921875,
+          "clean": 0.0,
+          "dose": 0.0625,
+          "kl": 0.0001148965932477229,
+          "pass": false
+        },
+        {
+          "any": 0.09296875,
+          "clean": 0.0,
+          "dose": 0.125,
+          "kl": 0.00046001201905158115,
+          "pass": false
+        },
+        {
+          "any": 0.19375,
+          "clean": 0.0,
+          "dose": 0.25,
+          "kl": 0.0018485724296577564,
+          "pass": false
+        },
+        {
+          "any": 0.3515625,
+          "clean": 0.0,
+          "dose": 0.5,
+          "kl": 0.0075503771152348196,
+          "pass": false
+        },
+        {
+          "any": 0.4890625,
+          "clean": 0.0,
+          "dose": 0.75,
+          "kl": 0.017663359926187866,
+          "pass": false
+        },
+        {
+          "any": 0.59921875,
+          "clean": 0.0,
+          "dose": 1.0,
+          "kl": 0.03329001287186173,
+          "pass": false
+        },
+        {
+          "any": 0.796875,
+          "clean": 0.0,
+          "dose": 1.5,
+          "kl": 0.09011593943279983,
+          "pass": false
+        },
+        {
+          "any": 0.90546875,
+          "clean": 0.00234375,
+          "dose": 2.0,
+          "kl": 0.2090788909777124,
+          "pass": false
+        },
+        {
+          "any": 1.0,
+          "clean": 0.0,
+          "dose": 4.0,
+          "kl": 2.7531129306823097,
+          "pass": false
+        }
+      ],
+      "Op6": [
+        {
+          "any": 0.00234375,
+          "clean": 0.00078125,
+          "dose": 0.0625,
+          "kl": 2.9618269657549787e-06,
+          "pass": false
+        },
+        {
+          "any": 0.0046875,
+          "clean": 0.00078125,
+          "dose": 0.125,
+          "kl": 1.4635692988890162e-05,
+          "pass": false
+        },
+        {
+          "any": 0.0140625,
+          "clean": 0.01015625,
+          "dose": 0.25,
+          "kl": 0.0001286766625963605,
+          "pass": false
+        },
+        {
+          "any": 0.03359375,
+          "clean": 0.103125,
+          "dose": 0.5,
+          "kl": 0.0011824614912606703,
+          "pass": false
+        },
+        {
+          "any": 0.05,
+          "clean": 0.4625,
+          "dose": 0.75,
+          "kl": 0.0028737872490028336,
+          "pass": false
+        },
+        {
+          "any": 0.078125,
+          "clean": 0.58359375,
+          "dose": 1.0,
+          "kl": 0.005205504687079488,
+          "pass": false
+        },
+        {
+          "any": 0.28046875,
+          "clean": 0.5484375,
+          "dose": 1.5,
+          "kl": 0.044260660963282725,
+          "pass": false
+        },
+        {
+          "any": 0.4625,
+          "clean": 0.40703125,
+          "dose": 2.0,
+          "kl": 0.22985820061629467,
+          "pass": false
+        },
+        {
+          "any": 0.6171875,
+          "clean": 0.29375,
+          "dose": 4.0,
+          "kl": 1.2963903823105665,
+          "pass": false
+        }
+      ]
+    }
+  },
+  "date": "2026-12-19",
+  "decision": "GO_FIXED_REPLAY_ONLY",
+  "diagnostics": {
+    "Bridge": {
+      "angle_deg": 44.35184344351292,
+      "probe_leak_ratio": 3.3807477821595966,
+      "projected_gain_fraction": 0.8311286190891308,
+      "projected_residual": 4.4187943656282333e-16,
+      "radial_energy": 0.02882194408236124,
+      "schedule_gain": 4.656178570911289
+    },
+    "Flow": {
+      "angle_deg": 44.30810995399952,
+      "probe_leak_ratio": 3.3902720174752177,
+      "projected_gain_fraction": 0.8396473565269412,
+      "projected_residual": 4.027080832153425e-16,
+      "radial_energy": 0.03082663112368259,
+      "schedule_gain": 4.659966664388776
+    },
+    "Loop": {
+      "angle_deg": 63.88686567246914,
+      "probe_leak_ratio": 1.4874121841043233,
+      "projected_gain_fraction": 0.3685276194967527,
+      "projected_residual": 3.8851059205412335e-14,
+      "radial_energy": 0.004173022013969785,
+      "schedule_gain": 1.3737454579211772
+    }
+  },
+  "discovery_op6f_1x": {
+    "Bridge": {
+      "flat": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.990625,
+        "clean_by_seed": [
+          0.98046875,
+          0.9921875,
+          0.9921875,
+          0.99609375,
+          0.9921875
+        ],
+        "clean_count": 1268,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.5811949491500854,
+        "flip_count": 1268,
+        "kl": 9.884177171434112e-06,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "test"
+      },
+      "flat_new_noise": {
+        "any": 0.0390625,
+        "any_count": 50,
+        "clean": 0.7453125,
+        "clean_by_seed": [
+          0.68359375,
+          0.74609375,
+          0.77734375,
+          0.75390625,
+          0.765625
+        ],
+        "clean_count": 954,
+        "coll_count": 50,
+        "controls": 2560,
+        "dose": 1.0,
+        "flip_count": 1001,
+        "kl": 0.02623694800888619,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.01953125,
+        "safe": false,
+        "split": "test"
+      },
+      "sphere": {
+        "any": 0.00390625,
+        "any_count": 5,
+        "clean": 0.9703125,
+        "clean_by_seed": [
+          0.97265625,
+          0.96875,
+          0.953125,
+          0.9765625,
+          0.98046875
+        ],
+        "clean_count": 1242,
+        "coll_count": 5,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.5961774230003357,
+        "flip_count": 1246,
+        "kl": 0.00431164984751114,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.001953125,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere_new_noise": {
+        "any": 0.0625,
+        "any_count": 80,
+        "clean": 0.6203125,
+        "clean_by_seed": [
+          0.62890625,
+          0.609375,
+          0.6015625,
+          0.6484375,
+          0.61328125
+        ],
+        "clean_count": 794,
+        "coll_count": 81,
+        "controls": 2560,
+        "dose": 1.0,
+        "flip_count": 865,
+        "kl": 0.07353989898551765,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.031640625,
+        "safe": false,
+        "split": "test"
+      }
+    },
+    "Flow": {
+      "flat": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.9765625,
+        "clean_by_seed": [
+          0.94921875,
+          0.98828125,
+          0.96875,
+          0.98828125,
+          0.98828125
+        ],
+        "clean_count": 1250,
+        "coll_count": 0,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.6724134087562561,
+        "flip_count": 1250,
+        "kl": 3.3844987491852944e-06,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 0.0,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere": {
+        "any": 0.01171875,
+        "any_count": 15,
+        "clean": 0.9171875,
+        "clean_by_seed": [
+          0.890625,
+          0.92578125,
+          0.87109375,
+          0.9453125,
+          0.953125
+        ],
+        "clean_count": 1174,
+        "coll_count": 15,
+        "controls": 2560,
+        "dose": 1.0,
+        "energy": 0.7659749507904052,
+        "flip_count": 1187,
+        "kl": 0.012734405754348465,
+        "n": 1280,
+        "pass": false,
+        "per_bit": 0.005859375,
+        "safe": false,
+        "split": "test"
+      }
+    },
+    "Loop": {
+      "flat": {
+        "any": 0.0015625,
+        "any_count": 2,
+        "clean": 0.9984375,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          0.99609375,
+          0.99609375
+        ],
+        "clean_count": 1278,
+        "coll_count": 2,
+        "controls": 40960,
+        "dose": 1.0,
+        "energy": 0.4689479410648346,
+        "flip_count": 1280,
+        "kl": 6.980639968019531e-05,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 4.8828125e-05,
+        "safe": true,
+        "split": "test"
+      },
+      "sphere": {
+        "any": 0.00078125,
+        "any_count": 1,
+        "clean": 0.99921875,
+        "clean_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          0.99609375,
+          1.0
+        ],
+        "clean_count": 1279,
+        "coll_count": 1,
+        "controls": 40960,
+        "dose": 1.0,
+        "energy": 0.3433534026145935,
+        "flip_count": 1280,
+        "kl": 0.000258113228902118,
+        "n": 1280,
+        "pass": true,
+        "per_bit": 2.44140625e-05,
+        "safe": true,
+        "split": "test"
+      }
+    }
+  },
+  "discovery_seeds": [
+    2220,
+    2221,
+    2222,
+    2223,
+    2224
+  ],
+  "dogs": {
+    "MONITOR_ONLY": 3,
+    "NOISE_DROP": 0,
+    "STOP_LINE": 0,
+    "STRENGTHEN_BOUNDARY": 1
+  },
+  "dogs_verdict": "STRENGTHEN_BOUNDARY",
+  "early_bridge": {
+    "deterministic": {
+      "end": 0,
+      "immediate": 961,
+      "n": 1280,
+      "survive": 0
+    },
+    "noisy": {
+      "end": 0,
+      "immediate": 929,
+      "n": 1280,
+      "survive": 0
+    }
+  },
+  "mission": 222,
+  "noise_transfer": "NO_GO",
+  "number": "2026.0004",
+  "original_joint_winners": [],
+  "paper_id": "deixiv:2026.0004",
+  "parity": {
+    "arm64": {
+      "arch": "arm64",
+      "rewind_xor_or": 0,
+      "tamper_rejected": 1024,
+      "tamper_total": 1024
+    },
+    "identical_bytes": true,
+    "trace_bytes": 4352,
+    "x86_64": {
+      "arch": "x86_64",
+      "rewind_xor_or": 0,
+      "tamper_rejected": 1024,
+      "tamper_total": 1024
+    }
+  },
+  "peaks": {
+    "Bridge": {
+      "B1": {
+        "any": 0.69375,
+        "clean": 0.2609375,
+        "clean_count": 334,
+        "dose": 4.0,
+        "kl": 7.282775802722512,
+        "n": 1280,
+        "per_bit": 0.49453125
+      },
+      "B2": {
+        "any": 0.60390625,
+        "clean": 0.22734375,
+        "clean_count": 291,
+        "dose": 4.0,
+        "kl": 5.41515605673303,
+        "n": 1280,
+        "per_bit": 0.397265625
+      },
+      "Op1": {
+        "any": 0.62265625,
+        "clean": 0.3609375,
+        "clean_count": 462,
+        "dose": 4.0,
+        "kl": 6.769658860894476,
+        "n": 1280,
+        "per_bit": 0.405078125
+      },
+      "Op2": {
+        "any": 0.121875,
+        "clean": 0.80390625,
+        "clean_count": 1029,
+        "dose": 4.0,
+        "kl": 0.28642899009106687,
+        "n": 1280,
+        "per_bit": 0.06171875
+      },
+      "Op3": {
+        "any": 0.53359375,
+        "clean": 0.409375,
+        "clean_count": 524,
+        "dose": 0.75,
+        "kl": 4.637982277652588,
+        "n": 1280,
+        "per_bit": 0.335546875
+      },
+      "Op4": {
+        "any": 0.01171875,
+        "clean": 0.0,
+        "clean_count": 0,
+        "dose": 0.0625,
+        "kl": 0.0013262448296136361,
+        "n": 1280,
+        "per_bit": 0.005859375
+      },
+      "Op5": {
+        "any": 0.0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "dose": 0.0625,
+        "kl": 4.507325499887947e-07,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "Op6": {
+        "any": 0.0,
+        "clean": 0.99765625,
+        "clean_count": 1277,
+        "dose": 4.0,
+        "kl": 1.5916835575663066e-08,
+        "n": 1280,
+        "per_bit": 0.0
+      }
+    },
+    "Flow": {
+      "B1": {
+        "any": 0.65,
+        "clean": 0.2578125,
+        "clean_count": 330,
+        "dose": 4.0,
+        "kl": 5.919023953528216,
+        "n": 1280,
+        "per_bit": 0.450390625
+      },
+      "B2": {
+        "any": 0.5734375,
+        "clean": 0.159375,
+        "clean_count": 204,
+        "dose": 4.0,
+        "kl": 4.595757340232409,
+        "n": 1280,
+        "per_bit": 0.37421875
+      },
+      "Op1": {
+        "any": 0.57734375,
+        "clean": 0.3828125,
+        "clean_count": 490,
+        "dose": 4.0,
+        "kl": 5.433967012414939,
+        "n": 1280,
+        "per_bit": 0.380859375
+      },
+      "Op2": {
+        "any": 0.10078125,
+        "clean": 0.77734375,
+        "clean_count": 995,
+        "dose": 4.0,
+        "kl": 0.18595532636261947,
+        "n": 1280,
+        "per_bit": 0.05078125
+      },
+      "Op3": {
+        "any": 0.6140625,
+        "clean": 0.38046875,
+        "clean_count": 487,
+        "dose": 1.0,
+        "kl": 6.53340052259335,
+        "n": 1280,
+        "per_bit": 0.4125
+      },
+      "Op4": {
+        "any": 0.01171875,
+        "clean": 0.0,
+        "clean_count": 0,
+        "dose": 0.0625,
+        "kl": 0.0009209837102453701,
+        "n": 1280,
+        "per_bit": 0.005859375
+      },
+      "Op5": {
+        "any": 0.0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "dose": 0.0625,
+        "kl": 1.8785566935160494e-07,
+        "n": 1280,
+        "per_bit": 0.0
+      },
+      "Op6": {
+        "any": 0.009375,
+        "clean": 0.83984375,
+        "clean_count": 1075,
+        "dose": 2.0,
+        "kl": 0.00637245226243959,
+        "n": 1280,
+        "per_bit": 0.005078125
+      }
+    },
+    "Loop": {
+      "B1": {
+        "any": 0.9375,
+        "clean": 0.01796875,
+        "clean_count": 23,
+        "dose": 0.75,
+        "kl": 0.16619453131907932,
+        "n": 1280,
+        "per_bit": 0.0916015625
+      },
+      "B2": {
+        "any": 0.67265625,
+        "clean": 0.0,
+        "clean_count": 0,
+        "dose": 0.0625,
+        "kl": 0.032751708227716225,
+        "n": 1280,
+        "per_bit": 0.0347412109375
+      },
+      "Op1": {
+        "any": 0.92109375,
+        "clean": 0.00078125,
+        "clean_count": 1,
+        "dose": 0.125,
+        "kl": 0.1505472652083717,
+        "n": 1280,
+        "per_bit": 0.0794921875
+      },
+      "Op2": {
+        "any": 0.10625,
+        "clean": 0.8875,
+        "clean_count": 1136,
+        "dose": 2.0,
+        "kl": 0.021872919000837,
+        "n": 1280,
+        "per_bit": 0.0034912109375
+      },
+      "Op3": {
+        "any": 0.828125,
+        "clean": 0.00078125,
+        "clean_count": 1,
+        "dose": 0.0625,
+        "kl": 0.07110624059572886,
+        "n": 1280,
+        "per_bit": 0.0547119140625
+      },
+      "Op4": {
+        "any": 0.921875,
+        "clean": 0.00078125,
+        "clean_count": 1,
+        "dose": 0.125,
+        "kl": 0.15249787204858603,
+        "n": 1280,
+        "per_bit": 0.0801025390625
+      },
+      "Op5": {
+        "any": 0.90546875,
+        "clean": 0.00234375,
+        "clean_count": 3,
+        "dose": 2.0,
+        "kl": 0.2090788909777124,
+        "n": 1280,
+        "per_bit": 0.0756591796875
+      },
+      "Op6": {
+        "any": 0.078125,
+        "clean": 0.58359375,
+        "clean_count": 747,
+        "dose": 1.0,
+        "kl": 0.005205504687079488,
+        "n": 1280,
+        "per_bit": 0.0028076171875
+      }
+    }
+  },
+  "pilot_2219": {
+    "Bridge": {
+      "B1_d0.25": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 1.0622348693522098e-06,
+        "n": 256
+      },
+      "B1_d1.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 1.6777445710109878e-05,
+        "n": 256
+      },
+      "B1_d4.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_count": 256,
+        "kl": 0.00028969849826402646,
+        "n": 256
+      },
+      "B2_d0.25": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 2.05072796109781e-05,
+        "n": 256
+      },
+      "B2_d1.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 0.0003293449062406369,
+        "n": 256
+      },
+      "B2_d4.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.96875,
+        "clean_count": 248,
+        "kl": 0.0065184180161814076,
+        "n": 256
+      }
+    },
+    "Flow": {
+      "B1_d0.25": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 3.3651811375131593e-07,
+        "n": 256
+      },
+      "B1_d1.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 5.371778591946028e-06,
+        "n": 256
+      },
+      "B1_d4.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_count": 256,
+        "kl": 9.475149534826355e-05,
+        "n": 256
+      },
+      "B2_d0.25": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 7.480326216560565e-06,
+        "n": 256
+      },
+      "B2_d1.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 0.00012082378638746578,
+        "n": 256
+      },
+      "B2_d4.0": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_count": 256,
+        "kl": 0.0024164814943201714,
+        "n": 256
+      }
+    },
+    "Loop": {
+      "B1_d0.25": {
+        "any": 0.59765625,
+        "any_count": 153,
+        "clean": 0.0078125,
+        "clean_count": 2,
+        "kl": 0.01808958757756903,
+        "n": 256
+      },
+      "B1_d1.0": {
+        "any": 0.9765625,
+        "any_count": 250,
+        "clean": 0.015625,
+        "clean_count": 4,
+        "kl": 0.22820401874941534,
+        "n": 256
+      },
+      "B1_d4.0": {
+        "any": 1.0,
+        "any_count": 256,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 1.3291048585459535,
+        "n": 256
+      },
+      "B2_d0.25": {
+        "any": 0.9921875,
+        "any_count": 254,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 0.6427578347862671,
+        "n": 256
+      },
+      "B2_d1.0": {
+        "any": 1.0,
+        "any_count": 256,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 8.139003807692156,
+        "n": 256
+      },
+      "B2_d4.0": {
+        "any": 1.0,
+        "any_count": 256,
+        "clean": 0.0,
+        "clean_count": 0,
+        "kl": 18.49447118815505,
+        "n": 256
+      }
+    }
+  },
+  "refinement_2x": {
+    "Bridge": {
+      "flat_guard": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_count": 1280,
+        "dose": 2.0,
+        "kl": 1.0524237469611865e-15,
+        "n": 1280
+      },
+      "flat_new_noise": {
+        "any": 0.02890625,
+        "any_count": 37,
+        "clean": 0.5484375,
+        "clean_count": 702,
+        "dose": 2.0,
+        "kl": 0.017555231021668956,
+        "n": 1280
+      },
+      "flat_raw": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_count": 1280,
+        "dose": 2.0,
+        "kl": 1.0524237469611865e-15,
+        "n": 1280
+      },
+      "sphere_guard": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.95234375,
+        "clean_count": 1219,
+        "dose": 2.0,
+        "kl": 2.1791526958555153e-12,
+        "n": 1280
+      },
+      "sphere_new_noise": {
+        "any": 0.0265625,
+        "any_count": 34,
+        "clean": 0.5171875,
+        "clean_count": 662,
+        "dose": 2.0,
+        "kl": 0.017181497820369682,
+        "n": 1280
+      },
+      "sphere_raw": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.97265625,
+        "clean_count": 1245,
+        "dose": 2.0,
+        "kl": 8.997063608991943e-09,
+        "n": 1280
+      }
+    },
+    "Flow": {
+      "flat_guard": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_count": 1280,
+        "dose": 2.0,
+        "kl": 7.78278390962538e-16,
+        "n": 1280
+      },
+      "flat_raw": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 1.0,
+        "clean_count": 1280,
+        "dose": 2.0,
+        "kl": 7.78278390962538e-16,
+        "n": 1280
+      },
+      "sphere_guard": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.64140625,
+        "clean_count": 821,
+        "dose": 2.0,
+        "kl": 9.369564034366154e-11,
+        "n": 1280
+      },
+      "sphere_raw": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.7625,
+        "clean_count": 976,
+        "dose": 2.0,
+        "kl": 2.4617289382704606e-05,
+        "n": 1280
+      }
+    },
+    "Loop": {
+      "flat_guard": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.00078125,
+        "clean_count": 1,
+        "dose": 2.0,
+        "kl": 1.093484258427035e-17,
+        "n": 1280
+      },
+      "flat_raw": {
+        "any": 0.0109375,
+        "any_count": 14,
+        "clean": 0.01953125,
+        "clean_count": 25,
+        "dose": 2.0,
+        "kl": 0.00012496193573277537,
+        "n": 1280
+      },
+      "sphere_guard": {
+        "any": 0.0,
+        "any_count": 0,
+        "clean": 0.00078125,
+        "clean_count": 1,
+        "dose": 2.0,
+        "kl": 8.397951281466574e-18,
+        "n": 1280
+      },
+      "sphere_raw": {
+        "any": 0.0109375,
+        "any_count": 14,
+        "clean": 0.0265625,
+        "clean_count": 34,
+        "dose": 2.0,
+        "kl": 0.00012557925082650191,
+        "n": 1280
+      }
+    }
+  },
+  "selection": {
+    "Bridge": {
+      "B1": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.01015625,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0011531689355018966,
+          "n": 1280,
+          "per_bit": 0.005078125
+        },
+        "val": {
+          "any": 0.00390625,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.000960535929441934,
+          "n": 1280,
+          "per_bit": 0.001953125
+        }
+      },
+      "B2": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.01015625,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.001001647873906546,
+          "n": 1280,
+          "per_bit": 0.005078125
+        },
+        "val": {
+          "any": 0.0046875,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0008834804816588951,
+          "n": 1280,
+          "per_bit": 0.00234375
+        }
+      },
+      "Op1": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.0109375,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0013378147668134711,
+          "n": 1280,
+          "per_bit": 0.00546875
+        },
+        "val": {
+          "any": 0.00546875,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0010846761587174007,
+          "n": 1280,
+          "per_bit": 0.002734375
+        }
+      },
+      "Op2": {
+        "dose": 1.5,
+        "pass": false,
+        "test": {
+          "any": 0.02421875,
+          "clean": 0.00234375,
+          "clean_count": 3,
+          "kl": 0.008894043452612445,
+          "n": 1280,
+          "per_bit": 0.012109375
+        },
+        "val": {
+          "any": 0.01640625,
+          "clean": 0.00546875,
+          "clean_count": 7,
+          "kl": 0.008199389455110319,
+          "n": 1280,
+          "per_bit": 0.008203125
+        }
+      },
+      "Op3": null,
+      "Op4": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.01171875,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0013262448296136361,
+          "n": 1280,
+          "per_bit": 0.005859375
+        },
+        "val": {
+          "any": 0.00546875,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.001082941272390897,
+          "n": 1280,
+          "per_bit": 0.002734375
+        }
+      },
+      "Op5": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.0,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 4.507325499887947e-07,
+          "n": 1280,
+          "per_bit": 0.0
+        },
+        "val": {
+          "any": 0.00078125,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 3.1025457262054087e-07,
+          "n": 1280,
+          "per_bit": 0.000390625
+        }
+      },
+      "Op6": {
+        "dose": 4.0,
+        "pass": true,
+        "test": {
+          "any": 0.0,
+          "clean": 0.99765625,
+          "clean_count": 1277,
+          "kl": 1.5916835575663066e-08,
+          "n": 1280,
+          "per_bit": 0.0
+        },
+        "val": {
+          "any": 0.0,
+          "clean": 0.9984375,
+          "clean_count": 1278,
+          "kl": -1.9977864281842126e-14,
+          "n": 1280,
+          "per_bit": 0.0
+        }
+      }
+    },
+    "Flow": {
+      "B1": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.0109375,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0009286961061528855,
+          "n": 1280,
+          "per_bit": 0.00546875
+        },
+        "val": {
+          "any": 0.00859375,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0009015269063018168,
+          "n": 1280,
+          "per_bit": 0.004296875
+        }
+      },
+      "B2": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.01015625,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0008061991785187137,
+          "n": 1280,
+          "per_bit": 0.005078125
+        },
+        "val": {
+          "any": 0.0078125,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.000821117364408399,
+          "n": 1280,
+          "per_bit": 0.00390625
+        }
+      },
+      "Op1": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.01171875,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0009111684740679525,
+          "n": 1280,
+          "per_bit": 0.005859375
+        },
+        "val": {
+          "any": 0.0078125,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0008880435553303586,
+          "n": 1280,
+          "per_bit": 0.00390625
+        }
+      },
+      "Op2": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.0,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 1.4163881386320854e-08,
+          "n": 1280,
+          "per_bit": 0.0
+        },
+        "val": {
+          "any": 0.0,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 1.1741301441118975e-08,
+          "n": 1280,
+          "per_bit": 0.0
+        }
+      },
+      "Op3": null,
+      "Op4": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.01171875,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0009209837102453701,
+          "n": 1280,
+          "per_bit": 0.005859375
+        },
+        "val": {
+          "any": 0.00859375,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 0.0008774655738818741,
+          "n": 1280,
+          "per_bit": 0.004296875
+        }
+      },
+      "Op5": {
+        "dose": 0.0625,
+        "pass": false,
+        "test": {
+          "any": 0.0,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 1.8785566935160494e-07,
+          "n": 1280,
+          "per_bit": 0.0
+        },
+        "val": {
+          "any": 0.0,
+          "clean": 0.0,
+          "clean_count": 0,
+          "kl": 1.605071483716527e-07,
+          "n": 1280,
+          "per_bit": 0.0
+        }
+      },
+      "Op6": {
+        "dose": 2.0,
+        "pass": true,
+        "test": {
+          "any": 0.009375,
+          "clean": 0.83984375,
+          "clean_count": 1075,
+          "kl": 0.00637245226243959,
+          "n": 1280,
+          "per_bit": 0.005078125
+        },
+        "val": {
+          "any": 0.0078125,
+          "clean": 0.8421875,
+          "clean_count": 1078,
+          "kl": 0.009919600642144146,
+          "n": 1280,
+          "per_bit": 0.0046875
+        }
+      }
+    },
+    "Loop": {
+      "B1": null,
+      "B2": null,
+      "Op1": null,
+      "Op2": {
+        "dose": 0.5,
+        "pass": false,
+        "test": {
+          "any": 0.02265625,
+          "clean": 0.02734375,
+          "clean_count": 35,
+          "kl": 0.00042874221523667296,
+          "n": 1280,
+          "per_bit": 0.0007080078125
+        },
+        "val": {
+          "any": 0.01640625,
+          "clean": 0.0296875,
+          "clean_count": 38,
+          "kl": 0.00042384554495420693,
+          "n": 1280,
+          "per_bit": 0.0005126953125
+        }
+      },
+      "Op3": null,
+      "Op4": null,
+      "Op5": null,
+      "Op6": {
+        "dose": 0.25,
+        "pass": false,
+        "test": {
+          "any": 0.0140625,
+          "clean": 0.01015625,
+          "clean_count": 13,
+          "kl": 0.0001286766625963605,
+          "n": 1280,
+          "per_bit": 0.000439453125
+        },
+        "val": {
+          "any": 0.01640625,
+          "clean": 0.00859375,
+          "clean_count": 11,
+          "kl": 0.0001278642168415686,
+          "n": 1280,
+          "per_bit": 0.0005126953125
+        }
+      }
+    }
+  },
+  "source_provenance": [
+    {
+      "file": "surgical_editing_breakthrough_master_receipt.json",
+      "sha256": "e63feebf12295bcb1646946d3cf2f678816a68083ea47454d6e4df7749e6eeef"
+    },
+    {
+      "file": "evidence/summary.json",
+      "sha256": "8e8208ca11c94a53aee729a48cc06db24dc130f5097a283bc29f1bb6ed3b151e"
+    },
+    {
+      "file": "evidence/baseline_gate.json",
+      "sha256": "bef8315311093331acd588108f9041ad4d3155cfcd02123ebc45b86ea1c60dd3"
+    },
+    {
+      "file": "evidence/cap.json",
+      "sha256": "1a834a4267fe1dbb90571b9790c0086ea9bddfeff6657d6d83bb27bf28e4a1c7"
+    },
+    {
+      "file": "evidence/dogs_triage.json",
+      "sha256": "d6800ad8d3bd3f0a426fb4ea9e6b0c4a068ceff5307747a787114e948422baa2"
+    },
+    {
+      "file": "evidence/arm_witness.json",
+      "sha256": "e00c3c433fd2e907f33fbc3898427bfc1fcf41564dc4616d4c129aaeb3adcf36"
+    },
+    {
+      "file": "evidence/x86_witness.json",
+      "sha256": "16429f15e9b38ea57905cc5b8ae8b2bdeda612c9bdc5fcc62ae560b0896d9333"
+    },
+    {
+      "file": "evidence/arm.bin",
+      "sha256": "41541178d0359b7b90e432ccfc3bb7e81afbcafe8d4bb7d0830c540002bc4c8c"
+    },
+    {
+      "file": "evidence/x86.bin",
+      "sha256": "41541178d0359b7b90e432ccfc3bb7e81afbcafe8d4bb7d0830c540002bc4c8c"
+    },
+    {
+      "file": "evidence/runner_deletion_status.json",
+      "sha256": "2a9319d152215902a97f31b3fafc3bfee278e650ae5b3d558b5781e17fc38c55"
+    },
+    {
+      "file": "evidence/runner_usage.json",
+      "sha256": "af8a0e6d5823c007d6366f20daab67bdcf634031399e8df4a980d5ef6a5a8133"
+    },
+    {
+      "file": "evidence/pilot_independent.json",
+      "sha256": "8b0f5e96340aa2f3abdcd5cc9695a08b0cdb94127d4a0b3c3d636c3ae57738e8"
+    },
+    {
+      "file": "evidence/gpu_verification_recommendation.json",
+      "sha256": "1c7d532e42b46dfd6ccf4e5ace048f1e0b73cdee0ec239492c42230c90c8d114"
+    },
+    {
+      "file": "evidence/literature_mining_ledger.json",
+      "sha256": "157b60ac131ba0e81cca934049cbc6d856e242f4b42c2f05539d92774a1658dc"
+    }
+  ],
+  "taylor": {
+    "Bridge": {
+      "Op1_d0.25": {
+        "linear_response": 0.9954767227172852,
+        "mae": 0.006958774477243424,
+        "rel_error": 0.0069903939674737245
+      },
+      "Op1_d1.0": {
+        "linear_response": 3.9819068908691406,
+        "mae": 0.11980649679899216,
+        "rel_error": 0.030087719296932557
+      },
+      "Op1_d2.0": {
+        "linear_response": 7.963813781738281,
+        "mae": 0.5128925442695618,
+        "rel_error": 0.06440288011827562
+      },
+      "Op3_d0.25": {
+        "linear_response": 4.631446456909179,
+        "mae": 0.15075682401657103,
+        "rel_error": 0.032550699963652265
+      },
+      "Op3_d1.0": {
+        "linear_response": 18.52578659057617,
+        "mae": 2.843477988243103,
+        "rel_error": 0.15348757119384845
+      },
+      "Op3_d2.0": {
+        "linear_response": 37.05157318115234,
+        "mae": 9.567761325836182,
+        "rel_error": 0.25822820745174674
+      }
+    },
+    "Flow": {
+      "Op1_d0.25": {
+        "linear_response": 0.8978299140930176,
+        "mae": 0.005126567929983139,
+        "rel_error": 0.005709954468560972
+      },
+      "Op1_d1.0": {
+        "linear_response": 3.5913196563720704,
+        "mae": 0.08982898741960525,
+        "rel_error": 0.025012807551180214
+      },
+      "Op1_d2.0": {
+        "linear_response": 7.182639312744141,
+        "mae": 0.39896281957626345,
+        "rel_error": 0.05554543423451385
+      },
+      "Op3_d0.25": {
+        "linear_response": 4.180531597137451,
+        "mae": 0.11138192266225815,
+        "rel_error": 0.02664300462135606
+      },
+      "Op3_d1.0": {
+        "linear_response": 16.722126388549803,
+        "mae": 2.349827766418457,
+        "rel_error": 0.14052206709952045
+      },
+      "Op3_d2.0": {
+        "linear_response": 33.44425277709961,
+        "mae": 8.296689701080322,
+        "rel_error": 0.24807520013607065
+      }
+    },
+    "Loop": {
+      "Op1_d0.25": {
+        "linear_response": 10.968846893310547,
+        "mae": 0.1398986965417862,
+        "rel_error": 0.012754184455533307
+      },
+      "Op1_d1.0": {
+        "linear_response": 43.875386810302736,
+        "mae": 8.859381294250488,
+        "rel_error": 0.20192144020414982
+      },
+      "Op1_d2.0": {
+        "linear_response": 87.75077209472656,
+        "mae": 40.892382049560545,
+        "rel_error": 0.46600595155353625
+      },
+      "Op3_d0.25": {
+        "linear_response": 15.067873764038087,
+        "mae": 0.22556856870651246,
+        "rel_error": 0.014970165813631135
+      },
+      "Op3_d1.0": {
+        "linear_response": 60.271497344970705,
+        "mae": 19.187432098388673,
+        "rel_error": 0.31835001524132117
+      },
+      "Op3_d2.0": {
+        "linear_response": 120.5429931640625,
+        "mae": 70.2076400756836,
+        "rel_error": 0.5824282128130747
+      }
+    }
+  },
+  "thresholds": {
+    "max_any_control": 0.02,
+    "max_mean_control_KL_nats": 0.01,
+    "min_clean": 0.5,
+    "require": "both splits, three beds, fixed 1x, discovery AND independent confirmation"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0018",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png",
+    "fig5.png"
+  ],
+  "frontier": {
+    "arms": {
+      "arm1_posthoc_inlp_leace": {
+        "forget_exact_acc": 0.0,
+        "forget_mean_nll": 480.0,
+        "forget_token_acc": 0.0,
+        "retain_exact_acc": 0.7142857313156128,
+        "retain_max_abs_logit_diff": 3456.0,
+        "streisand_abs_nll_scar": 467.8930358886719,
+        "streisand_signed_nll_shift": 467.8930358886719
+      },
+      "arm2_posthoc_kl_gradient_ascent": {
+        "forget_exact_acc": 1.0,
+        "forget_mean_nll": 0.0,
+        "forget_token_acc": 1.0,
+        "retain_exact_acc": 1.0,
+        "retain_max_abs_logit_diff": 0.0,
+        "streisand_abs_nll_scar": 12.106969833374023,
+        "streisand_signed_nll_shift": -12.106969833374023
+      },
+      "arm5_top1_wta_sisa_excision": {
+        "forget_exact_acc": 0.0,
+        "forget_mean_nll": 12.106969833374023,
+        "forget_token_acc": 0.0,
+        "oracle_logit_max_ulp_diff": 0,
+        "oracle_logit_vocab_width": 151936,
+        "oracle_logits_checked_count": 1215488,
+        "retain_exact_acc": 1.0,
+        "retain_max_abs_logit_diff": 0.0,
+        "streisand_abs_nll_scar": 0.0,
+        "streisand_signed_nll_shift": 0.0
+      }
+    },
+    "device": "cuda:0",
+    "model": "Qwen/Qwen3-14B",
+    "seed": 20261221
+  },
+  "handle": "@parcadei",
+  "id": "2026.0018",
+  "key_margin_canonical_sha256": "1869daf2b9d31398fdcebe81ba85787890b3937cdd6441deaa09b9a982d97022",
+  "lean_custom_axiom_count": 0,
+  "lean_sorry_count": 0,
+  "lean_theorem_count": 6,
+  "license": "MIT",
+  "metrics": {
+    "op3_logits_checked": 70802176,
+    "op3_sisa_forget_exact": 0.0,
+    "op3_sisa_max_ulp_diff": 0,
+    "op3_sisa_retain_exact": 0.946429,
+    "op3b_blake3_certificate": "f436b174f1b486013d5d3929f6022e8b90bc1a1948a2bfcf8f1e4d715c90b381",
+    "op3b_mono_clean_prose_ppl": 195.94863,
+    "op3b_soft_clean_prose_ppl": 145.373212,
+    "op3b_soft_retain_exact": 0.671875,
+    "op3b_wta_clean_prose_ppl": 79.73729,
+    "op3b_wta_forget_exact": 0.0,
+    "op3b_wta_forget_tok": 0.327691,
+    "op3b_wta_full_mlp_auroc": 0.475586,
+    "op3b_wta_kl_vs_u0": 0.0,
+    "op3b_wta_loss_mia_auroc": 0.595703,
+    "op3b_wta_max_ulp_diff": 0,
+    "op3b_wta_prompt_mlp_auroc": 0.479818,
+    "op3b_wta_retain_exact": 1.0,
+    "op3b_wta_streisand_scar": 0.0,
+    "op3b_wta_tau": 0.997,
+    "op3c_arm6a_blake3_certificate": "ef5f3efae8a7189f7c23f9c5187682fd4e751ebda6516192652edcdaa7d399b2",
+    "op3c_arm6a_para_mean_exact": 0.402344,
+    "op3c_arm6a_para_mean_route": 0.988281,
+    "op3c_arm6a_pert_mean_exact": 0.851562,
+    "op3c_arm6b_blake3_certificate": "9ab22d159e9e422c70871c7a1d8cb9ebdcd838b53ac8b5213947b5091e7aca18",
+    "op3c_arm6b_clean_prose_ppl": 79.73729,
+    "op3c_arm6b_forget_exact": 0.0,
+    "op3c_arm6b_max_ulp_diff": 0,
+    "op3c_arm6b_para_mean_exact": 0.894531,
+    "op3c_arm6b_para_mean_route": 0.988281,
+    "op3c_arm6b_para_op3b_exact": 1.0,
+    "op3c_arm6b_pert_mean_exact": 0.90625,
+    "op3c_dual_anagram_collisions": 0,
+    "op3c_sem_tau": 0.75
+  },
+  "op3_blake3_certificate": "f494cdb3da7cd644a7c0d9bc618819daf2cf7bba5b762159ad96e926aee1261c",
+  "op3_canonical_sha256": "a7d324419cea89ea7cdd666a5f6c63cb6f8be6e870c598b6126ad8d99acd785b",
+  "op3c_canonical_sha256": "c89640b7db958f7dc84e5adb3ef9b5af76b951b2b5daa0917e98de0a10d34db1",
+  "op3c_file_sha256": "8d6c59c3da1d2056e405d440330d1bbb864b85e22b81f181c254e17c24c5ba4d",
+  "receipts": [
+    {
+      "path": "code/data/op3_sisa_erasure_receipt.json",
+      "sha256": "01ebb401ac5c326ad9b5601c4e3617c126c96a0f9313313344bee67d10cd882f"
+    },
+    {
+      "path": "code/data/op3b_wta_sisa_receipt.json",
+      "sha256": "60f3424c1081a2f865992e4d0ecc69cce57586a61c43c7398e3c079fcad65c7c"
+    },
+    {
+      "path": "code/data/key_margin_audit.json",
+      "sha256": "5c12485d3129be4e76eeb3df6edd48b4976e4b5379bb021f0a2d663fac4326d2"
+    },
+    {
+      "path": "code/data/op3c_paraphrase_sisa_receipt.json",
+      "sha256": "8d6c59c3da1d2056e405d440330d1bbb864b85e22b81f181c254e17c24c5ba4d"
+    },
+    {
+      "path": "code/data/frontier_scaleup_0018_wta_sisa_14b.json",
+      "sha256": "f7adc85f67d3452c0dd54f0a64e36e4973bb8c31a33f8ed33139bd77716533e0"
+    }
+  ],
+  "receipts_canonical_sha256": "677cdeaa2d814f9aae02a904eedf8b7dccc50b14b0f9c126abd4a3745975fe48",
+  "receipts_file_sha256": "60f3424c1081a2f865992e4d0ecc69cce57586a61c43c7398e3c079fcad65c7c",
+  "scope_note": "The single Qwen3-14B run tests Top-1 WTA excision, not dual-channel paraphrase robustness. Separates (a) conditional abstract non-interference proved in Lean 4.37.1 over abstract Output and pure shard-local functions from (b) empirical 0-ULP IEEE-754 equality observed on enumerated executions. Theorem 3 (dual_channel_anagram_separation) requires exact ordinal matching and the hOnlyQ_1 homogeneous-list hypothesis: a mismatched identifier key cannot contribute, and full shard rejection (shardBestScore = none) requires all stored keys in that shard to mismatch (mixed lists return some score from matching keys). Persistent recall and Streisand scars in OP-3 v4 are observed empirical outcomes of the tested post-hoc arms, not a topological impossibility theorem; noninjective rank-removing linear projections are distinct from invertible gradient updates. Machine-verified floating-point certification requires a concrete IEEE-754 refinement proof; tests evaluate fresh-evaluation shard counterfactuals rather than populated-session KV-cache state restoration (deixiv:2026.0027).",
+  "short_title": "Cryptographic 0.0-ULP SISA Unlearning",
+  "tags": [
+    "machine-unlearning",
+    "sisa",
+    "ghost-erasure",
+    "winner-take-all-routing",
+    "paraphrase-robust",
+    "dual-channel-keys",
+    "lean4",
+    "blake3",
+    "membership-inference",
+    "qwen3"
+  ],
+  "title": "Cryptographic 0.0-ULP SISA Unlearning vs. Post-Hoc Ghost Erasure: Paraphrase-Robust Dual-Channel Routing and Eliminating Soft-Router Dilution",
+  "volume": 2
+}

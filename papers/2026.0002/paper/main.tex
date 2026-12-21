@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{float}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{proposition}{Proposition}
+
+\input{generated_macros.tex}
+
+\title{\textbf{Shared Recall, Asymmetric Copy, and the Decode--Control Gap\\in Hybrid Gated DeltaNet and Full-Attention Models}}
+\author{dei (\texttt{@parcadei})\\deixiv:2026.0002 $\cdot$ Mechanistic Interpretability Series (Volume I)}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+In a frozen hybrid language model that interleaves Gated DeltaNet (GDN) layers with full attention (FA), which mixers route factual recall, multi-step substitution, and in-context copy? And when a linear probe reads a concept perfectly from an internal residual stream, does that readout imply behavioral control?
+
+\textbf{Methods.} We audit frozen BF16 \ModelName{} (\NGDN{} GDN and \NFA{} FA layers, \ParamCount{} parameters, revision \texttt{\ModelRevShort}) across five stages on a \SelectedPairs{}-pair native-correct suite (\DistinctPrompts{} distinct prompts), an unscreened arithmetic-order diagnostic, and a red/blue key-value editing test. We patch every mixer block, MLP, and head individually, pool top sites on a 24/24 pair split, compare raw linear ridge probes with 4$\times$ TopK sparse autoencoders (SAEs) at matched steering norm, verify Stage~1 Gram summaries in 160-bit MPFR, check a reversible C99 integer witness derived from Stage~2 bytes, and anchor mechanisms on a separate five-seed synthetic suite (\SynParams{} parameters) with Cayley/modular trace parity.
+
+\textbf{Results.} Full attention dominates mean block recovery on all three tasks (A: \AFaRec{}\% vs.\ \AGdnRec{}\%; B: \BFaRec{}\% vs.\ \BGdnRec{}\%; C: \CFaRec{}\% vs.\ \CGdnRec{}\%). At head resolution, however, GDN \ABestGdnHead{} restores \ABestGdnRec{}\% on factual recall, descriptively close to FA \ABestFaHead{} (\ABestFaRec{}\%), whereas on last-write copy GDN \CBestGdnHead{} restores \CBestGdnRec{}\% versus FA \CBestFaHead{} (\CBestFaRec{}\%). The top-ranked eight combined blocks (four FA and four GDN) restore \BlkBothTwentyFiveKI{}\% knock-in and remove \BlkBothTwentyFiveKO{}\% knock-out. On unscreened order prompts, accuracy falls from \OrdZeroNative{}/48 (lag~0) to \OrdFortyEightNative{}/48 (lag~48) and \OrdNinetySixNative{}/48 (lag~96), yet layer-30 probes decode order at 48/48 at all four tested lags. In the red/blue test, despite 64/64 decoding, matched-norm steering produces 0/32 target flips for both linear probes and SAEs.
+
+\textbf{Scope.} Findings cover one frozen checkpoint, seed~219, repeated-template prompts, and one controlled synthetic analogue. Query-site swaps measure routing rather than exclusive storage. MPFR enclosures certify post-processing of rounded GPU operands, and integer witnesses do not imply cross-platform floating-point equality.
+\end{abstract}
+
+\section{Introduction}
+
+Hybrid sequence models pair linear-time recurrent mixers with periodic full-attention layers to reduce the number of layers incurring quadratic attention compute and linearly growing key-value cache storage relative to an all-attention transformer. Practitioners often picture a tidy division of labor in which recurrent layers handle local context and full-attention layers handle retrieval and copy \citep{yang2024gated,dao2024transformers}. That picture guides pruning, safety monitoring, and targeted editing, yet it rests on intuition rather than direct causal measurement in production weights.
+
+Worst-case theory sharpens the stakes. Finding minimal sufficient circuits in unconstrained networks is NP-hard, and certifying global sufficiency is $\Sigma_2^p$-hard \citep{adolfi2025complexity,hadad2026formal}. Even so, empirical researchers ask whether gradient-trained hybrid models settle into simple, separable, easily editable circuits in practice. Measuring real hybrid weights directly tests whether the clean-division story holds on factual recall, two-step substitution, copy, order tracking, and activation steering.
+
+We find a more nuanced pattern in frozen \ModelName{}. Full attention leads on average across all three patched task families and strongly dominates last-write copy, but Gated DeltaNet achieves nearly equal best-head recovery on factual recall and supplies half of the top-ranked eight-block set whose mean per-pair normalized knock-in recovery reaches \BlkBothTwentyFiveKI{}\% on held-out pairs. At the same time, internal readability decouples from both output computation and editability: layer-30 probes decode operation order at 100\% even when arithmetic accuracy hits zero, and despite 64/64 linear and SAE decoding on a color-copy task, matched-norm steering produces zero clean flips.
+
+This paper makes three focused contributions grounded in SHA-256-sealed receipts. First, we map query-site routing and pooled recovery across all 32 mixers, 32 MLPs, and 896 heads of \ModelName{} (Sections~\ref{sec:routing} and~\ref{sec:pooled}). Second, we document two empirical dissociations: decode-versus-output failure on operation order and observability-versus-controllability failure on residual editing (Sections~\ref{sec:order} and~\ref{sec:control}). Third, we separate decay from effective signed readout with 160-bit MPFR post-processing checks, check a reversible C99 integer witness derived from Stage~2 bytes, prove an elementary affine non-commutation counterexample, and anchor the real-weight findings on a separate five-seed synthetic benchmark with Cayley/modular trace parity (Sections~\ref{sec:dynamics}--\ref{sec:verify}).
+
+\section{Model and Protocol}
+\label{sec:setup}
+
+This section describes the frozen checkpoint, the five diagnostic stages, and the single-source receipt rules before any results appear. We keep all layers zero-indexed and freeze every parameter throughout.
+
+\subsection{Checkpoint and Gates}
+
+We evaluate the language backbone of \texttt{Qwen/Qwen3.5-4B} (pinned Hub revision \texttt{\ModelRevShort}) in BF16 without adapters, quantization, or fine-tuning; architecture dimensions are read directly from the pinned Hub configuration rather than inferred from the earlier Qwen3 lineage report \citep{qwen2025qwen3}. Both safetensors shards match Hugging Face LFS SHA-256 digests and load with zero missing, unexpected, or mismatched keys, yielding \ParamCount{} unique parameters. The 32 decoder blocks alternate three Gated DeltaNet (GDN) mixers with one full-attention (FA) mixer, giving \NGDN{} GDN blocks (16 key heads, 32 value heads, dimension 128, convolution width~4) and \NFA{} FA blocks (16 query heads, 4 KV heads, dimension 256). Both mixer types pass a 4,096-wide gated vector into their output projections alongside a 2,560-wide residual stream and 9,216-wide MLP.
+
+Before running the GPU experiment, we verified an explicit integer byte ledger (\LedgerBytes{} bytes) covering weights, caches, hooks, temporary matrices, SAE optimizer state, and a 6~GiB reserve. A reduced-width structural smoke ran on Apple Silicon MPS using real tokenized prompts of length 39--144. On the remote NVIDIA RTX A6000 (seed~219, eager attention, reference PyTorch GDN equations), a 30-token no-thinking canary returned token~19 (``4'') and stopped on end-of-turn in \CanarySec{}~s.
+
+\subsection{Tasks and Metrics}
+
+We build three counterfactual prompt families with 0, 16, 48, or 96 inserted one-token weather or landscape distractors. Family~A tests landmark-to-location recall under a landmark swap; it does not assert an internal multi-hop city circuit. Family~B shifts $x$ inside $y = x + c$ and evaluates $y + 1$. Family~C writes two assignments to the same key in swapped order and queries the final value, testing last-write copy rather than non-abelian group multiplication.
+
+From 12 candidates per cell, we take the first four pairs whose greedy full-vocabulary predictions are both correct (\CandidatePassed{}/\CandidatePairs{} candidates passed). The resulting \SelectedPairs{}-pair suite (\DistinctPrompts{} distinct prompts) passes \CachedReplayOK{}/\CachedReplayTotal{} cached final-token replays prior to patching. This selection conditions on native success and does not estimate benchmark accuracy. For each pair, let $m = \mathrm{logit}(\text{clean label}) - \mathrm{logit}(\text{changed label})$ and $D = m(\text{clean}) - m(\text{changed}) > 0$ (mean $D = \MeanGapD{}$). Patching a site yields raw logit shift $\Delta = m(\text{patched}) - m(\text{changed})$ and signed recovery $\Delta / D$, retained without clipping or forced additivity.
+
+\section{Where Is the Signal?}
+\label{sec:routing}
+
+We first ask whether GDN and FA divide the three tasks cleanly when swapped individually at the final query token. If the hypothesized division held, FA would handle retrieval and copy while GDN handled local context; instead, FA leads every block average, while task-specific single-head maxima expose a sharp split between recall and copy.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Task family & GDN block (24) & FA block (8) & MLP (32) & Best GDN head & Best FA head \\
+\midrule
+A: landmark recall     & \AGdnDelta{} / \AGdnRec{}\% & \AFaDelta{} / \AFaRec{}\% & \AMlpDelta{} / \AMlpRec{}\% & \ABestGdnHead{} (\ABestGdnRec{}\%) & \ABestFaHead{} (\ABestFaRec{}\%) \\
+B: two-step subst.     & \BGdnDelta{} / \BGdnRec{}\% & \BFaDelta{} / \BFaRec{}\% & \BMlpDelta{} / \BMlpRec{}\% & \BBestGdnHead{} (\BBestGdnRec{}\%) & \BBestFaHead{} (\BBestFaRec{}\%) \\
+C: last-write copy     & \CGdnDelta{} / \CGdnRec{}\% & \CFaDelta{} / \CFaRec{}\% & \CMlpDelta{} / \CMlpRec{}\% & \CBestGdnHead{} (\CBestGdnRec{}\%) & \CBestFaHead{} (\CBestFaRec{}\%) \\
+\bottomrule
+\end{tabular}
+\caption{Single-site query-token interchange in frozen BF16 \ModelName{} (16 pairs per family, 48 total; 96/96 cached replay). Block and MLP entries report mean raw logit shift $\Delta$ / mean gap restored $\Delta/D$ across sites and prompts. Best-head maxima are task-specific descriptive selections over 16 pairs per family. Source: \texttt{code/data/receipts.json} (\texttt{mission\_219.stage2\_table}).}
+\label{tab:stage2}
+\end{table}
+
+Table~\ref{tab:stage2} and Figure~\ref{fig:stage2} summarize all 32 mixer blocks, 32 MLPs, and 896 individual heads (768 GDN value heads and 128 FA query heads). At block scale, FA produces the largest mean recovery on every family: 3.36$\times$ GDN on Task~A, 3.88$\times$ on Task~B, and 18.9$\times$ on Task~C. Meanwhile, MLPs contribute modestly on recall (\AMlpRec{}\%) and substitution (\BMlpRec{}\%) and slightly negatively on copy (\CMlpRec{}\%).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1.pdf}
+\caption{Query-site recovery across tasks A, B, and C in \ModelName{} (16 native-correct pairs per family, 48 total). (a)~Mean recovery per block shows full attention leading every family, especially on last-write copy. (b)~Task-specific best single-head recovery (descriptive maximum selected over 16 pairs per family): although FA holds the highest maximum on every task, Task~A is nearly tied (GDN \ABestGdnHead{} \ABestGdnRec{}\% vs.\ FA \ABestFaHead{} \ABestFaRec{}\%), whereas Task~C is strongly asymmetric (GDN \CBestGdnHead{} \CBestGdnRec{}\% vs.\ FA \CBestFaHead{} \CBestFaRec{}\%). Source: \texttt{code/data/receipts.json} (\texttt{mission\_219.stage2\_table}).}
+\label{fig:stage2}
+\end{figure}
+
+Head-level inspection shows a striking asymmetry across tasks rather than uniform separation. Although FA holds the highest single-head recovery on every family, Task~A is nearly tied: a single recurrent head, GDN \ABestGdnHead{}, restores \ABestGdnRec{}\% of the clean--counterfactual gap versus FA \ABestFaHead{} at \ABestFaRec{}\% (a 0.08~percentage-point difference). On two-step substitution (Task~B), GDN \BBestGdnHead{} reaches \BBestGdnRec{}\% against FA \BBestFaHead{} at \BBestFaRec{}\%. Only on last-write copy (Task~C) does the asymmetry become stark: the best GDN head restores \CBestGdnRec{}\% versus FA \CBestFaHead{} at \CBestFaRec{}\% (an FA/GDN best-head recovery ratio of approximately \CopyHeadRatioX{}$\times$).
+
+That asymmetry persists across inserted distractor count (0, 16, 48, and 96 tokens). Averaged over all 24 GDN blocks, Task~C recovery moves from 0.59\% at 0 distractors to $-0.06\%$ at 96 distractors, while FA stays within 6.52\%--7.62\%. On Task~A, GDN mean recovery is nonmonotonic (1.51\%, 1.37\%, 1.64\%, and 1.18\%), showing an endpoint decline from 0 to 96 distractors. Because we swap only the final-token mixer vector, these numbers diagnose where the model \emph{routes} task information at the query, not where factual weights are exclusively stored.
+
+\section{Do Mixers Work Together?}
+\label{sec:pooled}
+
+Single-site patching can hide redundancy or synergy across mixer families. We therefore rank blocks and heads by mean signed per-pair recovery $\Delta/D$ on 24 even-index pairs and evaluate simultaneous swaps on 24 held-out odd-index pairs, reporting the mean of per-pair normalized knock-in and knock-out ratios (not a ratio of mean margins). Specifically, knock-in ($\mathrm{KI}$) inserts clean query-site activations into the changed run and reports $[m(\text{patched changed}) - m(\text{changed})]/D$, while knock-out ($\mathrm{KO}$) inserts changed query-site activations into the clean run and reports $[m(\text{clean}) - m(\text{patched clean})]/D$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2.pdf}
+\caption{Held-out pooled knock-in (KI) and knock-out (KO) curves on 24 odd-index pairs after ranking on 24 even-index pairs. (a)~Combined mixer blocks reach \BlkBothTwentyFiveKI{}\% KI and \BlkBothTwentyFiveKO{}\% KO at 25\% (8 blocks: 4 FA + 4 GDN), far above either pool alone. (b)~Combined heads reach \HdBothOneKI{}\% KI at 1\% (7 FA + 2 GDN) and \HdBothFiveKI{}\% at 5\% (21 FA + 24 GDN). Percentages round up within each pool, so equal fractions denote unequal site counts. Source: \texttt{code/data/receipts.json} (\texttt{mission\_219.stage3\_curves}).}
+\label{fig:stage3}
+\end{figure}
+
+Figure~\ref{fig:stage3} and Table~\ref{tab:stage3} show complementary pooled recovery across both mixer families (without establishing synergy absent matched-budget controls). At 25\% of the combined mixer pool (8 of 32 blocks), the top-ranked circuit comprises exactly four FA layers (L19, L23, L27, L31) and four GDN layers (L24, L28, L29, L30), all in the upper half of the network. Swapping those eight blocks restores \BlkBothTwentyFiveKI{}\% knock-in and removes \BlkBothTwentyFiveKO{}\% knock-out. Neither family comes close alone at the same pool fraction: the top six GDN blocks (25\% of GDN) reach only \BlkGdnTwentyFiveKI{}\% knock-in, and the top two FA blocks (25\% of FA) reach \BlkFaTwentyFiveKI{}\%.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Unit & Pool & 1\% & 2\% & 5\% & 10\% & 25\% \\
+\midrule
+Blocks & GDN (24)  & 8.18 / 8.92   & 8.18 / 8.92   & 13.81 / 16.70 & 15.65 / 18.03 & 21.32 / 24.56 \\
+Blocks & FA (8)    & 25.28 / 25.01 & 25.28 / 25.01 & 25.28 / 25.01 & 25.28 / 25.01 & 33.29 / 35.51 \\
+Blocks & Both (32) & 25.28 / 25.01 & 25.28 / 25.01 & 34.97 / 34.02 & 57.14 / 57.81 & \BlkBothTwentyFiveKI{} / \BlkBothTwentyFiveKO{} \\
+\midrule
+Heads  & GDN (768) & 12.04 / 13.60 & 14.61 / 16.78 & 16.33 / 20.28 & 17.16 / 21.43 & 18.78 / 23.69 \\
+Heads  & FA (128)  & 26.45 / 30.90 & 29.73 / 34.86 & 51.57 / 54.86 & 57.54 / 61.76 & 66.93 / 69.42 \\
+Heads  & Both (896)& \HdBothOneKI{} / \HdBothOneKO{} & 74.03 / 74.13 & \HdBothFiveKI{} / \HdBothFiveKO{} & \HdBothTenKI{} / 97.88 & \HdBothTwentyFiveKI{} / \HdBothTwentyFiveKO{} \\
+\bottomrule
+\end{tabular}
+\caption{Pooled held-out knock-in / knock-out (\% of gap $D$, 24 odd-index pairs). Site counts round up ($\lceil pN/100 \rceil$); for example, 5\% represents 39 GDN, 7 FA, or 45 combined heads, so equal fractions are not equal budgets. Values above 100\% reflect unclipped nonlinear overshoots. Source: \texttt{code/data/receipts.json} (\texttt{mission\_219.stage3\_curves}).}
+\label{tab:stage3}
+\end{table}
+
+At head resolution, the combined ranking concentrates recovery rapidly. The top 1\% of the combined pool (9 heads: 7 FA and 2 GDN, led by FA L31:H14, FA L31:H8, GDN L29:H23, and GDN L28:H25) restores \HdBothOneKI{}\% knock-in and removes \HdBothOneKO{}\% knock-out. For reference, the separately selected 1\% FA pool (2 heads) restores 26.45\% and the 1\% GDN pool (8 heads) restores 12.04\%; because those subsets differ in both membership and size, that comparison reflects concentration of top-ranked heads rather than a matched-budget synergy proof. By 5\% (45 heads: 21 FA and 24 GDN), combined recovery reaches \HdBothFiveKI{}\%. By 25\% (224 heads), unclipped nonlinear swaps overshoot slightly to \HdBothTwentyFiveKI{}\% / \HdBothTwentyFiveKO{}\%. Note that this 24/24 split holds out prompt pairs rather than task templates, so it measures within-template pooled interchange recovery rather than out-of-domain generalization.
+
+\section{Order Fails at the Output}
+\label{sec:order}
+
+When a model fails a noncommuting sequence task, the failure could reflect lost information inside the recurrent state or broken downstream use of information that is still present. To test whether operation order remains decodable without conditioning on native correctness, Stage~5 evaluates a fresh, unscreened arithmetic diagnostic comparing $AB(x) = 2(x+1)$ against $BA(x) = 2x+1$ for $x \in \{1,2,3\}$. Each lag pairs 24 training and 24 held-out background contexts across both orders (48 held-out prompts per lag).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3.pdf}
+\caption{Two empirical dissociations in \ModelName{}. (a)~Decode-versus-output gap on the unscreened $AB/BA$ diagnostic (48 held-out prompts per lag): full-vocabulary arithmetic drops to 0/48 by lag~48 while nearest-centroid probes at layer~30 decode operation order at 48/48 (100\%) from both post-mixer residuals and key-averaged recurrent states. (b)~Observability-versus-controllability gap on the red/blue task: all eight probe/SAE interventions decode 64/64 yet trigger 0/32 target flips, with nonzero collateral control KL ($10^{-3}$ nats) and linear control flips at FA~27 (1/48) and GDN~30 (4/48). Source: \texttt{code/data/receipts.json} (\texttt{mission\_219.stage4\_rows}, \texttt{stage5\_rows}).}
+\label{fig:dissoc}
+\end{figure}
+
+Figure~\ref{fig:dissoc}(a) shows a sharp dissociation between order availability and arithmetic output. Native full-vocabulary accuracy begins low even without distractors (\OrdZeroNative{}/48, \OrdZeroNativePct{}\%), collapses to \OrdSixteenNative{}/48 (\OrdSixteenNativePct{}\%) at lag~16, and hits \OrdFortyEightNative{}/48 at lag~48 and \OrdNinetySixNative{}/48 at lag~96. Restricting logits to the two candidate answers $\{2(x+1),\,2x+1\}$ raises accuracy only to \OrdZeroTwoWay{}/48, \OrdSixteenTwoWay{}/48, \OrdFortyEightTwoWay{}/48, and \OrdNinetySixTwoWay{}/48 across the four lags.
+
+Yet simple nearest-centroid hyperplanes at layer~30 separate $AB$ from $BA$ at 48/48 (100\%) at all four tested lags (0, 16, 48, and~96), in both the post-mixer residual vector and the final recurrent state matrix averaged across key channels per value head. That perfect separation rules out complete erasure of operation order at layer~30. It does not, however, prove that the model represents the correct numerical answer: weak readout, failed arithmetic composition, and surface-order cues all remain consistent with these measurements.
+
+\section{Decoding Is Not Control}
+\label{sec:control}
+
+A common hope in inner interpretability is that a clean linear direction found by a probe or sparse autoencoder also acts as a surgical control knob \citep{gao2024scaling,meng2022locating}. Stage~4 tests that assumption directly on a three-template red/blue key-value task (96 training keys, 32 held-out keys, both colors per key, plus 48 controls: 16~A, 16~B, and 16 other-color copies) at four late sites: GDN~22, FA~23, FA~27, and GDN~30. Prior to steering, all 32 red target prompts predict the red token and all 32 blue prompts predict the blue token; a target flip is defined as a greedy prediction change from non-blue to the blue token.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Site & Decode (/64) & Target (/32) & Control (/48) & Control KL (nats) & SAE MSE \\
+\midrule
+GDN 22 & 64 $\mid$ 64 & 0 $\mid$ 0 & 0 $\mid$ 0 & 0.001205 $\mid$ 0.000651 & 0.0731 \\
+FA 23  & 64 $\mid$ 64 & 0 $\mid$ 0 & 0 $\mid$ 0 & 0.001581 $\mid$ 0.003848 & 0.0629 \\
+FA 27  & 64 $\mid$ 64 & 0 $\mid$ 0 & \FaTwentySevenLinCtrlFlips{} $\mid$ 0 & 0.002462 $\mid$ 0.002382 & 0.0456 \\
+GDN 30 & 64 $\mid$ 64 & 0 $\mid$ 0 & \GdnThirtyLinCtrlFlips{} $\mid$ 0 & \GdnThirtyLinKL{} $\mid$ \GdnThirtySaeKL{} & 0.0417 \\
+\bottomrule
+\end{tabular}
+\caption{Matched-norm residual steering on the red/blue task in \ModelName{}. Paired entries show ``linear $\mid$ SAE'' (raw linear ridge vs.\ 4$\times$ TopK SAE with 10,240 latents, $k{=}64$, 128 Adam steps). Both directions are scaled to 1.5$\times$ the training centroid distance and added to 32 red targets and 48 controls. SAE test MSE is in normalized residual units (initial MSE 1.005--1.006). Source: \texttt{code/data/receipts.json} (\texttt{mission\_219.stage4\_rows}).}
+\label{tab:stage4}
+\end{table}
+
+Table~\ref{tab:stage4} and Figure~\ref{fig:dissoc}(b) show a stark observability--controllability gap. At all four sites, both the raw dual-ridge probe and the ridge probe fit inside the 4$\times$ TopK SAE latent space achieve 64/64 (100\%) held-out decoding accuracy. When scaled to 1.5$\times$ the training centroid distance and injected into the post-mixer residual, however, neither method flips a single red target to blue (0/32 in each of eight interventions).
+
+Collateral drift favors the SAE rather than the raw linear probe on this matched edit. Linear steering flips \FaTwentySevenLinCtrlFlips{}/48 controls at FA~27 and \GdnThirtyLinCtrlFlips{}/48 at GDN~30, whereas SAE steering records 0/48 control flips at every site and lower mean full-vocabulary control KL at three of four sites (GDN~22, FA~27, and GDN~30). We emphasize two limits: Stage~4 tests one fixed residual steering strength rather than a tuned sweep, and it intervenes on post-mixer residuals rather than directly modifying the recurrent GDN state matrix.
+
+\section{Decay Is Not Readout}
+\label{sec:dynamics}
+
+Interpreting recurrent layers via scalar decay gates alone risks confusing retention with actual value influence. Stage~1 extracts the exact GDN gate inputs before state updates: $\alpha = \exp(g)$ with $g = -\exp(A_{\mathrm{log}})\,\mathrm{softplus}(a + b_{\mathrm{dt}})$, write gate $\beta$, and retention $R_i = \prod_{j=i+1}^t \alpha_j$. Solving backward through the rank-one delta updates gives the signed post-convolution value coefficient $R_i u_i$, where $u_i = \beta_i k_i^\top (q - \sum_{j>i} u_j k_j)$. Reconstructing the pre-gate kernel output from these coefficients matches the live forward read to \StageOneRelLTwo{}\% relative $L_2$ error.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4.pdf}
+\caption{Gate dynamics versus effective readout and five-seed synthetic anchor. (a)~Task~A mean GDN retention, GDN $|$signed value coefficient$|$ (including delta-rule overwrites), and FA attention mass relative to lag~1 in \ModelName{}; Tasks~B and~C show the same threefold-versus-hundredfold drop (see prose). (b)~Five-seed controlled 8-block synthetic analogue (\SynParams{} parameters, Mission~213; error bars denote $\pm 1$ reported SD across five seeds). Hybrid~3:1 achieves \SynHybFact{}\% factual accuracy and \SynHybCopy{}\% copy accuracy while failing order (\SynHybOrder{}\%). Hybrid+Sym$^\ast$ uses a privileged exact-arithmetic $\mathrm{SL}(2,5)$ symbolic module (bypass control). Source: \texttt{code/data/receipts.json}.}
+\label{fig:dynamics}
+\end{figure}
+
+Figure~\ref{fig:dynamics}(a) separates scalar retention from effective influence across query-relative token lag~1 to~96 (distinct from the inserted distractor count in Stage~2). Across lags~1 to~96, mean GDN retention drops roughly threefold (A: $0.825 \to 0.262$; B: $0.837 \to 0.253$; C: $0.849 \to 0.273$). Over the same span, mean absolute signed value coefficients drop roughly a hundredfold (A: \AGdnDropX{}$\times$, $1.91{\times}10^{-3} \to 2.11{\times}10^{-5}$; B: \BGdnDropX{}$\times$, $2.54{\times}10^{-3} \to 2.24{\times}10^{-5}$; C: \CGdnDropX{}$\times$, $2.37{\times}10^{-3} \to 2.25{\times}10^{-5}$). Endpoint FA mass declines vary more sharply by task (A: \AFaDropX{}$\times$, $2.58{\times}10^{-2} \to 3.73{\times}10^{-4}$; B: \BFaDropX{}$\times$; C: \CFaDropX{}$\times$, $2.72{\times}10^{-2} \to 6.60{\times}10^{-4}$), and FA mass exhibits large intermediate spikes rather than tracking the GDN curve pointwise. Effective rank is lower for GDN's write envelope ($\beta R$) than for FA's query attention mass on every task (A: \AGdnRank{} vs.\ \AFaRank{}; B: \BGdnRank{} vs.\ \BFaRank{}; C: \CGdnRank{} vs.\ \CFaRank{}), whereas the lag-96/lag-1 ratio of those respective quantities is higher for GDN (0.076--0.098 vs.\ 0.0061--0.0243). Because fewer prompts reach lag~96 (falling from 16 to 4 per family), these curves describe lag averages rather than a fixed-cohort contrast.
+
+To anchor the real-weight findings under controlled training, we pair them with a five-seed, 8-block synthetic suite (Mission~213, \SynParams{} parameters, 64--128 distractors, 2/4/8 operations) comparing a pure Transformer, a diagonal selective SSM, a 3:1 Hybrid, and a Hybrid equipped with a privileged exact-arithmetic $\mathrm{SL}(2,5)$ symbolic module (receiving zero order gradient into the neural backbone) as a bypass control (Figure~\ref{fig:dynamics}(b)). In the learned 3:1 Hybrid, FA dominates mean per-site indirect effect (patched minus changed logit margin, unnormalized) over the SSM on both fact (\SynFaFactIE{} vs.\ \SynSsmFactIE{}) and copy (\SynFaCopyIE{} vs.\ \SynSsmCopyIE{}) across five-seed aggregates (individual per-seed records reside in the upstream Mission~213 archive). On the 120-element binary icosahedral group $\mathrm{SL}(2,5)$ order task (length-dependent nonuniform support across $m \in \{2,4,8\}$ operations), Hybrid accuracy averages \SynHybOrder{}\% $\pm$ \SynHybOrderSD{}\% (34.48\% at $m{=}2$, 12.92\% at $m{=}4$, and 2.92\% at $m{=}8$), even though on a separate gap-96 noncommuting generator-pair diagnostic a centroid decoder reads $AB/BA$ at \SynGapCent{}\% (two-way restricted logits: \SynGapTwoWay{}\%). The Hybrid+Sym$^\ast$ arm routes order prompts through a privileged task switch to an exact $\mathrm{SL}(2,5)$ product (zero order gradient to the backbone; zero neural order indirect effect serves as a bypass control, not learned composition). The following elementary fact rules out a tempting misdiagnosis of diagonal selective mixers.
+
+\begin{proposition}[Diagonal commutation versus affine writes]
+\label{prop:comm}
+For diagonal state-transition matrices $D_1, D_2$, the homogeneous paths commute exactly: $D_1 D_2 - D_2 D_1 = 0$. Under affine updates $T_A(h) = D_A h + b_A$ and $T_B(h) = D_B h + b_B$, however, $(T_B \circ T_A)(0) - (T_A \circ T_B)(0) = (D_B - I)b_A - (D_A - I)b_B$.
+\end{proposition}
+\begin{proof}
+Direct substitution gives $T_B(T_A(0)) = D_B b_A + b_B$ and $T_A(T_B(0)) = D_A b_B + b_A$, whose difference equals $(D_B - I)b_A - (D_A - I)b_B$. As an explicit witness, $A(h) = h/2 + 1$ and $B(h) = h/4$ yield $B(A(0)) = 1/4$ versus $A(B(0)) = 1$. Even inside the Mission~213 gate range ($d_A = d_B = 0.95$, $b_A = 1$, $b_B = 0$), the two orders differ by $0.05$.
+\end{proof}
+
+Proposition~\ref{prop:comm} shows that diagonal gates alone do not forbid order sensitivity; the empirical order collapse in the synthetic hybrid is consistent with weak downstream use, though it does not identify the failure mechanism.
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+Quantitative headline metrics, table cells, and plotted curves are extracted into \texttt{receipts.json} (under \texttt{code/data/}) by \texttt{code/generate\_artifacts.py} after checking source SHA-256 digests against the master receipts of Missions~219 and~213; protocol details such as the 48-word reversible witness layout, platform pairing, and two-run byte-identity logs are recorded in the upstream sealed archives and local build output rather than duplicated inside \texttt{receipts.json}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+Verification layer & Result & Scope boundary \\
+\midrule
+Checkpoint provenance & 0 load errors; LFS SHA-256 OK & Frozen BF16 \ModelName{} only \\
+GPU run \& cleanup & \RunnerSec{}~s; \PeakAllocGiB{}/\PeakResGiB{} GiB; 0 left & Est.\ \$\EstUSD{} (not an invoice) \\
+160-bit MPFR (\#219) & \CapGramCells{} Gram + \CapScalarStats{} stats; err $\CapWorstErr{}$ & Conditional on GPU FP32 inputs \\
+160-bit MPFR (\#213) & \SynCapRows{} rows; rel.\ hull $1.50{\times}10^{-41}$ & Synthetic copy trace only \\
+Reversible C99 witness (\#219) & XOR 0; \WitnessRejected{}/1,024 rejected & Integer bytes, not BF16 parity \\
+DOGS triage (\#219) & 0 \texttt{STOP\_LINE}; 5 \texttt{MONITOR\_ONLY} & Conditioning, split, probe limits \\
+\bottomrule
+\end{tabular}
+\caption{Verification matrix consolidating SHA-256-sealed checks across Missions~219 and~213. Remote evidence matched \RemoteShaOK{}/\RemoteShaTotal{} SHA-256 digests before instance deletion (verified \texttt{matches=0} on post-delete inventory). Source: \texttt{code/data/receipts.json}.}
+\label{tab:verify}
+\end{table}
+
+Table~\ref{tab:verify} separates certified arithmetic from empirical measurement. In Mission~219, directed-rounding 160-bit MPFR~4.2.2 verified all \CapGramCells{} Gram entries and \CapScalarStats{} scalar summary statistics (rank and decay ratio) against GPU FP32 values within relative tolerance $10^{-5}$ (worst scaled discrepancy $\CapWorstErr{}$). On Mission~213's stored float32 copy trace, 160-bit MPFR enclosed all \SynCapRows{} rows with maximum relative hull width $1.50{\times}10^{-41}$. Separately, 1,024 deterministic 48-word reversible witness records derived from Stage~2 bytes matched bit-for-bit between CUDA and a deterministic reversible C99 integer transport check on ARM64 (XOR~0), rejecting every single-bit middle-bank flip (\WitnessRejected{}/1,024).
+
+\section{Related Work}
+
+\paragraph{Linear-attention and hybrid sequence models.}
+\citet{dao2024transformers} connected selective state-space models to linear attention through structured state-space duality, while \citet{yang2024gated} combined exponential decay gating with rank-one delta updates in Gated DeltaNet. Theoretical expressivity analyses show that bounded-precision, fixed-state diagonal selective SSM layers such as S4 and Mamba lie in log-uniform $\mathrm{TC}^0$ and struggle on non-abelian state tracking \citep{merrill2024illusion}. Our measurements extend these architectural studies to a frozen 4B-parameter hybrid checkpoint using direct causal interchange rather than accuracy benchmarks alone.
+
+\paragraph{Mechanistic interpretability of SSMs and attention.}
+\citet{ali2024hidden} derived implicit attention matrices for Mamba layers, and \citet{sharma2024locating} adapted causal tracing and rank-one editing \citep{meng2022locating} to factual recall in Mamba, following best practices for continuous logit-margin patching \citep{heimersheim2024activation}. We build on those tools by decomposing query-site routing inside an interleaved 3:1 GDN+FA model and showing that signed delta coefficients decay far faster than scalar retention gates.
+
+\paragraph{Complexity barriers and sparse autoencoders.}
+Worst-case complexity theorems establish that finding minimal sufficient circuits is NP-hard, certifying global sufficiency is $\Sigma_2^p$-hard \citep{adolfi2025complexity}, and formal verification of minimal circuits inherits piecewise-linear hardness \citep{hadad2026formal}. Meanwhile, TopK sparse autoencoders scale feature extraction \citep{gao2024scaling}, yet our matched-norm editing test joins evidence that high linear or SAE decoding accuracy does not guarantee surgical behavioral control.
+
+\section{Conclusion and Discussion}
+
+The frozen hybrid checkpoint studied here does not exhibit the proposed clean division of labor. In frozen \ModelName{}, full attention dominates block averages and strongly dominates last-write copy at single-head resolution, yet on factual recall the best observed GDN and FA heads achieve nearly equal descriptive recovery (\ABestGdnRec{}\% vs.\ \ABestFaRec{}\%, selected over 768 GDN and 128 FA heads on the same 16 pairs, distinct from block averages), and GDN contributes half of the top-ranked eight-block set whose mean per-pair normalized knock-in recovery reaches \BlkBothTwentyFiveKI{}\% on held-out pairs. At the same time, two sharp gaps undercut naive probe-based auditing: layer-30 order probes stay at 100\% after output accuracy collapses to zero, and despite 64/64 linear and SAE decoding, matched-norm residual steering yields 0/32 target flips.
+
+Three open questions remain. First, because our query-site swaps measure routing rather than storage, key-token and early-layer path patching should test where factual associations actually reside across GDN and FA layers. Second, direct intervention on the recurrent state matrix, rather than the post-mixer residual, is needed to determine whether hybrid models offer a better control handle than standard residual steering. Third, the contrast between learned accuracy (\SynHybOrder{}\%, dropping to 2.92\% at eight operations) and the privileged exact-arithmetic bypass control (100\%, not a learned neural solution) in Mission~213 motivates exploring architectural interfaces that expose verifiable symbolic modules by construction instead of relying solely on post-hoc circuit discovery.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

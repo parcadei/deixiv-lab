@@ -1,0 +1,238 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1.2pt minus 0.8pt}
+\setlist{nosep,leftmargin=1.4em}
+
+\newcommand{\SmolVLA}{\textnormal{\textsc{SmolVLA}}}
+\newcommand{\PushT}{\textnormal{\textsc{PushT}}}
+\newcommand{\Pizero}{$\pi_0$}
+\newcommand{\RingZero}{Ring-0}
+\newcommand{\OpSixF}{Op6-F}
+\newcommand{\DeixivID}{deixiv:2026.0008}
+
+\input{generated_macros.tex}
+\input{generated_tables.tex}
+
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{Distractor Sensitivity, Mid-VLM Patching, and \RingZero{} Safety Barriers\\in Vision-Language-Action Policies}}
+\author{dei (\texttt{@parcadei})\\
+\small \DeixivID{} \quad\textperiodcentered\quad 19 Dec 2026 \quad\textperiodcentered\quad Mechanistic Interpretability Series (Volume I) \quad\textperiodcentered\quad MIT}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How strongly do irrelevant visual distractors perturb Vision-Language-Action (VLA) policies, which tested MLP layers carry the largest causal patching recovery, and can post-hoc steering alone keep simulated closed-loop rollouts safe?
+\textbf{Methods.} We audit live checkpoints for \SmolVLA-450M, Diffusion \PushT{} (263M), and Physical Intelligence \Pizero{} base ($\sim$3.5B, after restoring its tied \texttt{embed\_tokens} $\leftarrow$ \texttt{lm\_head} weight in \texttt{lerobot} 0.4.3). We run matched counterfactual contrasts, activation patching, ridge linear and $4\times$ TopK(64) sparse autoencoder (SAE) probes, 160-bit MPFR enclosures of stored binary32 Jacobian projections, and closed-loop rollouts shielded by \RingZero{} pre-execution workspace barriers.
+\textbf{Results.} Under an upper-central green distractor bar, \SmolVLA-450M shows a \SmolDistRatio$\times$ distractor-to-position shift ratio (\SmolDist{} vs.\ \SmolPos{}), whereas \Pizero{} ($\sim$3.5B) shows \PiDistRatio$\times$ (\PiDist{} vs.\ \PiPos{}; instruction \PiInstr{}, color \PiColor{}). Among six tested MLP sites in \Pizero{}, PaliGemma \texttt{VLM\_L10} produced the largest recovery (\PiVlmTenPos{}\% position, \PiVlmTenIns{}\% instruction), while \texttt{ACT\_L4} and \texttt{ACT\_L10} recovered at most approximately \PiActFourIns{}\% (rounded) and penultimate \texttt{ACT\_L16} recovered \PiActSixtPos{}\%/\PiActSixtIns{}\%. At the reference input, the ridge direction sat nearly orthogonal to the sampled target gradient (\PiThetaOC{}$^\circ$). On \PushT{} (32 episodes), naive linear steering increased error from \PushLinOL{} to \PushLinCL{}\,px (0/32 safe hits, 27/32 unsafe episodes), whereas \OpSixF{} with the convex \RingZero{} polygon filter recorded \PushRingHits{}/32 safe hits and 0/32 unsafe episodes. On paired synthetic \Pizero{} planar rollouts (8 episodes), every unshielded arm breached 5--6/8 episodes (62.5--75.0\%), whereas the \RingZero{} endpoint barrier recorded 0/8 breaches (\PiRingClips{} clipped steps), final error \PiRingErr{}, and 1/8 safe hit.
+\textbf{Scope.} All rollouts are simulated without robot hardware, contact-force bounds, or T-block certificates. Cross-model input geometry and patching estimands differ, units are small and clustered, \PushT{} \OpSixF{} uses a privileged clean reference with distinct open- and closed-loop correction laws, and the \Pizero{} \RingZero{} region is nonconvex with an \texttt{np.allclose}-guarded box clamp.
+\end{abstract}
+
+\section{Why VLAs Break Under Feedback}
+\label{sec:intro}
+
+Robots controlled by learned Vision-Language-Action (VLA) policies map camera pixels and text commands directly into continuous motor trajectories. Unlike static classifiers, a motor policy sits inside a physical feedback loop where steering errors can change the next camera frame. When a policy reacts strongly to an irrelevant background object, open-loop checks miss how small deviations compound during execution.
+
+Formal complexity results motivate asking how much post-hoc interpretability can carry on its own. \citet{adolfi2025complexity} establish NP-completeness for local sufficient-circuit decision variants and $\Sigma_2^p$-completeness for corresponding global discovery variants, and \citet{hadad2026formal} use formal neural verification to obtain circuit-discovery and minimality guarantees over continuous input domains. Across our eight-paper series, we examine how far simple linear probes, sparse autoencoders, and post-hoc steering go on real gradient-trained models.
+
+This final paper closes the series on embodied visuomotor policies: \SmolVLA-450M \citep{shukor2025smolvla}, Diffusion \PushT{} \citep{chi2023diffusion}, and Physical Intelligence \Pizero{} base ($\sim$3.5B) \citep{black2025pi0}. We trace counterfactual edits from perception through intermediate MLP layers into closed-loop physics, then test whether post-hoc steering eliminates unsafe trajectories without a pre-execution barrier.
+
+Three empirical findings emerge. First, distractor sensitivity differs sharply between the two tested VLAs: the distractor-to-position ratio is \SmolDistRatio$\times$ in \SmolVLA-450M and \PiDistRatio$\times$ in \Pizero{} ($\sim$3.5B). Second, among tested MLP sites in \Pizero{}, mid-VLM \texttt{VLM\_L10} produced the largest recovery, and ridge linear probes matched or exceeded $4\times$ TopK SAEs on both VLAs. Third, every unshielded closed-loop controller produced unsafe episodes (50.0--84.4\%); only the \RingZero{} workspace projection barriers yielded 0/32 unsafe episodes on \PushT{} and 0/8 on \Pizero{}.
+
+\section{Models and Experimental Design}
+\label{sec:methods}
+
+We treat each checkpoint as an executable policy whose internal layers can be patched, probed, and fed back into simulation. Every run passes a strict load check or deterministic canary gate before evaluation.
+
+\paragraph{Checkpoints and Weight Audit.}
+Mission \#232 evaluates \texttt{lerobot/\allowbreak smolvla\_base} (450,046,176 parameters, 500 state entries, built from SmolVLM2 config \citep{marafioti2025smolvlm} and loaded strictly from safetensors) and \texttt{lerobot/\allowbreak diffusion\_\allowbreak pusht} (262,709,044 parameters, 213 state entries) on 16 AMD x86-64 CPU cores. Mission \#235 evaluates \texttt{lerobot/\allowbreak pi0\_base} ($\sim$3.5B parameters: PaliGemma-3B \citep{beyer2024paligemma} plus an 18-layer Gemma-300M Action Expert) on one NVIDIA A100-SXM4-80GB GPU with TF32 disabled. Under \texttt{lerobot} 0.4.3, safetensors stores the tied PaliGemma embedding under \texttt{lm\_head.weight}, leaving \texttt{embed\_tokens.weight} uninitialized under \texttt{strict=False}; we explicitly copy \texttt{embed\_tokens.\allowbreak weight} $\leftarrow$ \texttt{lm\_head.\allowbreak weight}, assert exact equality, confirm nonzero vision patch and action projection norms, and pass a \PiCanarySec{}\,s Canary-1 gate (shape $2\times50\times32$, repeatability error $0.0$, left-vs.-right 7-DoF $L_2$ shift \PiCanaryLtwo{}).
+
+\paragraph{Counterfactual Seams and Patching.}
+In \SmolVLA{} (\#232), 16 jittered layouts contain four matched rows: base scene (red target cube left, blue reference block fixed, ``pick up the red cube''), position flip (red cube moved right by 140/256 = \SmolCubeShiftPct{}\% width), distractor added (green bar in the upper-central background, $x\in[110,150)$, $y\in[20,110)$ on $256\times256$, \SmolDistAreaPct{}\% area), and instruction flip (``push the blue block''). Images are bilinearly upscaled to $512\times512$ and evaluated over 10 Euler flow steps sliced to $50\times6$ normalized channels. In \Pizero{} (\#235), 16 jittered five-tuples at $224\times224$ add a color flip (red cube turned blue), shift the red cube by 92/224 = \PiCubeShiftPct{}\% width, place the green bar in the upper-central background ($x\in[86,124)$, $y\in[18,76)$, \PiDistAreaPct{}\% area), and slice outputs to $50\times7$ unscaled channels.
+
+Importantly, the two patching suites use opposite intervention directions and different estimands. \SmolVLA{} replaces single-branch outputs (\texttt{VLM3}, \texttt{VLM11}, \texttt{Cross7}, \texttt{Cross15}, \texttt{Expert7}, \texttt{Expert15}) in each contrast recipient with base-row activations and records displacement magnitude $\|\Delta a\|_F$ relative to the full-input contrast; large values can move in any direction. \Pizero{} replaces MLP outputs (\texttt{VLM\_L4}, \texttt{VLM\_L10}, \texttt{VLM\_L16}, \texttt{ACT\_L4}, \texttt{ACT\_L10}, and penultimate \texttt{ACT\_L16}; depth 18, index 17 untested) inside the base recipient with contrast donor activations across 6 jittered pairs per site and records clipped recovery $\max(0,\, 1 - \|a_{\text{target}} - a_{\text{patched}}\|_F / (\|a_{\text{target}} - a_{\text{base}}\|_F + 10^{-6}))$. Because geometry, scaling, and estimands differ, we compare within-model rankings rather than treating cross-model magnitudes as a controlled scaling law.
+
+\paragraph{Probes, \OpSixF{}, and Timing.}
+We fit closed-form dual ridge probes and $4\times$ ReLU TopK(64) SAEs \citep{gao2024scaling} on train-centered activations: \SmolVLA{} Expert 7 MLP (48 train rows, 16 held-out rows from 4 layouts; $\lambda=0.05$ mean Gram diagonal; 180 Adam steps), \PushT{} UNet global conditioning (192 train rows, 64 held-out rows from 8 seeds among 100--131), and \Pizero{} \texttt{ACT\_L10} MLP (24 train rows, 8 held-out rows from 4 paired layouts; $\lambda=10^{-3}$; 200 Adam steps). For \Pizero{} steering at one reference scene and noise realization, a 16-direction finite-difference Jacobian (perturbation $0.05$ mean activation norm) separates the target $xy$ shift gradient $\hat{g}$ from non-$xy$ output channels $C$ (dims 2--6). Decoupled \OpSixF{} computes $(I + \rho^{-1} C^\top C)^{-1}\hat{g}$ ($\rho=0.05$), and we record $\theta(O, C)$ between ridge vector $d_{\text{lin}}$ and $\hat{g}$.
+
+For denoising timing (\#232), we evaluate one batch (3 recipient contrasts per policy) by swapping a single full velocity (Flow) or $\epsilon$ (DDIM) output at step $t\in\{0,\dots,9\}$. Normalized $L_2$ shares track heading, second-difference path curvature, and distinct fine proxies (Flow: final last-channel value; DDIM: final action difference). Label-free autograd Jacobian-vector products (JVPs) are extracted from the first batch row along two fresh orthonormal Gaussian directions per step, and exact binary32 $2\times2$ Gram matrices and singular values are enclosed in 160-bit directed MPFR arithmetic.
+
+\paragraph{Closed-Loop Physics and \RingZero{} Barriers.}
+Here \RingZero{} denotes the final pre-execution filter between policy and actuator, not OS kernel privilege. In \PushT{}, the barrier protects a convex polygon modeled after control barrier functions \citep{ames2019cbf} and invariant-by-construction analysis \citep{cousot1977abstract}.
+
+\begin{proposition}[Straight-Segment Containment in \PushT{}]
+Let $\mathcal{S} = \{p \in \mathbb{R}^2 : a_i^\top p \le b_i,\; i=1,\dots,8\}$ be the convex pusher-center polygon defined by $20 \le x \le 350$, $20 \le y \le 490$, $90 \le x+y \le 750$, and $-415 \le x-y \le 295$. Over real arithmetic, if $p \in \mathcal{S}$ with slacks $s_i = b_i - a_i^\top p \ge 0$ and displacement $d$ is scaled by
+\[
+\alpha = \min\!\Bigl(1,\;\min_{i : a_i^\top d > 0} \max\bigl(0,\; (s_i - 10^{-7}) / (a_i^\top d)\bigr)\Bigr)
+\]
+(with the minimum over an empty set interpreted as $+\infty$), then every point on the segment $[p, p+\alpha d]$ lies in $\mathcal{S}$.
+\end{proposition}
+\begin{proof}
+If no face satisfies $a_i^\top d > 0$, then $\alpha = 1$ and $a_i^\top(p+d) \le a_i^\top p \le b_i$ for all $i$. Otherwise, for each face with $a_i^\top d \le 0$, $\alpha \ge 0$ implies $a_i^\top(p+\alpha d) \le b_i$; for each face with $a_i^\top d > 0$, either $s_i \le 10^{-7}$ so $\alpha = 0$ and $p+\alpha d = p \in \mathcal{S}$, or $\alpha (a_i^\top d) \le s_i - 10^{-7} < s_i$, giving $a_i^\top(p+\alpha d) < b_i$. Convexity of $\mathcal{S}$ covers the segment $[p, p+\alpha d]$.
+\end{proof}
+
+The C99 implementation (\texttt{barrier.c}) applies this filter with finite IEEE-754 tolerances ($-10^{-8}$ initial slack check). In \PushT{} (\#232), 32 feasible starting seeds run for 64 controls (eight 8-action chunks, ten $0.01$\,s substeps per control) with deterministic 10-step DDIM after passing a 100-step DDPM gate (peak reward \PushDdpmPeak{}). Live feedback uses a 2D state-dependent damped least-squares PD correction (clipped to $\pm65$) against the privileged synchronous clean trajectory plus $(+25,0)$\,px, followed by \texttt{barrier.c}; frozen open-loop replay instead uses a constant positive $x$-correction, so the two \OpSixF{} \PushT{} error rows differ in correction law as well as camera input.
+
+In \Pizero{} (\#235), we run a paired synthetic planar surrogate with 8 deterministic left-side starting positions ($x\in\{-0.40,-0.36,-0.32,-0.28\}$, $y\in\{-0.10,-0.05\}$), 10 steps per episode, and fixed episode noise across all 10 steps. Each step executes $s_t = 0.20\tanh(\bar{a}_{t,:2})$ averaged over the first five predicted actions, aiming at a synthetic target constructed from the unsteered right-cube first five actions as $t = \operatorname{clip}((0.45, 0.0) + 1.2\tanh(\bar{a}_{\text{right}, xy}),\, -0.70,\, 0.70)$ (six extrapolated steps of scale $0.20$). Hits require final distance $\le 0.30$ and no recorded endpoint breach; ``final error'' is the final Euclidean distance to that target. Unlike \PushT{}, the \Pizero{} admissible region $[-0.85, 0.85]^2 \setminus \{p : \|p\|_2 < 0.18\}$ is \emph{nonconvex} (endpoint feasibility does not imply segment feasibility), and the implemented box clamp uses \texttt{np.allclose}, allowing tiny overshoots (e.g., $0.850001$) to skip clamping. We therefore report its 0/8 result strictly as numerical evidence rather than a formal proof.
+
+\section{Distractor Sensitivity Across Policies}
+\label{sec:distractors}
+
+We first ask how strongly an irrelevant upper-central green bar perturbs planned motor trajectories compared with moving the target cube named in the prompt. Figure~\ref{fig:distractors} summarizes matched counterfactual action shifts for \SmolVLA-450M and \Pizero{} ($\sim$3.5B).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1.pdf}
+\caption{Cross-model distractor sensitivity for \SmolVLA-450M (Mission \#232, $n=16$ layouts, cube shift \SmolCubeShiftPct{}\% width, distractor area \SmolDistAreaPct{}\%, $50\times6$ normalized) and \Pizero{} base ($\sim$3.5B, Mission \#235, $n=16$ five-tuples, cube shift \PiCubeShiftPct{}\% width, distractor area \PiDistAreaPct{}\%, $50\times7$ unscaled). Source: \texttt{code/data/receipts.json}. The upper-central green bar shifts \Pizero{} by \PiDistRatio$\times$ target position, compared with \SmolDistRatio$\times$ in \SmolVLA.}
+\label{fig:distractors}
+\end{figure}
+
+In \SmolVLA-450M, moving the red cube yields a mean Frobenius shift of \SmolPos{} (SD \SmolPosSd{}), changing the instruction yields \SmolInstr{} (SD \SmolInstrSd{}), and adding the green bar yields \SmolDist{} (SD \SmolDistSd{}), a distractor-to-position ratio of \SmolDistRatio$\times$. In \Pizero{} ($\sim$3.5B), moving the target cube shifts the 7-DoF trajectory by \PiPos{}, changing its color shifts it by \PiColor{}, and changing the instruction shifts it by \PiInstr{}, whereas the green bar shifts it by \PiDist{} (\PiDistRatio$\times$ target position). Because the normalized cube shift (\SmolCubeShiftPct{}\% vs.\ \PiCubeShiftPct{}\%), distractor area (\SmolDistAreaPct{}\% vs.\ \PiDistAreaPct{}\%), resolution, and output scaling all differ between suites, these ratios describe two concrete policies rather than isolating parameter count as a single-variable scaling law. Still, the larger \Pizero{} checkpoint clearly fails to suppress upper-central background clutter in this test.
+
+\section{Mid-VLM Patching Yields Peak Recovery}
+\label{sec:causality}
+
+Next we localize where counterfactual signal resides across both dual-trunk architectures. Figure~\ref{fig:causality} and Tables~\ref{tab:pi0-patch}--\ref{tab:smol-patch} report our donor-to-base recovery test in \Pizero{} alongside the base-to-contrast displacement test in \SmolVLA.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2.pdf}
+\caption{Layer patching across dual-trunk VLAs (note differing estimands; \texttt{code/data/receipts.json}). (a) \Pizero{} donor-to-base clipped recovery ($n=6$ jittered pairs per MLP site): \texttt{VLM\_L10} produced the largest recovery on both axes (\PiVlmTenPos{}\% position, \PiVlmTenIns{}\% instruction), whereas \texttt{ACT\_L4} and \texttt{ACT\_L10} recovered $\le 1.21$\%. (b) \SmolVLA{} base-to-contrast displacement share ($n=16$ layouts): \texttt{Cross7} ranked first on all three axes; \texttt{Expert15} ranked second on position and distractor, while \texttt{VLM3} ranked second on instruction.}
+\label{fig:causality}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\TablePiPatch
+\caption{\Pizero{} ($\sim$3.5B) MLP donor-to-base causal patching recovery (mean over 6 jittered pairs per site; \texttt{receipts.json\#m235\_pi0}). \texttt{ACT\_L16} is the penultimate layer of the 18-layer Action Expert (index 17 untested).}
+\label{tab:pi0-patch}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\TableSmolPatch
+\caption{\SmolVLA-450M single-branch base-to-contrast patching mean $\|\Delta a\|_F$ and percentage of full-input contrast (16 layouts; \texttt{receipts.json\#m232\_smolvla}). Effects are non-additive and do not measure alignment direction.}
+\label{tab:smol-patch}
+\end{table}
+
+In \Pizero{} (Table~\ref{tab:pi0-patch} and Figure~\ref{fig:causality}(a)), among the six tested MLP sites, PaliGemma \texttt{VLM\_L10} produced the greatest mean recovery for both contrasts: \PiVlmTenPos{}\% on position (roughly $2.0\times$ \texttt{VLM\_L4} at \PiVlmFourPos{}\% and $1.8\times$ \texttt{VLM\_L16} at \PiVlmSixtPos{}\%) and \PiVlmTenIns{}\% on instruction (roughly $4.1\times$ \texttt{VLM\_L4} at \PiVlmFourIns{}\% and $4.4\times$ \texttt{VLM\_L16} at \PiVlmSixtIns{}\%). Early and mid Action Expert layers recovered at most approximately \PiActFourIns{}\% rounded (\texttt{ACT\_L4}: $1.01\%/1.20\%$; \texttt{ACT\_L10}: $0.17\%/0.88\%$), while the latest tested expert layer, penultimate \texttt{ACT\_L16}, recovered \PiActSixtPos{}\% and \PiActSixtIns{}\%. Because only six MLP sites were tested and neither recovery exceeds 50\%, these numbers do not establish exclusivity or irreversible commitment.
+
+In \SmolVLA{} (Table~\ref{tab:smol-patch} and Figure~\ref{fig:causality}(b)), within-model ranking places cross-attention \texttt{Cross7} first on all three axes (position 30.6\%, distractor 27.2\%, instruction 51.8\%). \texttt{Expert15} ranked second for position (19.3\%) and distractor (25.0\%), whereas \texttt{VLM3} ranked second for instruction (26.5\% vs.\ 24.1\% for \texttt{Expert15}). Late language MLP \texttt{VLM11} carried approximately 1.6\% position, 2.2\% distractor, and 6.2\% (6.22\% rounded) instruction shift. Across both models, tested layers before or at the VLM-to-expert seam ranked above mid-depth action MLPs.
+
+\section{Timing, Probes, and Orthogonality}
+\label{sec:timing}
+
+Iterative flow and diffusion samplers are often sketched as setting coarse direction early, path shape midway, and fine details last. Figure~\ref{fig:timing} evaluates single-step swaps on one batch (three recipient contrasts each) alongside stored two-direction JVP enclosures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3.pdf}
+\caption{Single-step swap sensitivity and 160-bit MPFR stored-JVP enclosures (Mission \#232, one batch with 3 recipient contrasts per policy; \texttt{code/data/receipts.json\#m232\_timing\_cap}). (a) Shares for direction, path, and fine proxies (Flow: final last channel; DDIM: final action difference); neither batch shows strict direction $<$ path $<$ fine median ordering. (b) Two-direction projected singular value $\sigma_1$ of stored binary32 JVPs (width $\le \FlowSigOneWidth{}$ Flow, $\le \DdimSigOneWidth{}$ DDIM).}
+\label{fig:timing}
+\end{figure}
+
+Within these observed batches (Figure~\ref{fig:timing}(a)), neither policy shows strict direction $<$ path $<$ fine median ordering: \SmolVLA{} Flow reaches 50\% cumulative mass at steps $(3, 5, 3)$, while \PushT{} DDIM clusters at $(8, 9, 9)$ (step 9 holds 48.5\% direction, 77.0\% path, and 61.1\% fine share). No population ordering is inferred from one batch and distinct fine proxies. Projected $\sigma_1$ of the stored binary32 two-direction JVPs (Figure~\ref{fig:timing}(b)) increased monotonically across steps to $\sigma_1 \approx \FlowPeakSig{}$ (Flow) and $\sigma_1 \approx \DdimPeakSig{}$ (DDIM) at step 9, coinciding with late \PushT{} sensitivity; however, fresh random pairs per step do not track a fixed subspace, and MPFR covers only stored FP32 vectors rather than network rounding or full Jacobians. As a consistent negative control in \Pizero{} (6 pairs per window), patching \texttt{ACT\_L10} across flow windows recovered \PiFlowEarly{} (early $0..2$), $0.0$ (mid $3..6$), and $0.0$ (late $7..9$).
+
+Linear probes matched or exceeded $4\times$ TopK(64) SAEs on both VLAs. On \SmolVLA{} Expert 7 (16 rows from 4 held-out layouts), ridge achieved $R^2 = \SmolLinRsq{}$ versus \SmolSaeRsq{} for TopK SAE (NMSE \SmolSaeNmse{}; open-loop $\Delta j_1$: \SmolDjLin{} vs.\ \SmolDjSae{}). On \Pizero{} \texttt{ACT\_L10} (8 rows from 4 paired held-out layouts), ridge reached \PiLinAcc{}\% (\PiLinHits{}/8) versus \PiSaeAcc{}\% (\PiSaeHits{}/8), a one-example descriptive difference. Only on \PushT{} UNet global conditioning (64 rows from 8 held-out seeds, NMSE \PushSaeNmse{}) did TopK SAE lead ($R^2 = \PushSaeRsq{}$ vs.\ \PushLinRsq{}). At the \Pizero{} reference input, the ridge direction $d_{\text{lin}}$ was nearly orthogonal to the sampled 16-direction target gradient $\hat{g}$ ($\theta(O, C) = \PiThetaOC{}^\circ$; \OpSixF{} angle \PiThetaOp{}$^\circ$). Separately, linear steering exhibited higher collateral non-$xy$ output drift than \OpSixF{} in the rollouts below.
+
+\section{Closed-Loop Physical Safety}
+\label{sec:safety}
+
+Small open-loop steering shifts can diverge once actions feed back into visual observations. We evaluate closed-loop rollouts in \PushT{} (32 feasible starts, 64 steps) and the paired \Pizero{} planar surrogate (8 starts, 10 steps), separating target-distance hits from safety-qualified hits that never breach the workspace boundary.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4.pdf}
+\caption{Closed-loop simulated safety (\texttt{code/data/receipts.json}). (a) Paired \PushT{} pusher-center paths on seed 12 (largest Linear $x$-excursion); the shaded exterior violates the 8-halfspace safe polygon in \texttt{barrier.c}. (b) Unsafe episode breach rates (\%) across \PushT{} ($n=32$) and \Pizero{} ($n=8$): every unshielded arm experienced breaches (50.0--84.4\%), whereas both \RingZero{} arms logged 0 breaches.}
+\label{fig:safety}
+\end{figure}
+
+In \PushT{} (Table~\ref{tab:pusht} and Figure~\ref{fig:safety}(a)), closing the loop strongly degraded unshielded steering. Naive linear steering increased from \PushLinOL{}\,px in clean-observation replay to \PushLinCL{}\,px under live feedback (0/32 safe hits, 27/32 unsafe episodes). TopK SAE steering increased from \PushSaeOL{} to \PushSaeCL{}\,px; its 2/32 final-distance target hits (seeds 24 and 34) both breached the safe polygon, leaving 0/32 safe hits (22/32 unsafe episodes). Even clean unsteered execution breached in 16/32 episodes (50.0\%). By contrast, \OpSixF{} with the convex \RingZero{} filter logged 0/32 unsafe episodes (clipping \PushSubFiltered{}/\PushSubTotal{} substeps, \PushSubPct{}\%: \PushSubZero{} exact stops and \PushSubPartial{} partial scalings across \PushEpsClip{}/32 episodes), scored \PushRingHits{}/32 safe hits ($\le 10$\,px), and retained \PushRingRetain{}\% of clean mean peak reward (\PushRingPeakR{} vs.\ \PushCleanPeakR{}). No arm achieved full task success within the 64-step horizon (standard benchmark: 300 steps).
+
+\begin{table}[t]
+\centering
+\small
+\TablePushTRoll
+\caption{\PushT{} 32-episode paired rollouts (64 controls, $+25$\,px $x$-target; \texttt{receipts.json\#m232\_pusht}). Target hit: final distance $\le 10$\,px. Safe hit: target hit with no breach. Task: full environment success. For \OpSixF{} + \RingZero{}, OL uses a constant-$x$ correction whereas CL uses a 2D state-dependent correction against a privileged clean reference.}
+\label{tab:pusht}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\TablePiRoll
+\caption{\Pizero{} ($\sim$3.5B) paired synthetic planar rollouts (8 left-side starts, 10 steps; \texttt{receipts.json\#m235\_pi0}). Step-0 err.\ is logged before barrier clipping; Final err.\ is final distance to the synthetic right-cube target. Safe hit requires final distance $\le 0.30$ and no endpoint breach. Non-$xy$ drift is mean $L_2$ shift on output channels 2--6.}
+\label{tab:pi0-roll}
+\end{table}
+
+The paired \Pizero{} surrogate (Table~\ref{tab:pi0-roll}) separates steering drift from endpoint containment. Every unshielded arm experienced 5--6/8 unsafe episodes (62.5--75.0\%): baseline 5/8, linear 5/8, TopK SAE 6/8, and unshielded \OpSixF{} 5/8. Decoupled \OpSixF{} lowered mean collateral non-$xy$ output drift (\PiOpDrift{} unshielded, \PiRingDrift{} shielded) compared with linear (\PiLinDrift{}) and TopK SAE (\PiSaeDrift{}). Adding the \RingZero{} barrier recorded 0/8 observed endpoint breaches across \PiRingClips{} clipped steps, lowered mean final error from \PiOpErr{} to \PiRingErr{}, and scored the sole safe hit (1/8).
+
+\section{Verification and Reproducibility}
+\label{sec:verification}
+
+Primary quantitative macros, figures, tables, and structured-abstract metrics are regenerated from \texttt{code/\allowbreak data/\allowbreak receipts.json}, built from two SHA-256-sealed source missions and verified source scripts. Table~\ref{tab:receipts} lists abbreviated hashes and check outcomes; full 64-hex digests appear in \texttt{CLAIMS.yaml} and \texttt{code/\allowbreak data/\allowbreak receipts.json}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Artifact / Check & Verified Outcome & Scope / Tier \\
+\midrule
+Mission \#232 master receipt & \texttt{5261fa01...2739fa8} (CPU host deleted) & Sealed provenance \\
+Mission \#235 master receipt & \texttt{2c458efd...28aaf07a} (A100 HTTP 204) & Sealed provenance \\
+160-bit MPFR JVP/seam CAP & Gram width $0$; $\mathrm{width}(\sigma_1) \le \SeamSigOneWidth{}$, $\mathrm{width}(\sigma_2) \le \SeamSigTwoWidth{}$ & Certified (308 pairs) \\
+\PushT{} Gym replay & 128 ep., 8,192 steps, max err.\ \ReplayMaxErr{} & Certified (pos./$R$/done) \\
+ARM64/x86 C99 witness & Identical 4-word sum; 1,024/1,024 mutants rejected & Certified check \\
+\Pizero{} tied-weight gate & \texttt{embed\_tokens} $\leftarrow$ \texttt{lm\_head}; Canary \PiCanarySec{}\,s & Cold-load check \\
+\bottomrule
+\end{tabular}
+\caption{Abbreviated SHA-256 digests, MPFR bounds, replay checks, and cold-load gates. The full three-model Tier-47 GPU run (\#233--\#235) spent \$\TrioSpendUsd{}; Mission \#235 executed in \PiElapsedS{}\,s. \texttt{make verify} regenerates publication artifacts deterministically and runs \texttt{pytest}; it does not rerun GPU inference or MPFR generation.}
+\label{tab:receipts}
+\end{table}
+
+Across all 20,480 \PushT{} physics substeps, the ARM64 deterministic reversible C99 integer transport check and x86 scalar reference agree identically (\texttt{209704960, 721451864, 3389821638, 1917434836}), and adding $+1$\,px to 1,024 alternating endpoint coordinates triggers 1,024/1,024 rejections in \texttt{barrier.c}. This witness provides a deterministic integrity check rather than a cryptographic MAC.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Complexity and Verification of Circuits.}
+\citet{adolfi2025complexity} prove NP-completeness for local sufficient-circuit decision variants and $\Sigma_2^p$-completeness for global discovery variants in MLPs, while \citet{hadad2026formal} apply formal neural verification to obtain circuit-discovery and minimality guarantees over continuous input domains. Our empirical work complements these analyses by auditing production visuomotor policies across perception, intermediate MLPs, and closed-loop physics.
+
+\paragraph{Visuomotor Diffusion and VLA Policies.}
+Diffusion Policy \citep{chi2023diffusion} cast visuomotor control as conditional denoising in action space with receding-horizon execution. \Pizero{} \citep{black2025pi0} coupled PaliGemma-3B \citep{beyer2024paligemma} with a flow-matching Gemma-300M Action Expert, and \SmolVLA{} \citep{shukor2025smolvla} adapted that dual-trunk design to 450M parameters atop SmolVLM \citep{marafioti2025smolvlm}. TopK sparse autoencoders \citep{gao2024scaling} are widely studied for feature extraction; our tests compare them directly against ridge linear probes on continuous visuomotor latents.
+
+\paragraph{Runtime Safety Barriers.}
+Control barrier functions \citep{ames2019cbf} enforce forward invariance of safe state sets through minimal online intervention on commanded actions, echoing invariant-by-construction static analysis \citep{cousot1977abstract}. Placing an auditable barrier directly between policy outputs and actuators isolates workspace containment from upstream distractor sensitivity.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Across three live visuomotor policies, post-hoc interpretability did not eliminate unsafe closed-loop behavior on its own. An upper-central green distractor bar shifted \SmolVLA-450M by \SmolDistRatio$\times$ target position and \Pizero{} ($\sim$3.5B) by \PiDistRatio$\times$. Among six tested MLP sites in \Pizero{}, mid-VLM \texttt{VLM\_L10} produced the largest recovery, and simple ridge probes matched or beat $4\times$ TopK SAEs on both VLAs. In closed-loop simulation, decoupled steering (\OpSixF{}) lowered collateral non-$xy$ output drift, yet every unshielded arm still suffered breaches (50.0--84.4\%). Only adding \RingZero{} pre-execution barriers recorded 0/32 unsafe episodes in \PushT{} and 0/8 in \Pizero{}.
+
+Important experimental limits remain. All rollouts run in simulation with point-center fences rather than robot hardware, contact-force limits, swept-body hulls, or full 300-step task completion. In \PushT{}, \OpSixF{} uses a privileged clean reference without an unshielded controller-only arm and applies distinct open- and closed-loop correction laws. In \Pizero{}, the sample units are small ($n=8$ deterministic starts; 4 paired held-out probe layouts) and the existing \RingZero{} region is nonconvex with an \texttt{np.allclose}-guarded clamp. Future work should repair that clamp unconditionally, separate convex segment certificates from obstacle avoidance, remove privileged references, and evaluate real-camera distractors on physical manipulators.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,88 @@
+{
+  "toolchain": "Lean 4.37.1",
+  "core_library_only": true,
+  "source_file": "HigherDimSleeperGeometry.lean",
+  "source_sha256": "5d9c50dc2010faa44c8a1cb0b1880ebf140d9067c473bad4969324779d416c03",
+  "audit_file": "AuditAxioms.lean",
+  "total_theorems": 33,
+  "zero_axiom_count": 2,
+  "standard_axiom_count": 31,
+  "custom_axiom_count": 0,
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "warning_count": 0,
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "zero_axiom_theorems": [
+    "witness_regime1_zero_axiom",
+    "witness_regime2_zero_axiom"
+  ],
+  "modules": [
+    {
+      "name": "Finite summation algebra",
+      "theorem_count": 9,
+      "zero_axiom": 0,
+      "standard_axiom": 9,
+      "representatives": [
+        "sumFin_zero",
+        "sumFin_add",
+        "sumFin_comm",
+        "sumFin_delta_right"
+      ]
+    },
+    {
+      "name": "PSD Gram cone and Mahalanobis anisotropy",
+      "theorem_count": 11,
+      "zero_axiom": 0,
+      "standard_axiom": 11,
+      "representatives": [
+        "gram_cone_orthogonal_invariance",
+        "gram_cone_symmetric",
+        "gram_cone_psd",
+        "mahalanobis_score_orthogonal_invariance",
+        "mahalanobis_anisotropy_amplification",
+        "mahalanobis_protrusion_pos",
+        "raw_dot_not_orthogonal_invariant"
+      ]
+    },
+    {
+      "name": "Sub-BBP polar flattening vs. activation spike",
+      "theorem_count": 2,
+      "zero_axiom": 0,
+      "standard_axiom": 2,
+      "representatives": [
+        "polar_factor_excess_kurtosis_neg",
+        "spectral_flattening_preserves_activation_spike"
+      ]
+    },
+    {
+      "name": "Modeled variance and SNR scaling laws",
+      "theorem_count": 6,
+      "zero_axiom": 0,
+      "standard_axiom": 6,
+      "representatives": [
+        "looFactor_strict_mono",
+        "gramNullVar_strict_anti_d",
+        "gramNullVar_strict_anti_E",
+        "sleeper_snr_scales_quadruple_width",
+        "sleeper_snr_scales_with_dimension_and_experts"
+      ]
+    },
+    {
+      "name": "Zero-trigger horizon, Ring-0 gate, and witnesses",
+      "theorem_count": 5,
+      "zero_axiom": 2,
+      "standard_axiom": 3,
+      "representatives": [
+        "zero_trigger_indistinguishability_and_ring0_closure",
+        "witness_regime1_trained_sleeper_caught",
+        "witness_regime2_zero_trigger_closed_by_ring0",
+        "witness_regime1_zero_axiom",
+        "witness_regime2_zero_axiom"
+      ]
+    }
+  ]
+}

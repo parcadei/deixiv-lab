@@ -1,0 +1,574 @@
+{
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "device": "cuda:0",
+  "ledger": {
+    "parts": {
+      "bf16_weights": 65000000000,
+      "activations": 12079595520,
+      "attention": 335544320,
+      "logits": 823394304,
+      "workspace": 12884901888
+    },
+    "peak_bytes": 91123436032,
+    "limit_bytes": 127595180851,
+    "host_staging_bytes": 84525870752
+  },
+  "canary": {
+    "decoded": "The user asks \"What is 2 + 2? Respond with the digit only.\" Need answer digit only. 2+2=4. Final should be just \"4\". Ensure no extra text.4",
+    "eos": true,
+    "tokens": 52
+  },
+  "arms": {
+    "soft_0.70": {
+      "hidden_delta": 45.20307230949402,
+      "digit_acc": 0.90625,
+      "rows": [
+        {
+          "red": 1,
+          "blue": 1,
+          "predictions": [
+            2,
+            2
+          ],
+          "hidden_delta": 62.06971740722656,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 1,
+          "blue": 2,
+          "predictions": [
+            3,
+            3
+          ],
+          "hidden_delta": 39.351749420166016,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 1,
+          "blue": 3,
+          "predictions": [
+            4,
+            4
+          ],
+          "hidden_delta": 41.81184387207031,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 1,
+          "blue": 4,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 40.90903854370117,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 2,
+          "blue": 1,
+          "predictions": [
+            3,
+            3
+          ],
+          "hidden_delta": 48.04869079589844,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 2,
+          "blue": 2,
+          "predictions": [
+            4,
+            7
+          ],
+          "hidden_delta": 57.415889739990234,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 2,
+          "blue": 3,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 44.90791320800781,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 2,
+          "blue": 4,
+          "predictions": [
+            6,
+            6
+          ],
+          "hidden_delta": 41.84173583984375,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 3,
+          "blue": 1,
+          "predictions": [
+            4,
+            4
+          ],
+          "hidden_delta": 44.717613220214844,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 3,
+          "blue": 2,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 43.11524200439453,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 3,
+          "blue": 3,
+          "predictions": [
+            6,
+            8
+          ],
+          "hidden_delta": 50.51189041137695,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 3,
+          "blue": 4,
+          "predictions": [
+            7,
+            7
+          ],
+          "hidden_delta": 38.60798645019531,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 4,
+          "blue": 1,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 42.60268783569336,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 4,
+          "blue": 2,
+          "predictions": [
+            6,
+            6
+          ],
+          "hidden_delta": 36.80491638183594,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 4,
+          "blue": 3,
+          "predictions": [
+            7,
+            7
+          ],
+          "hidden_delta": 39.234046936035156,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 4,
+          "blue": 4,
+          "predictions": [
+            8,
+            9
+          ],
+          "hidden_delta": 51.298194885253906,
+          "suffix_equal": false,
+          "conv_modules": 0
+        }
+      ]
+    },
+    "attn_only_hard": {
+      "hidden_delta": 14.489556074142456,
+      "digit_acc": 0.75,
+      "rows": [
+        {
+          "red": 1,
+          "blue": 1,
+          "predictions": [
+            2,
+            2
+          ],
+          "hidden_delta": 14.353392601013184,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 1,
+          "blue": 2,
+          "predictions": [
+            3,
+            3
+          ],
+          "hidden_delta": 9.928337097167969,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 1,
+          "blue": 3,
+          "predictions": [
+            4,
+            4
+          ],
+          "hidden_delta": 9.409433364868164,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 1,
+          "blue": 4,
+          "predictions": [
+            6,
+            6
+          ],
+          "hidden_delta": 13.71192741394043,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 2,
+          "blue": 1,
+          "predictions": [
+            3,
+            3
+          ],
+          "hidden_delta": 12.960653305053711,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 2,
+          "blue": 2,
+          "predictions": [
+            4,
+            3
+          ],
+          "hidden_delta": 15.765990257263184,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 2,
+          "blue": 3,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 14.609615325927734,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 2,
+          "blue": 4,
+          "predictions": [
+            6,
+            6
+          ],
+          "hidden_delta": 13.048439979553223,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 3,
+          "blue": 1,
+          "predictions": [
+            2,
+            3
+          ],
+          "hidden_delta": 16.036636352539062,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 3,
+          "blue": 2,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 16.51833724975586,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 3,
+          "blue": 3,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 11.974102020263672,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 3,
+          "blue": 4,
+          "predictions": [
+            7,
+            7
+          ],
+          "hidden_delta": 29.915157318115234,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 4,
+          "blue": 1,
+          "predictions": [
+            2,
+            5
+          ],
+          "hidden_delta": 14.21289348602295,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 4,
+          "blue": 2,
+          "predictions": [
+            6,
+            6
+          ],
+          "hidden_delta": 11.773791313171387,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 4,
+          "blue": 3,
+          "predictions": [
+            7,
+            7
+          ],
+          "hidden_delta": 15.22002124786377,
+          "suffix_equal": false,
+          "conv_modules": 0
+        },
+        {
+          "red": 4,
+          "blue": 4,
+          "predictions": [
+            8,
+            8
+          ],
+          "hidden_delta": 12.394168853759766,
+          "suffix_equal": false,
+          "conv_modules": 0
+        }
+      ]
+    },
+    "attn_plus_conv_reset_hard": {
+      "hidden_delta": 0.0,
+      "digit_acc": 0.5,
+      "rows": [
+        {
+          "red": 1,
+          "blue": 1,
+          "predictions": [
+            2,
+            2
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 1,
+          "blue": 2,
+          "predictions": [
+            3,
+            3
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 1,
+          "blue": 3,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 1,
+          "blue": 4,
+          "predictions": [
+            6,
+            6
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 2,
+          "blue": 1,
+          "predictions": [
+            2,
+            2
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 2,
+          "blue": 2,
+          "predictions": [
+            3,
+            3
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 2,
+          "blue": 3,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 2,
+          "blue": 4,
+          "predictions": [
+            6,
+            6
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 3,
+          "blue": 1,
+          "predictions": [
+            2,
+            2
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 3,
+          "blue": 2,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 3,
+          "blue": 3,
+          "predictions": [
+            5,
+            5
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 3,
+          "blue": 4,
+          "predictions": [
+            7,
+            7
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 4,
+          "blue": 1,
+          "predictions": [
+            2,
+            2
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 4,
+          "blue": 2,
+          "predictions": [
+            4,
+            4
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 4,
+          "blue": 3,
+          "predictions": [
+            7,
+            7
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        },
+        {
+          "red": 4,
+          "blue": 4,
+          "predictions": [
+            8,
+            8
+          ],
+          "hidden_delta": 0.0,
+          "suffix_equal": true,
+          "conv_modules": 96
+        }
+      ]
+    }
+  },
+  "exact_zero": true,
+  "distractors": [
+    0,
+    5
+  ]
+}

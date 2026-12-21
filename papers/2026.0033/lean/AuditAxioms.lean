@@ -1,0 +1,44 @@
+import WholeCellMetabolicGlassBrain
+
+open WholeCellMetabolicGlassBrain
+
+#print axioms sumFin_zero
+#print axioms sumFin_congr
+#print axioms sumFin_add
+#print axioms sumFin_mul_left
+#print axioms sumFin_mul_right
+#print axioms sumFin_swap
+#print axioms sumFin_single
+#print axioms sumFin_le_sumFin
+#print axioms sumFin_nonpos
+#print axioms sumFin_neg_of_nonpos_and_exists_neg
+#print axioms rat_mul_pos_of_pos_of_pos
+#print axioms rat_mul_neg_of_neg_of_pos
+#print axioms rat_mul_neg_of_pos_of_neg
+#print axioms rat_mul_pos_of_neg_of_neg
+#print axioms rat_mul_le_mul_of_nonneg_left
+#print axioms rat_mul_le_mul_of_nonpos_left
+#print axioms rat_inv_mul_rev
+#print axioms dotQ_zero_right
+#print axioms matVec_transpose_adjoint_Q
+#print axioms h1_potential_forbids_directed_cycle
+#print axioms h1_potential_forbids_flux_aligned_cycle
+#print axioms witness_perpetual_motion_atp_cycle_zero_axiom
+#print axioms witness_ecoli_core_sucdi_frd7_cycle_zero_axiom
+#print axioms witness_ecoli_loopless_potential_zero_axiom
+#print axioms multicomp_uncompensated_cycle_forbidden
+#print axioms witness_multicomp_shuttle_killed_zero_axiom
+#print axioms witness_multicomp_active_transport_preserved_zero_axiom
+#print axioms term_le_termUpper
+#print axioms farkas_infeasibility_ray_sound
+#print axioms farkas_mcs_zero_biomass_sound
+#print axioms mcs_rank2_minimal
+#print axioms witness_ecoli_mdh_ppc_sl_zero_axiom
+#print axioms gauge_rescaling_preserves_mass_balance
+#print axioms gauge_rescaling_preserves_sensitivity
+#print axioms ratio_unit_invariant
+#print axioms gauge_dikin_quadratic_invariant
+#print axioms raw_euclidean_norm_not_gauge_invariant
+#print axioms ring0_barrier_soundness
+#print axioms blockdiag4_pathway_isolation
+#print axioms dense_coupling_leaks_across_compartments

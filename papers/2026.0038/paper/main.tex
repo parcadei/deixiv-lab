@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.75in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,caption,microtype}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=footnotesize,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\makeatletter\let\readrows\@@input\makeatother
+\newcommand{\plotpanel}[2]{\begin{center}\includegraphics[width=.97\linewidth]{figures/fig#1.pdf}\captionof{figure}{#2}\end{center}}
+\begin{document}
+\begin{center}
+{\small DEIXIV:2026.0038 \quad / \quad Volume IV, Paper 1 \quad / \quad 21 December 2026}\\[12pt]
+{\LARGE\bfseries Legible Reasoning by Construction:\\[4pt]}
+{\Large Hard Worldlines, DFA Proof Seams,\\ Causal Introspection \& OAS-KFAC Bongard}\\[10pt]
+dei \quad \texttt{@parcadei}
+\end{center}
+\begin{abstract}
+\noindent\textbf{Question.} Can we test which inputs affect an answer without trusting a model's account of how it reached that answer?
+
+\textbf{Methods.} We prove local isolation and certificate rules in Lean and test distractors, proof traces and sensor responses on Qwen3-14B, gpt-oss-20b and Inkling-2-Mini.
+
+\textbf{Results.} Resetting convolution history cut Inkling's mean hidden shift from 14.49 to 0.000000. Qwen showed zero hard shift through 4,096 context tokens but 0\% held-out digit accuracy after adaptation. Whitening raised final agreement from 54.69\% to 93.75\% at the strongest planted signal.
+
+\textbf{Scope.} These checks separate isolation from accuracy and valid deduction from faithful translation. They do not certify an entire model.
+\end{abstract}
+
+\section{Introduction}
+Imagine two copies of a problem with the same question and different irrelevant hints. A model might give the same answer twice even if it used the hint both times. Conversely, it might ignore both hints and still get the answer wrong. We therefore compare internal states as well as answers. We call a sequence of states allowed to share information a \emph{worldline}. Its boundary specifies what the computation may read.
+
+The first comparison already separates the two tests. Qwen and gpt-oss both show no detected change behind the hard attention boundary, yet their digit scores differ sharply. Inkling shows why checking the attention rule alone is insufficient: another operation can carry information across the very same boundary.
+
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Model & Hard & Soft 0.30 & Soft 0.70 & Hard digit accuracy\\\midrule
+\readrows walls.tex
+\midrule\end{tabular}
+\captionof{table}{Mean recorded hidden change across 16 paired rows per model and mask, alongside the fraction of correct hard-mask digit predictions. The two trials in a row vary the distractor. Hidden units need not be comparable across models.}
+\end{center}
+We next ask which paths must close, what evidence a checker can accept and whether an instrument responds specifically to the change it is meant to detect. Each test has its own failure condition.
+
+\newpage
+\section{Closing the boundary}
+A hard wall deletes a path. A soft wall keeps it at reduced weight. For integer states $a,b$ and $0<w\le d$, the mixed numerator is $(d-w)a+wb$. Its distance from $da$ is $|w|\,|b-a|$. Thus unequal states give nonzero displacement in this mixer. With $w=0$ the distance vanishes. Lean's \texttt{Worldline.iterated} extends agreement through a list of slot-local functions. A separate join checks distinct slot identities and both values before releasing their sum.
+
+\plotpanel{1}{Qwen3-14B context sweep. The horizontal axis doubles at each unit of log scale. Markers denote observations; connecting segments are not fitted laws. The hard series lies at zero throughout.}
+For context length $L$, the recorded fits $\Delta=aL^\beta$ give $(a,\beta,R^2)$ of $(20.6485,-0.03157,0.03772)$ and $(20.0655,-0.00334,0.00326)$ for soft 0.30 and 0.70 respectively. Neither fit explains much variation. At 4,096 tokens the two shifts are 9.81 and 18.03. A zero series gives no log slope. The CPU fixture measures a different quantity: its hard ghost score is 0.0625, versus 0.75 for the naive sum.
+
+\section{The delayed path}
+A convolution reads recent history. A live coefficient $w_j$ at delay $0<j<K$ carries a unit impulse at $p$ to $p+j$, even if attention cannot read before $b=p+1$. Track 2 instead zeros each input before $b$ for both paths. Every crossing tap then vanishes; a width-$K$ window is unchanged when $b+K\le t+1$. The proof allows weights chosen from the retained current token. The stack result requires each layer to preserve agreement.
+
+\plotpanel{2}{Inkling-2-Mini, Track 2. Resetting 96 convolution modules takes mean shift from 14.49 to 0.000000. All 16 reset rows report equal suffixes. Accuracy falls from 75\% to 50\%.}
+\newpage
+\section{Can isolation teach?}
+The reset removes a source of information. It supplies no rule for computing the target digit. Track 3 tests whether a post-hoc low-rank adapter (LoRA) can supply that rule on Qwen. Training excludes every pair in $\{1,2,3,4\}^2$, leaving 39 training pairs. Across 48 steps with 6,422,528 adapter parameters, the reported loss falls from 2.2151 to zero. Held-out accuracy falls from 1/16 to 0/16 (0\% out of distribution). Both evaluations report zero bleed. The predictions within each pair agree even when both are wrong.
+
+The control divergence is 0.03741 in the recorded KL metric and rollback differs by zero units in the last place. Neither measures transfer. The held-out square tests new combinations of familiar digits. This failure concerns one split and training schedule; it cannot establish that adaptation always fails.
+
+\section{What gets checked?}
+An answer can follow the expected format yet refer to the wrong problem. Our proof seam separates form from content. A deterministic finite automaton (DFA) accepts the token kinds upper, lower, sum in that order. Any prose sends it to an absorbing rejection state. A second check binds the supplied values to the requested bounds $u,l$ and requires a claimed sum $c=u-l<0$. If $x\le u$ and $-x\le-l$, addition gives $0\le c$, a contradiction. Conversely, $u<l$ supplies the canonical certificate. A well-formed positive sum reaches the final state but fails the second check.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}\toprule
+Model & Parsed & Commits & Splice flips & Valid & Translation error\\\midrule
+\readrows checks.tex
+\midrule\end{tabular}
+\captionof{table}{Binary traces: nonempty free parses and masked commits out of 16, then the recorded splice flip fraction. The last two columns are proof validity and translation error fractions on the separate 20-item SEAL-9 task.}
+\end{center}
+The empirical task uses binary traces rather than integer certificates. For example, if $A=0$, $B=A$ and $C$ negates $B$, then 01 is correct and 10 is syntactically possible but wrong. The CPU suite records 139 commits in 256 attempts, step validity 1 and bypass 0. These quantities distinguish how often the checker releases a result from how often a bad step slips through.
+
+Qwen's separate generation sweep uses six cases per cap. Free correctness rises from zero at 64 tokens to one half at 256 and stays there through 2,048. Commits remain at one third with no invalid bypass. The 4,096-token result applies only to input context. Neither gpt-oss nor Inkling returned just the requested digit in the initial check; gpt-oss also lacked an end marker. Their empty parses cannot establish absence of reasoning.
+\newpage
+\section{The premise gap}
+A sound proof can answer a different question. Suppose the intended fact is $2\le x$, but the translation says $x\le2$. The rule $x\le2\Rightarrow x+1\le3$ is valid and its premise has a witness. At $x=4$ the intended fact holds and the conclusion fails. Lean's \texttt{Seal9.mistranslation} uses exactly this reversal. For transfer it suffices that the original premise holds and implies the formal premise.
+
+The SEAL-9 control in Table 2 records translation errors on every model row. Qwen still has proof validity 0.2 and answer accuracy 0.3. The CPU control has translation error 0.15 and proof validity 0.7. The same 20 prompts thus yield different error rates across runs. A checker that reads only the formal sentence cannot detect which English sentence the writer meant.
+
+\section{Causal introspection}
+A report that always raises an alarm detects every intervention but tells us nothing. We therefore subtract the false alarm rate under a sham from the hit rate under a targeted change. In the formal model a report adds $w_1s_1+w_2s_2$ to an arm-specific baseline. For a change $(d,n)$ the shift is $w_1d+w_2n$. The wired arm selects $(1,0)$; the severed and verbal controls select $(0,0)$. This proves selective response only for that instrument.
+
+\plotpanel{3}{Sensitivity on 16 held-out probes per model after 16 calibration cases. A is the wired arm, B the cut control and C the verbal control. For gpt-oss, C has both hit and false alarm rates equal to one.}
+Arm A exceeds both controls in each run, but B is not identically blind. Its sensitivity reaches 0.3125 on gpt-oss and 0.25 on Qwen. Inkling's maximum relative mismatch between intervention sizes reaches 0.1149, compared with 0.0041 on gpt-oss and 0.0015 on Qwen. The measured contrast therefore falls short of the exact null prediction. The CPU fixture records no C score; treating that absence as a zero would manufacture support for the prediction.
+\newpage
+\section{Changing the features}
+A sensor can miss a signal because its available features point in the wrong directions. In the Bongard test, let $r$ be a nonzero residual perpendicular to every old feature. Every integer combination $v$ remains perpendicular, so
+$\|r-v\|^2=\|r\|^2+\|v\|^2$.
+Adding $r$ itself permits zero error. This two-coordinate proof says why a new direction can help but leaves its discovery open.
+
+Track 4 plants a signal and tests whether the switch recovers the grouping of 64 held-out cases. A group label can flip without changing the partition. To prevent high-variance directions from dominating, the whitened readout rescales directions using a covariance estimate from 128 background cases. Oracle approximating shrinkage (OAS) pulls that estimate toward equal variance in every direction. Recorded shrinkage weights are 0.08434 at layer index 19 and 0.05542 at the final readout.
+
+\plotpanel{4}{Qwen3-14B, Track 4. Agreement after switching counts either orientation of the planted grouping. Mid-layer curves coincide at three signal strengths. The largest separation occurs at the final readout with signal-to-noise ratio 3.}
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}\toprule
+& & \multicolumn{2}{c}{Alarm AUROC} & \multicolumn{2}{c}{Post-switch agreement}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Readout & Signal/noise & Raw & White & Raw & White\\\midrule
+\readrows switch.tex
+\midrule\end{tabular}
+\captionof{table}{Area under the receiver operating characteristic curve measures alarm ranking. White denotes OAS whitening within the same sweep. Values rounded to four decimals.}
+\end{center}
+At the final readout with signal ratio 3, raw agreement drops from 84.375\% to 54.6875\% after switching. Whitened agreement rises from 65.625\% to 93.75\%. The 39.0625-point gap compares endpoints with different baselines. At the weakest final signal, whitening instead loses 1.5625 points. An alarm alone is not evidence of improvement.
+\newpage
+\section{Related work}
+\paragraph{Reports and causes.}
+Hint experiments ask whether a chain of thought discloses an influence on an answer \cite{hints}. The paired tests here ask a narrower question: does changing a particular input alter the retained state? A nonzero difference can expose a path even if the answer stays fixed. A zero difference on the tested inputs cannot exclude every other influence.
+
+\paragraph{Estimating geometry.}
+OAS regularizes covariance estimation \cite{oas}. Kronecker-factored approximate curvature (K-FAC) approximates blocks of Fisher information for optimization \cite{kfac}. The term OAS-KFAC in the title refers to the activation-side motivation. Track 4 reports OAS readouts. It does not test a full Kronecker factorization, a gradient-side estimate or a K-FAC optimizer comparison.
+
+\section{Verification and reproducibility}
+The package contains 74 Lean theorems. The files contain 59 and 15 respectively:\newline \texttt{LegibleReasoning.lean} and \texttt{HybridWorldlineReset.lean}. Both import only Init and were checked with Lean 4.37.1. The theorem inventory in the metadata gives qualified names. No interval enclosures are claimed. The proofs concern the defined operators; no proof connects compiled inference kernels to these definitions.
+
+Run \texttt{make verify} from the package root. The build checks both proofs, regenerates tables and plots from eight JSON files, compiles this paper and checks the distribution copy. The metadata records file SHA-256 digests. For wrapped records the canonical digest covers the sorted compact UTF-8 payload. The Track 2 copy omits a local cache location. This workflow replays analysis without rerunning inference or training. Timings in the receipts cover only individual probes.
+
+\section{Conclusion and discussion}
+A useful boundary has a test that can fail. Changing the distractor exposed a delayed path in Inkling. Closing that path made the suffixes agree but reduced accuracy. The adapter then supplied a separate warning on Qwen: even perfect agreement across distractors can coexist with failure on every held-out pair.
+
+A stronger experiment would hold the split fixed while varying the training schedule and test the sensor on signals that were not planted. Until then, the most informative report keeps three questions separate: what the computation could read, whether the certificate matched the request and whether the answer was correct.
+\small\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

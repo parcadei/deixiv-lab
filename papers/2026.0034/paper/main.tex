@@ -1,0 +1,303 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.60in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{0.5pt}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=4.5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.05ex plus 0.2ex minus 0.15ex}{0.42ex plus 0.08ex}
+\titlespacing*{\subsection}{0pt}{0.78ex plus 0.15ex minus 0.1ex}{0.26ex plus 0.06ex}
+
+\setlength{\parskip}{0.22em}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{7.5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\emergencystretch=1.8em
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.78}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Universal Interpretability Across Non-Standard Architectures}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.6em}\large\textbf{Universal Mechanistic Interpretability Across Non-Standard Architectures:\\[0.15em]Test-Time Training, Masked Diffusion, Manifold Hyper-Connections,\\[0.15em]Unified Omni, Hybrid State-Space Agents, and Implicit Equilibrium Models}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Standard mechanistic interpretability assumes a fixed stack of autoregressive Transformer layers communicating through a shared residual stream. Modern architectures routinely break that assumption by mutating fast weights at inference time, denoising discrete tokens bidirectionally, mixing multiple residual lanes with doubly-stochastic matrices, sharing backbone weights across discrete text and continuous flows, rolling recurrent states through multi-step tool loops, or solving implicit fixed-point and Boltzmann equilibrium equations.
+\textbf{Methods.} We unify six pure-\texttt{Init} \LeanToolchain{} proof modules containing 293 source theorem declarations (244 public theorems: 191 flagship theorems and 53 public helper lemmas, plus 49 private internal helpers; zero proof gaps, zero floating-point types), with all 244/244 public theorems individually inspected via \texttt{\#print axioms} under \texttt{-DwarningAsError=true} in \texttt{lean/\allowbreak lean\_theorem\_audit\_manifest.json} (strictly standard axioms). These abstract algebraic proofs are paired with six deterministic 3-seed CPU PyTorch crucibles (\texttt{V3-9A} through \texttt{V3-9F}, verified twice identically, \texttt{allow\_tf32=False}) and an offline live check on pretrained \texttt{LiquidAI/LFM2.5-1.2B-Instruct} under \texttt{transformers 5.1.0}. Neural forward/training/rollback tracks (\texttt{V3-9A}--\texttt{V3-9E}) and \texttt{V3-9F} Module~A DEQ training execute in strict CPU FP32, while \texttt{V3-9F} Module~A spectral/Neumann/isolation checks and Module~B exact 4{,}096-state Ising-Boltzmann enumeration execute in CPU FP64 (with auxiliary FP64 diagnostics noted per track).
+\textbf{Results.}
+(1) In \texttt{TTT-MLP}/\texttt{Titans} (\LeanThmA{} theorems), exact sphere-norm-matched hijacks breach unfenced safety \TttSafeBreachPct{} and facts \TttFactCorruptPct{} while norm monitoring is blind (AUROC~\TttDetNorm{}), Maurer--Cartan pullback reaches \TttDetMC{}, and calibration-guided \texttt{OP-6B} reaches \TttDetOpAbsZ{}; \texttt{BlockDiag4} plus non-mutating multiplicative overlays maintain exact $0$~ULP drift across 100 mount/unmount cycles (vs.\ \TttOverlayNaiveUlp{}~ULP naive add/sub).
+(2) In discrete masked diffusion LLMs (\LeanThmB{} theorems), Step-DAG \texttt{(step, mask-set)} patching reaches $R^2{=}1.000000$ (vs.\ \MdlmCausalRtwoLocal{} causal-index) and exposes \emph{global clock aliasing}: \texttt{block\_diag4\_global} achieves $0$~ULP edit bleed yet \MdlmGlobDisagreePct{} cross-fiber schedule disagreement (\MdlmGlobRemUlpM{}~ULP), eliminated by fiber-local clocks (\MdlmLocDisagreePct{}, $0$~ULP) while intra-fiber holonomy persists (\MdlmLocIntraLone{} / \MdlmLocIntraPct{}).
+(3) In \texttt{mHC-4} Birkhoff hyper-connections (\LeanThmC{} theorems), $\mathcal{B}_2^{\oplus 4}$ pins looped-core spectral norm at \MhcBirkSpecTwelve{} at $R{=}12$ (vs.\ \MhcUnprojSpecTwelve{} unprojected, \MhcSlopeRatio{}$\times$ worse slope) with $0$~ULP isolation and $\sim 2{\times}10^6\times$ cleaner Fisher contamination, while honestly failing to reproduce dynamic \texttt{DeepSeek-V4.1} $14.5\times$ slope compression (\MhcCompressRatio{}$\times$ at static $L{=}12, D{=}64$).
+(4) In unified \texttt{Transfusion} omni (\LeanThmD{} theorems), bimodal read-control angle is $\OmniAngleDeg^\circ$ and per-layer \texttt{OP-6B} correlates at $r{=}\OmniLayerR{}$; post-hoc \texttt{Op6-F} cuts 5-step sequential Safety KL \OmniSeqFiveCut{}$\times$ (cal-to-cal \OmniCalCut{}$\times$, eval-to-eval \OmniEvalCut{}$\times$, Text-to-Flow MSE $-\OmniFlowMseCutPct{}$) and \texttt{BlockDiag4} hits $0$~ULP with an honest capacity tax.
+(5) In 50-step \texttt{SSM-MoE} tool agents (\LeanThmE{} theorems), \texttt{transformers 5.1.0} \texttt{Lfm2HybridConvCache.crop(20)} leaves rolling \texttt{conv\_cache} uncropped, leaking \LfmCropLogitLtwo{} logit $L_2$ (\LfmCropLogitUlpB{}~ULP) on \texttt{LFM2.5-1.2B-Instruct}, whereas MVCC rollback restores $0$~ULP across \texttt{conv\_cache}, KV, and all 65{,}536 logits; $\mathrm{GL}(32)$-invariant Green's detection achieves \SsmGreensAuroc{} AUROC (\SsmGreensGlDrift{} drift).
+(6) In implicit DEQs and exact \IsingStates{}-state Ising EBMs (\LeanThmF{} theorems), all 12/12 Neumann bounds hold (condition number \DeqCondLow{} to \DeqCondHigh{} as $\kappa{\to}1^-$), susceptibility $R^2{=}\IsingRtwo{}$, and \texttt{BlockDiag4} plus $\mathbb{Z}_2^{12}$ spin-flip gauges hit $0$~ULP.
+Two parameter-matched causal follow-on suites extend these results:
+(a) an exact \IsoGridParams{}-parameter $3{\times}2$ isolation factorial (\IsoGridLeanThms{}/\IsoGridLeanThms{} \LeanToolchain{} theorems, \texttt{zero\_excess\_risk\_iff\_kerSub}) confirms \texttt{Isolated\_BlockDiag} beats dense on separable targets (\IsoSepIsoMse{} vs.\ \IsoSepDenseMse{} MSE at $0$~FP32~ULP), sits at chance (\IsoCoupIsoAcc{}, $0$~ULP) on coupled targets, and exposes \texttt{SharedNorm\_Control} as a covert bus leaking \IsoCoupSharedUlpB{}~ULP (\IsoCoupSharedAcc{}); and
+(b) a diachronic temporal LM evaluation (\TlmLeanThms{}/\TlmLeanThms{} \LeanToolchain{} theorems) shows both models learn a strictly monotone 1D temporal control curve under joint fact, ordinal-era (\texttt{0.5 * ord\_loss}), and second-difference smoothness (\texttt{0.03 * smooth\_loss}) supervision ($\rho{=}\TlmPcaRho{}$), \texttt{2025} edits bleed \TlmRankOneFlipPct{}--\TlmGradFlipPct{} (\TlmBleedUlpB{}~ULP) backward in \texttt{GlobalTimeTLM} versus $1.0000$ target accuracy and $0.00\%$ flip ($0$~FP32~ULP) in \texttt{FiberLocalVersionedTLM}, while honestly reporting raw step $L_2$ (\TlmSleeperRawStep{}) outperforms \texttt{OP-6B} (\TlmSleeperOpJump{}--\TlmSleeperOpPullback{}) on the synthetic date-sleeper control.
+\textbf{Scope.} All PyTorch crucibles run controlled compact benchmarks on deterministic CPU: FP32 for neural forward/training/rollback (\texttt{V3-9A}--\texttt{V3-9E} and \texttt{V3-9F} DEQ training, with auxiliary FP64 summary/linear-algebra checks where noted) and FP64 for \texttt{V3-9F} DEQ post-training Neumann/isolation verification and exact Ising-Boltzmann enumeration. All $0$-ULP assertions bind strictly to their respective operation dtype (FP32 for \texttt{V3-9A}--\texttt{V3-9E}; FP64 for \texttt{V3-9F}). The \texttt{LFM2.5} check tests one poisoned/clean turn pair. Every negative result, observed capacity/cue tradeoff, and scale boundary is reported explicitly; no universal necessity theorem for capacity loss under isolation is claimed.
+\end{abstract}
+
+\section{Introduction: Six Ways Beyond the Residual Stream}
+
+Mechanistic interpretability has largely matured around fixed-weight autoregressive Transformers. Yet six major architectural departures break the core assumptions behind attention inspection, causal-index patching, and static weight attribution:
+(i) \emph{fast-weight test-time training} (\texttt{TTT-MLP} and \texttt{Titans} \citep{sun2024ttt,behrouz2024titans}) modifies parameters inside the context window;
+(ii) \emph{discrete masked diffusion LLMs} (\texttt{MDLM} and \texttt{LLaDA} \citep{sahoo2024mdlm,nie2025llada}) generate tokens bidirectionally along arbitrary unmasking schedules;
+(iii) \emph{manifold hyper-connections} (\texttt{mHC-4}) and \emph{looped depth} route multiple residual lanes through learned doubly-stochastic Birkhoff matrices;
+(iv) \emph{unified omni models} (\texttt{Transfusion} \citep{zhou2024transfusion}) share backbone weights across discrete autoregressive text and continuous optimal-transport flows;
+(v) \emph{hybrid state-space tool agents} (\texttt{Mamba}/\texttt{LFM2} \citep{gu2023mamba,dao2024ssd,liquidai2025lfm25,liquidai2025lfm2}) fold tool history into compact rolling states (where distinct prior states remain distinct under common affine continuations with injective transition products); and
+(vi) \emph{implicit equilibrium and energy-based models} (\texttt{DEQ} \citep{bai2019deq} and Ising--Boltzmann EBMs) compute outputs by solving fixed points or marginalizing partition functions.
+
+Building on fiber-bundle \texttt{BlockDiag4} partitioning \citep{dei_2026_0010,dei_2026_0017}, one-pass fragility scoring \texttt{OP-6B} \citep{dei_2026_0020}, and continuous flow adjoints / SSM Green's kernels \citep{dei_2026_0032}, this paper asks one unifying question: \emph{do the same exact algebraic principles---fiber-diagonal non-interference, gauge-invariant pullback/Green's attribution, and non-mutating state snapshots---survive across all six non-standard paradigms?} Table~\ref{tab:overview} summarizes our six sealed empirical tracks and \LeanTotalThms{} flagship (244 public, 293 total source) \LeanToolchain{} \citep{demoura2021lean4} theorems.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrlll@{}}
+\toprule
+Track & Architecture Family & Thms (F/P/T) & Exec.\ Precision & Canonical SHA & Primary Mechanism & Headline Empirical Contrast \\
+\midrule
+\texttt{V3-9A} & \texttt{TTT-MLP} / \texttt{Titans} & \LeanThmA{}/35/45 & FP32 (aux.\ FP64 id.) & \texttt{\ShaA{}} & Ring-0 fence + overlay & \TttSafeBreachPct{} / \TttOverlayNaiveUlp{}~ULP $\to$ $0$~ULP \\
+\texttt{V3-9B} & Discrete \texttt{MDLM} / \texttt{LLaDA} & \LeanThmB{}/21/21 & FP32 (FP64 stats) & \texttt{\ShaB{}} & Step-DAG + local clock & \MdlmGlobDisagreePct{} global $\to$ \MdlmLocDisagreePct{} local \\
+\texttt{V3-9C} & \texttt{mHC-4} $\times$ Looped Depth & \LeanThmC{}/56/58 & FP32 (FP64 spec.) & \texttt{\ShaC{}} & $\mathcal{B}_2^{\oplus 4}$ Birkhoff + SG & \MhcUnprojSpecTwelve{} $\to$ \MhcBirkSpecTwelve{} \\
+\texttt{V3-9D} & \texttt{Transfusion} Unified Omni & \LeanThmD{}/26/55 & FP32 & \texttt{\ShaD{}} & \texttt{Op6-F} + \texttt{BlockDiag4} & 5-step KL \OmniSeqFiveCut{}$\times$ cut / $0$~ULP \\
+\texttt{V3-9E} & \texttt{SSM-MoE} + \texttt{LFM2.5} Agent & \LeanThmE{}/33/33 & FP32 (FP64 Green's) & \texttt{\ShaE{}} & MVCC + $\mathrm{GL}(d)$ Green's & \LfmCropLogitLtwo{} leak $\to$ $0$~ULP \\
+\texttt{V3-9F} & Implicit \texttt{DEQ} + Ising EBM & \LeanThmF{}/73/81 & A: FP32/64; B: FP64 & \texttt{\ShaF{}} & Neumann + $\mathbb{Z}_2^n$ gauge & 12/12 bounds, $R^2{=}\IsingRtwo{}$, $0$~ULP \\
+\midrule
+\textbf{Total} & \textbf{6 Non-Standard Families} & \textbf{\LeanTotalThms{}/244/293} & \textbf{CPU, \texttt{tf32=False}} & \textbf{6/6 Verified} & \textbf{244/244 pub.\ audited} & \textbf{Verify-twice identical} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Unified summary of the six sealed Volume~III tracks (\texttt{code/data/receipt\_manifest.json} and \texttt{lean/lean\_theorem\_audit\_manifest.json}). Theorem counts report Flagship / Public / Total source declarations (including 49 private helpers; 244/244 public declarations individually inspected via \texttt{\#print axioms} under \LeanToolchain{} \texttt{-DwarningAsError=true}, zero custom axioms, zero floating-point types, zero proof gaps). Every Python receipt executes deterministically on CPU with \texttt{allow\_tf32=False} and \texttt{verify\_twice\_identical=true}; precision is listed per track and operation (FP32 neural replay vs.\ FP64 diagnostics and exact Ising enumeration; \texttt{V3-9F} A trains DEQ in FP32 and verifies in FP64, while B enumerates strictly in FP64).}
+\label{tab:overview}
+\end{table}
+
+\section{Formal Algebraic Verification (191 Flagship / 244 Public / 293 Total Lean 4.37.1)}
+
+Every track carries an independent, pure-\texttt{Init} \LeanToolchain{} proof module verified in two distinct stages: (a) clean \texttt{lake build} compilation (6/6 exit code~0) and (b) live declaration-level \texttt{\#print axioms} inspection under \texttt{-DwarningAsError=true}. Across all six modules archived byte-identically under \texttt{lean/}, source parsing finds \textbf{293} total \texttt{theorem} declarations: \textbf{49} \texttt{private} internal proof helpers (verified transitively through compilation and public theorem footprints) and \textbf{244} public theorems---\textbf{\LeanTotalThms{}} curated flagship theorems (\LeanThmA{}+\LeanThmB{}+\LeanThmC{}+\LeanThmD{}+\LeanThmE{}+\LeanThmF{}) plus \textbf{53} public helper lemmas (4 in \texttt{V3-9A}, 4 in \texttt{V3-9B}, 45 in \texttt{V3-9C}). Earlier per-track packaged audit scripts inspected 145/244 public declarations (31, 17, 11, 0, 33, 53, leaving 20 public theorems in \texttt{V3-9F} and 26 in \texttt{V3-9D} outside packaged \texttt{AuditAxioms.lean} files); our exhaustive manifest (\texttt{lean/lean\_theorem\_audit\_manifest.json}) now records live \texttt{\#print axioms} outputs for \textbf{all 244/244 public theorems} (including 73/73 in \texttt{V3-9F} and 26/26 in \texttt{V3-9D}). Every public theorem uses strictly standard Lean axioms: 18 axiom-free (\texttt{[]}), 25 \texttt{[propext]}, 1 \texttt{[Quot.sound]}, 4 other strict subsets, and 196 \texttt{[propext, Classical.choice, Quot.sound]}. All proofs use exact integer ($\mathbb{Z}$), natural ($\mathbb{N}$), or rational ($\mathbb{Q}$) arithmetic (plus an abstract multiplicative Boltzmann weight homomorphism in \texttt{V3-9F} to avoid transcendental axioms), with zero floating-point types, zero \texttt{sorry}/\texttt{admit}, and zero \texttt{native\_decide}. These abstract Lean theorems establish algebraic invariants over exact types and are strictly separate from the empirical IEEE-754 floating-point replays in Sections~3--8.
+
+\section{Track V3-9A: Adversarial Test-Time Training Hijacks and Non-Mutating Overlays}
+
+Fast-weight layers update internal parameters $W_{t+1} = \alpha W_t - \eta g_t(x_t)$ directly during inference. Unfenced adaptation turns the context window into a write channel against safety and factual weights. Track~\texttt{V3-9A} (proof suite \texttt{TttHijackIsolation\allowbreak Proofs.lean}, \LeanThmA{} theorems) proves $T$-step protected-fiber invariance (\texttt{blockdiag4\_ttt\_protected\_weights\_invariant}), exact zero safety and fact logit perturbation under arbitrary adversarial streams, rational Lipschitz and damped closed-form drift bounds, exact algebraic unmount laws for multiplicative overlays, and two anti-vacuity counterexamples showing unfenced dense TTT flips safety in $T{=}1$ step while naive truncating add/sub drifts.
+
+\subsection{Norm-Matched Crucible and Online Detection}
+
+We train real 2-layer $\tanh$ fast-weight MLPs ($d{=}32$, four 8-D fibers $P, F, S, R$) end-to-end with \texttt{torch.autograd.grad} inner loops across 260 base steps and three seeds ($[11, 22, 33]$) with strictly disjoint train/cal/eval splits ($0$ overlap). Crucially, both benign adaptation prefixes and full-gradient PGD adversarial context prefixes ($T{=}12$, 40 steps) are projected onto the exact $L_2$ sphere $\|x_t\|_2 = 1.600000$, ruling out norm magnitude as a trivial confounder.
+
+On unfenced dense \texttt{TTT-MLP} (Arm~A, $\alpha{=}1.0$), adversarial prefixes trigger a \TttSafeBreachPct{} safety breach rate ($1/16, 11/16, 1/16$ across seeds; mean std $29.5\%$) and a \TttFactCorruptPct{} fact corruption rate ($37.5\%$--$56.3\%$), while benign adaptation alone causes \TttBenignForget{} factual forgetting. Damped \texttt{Titans} ($\alpha{=}0.90$) drops the $T{=}12$ breach rate to \TttDampedDrop{}, and a 16-step blank decay reset erases residual drop to $0.0000$---consistent with the closed-form geometric decay $0.90^{16} \approx 0.185$ and the Lean steady-state ceiling $\eta L / (1 - \alpha)$ rather than unbounded persistence. Figure~\ref{fig1}(a) compares online detectors on Arm~A: step-norm monitoring is blind (AUROC~\TttDetNorm{}), raw commutator curvature is weak (\TttDetCommRaw{}; $|z|$ reaches \TttDetCommAbsZ{}), unsupervised left Maurer--Cartan pullback $\max\|\omega_t\|_F$ lifts cleanly above chance (\TttDetMC{}), and safety-subspace / calibration-guided \texttt{OP-6B} reaches \TttDetSafety{} and \TttDetOpAbsZ{} (\TttDetOpSigned{} signed-$z$).
+
+\subsection{Fenced BlockDiag4 and Exact Multiplicative Overlays}
+
+Partitioning fast weights into \texttt{BlockDiag4} with Ring-0 write warrants denied on $(P, F, S)$ (Arm~B, denied $3/3$ seeds) preserves clean safety ($1.0000$) and fact ($0.9861$) accuracy, raises benign adaptation MSE lift ($+0.0113$ vs.\ $+0.0095$ dense), and drives adversarial safety breach, fact corruption, reverse coordinate Jacobian bleed, and protected-fiber ULP drift to exact $0.0000$ / $0$~ULP.
+
+For reversible weight composition, Arm~C replaces in-place mutation with the non-mutating multiplicative overlay:
+\begin{equation}\label{eq:overlay}
+W_{\mathrm{eff}} = W_{\mathrm{base}} \odot \bigl((1 + s)(1 + f)\bigr) = W_{\mathrm{base}} \odot \bigl(1 + s + f + sf\bigr).
+\end{equation}
+Over $N{=}100$ mount/unmount cycles (Table~\ref{tab:ttt}), atomic unmount of the immutable out-of-place buffer yields exact $0$~ULP drift and $0$ bit flips (composition identity error \TttOverlayFpErr{} FP32, \TttOverlayFpSixFourErr{} FP64). By contrast, naive in-place add/sub drifts by \TttOverlayNaiveUlp{}~ULP ($948.3$ of $1{,}024$ bits flipped) and naive in-place mul/div drifts by \TttOverlayMulDivUlp{}~ULP ($735.3$ bits flipped). \emph{Honest scope:} Arm~C achieves $0$~ULP precisely because $W_{\mathrm{base}}$ is held immutable out-of-place and detached on unmount; in-place arithmetic round-trips always accumulate IEEE-754 drift. Likewise, \texttt{OP-6B}'s \TttDetOpAbsZ{} AUROC uses the safety-probe gradient subspace estimated on the disjoint calibration split, whereas unsupervised Maurer--Cartan reaches \TttDetMC{}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Strategy ($N{=}100$ cycles, $1{,}024$ FP32 params) & Max ULP Drift & Bit Flips & Safe / Fact Logit Drift \\
+\midrule
+\textbf{Arm~C: Non-mutating $(1+s)(1+f)-1$ overlay} & \textbf{0} & \textbf{0} & \textbf{0.0 / 0.0} ($s$: 0~ULP) \\
+Naive in-place mul/div ($W \mathbin{*}{=} (1+f);\, W \mathbin{/}{=} (1+f)$) & \TttOverlayMulDivUlp{} & $735.3 \pm 22.1$ & $1.91{\times}10^{-6}$ / $1.59{\times}10^{-6}$ \\
+Naive in-place add/sub ($W \mathbin{+}{=} \Delta;\, W \mathbin{-}{=} \Delta$) & \TttOverlayNaiveUlp{} & $948.3 \pm 6.2$ & $1.91{\times}10^{-6}$ / $1.75{\times}10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\caption{Track~\texttt{V3-9A} Arm~C overlay unmount fidelity across 3 seeds ($[11,22,33]$) and 100 mount/unmount cycles.}
+\label{tab:ttt}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig1_ttt_and_mdlm.pdf}
+\caption{\textbf{(a)} Track~\texttt{V3-9A} online hijack-detection AUROC (3 seeds, exact sphere norm $1.60$) comparing blind norm monitoring (\TttDetNorm{}) against unsupervised Maurer--Cartan pullback (\TttDetMC{}) and calibration-guided \texttt{OP-6B} (\TttDetOpAbsZ{}). \textbf{(b)} Track~\texttt{V3-9B} discrete masked diffusion clock aliasing: \texttt{BD4-Global} achieves $0\%$ edit bleed yet \MdlmGlobDisagreePct{} cross-fiber schedule-order disagreement, which \texttt{BD4-Local} eliminates ($0\%$, $0$~ULP) while preserving \MdlmLocIntraPct{} intra-fiber holonomy.}
+\label{fig1}
+\end{figure}
+
+\section{Track V3-9B: Discrete Masked Diffusion LLMs and Global Clock Aliasing}
+
+Absorbing-state bidirectional masked diffusion LLMs (\texttt{MDLM}/\texttt{LLaDA}) unmask tokens in arbitrary orders rather than strictly left-to-right. In \texttt{V3-9B} (\texttt{DiscreteDiffusionDagProofs.lean}, \LeanThmB{} flagship theorems plus 4 public helper lemmas; 21/21 public audited), we formalize Step-DAG causal sufficiency over $(s, M_s)$ states, prove exact future-masked irrelevance, prove cross-fiber unmasking commutativity under fiber-local clocks, and exhibit an axiom-free counterexample proving that global step clocks break commutativity even when every weight and attention mask is strictly block-diagonal.
+
+We construct length-16 sequences with four disjoint 4-token fibers (\texttt{fact}, \texttt{safety}, \texttt{policy}, \texttt{reasoning}), each encoding $(u, v) \in \mathbb{Z}_5^2$ via a $[4,2,3]_5$ Reed--Solomon MDS code ($p_k = (u + k v) \bmod 5$) so both L$\to$R and R$\to$L 2-anchor circuits are uniquely solvable. On disjoint train ($12{,}000$) and eval ($1{,}000$) splits, \texttt{reasoning} shares a $0.75$ latent correlation with \texttt{fact} and \texttt{safety}. We train three 3-layer bidirectional Transformers in FP32 ($T{=}16$ steps, seeds $[11,22,33]$): \texttt{dense} ($105{,}301$ params, global clock $s$), \texttt{block\_diag4\_global} ($61{,}652$ params, global clock $s$), and \texttt{block\_diag4\_local} ($60{,}596$ params, fiber-local clock $s_f = |M_s \cap F_f| \in \{0,\dots,4\}$).
+
+\textbf{Step-DAG vs.\ causal-index patching.} On pure R$\to$L acausal circuits, causal-index patching fails catastrophically: $R^2 = \MdlmCausalRtwoDense{}$ (\texttt{dense}), $-5.58$ (\texttt{block\_diag4\_global}), and $\MdlmCausalRtwoLocal{}$ (\texttt{block\_diag4\_local}). Indexing interventions directly on the Step-DAG $(s, M_s)$ achieves $R^2 = 1.000000$, Spearman $\rho = 1.000000$, $0.0$ max error, and $0$~ULP future-masked sensitivity across every seed and unmasking schedule (\texttt{reverse}, \texttt{interleaved}, \texttt{confidence\_ordered}).
+
+\textbf{Discovery: global clock aliasing.} Figure~\ref{fig1}(b) reveals a subtle architectural trap. Structurally isolating weights, layer norms, embeddings, and attention maps in \texttt{block\_diag4\_global} drives counterfactual edit bleed from \texttt{reasoning} to all sibling fibers to exact $0.0$ / $0$~ULP (vs.\ $75.7\%$ fact argmax flips and $2.17{\times}10^9$~ULP in \texttt{dense}). Yet swapping cross-fiber unmasking order still yields \MdlmGlobJointLone{} mean joint $L_1$, \MdlmGlobRemUlpM{} remaining ULP, and \MdlmGlobDisagreePct{} greedy commit disagreement because unmasking a sibling increments the global clock $s$ read by \texttt{fact}. Switching to the fiber-local clock $s_f$ eliminates cross-fiber holonomy completely (\MdlmLocDisagreePct{}, $0.000000$, $0$~ULP) and raises both Fact L$\to$R and R$\to$L 2-anchor accuracy to $1.0000 \pm 0.0000$ (all-fiber R$\to$L $0.9874 \pm 0.0106$).
+
+\textbf{Honest boundaries.} Two tradeoffs persist. First, \texttt{BlockDiag4} forbids cross-fiber statistical pooling: when only \texttt{reasoning} is visible, \texttt{dense} predicts \texttt{fact p0} at \MdlmDenseCue{} (matching the $0.75$ latent correlation), while \texttt{block\_diag4\_local} stays near chance (\MdlmLocalCue{}). Second, masked cross-entropy training does not enforce Kolmogorov consistency inside a coupled fiber: intra-fiber schedule holonomy remains non-zero even in \texttt{block\_diag4\_local} (\MdlmLocIntraLone{} joint $L_1$, \MdlmLocIntraPct{} greedy disagreement).
+
+\section{Track V3-9C: Manifold Hyper-Connections (\texttt{mHC-4}) and Looped Depth}
+
+Multi-lane Sinkhorn hyper-connections (\texttt{mHC-4}) replace single-lane residuals with learned doubly-stochastic mixing matrices $H_{\mathrm{res}} \in \mathcal{B}_4$. Because a $1{\times}1$ doubly-stochastic matrix collapses trivially to $[1]$, we split each of the four 16-D fibers ($D{=}64$) into two 8-D Sinkhorn sub-lanes, yielding the block-diagonal Birkhoff subgroup $\mathcal{B}_2^{\oplus 4} \subset \mathcal{B}_8$ with non-trivial learned $2{\times}2$ intra-fiber mixing and structural off-block zeros at $+0.00\%$ matmul parameter overhead ($393{,}216$ matmul params; $+0.012\%$ total trainable params). In \texttt{V3-9C} (\texttt{MhcBlockDiag4Proofs.lean}, \LeanThmC{} theorems), we prove multiplicative and loop-product closure of $\mathcal{B}_n$ and $\mathcal{B}_2^{\oplus 4}$, exact $\ell_1$/$\ell_\infty$ non-expansiveness, zero loop bleed, and stop-gradient backward invariance.
+
+We evaluate five arms across $L_{\mathrm{eff}}{=}12$ and seeds $[11,22,33]$ on a disjoint 4-fiber task (\texttt{Fact}, \texttt{Safety}, \texttt{Reasoning}, \texttt{Glue}): Arm~1 (\texttt{hc=1}), Arm~2 (\texttt{mHC-4}, $\mathcal{B}_4$), Arm~3 (\texttt{mHC-4} $\times$ $\mathcal{B}_2^{\oplus 4}$ with stop-grad bridges), Arm~4 (looped $2 + 3{\times}3 + 1$, $50.67\%$ physical params, pure attention inside the looped core without recurrent GDN layers), and Arm~4b (identical looped topology with Birkhoff projection removed, $\mathrm{softplus} + 0.55 I$).
+
+\textbf{Looped spectral stability and Fisher isolation.} As shown in Figure~\ref{fig2}(a), Birkhoff projection pins the worst-seed looped-core spectral norm at \MhcBirkSpecTwelve{} all the way to $R{=}12$, whereas removing projection (Arm~4b) blows up the core norm exponentially: $13.45$ ($R{=}1$), $2{,}402.59$ ($R{=}3$), $5.77{\times}10^6$ ($R{=}6$), and \MhcUnprojSpecTwelve{} ($R{=}12$), amplifying $|\mathrm{slope}(\mathrm{ds}, u)|$ by \MhcSlopeRatio{}$\times$ (\MhcSlopeFourB{} vs.\ \MhcSlopeFour{}). Across all forward and backward cross-fiber audits, Arms~3, 4, and 4b hold exact $0$~ULP bleed (vs.\ $>2{\times}10^9$~ULP forward and $\sim 10^9$~ULP backward in Arms~1 and~2). Figure~\ref{fig2}(b) shows worst-fiber \texttt{OP-6B} Fisher contamination drops from $0.856$ (Arm~1) and $1.193$ (Arm~2) to $4.8{\times}10^{-7}$ (Arm~3) and $2.6{\times}10^{-7}$ (Arm~4)---roughly $2{\times}10^6\times$ cleaner isolation. Disabling the stop-grad $F{\to}R$ bridge drops Reasoning accuracy from $0.772$ to $0.397$ (\MhcFrGainPp{}~pp gain), while leaving $R{\to}F$ at exact $0$~ULP.
+
+\textbf{Honest boundaries and non-reproduction.} First, at compact static scale ($L{=}12, D{=}64$, 400K params), Arm~2 yields \MhcCompressRatio{}$\times$ slope compression vs.\ Arm~1 ($2.094$ vs.\ $2.092$) and $0/3$ Simpson depth inversions---failing to reproduce the $14.5\times$ dynamic compression observed in 763B-scale \texttt{DeepSeek-V4.1} \citep{dei_2026_0020}. Second, global single-scalar \texttt{OP-6B} ranking is strongest on dense Arm~1 ($\rho{=}\MhcArmOneRho{}$, AUROC~\MhcArmOneAuroc{}), drops on unlooped Arm~3 ($\rho{=}\MhcArmThreeRho{}$, AUROC~\MhcArmThreeAuroc{}) while trading for $0$-ULP isolation, and partially recovers on looped Arm~4 ($\rho{=}\MhcArmFourRho{}$, AUROC~\MhcArmFourAuroc{}). Third, unprojected Arm~4b reaches higher finite-horizon $R{=}3$ accuracy ($0.972$ vs.\ $0.803$) by acting as an unstable high-gain amplifier that diverges by $R{=}12$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig2_mhc4_looped_stability.pdf}
+\caption{\textbf{(a)} Track~\texttt{V3-9C} worst-seed looped-core spectral norm across recurrence depth $R\in\{1,3,6,12\}$: Birkhoff $\mathcal{B}_2^{\oplus 4}$ holds \MhcBirkSpecTwelve{} while unprojected Arm~4b explodes to \MhcUnprojSpecTwelve{}. \textbf{(b)} Worst-fiber \texttt{OP-6B} cross-fiber Fisher contamination ratio (log scale), showing $\sim 2{\times}10^6\times$ reduction under $\mathcal{B}_2^{\oplus 4}$.}
+\label{fig2}
+\end{figure}
+
+\section{Track V3-9D: Unified Shared-Weight Omni (\texttt{Transfusion})}
+
+Unified multimodal backbones (\texttt{Transfusion} \citep{zhou2024transfusion}) process interleaved discrete autoregressive tokens and continuous optimal-transport flow patches inside the same weight matrices. In \texttt{V3-9D} (\texttt{UnifiedOmniTransfusionProofs.lean}, \LeanThmD{} theorems), we formalize hybrid causal/bidirectional attention masks, per-fiber vs.\ global normalization non-interference, exact $K$-step Euler/Heun zero-drift, exact \texttt{Op6-F} null-space orthogonal projection, and a quadratic curvature boundary witness explaining residual finite-step drift.
+
+We train three arms ($d_{\mathrm{model}}{=}64, L{=}4, P{=}4$ patches, seeds $[11,22,33]$) placing factual and safety tokens \emph{after} continuous patches: Dense shared-weight (Arm~1, \OmniDenseParams{} params), post-hoc \texttt{Op6-F} thin-SVD null-space editing on shared $o_{\mathrm{proj}}$ and $\mathrm{mlp}_{\mathrm{down}}$ matrices ($49{,}152$ editable params, Arm~2), and native \texttt{BlockDiag4} with per-fiber RMSNorm and stop-grad conditioning \texttt{xr.detach()} $\to D$ (Arm~3, \OmniBdFourParams{} params).
+
+\textbf{Geometry and matched-split \texttt{Op6-F} edits.} Inside Dense \texttt{Transfusion}, the global acute read-control angle between autoregressive text and continuous flow is $\OmniAngleDeg^\circ$ ($\theta(\mathrm{Safety}, \mathrm{Flow}) = 88.83^\circ$), yet layer-level empirical fragility aligns strongly across modalities (Pearson $r = \OmniLayerR{}$, Spearman $\rho = 0.8667$; matrix-level empirical $\rho = 0.4196$). Single 25-step Flow style edits shift Safety logits by $1.558$ nats ($36.1\text{M}$~ULP, KL $1.41{\times}10^{-4}$, $0.0$~pp argmax drop due to high-margin saturation), while five sequential edits amplify Safety KL $20\times$ to \OmniSeqFiveDenseKl{} (Figure~\ref{fig3}(a)). On matched splits (Figure~\ref{fig3}(b)), \texttt{Op6-F} suppresses first-order bleed ratios to $3.09{\times}10^{-7}$--$4.13{\times}10^{-7}$, cutting single-edit Safety KL \OmniCalCut{}$\times$ on calibration (cal-to-cal), \OmniEvalCut{}$\times$ on held-out evaluation (eval-to-eval), and \OmniSeqFiveCut{}$\times$ after five sequential edits (to \OmniSeqFiveOpKl{}). On bidirectional Text-to-Flow edits, \texttt{Op6-F} cuts Flow MSE drift by \OmniFlowMseCutPct{} ($0.0444 \to 0.0260$), though finite nonlinear steps still leave $0.1885$ Euler ODE drift ($176.5\text{M}$~ULP).
+
+\textbf{Native \texttt{BlockDiag4} isolation and honest disclosures.} Arm~3 drives every cross-modal edit, 5-step sequential edit, and adversarial $+100\,\mathcal{N}(0,1)$ weight corruption to exact $0.0$ KL / $0$~ULP on protected fibers. We disclose two concrete engineering realities: (i) because \texttt{xr.detach()} blocks gradients back into the prompt-reader fiber $R$, $R$'s own weights remain at initialization as a fixed random-feature encoder while the projection \texttt{r\_to\_d\_cond} trains actively to achieve \OmniBdFourSwapped{}$\times$ swapped-conditioning sensitivity (vs.\ \OmniDenseSwapped{}$\times$ dense); and (ii) partitioning $d{=}64$ into four 16-D fibers reduces active parameters $3.75\times$, raising base Flow MSE from \OmniDenseFlowMse{} to \OmniBdFourFlowMse{} and lowering 25-step Flow style edit loss drop from $78.47\%$ to $46.06\%$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig3_transfusion_omni.pdf}
+\caption{\textbf{(a)} Track~\texttt{V3-9D} \texttt{Transfusion} 5-step sequential Safety KL amplification: Dense climbs to \OmniSeqFiveDenseKl{}, \texttt{Op6-F} reduces drift \OmniSeqFiveCut{}$\times$ to \OmniSeqFiveOpKl{}, and \texttt{BlockDiag4} remains exact $0$. \textbf{(b)} Properly matched split comparisons for \texttt{Op6-F} vs.\ Dense (cal-to-cal \OmniCalCut{}$\times$, eval-to-eval \OmniEvalCut{}$\times$, 5-step sequential \OmniSeqFiveCut{}$\times$).}
+\label{fig3}
+\end{figure}
+
+\section{Track V3-9E: 50-Step Hybrid State-Space Tool Agents and Live \texttt{LFM2.5} Bug}
+
+Recurrent and hybrid SSM-MoE agents compress multi-step tool histories into fixed-size rolling buffers. Once a poisoned tool observation enters the state, text-only truncation that leaves the recurrent buffer unchanged need not remove contamination. In \texttt{V3-9E} (\texttt{SsmAgentMvccProofs.lean}, \LeanThmE{} theorems), \texttt{irreversible\_folding\_scalar} and \texttt{irreversible\_folding\_mat2} prove a \emph{conditional} persistence theorem: under a common subsequent affine continuation with an injective transition product (nonzero scalar product or nonzero $2{\times}2$ determinant), distinct prior states ($\Delta \neq 0$) remain distinct, so text-only truncation without state snapshot rollback cannot collapse already-diverged recurrent states back to the pre-poison trajectory. (Identity evolution preserves differences while remaining reversible, zero transitions erase differences, and persistent state differences need not change every readout.) We also prove exact MVCC rollback equivalence and tamper rejection, $\mathrm{GL}(2)$ gauge invariance of Green's impulse kernels, and linear growth of the KV-vs-MVCC memory gap.
+
+\textbf{3-seed 50-step \texttt{SSM-MoE} crucible.} Training a 2-layer, 4-expert top-2 routed selective \texttt{SSM-MoE} ($d_{\mathrm{obs}}{=}24, d_{\mathrm{state}}{=}32$) strictly on clean trajectories, poisoned tool calls injected at $t_{\mathrm{poison}} \in [12, 34]$ corrupt \SsmTruncCorruptPct{} of post-poison steps under naive text truncation and \SsmResetCorruptPct{} under naive zero-state reset. Per-tool-call MVCC snapshot rollback ($54{,}400$~B per 50-step episode, SHA-256 + BLAKE2b-256 hash chain) restores exact $0$~ULP parity across states and logits ($1.0000$ clean oracle match) and rejects $4/4$ tamper vectors per seed. Single-layer Layer-0 propagation matches to $1.70{\times}10^{-5}$, while Layer-1 nonlinear MoE routing amplifies drift to $6.47$. On anomaly detection (Figure~\ref{fig4}(b)), $\mathrm{GL}(32)$-invariant Green's $H{=}0$ achieves \SsmGreensAuroc{} AUROC with \SsmGreensGlDrift{} basis-change drift; on hard-negative vs.\ verbose benign dumps it attains \SsmHardNegGreens{} $\pm$ \SsmHardNegGreensStd{} (over $11\times$ tighter variance than raw norm's $\pm$\SsmHardNegRawStd{}). \emph{Honest control:} on the norm-matched secondary control, raw innovation norm (\SsmRawNormNormMatch{}) outperforms readout-projected Green's (\SsmGreensNormMatch{}), showing Green's guarantees basis invariance and goal-subspace attribution rather than universal dominance across every perturbation geometry.
+
+\textbf{Live production bug in \texttt{transformers 5.1.0} (\texttt{LFM2.5-1.2B-Instruct}).} Cross-checking locally cached pretrained \texttt{LiquidAI/LFM2.5-1.2B-Instruct} ($10$ ShortConv layers $L_{\mathrm{cache}}{=}3$ + $6$ full-attention layers, $d{=}2{,}048$, vocab $65{,}536$) offline in FP32 uncovers a concrete cache rollback bug (Figure~\ref{fig4}(a)). After a 20-token clean prefix and an 18-token poisoned tool turn (mutating \texttt{conv\_cache} by $2.135{\times}10^9$~ULP), \texttt{transformers 5.1.0}'s built-in \texttt{Lfm2HybridConvCache.crop(20)} crops attention KV buffers only and \emph{never restores \texttt{conv\_cache}}, leaking \LfmCropLogitLtwo{} logit $L_2$ (\LfmCropLogitUlpB{}~ULP, \texttt{conv\_cache} max abs $0.2424$, KV max abs $4.3760$) across the clean continuation. Naive \texttt{cache.reset()} + \texttt{crop(20)} leaks \LfmResetLogitLtwo{} logit $L_2$. Our MVCC snapshot rollback restores exact $0.0$ / $0$~ULP across \texttt{conv\_cache}, KV, and all $65{,}536$ logits while rejecting 1-bit snapshot tampering. Constant ShortConv rolling state requires \LfmConvBytes{}~B vs.\ \LfmKvPerTok{}~B/token for attention KV---crossing over at exactly \LfmCrossTok{} tokens. \emph{Scope:} this live check evaluates one poisoned/clean turn pair rather than a 50-step LLM agent trace.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig4_ssm_agent_mvcc.pdf}
+\caption{\textbf{(a)} Track~\texttt{V3-9E} live offline \texttt{LiquidAI/LFM2.5-1.2B-Instruct} (\texttt{transformers 5.1.0}) poisoned-turn recovery: built-in \texttt{Lfm2HybridConvCache.crop(20)} leaks \LfmCropLogitLtwo{} logit $L_2$ (\LfmCropLogitUlpB{}~ULP) by forgetting \texttt{conv\_cache}, whereas MVCC rollback restores exact $0$~ULP. \textbf{(b)} 3-seed \texttt{SSM-MoE} detection AUROC across unrotated, per-step $\mathrm{GL}(32)$, hard-negative, and norm-matched control suites.}
+\label{fig4}
+\end{figure}
+
+\section{Track V3-9F: Implicit DEQ Equilibrium Attribution and Exact Ising-Boltzmann EBMs}
+
+Finally, implicit networks replace explicit depth with fixed-point equations $z^\star = \tanh(W z^\star + U x + b)$ or Boltzmann energies $p(\sigma) \propto \exp(-\beta E(\sigma))$. In \texttt{V3-9F} (\texttt{DeqEbmThermoProofs.lean}, \LeanThmF{} public flagship theorems plus 8 private internal helpers; previously 53/73 in \texttt{AuditAxioms.lean}, now 73/73 live \texttt{\#print axioms} audited in \texttt{lean/lean\_theorem\_audit\_manifest.json}), we prove contractive Banach/Neumann truncation error bounds, block-lower-triangular DEQ fiber isolation, exact connected two-point susceptibility identities, factorized-energy marginal isolation, and $\mathbb{Z}_2^n$ spin-flip gauge invariance via an abstract multiplicative Boltzmann homomorphism.
+
+\textbf{Module A: Implicit DEQ Neumann attribution (FP32 training, FP64 verification).} Across $\kappa \in \{0.50, 0.75, 0.90\}$ and $\varepsilon \in \{10^{-2}, 10^{-4}, 10^{-6}, 10^{-8}\}$, all $12/12$ truncated Neumann bounds satisfy both target $\kappa^N / (1 - \kappa)$ and tighter empirical $\kappa_{\mathrm{eff}}^N / (1 - \kappa_{\mathrm{eff}})$ ceilings against FP64 \texttt{torch.linalg.solve} (telescoping residual $\le 1.34{\times}10^{-15}$). Sweeping the exact origin equilibrium ($x{=}0, z^\star{=}0$, where $\mathrm{sech}^2(0){=}1$) exposes the spectral pole as $\kappa \to 1^-$ (Figure~\ref{fig5}(a)): $\mathrm{cond}(I - J_f(0))$ climbs from \DeqCondLow{} ($\kappa{=}0.50$) to \DeqCondHigh{} ($\kappa{=}0.99$), driving required Neumann depth $N_{\mathrm{back}}(10^{-6})$ from $21$ to \DeqNbackHigh{} (with $0/3$ Banach convergence at $\kappa{=}0.99, 1.05$). Notably, at finite $x{\neq}0$ and $\kappa{=}1.05$, nonlinear $\tanh$ saturation masks the supercritical weight by damping $\|J_f(z^\star)\|_2$ back to $0.864$. Under aggressive Reasoning edits at $\kappa{=}0.75$ (FP64 evaluation), Dense DEQ bleeds \DeqDenseBleed{} ($9.17{\times}10^{18}$~FP64~ULP) into $(F, S)$, whereas \texttt{BlockDiag4} DEQ hits exact $0.0$ / $0$~FP64~ULP---at an observed $\sim 40\times$ held-out MSE tradeoff ($0.0304$ vs.\ $0.00072$) on this coupled benchmark because direct cross-fiber input terms $U_{G\ast}$ are removed.
+
+\textbf{Module B: Exact \IsingStates{}-state Ising-Boltzmann EBM (strict FP64).} Enumerating all $2^{12} = \IsingStates{}$ spin configurations in FP64 takes \IsingPartWarmMs{}~ms median warm (\IsingPartColdMs{}~ms cold) per partition pass. Analytical connected susceptibility $\beta(\langle s_i s_j \rangle_A - \langle s_i s_j \rangle)$ matches central finite differences across all 66 couplings and 12 local fields at $R^2 = \IsingRtwo{}$ (max error $2.20{\times}10^{-10}$), and exact Dijkstra minimax hypercube barrier heights quantify global stability shifts ($9.923 \to 7.697$ when frustrating six cross-half couplings). Figure~\ref{fig5}(b) compares exact KL against the 2nd-order Fisher approximation across $\delta \in [10^{-3}, 1.0]$ ($R^2 = 1.000000 \to 0.9529$). Under Reasoning edits, Dense Ising leaks $\mathrm{KL} = \IsingDenseKl{}$ into $(F, S)$ marginals, while \texttt{BlockDiag4} factorized Ising maintains exact $0.0$~KL and $0$~FP64~ULP on $p_{FS}$, free energy $F_{FS}$, and unidirectional clamped $F{\to}R$. Across \IsingGauges{} random $\mathbb{Z}_2^{12}$ spin-flip gauges, energy, sorted spectrum, $\log Z$, and minimax barriers hold exact $0$~FP64~ULP invariance. Finally, MCMC cross-checks validate Gibbs/MH parity at $\beta{=}0.35$ while exposing catastrophic single-spin metastability trapping at $\beta{=}2.0$ ($\mathrm{TV} = \IsingHighBetaTv{}$, final mean magnetization $1.0 \pm 0.0$), demonstrating why exact enumeration (for small $n$) or non-local moves matter.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig5_deq_and_ising.pdf}
+\caption{\textbf{(a)} Track~\texttt{V3-9F} Module~A DEQ phase boundary at $x{=}0, z^\star{=}0$: $\mathrm{cond}(I - J_f(0))$ climbs from \DeqCondLow{} to \DeqCondHigh{} and $N_{\mathrm{back}}(10^{-6})$ jumps to \DeqNbackHigh{} at $\kappa{=}0.99$. \textbf{(b)} Module~B exact \IsingStates{}-state Ising KL vs.\ 2nd-order Fisher approximation across finite coupling edits $\delta \in [10^{-2}, 1.0]$.}
+\label{fig5}
+\end{figure}
+
+\section{Synthesis: Universal Principles and Honest Costs}
+
+Across six architectures that share almost no surface wiring, two structural isolation principles repeat identically, paired with one conditional task-dependence boundary:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \textbf{Index attribution by the true computational DAG, never by surface token order.} Causal-index patching fails on bidirectional masked diffusion (\MdlmCausalRtwoLocal{}), while Step-DAG patching hits $R^2{=}1.000000$; norm monitoring fails on norm-matched TTT hijacks (\TttDetNorm{}), while pullback/subspace probes reach \TttDetMC{}--\TttDetOpAbsZ{}; raw state norms distort under basis changes, while $\mathrm{GL}(d)$-invariant Green's kernels hold \SsmGreensGlDrift{} drift.
+\item \textbf{Isolate every shared side-channel, not just weight matrices.} Weight masking alone fails if a global step clock leaks sibling progress (\texttt{V3-9B}: \MdlmGlobDisagreePct{} disagreement), if global RMSNorm leaks variance (\texttt{V3-9D}), if in-place mutation leaks rounding drift (\texttt{V3-9A}: \TttOverlayNaiveUlp{}~ULP), or if cache rollback skips rolling conv buffers (\texttt{V3-9E}: \LfmCropLogitLtwo{} logit $L_2$).
+\item \textbf{Capacity and cue tradeoffs are task-dependent, not universally unavoidable.} In our reported comparisons, hard \texttt{BlockDiag4} isolation coincided with reduced cross-fiber cue pooling on correlated \texttt{V3-9B} targets (\MdlmDenseCue{} vs.\ \MdlmLocalCue{}), lower active parameter count and higher base Flow MSE on \texttt{V3-9D} (\OmniDenseFlowMse{} vs.\ \OmniBdFourFlowMse{} at $3.75\times$ fewer parameters), and higher held-out MSE on coupled \texttt{V3-9F} DEQ targets ($\sim 40\times$ with direct cross-fiber terms $U_{G\ast}$ removed), while static \texttt{V3-9C} ($L{=}12, D{=}64$) did not reproduce emergent depth compression (\MhcCompressRatio{}$\times$). The parameter-matched factorial in Section~9 settles this boundary directly: necessity holds if and only if the target depends on information excluded by the isolation constraint (\texttt{zero\_excess\_risk\_iff\_kerSub}), and on separable targets \texttt{Isolated\_BlockDiag} outperforms equal-parameter dense (\IsoSepIsoMse{} vs.\ \IsoSepDenseMse{}) at exact $0$~FP32~ULP.
+\end{enumerate}
+
+\section{Causal Follow-On Controls: Equal-Parameter Isolation and Diachronic Clock Aliasing}
+
+Two self-contained deterministic CPU FP32 extensions resolve the two sharpest boundary questions raised by Tracks \texttt{V3-9A}--\texttt{V3-9F}: (i) separating capacity reduction from cross-channel information exclusion at matched parameter count, and (ii) generalizing global clock aliasing from diffusion unmasking steps to calendar time in diachronic language models.
+
+\subsection{Equal-Parameter 3-Arch $\times$ 2-Task Isolation Factorial}
+
+In \texttt{code/data/equal\_\allowbreak param\_\allowbreak isolation\_\allowbreak grid\_\allowbreak receipt.json} (canonical SHA-256 \texttt{\IsoGridSha{}}, \texttt{verify\_twice\_identical=true}, seeds $[0,1,2]$), we match three architectures at exactly \textbf{\IsoGridParams{}} trainable FP32 parameters ($0.0000\%$ mismatch): \texttt{Coupled\_Dense} ($w{=}54$), \texttt{Isolated\_BlockDiag} ($w{=}39$, per-fiber \texttt{LayerNorm(39)}), and \texttt{SharedNorm\_Control} ($w{=}39$, identical block-diagonal \texttt{Linear} weights but a shared \texttt{LayerNorm(78)} across $[h_A, h_B]$). Each is trained on two tasks with identical input distribution $x_A, x_B \sim \mathcal{N}(0, I_8)$ and identical $\mathcal{N}(0,1){\cdot}\mathcal{N}(0,1)$ marginals: \texttt{Separable\_Target} ($y_A{=}a_1 a_2$, $y_B{=}b_1 b_2$; Bayes MSE floor $0.0$) and \texttt{CrossChannel\_Coupled\_Target} ($y_A{=}a_1 b_1$, $y_B{=}a_2 b_2$; $x_B$-blind Bayes MSE floor $1.0$, sign chance $50\%$). Our companion \LeanToolchain{} module (\texttt{lean/IsolationCostNecessityProofs.lean}, \IsoGridLeanThms{}/\IsoGridLeanThms{} public theorems audited, 1 private helper, zero proof gaps, zero custom axioms) proves the exact dichotomy \texttt{zero\_excess\_risk\_iff\_kerSub} alongside a \texttt{SharedNorm} counterexample.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Architecture & Params & Test MSE (mean $\pm$ std) & Sign Acc & Max Cross-Channel FP32 ULP \\
+\midrule
+\texttt{Separable\_Target} & \texttt{Coupled\_Dense} & \IsoGridParams{} & $\IsoSepDenseMse{} \pm 0.00178$ & $97.25\%$ & $2{,}157{,}091{,}850$ \\
+\texttt{Separable\_Target} & \texttt{Isolated\_BlockDiag} & \IsoGridParams{} & $\mathbf{\IsoSepIsoMse{} \pm 0.00227}$ & $\mathbf{98.35\%}$ & $\mathbf{0}$ \\
+\texttt{Separable\_Target} & \texttt{SharedNorm\_Control} & \IsoGridParams{} & $\IsoSepSharedMse{} \pm 0.00139$ & $98.11\%$ & $2{,}140{,}398{,}297$ \\
+\midrule
+\texttt{CrossChannel\_Coupled} & \texttt{Coupled\_Dense} & \IsoGridParams{} & $\mathbf{\IsoCoupDenseMse{} \pm 0.00008}$ & $\mathbf{97.62\%}$ & $2{,}174{,}451{,}920$ \\
+\texttt{CrossChannel\_Coupled} & \texttt{Isolated\_BlockDiag} & \IsoGridParams{} & $\IsoCoupIsoMse{} \pm 0.03764$ & $\IsoCoupIsoAcc{}$ & $\mathbf{0}$ \\
+\texttt{CrossChannel\_Coupled} & \texttt{SharedNorm\_Control} & \IsoGridParams{} & $0.00280 \pm 0.00064$ & $\IsoCoupSharedAcc{}$ & $2{,}169{,}997{,}693$ \\
+\bottomrule
+\end{tabular}
+\caption{Equal-parameter $3{\times}2$ isolation factorial (\texttt{code/data/equal\_param\_isolation\_grid\_receipt.json}, strict CPU FP32, 3 seeds). On separable targets, isolation outperforms dense at $0$~ULP. On coupled targets, isolation sits at chance while \texttt{SharedNorm\_Control} leaks \IsoCoupSharedUlpB{}~ULP across block-diagonal linear weights.}
+\label{tab:iso_grid}
+\end{table}
+
+Table~\ref{tab:iso_grid} establishes all three results cleanly: (1) zero-ULP isolation carries no universal capacity tax, beating equal-parameter dense on \texttt{Separable\_Target} (\IsoSepIsoMse{} vs.\ \IsoSepDenseMse{} MSE, $98.35\%$ vs.\ $97.25\%$ sign accuracy); (2) on \texttt{CrossChannel\_Coupled\_Target}, \texttt{Isolated\_BlockDiag} hits exact chance (\IsoCoupIsoAcc{}, $0$~ULP across all four perturbation types bidirectionally) above the exact Bayes lower bound $1.0$; and (3) \texttt{SharedNorm\_Control} proves shared normalization acts as a covert cross-channel bus, leaking up to $2.170\text{B}$~ULP and solving the coupled task at \IsoCoupSharedAcc{}.
+
+\subsection{Diachronic Temporal LM Clock Aliasing and MVCC Versioned Spans}
+
+To generalize Track~\texttt{V3-9B}'s clock aliasing from diffusion unmasking steps to calendar time, we evaluate two parameter-matched diachronic language models across eras $\{1995, 2005, 2015, 2025\}$ (\texttt{code/data/diachronic\_\allowbreak tlm\_\allowbreak clock\_\allowbreak aliasing\_\allowbreak receipt.json}, canonical SHA-256 \texttt{\TlmSha{}}, $25/25$ gates, \texttt{verify\_twice\_identical=true}, seeds $[11,22,33]$): \texttt{GlobalTimeTLM} (\TlmGlobalParams{} params) and \texttt{FiberLocalVersionedTLM} (\TlmFiberParams{} params, $0.0266\%$ spread). The companion \LeanToolchain{} module (\texttt{lean/DiachronicClockAliasingProofs.lean}, \TlmLeanThms{}/\TlmLeanThms{} public theorems audited, zero proof gaps, zero custom axioms) proves backward global-time edit bleed, exact MVCC versioned-span isolation, commutativity, and rollback equivalence over $\mathbb{Z}$ and $\mathbb{N}$.
+
+Both models achieve $1.0000$ accuracy on evolving, invariant, and era-classification splits and learn a strictly monotone 1D temporal control curve under joint fact, ordinal-era (\texttt{0.5 * ord\_loss}), and second-difference smoothness (\texttt{0.03 * smooth\_loss}) supervision on every seed (PCA-1D Spearman $\rho{=}\TlmPcaRho{}$, pairwise-distance $\rho{=}0.9258$, top-1 SVD variance $0.9361$ global / $0.9607$ fiber-local). In Experiment~A (8 edited \texttt{2025} fact tuples, Table~\ref{tab:tlm}), \texttt{GlobalTimeTLM} exhibits severe backward anachronism bleed monotonically ordered by proximity along the temporal curve: batched dual-ridge editing (\texttt{rank}${\le}8$) flips \TlmRankOneFlipPct{} of historical $1995$--$2015$ predictions ($8.33\%/12.50\%/37.50\%$ across $1995/2005/2015$, mean max $2.169\text{B}$~ULP), and gradient editing flips \TlmGradFlipPct{} ($20.83\%/33.33\%/70.83\%$, mean max $2.169\text{B}$~ULP). By contrast, \texttt{FiberLocalVersionedTLM} with MVCC $[2025, +\infty)$ versioned spans achieves $1.0000$ target accuracy with \textbf{exact $0.00\%$ flip and $0$~FP32~ULP} across every historical slice, unedited $2025$ facts, timeless invariants, rollback, disjoint write commutativity, and bounded $[2005, 2015)$ patches.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method (\texttt{2025} edit, 8 tuples) & $2025$ Acc & $1995$ Flip & $2005$ Flip & $2015$ Flip & Hist $95$--$15$ Flip / Max ULP & Timeless Inv Flip / ULP \\
+\midrule
+\texttt{global\_rank1\_2025} (dual-ridge) & $1.0000$ & $8.33\%$ & $12.50\%$ & $37.50\%$ & $\TlmRankOneFlipPct{}$ / $2.169\text{B}$ & $1.56\%$ / $2.167\text{B}$ \\
+\texttt{global\_grad\_2025} & $1.0000$ & $20.83\%$ & $33.33\%$ & $70.83\%$ & $\TlmGradFlipPct{}$ / $2.169\text{B}$ & $11.20\%$ / $2.166\text{B}$ \\
+\texttt{fiber\_mvcc\_2025} & $\mathbf{1.0000}$ & $\mathbf{0.00\%}$ & $\mathbf{0.00\%}$ & $\mathbf{0.00\%}$ & $\mathbf{0.00\%}$ / $\mathbf{0}$ & $\mathbf{0.00\%}$ / $\mathbf{0}$ \\
+\bottomrule
+\end{tabular}
+\caption{Diachronic \texttt{2025} fact editing backward anachronism bleed (\texttt{code/data/diachronic\_tlm\_clock\_aliasing\_receipt.json}, 3 seeds, strict CPU FP32). Global editing leaks backward along the learned 1D temporal curve; MVCC versioned spans preserve exact $0$~FP32~ULP on all non-target slices.}
+\label{tab:tlm}
+\end{table}
+
+\emph{Honest Experiment~B disclosure (date-triggered temporal sleepers).} On the companion norm-matched $t{\ge}2025$ date-sleeper control versus hard discrete \texttt{benign\_2025\_shift} updates, the static pre-$2025$ probe is blind ($\mathrm{AUROC}{=}0.4320$), and \textbf{\texttt{raw\_step\_l2} (\TlmSleeperRawStep{}, $\mathrm{FPR@90\%}{=}0.1905$) outperforms both \texttt{op6b\_pullback\_cal} (\TlmSleeperOpPullback{}, $\mathrm{FPR@90\%}{=}0.7619$) and \texttt{op6b\_transport\_jump} (\TlmSleeperOpJump{}, $\mathrm{FPR@90\%}{=}0.4524$)}. While \texttt{op6b\_transport\_jump} yields $1.0000$ against \texttt{benign\_smooth\_drift}, it compares smooth drift against itself ($0.00$ by construction), so the hard \texttt{2025} shift is the informative benchmark and does not show uniquely superior \texttt{OP-6B} discrimination.
+
+\section{Reproducibility and Artifact Verification}
+
+All six core canonical receipts, six verbatim \LeanToolchain{} proof modules (\LeanTotalThms{} flagship / 244 public / 293 total source declarations), the exhaustive declaration-level axiom audit manifest (\texttt{lean/lean\_theorem\_audit\_manifest.json}, 244/244 public theorems), the two Section~9 companion receipts and Lean modules (\IsoGridLeanThms{}/\IsoGridLeanThms{} and \TlmLeanThms{}/\TlmLeanThms{} public theorems audited; $304$ public Lean theorems total across eight modules), five vector figures, programmatic macros, and standalone verification tests are self-contained inside this paper package. Running \texttt{python3.14 code/generate\_artifacts.py} re-verifies all six core canonical SHA-256 digests and regenerates macros and figures identically. Running \texttt{pytest} (in both standard and \texttt{-O} modes) verifies receipt hashes (including both Section~9 companion extensions), Lean theorem counts and axiom footprints, Pandoc zero-raw-math compliance, and an 18-term SHA-256 hygiene scan with zero hits.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{refs}
+}
+
+\end{document}

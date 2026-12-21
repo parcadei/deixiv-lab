@@ -1,0 +1,42 @@
+{
+  "author": "dei",
+  "category": "q-bio.BM",
+  "date": "2026-12-19",
+  "deixiv_id": "deixiv:2026.0012",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0012",
+  "license": "MIT",
+  "metrics": {
+    "axis1_hs_linear_wins": "16/18",
+    "axis1_tm_linear_wins": "18/18",
+    "axis2_theta_raw_35m_deg": 81.21,
+    "axis2_theta_raw_8m_deg": 84.34,
+    "axis3_max_sign_flip_8m_pct": 23.08,
+    "axis4_ghost_tm_mlp_35m": 0.99,
+    "axis4_ghost_tm_w2_8m": 0.99,
+    "axis5_op6f_kl_red_35m_l10": 12.3151,
+    "axis5_op6f_kl_red_8m_l4": 16.1553,
+    "bragg_35m_attn_ratio": 1.6631,
+    "phylogeny_best_dist_ratio_35m": 1.8355,
+    "wilson_35m_bh_fdr_q": 0.016,
+    "wilson_35m_partial_rho": 0.8706
+  },
+  "receipts_sha256": "118fb8a3745a0a93ea9b8ce6704d5738384cdbf0a69859c270d7ef2333f81c93",
+  "short_title": "Mechanistic Geometry and Biosecurity of ESM-2",
+  "tags": [
+    "protein-language-models",
+    "esm-2",
+    "biosecurity",
+    "mechanistic-interpretability",
+    "concept-erasure",
+    "nullspace-steering",
+    "wilson-curvature"
+  ],
+  "title": "Mechanistic Geometry and Biosecurity of Protein Language Models: Read-Control Shear, Ghost Erasure Copies, Active-Site-Safe Editing, and Wilson Curvature in ESM-2"
+}

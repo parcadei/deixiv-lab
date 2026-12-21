@@ -1,0 +1,69 @@
+paper_id: "deixiv:2026.0016"
+title: "The Maurer-Cartan Deformation Complex of Neural Networks: Graded Merge Gluing, Tropical Wall Cocycles, Non-Normal Wasserstein Drift, and Certified Desingularization"
+short_title: "Maurer-Cartan Deformation Complex of Neural Networks"
+author: "dei (@parcadei)"
+date: "2026-12-19"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  track_i_master:
+    path: "../../experiments/gb_maurer_cartan_deformation/receipts/i_maurer_cartan_receipt.json"
+  tie_sensitivity:
+    path: "code/data/tie_sensitivity_receipt.json"
+  track_i_lean:
+    path: "../../experiments/gb_maurer_cartan_deformation/lean/MaurerCartanDeformation.lean"
+  track_i_toolchain:
+    path: "../../experiments/gb_maurer_cartan_deformation/lean/lean-toolchain"
+
+claims:
+  - id: C-PROVED-01
+    tier: proved
+    statement: "MaurerCartanDeformation.lean (Lean 4.37.1, -DwarningAsError=true, 45 public theorems + 2 private helpers, 0 sorry, 0 native_decide, 0 custom axioms, 6 zero-axiom constructive witnesses) proves selected finite-dimensional integer Mat2 identities (associativity, Jacobi, graded Leibniz and graded Jacobi, d1 d0 = d0 d1 = 0 when Q^2 = 0), the exact Maurer-Cartan Merge Gluing Law (mc_merge_gluing: MC_Q(alpha + beta) = {alpha, beta} assuming MC_Q(alpha) = MC_Q(beta) = 0, hence mc_merge_iff_bracket_zero), constructive merge obstruction witness (witness_merge_obstruction_nonzero), conditional 2nd-order Kuranishi compensation (kuranishi_second_order_compensation assuming flatness and solvability of d1(gamma) + {alpha, beta} = 0), and fixed-differential gauge covariance and flat-locus preservation (gauge_action_covariant, gauge_orbit_preserves_mc_locus)."
+    receipt: "code/data/receipts.json#module1_lean_formalization"
+  - id: C-PROVED-02
+    tier: proved
+    statement: "BlockDiag4 orthogonal blow-up theorems prove that lifted brackets vanish unconditionally (blowup_sbracket_zero, blowup_comm_zero) and that assuming individual flatness, orthogonal lifting guarantees exact additive Maurer-Cartan gluing (blowup_exact_additive_gluing, blowup_resolves_singular_witness). Tropical wall theorems prove exact zero interior cocycle, zero signed loop sum, and strictly positive wall-crossing triangle variation under the unequal-slope hypothesis sPos != sNeg. Sylvester Sum-of-Squares theorems prove strict positivity for g11 > 0 and det > 0, and exhibit the explicit null vector (-g12, g11) when g11 > 0 and det = 0."
+    receipt: "code/data/receipts.json#module1_lean_formalization"
+
+  - id: C-CERT-01
+    tier: certified
+    statement: "Canonical SHA-256 receipts seal the upstream Track I full live+Lean verification run (canonical_sha256 00505151128d490d20376a0c3e85555b2a5b76cde9dd2a2d12f3d07adb2f9b6f, verify_twice_identical: true), the 2x-verified tie-canonicalized sensitivity receipt (canonical_sha256 b14dad886e3b9c75e6223a997c00591ddf1363aa1b28f253426f749122ab0b80), and MaurerCartanDeformation.lean (source_sha256 8cb662d23cf425aa1c0041e4a1a45996bd2d0d171d973a9a4931b37b4ac8b519); make verify deterministically regenerates code/data/receipts.json, paper/generated_macros.tex, deixiv/metadata.json, deixiv/citation.bib, 4 vector PDF/PNG figures, and paper/main.pdf byte-identically."
+    receipt: "code/data/receipts.json#source_hashes"
+  - id: C-CERT-02
+    tier: certified
+    statement: "A Higham/Rump-inspired backward-error-guarded binary64 Cholesky check certifies the 2d=16 orthogonal Procrustes blow-up metric G_cert = diag(I + Q_o Q_o^T, I + Q_c Q_c^T) (analytic eigenvalues {1, 2}, exact lambda_min = 1; conservative guard-derived lower-bound estimate >= 9.88e-13 under Wilkinson guard 1.00e-12 and inflated error term 1.14e-14; read-control angle 2.75e-14 deg; zero brackets; 0.0 recovery error on alpha and beta; <= 9.21e-17 recovery error of sqrt(2)-rescaled projections against orthonormalized SVD bases Q_o, Q_c) while fail-closed rejecting 6/6 negative controls (raw pinched 72 deg representation, positive-diagonal singular/indefinite/sub-guard metrics, zero-rank frame, and incompatible ambient dimension)."
+    receipt: "code/data/receipts.json#module4_desingularization_certificate"
+  - id: C-CERT-03
+    tier: certified
+    statement: "Under matched contractive spectra (d=24, spectral radius rho=0.85 < 1, max sorted eigenvalue-magnitude discrepancy 2.03e-10, 32-projection sliced Wasserstein-2 against the origin cloud with common projection directions across 16 steps), the normal Hermitian operator (eta_nn = 2.69e-17) exhibits exact 0.0000 overshoot and monotone decay, whereas the upper-triangular block-shear operator (eta_nn = 0.1762, distinct diagonal eigenvalues) reaches 121.85x peak sliced W_2 amplification (+120.85 overshoot at step 16)."
+    receipt: "code/data/receipts.json#module3_wasserstein_tropical_cocycle.isospectral_normal_negative_control"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Across 4 live pretrained models (distilgpt2, gpt2, Qwen/Qwen3-Embedding-0.6B causal-attention embedding backbone, facebook/esm2_t12_35M_UR50D; 28 constructed fixed-norm rank-4 pairs per model, 64-128 unpadded eval tokens, decoupling r([alpha,beta], {alpha,beta}) = -0.5963, p = 0.0020), the bracket-inspired predictor ||{alpha, beta}||_F shows positive Freedman-Lane ||alpha+beta||_F-controlled rank coupling with nonlinear hidden-state interference on 4/4 models in the raw binary64 upstream receipt (rho = +0.4383 to +0.8710, p <= 0.0250) and on 3/4 models after canonicalizing algebraically prescribed zero brackets and equal orthogonal merged norms (distilgpt2 rho=+0.8186 p=0.0005, gpt2 rho=+0.5351 p=0.0080, ESM-2-35M rho=+0.4376 p=0.0240; Qwen3-0.6B attenuates to rho=+0.3679 p=0.0650 while linear partial Pearson remains r=+0.4116 p=0.0305)."
+    receipt: "code/data/receipts.json#module2_tie_canonicalized_sensitivity"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Orthogonal subspace projection of beta against alpha (preserving ||beta||_F with edit_cosine_retention = +0.5760, pushing brackets to binary64 floor ~1e-15) reduces self-consistency interference of the MODIFIED pair (alpha, beta_perp) relative to h_alpha + h_{beta_perp} - h_0 by 40.42%-70.46% and output tearing by 46.05%-91.22% across all 4 models, while worsening fidelity to the ORIGINAL unprojected additive target h_alpha + h_beta - h_0 (0.0021->0.0096 distilgpt2, 0.0018->0.0092 gpt2, 0.0711->0.0920 Qwen3-0.6B, 0.0085->0.0317 ESM-2-35M) and increasing collateral drift on all 4/4 models (0.0120->0.0153, 0.0087->0.0125, 0.1204->0.1620, 0.0296->0.0478)."
+    receipt: "code/data/receipts.json#module2_mc_merge_gluing"
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Targeted nearest-wall tropical 1-cocycle audits on full un-truncated MLP widths (3072 for gpt2/distilgpt2/Qwen3-0.6B, 1920 for ESM-2-35M) at captured live MLP activations (loop radii 9.74e-6 to 1.88e-3) confirm exact 0.000000 interior chamber ReLU 1-cocycle variation (0 crossings) versus strictly positive wall-crossing variation across 4/4 models (1.7903 Qwen3-0.6B, 5.6438 ESM-2-35M, 12.7833 distilgpt2, 13.6686 gpt2; 2 crossing events entering and leaving the nearest wall), while native smooth activations (gelu_new, gelu, swiglu) yield 10.00x ratios across the two tested radii consistent with local linear scaling r_out / r_in = 10."
+    receipt: "code/data/receipts.json#module3_wasserstein_tropical_cocycle.live_models"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "Naive degree-0 Lie commutator ||[alpha, beta]||_F is nonsignificant across 4/4 models under both raw upstream ranking (p >= 0.3003 interference; p >= 0.253 tearing) and tie-canonicalized ranking (p >= 0.1479 interference; p >= 0.309 tearing). On ESM-2-35M, linear Pearson interference (r=+0.1050, p=0.5857) and uncontrolled output KL tearing (raw rho=+0.0077 p=0.9710; tie-fixed rho=+0.0263 p=0.8881) are null, and tie-fixed Qwen3-0.6B tearing is borderline (rho=+0.3632, p=0.0510). Because live edits are constructed low-rank perturbations (with positive trace in the commuting family) rather than traceless flat DGLA solutions for a common nilpotent Q, the live audit tests a bracket-inspired predictor rather than direct applicability of the flat Lean gluing theorem."
+    receipt: "code/data/receipts.json#module2_tie_canonicalized_sensitivity"
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Held-out 4-prompt SVD-stabilized Kuranishi compensation evaluated against the original additive target is mixed/near-null: modest reductions on gpt2 (+0.44% interference, +1.17% KL) and distilgpt2 (+0.74% interference, +0.14% KL), slight degradation on Qwen3-Embedding-0.6B (-1.59% interference, -2.89% cosine tearing), and mixed shifts on ESM-2-35M (-4.31% interference worsening but +0.79% KL tearing improvement)."
+    receipt: "code/data/receipts.json#module2_mc_merge_gluing"
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Live layerwise correlations between exact VJP subspace non-normality eta_nn and standardized sliced W_2 transport across dependent layers are strictly exploratory and boundary-driven: full-depth positive linear trends in Qwen3-Embedding-0.6B (r=+0.5277, desc. p=0.0100) and ESM-2-35M (r=+0.7914, desc. p=0.0600) collapse when removing first and last layers (interior-only r=+0.0040 and r=-0.0780), while Pre-LN distilgpt2 (r=+0.2162) and gpt2 (r=+0.0558) are null."
+    receipt: "code/data/receipts.json#module3_wasserstein_tropical_cocycle"
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Finite-dimensional Mat2/BlockDiag4 Lean 4 theorems and our Higham/Rump-inspired nearest-rounded binary64 Cholesky guard do not constitute a general interval-certified binary64 verifier, infinite-dimensional Hironaka resolution of singularities for nonlinear neural moduli stacks, downstream task-merging optimality, or formal alignment safety."

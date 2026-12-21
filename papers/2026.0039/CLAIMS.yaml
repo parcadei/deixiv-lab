@@ -1,0 +1,46 @@
+paper_id: deixiv:2026.0039
+title: 'Typed Causal Interlingua: Closing SEAL-9 via Differential Witness Querying & Belnap F4 Ambiguity Abstention'
+date: '2026-12-21'
+claims:
+- id: C1
+  tier: proved
+  statement: 'InterlinguaAlgebra: dead state, accepted token parsing, separation under domain inequivalence, blind output
+    equality and formal view invariance given equal encodings.'
+  evidence: lean/InterlinguaAlgebra.lean
+- id: C2
+  tier: proved
+  statement: 'BelnapDoorwayGap: missing evidence, neither match, both match and cross-view disagreement abstain; a Boolean
+    answer separates opposing predictions.'
+  evidence: lean/BelnapDoorwayGap.lean
+- id: C3
+  tier: certified
+  statement: 'Stage 0 finite check only: exact C99 integer witness kernel, 168 tables across 480 worlds, 80640 evaluations,
+    memcmp 0. Archived execution, not a proof of implementation equivalence.'
+  evidence: code/data/stage0_receipt.json
+- id: C4
+  tier: numerical
+  statement: 'Stage 1 YES/NO sycophancy control: controlled and live KILL (G2 and G3 fail); live English catches 0/37. Figure
+    1 and Table 1.'
+  evidence: code/data/stage1_summary.json
+- id: C5
+  tier: numerical
+  statement: 'Track 1 controlled differential witness: bounded EN recovery 6 to 52/60; ZH 46 to 43/60. Both overall KILL.
+    Table 2 and Figure 2.'
+  evidence: code/data/track1_doorway1_diff_witness.json
+- id: C6
+  tier: numerical
+  statement: 'Track 5 A: English pivot catches 49/60 versus ZH baseline 43/60; dual has 34 gaps without credit. Figure 3.'
+  evidence: code/data/track5_zh_belnap_14b.json
+- id: C7
+  tier: numerical
+  statement: 'Track 5 B: 20 missing definitions, no silent commitments, 19 parsed forced guesses (remaining raw answer also
+    chooses A); simulated answer 20/20 versus model 9/20. Figure 4.'
+  evidence: code/data/track5_zh_belnap_14b.json
+- id: C8
+  tier: not_claimed
+  statement: No overall SEAL-9 pass, independent replication, general translation fidelity, or proof of model motives.
+  evidence: code/data/track1_doorway1_diff_witness.json
+- id: C9
+  tier: not_claimed
+  statement: No automatic ambiguity discovery, real user study, reliable model clarification, or interval certificate.
+  evidence: code/data/track5_zh_belnap_14b.json

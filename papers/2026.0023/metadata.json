@@ -1,0 +1,58 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0023",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0023",
+  "lean_custom_axiom_count": 0,
+  "lean_sorry_count": 0,
+  "lean_theorem_count": 250,
+  "lean_toolchain": "4.37.1",
+  "license": "MIT",
+  "metrics": {
+    "bf16_negative_controls_rejected": "7/7",
+    "certified_bf16_params": 170655744,
+    "certified_live_layers": 9,
+    "deepz_live_escapes": "0/400",
+    "global_prerms_silu_64l_cosine": 0.399968,
+    "iqc_64l_certified_gain": 1.0,
+    "iqc_64l_naive_spectral_product": 1273089.33418584,
+    "iqc_tamper_controls_rejected": "4/4",
+    "lean_op10_theorems": 127,
+    "lean_op7_theorems": 123,
+    "lean_theorem_count": 250,
+    "qwen3_28l_oom_tighter_1e4": 68.065,
+    "qwen3_28l_oom_tighter_1e5": 68.064,
+    "smollm2_32l_oom_tighter_1e4": 165.875,
+    "smollm2_32l_oom_tighter_1e5": 165.397,
+    "zero_axiom_witnesses": 10
+  },
+  "receipts_sha256": "2cd5e2b73b0e4fe704d471eb4b5b4fb1893681fa3aa8e1beef5d59162cc68f95",
+  "short_title": "BF16 Scale & 64-Layer DeepZ Certification",
+  "source_receipts_canonical_sha256": {
+    "op10": "78948b71f0868fb6d9c28bdecf5fe5a5d01d2dae6ed038c95a8e07fc5df09cbb",
+    "op7": "eb635b6b4597a46653639a219a1b353785cd42a5e589e1e601bfbfd0e7e2ef5d"
+  },
+  "source_receipts_file_sha256": {
+    "op10": "ea0c3ca557cf6e8b003a5a17081905adda4e2bcc001c234375516a97e6aa0786",
+    "op7": "94276c344f1df3d725683ebcad0b422dcba94ae889323496a979b6b191beb7e1"
+  },
+  "tags": [
+    "lean4",
+    "formal-verification",
+    "bfloat16",
+    "zonotopes",
+    "integral-quadratic-constraints",
+    "rmsnorm",
+    "holonomy-isolation"
+  ],
+  "title": "Formal Nonlinear Certification at Depth: BF16 Scale Certificates and 64-Layer DeepZ Zonotope Chaining",
+  "volume": 2
+}

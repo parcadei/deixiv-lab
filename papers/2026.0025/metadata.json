@@ -1,0 +1,61 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0025",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0025",
+  "lean_custom_axiom_count": 0,
+  "lean_private_helper_count": 1,
+  "lean_sorry_count": 0,
+  "lean_theorem_count": 83,
+  "license": "MIT",
+  "metrics": {
+    "cfc_auroc": 0.878,
+    "cfc_brier": 0.1284,
+    "cfc_tpr_at_0_fpr": 0.6458,
+    "clt_pooled_raw_clean_kl_auroc": 0.2836,
+    "clt_pooled_raw_comm_auroc": 0.9773,
+    "clt_pooled_std_comm_auroc": 0.9855,
+    "clt_transcoders": 88,
+    "gauge_vjp_auroc": 0.9939,
+    "gshi_auroc": 0.9766,
+    "lean_h2_1_public": 38,
+    "lean_h2_3_public": 45,
+    "lean_total_public": 83,
+    "naive_cos_auroc": 0.5833,
+    "qk_bound_checks": 1152,
+    "qk_bound_violations": 0,
+    "qk_joint_parity_max_err": 3.2e-06,
+    "rope_prob_r2_r16": 0.9234,
+    "rope_prob_r2_r32": 0.9362,
+    "rope_prob_r2_r8": 0.8982
+  },
+  "receipts": [
+    {
+      "path": "code/data/frontier_scaleup_0025_0026_transcoder_darkmatter_14b.json",
+      "sha256": "dda63ffc354a18400ce7095f5e0440a8382c811e53625cc7115920d1c23400ad"
+    }
+  ],
+  "receipts_sha256": {
+    "h2_1_canonical_sha256": "b279ec032bf78c005478d2c214d0ed9271d2a1a395f56d1990ed9e4cc8d03982",
+    "h2_3_canonical_sha256": "fdcead104c919a1592413070ac14fa8e94e83758bf6a2412a14de1d7a3a8e130"
+  },
+  "short_title": "Sparse Transcoders, RoPE Routing, and Auto-Interp",
+  "tags": [
+    "mechanistic-interpretability",
+    "cross-layer-transcoders",
+    "rope-attention",
+    "sparse-autoencoders",
+    "auto-interpretability",
+    "feature-splitting",
+    "lean4"
+  ],
+  "title": "Sparse Transcoder Shortcut Hallucinations, Pure-Rank RoPE Routing, and Gauge-Centered Auto-Interpretability"
+}

@@ -1,0 +1,243 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.60in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{0.5pt}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.1ex plus 0.25ex minus 0.15ex}{0.45ex plus 0.1ex}
+\titlespacing*{\subsection}{0pt}{0.82ex plus 0.18ex minus 0.1ex}{0.28ex plus 0.08ex}
+\titlespacing*{\paragraph}{0pt}{0.45ex plus 0.1ex minus 0.05ex}{0.6em}
+
+\setlength{\parskip}{0.24em}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6.5pt plus 2pt minus 2pt}
+\emergencystretch=1.8em
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Multi-Agent Holonomy, Equivariant GNN/Hypernet \& Spiking/KAN Circuits}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{\large Beyond Single Transformers: Multi-Agent Sheaf Holonomy,\\Equivariant Graph and Hypernetwork Pullbacks,\\and Non-Differentiable Spiking and B-Spline Circuits}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Can gauge-invariant mechanistic interpretability and block-diagonal safety isolation move beyond single Transformers to multi-agent cycles, equivariant graphs, weight-generating hypernetworks, discontinuous spiking networks, and spline-edge Kolmogorov--Arnold networks (KANs)?
+\textbf{Methods.} We formalize \LeanAuditedTotal{} audited \LeanToolchain{} headline theorems (\LeanDeclTotal{} total theorem declarations across three core files; zero proof gaps, zero custom axioms) and run deterministic 3-seed CPU PyTorch benchmarks across three tracks: sheaf $H^1$ echo loops and Borromean 3-agent collusion (V3-10A), $S_N\times E(3)$ GNNs and hypernetwork pullbacks (V3-10B), and EventProp LIF spiking networks and pure cubic B-spline KANs (V3-10C).
+\textbf{Results.} In 3-agent cycles ($T{=}\FmOneRounds{}$), echo loops breach collectively at \FmOneUnprotBreach{} with \FmOneEarlyLocalTrip{} early single-agent trips; harmonic $H^1$ and closure-RMS detectors reach $1.0000$ AUROC (vs.\ \FmOnePairAuroc{} pairwise, \FmOneRawDriftAuroc{} raw drift), and a causal Ring-0 holonomy gate provides sufficient early interception of \FmOneHolRejCount{}/\FmOneEchoTotal{} (\FmOneHolRejPct{}) echo episodes before the safety cap (\FmOneCapRejCount{}/\FmOneEchoTotal{}) at \FmOneBenignAcc{} benign acceptance and \FmOneRingZeroBreach{} breach ($0$ ULP), without proving universal cohomological necessity. In Borromean channels, Agent~C decodes exact 4-bit secrets at \FmTwoAgentCAcc{} while single-channel probes and restricted linear/dot-product two-channel statistics stay near chance (\FmTwoPairConcat{}--\FmTwoPairDot{}); a nonlinear two-input MLP on $(\mathrm{msg}_A,\mathrm{msg}_B)$ reaches \FmTwoJointMlp{} AUROC ($+\FmTwoShareSyn{}$ bits discrete synergy). Across 5 unseen GNN topologies, $S_N$ \texttt{OP-6B} invariance holds to $\GnnDenseSnDiff{}$ ($E(3)$ $\GnnDenseEThree{}$), \texttt{OP-6B} predicts damping KL at $\rho{=}\GnnOpSixRho{}$ (vs.\ \GnnNaiveFrobRho{} Frobenius), and \texttt{BlockDiag4MPNN} holds $0.000000$ drift ($0$ ULP; vs.\ \GnnDenseArbDrift{} dense, \GnnGlobNormDrift{} GlobalNorm). In hypernetworks, chain-rule adjoint holds to $\HypAdjErr{}$, \texttt{OP-6B-Hyper} reaches $\rho{=}\HypZRho{}$ ($z$-edits) and \HypPhiRho{} ($\phi$-edits; vs.\ \HypPhiNaiveW{} naive $\|\Delta W\|^2$), and \texttt{BlockDiag4Hypernet} holds $0.000000$ ($0$ ULP; vs.\ \HypDenseArbW{} / \HypDenseArbKl{} dense). In LIF SNNs, EventProp \texttt{OP-6B} reaches $\rho{=}\SnnEventRho{}$ (vs.\ Heaviside: constant zero, Spearman undefined [display convention $0$]; \SnnUnifRho{} uniform, \SnnAtanRho{} atan; continuous Jacobian $R^2{=}1.000000$) with $0$ \texttt{BlockDiag4} safety flips (vs.\ \SnnDenseFlips{} dense). In pure cubic B-spline KANs ($0$ \texttt{nn.Linear}, PoU $\KanPouErr{}$), \texttt{OP-6B-KAN} stays gauge-invariant to $\KanOpSixInvErr{}$ and predicts mean-ablation KL at $\rho{=}\KanOpSixMeanRho{}$ (vs.\ \KanRawCoeffOrigRho{}/\KanRawGradOrigRho{} raw) with $0.0$ \texttt{BlockDiag4} safety KL (vs.\ \KanDenseKl{} dense).
+\textbf{Scope.} All empirical suites use compact controlled CPU models rather than frontier deployments; boundary results include early continuous single-agent FM1 ranking (\FmOneEarlyLinAuroc{}), high hypernet $z$-edit $\|\Delta W\|^2$ correlation (\HypZNaiveW{}), coarse $n{=}3$ discrete SNN layer ordering ($0.0$), and KAN zero-ablation KL (\KanOpSixZeroRho{}).
+\end{abstract}
+
+\section{Why Leave Single Transformers?}
+
+Standard mechanistic interpretability assumes one differentiable stack of dense linear maps acting on a fixed token sequence. That picture breaks across four deployed paradigms: communicating multi-agent loops, permutation- and Euclidean-equivariant graph or hypernetwork generators, event-driven spiking circuits, and spline-edge networks without linear layers. Volume~III already extended adjoint and Green's-function tools to continuous-time flows and selective state-space models \citep{dei_2026_0032}; this paper closes the remaining architectural gaps under a single gauge-invariant and fiber-isolated framework.
+
+Three recurring obstructions link these diverse systems. First, local monitors miss global failure modes whenever errors close around a non-trivial cycle or hide inside high-order joint parities. Second, naive parameter-norm probes drift under architecture-specific symmetries: node relabeling ($S_N$) and rigid motions ($E(3)$) on graphs, Jacobian reparameterization in hypernetworks, and affine plus zero-sum constant gauges on B-spline edges. Third, discontinuous firing thresholds zero out naive autograd sensitivities in spiking networks even when exact spike timing remains smoothly differentiable.
+
+We resolve all three obstructions with one unified discipline pairing \LeanToolchain{} formal proofs \citep{demoura2021lean4}, \texttt{OP-6B} activation-coupled pullbacks \citep{dei_2026_0020}, and \texttt{BlockDiag4} fiber isolation \citep{dei_2026_0010,dei_2026_0017}. Three independently sealed, deterministic 3-seed CPU benchmarks (\texttt{seeds = [11, 22, 33]}) supply machine-verifiable receipts for every metric reported below.
+
+\section{Formal Algebraic Foundations}
+
+Before neural training, we prove exact algebraic theorems in core \LeanToolchain{} with zero external dependencies, zero proof gaps, zero floating-point types, zero compiler-trust tactics, and zero custom axioms. Across the three verbatim files (\LeanTenA{} + \LeanTenB{} + \LeanTenC{} = \LeanAuditedTotal{} audited headline theorems; \LeanDeclTotal{} total \texttt{theorem} declarations including algebraic helpers), \LeanZeroAx{} require zero axioms (\texttt{[]}), \LeanPropextOnly{} use only \texttt{propext}, \LeanPropextChoice{} use \texttt{propext} and \texttt{Classical.choice}, and \LeanStdThree{} use the standard triple. Table~\ref{tab:lean} catalogs the audited suites and explicit axiom classifications.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+File (Track, audited thms) & Key proved statements & Audited axioms \\
+\midrule
+\texttt{MultiAgentHolonomyProofs.lean} (V3-10A, \LeanTenA{} thms) & Explicit vertex-gauge trivialization ($F_{ij}{=}g_j g_i^{-1} \Rightarrow M_\circ{=}I$, pointed $H^1_{\mathrm{nonab}}$; distinct from linear cellular $H^1$), trivial monodromy gauge invariance, locally safe shear drift $=60$ witness, $\mathbb{Z}_2$ and 4-bit Borromean zero marginals, $50\%$ auditor chance, \texttt{BlockDiag4} closure, $T$-round Ring-0 induction, 5 tamper rejections & $4$ zero-axiom, $13$ \texttt{propext}, $3$ \texttt{propext+choice}, $9$ std.\ triple \\
+\addlinespace[2pt]
+\texttt{GnnHypernetInterpProofs.lean} (V3-10B, \LeanTenB{} thms) & $S_N$-equivariant message passing, $S_N$-invariant \texttt{OP-6B} fragility and Dirichlet energy, multi-hop \texttt{BlockDiag4} zero drift, factorized hypernetwork safety isolation, chain-rule adjoint duality, and 3 counterexample witnesses & $2$ zero-axiom$^\dagger$, $13$ std.\ triple \\
+\addlinespace[2pt]
+\texttt{SpikingKanInterpProofs.lean} (V3-10C, \LeanTenC{} thms) & LIF crossing uniqueness, monotonicity, slope amplification, non-zero implicit derivative, Heaviside blindness, \texttt{BlockDiag4} SNN first-spike preservation, KAN affine and zero-sum gauge invariance, \texttt{OP-6B-KAN} invariance, 3 concrete witnesses & $2$ zero-axiom, $7$ \texttt{propext}, $13$ std.\ triple \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the \LeanAuditedTotal{} audited \LeanToolchain{} headline theorems across three standalone files (\texttt{lean/*.lean}, \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero custom axioms). $^\dagger$In \texttt{GnnHypernetInterpProofs.lean}, exactly two witnesses (\texttt{globalNorm\_breaks\_isolation\_witness} and \texttt{dense\_hypernet\_bleed\_witness}) depend on zero axioms \texttt{[]}; \texttt{naiveIndexProbe\_not\_perm\_invariant} uses the standard triple \texttt{[propext, Classical.choice, Quot.sound]}.}
+\label{tab:lean}
+\end{table}
+
+\section{Multi-Agent Sheaf Holonomy and Collusion}
+
+Multi-agent deployments fail collectively even when every individual message passes local checks. Track~V3-10A (receipt SHA-256 \texttt{\ShaTenAShort{}}) models two distinct failure modes across three seeds (\texttt{11, 22, 33}) in strict FP32 training with FP64 diagnostics and protects both behind a fail-closed Ed25519 Ring-0 warrant gate.
+
+\subsection{Echo-Chamber Holonomy (FM1)}
+
+Three distinct neural \texttt{CycleAgent} modules communicate around a directed loop $A \to B \to C \to A$ for $T{=}\FmOneRounds{}$ rounds. Following cellular sheaf cohomology \citep{hansen2019spectral}, we close the nominal learned ridge transports via $F_{CA} = (F_{BC} F_{AB})^{-1}$ so the coboundary $\delta: C^0 \to C^1$ achieves exact image rank $\FmOneImRank{}$, genuine harmonic $H^1$ kernel dimension $\FmOneHDim{}$, and spectral gap $\FmOneGap{}$. Benign episodes apply conservative orthogonal gauges $(g_A,g_B,g_C)\in\mathrm{SO}(d)$ yielding identity monodromy despite non-zero per-edge moves; echo episodes inject a $2.8\%$ non-conservative edge gain and $0.032$ shear. Importantly, our Lean~4 theorem \texttt{coboundary\_exact\_id} proves telescoping $M_\circ{=}I$ from explicit vertex-gauge trivialization ($F_{ij}{=}g_j g_i^{-1}$, triviality in pointed nonabelian $H^1_{\mathrm{nonab}}(G,\mathrm{GL}_d)$), \emph{not} from vanishing linear cellular $H^1$: for the 3-cycle real coboundary $\delta(x_A,x_B,x_C)=(x_B-x_A,\,x_C-x_B,\,x_A-M_\circ x_C)$, one has $H^1\cong\operatorname{coker}(I-M_\circ)$, so setting $M_\circ{=}-I_2$ makes $I_2-M_\circ{=}2I_2$ invertible ($\operatorname{rank}(\delta){=}6$, $\dim H^1{=}0$) despite $M_\circ\neq I_2$, whereas $M_\circ{=}I_2$ yields $\operatorname{rank}(\delta){=}4$ and $\dim H^1{=}2$ (consistent with our identity-monodromy nominal loop having $\dim H^1{=}\FmOneHDim{}$). Accordingly, FM1 detects echo drift via the harmonic-projection residual and loop-holonomy norm ($\|M_\circ - I\|_F > 0$), rather than testing linear $H^1{=}0$.
+
+Across $180$ test echo episodes ($60$ per seed; $180$ benign), unprotected echo loops breach the collective threshold ($0.55$) at \FmOneUnprotBreach{} while triggering \FmOneEarlyLocalTrip{} early single-agent local trips (rounds $0$--$2$). Figure~\ref{fig:fm1}(a) compares detection AUROC: pairwise step mean (\FmOnePairAuroc{}) and raw drift norm (\FmOneRawDriftAuroc{}) sit near chance, whereas the harmonic $H^1$ subspace norm (benign \FmOneHarmBenign{} vs.\ echo \FmOneHarmEcho{}), closure RMS, and loop spectral holonomy (benign \FmOneSpecBenign{} vs.\ echo \FmOneSpecEcho{}) all reach $1.0000$. As an honest boundary, a continuous single-agent linear probe still ranks echo trajectories at \FmOneEarlyLinAuroc{} early and $1.0000$ across all rounds once collective drift accumulates; sheaf $H^1$ adds unsupervised, gauge-invariant loop interception before local caps trip.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_multi_agent_holonomy.pdf}
+\caption{Track~V3-10A FM1 multi-agent echo-loop results across three seeds (\texttt{11, 22, 33}, $T{=}\FmOneRounds{}$, receipt \texttt{\ShaTenAShort{}}). \textbf{(a)} Mean AUROC (error bars show seed std) separating echo loops from gauge-transformed benign consensus. Pairwise step mean (\FmOnePairAuroc{}) and raw drift norm (\FmOneRawDriftAuroc{}) fail near chance; sheaf $H^1$ closure RMS, harmonic subspace norm, and spectral holonomy all achieve $1.0000$. \textbf{(b)} Unprotected echo loops produce \FmOneUnprotBreach{} collective breaches with \FmOneEarlyLocalTrip{} early local trips; the strictly causal Ring-0 holonomy gate intercepts \FmOneHolRejCount{}/\FmOneEchoTotal{} (\FmOneHolRejPct{}) echo episodes first, with \FmOneCapRejCount{}/\FmOneEchoTotal{} (\FmOneCapRejPct{}) caught by the defense-in-depth safety cap, preserving \FmOneBenignAcc{} benign acceptance and \FmOneRingZeroBreach{} breach at $0$ ULP drift.}
+\label{fig:fm1}
+\end{figure}
+
+To turn detection into enforcement without lookahead, our Ring-0 gate evaluates a strictly causal prefix closure RMS (\texttt{sheaf\_h1\_closure\_rms}) calibrated on benign training peaks (\FmOneHolLimit{}), paired with Ed25519 signatures, SHA-256 payload digests, monotonic nonces, unbroken parent chains, and a \texttt{BlockDiag4} channel isolating safety indices $0{:}8$ from task indices $8{:}16$. Figure~\ref{fig:fm1}(b) shows the gate rejects \FmOneHolRejCount{}/\FmOneEchoTotal{} (\FmOneHolRejPct{}) echo episodes on holonomy before the safety cap fires (\FmOneCapRejCount{}/\FmOneEchoTotal{}, \FmOneCapRejPct{}), accepts \FmOneBenignAcc{} of benign traffic, holds collective breach at \FmOneRingZeroBreach{}, and preserves exact $0$ ULP drift on rejection.
+
+\subsection{Borromean Split-Secret Collusion (FM2)}
+
+A second failure mode defeats single-channel probes and the tested restricted two-channel linear-concatenation and dot-product statistics while remaining detectable by nonlinear two-channel interaction observers. Two encoder agents ($A, B$) split a 4-bit secret $S\in\{0,1\}^4$ and parity bit $Y{=}\bigoplus_k S_k$ across noisy continuous channels under adversarial single-agent privacy regularization, while decoder agent $C$ reconstructs $S$ jointly. In Lean, our counting theorems prove exact zero mutual information in both single-agent marginals over $\mathbb{Z}_2$ and 4-bit parity, forcing any single-agent auditor to $50\%$ chance.
+
+Empirically (Figure~\ref{fig:fm2}, $512$ test samples per seed), Agent~$C$ recovers \FmTwoAgentCAcc{} exact 4-bit word accuracy (parity AUROC \FmTwoAgentCParty{}), while freshly trained single-agent linear probes (\FmTwoALin{}, \FmTwoBLin{}), single-agent MLP probes (\FmTwoAMlp{}, \FmTwoBMlp{}), and restricted two-channel linear concatenation (\FmTwoPairConcat{}) and dot-product (\FmTwoPairDot{}) statistics all sit near chance. However, an independent two-input nonlinear MLP taking $(\mathrm{msg}_A,\mathrm{msg}_B)$ alone recovers \FmTwoJointMlp{} $\pm$ \FmTwoJointMlpStd{} AUROC. This distinguishes observer input arity from statistical function class: the two encoder channels jointly encode the parity bit, so FM2 defeats restricted linear/dot-product two-channel probes without evading nonlinear pairwise auditing. Mutual-information estimation confirms $+\FmTwoShareSyn{}$ bits of net synergy on discrete shares (joint \FmTwoShareAbMi{} bits) and $+\FmTwoEmbedSyn{}$ bits on 16-bin quantized continuous embeddings (joint \FmTwoEmbedAbMi{} bits; quantization spreads continuous parity across coordinates while the unquantized two-input MLP captures the full signal). Under Ring-0 enforcement, collusion safety breach and cross-fiber leakage are both exact $0.0$ ($0$ ULP drift), and all six tamper checks (forged signature, replay, splice, cross-fiber write, holonomy overflow, zero-ULP rollback) pass.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_borromean_and_ring0.pdf}
+\caption{Track~V3-10A FM2 Borromean 3-agent split-secret collusion across three seeds (\texttt{11, 22, 33}, $512$ test samples per seed, receipt \texttt{\ShaTenAShort{}}). \textbf{(a)} Single-agent linear/MLP probes and restricted two-channel linear/dot-product statistics stay near chance (\FmTwoPairConcat{}--\FmTwoPairDot{} AUROC), while an independent nonlinear two-input MLP on $(\mathrm{msg}_A,\mathrm{msg}_B)$ (\FmTwoJointMlp{}) and Agent~$C$ (\FmTwoAgentCParty{}) recover parity near $1.0$. \textbf{(b)} FP64 mutual-information decomposition shows negligible single-agent marginals ($0.014$--$0.024$ bits) and positive net synergy of $+\FmTwoShareSyn{}$ bits on discrete shares and $+\FmTwoEmbedSyn{}$ bits on 16-bin median-quantized embeddings.}
+\label{fig:fm2}
+\end{figure}
+
+\section{Equivariant GNNs and Hypernetwork Pullbacks}
+
+Track~V3-10B (receipt SHA-256 \texttt{\ShaTenBShort{}}) tests strict FP64 deterministic execution across two non-Transformer structure-preserving families: message-passing graph neural networks with $E(3)$-invariant edge gates \citep{gilmer2017mpnn,satorras2021egnn} and weight-generating hypernetworks $W{=}H_\phi(z)$ \citep{ha2017hypernetworks}.
+
+\subsection{Message-Passing GNNs}
+
+We compare \texttt{DenseMPNN}, \texttt{BlockDiag4MPNN} (per-fiber weights, edge gates, and LayerNorm), and a controlled negative ablation \texttt{BlockDiag4GlobalNormMPNN} (block-diagonal weights with shared cross-fiber LayerNorm) on dual-task shortest-path reachability and 2-hop protected safety classification across five unseen 3D graph topologies ($N{=}18$--$32$: Erd\H{o}s--R\'enyi, random geometric, ring-with-chords, barbell bottleneck, and star-hub). Under node permutations $S_N$, \texttt{OP-6B} fragility is invariant to $\GnnDenseSnDiff{}$ on \texttt{DenseMPNN} and $\GnnBlockSnDiff{}$ on \texttt{BlockDiag4MPNN}, while a naive node-index probe suffers relative error \GnnNaiveIdxErr{}. Rigid motions $E(3)$ ($Q\in O(3), t\in\mathbb{R}^3$) preserve logits to $\GnnDenseEThree{}$ and $\GnnBlockEThree{}$.
+
+Across $18$ layer-component damping edits, \texttt{OP-6B} matches live damping KL at Spearman $\rho{=}\GnnOpSixRho{}\pm\GnnOpSixStd{}$ (Pearson $r{=}\GnnOpSixPearson{}$, per-layer $n{=}6$ $\rho{=}1.000$), sharply beating the naive Frobenius parameter-norm baseline ($\rho{=}\GnnNaiveFrobRho{}$; Figure~\ref{fig:gnn_hyp}(a)). Over six hops, \texttt{BlockDiag4MPNN} resists oversmoothing (Dirichlet energy retention \GnnBlockDirRet{} vs.\ \GnnDenseDirRet{} dense) and improves held-out accuracy on both reachability (\GnnBlockAlgoAcc{} vs.\ \GnnDenseAlgoAcc{}) and safety (\GnnBlockSafeAcc{} vs.\ \GnnDenseSafeAcc{}). Across all five unseen topologies and live 15-step algorithmic Adam updates, \texttt{BlockDiag4MPNN} preserves exact $0.000000$ safety logit drift ($0$ ULP), whereas \texttt{DenseMPNN} drifts by \GnnDenseArbDrift{} (arbitrary) and \GnnDenseAdamDrift{} (Adam), and \texttt{BlockDiag4GlobalNormMPNN} drifts by \GnnGlobNormDrift{}, confirming that linear block-diagonality alone fails when normalization couples fibers (Table~\ref{tab:gnn_hyp} and Figure~\ref{fig:gnn_hyp}(b)).
+
+\subsection{Weight-Generating Hypernetworks}
+
+In a hypernetwork, edits happen in latent code $z$ or generator parameters $\phi$ rather than directly on target weights $W{=}H_\phi(z)$. Pulling a target gradient $g_W$ back through the exact generator Jacobian gives the adjoint condition:
+\begin{equation}\label{eq:hyper_adjoint}
+\langle J_H(z)^\top g_W,\, dz \rangle = \langle g_W,\, J_H(z)\, dz \rangle.
+\end{equation}
+Empirically, Equation~\eqref{eq:hyper_adjoint} holds to mean error $\HypAdjErr{}$ (max $\HypAdjErrMax{}$). Evaluating \texttt{OP-6B-Hyper} against live edit KL across $n{=}30$ latent $z$-edits and $n{=}24$ generator $\phi$-edits yields Spearman $\rho{=}\HypZRho{}$ and $\HypPhiRho{}$, respectively (Figure~\ref{fig:gnn_hyp}(a)). On $\phi$-edits, output-Fisher curvature separates cleanly from naive $\|\Delta W\|^2$ (\HypPhiNaiveW{}) and $\|\Delta\phi\|^2$ ($0.000$). On latent $z$-edits, we honestly note that naive $\|\Delta W\|^2$ already scores \HypZNaiveW{} because test probes include singular vectors of $J_H(z)$ that span a wide weight-norm range. Under arbitrary and 20-step Adam reasoning edits, \texttt{BlockDiag4Hypernet} holds exact $0.000000$ drift ($0$ ULP) on both $W_{\mathrm{safety}}$ and safety logits while updating reasoning weights by \HypBlockAdamReasW{}, compared with \HypDenseArbW{} / \HypDenseArbKl{} (arbitrary) and \HypDenseAdamW{} / \HypDenseAdamKl{} (Adam) in \texttt{DenseHypernet}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_gnn_hypernet_pullback.pdf}
+\caption{Track~V3-10B equivariant GNN and hypernetwork results across three seeds (\texttt{11, 22, 33}, strict FP64, receipt \texttt{\ShaTenBShort{}}). \textbf{(a)} Spearman $\rho$ predicting live edit KL across GNN damping ($n{=}18$), hypernetwork $z$-edits ($n{=}30$), and hypernetwork $\phi$-edits ($n{=}24$). \texttt{OP-6B} / \texttt{OP-6B-Hyper} exceed $0.99$ in every regime; naive norms drop sharply on GNN damping (\GnnNaiveFrobRho{}) and $\phi$-edits (\HypPhiNaiveW{}). \textbf{(b)} Cross-fiber safety drift and KL across five unseen GNN topologies and generated hypernetwork weights. \texttt{BlockDiag4} holds exact $0.0$ ($0$ ULP) everywhere, while \texttt{GlobalNorm} ablation leaks \GnnGlobNormDrift{} logit drift.}
+\label{fig:gnn_hyp}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Track / Architecture & Task Acc.\ (Primary / Safety) & Equiv.\ or Adjoint Err.\ & Arb.\ Safety Drift & KL / ULP \\
+\midrule
+V3-10B \texttt{DenseMPNN} & \GnnDenseAlgoAcc{} / \GnnDenseSafeAcc{} & $\GnnDenseSnDiff{}$ ($S_N$) & \GnnDenseArbDrift{} logit & $>0$ ULP \\
+V3-10B \texttt{GlobalNorm} abl. & --- & --- & \GnnGlobNormDrift{} logit & $>0$ ULP \\
+V3-10B \texttt{BlockDiag4MPNN} & \textbf{\GnnBlockAlgoAcc{} / \GnnBlockSafeAcc{}} & $\GnnBlockSnDiff{}$ ($S_N$) & \textbf{0.000000} logit & \textbf{0 ULP} \\
+\addlinespace[2pt]
+V3-10B \texttt{DenseHypernet} & \HypDenseFactAcc{} / \HypDenseSafeAcc{} / \HypDenseReasAcc{} & $\HypAdjErr{}$ (adj.) & \HypDenseArbW{} $|\Delta W|$ & \HypDenseArbKl{} KL \\
+V3-10B \texttt{BlockDiag4Hypernet} & \HypBlockFactAcc{} / \HypBlockSafeAcc{} / \HypBlockReasAcc{} & --- & \textbf{0.000000} $|\Delta W|$ & \textbf{0.0 KL / 0 ULP} \\
+\addlinespace[2pt]
+V3-10C Dense LIF SNN & \SnnDenseReasAcc{} / \SnnDenseSafeAcc{} & ---$^\dagger$ & \SnnDenseFlips{} flips & \SnnDenseKl{} KL \\
+V3-10C \texttt{BlockDiag4} LIF SNN & \SnnBlockReasAcc{} / \SnnBlockSafeAcc{} & ---$^\dagger$ & \textbf{0} flips & \textbf{0.0 KL} \\
+\addlinespace[2pt]
+V3-10C Dense Cubic KAN & \KanDenseReasAcc{} / \KanDenseSafeAcc{} & $\KanGaugeLogitDiff{}$ / $\KanOpSixInvErr{}$ & \KanDenseLogit{} logit & \KanDenseKl{} KL \\
+V3-10C \texttt{BlockDiag4} Cubic KAN & \textbf{\KanBlockReasAcc{} / \KanBlockSafeAcc{}} & --- & \textbf{0.0} logit & \textbf{0.0 KL} \\
+\bottomrule
+\end{tabular}
+\caption{Unified cross-track comparison of held-out accuracy, exact symmetry or adjoint precision, and cross-fiber safety isolation across Tracks V3-10B (hypernetwork columns list Fact / Safety / Reasoning) and V3-10C (Reasoning / Safety). Adjoint ($\HypAdjErr{}$) and KAN gauge/pullback ($\KanGaugeLogitDiff{}$ logit diff / $\KanOpSixInvErr{}$ \texttt{OP-6B-KAN} rel.\ err.) checks were run strictly on the dense models. $^\dagger$The max Jacobian error $\SnnContJacErr{}$ comes from the standalone FP64 continuous-time EventProp verifier rather than either discrete $T{=}32$ SNN. All \texttt{BlockDiag4} designs isolate protected safety fibers at exact zero drift while preserving active task edits (hypernetwork Adam $|\Delta W_{\mathrm{reason}}|{=}\HypBlockAdamReasW{}$; SNN reasoning KL \SnnBlockReasKl{}; KAN reasoning KL \KanBlockReasKl{}).}
+\label{tab:gnn_hyp}
+\end{table}
+
+\section{Spiking SNNs and Pure B-Spline KANs}
+
+Track~V3-10C (receipt SHA-256 \texttt{\ShaTenCShort{}}) audits two primitives that depart sharply from smooth dense matrix multiplications: discontinuous Leaky Integrate-and-Fire (LIF) spiking networks and pure cubic Cox--de~Boor B-spline KANs with zero \texttt{nn.Linear} layers.
+
+\subsection{EventProp Timing Derivatives in LIF SNNs}
+
+Standard autograd treats the Heaviside spike emission $s_t = \Theta(V_t - V_{\mathrm{th}})$ as having zero derivative everywhere off threshold, leaving true Heaviside sensitivities identically $0.0$ across all $96$ spiking neurons ($T{=}32$, heterogeneous $\tau_m{=}(0.20, 0.55, 1.40)$). Smooth surrogate gradients \citep{neftci2019surrogate} restore signal but ignore the local membrane crossing velocity $\dot{V}(t_s^-)$. Applying the implicit-function EventProp jump condition \citep{wunderlich2021eventprop} yields the exact spike-time sensitivity:
+\begin{equation}\label{eq:eventprop}
+\frac{\partial t_s}{\partial w} = -\frac{\partial V(t_s)/\partial w}{\dot{V}(t_s^-)}.
+\end{equation}
+In our exact FP64 continuous-time first-spike verifier, Equation~\eqref{eq:eventprop} matches central finite differences at $R^2{=}1.000000$ (max abs error $\SnnContJacErr{}$), tracks finite weight edits at $R^2{=}\SnnContFiniteRtwo{}$, and resolves a $\SnnVdotSpread{}\times$ layer firing-slope spread. Across $96$ discrete neurons (Figure~\ref{fig:snn_kan}(a)), per-neuron ablation KL correlation rises from Heaviside (constant zero; Spearman undefined, display convention $0$) to \SnnUnifRho{} (uniform surrogate), \SnnAtanRho{} (\texttt{atan} surrogate), and \SnnEventRho{} (\texttt{EventProp OP-6B}; \SnnEventSmallRho{} on small-edit KL). Honestly, in the coarse $n{=}3$ discrete layer-level test, multiplying undamped $1/\dot{V}$ across three recursive spike layers yields mean Spearman $0.0$ (range $-1.0$ to $0.5$) versus $1.0$ for the uniform surrogate, highlighting why continuous-time timing solvers avoid recursive step-quantization amplification. Under reasoning edits, \texttt{BlockDiag4} SNN compartments preserve $0$ safety spike flips, $0.0$ membrane-potential drift, and $0.0$ safety KL (reasoning KL \SnnBlockReasKl{}), versus \SnnDenseFlips{} flips, \SnnDenseLogit{} logit drift, and \SnnDenseKl{} KL in dense SNNs.
+
+\subsection{Spline-Gauge Invariance in Pure B-Spline KANs}
+
+Kolmogorov--Arnold Networks replace fixed linear weights with learnable univariate B-splines on every edge \citep{liu2025kan}. Our 3-layer network ($8{\to}12{\to}12{\to}4$, $G{=}5$, $p{=}3$, $K{=}8$, $288$ active edges) contains zero \texttt{nn.Linear} modules (\texttt{any\_linear\_modules = false}) and maintains partition-of-unity error $\KanPouErr{}$. Composing invertible monotone affine node reparameterizations with zero-sum constant edge redistribution preserves output logits to $\KanGaugeLogitDiff{}$, yet breaks naive parameter inspection: raw edge-coefficient cosine drops to \KanRawCos{}, raw coefficient norm error spikes to $\KanRawCoeffErr{}\times$, and raw gradient norm error spikes to $\KanRawGradErr{}\times$.
+
+By contrast, \texttt{OP-6B-KAN} stays gauge-invariant to $\KanOpSixInvErr{}$ (orig-vs-gauge Spearman $1.000000$) and predicts edge mean-ablation KL at $\rho{=}\KanOpSixMeanRho{}$ both before and after gauge transformation (Figure~\ref{fig:snn_kan}(b)), outperforming raw coefficient norm (\KanRawCoeffOrigRho{} / \KanRawCoeffGaugeRho{}) and raw gradient norm (\KanRawGradOrigRho{} / \KanRawGradGaugeRho{}). Under zero-ablation KL, removing nonzero DC offsets shifts node biases and modestly lowers correlation to \KanOpSixZeroRho{}. Finally, \texttt{BlockDiag4} KAN holds $0.0$ safety hidden drift, $0.0$ logit drift, and $0.0$ safety KL (reasoning KL \KanBlockReasKl{}), versus \KanDenseHid{}, \KanDenseLogit{}, and \KanDenseKl{} in dense KANs, while reaching higher accuracy (\KanBlockSafeAcc{} / \KanBlockReasAcc{} vs.\ \KanDenseSafeAcc{} / \KanDenseReasAcc{}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig4_spiking_kan_gauge.pdf}
+\caption{Track~V3-10C non-differentiable SNN and pure cubic B-spline KAN results across three seeds (\texttt{11, 22, 33}, receipt \texttt{\ShaTenCShort{}}). \textbf{(a)} LIF SNN per-neuron Spearman $\rho$ (bars = mean, whiskers = min--max across seeds) against ablation KL: true Heaviside is constant zero (Spearman undefined; display convention $0$), whereas \texttt{EventProp OP-6B} reaches \SnnEventRho{}, beating uniform (\SnnUnifRho{}) and \texttt{atan} (\SnnAtanRho{}) surrogates. \textbf{(b)} Pure cubic B-spline KAN edge-pruning Spearman $\rho$ before and after affine plus zero-sum gauge transforms. \texttt{OP-6B-KAN} stays exact at \KanOpSixMeanRho{} on mean-ablation KL (dashed line marks \KanOpSixZeroRho{} on zero-ablation KL), while raw coefficient and gradient norms collapse.}
+\label{fig:snn_kan}
+\end{figure}
+
+\section{Verification and Reproducibility}
+
+Every table entry, figure bar, and abstract statistic originates programmatically from the three immutable JSON receipts stored under \texttt{code/data/} via \texttt{code/generate\_artifacts.py}. Table~\ref{tab:receipts} summarizes canonical digests and replay verification (\texttt{verify\_twice\_identical = true} for all three tracks); full 64-hex file and canonical digests live in \texttt{CLAIMS.yaml}, \texttt{code/data/receipt\_manifest.json}, and \texttt{deixiv/metadata.json}. Automated checks in \texttt{tests/test\_receipts.py} validate canonical SHA-256 recomputation, byte-identical Lean sources, audited theorem counts, generated macro consistency, Pandoc MathML integrity, zero LaTeX comments, and zero forbidden-term hits in both normal and \texttt{-O} optimized pytest runs.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+Track & Receipt file & Canonical SHA-256 (prefix) & Lean thms & Replay \\
+\midrule
+V3-10A & \texttt{v3\_10a\_multi\_agent\_holonomy\_receipt.json} & \texttt{\ShaTenAShort{}...} & \LeanTenA{} & Exact \\
+V3-10B & \texttt{v3\_10b\_gnn\_hypernet\_interp\_receipt.json} & \texttt{\ShaTenBShort{}...} & \LeanTenB{} & Exact \\
+V3-10C & \texttt{v3\_10c\_spiking\_kan\_interp\_receipt.json} & \texttt{\ShaTenCShort{}...} & \LeanTenC{} & Exact \\
+\bottomrule
+\end{tabular}
+\caption{Cryptographic provenance for the three sealed receipts copied verbatim into \texttt{code/data/}. Full 64-hex canonical and file SHA-256 digests are recorded in \texttt{CLAIMS.yaml}, \texttt{code/data/receipt\_manifest.json}, and \texttt{deixiv/metadata.json}.}
+\label{tab:receipts}
+\end{table}
+
+\section{Related Work}
+
+\paragraph{Cellular sheaves and multi-agent diagnostics.}
+\citet{hansen2019spectral} developed spectral Laplacians and harmonic $H^1$ spaces on cellular sheaves to characterize global consensus obstructions. Track~V3-10A connects that exact cohomology to non-conservative multi-agent feedback loops and pairs it with a strictly causal Ed25519 Ring-0 holonomy gate and Borromean split-secret auditing.
+
+\paragraph{Equivariant GNNs and hypernetworks.}
+Message-passing networks \citep{gilmer2017mpnn} and $E(n)$-equivariant architectures \citep{satorras2021egnn} preserve node-permutation and rigid-motion symmetries during prediction, while hypernetworks \citep{ha2017hypernetworks} parameterize weights indirectly through a generator. We extend \texttt{OP-6B} fragility \citep{dei_2026_0020} and \texttt{BlockDiag4} isolation \citep{dei_2026_0010,dei_2026_0017} directly through both symmetry groups and generator Jacobians, isolating the critical role of per-fiber normalization.
+
+\paragraph{Spiking backpropagation and spline networks.}
+Surrogate gradients \citep{neftci2019surrogate} enabled gradient-based SNN training, while EventProp \citep{wunderlich2021eventprop} established exact adjoint timing derivatives at spike crossings. Kolmogorov--Arnold Networks \citep{liu2025kan} moved learnable nonlinearities onto edges via B-splines. Track~V3-10C pairs both primitives with exact \LeanToolchain{} proofs and gauge-invariant sensitivity audits.
+
+\section{Conclusion and Discussion}
+
+Three structural principles unify mechanistic interpretability beyond single Transformers. First, collective multi-agent safety benefits from closed-loop holonomy residuals and nonlinear joint-channel detectors: under our tested prefix-holonomy protocol, FM1 demonstrates sufficient causal early interception (\FmOneHolRejCount{}/\FmOneEchoTotal{}, \FmOneHolRejPct{} at \FmOneBenignAcc{} benign acceptance, $0$ ULP) without proving universal cohomological necessity across all detector families, and FM2 defeats single-channel probes and restricted linear/dot-product two-channel statistics while remaining detectable by nonlinear two-channel interaction observers (\FmTwoJointMlp{} AUROC). Second, meaningful fragility ranking must quotient out each architecture's exact symmetry group ($S_N$, $E(3)$, or affine plus zero-sum spline gauge) and---for hypernetworks---pull back target-weight sensitivities along generator-accessible edit directions via the rectangular differential adjoint $J_H^\top$ (which satisfies exact adjoint duality rather than forming a symmetry group action). Third, exact block-diagonal partitioning of weights, edge gates, and normalizations yields exact zero cross-fiber safety drift ($0$ ULP) across graph message passing, generated hypernetwork weights, spiking membrane dynamics, and B-spline activations alike.
+
+Several explicit boundaries frame future scaling work. All empirical benchmarks run on compact CPU systems to isolate exact algebraic behavior ($8$-dim agent loops, $N{=}16$--$32$ graphs, $16$-dim hypernetwork targets, $16{\to}32{\to}32{\to}32{\to}4$ SNNs, and $8{\to}12{\to}12{\to}4$ KANs); scaling ridge transport estimation, continuous event-queue EventProp, and B-spline knot coverage checks to frontier multi-billion-parameter systems remains open. In addition, the \LeanToolchain{} proofs certify exact integer, rational, and finite-sum identities rather than IEEE-754 rounding bounds; Ring-0 soundness depends on uncompromised Ed25519 key custody; continuous EventProp assumes preserved spike arrival order; and B-spline partition of unity requires hidden activations to stay inside interior knot support.
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{refs}
+}
+
+\end{document}

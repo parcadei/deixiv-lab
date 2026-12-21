@@ -1,0 +1,18 @@
+import FrontierSciAuditProofs
+
+#print axioms FrontierSciAudit.dot3_orthogonal_invariant
+#print axioms FrontierSciAudit.normSq3_orthogonal_invariant
+#print axioms FrontierSciAudit.quadratic_energy_o3_invariant
+#print axioms FrontierSciAudit.conservative_force_o3_equivariant
+#print axioms FrontierSciAudit.discrete_path_work_telescopes
+#print axioms FrontierSciAudit.closed_loop_conservative_work_zero
+#print axioms FrontierSciAudit.nonconservative_curl_nonzero_loop_witness
+#print axioms FrontierSciAudit.invariant_encoder_zero_gauge_drift
+#print axioms FrontierSciAudit.permutation_sum_pool_gauge_invariant
+#print axioms FrontierSciAudit.smiles_order_sensitive_counterexample
+#print axioms FrontierSciAudit.isomorphic_equivalence_reflexive_symmetric_transitive
+#print axioms FrontierSciAudit.op6b_fisher_quad_nonneg
+#print axioms FrontierSciAudit.op6b_orthogonal_frame_invariant_3d
+#print axioms FrontierSciAudit.op6b_zero_pullback_iff_zero_sensitivity
+#print axioms FrontierSciAudit.orthogonal_steering_zero_bleed
+#print axioms FrontierSciAudit.nonorthogonal_shear_causes_bleed_witness

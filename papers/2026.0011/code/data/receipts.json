@@ -1,0 +1,2626 @@
+{
+  "lean_verification": {
+    "captured_axioms_audit_file": "code/data/lean_axioms_audit.json",
+    "captured_axioms_audit_sha256": "ed46eedf65ee0ccfe62f3293ab2d466a496099e977cc7539559d7747c056be08",
+    "custom_axiom_count": 0,
+    "file": "NeuralMatterPhases.lean",
+    "native_decide_count": 0,
+    "private_helper_count": 6,
+    "propext_only_theorems": [
+      "symplectic_pairing_invariance",
+      "symplectic_control_gramian_equalization",
+      "rational_symplectic_pairing_invariance"
+    ],
+    "public_theorem_count": 29,
+    "public_theorems": [
+      "collision_free_capacity_bound",
+      "pigeonhole_role_collision",
+      "shared_slot_superposition_witness",
+      "symmetric_skew_decomp_exists",
+      "symmetric_skew_decomp_unique",
+      "symmetric_edge_work_exact_potential",
+      "symmetric_closed_loop_work_zero",
+      "skew_closed_loop_work_exact",
+      "odd_elastic_cycle_work_iff_nonzero_curl",
+      "odd_elastic_orientation_reversal",
+      "normal_operator_norm_symmetry",
+      "normal_iff_self_commutator_zero",
+      "nilpotent_shift_transient_amplification",
+      "nonnormal_jordan_power_closed_form",
+      "nonnormal_jordan_transient_exceeds_spectral_bound",
+      "periodic_lift_winding_zero",
+      "quantized_winding_gap_invariant",
+      "winding_jump_forces_gap_closure",
+      "symplectic_conjugation_iter_invariant",
+      "symplectic_pairing_invariance",
+      "symplectic_control_gramian_equalization",
+      "spectral_order_deficit_eq_sq_gap",
+      "spiked_spectrum_strictly_dominates_isotropic",
+      "lindemann_zero_iff_exact_lattice",
+      "nilpotent_resolvent_exact_inverse",
+      "nilpotent_resolvent_amplification_exceeds_normal",
+      "nilpotent_eps_pseudospectrum_shift",
+      "rational_symplectic_pairing_invariance",
+      "pow2_symplectic_scale_invertible"
+    ],
+    "sha256": "09fb511f036dd7a264af6c252b7a39f063e68d6b764957987d161ff61516bc87",
+    "sorry_count": 0,
+    "standard_core_only_count": 25,
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "zero_axiom_theorems": [
+      "symplectic_conjugation_iter_invariant"
+    ]
+  },
+  "module1_matter_phases": {
+    "live_read_control_correlations": {
+      "Qwen/Qwen3-Embedding-0.6B": {
+        "correlations": {
+          "entropy_vs_collateral_ratio": {
+            "n": 14.0,
+            "pearson_perm_p": 0.4175824175824176,
+            "pearson_r": 0.2398713949114874,
+            "spearman_perm_p": 0.3066933066933067,
+            "spearman_rho": 0.2923076923076923
+          },
+          "entropy_vs_read_control_angle": {
+            "n": 14.0,
+            "pearson_perm_p": 0.4805194805194805,
+            "pearson_r": 0.1960868910000118,
+            "spearman_perm_p": 0.08791208791208792,
+            "spearman_rho": 0.4681318681318682
+          },
+          "eta_vs_collateral_ratio": {
+            "n": 14.0,
+            "pearson_perm_p": 0.968031968031968,
+            "pearson_r": 0.012229885047657596,
+            "spearman_perm_p": 0.9010989010989011,
+            "spearman_rho": 0.04175824175824176
+          },
+          "eta_vs_off_target_drift": {
+            "n": 14.0,
+            "pearson_perm_p": 0.4115884115884116,
+            "pearson_r": 0.24697597525227655,
+            "spearman_perm_p": 0.2217782217782218,
+            "spearman_rho": 0.3494505494505495
+          },
+          "eta_vs_read_control_angle": {
+            "n": 14.0,
+            "pearson_perm_p": 0.998001998001998,
+            "pearson_r": 0.002802831239586981,
+            "spearman_perm_p": 0.24075924075924077,
+            "spearman_rho": -0.3274725274725274
+          },
+          "lindemann_vs_read_control_angle": {
+            "n": 14.0,
+            "pearson_perm_p": 0.4435564435564436,
+            "pearson_r": -0.219778485051961,
+            "spearman_perm_p": 0.14485514485514486,
+            "spearman_rho": -0.4197802197802198
+          },
+          "mp_excess_vs_read_control_angle": {
+            "n": 14.0,
+            "pearson_perm_p": 0.4955044955044955,
+            "pearson_r": -0.19117179446284074,
+            "spearman_perm_p": 0.11388611388611389,
+            "spearman_rho": -0.4593406593406593
+          }
+        },
+        "layers": [
+          {
+            "collateral_ratio": 0.033145279675579294,
+            "layer_index": 0,
+            "mean_lindemann_ratio": 0.36593274993190056,
+            "mean_mp_bulk_excess": 0.10916700492644431,
+            "mean_spectral_entropy_norm": 0.9419231034300705,
+            "mean_spectral_order_eta": 0.4981499513362368,
+            "off_target_rel_drift": 0.09215991095330157,
+            "on_target_shift": 2.7804837226867676,
+            "read_control_angle_deg": 89.53578615365122,
+            "read_control_cosine_abs": 0.008101971411326993
+          },
+          {
+            "collateral_ratio": 0.02758961077065979,
+            "layer_index": 2,
+            "mean_lindemann_ratio": 0.3570003269057782,
+            "mean_mp_bulk_excess": 0.19653383843624703,
+            "mean_spectral_entropy_norm": 0.928921994807464,
+            "mean_spectral_order_eta": 0.540912424079707,
+            "off_target_rel_drift": 0.08589520486435896,
+            "on_target_shift": 3.1133170127868652,
+            "read_control_angle_deg": 89.31304215041892,
+            "read_control_cosine_abs": 0.011989389042341581
+          },
+          {
+            "collateral_ratio": 0.025277730192323662,
+            "layer_index": 4,
+            "mean_lindemann_ratio": 0.34375036980108437,
+            "mean_mp_bulk_excess": 0.13293627651468126,
+            "mean_spectral_entropy_norm": 0.9399887995980275,
+            "mean_spectral_order_eta": 0.48105527174047885,
+            "off_target_rel_drift": 0.09036381888632262,
+            "on_target_shift": 3.5748391151428223,
+            "read_control_angle_deg": 89.69168556258995,
+            "read_control_cosine_abs": 0.0053810760948457895
+          },
+          {
+            "collateral_ratio": 0.02557340264809224,
+            "layer_index": 6,
+            "mean_lindemann_ratio": 0.37200224752437355,
+            "mean_mp_bulk_excess": 0.2085376533862912,
+            "mean_spectral_entropy_norm": 0.9275436515220915,
+            "mean_spectral_order_eta": 0.5230779932789753,
+            "off_target_rel_drift": 0.1015410975932632,
+            "on_target_shift": 3.970574378967285,
+            "read_control_angle_deg": 89.5897838711154,
+            "read_control_cosine_abs": 0.0071595609267153856
+          },
+          {
+            "collateral_ratio": 0.021991788398284733,
+            "layer_index": 8,
+            "mean_lindemann_ratio": 0.37033589461184313,
+            "mean_mp_bulk_excess": 0.2285901944335496,
+            "mean_spectral_entropy_norm": 0.9248704925744067,
+            "mean_spectral_order_eta": 0.5533358866052968,
+            "off_target_rel_drift": 0.08986813114477071,
+            "on_target_shift": 4.086440324783325,
+            "read_control_angle_deg": 88.75450559299328,
+            "read_control_cosine_abs": 0.02173626624828421
+          },
+          {
+            "collateral_ratio": 0.02250291658209914,
+            "layer_index": 10,
+            "mean_lindemann_ratio": 0.35106108888237786,
+            "mean_mp_bulk_excess": 0.21316266131221911,
+            "mean_spectral_entropy_norm": 0.9294993626072124,
+            "mean_spectral_order_eta": 0.5257047874344024,
+            "off_target_rel_drift": 0.11524895609928702,
+            "on_target_shift": 5.121511936187744,
+            "read_control_angle_deg": 86.35261376852009,
+            "read_control_cosine_abs": 0.06361591173426302
+          },
+          {
+            "collateral_ratio": 0.024235174236740254,
+            "layer_index": 12,
+            "mean_lindemann_ratio": 0.3581183848254478,
+            "mean_mp_bulk_excess": 0.28591451239839516,
+            "mean_spectral_entropy_norm": 0.915833123343324,
+            "mean_spectral_order_eta": 0.5894200502068875,
+            "off_target_rel_drift": 0.14434643938180577,
+            "on_target_shift": 5.956071853637695,
+            "read_control_angle_deg": 87.78358730083303,
+            "read_control_cosine_abs": 0.03867405200646626
+          },
+          {
+            "collateral_ratio": 0.026386262766373614,
+            "layer_index": 14,
+            "mean_lindemann_ratio": 0.37243588391544075,
+            "mean_mp_bulk_excess": 0.29959473341750215,
+            "mean_spectral_entropy_norm": 0.9148492714048221,
+            "mean_spectral_order_eta": 0.5902156919718967,
+            "off_target_rel_drift": 0.16895630806204645,
+            "on_target_shift": 6.403192043304443,
+            "read_control_angle_deg": 88.90779464074033,
+            "read_control_cosine_abs": 0.0190614251484505
+          },
+          {
+            "collateral_ratio": 0.018313555033158003,
+            "layer_index": 16,
+            "mean_lindemann_ratio": 0.42258452308158406,
+            "mean_mp_bulk_excess": 0.29144625398568963,
+            "mean_spectral_entropy_norm": 0.9144804513610918,
+            "mean_spectral_order_eta": 0.5761255183591976,
+            "off_target_rel_drift": 0.11166334504188953,
+            "on_target_shift": 6.097305774688721,
+            "read_control_angle_deg": 84.01202963954098,
+            "read_control_cosine_abs": 0.1043196543128806
+          },
+          {
+            "collateral_ratio": 0.01723997656157046,
+            "layer_index": 18,
+            "mean_lindemann_ratio": 0.3945363611272114,
+            "mean_mp_bulk_excess": 0.27604829440000916,
+            "mean_spectral_entropy_norm": 0.9197981947335243,
+            "mean_spectral_order_eta": 0.5564994230647023,
+            "off_target_rel_drift": 0.11798567873257605,
+            "on_target_shift": 6.84372615814209,
+            "read_control_angle_deg": 75.37374826649511,
+            "read_control_cosine_abs": 0.2525127159674687
+          },
+          {
+            "collateral_ratio": 0.014828056429733743,
+            "layer_index": 20,
+            "mean_lindemann_ratio": 0.40224241335821137,
+            "mean_mp_bulk_excess": 0.25730784222957137,
+            "mean_spectral_entropy_norm": 0.9210952694881119,
+            "mean_spectral_order_eta": 0.5445073618434834,
+            "off_target_rel_drift": 0.12673287324217364,
+            "on_target_shift": 8.54682970046997,
+            "read_control_angle_deg": 64.41953323130777,
+            "read_control_cosine_abs": 0.43177827167483795
+          },
+          {
+            "collateral_ratio": 0.014384830140798097,
+            "layer_index": 22,
+            "mean_lindemann_ratio": 0.366028779114827,
+            "mean_mp_bulk_excess": 0.2249762684172101,
+            "mean_spectral_entropy_norm": 0.9270588752386927,
+            "mean_spectral_order_eta": 0.5185706244485033,
+            "off_target_rel_drift": 0.1783082965596039,
+            "on_target_shift": 12.395578861236572,
+            "read_control_angle_deg": 56.343814779479075,
+            "read_control_cosine_abs": 0.5542080598415451
+          },
+          {
+            "collateral_ratio": 0.01517680515059263,
+            "layer_index": 24,
+            "mean_lindemann_ratio": 0.3644730009189484,
+            "mean_mp_bulk_excess": 0.22022168681969043,
+            "mean_spectral_entropy_norm": 0.924592356223468,
+            "mean_spectral_order_eta": 0.5289522408051616,
+            "off_target_rel_drift": 0.21761201325428034,
+            "on_target_shift": 14.338459968566895,
+            "read_control_angle_deg": 53.31325525406019,
+            "read_control_cosine_abs": 0.5974396419315166
+          },
+          {
+            "collateral_ratio": 0.04543654351490143,
+            "layer_index": 26,
+            "mean_lindemann_ratio": 0.3779029629393452,
+            "mean_mp_bulk_excess": 0.24183021302828114,
+            "mean_spectral_entropy_norm": 0.9223087868080763,
+            "mean_spectral_order_eta": 0.5607612197761712,
+            "off_target_rel_drift": 0.4740132472747765,
+            "on_target_shift": 10.432423114776611,
+            "read_control_angle_deg": 52.89302219231277,
+            "read_control_cosine_abs": 0.60330511760373
+          }
+        ],
+        "max_read_control_angle_deg": 89.69168556258995,
+        "mean_collateral_ratio": 0.02372013800720765,
+        "mean_off_target_rel_drift": 0.15104966579217544,
+        "mean_read_control_angle_deg": 78.30601445743274,
+        "min_read_control_angle_deg": 52.89302219231277,
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "probed_layer_count": 14
+      },
+      "distilgpt2": {
+        "correlations": {
+          "entropy_vs_collateral_ratio": {
+            "n": 5.0,
+            "pearson_perm_p": 0.11488511488511488,
+            "pearson_r": 0.8324449777855106,
+            "spearman_perm_p": 0.013986013986013986,
+            "spearman_rho": 0.9999999999999999
+          },
+          "entropy_vs_read_control_angle": {
+            "n": 5.0,
+            "pearson_perm_p": 0.13286713286713286,
+            "pearson_r": -0.7379537462276121,
+            "spearman_perm_p": 0.08291708291708291,
+            "spearman_rho": -0.8999999999999998
+          },
+          "eta_vs_collateral_ratio": {
+            "n": 5.0,
+            "pearson_perm_p": 0.01098901098901099,
+            "pearson_r": -0.863651734414609,
+            "spearman_perm_p": 0.016983016983016984,
+            "spearman_rho": -0.9999999999999999
+          },
+          "eta_vs_off_target_drift": {
+            "n": 5.0,
+            "pearson_perm_p": 0.013986013986013986,
+            "pearson_r": -0.8893814341997122,
+            "spearman_perm_p": 0.023976023976023976,
+            "spearman_rho": -0.9999999999999999
+          },
+          "eta_vs_read_control_angle": {
+            "n": 5.0,
+            "pearson_perm_p": 0.015984015984015984,
+            "pearson_r": 0.9652645722814602,
+            "spearman_perm_p": 0.0979020979020979,
+            "spearman_rho": 0.8999999999999998
+          },
+          "lindemann_vs_read_control_angle": {
+            "n": 5.0,
+            "pearson_perm_p": 0.1008991008991009,
+            "pearson_r": 0.85583304322829,
+            "spearman_perm_p": 0.09490509490509491,
+            "spearman_rho": 0.8999999999999998
+          },
+          "mp_excess_vs_read_control_angle": {
+            "n": 5.0,
+            "pearson_perm_p": 0.22077922077922077,
+            "pearson_r": 0.6848313974167427,
+            "spearman_perm_p": 0.5364635364635365,
+            "spearman_rho": 0.39999999999999997
+          }
+        },
+        "layers": [
+          {
+            "collateral_ratio": 0.007395041140525567,
+            "layer_index": 0,
+            "mean_lindemann_ratio": 0.6214946025996634,
+            "mean_mp_bulk_excess": 0.3597422853527867,
+            "mean_spectral_entropy_norm": 0.8834187020338093,
+            "mean_spectral_order_eta": 0.7358719012650435,
+            "off_target_rel_drift": 0.004910120754936658,
+            "on_target_shift": 0.6639747619628906,
+            "read_control_angle_deg": 87.53337519909172,
+            "read_control_cosine_abs": 0.043037427302939996
+          },
+          {
+            "collateral_ratio": 0.011023716362359434,
+            "layer_index": 1,
+            "mean_lindemann_ratio": 0.5337057208532923,
+            "mean_mp_bulk_excess": 0.2898759919823676,
+            "mean_spectral_entropy_norm": 0.9122351052025202,
+            "mean_spectral_order_eta": 0.7160742692311375,
+            "off_target_rel_drift": 0.009996119850283267,
+            "on_target_shift": 0.9067831039428711,
+            "read_control_angle_deg": 88.617462249884,
+            "read_control_cosine_abs": 0.02412749424545228
+          },
+          {
+            "collateral_ratio": 0.011585873249392377,
+            "layer_index": 2,
+            "mean_lindemann_ratio": 0.43861799001202273,
+            "mean_mp_bulk_excess": 0.3188573492324834,
+            "mean_spectral_entropy_norm": 0.9154977621607157,
+            "mean_spectral_order_eta": 0.6634977875586123,
+            "off_target_rel_drift": 0.012432160892135865,
+            "on_target_shift": 1.073044776916504,
+            "read_control_angle_deg": 86.60852770559035,
+            "read_control_cosine_abs": 0.05915779835735311
+          },
+          {
+            "collateral_ratio": 0.011723182681482211,
+            "layer_index": 3,
+            "mean_lindemann_ratio": 0.3629097129964644,
+            "mean_mp_bulk_excess": 0.300481891027035,
+            "mean_spectral_entropy_norm": 0.923431137350875,
+            "mean_spectral_order_eta": 0.6024327960157072,
+            "off_target_rel_drift": 0.016456769308650827,
+            "on_target_shift": 1.4037799835205078,
+            "read_control_angle_deg": 84.16524641442416,
+            "read_control_cosine_abs": 0.10165973787050875
+          },
+          {
+            "collateral_ratio": 0.02265843241861357,
+            "layer_index": 4,
+            "mean_lindemann_ratio": 0.3536698211448407,
+            "mean_mp_bulk_excess": 0.21472006366181795,
+            "mean_spectral_entropy_norm": 0.935774921503356,
+            "mean_spectral_order_eta": 0.5474085044740444,
+            "off_target_rel_drift": 0.045646874123619306,
+            "on_target_shift": 2.0145645141601562,
+            "read_control_angle_deg": 82.74623828200134,
+            "read_control_cosine_abs": 0.12626409831845228
+          }
+        ],
+        "max_read_control_angle_deg": 88.617462249884,
+        "mean_collateral_ratio": 0.012877249170474631,
+        "mean_off_target_rel_drift": 0.017888408985925187,
+        "mean_read_control_angle_deg": 85.93416997019833,
+        "min_read_control_angle_deg": 82.74623828200134,
+        "model_id": "distilgpt2",
+        "probed_layer_count": 5
+      },
+      "gpt2": {
+        "correlations": {
+          "entropy_vs_collateral_ratio": {
+            "n": 11.0,
+            "pearson_perm_p": 0.9230769230769231,
+            "pearson_r": -0.034260393696534164,
+            "spearman_perm_p": 0.7152847152847153,
+            "spearman_rho": 0.11818181818181818
+          },
+          "entropy_vs_read_control_angle": {
+            "n": 11.0,
+            "pearson_perm_p": 0.13586413586413587,
+            "pearson_r": -0.4717472288261926,
+            "spearman_perm_p": 0.18281718281718282,
+            "spearman_rho": -0.44545454545454555
+          },
+          "eta_vs_collateral_ratio": {
+            "n": 11.0,
+            "pearson_perm_p": 0.8121878121878122,
+            "pearson_r": -0.08588911651584641,
+            "spearman_perm_p": 0.8081918081918081,
+            "spearman_rho": -0.09090909090909091
+          },
+          "eta_vs_off_target_drift": {
+            "n": 11.0,
+            "pearson_perm_p": 0.11988011988011989,
+            "pearson_r": -0.49397040488564575,
+            "spearman_perm_p": 0.029970029970029972,
+            "spearman_rho": -0.6727272727272727
+          },
+          "eta_vs_read_control_angle": {
+            "n": 11.0,
+            "pearson_perm_p": 0.16983016983016982,
+            "pearson_r": 0.4533065355392085,
+            "spearman_perm_p": 0.13686313686313686,
+            "spearman_rho": 0.48181818181818187
+          },
+          "lindemann_vs_read_control_angle": {
+            "n": 11.0,
+            "pearson_perm_p": 0.5094905094905094,
+            "pearson_r": 0.23625765306076996,
+            "spearman_perm_p": 0.42357642357642356,
+            "spearman_rho": 0.2545454545454546
+          },
+          "mp_excess_vs_read_control_angle": {
+            "n": 11.0,
+            "pearson_perm_p": 0.014985014985014986,
+            "pearson_r": 0.798064746656744,
+            "spearman_perm_p": 0.11588411588411589,
+            "spearman_rho": 0.5181818181818182
+          }
+        },
+        "layers": [
+          {
+            "collateral_ratio": 0.01590705110725838,
+            "layer_index": 0,
+            "mean_lindemann_ratio": 0.632024205137474,
+            "mean_mp_bulk_excess": 0.3464631190659621,
+            "mean_spectral_entropy_norm": 0.8847524395185109,
+            "mean_spectral_order_eta": 0.7356513030760263,
+            "off_target_rel_drift": 0.00820698851358402,
+            "on_target_shift": 0.5159339904785156,
+            "read_control_angle_deg": 84.7370804630368,
+            "read_control_cosine_abs": 0.09172615885272684
+          },
+          {
+            "collateral_ratio": 0.009351846583470427,
+            "layer_index": 1,
+            "mean_lindemann_ratio": 0.6656680721938643,
+            "mean_mp_bulk_excess": 0.32013648121541044,
+            "mean_spectral_entropy_norm": 0.88631580913353,
+            "mean_spectral_order_eta": 0.7526806175784095,
+            "off_target_rel_drift": 0.006431392389615453,
+            "on_target_shift": 0.687713623046875,
+            "read_control_angle_deg": 87.23496167534141,
+            "read_control_cosine_abs": 0.04824029288299561
+          },
+          {
+            "collateral_ratio": 0.004428306142526064,
+            "layer_index": 2,
+            "mean_lindemann_ratio": 0.5421507954883102,
+            "mean_mp_bulk_excess": 0.2825933054467258,
+            "mean_spectral_entropy_norm": 0.9111730649509766,
+            "mean_spectral_order_eta": 0.7264253974112992,
+            "off_target_rel_drift": 0.0037340352740601068,
+            "on_target_shift": 0.8432197570800781,
+            "read_control_angle_deg": 85.6401188582566,
+            "read_control_cosine_abs": 0.07602086688898547
+          },
+          {
+            "collateral_ratio": 0.0054467078204952606,
+            "layer_index": 3,
+            "mean_lindemann_ratio": 0.453999019377602,
+            "mean_mp_bulk_excess": 0.2833859941297889,
+            "mean_spectral_entropy_norm": 0.9173635479403219,
+            "mean_spectral_order_eta": 0.6774979539130361,
+            "off_target_rel_drift": 0.005409090136204227,
+            "on_target_shift": 0.9930934906005859,
+            "read_control_angle_deg": 85.48632223443647,
+            "read_control_cosine_abs": 0.07869707963297182
+          },
+          {
+            "collateral_ratio": 0.007263216937038074,
+            "layer_index": 4,
+            "mean_lindemann_ratio": 0.4379831576057835,
+            "mean_mp_bulk_excess": 0.30582210283852423,
+            "mean_spectral_entropy_norm": 0.9177868576308545,
+            "mean_spectral_order_eta": 0.6576889599271813,
+            "off_target_rel_drift": 0.008590450321615076,
+            "on_target_shift": 1.1827335357666016,
+            "read_control_angle_deg": 85.12324472912655,
+            "read_control_cosine_abs": 0.08501270176465268
+          },
+          {
+            "collateral_ratio": 0.008291556385746105,
+            "layer_index": 5,
+            "mean_lindemann_ratio": 0.3718164817708075,
+            "mean_mp_bulk_excess": 0.3003277609602813,
+            "mean_spectral_entropy_norm": 0.9223378143964185,
+            "mean_spectral_order_eta": 0.6188758156107508,
+            "off_target_rel_drift": 0.011676148251770725,
+            "on_target_shift": 1.4081974029541016,
+            "read_control_angle_deg": 87.80262891405972,
+            "read_control_cosine_abs": 0.038341959660791916
+          },
+          {
+            "collateral_ratio": 0.003946657861986529,
+            "layer_index": 6,
+            "mean_lindemann_ratio": 0.36583536511275233,
+            "mean_mp_bulk_excess": 0.2989047804516227,
+            "mean_spectral_entropy_norm": 0.9228747580035632,
+            "mean_spectral_order_eta": 0.6011594427402025,
+            "off_target_rel_drift": 0.00552606477831247,
+            "on_target_shift": 1.4001884460449219,
+            "read_control_angle_deg": 86.72345033189066,
+            "read_control_cosine_abs": 0.057155415317809696
+          },
+          {
+            "collateral_ratio": 0.005051969350200736,
+            "layer_index": 7,
+            "mean_lindemann_ratio": 0.35889337658987847,
+            "mean_mp_bulk_excess": 0.28150381418754566,
+            "mean_spectral_entropy_norm": 0.9269255997305146,
+            "mean_spectral_order_eta": 0.5870686517905402,
+            "off_target_rel_drift": 0.007922012336964039,
+            "on_target_shift": 1.5681037902832031,
+            "read_control_angle_deg": 87.08168892827857,
+            "read_control_cosine_abs": 0.05091211669998201
+          },
+          {
+            "collateral_ratio": 0.007992602006412589,
+            "layer_index": 8,
+            "mean_lindemann_ratio": 0.3587974642335082,
+            "mean_mp_bulk_excess": 0.2569991269209608,
+            "mean_spectral_entropy_norm": 0.9301324956125279,
+            "mean_spectral_order_eta": 0.5641000163516169,
+            "off_target_rel_drift": 0.013938834673022359,
+            "on_target_shift": 1.743967056274414,
+            "read_control_angle_deg": 83.9852814672729,
+            "read_control_cosine_abs": 0.10478393941995073
+          },
+          {
+            "collateral_ratio": 0.012815331310920433,
+            "layer_index": 9,
+            "mean_lindemann_ratio": 0.3507520051648832,
+            "mean_mp_bulk_excess": 0.19098420074252526,
+            "mean_spectral_entropy_norm": 0.9384398158238568,
+            "mean_spectral_order_eta": 0.5307582685390613,
+            "off_target_rel_drift": 0.024597884241714357,
+            "on_target_shift": 1.9194107055664062,
+            "read_control_angle_deg": 80.76747005458786,
+            "read_control_cosine_abs": 0.16044161310082433
+          },
+          {
+            "collateral_ratio": 0.01915032423038403,
+            "layer_index": 10,
+            "mean_lindemann_ratio": 0.4026227821941653,
+            "mean_mp_bulk_excess": 0.20656746967026882,
+            "mean_spectral_entropy_norm": 0.935127832625646,
+            "mean_spectral_order_eta": 0.5868051023123178,
+            "off_target_rel_drift": 0.051773208277431516,
+            "on_target_shift": 2.7035160064697266,
+            "read_control_angle_deg": 79.62901890058171,
+            "read_control_cosine_abs": 0.18002096740349882
+          }
+        ],
+        "max_read_control_angle_deg": 87.80262891405972,
+        "mean_collateral_ratio": 0.009058688157858057,
+        "mean_off_target_rel_drift": 0.013436919017663123,
+        "mean_read_control_angle_deg": 84.9282969597154,
+        "min_read_control_angle_deg": 79.62901890058171,
+        "model_id": "gpt2",
+        "probed_layer_count": 11
+      }
+    },
+    "qwen35_hybrid_architecture": {
+      "full_attention_layers": 6,
+      "linear_attention_layers": 18,
+      "num_hidden_layers": 24
+    },
+    "weight_phase_audits": {
+      "HuggingFaceTB/SmolLM2-360M": {
+        "block_comparisons": {
+          "full_attention_vs_mlp": {
+            "spectral_entropy_norm": {
+              "diff_a_minus_b": -0.060855494182805336,
+              "mean_a": 0.8958072214104862,
+              "mean_b": 0.9566627155932915,
+              "n_a": 128.0,
+              "n_b": 96.0,
+              "permutation_p_value": 0.000999000999000999
+            },
+            "spectral_order_eta": {
+              "diff_a_minus_b": 0.17120661828633682,
+              "mean_a": 0.5856773331385727,
+              "mean_b": 0.4144707148522359,
+              "n_a": 128.0,
+              "n_b": 96.0,
+              "permutation_p_value": 0.000999000999000999
+            }
+          }
+        },
+        "by_block_family": {
+          "full_attention": {
+            "matrix_count": 128,
+            "mean_lindemann_ratio": 0.37463002320719374,
+            "mean_mp_bulk_excess": 0.2820716165058221,
+            "mean_participation_ratio_norm": 0.4143226668614273,
+            "mean_spectral_entropy_norm": 0.8958072214104862,
+            "mean_spectral_order_eta": 0.5856773331385727,
+            "mean_top1_energy_ratio": 0.02063496912246354,
+            "mean_weight_kurtosis": 3.3388602067118183,
+            "phase_counts": {
+              "amorphous_glass": 24,
+              "crystalline": 2,
+              "liquid_crystal": 102
+            },
+            "std_spectral_order_eta": 0.18363252826600956
+          },
+          "mlp": {
+            "matrix_count": 96,
+            "mean_lindemann_ratio": 0.3325992277011983,
+            "mean_mp_bulk_excess": 0.14326330230254894,
+            "mean_participation_ratio_norm": 0.5855292851477641,
+            "mean_spectral_entropy_norm": 0.9566627155932915,
+            "mean_spectral_order_eta": 0.4144707148522359,
+            "mean_top1_energy_ratio": 0.01041024603536367,
+            "mean_weight_kurtosis": 1.0769592455570403,
+            "phase_counts": {
+              "amorphous_glass": 58,
+              "crystalline": 0,
+              "liquid_crystal": 38
+            },
+            "std_spectral_order_eta": 0.07012431989929027
+          }
+        },
+        "by_layer": {
+          "0": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.5510715346879845,
+            "mean_mp_bulk_excess": 0.3972308286159612,
+            "mean_spectral_entropy_norm": 0.8280941684123978,
+            "mean_spectral_order_eta": 0.6612795797524748
+          },
+          "1": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.34755386268966587,
+            "mean_mp_bulk_excess": 0.18539081762722925,
+            "mean_spectral_entropy_norm": 0.9306517671861847,
+            "mean_spectral_order_eta": 0.50904587397846
+          },
+          "10": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.34036306943547573,
+            "mean_mp_bulk_excess": 0.16083594944098561,
+            "mean_spectral_entropy_norm": 0.9362355856654007,
+            "mean_spectral_order_eta": 0.45995883737360416
+          },
+          "11": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3225423548216196,
+            "mean_mp_bulk_excess": 0.1444133881796934,
+            "mean_spectral_entropy_norm": 0.9398996204871735,
+            "mean_spectral_order_eta": 0.4460146467675797
+          },
+          "12": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3342677480022502,
+            "mean_mp_bulk_excess": 0.1476126014857868,
+            "mean_spectral_entropy_norm": 0.9368736128525681,
+            "mean_spectral_order_eta": 0.4609223061445172
+          },
+          "13": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.34753402278911716,
+            "mean_mp_bulk_excess": 0.1744556071352163,
+            "mean_spectral_entropy_norm": 0.9328103724366137,
+            "mean_spectral_order_eta": 0.4957734530484577
+          },
+          "14": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3535259802657423,
+            "mean_mp_bulk_excess": 0.20830684635367822,
+            "mean_spectral_entropy_norm": 0.9289084581542044,
+            "mean_spectral_order_eta": 0.49873958328674206
+          },
+          "15": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.343735088451044,
+            "mean_mp_bulk_excess": 0.23174425460146497,
+            "mean_spectral_entropy_norm": 0.9251522362151502,
+            "mean_spectral_order_eta": 0.5182601430784881
+          },
+          "16": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3457371106860191,
+            "mean_mp_bulk_excess": 0.2741641432798322,
+            "mean_spectral_entropy_norm": 0.9202453281903392,
+            "mean_spectral_order_eta": 0.5423904310910285
+          },
+          "17": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.38783619143643794,
+            "mean_mp_bulk_excess": 0.2990225311649609,
+            "mean_spectral_entropy_norm": 0.9115771786553798,
+            "mean_spectral_order_eta": 0.5541187384239673
+          },
+          "18": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.40421045472374184,
+            "mean_mp_bulk_excess": 0.2893555293406626,
+            "mean_spectral_entropy_norm": 0.910650031754721,
+            "mean_spectral_order_eta": 0.5564125682164295
+          },
+          "19": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3466630233544721,
+            "mean_mp_bulk_excess": 0.25351831804568103,
+            "mean_spectral_entropy_norm": 0.921476893313895,
+            "mean_spectral_order_eta": 0.5295160486700564
+          },
+          "2": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3328127897723231,
+            "mean_mp_bulk_excess": 0.18729581570299605,
+            "mean_spectral_entropy_norm": 0.9315390568861809,
+            "mean_spectral_order_eta": 0.4877255933666383
+          },
+          "20": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.38736676676279347,
+            "mean_mp_bulk_excess": 0.32410755013609466,
+            "mean_spectral_entropy_norm": 0.90598324129864,
+            "mean_spectral_order_eta": 0.5691229314657238
+          },
+          "21": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.37866864084576723,
+            "mean_mp_bulk_excess": 0.2818723576304592,
+            "mean_spectral_entropy_norm": 0.915445425853181,
+            "mean_spectral_order_eta": 0.5455447931342542
+          },
+          "22": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.36861544036515836,
+            "mean_mp_bulk_excess": 0.2666706396633308,
+            "mean_spectral_entropy_norm": 0.9210548084618292,
+            "mean_spectral_order_eta": 0.5200867469694147
+          },
+          "23": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3567853159684512,
+            "mean_mp_bulk_excess": 0.27457694960904844,
+            "mean_spectral_entropy_norm": 0.9095053162485808,
+            "mean_spectral_order_eta": 0.5397001314747542
+          },
+          "24": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3616203245871738,
+            "mean_mp_bulk_excess": 0.2853441031788464,
+            "mean_spectral_entropy_norm": 0.9067210555262105,
+            "mean_spectral_order_eta": 0.5458532463008582
+          },
+          "25": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3352501657310687,
+            "mean_mp_bulk_excess": 0.2204696856593295,
+            "mean_spectral_entropy_norm": 0.9269970997851651,
+            "mean_spectral_order_eta": 0.49623115206346974
+          },
+          "26": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.35623546086238883,
+            "mean_mp_bulk_excess": 0.23317976006689203,
+            "mean_spectral_entropy_norm": 0.9246803607997912,
+            "mean_spectral_order_eta": 0.5028729645851547
+          },
+          "27": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.34298928178084637,
+            "mean_mp_bulk_excess": 0.2739346225917451,
+            "mean_spectral_entropy_norm": 0.9019433217796892,
+            "mean_spectral_order_eta": 0.5527519414027134
+          },
+          "28": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3468867726343055,
+            "mean_mp_bulk_excess": 0.2761081796440296,
+            "mean_spectral_entropy_norm": 0.906441216484861,
+            "mean_spectral_order_eta": 0.5537821456658072
+          },
+          "29": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3599171295390487,
+            "mean_mp_bulk_excess": 0.2248002481081882,
+            "mean_spectral_entropy_norm": 0.9141666729011201,
+            "mean_spectral_order_eta": 0.5329942413569422
+          },
+          "3": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.34576809666003633,
+            "mean_mp_bulk_excess": 0.13944571353249738,
+            "mean_spectral_entropy_norm": 0.9377202939495061,
+            "mean_spectral_order_eta": 0.467339057257881
+          },
+          "30": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.365179761560077,
+            "mean_mp_bulk_excess": 0.1778521912214836,
+            "mean_spectral_entropy_norm": 0.9316634578230002,
+            "mean_spectral_order_eta": 0.4878598269496784
+          },
+          "31": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.35461173528005235,
+            "mean_mp_bulk_excess": 0.17131800656359047,
+            "mean_spectral_entropy_norm": 0.9319452500703562,
+            "mean_spectral_order_eta": 0.5220500183160192
+          },
+          "4": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.33670625563115014,
+            "mean_mp_bulk_excess": 0.16148916737419444,
+            "mean_spectral_entropy_norm": 0.9365728279681858,
+            "mean_spectral_order_eta": 0.46067783565167797
+          },
+          "5": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.31939264490323394,
+            "mean_mp_bulk_excess": 0.15062420907935722,
+            "mean_spectral_entropy_norm": 0.9408055604091777,
+            "mean_spectral_order_eta": 0.4506936014231867
+          },
+          "6": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3214290462572414,
+            "mean_mp_bulk_excess": 0.15408145550360106,
+            "mean_spectral_entropy_norm": 0.9382146158572967,
+            "mean_spectral_order_eta": 0.45781301417278414
+          },
+          "7": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3641402166856131,
+            "mean_mp_bulk_excess": 0.208486490661091,
+            "mean_spectral_entropy_norm": 0.9286076516429104,
+            "mean_spectral_order_eta": 0.49584554593248004
+          },
+          "8": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.32128822801551465,
+            "mean_mp_bulk_excess": 0.16222908281663231,
+            "mean_spectral_entropy_norm": 0.9349220144652557,
+            "mean_spectral_order_eta": 0.48651570320900656
+          },
+          "9": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.33103388907644715,
+            "mean_mp_bulk_excess": 0.18269780366971564,
+            "mean_spectral_entropy_norm": 0.9329162181076338,
+            "mean_spectral_order_eta": 0.48580548054860045
+          }
+        },
+        "model_id": "HuggingFaceTB/SmolLM2-360M",
+        "overall": {
+          "matrix_count": 224,
+          "mean_lindemann_ratio": 0.35661682513319565,
+          "mean_mp_bulk_excess": 0.2225823389901336,
+          "mean_participation_ratio_norm": 0.487696931841286,
+          "mean_spectral_entropy_norm": 0.9218881474888312,
+          "mean_spectral_order_eta": 0.5123030681587141,
+          "mean_top1_energy_ratio": 0.016252944942277883,
+          "mean_weight_kurtosis": 2.369474080502628,
+          "phase_counts": {
+            "amorphous_glass": 82,
+            "crystalline": 2,
+            "liquid_crystal": 140
+          },
+          "std_spectral_order_eta": 0.16898204536039152
+        }
+      },
+      "Qwen/Qwen3-Embedding-0.6B": {
+        "block_comparisons": {
+          "full_attention_vs_mlp": {
+            "spectral_entropy_norm": {
+              "diff_a_minus_b": -0.05418882820524484,
+              "mean_a": 0.901865768702539,
+              "mean_b": 0.9560545969077838,
+              "n_a": 112.0,
+              "n_b": 84.0,
+              "permutation_p_value": 0.000999000999000999
+            },
+            "spectral_order_eta": {
+              "diff_a_minus_b": 0.21737875832885495,
+              "mean_a": 0.6382904264267745,
+              "mean_b": 0.4209116680979195,
+              "n_a": 112.0,
+              "n_b": 84.0,
+              "permutation_p_value": 0.000999000999000999
+            }
+          }
+        },
+        "by_block_family": {
+          "full_attention": {
+            "matrix_count": 112,
+            "mean_lindemann_ratio": 0.3967749237450931,
+            "mean_mp_bulk_excess": 0.2761117279986423,
+            "mean_participation_ratio_norm": 0.36170957357322553,
+            "mean_spectral_entropy_norm": 0.901865768702539,
+            "mean_spectral_order_eta": 0.6382904264267745,
+            "mean_top1_energy_ratio": 0.01512563333249697,
+            "mean_weight_kurtosis": 2.4886015233093652,
+            "phase_counts": {
+              "amorphous_glass": 7,
+              "crystalline": 0,
+              "liquid_crystal": 105
+            },
+            "std_spectral_order_eta": 0.11290533343263232
+          },
+          "mlp": {
+            "matrix_count": 84,
+            "mean_lindemann_ratio": 0.3457121431936758,
+            "mean_mp_bulk_excess": 0.16345609319984455,
+            "mean_participation_ratio_norm": 0.5790883319020805,
+            "mean_spectral_entropy_norm": 0.9560545969077838,
+            "mean_spectral_order_eta": 0.4209116680979195,
+            "mean_top1_energy_ratio": 0.011245073458009694,
+            "mean_weight_kurtosis": 1.5563305011568793,
+            "phase_counts": {
+              "amorphous_glass": 32,
+              "crystalline": 0,
+              "liquid_crystal": 52
+            },
+            "std_spectral_order_eta": 0.09868002673800277
+          }
+        },
+        "by_layer": {
+          "0": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.36593274993190056,
+            "mean_mp_bulk_excess": 0.10916700492644431,
+            "mean_spectral_entropy_norm": 0.9419231034300705,
+            "mean_spectral_order_eta": 0.4981499513362368
+          },
+          "1": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3452088088264461,
+            "mean_mp_bulk_excess": 0.18582218059487277,
+            "mean_spectral_entropy_norm": 0.9333700859847934,
+            "mean_spectral_order_eta": 0.5158571973283779
+          },
+          "10": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.35106108888237786,
+            "mean_mp_bulk_excess": 0.21316266131221911,
+            "mean_spectral_entropy_norm": 0.9294993626072124,
+            "mean_spectral_order_eta": 0.5257047874344024
+          },
+          "11": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.410719356413446,
+            "mean_mp_bulk_excess": 0.2550002149219127,
+            "mean_spectral_entropy_norm": 0.9198172159053756,
+            "mean_spectral_order_eta": 0.5617472180725739
+          },
+          "12": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3581183848254478,
+            "mean_mp_bulk_excess": 0.28591451239839516,
+            "mean_spectral_entropy_norm": 0.915833123343324,
+            "mean_spectral_order_eta": 0.5894200502068875
+          },
+          "13": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.36890672591584817,
+            "mean_mp_bulk_excess": 0.30144925314071674,
+            "mean_spectral_entropy_norm": 0.9121826937283618,
+            "mean_spectral_order_eta": 0.5979961097705113
+          },
+          "14": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.37243588391544075,
+            "mean_mp_bulk_excess": 0.29959473341750215,
+            "mean_spectral_entropy_norm": 0.9148492714048221,
+            "mean_spectral_order_eta": 0.5902156919718967
+          },
+          "15": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.380227856800016,
+            "mean_mp_bulk_excess": 0.29889384685880244,
+            "mean_spectral_entropy_norm": 0.9152194482008366,
+            "mean_spectral_order_eta": 0.5828303719800548
+          },
+          "16": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.42258452308158406,
+            "mean_mp_bulk_excess": 0.29144625398568963,
+            "mean_spectral_entropy_norm": 0.9144804513610918,
+            "mean_spectral_order_eta": 0.5761255183591976
+          },
+          "17": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3784510048841071,
+            "mean_mp_bulk_excess": 0.2834415089645511,
+            "mean_spectral_entropy_norm": 0.9164542204815289,
+            "mean_spectral_order_eta": 0.5617899041347159
+          },
+          "18": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3945363611272114,
+            "mean_mp_bulk_excess": 0.27604829440000916,
+            "mean_spectral_entropy_norm": 0.9197981947335243,
+            "mean_spectral_order_eta": 0.5564994230647023
+          },
+          "19": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.4140559523232327,
+            "mean_mp_bulk_excess": 0.28445002194301916,
+            "mean_spectral_entropy_norm": 0.9177959013770346,
+            "mean_spectral_order_eta": 0.5629935119793099
+          },
+          "2": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3570003269057782,
+            "mean_mp_bulk_excess": 0.19653383843624703,
+            "mean_spectral_entropy_norm": 0.928921994807464,
+            "mean_spectral_order_eta": 0.540912424079707
+          },
+          "20": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.40224241335821137,
+            "mean_mp_bulk_excess": 0.25730784222957137,
+            "mean_spectral_entropy_norm": 0.9210952694881119,
+            "mean_spectral_order_eta": 0.5445073618434834
+          },
+          "21": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.39921667405808925,
+            "mean_mp_bulk_excess": 0.2813005563362306,
+            "mean_spectral_entropy_norm": 0.916873520053579,
+            "mean_spectral_order_eta": 0.5624046251138582
+          },
+          "22": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.366028779114827,
+            "mean_mp_bulk_excess": 0.2249762684172101,
+            "mean_spectral_entropy_norm": 0.9270588752386927,
+            "mean_spectral_order_eta": 0.5185706244485033
+          },
+          "23": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.36522702574727867,
+            "mean_mp_bulk_excess": 0.193741861102365,
+            "mean_spectral_entropy_norm": 0.9314320979817838,
+            "mean_spectral_order_eta": 0.5087590211004557
+          },
+          "24": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3644730009189484,
+            "mean_mp_bulk_excess": 0.22022168681969043,
+            "mean_spectral_entropy_norm": 0.924592356223468,
+            "mean_spectral_order_eta": 0.5289522408051616
+          },
+          "25": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3598818034085268,
+            "mean_mp_bulk_excess": 0.23139429657995278,
+            "mean_spectral_entropy_norm": 0.9223820938822547,
+            "mean_spectral_order_eta": 0.5383976381276413
+          },
+          "26": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3779029629393452,
+            "mean_mp_bulk_excess": 0.24183021302828114,
+            "mean_spectral_entropy_norm": 0.9223087868080763,
+            "mean_spectral_order_eta": 0.5607612197761712
+          },
+          "27": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.43180773526405425,
+            "mean_mp_bulk_excess": 0.14713011398345258,
+            "mean_spectral_entropy_norm": 0.9280312056816388,
+            "mean_spectral_order_eta": 0.6672730697342347
+          },
+          "3": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3549911524471233,
+            "mean_mp_bulk_excess": 0.17592387826587624,
+            "mean_spectral_entropy_norm": 0.9353737780518114,
+            "mean_spectral_order_eta": 0.4948969644806282
+          },
+          "4": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.34375036980108437,
+            "mean_mp_bulk_excess": 0.13293627651468126,
+            "mean_spectral_entropy_norm": 0.9399887995980275,
+            "mean_spectral_order_eta": 0.48105527174047885
+          },
+          "5": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.35264530364491087,
+            "mean_mp_bulk_excess": 0.14386830766981307,
+            "mean_spectral_entropy_norm": 0.9386901456730438,
+            "mean_spectral_order_eta": 0.48391310731672166
+          },
+          "6": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.37200224752437355,
+            "mean_mp_bulk_excess": 0.2085376533862912,
+            "mean_spectral_entropy_norm": 0.9275436515220915,
+            "mean_spectral_order_eta": 0.5230779932789753
+          },
+          "7": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3389659654299787,
+            "mean_mp_bulk_excess": 0.1829371322478543,
+            "mean_spectral_entropy_norm": 0.9337239024606573,
+            "mean_spectral_order_eta": 0.5083954506083425
+          },
+          "8": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.37033589461184313,
+            "mean_mp_bulk_excess": 0.2285901944335496,
+            "mean_spectral_entropy_norm": 0.9248704925744067,
+            "mean_spectral_order_eta": 0.5533358866052968
+          },
+          "9": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.37823414614416767,
+            "mean_mp_bulk_excess": 0.2276401600612091,
+            "mean_spectral_entropy_norm": 0.9283974195309498,
+            "mean_spectral_order_eta": 0.5290442053048978
+          }
+        },
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "overall": {
+          "matrix_count": 196,
+          "mean_lindemann_ratio": 0.3748908749373428,
+          "mean_mp_bulk_excess": 0.22783074165630038,
+          "mean_participation_ratio_norm": 0.45487189857130633,
+          "mean_spectral_entropy_norm": 0.9250895522190725,
+          "mean_spectral_order_eta": 0.5451281014286937,
+          "mean_top1_energy_ratio": 0.013462536243430995,
+          "mean_weight_kurtosis": 2.0890567995297284,
+          "phase_counts": {
+            "amorphous_glass": 39,
+            "crystalline": 0,
+            "liquid_crystal": 157
+          },
+          "std_spectral_order_eta": 0.1517562624858044
+        }
+      },
+      "Qwen/Qwen3.5-0.8B": {
+        "block_comparisons": {
+          "full_attention_vs_mlp": {
+            "spectral_entropy_norm": {
+              "diff_a_minus_b": -0.061399971441561396,
+              "mean_a": 0.8923908500815152,
+              "mean_b": 0.9537908215230766,
+              "n_a": 24.0,
+              "n_b": 72.0,
+              "permutation_p_value": 0.000999000999000999
+            },
+            "spectral_order_eta": {
+              "diff_a_minus_b": 0.22580087903675494,
+              "mean_a": 0.6913985631573771,
+              "mean_b": 0.4655976841206222,
+              "n_a": 24.0,
+              "n_b": 72.0,
+              "permutation_p_value": 0.000999000999000999
+            }
+          },
+          "linear_attention_vs_mlp": {
+            "spectral_entropy_norm": {
+              "diff_a_minus_b": -0.10783541826859111,
+              "mean_a": 0.8459554032544855,
+              "mean_b": 0.9537908215230766,
+              "n_a": 90.0,
+              "n_b": 72.0,
+              "permutation_p_value": 0.000999000999000999
+            },
+            "spectral_order_eta": {
+              "diff_a_minus_b": 0.22476165343355514,
+              "mean_a": 0.6903593375541773,
+              "mean_b": 0.4655976841206222,
+              "n_a": 90.0,
+              "n_b": 72.0,
+              "permutation_p_value": 0.000999000999000999
+            }
+          },
+          "linear_vs_full_attention": {
+            "mp_bulk_excess": {
+              "diff_a_minus_b": 0.1062659833545565,
+              "mean_a": 0.4471869542930574,
+              "mean_b": 0.3409209709385009,
+              "n_a": 90.0,
+              "n_b": 24.0,
+              "permutation_p_value": 0.00999000999000999
+            },
+            "spectral_entropy_norm": {
+              "diff_a_minus_b": -0.046435446827029714,
+              "mean_a": 0.8459554032544855,
+              "mean_b": 0.8923908500815152,
+              "n_a": 90.0,
+              "n_b": 24.0,
+              "permutation_p_value": 0.026973026973026972
+            },
+            "spectral_order_eta": {
+              "diff_a_minus_b": -0.0010392256031998004,
+              "mean_a": 0.6903593375541773,
+              "mean_b": 0.6913985631573771,
+              "n_a": 90.0,
+              "n_b": 24.0,
+              "permutation_p_value": 0.97002997002997
+            },
+            "weight_kurtosis": {
+              "diff_a_minus_b": -0.5000474589949815,
+              "mean_a": 2.3993633148557953,
+              "mean_b": 2.899410773850777,
+              "n_a": 90.0,
+              "n_b": 24.0,
+              "permutation_p_value": 0.054945054945054944
+            }
+          }
+        },
+        "by_block_family": {
+          "full_attention": {
+            "matrix_count": 24,
+            "mean_lindemann_ratio": 0.40751667302537226,
+            "mean_mp_bulk_excess": 0.3409209709385009,
+            "mean_participation_ratio_norm": 0.30860143684262287,
+            "mean_spectral_entropy_norm": 0.8923908500815152,
+            "mean_spectral_order_eta": 0.6913985631573771,
+            "mean_top1_energy_ratio": 0.03958361957774794,
+            "mean_weight_kurtosis": 2.899410773850777,
+            "phase_counts": {
+              "amorphous_glass": 0,
+              "crystalline": 0,
+              "liquid_crystal": 24
+            },
+            "std_spectral_order_eta": 0.16296323270374483
+          },
+          "linear_attention": {
+            "matrix_count": 90,
+            "mean_lindemann_ratio": 0.39623033934761054,
+            "mean_mp_bulk_excess": 0.4471869542930574,
+            "mean_participation_ratio_norm": 0.3096406624458226,
+            "mean_spectral_entropy_norm": 0.8459554032544855,
+            "mean_spectral_order_eta": 0.6903593375541773,
+            "mean_top1_energy_ratio": 0.1777361170214845,
+            "mean_weight_kurtosis": 2.3993633148557953,
+            "phase_counts": {
+              "amorphous_glass": 1,
+              "crystalline": 0,
+              "liquid_crystal": 89
+            },
+            "std_spectral_order_eta": 0.1043492080357187
+          },
+          "mlp": {
+            "matrix_count": 72,
+            "mean_lindemann_ratio": 0.34523482588929844,
+            "mean_mp_bulk_excess": 0.18996792372607357,
+            "mean_participation_ratio_norm": 0.5344023158793778,
+            "mean_spectral_entropy_norm": 0.9537908215230766,
+            "mean_spectral_order_eta": 0.4655976841206222,
+            "mean_top1_energy_ratio": 0.016490432661644856,
+            "mean_weight_kurtosis": 1.4084103185642052,
+            "phase_counts": {
+              "amorphous_glass": 15,
+              "crystalline": 0,
+              "liquid_crystal": 57
+            },
+            "std_spectral_order_eta": 0.14380271696825378
+          }
+        },
+        "by_layer": {
+          "0": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.37306960321188243,
+            "mean_mp_bulk_excess": 0.27852875238154257,
+            "mean_spectral_entropy_norm": 0.8826786329189082,
+            "mean_spectral_order_eta": 0.5889157507466336
+          },
+          "1": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.3603433151776842,
+            "mean_mp_bulk_excess": 0.2976652531252391,
+            "mean_spectral_entropy_norm": 0.8933097644763688,
+            "mean_spectral_order_eta": 0.5383486519893481
+          },
+          "10": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.378445170573298,
+            "mean_mp_bulk_excess": 0.4191159175810351,
+            "mean_spectral_entropy_norm": 0.8753363101901745,
+            "mean_spectral_order_eta": 0.6413585152881263
+          },
+          "11": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3658012293213946,
+            "mean_mp_bulk_excess": 0.34230520377104645,
+            "mean_spectral_entropy_norm": 0.9095728033027376,
+            "mean_spectral_order_eta": 0.6248744597485694
+          },
+          "12": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.38451390829823084,
+            "mean_mp_bulk_excess": 0.41347038948855686,
+            "mean_spectral_entropy_norm": 0.8786755147405646,
+            "mean_spectral_order_eta": 0.635444176601439
+          },
+          "13": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.37771583914679463,
+            "mean_mp_bulk_excess": 0.4171610773119699,
+            "mean_spectral_entropy_norm": 0.8661689761954143,
+            "mean_spectral_order_eta": 0.6406741749312674
+          },
+          "14": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.416059255091508,
+            "mean_mp_bulk_excess": 0.39691125607927236,
+            "mean_spectral_entropy_norm": 0.8905430152179425,
+            "mean_spectral_order_eta": 0.6129977195960611
+          },
+          "15": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.40774741765725314,
+            "mean_mp_bulk_excess": 0.295389109459546,
+            "mean_spectral_entropy_norm": 0.9169442242915296,
+            "mean_spectral_order_eta": 0.5886928739198621
+          },
+          "16": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.380977662020617,
+            "mean_mp_bulk_excess": 0.35028294347111755,
+            "mean_spectral_entropy_norm": 0.8940772154544634,
+            "mean_spectral_order_eta": 0.5955000156880443
+          },
+          "17": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.38001438138093524,
+            "mean_mp_bulk_excess": 0.3465207968702183,
+            "mean_spectral_entropy_norm": 0.8890738143917686,
+            "mean_spectral_order_eta": 0.5978883962903783
+          },
+          "18": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.38009926270652317,
+            "mean_mp_bulk_excess": 0.31863157603498987,
+            "mean_spectral_entropy_norm": 0.8898423664980106,
+            "mean_spectral_order_eta": 0.621807287562514
+          },
+          "19": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3954719788829868,
+            "mean_mp_bulk_excess": 0.312895938574224,
+            "mean_spectral_entropy_norm": 0.9040924458964777,
+            "mean_spectral_order_eta": 0.614130600205374
+          },
+          "2": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.36334617419548987,
+            "mean_mp_bulk_excess": 0.2880503815772973,
+            "mean_spectral_entropy_norm": 0.8999257257510453,
+            "mean_spectral_order_eta": 0.5627138437352852
+          },
+          "20": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.38049700436555445,
+            "mean_mp_bulk_excess": 0.3302397436187433,
+            "mean_spectral_entropy_norm": 0.8890983553341726,
+            "mean_spectral_order_eta": 0.6072506361065632
+          },
+          "21": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.36788066428626276,
+            "mean_mp_bulk_excess": 0.321284391553855,
+            "mean_spectral_entropy_norm": 0.8873751203144666,
+            "mean_spectral_order_eta": 0.6089933115304682
+          },
+          "22": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.3917962431082037,
+            "mean_mp_bulk_excess": 0.3252624174982126,
+            "mean_spectral_entropy_norm": 0.8867901723340275,
+            "mean_spectral_order_eta": 0.6348944481862784
+          },
+          "23": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.439405910877256,
+            "mean_mp_bulk_excess": 0.3091802529727575,
+            "mean_spectral_entropy_norm": 0.9028273824888772,
+            "mean_spectral_order_eta": 0.7385560219282775
+          },
+          "3": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3470047099551276,
+            "mean_mp_bulk_excess": 0.1681747470574166,
+            "mean_spectral_entropy_norm": 0.9436640293778905,
+            "mean_spectral_order_eta": 0.522535779427136
+          },
+          "4": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.3691679988236862,
+            "mean_mp_bulk_excess": 0.3043982262750652,
+            "mean_spectral_entropy_norm": 0.9008533109853336,
+            "mean_spectral_order_eta": 0.5585002647731148
+          },
+          "5": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.35837451378582474,
+            "mean_mp_bulk_excess": 0.3230095308026885,
+            "mean_spectral_entropy_norm": 0.8922196854940783,
+            "mean_spectral_order_eta": 0.5651828554249344
+          },
+          "6": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.3665736964658891,
+            "mean_mp_bulk_excess": 0.35105477189470036,
+            "mean_spectral_entropy_norm": 0.883879229639636,
+            "mean_spectral_order_eta": 0.593988907620872
+          },
+          "7": {
+            "matrix_count": 7.0,
+            "mean_lindemann_ratio": 0.3563479823578976,
+            "mean_mp_bulk_excess": 0.25923022991147676,
+            "mean_spectral_entropy_norm": 0.9269652270877466,
+            "mean_spectral_order_eta": 0.5660336730060004
+          },
+          "8": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.36460828565546277,
+            "mean_mp_bulk_excess": 0.386145064651258,
+            "mean_spectral_entropy_norm": 0.8816892676597907,
+            "mean_spectral_order_eta": 0.6092732122552587
+          },
+          "9": {
+            "matrix_count": 8.0,
+            "mean_lindemann_ratio": 0.370964966026148,
+            "mean_mp_bulk_excess": 0.4193164254031394,
+            "mean_spectral_entropy_norm": 0.880693904579427,
+            "mean_spectral_order_eta": 0.6194147435098216
+          }
+        },
+        "model_id": "Qwen/Qwen3.5-0.8B",
+        "overall": {
+          "matrix_count": 186,
+          "mean_lindemann_ratio": 0.37794644170926545,
+          "mean_mp_bulk_excess": 0.3339065575117015,
+          "mean_participation_ratio_norm": 0.3965110798261408,
+          "mean_spectral_entropy_norm": 0.8936898163683954,
+          "mean_spectral_order_eta": 0.6034889201738592,
+          "mean_top1_energy_ratio": 0.09749230405074186,
+          "mean_weight_kurtosis": 2.080290859387435,
+          "phase_counts": {
+            "amorphous_glass": 16,
+            "crystalline": 0,
+            "liquid_crystal": 170
+          },
+          "std_spectral_order_eta": 0.1694381088191543
+        }
+      },
+      "distilgpt2": {
+        "block_comparisons": {
+          "full_attention_vs_mlp": {
+            "spectral_entropy_norm": {
+              "diff_a_minus_b": -0.04968584934018505,
+              "mean_a": 0.887492816297473,
+              "mean_b": 0.9371786656376581,
+              "n_a": 12.0,
+              "n_b": 12.0,
+              "permutation_p_value": 0.003996003996003996
+            },
+            "spectral_order_eta": {
+              "diff_a_minus_b": 0.033470496146951634,
+              "mean_a": 0.6737281818097713,
+              "mean_b": 0.6402576856628197,
+              "n_a": 12.0,
+              "n_b": 12.0,
+              "permutation_p_value": 0.5274725274725275
+            }
+          }
+        },
+        "by_block_family": {
+          "full_attention": {
+            "matrix_count": 12,
+            "mean_lindemann_ratio": 0.5067144327893699,
+            "mean_mp_bulk_excess": 0.30726937306011504,
+            "mean_participation_ratio_norm": 0.3262718181902287,
+            "mean_spectral_entropy_norm": 0.887492816297473,
+            "mean_spectral_order_eta": 0.6737281818097713,
+            "mean_top1_energy_ratio": 0.03695986032547549,
+            "mean_weight_kurtosis": 18.43479034901443,
+            "phase_counts": {
+              "amorphous_glass": 0,
+              "crystalline": 0,
+              "liquid_crystal": 12
+            },
+            "std_spectral_order_eta": 0.16501474994055093
+          },
+          "mlp": {
+            "matrix_count": 12,
+            "mean_lindemann_ratio": 0.4546209023596206,
+            "mean_mp_bulk_excess": 0.2775761738344094,
+            "mean_participation_ratio_norm": 0.3597423143371803,
+            "mean_spectral_entropy_norm": 0.9371786656376581,
+            "mean_spectral_order_eta": 0.6402576856628197,
+            "mean_top1_energy_ratio": 0.03593146326843278,
+            "mean_weight_kurtosis": 81.75961028144206,
+            "phase_counts": {
+              "amorphous_glass": 0,
+              "crystalline": 0,
+              "liquid_crystal": 12
+            },
+            "std_spectral_order_eta": 0.07961676268162544
+          }
+        },
+        "by_layer": {
+          "0": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.6214946025996634,
+            "mean_mp_bulk_excess": 0.3597422853527867,
+            "mean_spectral_entropy_norm": 0.8834187020338093,
+            "mean_spectral_order_eta": 0.7358719012650435
+          },
+          "1": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.5337057208532923,
+            "mean_mp_bulk_excess": 0.2898759919823676,
+            "mean_spectral_entropy_norm": 0.9122351052025202,
+            "mean_spectral_order_eta": 0.7160742692311375
+          },
+          "2": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.43861799001202273,
+            "mean_mp_bulk_excess": 0.3188573492324834,
+            "mean_spectral_entropy_norm": 0.9154977621607157,
+            "mean_spectral_order_eta": 0.6634977875586123
+          },
+          "3": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.3629097129964644,
+            "mean_mp_bulk_excess": 0.300481891027035,
+            "mean_spectral_entropy_norm": 0.923431137350875,
+            "mean_spectral_order_eta": 0.6024327960157072
+          },
+          "4": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.3536698211448407,
+            "mean_mp_bulk_excess": 0.21472006366181795,
+            "mean_spectral_entropy_norm": 0.935774921503356,
+            "mean_spectral_order_eta": 0.5474085044740444
+          },
+          "5": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.5736081578406877,
+            "mean_mp_bulk_excess": 0.27085905942708277,
+            "mean_spectral_entropy_norm": 0.9036568175541166,
+            "mean_spectral_order_eta": 0.6766723438732283
+          }
+        },
+        "model_id": "distilgpt2",
+        "overall": {
+          "matrix_count": 24,
+          "mean_lindemann_ratio": 0.4806676675744952,
+          "mean_mp_bulk_excess": 0.2924227734472622,
+          "mean_participation_ratio_norm": 0.3430070662637044,
+          "mean_spectral_entropy_norm": 0.9123357409675653,
+          "mean_spectral_order_eta": 0.6569929337362955,
+          "mean_top1_energy_ratio": 0.03644566179695414,
+          "mean_weight_kurtosis": 50.09720031522824,
+          "phase_counts": {
+            "amorphous_glass": 0,
+            "crystalline": 0,
+            "liquid_crystal": 24
+          },
+          "std_spectral_order_eta": 0.13063084179091547
+        }
+      },
+      "gpt2": {
+        "block_comparisons": {
+          "full_attention_vs_mlp": {
+            "spectral_entropy_norm": {
+              "diff_a_minus_b": -0.050058781212083514,
+              "mean_a": 0.8911848423939882,
+              "mean_b": 0.9412436236060717,
+              "n_a": 24.0,
+              "n_b": 24.0,
+              "permutation_p_value": 0.000999000999000999
+            },
+            "spectral_order_eta": {
+              "diff_a_minus_b": 0.05347218265842446,
+              "mean_a": 0.6697505021380165,
+              "mean_b": 0.616278319479592,
+              "n_a": 24.0,
+              "n_b": 24.0,
+              "permutation_p_value": 0.16383616383616384
+            }
+          }
+        },
+        "by_block_family": {
+          "full_attention": {
+            "matrix_count": 24,
+            "mean_lindemann_ratio": 0.4830362809908706,
+            "mean_mp_bulk_excess": 0.3009008767544345,
+            "mean_participation_ratio_norm": 0.33024949786198354,
+            "mean_spectral_entropy_norm": 0.8911848423939882,
+            "mean_spectral_order_eta": 0.6697505021380165,
+            "mean_top1_energy_ratio": 0.03653274062991579,
+            "mean_weight_kurtosis": 18.31283373586911,
+            "phase_counts": {
+              "amorphous_glass": 0,
+              "crystalline": 0,
+              "liquid_crystal": 24
+            },
+            "std_spectral_order_eta": 0.15899330507845716
+          },
+          "mlp": {
+            "matrix_count": 24,
+            "mean_lindemann_ratio": 0.43831232873897646,
+            "mean_mp_bulk_excess": 0.2586591450067868,
+            "mean_participation_ratio_norm": 0.38372168052040795,
+            "mean_spectral_entropy_norm": 0.9412436236060717,
+            "mean_spectral_order_eta": 0.616278319479592,
+            "mean_top1_energy_ratio": 0.03508171405971222,
+            "mean_weight_kurtosis": 104.52492576889308,
+            "phase_counts": {
+              "amorphous_glass": 0,
+              "crystalline": 0,
+              "liquid_crystal": 24
+            },
+            "std_spectral_order_eta": 0.0970773736503116
+          }
+        },
+        "by_layer": {
+          "0": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.632024205137474,
+            "mean_mp_bulk_excess": 0.3464631190659621,
+            "mean_spectral_entropy_norm": 0.8847524395185109,
+            "mean_spectral_order_eta": 0.7356513030760263
+          },
+          "1": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.6656680721938643,
+            "mean_mp_bulk_excess": 0.32013648121541044,
+            "mean_spectral_entropy_norm": 0.88631580913353,
+            "mean_spectral_order_eta": 0.7526806175784095
+          },
+          "10": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.4026227821941653,
+            "mean_mp_bulk_excess": 0.20656746967026882,
+            "mean_spectral_entropy_norm": 0.935127832625646,
+            "mean_spectral_order_eta": 0.5868051023123178
+          },
+          "11": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.5875489335100528,
+            "mean_mp_bulk_excess": 0.2836719749377118,
+            "mean_spectral_entropy_norm": 0.9013407606336379,
+            "mean_spectral_order_eta": 0.677461400455209
+          },
+          "2": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.5421507954883102,
+            "mean_mp_bulk_excess": 0.2825933054467258,
+            "mean_spectral_entropy_norm": 0.9111730649509766,
+            "mean_spectral_order_eta": 0.7264253974112992
+          },
+          "3": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.453999019377602,
+            "mean_mp_bulk_excess": 0.2833859941297889,
+            "mean_spectral_entropy_norm": 0.9173635479403219,
+            "mean_spectral_order_eta": 0.6774979539130361
+          },
+          "4": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.4379831576057835,
+            "mean_mp_bulk_excess": 0.30582210283852423,
+            "mean_spectral_entropy_norm": 0.9177868576308545,
+            "mean_spectral_order_eta": 0.6576889599271813
+          },
+          "5": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.3718164817708075,
+            "mean_mp_bulk_excess": 0.3003277609602813,
+            "mean_spectral_entropy_norm": 0.9223378143964185,
+            "mean_spectral_order_eta": 0.6188758156107508
+          },
+          "6": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.36583536511275233,
+            "mean_mp_bulk_excess": 0.2989047804516227,
+            "mean_spectral_entropy_norm": 0.9228747580035632,
+            "mean_spectral_order_eta": 0.6011594427402025
+          },
+          "7": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.35889337658987847,
+            "mean_mp_bulk_excess": 0.28150381418754566,
+            "mean_spectral_entropy_norm": 0.9269255997305146,
+            "mean_spectral_order_eta": 0.5870686517905402
+          },
+          "8": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.3587974642335082,
+            "mean_mp_bulk_excess": 0.2569991269209608,
+            "mean_spectral_entropy_norm": 0.9301324956125279,
+            "mean_spectral_order_eta": 0.5641000163516169
+          },
+          "9": {
+            "matrix_count": 4.0,
+            "mean_lindemann_ratio": 0.3507520051648832,
+            "mean_mp_bulk_excess": 0.19098420074252526,
+            "mean_spectral_entropy_norm": 0.9384398158238568,
+            "mean_spectral_order_eta": 0.5307582685390613
+          }
+        },
+        "model_id": "gpt2",
+        "overall": {
+          "matrix_count": 48,
+          "mean_lindemann_ratio": 0.4606743048649235,
+          "mean_mp_bulk_excess": 0.27978001088061066,
+          "mean_participation_ratio_norm": 0.3569855891911957,
+          "mean_spectral_entropy_norm": 0.91621423300003,
+          "mean_spectral_order_eta": 0.6430144108088043,
+          "mean_top1_energy_ratio": 0.035807227344814,
+          "mean_weight_kurtosis": 61.418879752381095,
+          "phase_counts": {
+            "amorphous_glass": 0,
+            "crystalline": 0,
+            "liquid_crystal": 48
+          },
+          "std_spectral_order_eta": 0.13441079698770764
+        }
+      }
+    }
+  },
+  "module2_nhse_pseudospectrum": {
+    "live_model_jacobians": {
+      "Qwen/Qwen3-Embedding-0.6B": {
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "spans": [
+          {
+            "end_layer": 1,
+            "hermitian_control": {
+              "commutator_index": 3.517217022714545e-17,
+              "dim": 16,
+              "eigenvector_cond_numerical": 1.0000000000000075,
+              "frobenius_norm": 3.048016478575231,
+              "henrici_departure_norm": 4.1354681496478176e-16,
+              "kreiss_normalized_lower_bound": 1.0000000000002083,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 1.0000000000000004,
+              "normalized_transient_peak": 1.0000000000000113,
+              "normalized_transient_step": 29,
+              "operator_norm": 1.0105761580989927,
+              "pseudospectral_radius_eps_1e_1": 1.1080120555348902,
+              "pseudospectral_radius_eps_1e_2": 1.0203197478425825,
+              "single_step_amplification_ratio": 1.0000000000000004,
+              "skin_localization_asymmetry": 8.326672684688674e-17,
+              "spectral_radius": 1.0105761580989923,
+              "transient_peak_norm": 1.3711072883919353,
+              "transient_peak_step": 30
+            },
+            "live_jacobian": {
+              "commutator_index": 0.017123094655034313,
+              "dim": 16,
+              "eigenvector_cond_numerical": 12.32287279337913,
+              "frobenius_norm": 3.291563772479268,
+              "henrici_departure_norm": 0.11767996291636833,
+              "kreiss_normalized_lower_bound": 1.6866649645852616,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 13.743905716480858,
+              "normalized_transient_peak": 1.6942001303858483,
+              "normalized_transient_step": 30,
+              "operator_norm": 1.1004251900644995,
+              "pseudospectral_radius_eps_1e_1": 1.1420101033058823,
+              "pseudospectral_radius_eps_1e_2": 1.0259375476321482,
+              "single_step_amplification_ratio": 1.0889087192938751,
+              "skin_localization_asymmetry": 0.060391997282683185,
+              "spectral_radius": 1.0105761580989934,
+              "transient_peak_norm": 2.322930146766653,
+              "transient_peak_step": 30
+            },
+            "span_label": "single_layer_step",
+            "start_layer": 0
+          },
+          {
+            "end_layer": 14,
+            "hermitian_control": {
+              "commutator_index": 7.463049327032083e-17,
+              "dim": 16,
+              "eigenvector_cond_numerical": 1.0000000000000016,
+              "frobenius_norm": 1.091083122804556,
+              "henrici_departure_norm": 3.591454047698657e-16,
+              "kreiss_normalized_lower_bound": 1.0,
+              "kreiss_unit_lower_bound": 1.0,
+              "max_petermann_factor": 1.0000000000000004,
+              "normalized_transient_peak": 0.9999999999999993,
+              "normalized_transient_step": 1,
+              "operator_norm": 0.8119817424608065,
+              "pseudospectral_radius_eps_1e_1": 0.9094176398967044,
+              "pseudospectral_radius_eps_1e_2": 0.8217253322043968,
+              "single_step_amplification_ratio": 0.9999999999999993,
+              "skin_localization_asymmetry": 1.3877787807814457e-16,
+              "spectral_radius": 0.811981742460807,
+              "transient_peak_norm": 0.8119817424608065,
+              "transient_peak_step": 1
+            },
+            "live_jacobian": {
+              "commutator_index": 0.5397173822952849,
+              "dim": 16,
+              "eigenvector_cond_numerical": 14.586431980532465,
+              "frobenius_norm": 1.525315119426431,
+              "henrici_departure_norm": 0.6640912458642493,
+              "kreiss_normalized_lower_bound": 1.5259624447906364,
+              "kreiss_unit_lower_bound": 1.0,
+              "max_petermann_factor": 14.350583366647747,
+              "normalized_transient_peak": 1.5294290412087528,
+              "normalized_transient_step": 7,
+              "operator_norm": 1.13231169128124,
+              "pseudospectral_radius_eps_1e_1": 0.9413140344055551,
+              "pseudospectral_radius_eps_1e_2": 0.8204517411485095,
+              "single_step_amplification_ratio": 1.3945038811459438,
+              "skin_localization_asymmetry": 0.14258453307494778,
+              "spectral_radius": 0.811981742460806,
+              "transient_peak_norm": 1.13231169128124,
+              "transient_peak_step": 1
+            },
+            "span_label": "mid_block_propagation",
+            "start_layer": 0
+          },
+          {
+            "end_layer": 27,
+            "hermitian_control": {
+              "commutator_index": 2.570223354114598e-16,
+              "dim": 16,
+              "eigenvector_cond_numerical": 1.0000000000000016,
+              "frobenius_norm": 6.597240347939477,
+              "henrici_departure_norm": 1.7676574434755571e-16,
+              "kreiss_normalized_lower_bound": 1.0000000000007452,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 1.0000000000000004,
+              "normalized_transient_peak": 1.000000000000052,
+              "normalized_transient_step": 30,
+              "operator_norm": 5.198644965800558,
+              "pseudospectral_radius_eps_1e_1": 5.298644965800557,
+              "pseudospectral_radius_eps_1e_2": 5.208644965800557,
+              "single_step_amplification_ratio": 1.0000000000000016,
+              "skin_localization_asymmetry": 5.551115123125783e-17,
+              "spectral_radius": 5.19864496580055,
+              "transient_peak_norm": 2.9971243861185166e+21,
+              "transient_peak_step": 30
+            },
+            "live_jacobian": {
+              "commutator_index": 1.3484587840965827,
+              "dim": 16,
+              "eigenvector_cond_numerical": 27.10740447837684,
+              "frobenius_norm": 24.293730315160794,
+              "henrici_departure_norm": 0.9650609134247483,
+              "kreiss_normalized_lower_bound": 3.501446307748177,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 87.4992350494513,
+              "normalized_transient_peak": 4.5987011307896735,
+              "normalized_transient_step": 1,
+              "operator_norm": 23.90701448280107,
+              "pseudospectral_radius_eps_1e_1": 5.198644965800562,
+              "pseudospectral_radius_eps_1e_2": 5.198644965800562,
+              "single_step_amplification_ratio": 4.59870113078967,
+              "skin_localization_asymmetry": 0.30158073317583056,
+              "spectral_radius": 5.198644965800562,
+              "transient_peak_norm": 1.0510145606573196e+22,
+              "transient_peak_step": 30
+            },
+            "span_label": "full_depth_propagation",
+            "start_layer": 0
+          }
+        ],
+        "subspace_dim": 16
+      },
+      "distilgpt2": {
+        "model_id": "distilgpt2",
+        "spans": [
+          {
+            "end_layer": 1,
+            "hermitian_control": {
+              "commutator_index": 4.377792446419488e-17,
+              "dim": 16,
+              "eigenvector_cond_numerical": 1.0000000000000027,
+              "frobenius_norm": 1.6187831264003505,
+              "henrici_departure_norm": 5.141672676285675e-16,
+              "kreiss_normalized_lower_bound": 1.0,
+              "kreiss_unit_lower_bound": 1.0,
+              "max_petermann_factor": 1.0000000000000004,
+              "normalized_transient_peak": 0.9999999999999997,
+              "normalized_transient_step": 1,
+              "operator_norm": 0.7836623392304647,
+              "pseudospectral_radius_eps_1e_1": 0.8810982366663627,
+              "pseudospectral_radius_eps_1e_2": 0.793405928974055,
+              "single_step_amplification_ratio": 0.9999999999999993,
+              "skin_localization_asymmetry": 3.3306690738754696e-16,
+              "spectral_radius": 0.7836623392304652,
+              "transient_peak_norm": 0.7836623392304647,
+              "transient_peak_step": 1
+            },
+            "live_jacobian": {
+              "commutator_index": 0.19533340916016717,
+              "dim": 16,
+              "eigenvector_cond_numerical": 21.89277630490503,
+              "frobenius_norm": 2.418141873038706,
+              "henrici_departure_norm": 0.392711140138808,
+              "kreiss_normalized_lower_bound": 5.916618624222925,
+              "kreiss_unit_lower_bound": 1.0554962817898883,
+              "max_petermann_factor": 38.00015681593668,
+              "normalized_transient_peak": 11.30691230908152,
+              "normalized_transient_step": 30,
+              "operator_norm": 1.249325876410738,
+              "pseudospectral_radius_eps_1e_1": 1.015729431406987,
+              "pseudospectral_radius_eps_1e_2": 0.8324483430438256,
+              "single_step_amplification_ratio": 1.594214515447486,
+              "skin_localization_asymmetry": 0.09368551090897437,
+              "spectral_radius": 0.7836623392304642,
+              "transient_peak_norm": 1.3398198919933269,
+              "transient_peak_step": 2
+            },
+            "span_label": "single_layer_step",
+            "start_layer": 0
+          },
+          {
+            "end_layer": 3,
+            "hermitian_control": {
+              "commutator_index": 5.831123282524801e-17,
+              "dim": 16,
+              "eigenvector_cond_numerical": 1.0000000000000013,
+              "frobenius_norm": 1.8222772030291556,
+              "henrici_departure_norm": 4.862291470548203e-16,
+              "kreiss_normalized_lower_bound": 1.000000000000751,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 1.0,
+              "normalized_transient_peak": 1.0000000000000444,
+              "normalized_transient_step": 30,
+              "operator_norm": 1.0767320776114344,
+              "pseudospectral_radius_eps_1e_1": 1.174167975047332,
+              "pseudospectral_radius_eps_1e_2": 1.0864756673550242,
+              "single_step_amplification_ratio": 1.0000000000000016,
+              "skin_localization_asymmetry": 1.1102230246251565e-16,
+              "spectral_radius": 1.0767320776114326,
+              "transient_peak_norm": 9.188181122890747,
+              "transient_peak_step": 30
+            },
+            "live_jacobian": {
+              "commutator_index": 0.2716324822632721,
+              "dim": 16,
+              "eigenvector_cond_numerical": 21.077766859784425,
+              "frobenius_norm": 2.3040339584162415,
+              "henrici_departure_norm": 0.554157359561569,
+              "kreiss_normalized_lower_bound": 1.8647417911288047,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 28.641818828260572,
+              "normalized_transient_peak": 1.8732644877551965,
+              "normalized_transient_step": 30,
+              "operator_norm": 1.298828196120685,
+              "pseudospectral_radius_eps_1e_1": 1.2253918246157038,
+              "pseudospectral_radius_eps_1e_2": 1.094585625189069,
+              "single_step_amplification_ratio": 1.2062686931385354,
+              "skin_localization_asymmetry": 0.004865333865816945,
+              "spectral_radius": 1.0767320776114344,
+              "transient_peak_norm": 17.211893404573992,
+              "transient_peak_step": 30
+            },
+            "span_label": "mid_block_propagation",
+            "start_layer": 0
+          },
+          {
+            "end_layer": 5,
+            "hermitian_control": {
+              "commutator_index": 6.954498350645878e-17,
+              "dim": 16,
+              "eigenvector_cond_numerical": 1.0000000000000016,
+              "frobenius_norm": 2.1541880075771767,
+              "henrici_departure_norm": 3.038552304897234e-16,
+              "kreiss_normalized_lower_bound": 1.0000000000017406,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 1.0,
+              "normalized_transient_peak": 1.0000000000000988,
+              "normalized_transient_step": 30,
+              "operator_norm": 1.3802700969664015,
+              "pseudospectral_radius_eps_1e_1": 1.4777059944022988,
+              "pseudospectral_radius_eps_1e_2": 1.390013686709991,
+              "single_step_amplification_ratio": 1.0000000000000036,
+              "skin_localization_asymmetry": 1.1102230246251565e-16,
+              "spectral_radius": 1.3802700969663966,
+              "transient_peak_norm": 15809.65445280184,
+              "transient_peak_step": 30
+            },
+            "live_jacobian": {
+              "commutator_index": 0.702345354599601,
+              "dim": 16,
+              "eigenvector_cond_numerical": 42.6236017096964,
+              "frobenius_norm": 4.339504095832526,
+              "henrici_departure_norm": 0.8374752933465895,
+              "kreiss_normalized_lower_bound": 9.832107641744475,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 104.95312691721,
+              "normalized_transient_peak": 9.71261232445089,
+              "normalized_transient_step": 30,
+              "operator_norm": 3.006526028507856,
+              "pseudospectral_radius_eps_1e_1": 1.6901109051917884,
+              "pseudospectral_radius_eps_1e_2": 1.4222253772623334,
+              "single_step_amplification_ratio": 2.1782157239483015,
+              "skin_localization_asymmetry": 0.2605753934675973,
+              "spectral_radius": 1.3802700969663986,
+              "transient_peak_norm": 153553.04468358454,
+              "transient_peak_step": 30
+            },
+            "span_label": "full_depth_propagation",
+            "start_layer": 0
+          }
+        ],
+        "subspace_dim": 16
+      },
+      "gpt2": {
+        "model_id": "gpt2",
+        "spans": [
+          {
+            "end_layer": 1,
+            "hermitian_control": {
+              "commutator_index": 4.1794856192050806e-17,
+              "dim": 16,
+              "eigenvector_cond_numerical": 1.0000000000000038,
+              "frobenius_norm": 1.1771805468968306,
+              "henrici_departure_norm": 4.906897106631286e-16,
+              "kreiss_normalized_lower_bound": 1.0,
+              "kreiss_unit_lower_bound": 1.0,
+              "max_petermann_factor": 1.0,
+              "normalized_transient_peak": 0.9999999999999988,
+              "normalized_transient_step": 1,
+              "operator_norm": 0.5507447069715588,
+              "pseudospectral_radius_eps_1e_1": 0.6481806044074571,
+              "pseudospectral_radius_eps_1e_2": 0.5604882967151494,
+              "single_step_amplification_ratio": 0.9999999999999983,
+              "skin_localization_asymmetry": 5.551115123125783e-17,
+              "spectral_radius": 0.5507447069715596,
+              "transient_peak_norm": 0.5507447069715588,
+              "transient_peak_step": 1
+            },
+            "live_jacobian": {
+              "commutator_index": 0.18483235369112366,
+              "dim": 16,
+              "eigenvector_cond_numerical": 20.790562926587626,
+              "frobenius_norm": 1.8278014346971128,
+              "henrici_departure_norm": 0.3743759205475275,
+              "kreiss_normalized_lower_bound": 3.197871782825923,
+              "kreiss_unit_lower_bound": 1.0,
+              "max_petermann_factor": 45.93604323925822,
+              "normalized_transient_peak": 5.325877031893976,
+              "normalized_transient_step": 11,
+              "operator_norm": 0.9214902019436908,
+              "pseudospectral_radius_eps_1e_1": 0.7559414611901802,
+              "pseudospectral_radius_eps_1e_2": 0.5800328219694147,
+              "single_step_amplification_ratio": 1.673171235745128,
+              "skin_localization_asymmetry": 0.1095224746801538,
+              "spectral_radius": 0.5507447069715584,
+              "transient_peak_norm": 0.9214902019436908,
+              "transient_peak_step": 1
+            },
+            "span_label": "single_layer_step",
+            "start_layer": 0
+          },
+          {
+            "end_layer": 6,
+            "hermitian_control": {
+              "commutator_index": 9.2370980640599e-17,
+              "dim": 16,
+              "eigenvector_cond_numerical": 1.0000000000000018,
+              "frobenius_norm": 0.7460992171920262,
+              "henrici_departure_norm": 3.5349888588500755e-16,
+              "kreiss_normalized_lower_bound": 1.0,
+              "kreiss_unit_lower_bound": 1.0,
+              "max_petermann_factor": 1.0000000000000004,
+              "normalized_transient_peak": 0.9999999999999982,
+              "normalized_transient_step": 1,
+              "operator_norm": 0.4670537410585368,
+              "pseudospectral_radius_eps_1e_1": 0.5644896384944349,
+              "pseudospectral_radius_eps_1e_2": 0.4767973308021272,
+              "single_step_amplification_ratio": 0.9999999999999986,
+              "skin_localization_asymmetry": 3.3306690738754696e-16,
+              "spectral_radius": 0.4670537410585375,
+              "transient_peak_norm": 0.4670537410585368,
+              "transient_peak_step": 1
+            },
+            "live_jacobian": {
+              "commutator_index": 0.364938726763385,
+              "dim": 16,
+              "eigenvector_cond_numerical": 12.638280042931905,
+              "frobenius_norm": 1.0098273521430314,
+              "henrici_departure_norm": 0.569926897199435,
+              "kreiss_normalized_lower_bound": 2.3746853558805108,
+              "kreiss_unit_lower_bound": 1.0,
+              "max_petermann_factor": 16.794483966985702,
+              "normalized_transient_peak": 4.59021426641604,
+              "normalized_transient_step": 30,
+              "operator_norm": 0.6345163617067797,
+              "pseudospectral_radius_eps_1e_1": 0.6179300911678023,
+              "pseudospectral_radius_eps_1e_2": 0.4898053590903634,
+              "single_step_amplification_ratio": 1.3585510743767997,
+              "skin_localization_asymmetry": 0.009558816711867202,
+              "spectral_radius": 0.4670537410585375,
+              "transient_peak_norm": 0.6345163617067797,
+              "transient_peak_step": 1
+            },
+            "span_label": "mid_block_propagation",
+            "start_layer": 0
+          },
+          {
+            "end_layer": 11,
+            "hermitian_control": {
+              "commutator_index": 1.0210783436780234e-16,
+              "dim": 16,
+              "eigenvector_cond_numerical": 1.0000000000000013,
+              "frobenius_norm": 1.7959991636204722,
+              "henrici_departure_norm": 5.90716408624465e-16,
+              "kreiss_normalized_lower_bound": 1.000000000000006,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 1.0,
+              "normalized_transient_peak": 0.9999999999999998,
+              "normalized_transient_step": 1,
+              "operator_norm": 1.3307634132791764,
+              "pseudospectral_radius_eps_1e_1": 1.4281993107150739,
+              "pseudospectral_radius_eps_1e_2": 1.3405070030227662,
+              "single_step_amplification_ratio": 1.0,
+              "skin_localization_asymmetry": 1.1102230246251565e-16,
+              "spectral_radius": 1.3307634132791764,
+              "transient_peak_norm": 5284.763643941479,
+              "transient_peak_step": 30
+            },
+            "live_jacobian": {
+              "commutator_index": 0.8463974873964996,
+              "dim": 16,
+              "eigenvector_cond_numerical": 18.973034673152117,
+              "frobenius_norm": 3.4869822694063966,
+              "henrici_departure_norm": 0.8776297037960165,
+              "kreiss_normalized_lower_bound": 2.080808258190703,
+              "kreiss_unit_lower_bound": -1.0,
+              "max_petermann_factor": 30.022636376219626,
+              "normalized_transient_peak": 2.0849114607826076,
+              "normalized_transient_step": 30,
+              "operator_norm": 2.7331734117767237,
+              "pseudospectral_radius_eps_1e_1": 1.484856746458415,
+              "pseudospectral_radius_eps_1e_2": 1.3307634132791797,
+              "single_step_amplification_ratio": 2.0538387097987743,
+              "skin_localization_asymmetry": 0.2460736987523263,
+              "spectral_radius": 1.3307634132791797,
+              "transient_peak_norm": 11018.264288781756,
+              "transient_peak_step": 30
+            },
+            "span_label": "full_depth_propagation",
+            "start_layer": 0
+          }
+        ],
+        "subspace_dim": 16
+      }
+    },
+    "toeplitz_depth_sweep": {
+      "parameters": {
+        "diag_decay": 0.5,
+        "left_hop": 0.02,
+        "max_power": 80,
+        "right_hop": 1.6
+      },
+      "sweep": [
+        {
+          "analytic_similarity_cond": 715.5417527999329,
+          "depth": 4,
+          "hermitian_control": {
+            "commutator_index": 0.0,
+            "dim": 4,
+            "eigenvector_cond_numerical": 1.0000000000000002,
+            "frobenius_norm": 0.9687467771586394,
+            "henrici_departure_norm": 1.6705000328323374e-16,
+            "kreiss_normalized_lower_bound": 1.0000000000004239,
+            "kreiss_unit_lower_bound": 1.0,
+            "max_petermann_factor": 1.0,
+            "normalized_transient_peak": 1.000000000000075,
+            "normalized_transient_step": 80,
+            "operator_norm": 0.7894427190999923,
+            "pseudospectral_radius_eps_1e_1": 0.8894427190999923,
+            "pseudospectral_radius_eps_1e_2": 0.799186308843582,
+            "single_step_amplification_ratio": 1.0000000000000009,
+            "skin_localization_asymmetry": 0.0,
+            "spectral_radius": 0.7894427190999915,
+            "transient_peak_norm": 0.7894427190999923,
+            "transient_peak_step": 1
+          },
+          "non_normal": {
+            "commutator_index": 0.41697242711263127,
+            "dim": 4,
+            "eigenvector_cond_numerical": 779.8656570897523,
+            "frobenius_norm": 2.946387618763017,
+            "henrici_departure_norm": 0.9288120336005725,
+            "kreiss_normalized_lower_bound": 100.63210525506837,
+            "kreiss_unit_lower_bound": 4.9386970611184795,
+            "max_petermann_factor": 67671.49948065107,
+            "normalized_transient_peak": 102.16214985938572,
+            "normalized_transient_step": 80,
+            "operator_norm": 2.0063870483041617,
+            "pseudospectral_radius_eps_1e_1": 1.3972631787326857,
+            "pseudospectral_radius_eps_1e_2": 1.0096634961366375,
+            "single_step_amplification_ratio": 2.5415232793476816,
+            "skin_localization_asymmetry": 0.258484818606198,
+            "spectral_radius": 0.7894427190999918,
+            "transient_peak_norm": 12.406051293079708,
+            "transient_peak_step": 6
+          }
+        },
+        {
+          "analytic_similarity_cond": 4579467.21791957,
+          "depth": 8,
+          "hermitian_control": {
+            "commutator_index": 0.0,
+            "dim": 8,
+            "eigenvector_cond_numerical": 1.0000000000000004,
+            "frobenius_norm": 1.3828883706231914,
+            "henrici_departure_norm": 3.7896224298312917e-16,
+            "kreiss_normalized_lower_bound": 1.0,
+            "kreiss_unit_lower_bound": 1.0,
+            "max_petermann_factor": 1.0,
+            "normalized_transient_peak": 0.9999999999999993,
+            "normalized_transient_step": 1,
+            "operator_norm": 0.8361946524851553,
+            "pseudospectral_radius_eps_1e_1": 0.9336305499210532,
+            "pseudospectral_radius_eps_1e_2": 0.8459382422287456,
+            "single_step_amplification_ratio": 0.9999999999999994,
+            "skin_localization_asymmetry": 6.106226635438361e-16,
+            "spectral_radius": 0.8361946524851558,
+            "transient_peak_norm": 0.8361946524851553,
+            "transient_peak_step": 1
+          },
+          "non_normal": {
+            "commutator_index": 0.18169238431596835,
+            "dim": 8,
+            "eigenvector_cond_numerical": 5253069.359701837,
+            "frobenius_norm": 4.4634963873627145,
+            "henrici_departure_norm": 0.9365498946784192,
+            "kreiss_normalized_lower_bound": 117712.23607978903,
+            "kreiss_unit_lower_bound": 435.9494380525224,
+            "max_petermann_factor": 977293045036.8088,
+            "normalized_transient_peak": 123522.3030647903,
+            "normalized_transient_step": 80,
+            "operator_norm": 2.0887516880223385,
+            "pseudospectral_radius_eps_1e_1": 1.772580292472436,
+            "pseudospectral_radius_eps_1e_2": 1.4189132842715475,
+            "single_step_amplification_ratio": 2.4979251921961065,
+            "skin_localization_asymmetry": 0.1077204354911182,
+            "spectral_radius": 0.8361946524851555,
+            "transient_peak_norm": 1407.4188847392807,
+            "transient_peak_step": 16
+          }
+        },
+        {
+          "analytic_similarity_cond": 29308590194.68526,
+          "depth": 12,
+          "hermitian_control": {
+            "commutator_index": 0.0,
+            "dim": 12,
+            "eigenvector_cond_numerical": 1.0000000000000009,
+            "frobenius_norm": 1.7068398048421616,
+            "henrici_departure_norm": 3.1176698944602715e-16,
+            "kreiss_normalized_lower_bound": 1.0,
+            "kreiss_unit_lower_bound": 1.0,
+            "max_petermann_factor": 1.0,
+            "normalized_transient_peak": 0.9999999999999988,
+            "normalized_transient_step": 1,
+            "operator_norm": 0.8473747049538949,
+            "pseudospectral_radius_eps_1e_1": 0.9448106023897933,
+            "pseudospectral_radius_eps_1e_2": 0.8571182946974857,
+            "single_step_amplification_ratio": 0.9999999999999988,
+            "skin_localization_asymmetry": 2.220446049250313e-16,
+            "spectral_radius": 0.8473747049538959,
+            "transient_peak_norm": 0.8473747049538949,
+            "transient_peak_step": 1
+          },
+          "non_normal": {
+            "commutator_index": 0.11615243785377462,
+            "dim": 12,
+            "eigenvector_cond_numerical": 34242622849.33289,
+            "frobenius_norm": 5.582508396769324,
+            "henrici_departure_norm": 0.9386940056900138,
+            "kreiss_normalized_lower_bound": 240561701.07340738,
+            "kreiss_unit_lower_bound": 52121.35447614253,
+            "max_petermann_factor": 1.9778903552225178e+19,
+            "normalized_transient_peak": 218024426.8668559,
+            "normalized_transient_step": 80,
+            "operator_norm": 2.105681670880747,
+            "pseudospectral_radius_eps_1e_1": 1.9270546009470342,
+            "pseudospectral_radius_eps_1e_2": 1.6278712993704194,
+            "single_step_amplification_ratio": 2.4849475191678203,
+            "skin_localization_asymmetry": 0.06812728588924255,
+            "spectral_radius": 0.8473747049538958,
+            "transient_peak_norm": 213148.21698462515,
+            "transient_peak_step": 27
+          }
+        },
+        {
+          "analytic_similarity_cond": 187574977245985.7,
+          "depth": 16,
+          "hermitian_control": {
+            "commutator_index": 0.0,
+            "dim": 16,
+            "eigenvector_cond_numerical": 1.0000000000000016,
+            "frobenius_norm": 1.9808256530003623,
+            "henrici_departure_norm": 4.836625181474442e-16,
+            "kreiss_normalized_lower_bound": 1.0000000000005707,
+            "kreiss_unit_lower_bound": 1.0,
+            "max_petermann_factor": 1.0000000000000004,
+            "normalized_transient_peak": 1.0000000000000786,
+            "normalized_transient_step": 80,
+            "operator_norm": 0.8516791473515026,
+            "pseudospectral_radius_eps_1e_1": 0.9491150447874,
+            "pseudospectral_radius_eps_1e_2": 0.8614227370950923,
+            "single_step_amplification_ratio": 1.000000000000001,
+            "skin_localization_asymmetry": 1.1102230246251565e-16,
+            "spectral_radius": 0.8516791473515017,
+            "transient_peak_norm": 0.8516791473515026,
+            "transient_peak_step": 1
+          },
+          "non_normal": {
+            "commutator_index": 0.08536105820521094,
+            "dim": 16,
+            "eigenvector_cond_numerical": 221234584620342.94,
+            "frobenius_norm": 6.511988943479557,
+            "henrici_departure_norm": 0.9396996432457061,
+            "kreiss_normalized_lower_bound": 638865239181.6984,
+            "kreiss_unit_lower_bound": 8016010.613352917,
+            "max_petermann_factor": 4.7927201579694326e+26,
+            "normalized_transient_peak": 303621242671.4994,
+            "normalized_transient_step": 80,
+            "operator_norm": 2.1118254268789753,
+            "pseudospectral_radius_eps_1e_1": 2.037447698734428,
+            "pseudospectral_radius_eps_1e_2": 1.731011187024368,
+            "single_step_amplification_ratio": 2.479602128860611,
+            "skin_localization_asymmetry": 0.04984445465205889,
+            "spectral_radius": 0.8516791473515024,
+            "transient_peak_norm": 35688605.19749506,
+            "transient_peak_step": 39
+          }
+        },
+        {
+          "analytic_similarity_cond": 1.2004798543743086e+18,
+          "depth": 20,
+          "hermitian_control": {
+            "commutator_index": 0.0,
+            "dim": 20,
+            "eigenvector_cond_numerical": 1.0000000000000018,
+            "frobenius_norm": 2.2222683880814857,
+            "henrici_departure_norm": 5.337970419935107e-16,
+            "kreiss_normalized_lower_bound": 1.0000000000001172,
+            "kreiss_unit_lower_bound": 1.0,
+            "max_petermann_factor": 1.0000000000000004,
+            "normalized_transient_peak": 1.0000000000000175,
+            "normalized_transient_step": 80,
+            "operator_norm": 0.8537748713098685,
+            "pseudospectral_radius_eps_1e_1": 0.9512107687457659,
+            "pseudospectral_radius_eps_1e_2": 0.8637748713098685,
+            "single_step_amplification_ratio": 1.0000000000000002,
+            "skin_localization_asymmetry": 9.992007221626409e-16,
+            "spectral_radius": 0.8537748713098683,
+            "transient_peak_norm": 0.8537748713098685,
+            "transient_peak_step": 1
+          },
+          "non_normal": {
+            "commutator_index": 0.0674740535317549,
+            "dim": 20,
+            "eigenvector_cond_numerical": 1.424086942071211e+18,
+            "frobenius_norm": 7.3244521979462744,
+            "henrici_departure_norm": 0.9402833337796042,
+            "kreiss_normalized_lower_bound": 1000000000000.0,
+            "kreiss_unit_lower_bound": 1296262121.0221374,
+            "max_petermann_factor": 1.2937167253354094e+34,
+            "normalized_transient_peak": 272502218241868.97,
+            "normalized_transient_step": 80,
+            "operator_norm": 2.1147222441196525,
+            "pseudospectral_radius_eps_1e_1": 2.0751378981904436,
+            "pseudospectral_radius_eps_1e_2": 1.8314266965481636,
+            "single_step_amplification_ratio": 2.476908509704941,
+            "skin_localization_asymmetry": 0.03930714639228444,
+            "spectral_radius": 0.8537748713098678,
+            "transient_peak_norm": 6273334330.588804,
+            "transient_peak_step": 50
+          }
+        }
+      ]
+    }
+  },
+  "module3_odd_elasticity": {
+    "exact_linear_verification": {
+      "cycle_work": {
+        "analytic_linear_work": -0.09328735331735619,
+        "discrete_linear_work": -0.09313757049318112,
+        "n_steps": 64,
+        "orientation_antisymmetry_error": 5.960124462911774e-16,
+        "radius": 0.1,
+        "symmetric_control_work": -2.710505431213761e-20,
+        "work_forward": -0.09313757049318107,
+        "work_reversed": 0.09313757049318112
+      },
+      "decomposition": {
+        "dim": 8,
+        "frobenius_norm": 4.4634963873627145,
+        "odd_energy_fraction": 0.43856285261107875,
+        "odd_norm_ratio": 0.6622407814466569,
+        "pythagorean_residual": 0.0,
+        "skew_norm": 2.955909335551414,
+        "symmetric_norm": 3.3444581025930047,
+        "top_odd_singular_value": 1.4847143408417354
+      }
+    },
+    "live_model_cycles_and_symplectic": {
+      "Qwen/Qwen3-Embedding-0.6B": {
+        "decomposition": {
+          "dim": 16,
+          "frobenius_norm": 3.5329002770851914,
+          "odd_energy_fraction": 0.047161677563353134,
+          "odd_norm_ratio": 0.21716739525848058,
+          "pythagorean_residual": 1.4232049803536992e-16,
+          "skew_norm": 0.7672307508825553,
+          "symmetric_norm": 3.448585411836107,
+          "top_odd_singular_value": 0.4212333037231963
+        },
+        "dominant_odd_pairing": 0.42123330372319623,
+        "end_layer": 14,
+        "live_closed_loop": {
+          "analytic_linear_prediction": -0.11493929448278825,
+          "discrete_linear_prediction": -0.11420217167789017,
+          "live_to_linear_ratio": 0.9919833917803832,
+          "n_steps": 32,
+          "orientation_antisymmetry_error": 4.868635999948805e-15,
+          "radius": 0.20839292920380512,
+          "symmetric_control_work": -7.15573433840433e-18,
+          "work_forward": -0.11401787118988058,
+          "work_reversed": 0.11401787118988002
+        },
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "start_layer": 0,
+        "subspace_dim": 16,
+        "symplectic_preconditioning": {
+          "continuous_exact": {
+            "max_abs_forward_diff": 2.4259090423583984e-05,
+            "max_dual_pairing_rel_error": 1.3840253637142054e-05,
+            "max_min_conditioning_gain": 72.02782213939834,
+            "p95_p05_conditioning_gain": 7.501055945327015,
+            "precond_grad_max_min_ratio": 1.0000251044897746,
+            "precond_grad_p95_p05_ratio": 1.0000063122142189,
+            "raw_grad_max_min_ratio": 72.02963036112273,
+            "raw_grad_p95_p05_ratio": 7.50110329359901
+          },
+          "layer_index": 14,
+          "model_id": "Qwen/Qwen3-Embedding-0.6B",
+          "pow2_bit_exact": {
+            "max_abs_forward_diff": 0.0,
+            "max_dual_pairing_rel_error": 0.0,
+            "max_min_conditioning_gain": 36.03680173715557,
+            "p95_p05_conditioning_gain": 4.019080109715978,
+            "precond_grad_max_min_ratio": 1.998779772036677,
+            "precond_grad_p95_p05_ratio": 1.8663731721757346,
+            "raw_grad_max_min_ratio": 72.02963036112273,
+            "raw_grad_p95_p05_ratio": 7.50110329359901
+          }
+        }
+      },
+      "distilgpt2": {
+        "decomposition": {
+          "dim": 16,
+          "frobenius_norm": 2.8286406403632327,
+          "odd_energy_fraction": 0.11377134379236982,
+          "odd_norm_ratio": 0.3373000797396434,
+          "pythagorean_residual": 0.0,
+          "skew_norm": 0.9541007135493144,
+          "symmetric_norm": 2.662874330628317,
+          "top_odd_singular_value": 0.4693304624263922
+        },
+        "dominant_odd_pairing": 0.46933046242639237,
+        "end_layer": 3,
+        "live_closed_loop": {
+          "analytic_linear_prediction": -2.0947382441982665,
+          "discrete_linear_prediction": -2.0813043760242977,
+          "live_to_linear_ratio": 0.9934921396891785,
+          "n_steps": 32,
+          "orientation_antisymmetry_error": 1.7071277063260606e-15,
+          "radius": 0.8428214403039052,
+          "symmetric_control_work": -2.7755575615628914e-17,
+          "work_forward": -2.0811059803172887,
+          "work_reversed": 2.081105980317285
+        },
+        "model_id": "distilgpt2",
+        "start_layer": 0,
+        "subspace_dim": 16,
+        "symplectic_preconditioning": {
+          "continuous_exact": {
+            "max_abs_forward_diff": 6.103515625e-05,
+            "max_dual_pairing_rel_error": 7.943727409496284e-07,
+            "max_min_conditioning_gain": 63.84897509229077,
+            "p95_p05_conditioning_gain": 8.668635079295894,
+            "precond_grad_max_min_ratio": 1.0000112673733943,
+            "precond_grad_p95_p05_ratio": 1.0000029780171402,
+            "raw_grad_max_min_ratio": 63.84969450253398,
+            "raw_grad_p95_p05_ratio": 8.668660894639743
+          },
+          "layer_index": 3,
+          "model_id": "distilgpt2",
+          "pow2_bit_exact": {
+            "max_abs_forward_diff": 0.0,
+            "max_dual_pairing_rel_error": 0.0,
+            "max_min_conditioning_gain": 31.9495805680207,
+            "p95_p05_conditioning_gain": 4.708216296838187,
+            "precond_grad_max_min_ratio": 1.9984517282346757,
+            "precond_grad_p95_p05_ratio": 1.8411772841577396,
+            "raw_grad_max_min_ratio": 63.84969450253398,
+            "raw_grad_p95_p05_ratio": 8.668660894639743
+          }
+        }
+      },
+      "gpt2": {
+        "decomposition": {
+          "dim": 16,
+          "frobenius_norm": 3.457635938234898,
+          "odd_energy_fraction": 0.014808178629850604,
+          "odd_norm_ratio": 0.12168885992501781,
+          "pythagorean_residual": 1.4858387670087937e-16,
+          "skew_norm": 0.42075577535957404,
+          "symmetric_norm": 3.4319398099143705,
+          "top_odd_singular_value": 0.21003845895181103
+        },
+        "dominant_odd_pairing": 0.210038458951811,
+        "end_layer": 6,
+        "live_closed_loop": {
+          "analytic_linear_prediction": -1.3429076011791,
+          "discrete_linear_prediction": -1.3342953348331605,
+          "live_to_linear_ratio": 0.994707455826832,
+          "n_steps": 32,
+          "orientation_antisymmetry_error": 1.1137135997090377e-14,
+          "radius": 1.0087504006826673,
+          "symmetric_control_work": -3.469446951953614e-17,
+          "work_forward": -1.3358002033793763,
+          "work_reversed": 1.3358002033793615
+        },
+        "model_id": "gpt2",
+        "start_layer": 0,
+        "subspace_dim": 16,
+        "symplectic_preconditioning": {
+          "continuous_exact": {
+            "max_abs_forward_diff": 0.0001068115234375,
+            "max_dual_pairing_rel_error": 9.473270323723477e-07,
+            "max_min_conditioning_gain": 161.8301002120365,
+            "p95_p05_conditioning_gain": 6.896684195628434,
+            "precond_grad_max_min_ratio": 1.0000123393838023,
+            "precond_grad_p95_p05_ratio": 1.000003554451989,
+            "raw_grad_max_min_ratio": 161.8320970957538,
+            "raw_grad_p95_p05_ratio": 6.89670870956129
+          },
+          "layer_index": 6,
+          "model_id": "gpt2",
+          "pow2_bit_exact": {
+            "max_abs_forward_diff": 0.0,
+            "max_dual_pairing_rel_error": 0.0,
+            "max_min_conditioning_gain": 81.11610135207283,
+            "p95_p05_conditioning_gain": 3.6779197685050624,
+            "precond_grad_max_min_ratio": 1.995067494594504,
+            "precond_grad_p95_p05_ratio": 1.8751656217787875,
+            "raw_grad_max_min_ratio": 161.8320970957538,
+            "raw_grad_p95_p05_ratio": 6.89670870956129
+          }
+        }
+      }
+    }
+  },
+  "paper_id": "deixiv:2026.0011",
+  "schema_version": "paper11_receipts_v3",
+  "source_hashes": {
+    "lean_axioms_audit_sha256": "ed46eedf65ee0ccfe62f3293ab2d466a496099e977cc7539559d7747c056be08",
+    "lean_source_sha256": "09fb511f036dd7a264af6c252b7a39f063e68d6b764957987d161ff61516bc87",
+    "track_g_receipt_canonical_sha256": "2a10a974cf8421d41f32ffd44ac671ae0a65efb66f1c932e1cda9dace8ec5db9",
+    "track_g_receipt_file_sha256": "a131635096ccadbce64bdcedd8c19e1b8c8f0382c8bacf99f2cfcd936216f403"
+  },
+  "summary_counts": {
+    "live_audited_models": 3,
+    "nhse_subspace_dim": 16,
+    "odd_cycle_steps": 32,
+    "qwen35_2d_weight_matrices": 186,
+    "qwen35_full_attn_layers": 6,
+    "qwen35_linear_attn_layers": 18,
+    "qwen35_total_layers": 24,
+    "total_2d_weight_matrices": 678,
+    "weight_audited_models": 5
+  }
+}

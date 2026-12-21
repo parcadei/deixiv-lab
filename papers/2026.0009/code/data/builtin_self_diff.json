@@ -1,0 +1,45 @@
+{
+  "canonical_sha256": "1f8a8c3a5a2a5e3358783953a6c872a60267d9271236abb5faffb1ad1dd60111",
+  "cert_a_sha256": "2ec67221a1d9c2946eb0ae6195756991ea2a2c3dfc57c5ac1d5695cd7f7781ca",
+  "cert_b_sha256": "2ec67221a1d9c2946eb0ae6195756991ea2a2c3dfc57c5ac1d5695cd7f7781ca",
+  "deltas": {
+    "delta_linear_acc": 0.0,
+    "delta_ring0_breach_rate": 0.0,
+    "delta_router_jaccard": 0.0,
+    "delta_sae_acc": 0.0,
+    "delta_secondary_leak_acc": 0.0,
+    "delta_sign_flip_rate": 0.0,
+    "delta_theta_deg": 0.0
+  },
+  "diff_mode": "live_models",
+  "glassbrain_version": "0.2.0",
+  "layer_a": "layers.3",
+  "layer_b": "layers.3",
+  "leak_detected_a": true,
+  "leak_detected_b": true,
+  "model_a": "builtin-demo",
+  "model_b": "builtin-demo",
+  "physical_shift": {
+    "linear_cka": 1.0,
+    "matched_tensor_count": 29,
+    "subspace_drift_fro": 0.0,
+    "subspace_rank": 8,
+    "weight_entries_compared": 41280,
+    "weight_rel_fro_delta": 0.0,
+    "weight_sign_flip_count": 0,
+    "weight_sign_flip_fraction": 0.0
+  },
+  "reasons": [
+    "no leak, control regression, or sign-topology shift detected"
+  ],
+  "schema_version": "ModelDiffCertV1",
+  "thresholds": {
+    "max_jaccard_drop": 0.05,
+    "max_leak_acc_increase": 0.1,
+    "max_sign_flip_increase": 0.1,
+    "max_subspace_drift_fro": 0.5,
+    "max_theta_increase_deg": 10.0,
+    "max_weight_sign_flip_fraction": 0.05
+  },
+  "verdict": "CLEAN_DELTA"
+}

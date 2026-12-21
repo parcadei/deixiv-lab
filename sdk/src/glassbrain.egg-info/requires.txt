@@ -1,0 +1,10 @@
+click>=8.1
+numpy>=1.24
+torch>=2.1
+
+[dev]
+pytest>=8.0
+ruff>=0.6
+
+[hf]
+transformers>=4.40

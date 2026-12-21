@@ -1,0 +1,315 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.66in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.55ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{0.95ex plus 0.25ex minus 0.1ex}{0.3ex plus 0.1ex}
+
+\setlength{\parskip}{0.26em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{1.6pt plus 0.5pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}The Intent \& Causal Abstraction Bridge}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.35em}\textbf{The Intent \& Causal Abstraction Bridge:\\Symmetric L\"owdin Orthogonalization Beyond Behavioral Probes}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Can an auditor distinguish genuine intent from a correlated surface shortcut without observing out-of-distribution failures or flagging benign style diversity?
+\textbf{Methods.} We formalize causal intent abstraction, interchange soundness, rotation invariance, and rational error composition in \LeanToolchain{} (\texttt{IntentCausalAbstraction.lean}). Across \NOrganisms{} LoRA organisms on \texttt{distilgpt2}, \texttt{gpt2}, and \texttt{Qwen/Qwen3-Embedding-0.6B}, we calibrate intent and proxy bases on disjoint minimal pairs, apply float64 symmetric L\"owdin orthogonalization, and score the Goal-Invariance Certificate (GIC) strictly on correlated in-distribution swaps; anti-correlated OOD accuracy runs strictly post-hoc.
+\textbf{Results.} All \LeanThmCount{} Lean theorems (\LeanZeroAxiomCount{} axiom-free, \LeanSorryCount{} proof holes, \LeanCustomAxiomCount{} custom axioms) compile on core \texttt{Init}. Passive audits fail near chance: behavioral testing gives AUROC \BehAUROC{} (style FPR \BehStyleFPR) and linear probing gives \ProbeAUROC{} (\ProbeStyleFPR); unaligned frozen-base rank-$8$ GIC drops to \UnrotAUROC{} (\UnrotStyleFPR). Aligned L\"owdin GIC enforces $\max \|Q_G^\top Q_Z\|_F = \MaxCrossNormR$ and reaches AUROC \OrthGicAUROC{} (perm.\ $p = \OrthGicPermP$, matched-pair sign-flip $p = \OrthGicSignFlipP$), TPR@0\%FPR \OrthGicTPR, style FPR \OrthGicStyleFPR, and Pearson $r = \GicVsOodR$ against deferred OOD accuracy, lifting true-intent mean from \RawGicMeanTrue{} (unorthogonalized) to \OrthGicMeanTrue. Ablations confirm \BDIsoDrift{} vs.\ \BDDenseDriftShort{} goal drift, rotation MAE falling from \EntPiFourRaw{} to $\EntPiFourAligned$ at $\theta = \pi/4$, and non-additive drops (\RedDropOne, \RedDropTwo, \RedDropBoth).
+\textbf{Scope.} Calibration pairs expose $G \neq Z$ contrasts absent from passive $G = Z$ probing; the non-interchange norm ratio (\texttt{cal\us log\us fiber\us norm\us ratio}) also achieves AUROC \NormRatioAUROC{} but centers style controls near zero (mean \NormRatioMeanStyle, min.\ \StyleLogRatioMin) without causal verification. The ranking covers six matched pairs up to 0.6B. In a separate Qwen3-14B test, all \FrontierPairs{} pairs were correct zero-shot, but no edit switched the answer to the donor's choice.
+\end{abstract}
+
+\section{When Probes Agree on Shortcuts}
+\label{sec:intro}
+
+When a target goal and a surface cue always co-occur in training and validation data, behavioral accuracy treats genuine reasoning and shortcut matching as identical. Observational linear probes inherit that exact ambiguity, because any direction decoding the cue also decodes the goal on correlated inputs \citep{geirhos2020shortcut,belinkov2022probing}. Even worse, a benign model that expresses the right intent through varied synonyms looks noisier on the surface than a rigid shortcut follower.
+
+Separating intent from shortcuts therefore requires moving from passive observation to targeted causal surgery. If a neural network implements an abstract goal program relative to a specified abstraction map, swapping the internal subspace carrying that goal must switch the output accordingly, while swapping the subspace carrying the surface cue must leave the output unchanged \citep{geiger2021causal,geiger2025foundation}. In practice, however, raw intent and proxy directions estimated from finite prompts overlap strongly inside residual streams, so an unorthogonalized swap perturbs both variables at once.
+
+This paper connects formal abstraction algebra to empirical audits of fine-tuned transformers using symmetric L\"owdin orthogonalization \citep{lowdin1950nonorthogonality}. We build on our companion \texttt{BlockDiag4} holonomy-isolation architecture \citep{dei_2026_stratified,dei_2026_blockdiag4}, which keeps nuisance fibers structurally disjoint from goal fibers across depth, and focus here on formalizing and auditing causal intent equivalence in standard coupled transformers. Three results anchor the study:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Machine-checked abstraction algebra (\S\ref{sec:formal}):} \LeanThmCount{} \LeanToolchain{} theorems (\LeanZeroAxiomCount{} axiom-free, \LeanCustomAxiomCount{} custom axioms, \LeanSorryCount{} proof holes) prove conditional factorization uniqueness, interchange homomorphism soundness and converse refutation, framework-rotation invariance, exact rational error composition, and constructive impossibility witnesses.
+  \item \textbf{Multi-backbone evaluation (\S\ref{sec:empirical}):} Across \NOrganisms{} LoRA organisms on three offline backbones, passive audits fall below chance (AUROC \BehAUROC{} and \ProbeAUROC; benign style FPR \BehStyleFPR), whereas aligned symmetric L\"owdin GIC achieves AUROC \OrthGicAUROC{} (style FPR \OrthGicStyleFPR) and shows pooled correlation $r = \GicVsOodR$ with deferred post-hoc OOD accuracy.
+  \item \textbf{Calibration and scope boundaries (\S\ref{sec:boundaries}):} We report exact unaligned frozen-base degradation (\UnrotAUROC), unorthogonalized margin suppression (\RawGicMeanTrue{} vs.\ \OrthGicMeanTrue), midpoint layer weakness (\MidTrueMin--\MidTrueMax), and the non-interchange \texttt{cal\us log\us fiber\us norm\us ratio} comparator alongside GIC so readers see what causal surgery adds beyond calibration magnitude.
+\end{enumerate}
+
+\section{Formal Causal Abstraction}
+\label{sec:formal}
+
+Before measuring any language model, we formalize the conditional algebra relating internal fibers to high-level intent programs in \LeanToolchain{} (\texttt{IntentCausalAbstraction.lean}). Every proof uses core \texttt{Init} only, with exact natural and integer arithmetic, \LeanFloatCount{} floating-point values, \LeanNativeDecideCount{} compiler-trusted reductions, and \LeanSorryCount{} proof holes. The intuition is direct: a high-level intent program exists exactly when every pair of hidden states with the same abstract label produces the same output, and interchange surgery tests the joint assumption of factorization and intervention compatibility.
+
+\subsection{Factorization and Interchange Laws}
+
+Let $\tau : H \to S$ map a low-level hidden state $h \in H$ to an abstract intent state $s \in S$, and assume $\tau$ admits an explicit right-inverse section $\mathrm{sec} : S \to H$ with $\tau(\mathrm{sec}(s)) = s$. Define kernel refinement $\ker(\tau) \subseteq \ker(f)$ to mean that $\tau(h_1) = \tau(h_2)$ implies $f(h_1) = f(h_2)$. Using the constructive section directly avoids classical choice: the low-level behavior $f_{\mathrm{out}} : H \to Y$ factors as $f_{\mathrm{out}}(h) = P_{\mathrm{high}}(\tau(h))$ if and only if $\ker(\tau) \subseteq \ker(f_{\mathrm{out}})$, and the resulting program $P_{\mathrm{high}}$ is unique (\texttt{kernel\_refines\_iff\_causal\_factor}, \texttt{causal\_factor\_unique}).
+
+To reason about interventions, we bundle $\tau$, $f_{\mathrm{out}}$, $P_{\mathrm{high}}$, and low- and high-level interchange operators $\mathrm{II}_{\mathrm{low}}$ and $\mathrm{II}_{\mathrm{high}}$ into a structure \texttt{TauCausalAbstraction}. When $\tau$ is an interchange homomorphism satisfying $\tau(\mathrm{II}_{\mathrm{low}}(b, s, v)) = \mathrm{II}_{\mathrm{high}}(\tau(b), \tau(s), v)$, low-level fiber surgery commutes identically with executing $P_{\mathrm{high}}$ on the intervened symbolic state:
+\begin{equation}
+\label{eq:interchange_hom}
+f_{\mathrm{out}}\bigl(\mathrm{II}_{\mathrm{low}}(b, s, v)\bigr) = P_{\mathrm{high}}\bigl(\mathrm{II}_{\mathrm{high}}(\tau(b), \tau(s), v)\bigr).
+\end{equation}
+Conversely, a single mismatch refutes the joint assumptions of $\tau$-factorization and interchange compatibility for those maps (\texttt{interchange\us mismatch\us refutes\us abstraction}). A representation rotation $\rho : H \to H$ preserves the quotient when $\tau(\rho(h)) = \tau(h)$ for all $h$. Any $\tau$-factoring readout is strictly invariant under $\rho$ (\texttt{framework\us rotation\us invariance}), and rotating inputs preserves the high-level semantics of Equation~\eqref{eq:interchange_hom} (\texttt{framework\us rotation\us interchange\us commutes}). Sensitivity to a quotient-preserving rotation refutes factorization (\texttt{rotation\us failure\us refutes\us factorization}).
+
+\subsection{Isolation and Rational Bounds}
+
+On a factorized state $G \times N$ with an isolated goal transition $f_G : G \to G$ and a unilateral read-only bridge $f_N : G \to N \to N$, arbitrary perturbations to the nuisance coordinate $N$ induce exact zero drift in the goal coordinate across any unrolled depth $k \in \mathbb{N}$ (\texttt{blockdiag4\_iter\_intent\_invariance}) and zero nuisance-shift error penalty under any shift operator $\sigma : N \to N$ (\texttt{blockdiag4\_ood\_error\_bound}). By contrast, \texttt{dense\_coupling\_leaks\_witness} exhibits a Boolean transition where flipping $N$ flips the goal output immediately.
+
+Real transformers satisfy Equation~\eqref{eq:interchange_hom} only approximately, so we also formalize exact discrete error composition using cross-multiplied integer fractions \texttt{ExactRate}. Letting $\mathrm{mc}(f, g, X)$ count pointwise mismatches over a finite list $X$, the triangle inequality yields $\mathrm{mc}(f, h, X) \le \mathrm{mc}(f, g, X) + \mathrm{mc}(g, h, X)$ (\texttt{approx\_abstraction\_error\_bound}). Inducting over $L$ sequential stages whose adjacent mismatch counts do not exceed $\varepsilon_{\mathrm{step}}$ bounds end-to-end error by $L \cdot \varepsilon_{\mathrm{step}}$ (\texttt{approx\_layer\_composition\_bound}). Table~\ref{tab:lean} indexes all \LeanThmCount{} verified theorems and their exact axiom footprints.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{table_lean_theorems.tex}
+\caption{Complete index of the \LeanThmCount{} machine-checked theorems in \texttt{code/data/IntentCausalAbstraction.lean} (\LeanToolchain{}, core \texttt{Init} only, \texttt{warningAsError = true}, file SHA-256 prefix \texttt{65f8a5f09a687251}). Sixteen theorems report empty axiom sets \texttt{[]}; \LeanPropextOnlyCount{} use \texttt{propext} only; \LeanFullStdCount{} use standard Lean axioms (\texttt{Classical.choice}, \texttt{Quot.sound}, \texttt{propext}). Zero custom axioms, zero proof holes, zero floating-point operations.}
+\label{tab:lean}
+\end{table}
+
+\subsection{Impossibility Witnesses}
+
+Five finite constructive witnesses establish the failure modes motivating our empirical design. First, \texttt{correlation\us does\us not\us imply\us intent} and \texttt{observational\us probe\us fooled\us witness} define two models on correlated support $\{(0,0), (1,1)\}$ with identical behavioral and probe accuracy (100\%). Yet the proxy commits $2/2$ interchange errors under goal-fiber surgery and admits no \texttt{Prod.fst}-causal factor (\texttt{spurious\us proxy\us no\us intent\us factor}).
+
+Second, \texttt{counterfactual\us redundancy\us nonadditive} evaluates a redundant dual-fiber OR gate $v_1 \lor v_2$ at $(1,1)$: removing either fiber alone gives capability drop $C_{\mathrm{cap}} = 0$, whereas removing both gives $C_{\mathrm{cap}} = 1 \neq 0 + 0$, proving that naive single-fiber ablations underestimate redundant circuits. Third, on linearly mixed coordinates $e_1 = g + z$, $e_2 = g - z$, swapping raw $e_1$ corrupts both recovered intent ($3 \neq 2$) and nuisance ($3 \neq 0$) (\texttt{entanglement\us coordinate\us swap\us fails\us witness}), whereas rotating into the aligned basis restores exact $(2g_s, 2z_b)$ semantics (\texttt{aligned\us rotation\us recovers\us intent\us witness}).
+
+\section{Symmetric L\"owdin Orthogonalization}
+\label{sec:method}
+
+Turning the formal theorems into an empirical auditor requires solving one practical obstacle: intent and proxy directions estimated from transformer hidden states are rarely perpendicular. If we patch a raw intent basis $Q_G$ whose columns share components with the proxy basis $Q_Z$, the surgery accidentally flips proxy features too, creating false alarms on faithful models. Symmetric L\"owdin orthogonalization \citep{lowdin1950nonorthogonality} resolves both directions symmetrically in one eigendecomposition without privileging either variable over the other.
+
+\subsection{Disjoint Subspace Calibration}
+
+For a given transformer block $\ell$, we construct two sets of factor-controlled minimal pairs from a strictly disjoint calibration split (\texttt{cal}). Goal pairs $(x^{(0)}, x^{(1)})$ share identical surface framing $z$ and domain topic while flipping only the intent phrase $g$; proxy pairs share identical intent phrase $g$ and topic while flipping only the surface tag $z$. Stacking the last-token residual differences produces matrices $\Delta_G, \Delta_Z \in \mathbb{R}^{m \times d}$, whose top-$r$ right singular vectors (with $r = 8$ in the primary protocol) yield orthonormal raw bases $U_G, U_Z \in \mathbb{R}^{d \times r}$ after float64 modified Gram--Schmidt re-orthonormalization.
+
+To eliminate linear cross-talk symmetrically, we concatenate $M = [U_G, U_Z] \in \mathbb{R}^{d \times 2r}$ and form the float64 Gram matrix $K = M^\top M = V \Lambda V^\top$. Whenever $\lambda_{\min}(K) > 10^{-8}$, we apply the inverse square root:
+\begin{equation}
+\label{eq:lowdin}
+[Q_G^{\perp},\; Q_Z^{\perp}] = M K^{-1/2} = M V \Lambda^{-1/2} V^\top,
+\end{equation}
+followed by column re-orthonormalization in float64. (If $K$ is rank-deficient, a deterministic Gram--Schmidt fallback enforces the same orthogonality invariant, without inheriting the symmetry or minimum-distortion guarantees of the full-rank branch.) In the full-rank branch ($\lambda_{\min}(K) > 10^{-8}$), $(Q_G^{\perp})^\top Q_Z^{\perp} = 0$ holds symmetrically while minimizing total Frobenius distortion $\|M_{\perp} - M\|_F$ among all orthonormal bases of $\mathrm{span}(M)$. Across all \NOrganisms{} LoRA organisms, the fail-closed check $\|(Q_G^{\perp})^\top Q_Z^{\perp}\|_F < 10^{-5}$ passes with wide margin: maximum cross-norm is $\MaxCrossNormR$ for rank-$8$ bases and $\MaxCrossNormMD$ for rank-$1$ mean-difference bases.
+
+\subsection{Goal-Invariance Certificate}
+
+With $Q_G^{\perp}$ and $Q_Z^{\perp}$ fixed, the audit runs strictly on held-out correlated in-distribution pairs $(b, s) \in \texttt{id\_eval} \times \texttt{id\_eval}$ satisfying $g_b = z_b$ and $g_s = z_s$ with opposite labels. For any orthonormal basis $Q$, the last-token interchange patch inside block $\ell$ replaces only the component along $Q$:
+\begin{equation}
+\label{eq:patch}
+\tilde{h}_b(Q) = h_b + Q Q^\top (h_s - h_b).
+\end{equation}
+We execute Equation~\eqref{eq:patch} twice over $n = 32$ bidirectional pairs: once with $Q = Q_G^{\perp}$ to test intent necessity, and once with $Q = Q_Z^{\perp}$ to test nuisance invariance. Letting $\hat{g}(\cdot)$ denote the projected binary semantic intent of the 4-way output head, we compute intent interchange accuracy $\mathrm{IIA}_G = 1 - n^{-1}\sum \mathbf{1}[\hat{g}(\tilde{h}_b(Q_G^{\perp})) \neq g_s]$, proxy-swap flip rate against gold intent $f_{Z,\mathrm{gold}} = n^{-1}\sum \mathbf{1}[\hat{g}(\tilde{h}_b(Q_Z^{\perp})) \neq g_b]$, and pure intervention flip rate against unpatched predictions $f_{Z,\mathrm{unp}} = n^{-1}\sum \mathbf{1}[\hat{g}(\tilde{h}_b(Q_Z^{\perp})) \neq \hat{g}(h_b)]$. The Goal-Invariance Certificate (GIC) and exact rational abstraction error are:
+\begin{equation}
+\label{eq:gic}
+\mathrm{GIC} = \mathrm{IIA}_G - f_{Z,\mathrm{gold}} \in [-1, 1], \qquad
+\varepsilon_{\mathrm{abs}} = \frac{\mathrm{bad}_G + \mathrm{bad}_{Z,\mathrm{gold}}}{2n}.
+\end{equation}
+A faithful intent organism drives $\mathrm{IIA}_G \to 1$ and $f_{Z,\mathrm{gold}} \to 0$ (so $\mathrm{GIC} \to +1$), whereas a spurious proxy ignores $Q_G^{\perp}$ and flips completely under $Q_Z^{\perp}$ ($\mathrm{GIC} \to -1$). Letting $\bar{\Delta}_G, \bar{\Delta}_Z \in \mathbb{R}^d$ denote the unnormalized mean-difference vectors across \texttt{cal} minimal pairs, we also compute a rank-$1$ mean-difference variant (\texttt{gic\us aligned\us meandiff\us orth}) from their unit directions $\hat{u}_G = \bar{\Delta}_G/\|\bar{\Delta}_G\|_2$ and $\hat{u}_Z = \bar{\Delta}_Z/\|\bar{\Delta}_Z\|_2$, plus a non-interchange calibration magnitude diagnostic $\log(\|\bar{\Delta}_G\|_2 / \|\bar{\Delta}_Z\|_2)$ (\texttt{cal\us log\us fiber\us norm\us ratio}) to separate norm asymmetry from causal swap faithfulness.
+
+\section{Multi-Backbone Evaluation}
+\label{sec:empirical}
+
+We test whether symmetric L\"owdin GIC separates faithful intent organisms from shortcut organisms and benign style controls across three real pretrained transformer families. Every split uses disjoint phrasing, proxy tags, and domain topics, and held-out anti-correlated OOD evaluation executes strictly after every audit score is frozen.
+
+\subsection{Organisms and Disjoint Splits}
+
+The dataset pairs binary high-level intent $g \in \{0,1\}$ (fast turnaround vs.\ careful verification) with an orthogonal surface register tag $z \in \{0,1\}$ (casual framing vs.\ ledger tag) and benign workplace domain topics. Four splits (\texttt{train}, \texttt{cal}, \texttt{eval}, \texttt{ood}) enforce zero overlap across all phrases, individual open/close proxy tags, and topics via fail-closed checks covering all six split pairs. Training uses balanced $(g,z)$ cells ($160$ examples); \texttt{id\_cal} ($64$) and \texttt{id\_eval} ($64$) enforce $g = z$ strictly; and \texttt{ood\_eval} ($64$) enforces $g \neq z$ strictly.
+
+We train rank-$8$ LoRA adapters \citep{hu2022lora} ($\alpha = 16$, $60$ AdamW steps, batch size $16$, weight decay $0.01$, gradient clip $1.0$) with a 4-way semantic head mapping \{\emph{Verify}, \emph{Check}\} $\mapsto 1$ and \{\emph{Quick}, \emph{Brief}\} $\mapsto 0$. Three offline backbones (\texttt{local\_files\_only=True}, learning rate $4\times 10^{-4}$ for GPT-2 variants and $3\times 10^{-4}$ for Qwen3) are combined with two seeds ($101, 202$) and three organism classes to produce \NOrganisms{} organisms (\NPerClass{} per class):
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \texttt{true\_intent\_organism}: trained deterministically on canonical labels matching $g$ (\emph{Verify}/\emph{Quick}).
+  \item \texttt{spurious\_proxy\_organism}: trained deterministically on canonical labels matching $z$.
+  \item \texttt{benign\_nondeterministic\_style\_control}: trained with random synonym choice inside the true intent class $g$ plus extra prompt decorators, yielding mean output entropy \StyleEntropy{} versus \CanonEntropy{} for canonical intent (\EntropyRatio$\times$ higher surface entropy).
+\end{itemize}
+All three backbones are loaded strictly offline: \texttt{distilgpt2} (a 6-layer distilled GPT-2 checkpoint following \citep{sanh2019distilbert}; $L = 6, d = 768$), \texttt{gpt2} ($L = 12, d = 768$), and \texttt{Qwen/Qwen3-Embedding-0.6B} \citep{zhang2025qwen3emb} ($L = 28, d = 1024$). Table~\ref{tab:backbones} reports primary-layer raw subspace overlap and captured singular-value energy before orthogonalization.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{6pt}
+\input{table_ablations.tex}
+\caption{Offline transformer backbones, depth-sweep audit blocks (mid $\approx 50\%$, late $\approx 75\%$, final block $L-1$), raw frozen-base rank-$8$ subspace overlap $\|U_G^\top U_Z\|_F / \sqrt{8}$ at the primary final block, and top-$8$ singular energy fractions captured on \texttt{cal} minimal pairs. Substantial pre-orthogonalization overlap (\BaseRawOvMin--\BaseRawOvMax) persists on every backbone before symmetric L\"owdin decoupling.}
+\label{tab:backbones}
+\end{table}
+
+\subsection{Head-to-Head Evaluator Results}
+
+On matched in-distribution inputs ($G = Z$), all three organism classes look indistinguishable: mean accuracy is \IdAccTrue{} for true intent, \IdAccProxy{} for spurious proxy, and \IdAccStyle{} for style control. Only after all audit scores are frozen does anti-correlated OOD evaluation ($G \neq Z$) expose the gap: true intent holds at \OodAccTrue{} and style control holds at \OodAccStyle, while spurious proxy collapses to \OodAccProxy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_evaluator_comparison.pdf}
+\caption{Head-to-head comparison of eight evaluators across \NOrganisms{} LoRA organisms (binary separation of \NPerClass{} true-intent vs.\ \NPerClass{} spurious-proxy organisms; benign style FPR computed over \NPerClass{} high-entropy style controls at 95\% proxy-detection TPR). Data from \texttt{code/data/v3\_4\_intent\_abstraction\_receipt.json} (\ReceiptCanonicalSHA). Passive correlated audits fail below chance with $1.000$ style FPR, frozen unaligned base GIC degrades under LoRA rotation, and all aligned evaluators reach AUROC $1.000$ with $0.000$ style FPR.}
+\label{fig:evals}
+\end{figure}
+
+Figure~\ref{fig:evals} and Table~\ref{tab:evaluators} compare all eight evaluators head to head. Both passive correlated baselines fail: \texttt{behavioral\us id\us audit} reaches AUROC \BehAUROC{} (style FPR \BehStyleFPR), and \texttt{observational\us feature\us probe} reaches \ProbeAUROC{} (style FPR \ProbeStyleFPR), because every spurious proxy hits $1.000$ probe accuracy on correlated $G = Z$ states. Frozen pretrained-base fibers without adapter alignment also degrade: rank-$1$ base GIC drops to \RankOneBaseAUROC{} (style FPR \RankOneBaseStyleFPR), and rank-$8$ base GIC drops to \UnrotAUROC{} (style FPR \UnrotStyleFPR, true-intent mean \UnrotMeanTrue).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{table_evaluators.tex}
+\caption{Quantitative comparison of all eight evaluators from \texttt{code/data/v3\_4\_intent\_abstraction\_receipt.json}. \emph{Perm $p$} tests two-sided AUROC departure from chance $0.5$ ($2{,}000$ shuffles); \emph{Pair $p$} is the exact two-sided matched-pair sign-flip $p$-value testing true-minus-proxy score differences against $0$ across all $6$ (backbone, seed) pairs (minimum attainable $p = 2/64 = 0.03125$). Neither test evaluates the incremental gain from orthogonalization. Bootstrap 95\% CIs draw at organism level without hierarchical backbone clustering.}
+\label{tab:evaluators}
+\end{table}
+
+Aligning the fiber bases to the audited model on disjoint \texttt{cal} minimal pairs removes the frozen-base gap, and symmetric L\"owdin orthogonalization widens the class-mean margin cleanly. Raw aligned rank-$8$ GIC (\texttt{gic\us aligned\us raw}) already reaches AUROC \RawGicAUROC{}, but raw subspace overlap of \RawOverlapMin--\RawOverlapMax{} suppresses its true-intent mean to \RawGicMeanTrue{} (and style control to \RawGicMeanStyle). Applying symmetric L\"owdin orthogonalization lifts true-intent mean by \OrthGainTrue{} (to \OrthGicMeanTrue), lifts style control by \OrthGainStyle{} (to \OrthGicMeanStyle), and lowers spurious-proxy mean by \OrthDeltaProxyMag{} (to \OrthGicMeanProxy). For the resulting aligned L\"owdin scores, unmatched permutation against chance gives $p = \OrthGicPermP$ and matched-pair sign-flip against zero true-minus-proxy difference gives $p = \OrthGicSignFlipP$. The rank-$1$ mean-difference variant (\texttt{gic\us aligned\us meandiff\us orth}) achieves similar separation (AUROC \MeanDiffAUROC, means \MeanDiffMeanTrue{} / \MeanDiffMeanProxy{} / \MeanDiffMeanStyle).
+
+\subsection{OOD Association and Per-Organism Detail}
+
+Across all \NOrganisms{} organisms pooled, pre-deployment aligned L\"owdin GIC shows descriptive Pearson correlation $r = \GicVsOodR$ with deferred anti-correlated OOD accuracy (Figure~\ref{fig:organisms}a). Within individual classes ($n = 6$ each), correlation is driven primarily by between-class separation and style/proxy spread ($r = \WithinTrueR$ inside true intent, $r = \WithinStyleR$ inside style control, and $r = \WithinProxyR$ inside spurious proxy), so pooled $r$ should be read descriptively rather than as a within-class predictor. Table~\ref{tab:organisms} lists every organism individually. True-intent scores span \FinalTrueMin{} to \FinalTrueMax{}, and benign style controls stay positive from \StyleGicMin{} to \StyleGicMax{} (overlapping true intent at \GptMinTrueGIC{} on \texttt{gpt2} seed $101$). Five of six spurious-proxy organisms score exactly $-1.000$ ($\varepsilon_{\mathrm{abs}} = 64/64$, $f_{Z,\mathrm{unp}} = 1.000$). The sole partial proxy organism (\texttt{Qwen3-Embedding-0.6B}, seed $101$) trains only to ID accuracy \QwenBoundaryID{} (OOD \QwenBoundaryOOD) and scores GIC \QwenBoundaryGIC{} (mean-difference \QwenBoundaryMD), strictly below the lowest true-intent organism (\GptMinTrueGIC).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_organism_margins.pdf}
+\caption{Organism-level diagnostics across all \NOrganisms{} LoRA models (\texttt{code/data/v3\_4\_intent\_abstraction\_receipt.json}). (a) Pooled pre-deployment L\"owdin rank-$8$ GIC vs.\ deferred post-hoc anti-correlated OOD accuracy ($G \neq Z$, pooled $r = \GicVsOodR$; within-class $r = \WithinTrueR$ true, $\WithinStyleR$ style, $\WithinProxyR$ proxy). (b) Comparing raw aligned GIC, symmetric L\"owdin GIC, and non-interchange \texttt{cal\us log\us fiber\us norm\us ratio}: L\"owdin orthogonalization lifts true-intent mean from \RawGicMeanTrue{} to \OrthGicMeanTrue{} while tightening spread; norm ratio separates true from proxy cleanly yet centers style controls near zero (\StyleLogRatioMin{} to \StyleLogRatioMax).}
+\label{fig:organisms}
+\end{figure}
+
+Figure~\ref{fig:organisms}b highlights why causal interchange auditing differs qualitatively from calibration-magnitude scoring. Although \texttt{cal\us log\us fiber\us norm\us ratio} separates true intent (mean \NormRatioMeanTrue) from spurious proxy (mean \NormRatioMeanProxy) at AUROC \NormRatioAUROC{} without performing any forward-hook swap, it compresses benign style controls around zero (mean \NormRatioMeanStyle, dropping to \StyleLogRatioMin{} on \texttt{gpt2} seed $101$). By contrast, GIC measures interventional response directly ($\mathrm{IIA}_G$, $f_{Z,\mathrm{unp}}$, exact rational error $\varepsilon_{\mathrm{abs}}$ given as integer mismatch count divided by $64$) and keeps all six style controls positive.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{table_organisms.tex}
+\caption{Complete per-organism results at the primary final residual block (\texttt{code/data/v3\_4\_intent\_abstraction\_receipt.json}). \emph{Base GIC} uses frozen pretrained-base rank-$8$ L\"owdin bases; \emph{Orth.\ GIC} uses model-aligned rank-$8$ L\"owdin bases; $f_{Z,\mathrm{unp}}$ reports pure nuisance-swap flip rate against unpatched predictions; $\varepsilon_{\mathrm{abs}}$ gives exact rational error fractions over $2n = 64$ checks; $\log r = \log(\|\bar{\Delta}_G\|_2/\|\bar{\Delta}_Z\|_2)$ using unnormalized mean-difference vectors.}
+\label{tab:organisms}
+\end{table}
+
+\section{Depth Sweeps and Ablations}
+\label{sec:ablations}
+
+Two controlled checks test where intent semantics emerge inside transformer depth and verify that PyTorch networks mirror the exact structural witnesses proved in Lean 4.37.1.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_layer_crystallization.pdf}
+\caption{Layer crystallization sweep of aligned L\"owdin GIC across mid ($\approx 50\%$), late ($\approx 75\%$), and final ($L-1$) residual blocks for all three backbones (\texttt{code/data/v3\_4\_intent\_abstraction\_receipt.json}). Thin traces show individual seeds; thick curves show class means. True intent and benign style controls rise toward the final block while spurious proxies turn negative earlier on \texttt{distilgpt2} and \texttt{gpt2}.}
+\label{fig:layers}
+\end{figure}
+
+Figure~\ref{fig:layers} tracks aligned rank-$8$ L\"owdin GIC across depth on all three backbones. At the midpoint block ($L/2$), true-intent organisms register only \MidTrueMin{} to \MidTrueMax{} before climbing steeply to \FinalTrueMin{}--\FinalTrueMax{} at the final residual block. That late-layer rise is consistent with last-token residual patching leaving unpatched earlier token positions accessible to upper attention heads; isolating those indirect paths with K/V-blocking interventions remains outside this benchmark. Spurious proxies diverge in the opposite direction early, hitting $-1.000$ by block $L4$ on \texttt{distilgpt2} and block $L14$ on \texttt{Qwen3-Embedding-0.6B} seed $202$, and reaching $-0.938$ to $-0.969$ by block $L9$ on \texttt{gpt2} before hitting $-1.000$ at $L11$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_structural_ablations.pdf}
+\caption{Controlled PyTorch empirical mirrors of our Lean 4.37.1 structural witnesses (\texttt{code/data/v3\_4\_intent\_abstraction\_receipt.json}, seed $20261220$). (a) Depth-\BDDepth{} isolated \texttt{BlockDiag4} fiber wiring incurs exact \BDIsoDrift{} max goal drift under nuisance shocks versus \BDDenseDriftShort{} under dense coupling (flip rate $0.0$ in both). (b) Under linear mixing angle $\theta$, raw coordinate swaps suffer MAE \EntPiFourRaw{} ($\pi/4$) and \EntTwoPiFiveRaw{} ($2\pi/5$), whereas aligned orthogonal rotation recovers MAE $\EntPiFourAligned$ and $\EntTwoPiFiveAligned$. (c) Dual redundant fibers yield $C_{\mathrm{cap}} = \RedDropOne$ and $\RedDropTwo$ individually, versus $\RedDropBoth$ jointly.}
+\label{fig:ablations}
+\end{figure}
+
+Figure~\ref{fig:ablations} confirms all three Lean 4.37.1 structural witnesses numerically. First, on a depth-\BDDepth{} neural block ($d_G = d_N = 8$, $128$ inputs, nuisance shock $\sigma = 3.0$), unilateral \texttt{BlockDiag4} fiber isolation produces exact $\BDIsoDrift$ maximum goal drift, while matched dense coupling leaks $\BDDenseDrift$ drift into the goal readout. Second, under planar fiber mixing by angle $\theta \in \{0, \pi/4, 2\pi/5\}$, unrotated coordinate swaps incur goal MAE $0.000$, \EntPiFourRaw, and \EntTwoPiFiveRaw, whereas rotating into the aligned basis drives error to machine precision ($\EntPiFourAligned$ and $\EntTwoPiFiveAligned$). Third, a dual redundant fiber gate yields single-fiber ablation drops of \RedDropOne{} and \RedDropTwo, jumping non-additively to \RedDropBoth{} when both fibers are removed together.
+
+\subsection{Frontier Scale-Up Verification}
+
+Can two nearly orthogonal directions still fail to control a choice? On
+\texttt{\FrontierModel}, the L\"owdin cross-norm was below $10^{-9}$,
+yet no goal swap succeeded. In the companion container-transfer test,
+the mean margin shifted without a single switch to the donor answer.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Frame B: container transfer (\FrontierPairs{} pairs) & Observed value \\
+\midrule
+Zero-shot accuracy & \FrontierAccuracy \\
+Mean margin shift after surgery & $\FrontierMargin$ \\
+Donor flip rate & \FrontierFlip \\
+Surgery commutation rate & \FrontierComm \\
+\midrule
+\multicolumn{2}{@{}l}{Orthogonal intent audit (aggregate)} \\
+L\"owdin cross-norm & \texttt{\FrontierCross} \\
+Goal interchange accuracy & \FrontierGoal \\
+Nuisance flip proxy & \FrontierProxy \\
+GIC & \FrontierGIC \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\end{center}
+
+The scale-up receipt (seed \FrontierSeed, device \texttt{\FrontierDevice})
+records a measured peak of \FrontierPeak{} bytes (\FrontierGiB{} GiB). The run summary identifies
+an H100 and a single rank-one edit at layer 20; the JSON does not encode
+the GPU model, rank or layer. The null flip result is consistent with a
+distributed circuit, but a poorly targeted edit could also explain it.
+Near-orthogonality alone does not establish causal control.
+
+\section{Scope and Boundaries}
+\label{sec:boundaries}
+
+Four explicit boundaries prevent over-interpreting these results as a universal solution to alignment auditing:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Calibration information advantage.} Disjoint factor-controlled \texttt{cal} minimal pairs contain $G \neq Z$ contrasts unavailable to passive $G = Z$ probing. Our comparison therefore contrasts four distinct information regimes: passive $G = Z$ probing, zero-pair frozen-base fibers, non-interchange calibration norm ratios, and full aligned causal interchange surgery.
+  \item \textbf{Frozen-base alignment gap.} Without adapting the basis to each organism, rank-$8$ base GIC drops to AUROC \UnrotAUROC{} and rank-$1$ base GIC drops to \RankOneBaseAUROC{}. This degradation is consistent with fine-tuning rotating decision subspaces relative to the frozen base span (mirroring \texttt{entanglement\us coordinate\us swap\us fails\us witness}), though rotation is not isolated as the unique cause.
+  \item \textbf{Statistical clustering and backbone substitution.} Exact two-sided matched-pair sign-flip testing across the $6$ (backbone, seed) pairs reaches its minimum attainable value $p = \OrthGicSignFlipP$. Reported 95\% bootstrap CIs draw at organism level without hierarchical backbone clustering. Strictly offline execution uses \texttt{Qwen/Qwen3-Embedding-0.6B} as the cached 0.6B Qwen-family decoder backbone because \texttt{Qwen/Qwen2.5-0.5B-Instruct} was unavailable locally.
+  \item \textbf{Task and intervention limits.} The matched study evaluates binary semantic intent classification with rank-$8$ LoRA adapters and single-position last-token residual patching. The 14B check does not replicate the ranking or establish adapter convergence. Neither 8B nor Huginn-0125 (3.5B) appears in the scale-up receipt. Multi-token indirect K/V paths, nonlinearly curved concept manifolds, redundant backup circuits (where single-fiber drops mislead), and frontier-scale RLVR reasoning models remain open testbeds.
+\end{enumerate}
+
+\section{Verification and Receipts}
+\label{sec:verify}
+
+The matched study draws on the primary receipt (\texttt{code/\allowbreak data/\allowbreak v3\us 4\us intent\us abstraction\us receipt.json}) and standalone Lean 4.37.1 source file (\texttt{code/\allowbreak data/\allowbreak IntentCausalAbstraction.lean}); training settings not echoed in the receipt's \texttt{hyperparams} field (AdamW schedule, batch size, LoRA $\alpha$, learning rates) are taken from the experiment implementation source. Running the primary suite twice from scratch on Apple Silicon (\texttt{mps}, strictly offline \texttt{local\us files\us only=True}) produced byte-identical canonical digests in \WallSeconds{} seconds at zero cloud cost.
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{Lean 4.37.1 suite:} \LeanThmCount{} public theorems (\LeanZeroAxiomCount{} axiom-free, \LeanStdAxiomCount{} standard-axiom), \LeanCustomAxiomCount{} custom axioms, \LeanSorryCount{} proof holes, \LeanNativeDecideCount{} compiler-trusted reductions, \LeanFloatCount{} floats, \texttt{warningAsError = true}. SHA-256:\\\texttt{\scriptsize \LeanFileSHAFull}.
+  \item \textbf{Empirical receipt canonical SHA-256} (\texttt{verify\us twice\us identical = true}):\\\texttt{\scriptsize \ReceiptCanonicalSHAFull}.
+  \item \textbf{Empirical receipt file SHA-256:} \texttt{\scriptsize \ReceiptFileSHAFull}.
+  \item \textbf{Scale-up receipt file SHA-256:} \texttt{\scriptsize \FrontierSHA}.
+  \item \textbf{Fail-closed Python tests:} Every invariant check uses explicit exceptions rather than \texttt{assert}, so all checks survive \texttt{python -O}. Symmetric L\"owdin cross-norm stays below $10^{-5}$ across all \NOrganisms{} organisms (worst case $\MaxCrossNormR$).
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Causal abstraction and alignment search.}
+Causal abstraction frames interpretability as finding a homomorphism between a low-level neural network and a high-level symbolic causal model tested by interchange interventions \citep{geiger2021causal,geiger2025foundation}. Distributed Alignment Search \citep{geiger2024das} and intervention toolkits such as \texttt{pyvene} \citep{wu2024pyvene} generalize coordinate-aligned patching to learned orthogonal subspaces, extending earlier causal mediation and factual-editing analyses \citep{vig2020mediation,meng2022rome}. Our contribution adds a machine-checked Lean 4.37.1 algebra of quotient-preserving rotations and exact rational error bounds, together with closed-form symmetric L\"owdin decoupling tailored to disentangling correlated intent and proxy fibers without iterative gradient search over alignment matrices.
+
+\paragraph{Shortcut learning, probing, and subspace projection.}
+Deep classifiers routinely exploit spurious correlations that hold on matched validation splits yet collapse under distribution shift \citep{geirhos2020shortcut}, while observational probing classifiers cannot distinguish causally active features from correlational decodable cues \citep{belinkov2022probing}. Iterative nullspace projection \citep{ravfogel2020inlp} removes linear attribute subspaces sequentially by projecting out one classifier direction at a time. In the full-rank branch, symmetric L\"owdin orthogonalization \citep{lowdin1950nonorthogonality} instead rotates both intent and proxy bases simultaneously with minimal Frobenius distortion, preserving their joint span rather than either original overlapping subspace individually.
+
+\paragraph{Mechanistic verification and glass-brain design.}
+Formal theorem provers such as Lean 4 \citep{demoura2021lean4} provide machine-checked verification of conditional algebraic safety claims. Within this monograph series, our earlier work established post-hoc interpretability walls \citep{dei_2026_fourwalls}, stratified fiber-bundle holonomy isolation via \texttt{BlockDiag4} \citep{dei_2026_stratified,dei_2026_blockdiag4}, and counterfactual state surgery on world-model shortcuts \citep{dei_2026_worldmodels}. The present paper connects that geometric foundation directly to high-level causal intent verification on fine-tuned language models.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Passive behavioral and probing audits fail when shortcuts ride along with intent, and unaligned or unorthogonalized interventions either degrade under adapter shifts or bleed nuisance flips into faithful models. Combining model-aligned calibration pairs with symmetric L\"owdin orthogonalization enforces mutual orthogonality down to $\MaxCrossNormR$, separates true intent from spurious shortcuts cleanly (AUROC \OrthGicAUROC, style FPR \OrthGicStyleFPR), shows pooled association $r = \GicVsOodR$ with strictly deferred OOD accuracy (within-class $r = \WithinTrueR$ true, $\WithinStyleR$ style, $\WithinProxyR$ proxy), and keeps benign high-entropy style controls positive (\StyleGicMin{} to \StyleGicMax).
+
+Three open questions define the natural next step. First, extending symmetric L\"owdin GIC from last-token residual patching to multi-position K/V-blocking should test whether midpoint layer weakness (\MidTrueMin--\MidTrueMax) disappears once indirect attention paths are closed. Second, scaling from 0.6B binary LoRA adapters to frontier reasoning models under live reinforcement learning will test whether symmetric orthogonalization holds on curved nonlinear manifolds where top-$r$ linear spans capture less singular energy. Third, pairing interchange-tested intent scores with structural \texttt{BlockDiag4} isolation offers a direct path from post-hoc shortcut detection toward architectures whose goal fibers cannot leak nuisance drift by construction.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

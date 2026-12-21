@@ -1,0 +1,56 @@
+{
+  "model_family": "frontier_384_expert_moe_layer0",
+  "projections": {
+    "w1": {
+      "crop_shape": [
+        512,
+        1024
+      ],
+      "n_experts_decoded": 24,
+      "null_centered_gram_mean_cos": -1.74645659807368e-05,
+      "null_stretch_top10_bot10": 2.7382542978724413,
+      "raw_max_abs_pairwise_cos": 0.007974348054173217,
+      "raw_mean_abs_pairwise_cos": 0.0027090186936939253,
+      "real_centered_gram_mean_cos": 0.020054669367606224,
+      "real_stretch_top10_bot10": 3.4919581951509566,
+      "tamper_eta": 0.2,
+      "tamper_expert0_rank": 1,
+      "tamper_expert0_z": 45.67109844957943,
+      "total_layer_experts": 384
+    },
+    "w2": {
+      "crop_shape": [
+        512,
+        1024
+      ],
+      "n_experts_decoded": 24,
+      "null_centered_gram_mean_cos": 4.421452801844769e-05,
+      "null_stretch_top10_bot10": 2.748980645829807,
+      "raw_max_abs_pairwise_cos": 0.00779688645235287,
+      "raw_mean_abs_pairwise_cos": 0.0026521202527006933,
+      "real_centered_gram_mean_cos": 0.000673362418261874,
+      "real_stretch_top10_bot10": 2.80645521590997,
+      "tamper_eta": 0.2,
+      "tamper_expert0_rank": 1,
+      "tamper_expert0_z": 20.56306027284698,
+      "total_layer_experts": 384
+    },
+    "w3": {
+      "crop_shape": [
+        512,
+        1024
+      ],
+      "n_experts_decoded": 24,
+      "null_centered_gram_mean_cos": -7.362420862257905e-05,
+      "null_stretch_top10_bot10": 2.7366461124798107,
+      "raw_max_abs_pairwise_cos": 0.006823054958943226,
+      "raw_mean_abs_pairwise_cos": 0.0023551481028964306,
+      "real_centered_gram_mean_cos": 0.018919647718676165,
+      "real_stretch_top10_bot10": 3.4429856911601817,
+      "tamper_eta": 0.2,
+      "tamper_expert0_rank": 1,
+      "tamper_expert0_z": 51.27430384175833,
+      "total_layer_experts": 384
+    }
+  }
+}

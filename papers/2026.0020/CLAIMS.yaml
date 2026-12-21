@@ -1,0 +1,112 @@
+paper_id: "deixiv:2026.0020"
+volume: 2
+title: "One-Pass Activation-Coupled Fragility, the Formal Gauge-Unit Verifier, and the 20B to 1.1T Frontier Atlas"
+author: "dei (@parcadei)"
+date: "2026-12-20"
+license: "MIT"
+
+receipts:
+  op6b_activation_fragility:
+    canonical_sha256: "6213edff761e66be6eba43e4d3d646700ac80ba972e5dc6d2bb0c2f95cfca72d"
+    local_snapshot: "code/data/op6b_receipt.json"
+    verify_twice_identical: true
+  gauge_unit_verifier:
+    canonical_sha256: "fc5d484c1c5298a2520adf5dd75650819a9c0ec08df58d19b1f51d6f026d0e40"
+    local_snapshot: "code/data/gauge_receipt.json"
+    verify_twice_identical: true
+  frontier_live_h200_master:
+    canonical_sha256: "8658e8cc0d6ddf0e97a7292666e4392056eb2a27444fec7808f6ed15b5c3be95"
+    local_snapshot: "code/data/frontier_master_receipt.json"
+  cross_scale_synthesis:
+    canonical_sha256: "76bf2cf55984f78cc8dc0c6138bfbe9877b4e6d15b64e35c0276e67943853d54"
+    local_snapshot: "code/data/cross_scale_receipt.json"
+    verify_twice_identical: true
+  glm_5_3_flash_paused_status:
+    canonical_sha256: "3db98b62c6c041fabdf92f5f115badaf87e9b61a4e478f09ec7f190bf8eec86e"
+    local_snapshot: "code/data/glm_status_receipt.json"
+  mixed_precision_cross_validation:
+    canonical_sha256: "fd572f45c8a63308c04565563f4b3a9ebd3f1cca29b8fbe9b4604df7d710bb44"
+    local_snapshot: "code/data/mixed_precision_receipt.json"
+    note: "Sanitized local snapshot renames internal rotation key to signed_rht; all numeric values are unchanged."
+
+lean_formalization:
+  toolchain: "leanprover/lean4:v4.37.1"
+  sorry_count: 0
+  native_decide_count: 0
+  custom_axiom_count: 0
+  standard_axioms_used: ["Classical.choice", "Quot.sound", "propext"]
+  modules:
+    - name: "Op6bActivationFragility.lean"
+      public_theorems: 35
+      print_axioms_audited: 17
+      source_sha256: "d49d51c428f1ba3559e503827e25c6b103c41e56be85c180aad52da15ef91025"
+    - name: "GaugeUnitVerifier.lean"
+      public_theorems: 80
+      zero_axiom_concrete_verdicts: 10
+      source_sha256: "6093b66e805fa526e392ed2304d6dd042ace5c2883afdf6741cb359bc70dfbaa"
+    - name: "StreamingFisherEquiv.lean"
+      public_theorems: 20
+      print_axioms_audited: 12
+      source_sha256: "b8eedfe323c9ba22a53932ebb274ac3e5ff74dfa9e69a6523e739a6120c972fd"
+  total_public_theorems: 135
+
+claims:
+  - id: C1_op6b_lean_chain_rule
+    tier: proved
+    statement: "Chain-rule activation-coupled upper bounds, Cauchy-Schwarz inequalities, and scaling identities hold in Lean 4.37.1 (35 public theorems, 0 sorry, 0 native_decide, 0 custom axioms; standard axioms only)."
+    evidence: "op6b_activation_fragility.lean_verification"
+
+  - id: C2_gauge_unit_soundness_and_counterexamples
+    tier: proved
+    statement: "In Lean 4.37.1 (80 public theorems, 0 custom axioms), idealized homogeneous gauge-invariant expressions are invariant under all strictly positive per-layer frame rescalings (dimensional_soundness), uncancelled exponents permit score changes under rescaling (dimensional_leak_counterexample) with a separate constructive witness that can invert a ranking (gauge_leak_inverts_branch_ranking), and 10 concrete formulas reduce to kernel-verified zero-axiom ([]) ACCEPT/REJECT verdicts."
+    evidence: "gauge_unit_verifier.layer1_lean_formal_proofs"
+
+  - id: C3_streaming_vjp_rademacher_mxfp4
+    tier: proved
+    statement: "In Lean 4.37.1 (20 public theorems; 12 headline #print axioms audits), abstract pure-function reverse-composition and batched K-draw fold identities match monolithic composition at arbitrary depth L, arbitrary-dimension Rademacher Fisher trace estimation is unbiased, parent-residual normalization is scale-invariant, and OCP MXFP4 E2M1/UE8M0 bounds and nibble roundtrips are exact."
+    evidence: "StreamingFisherEquiv.lean"
+
+  - id: C4_gauge_runtime_8_models
+    tier: certified
+    statement: "Across 8 pretrained models (5 architecture families) in float64, automatic residual-conservation graph discovery achieves residual <= 1e-12 (0.00e+00 max reported), rejects 744/744 injected miswired post-norm hooks fail-closed, passes 40/40 valid formula rescale checks empirically (Spearman rho = 1.0000, max_rel_diff <= 7.1e-7), and rejects 32/32 broken formulas."
+    evidence: "gauge_unit_verifier.summary"
+
+  - id: C5_op6b_11_models_transfer
+    tier: numerical
+    statement: "Across 11 models (9 architecture families, 141 layers, disjoint calibration/evaluation splits), the fitted 2-feature predictor Tier2_CalibSens2 = (downstream_sens, coupled_product) reaches LOAO rho = +0.5451 (R^2 = +0.3999, BH q = 0.0012 across five primary tiers, 10/11 positive; bert-base-uncased negative at -0.1119) on log_kl_rank1 and LOAO rho = +0.6055 (R^2 = +0.5260, 11/11 positive) on log_kl_op6f. Run 1 combined Tier 1 + 2 pipeline took 3.5891s (26.78x faster than 96.1128s weight SVDs, 3.93x faster than 14.0956s Rank-1 probing; Run 2: 4.5046s vs 106.1061s / 19.5504s). The incremental Fisher backward stage alone took 1.1414s in Run 1 (84.2x vs SVDs, 12.35x vs Rank-1 probing; Run 2: 1.4513s)."
+    evidence: "op6b_activation_fragility.op6b_crucible"
+
+  - id: C6_frontier_atlas_9_live_models
+    tier: numerical
+    statement: "On a single 1x NVIDIA H200 (141 GiB), 9/10 December 2026 frontier models (20B to 1.1T total parameters, 382 effective / 358 physical layers) pass Canary-1 coherence checks. On 14 predictor-stratified sampled layers per model (126 total; including endpoints, top-3 and bottom-3 predicted layers, and a depth grid), zero-shot predictions match the highest measured Rank-1 KL on 6/9 models. Across the 6 standard-residual 20B-119B models on this sampled subset, mean Rank-1 rho = +0.866, mean Op6-F rho = +0.811, and mean AUROC = 0.921. DeepSeek-V4.1-Flash-1214 peaked at 129.824 GiB allocated (136.629 GiB reserved), exceeding its 31.65 GiB preflight estimate and 119.85 GiB planning ceiling."
+    evidence: "frontier_live_h200_master"
+
+  - id: C7_cross_scale_20_models_and_gini
+    tier: numerical
+    statement: "Across 20 models (3.4M to 1.1T full span, 323,529x; 82M to 1.1T across 13 causal LMs, 13,415x; 523 effective layers), we detect no statistically significant association between Gini(exp(downstream_sens)) and log10(N) (slope = +0.0161/dec, 95% CI [-0.0132, +0.0551], Pearson perm p = 0.3658, Spearman rho = +0.0451, p = 0.8595), while measured live-edit Gini(kl_r1) shows a borderline positive slope (+0.0506/dec, 95% CI [+0.0040, +0.1076], Pearson r = +0.4461, p = 0.0501). Observationally, the two 4-lane HC models (0.081, 0.107; mean 0.094) exhibit 3.5x lower mean sensitivity Gini than the seven 1-lane frontier models (0.329)."
+    evidence: "cross_scale_synthesis.fragility_concentration_scaling"
+
+  - id: C8_sinkhorn_hc_depth_inversion
+    tier: numerical
+    statement: "7/7 single-lane frontier models show aligned depth-trend signs between downstream_sens and log_kl_rank1 (mean |slope| = 1.728), whereas both 4-lane HC models exhibit 14.5x smaller mean absolute depth slope (0.119). On DeepSeek-V4.1-Flash-1214, downstream_sens drifts mildly positive with depth (rho = +0.247) while sampled live KL declines (rho = -0.429, and -0.786 excluding L39), yielding a Simpson-like marginal-to-partial sign reversal after adjusting ranked scores for relative depth and boundary depth (marginal Rank-1/Op6-F rho = -0.1956/-0.2659 -> partial pRho = +0.5384/+0.4934), while L39 (+3.96 population sigma in downstream_sens) matches the highest measured KL among the 14 sampled layers."
+    evidence: "cross_scale_synthesis.sinkhorn_hc_depth_inversion"
+
+  - id: C9_mixed_precision_cross_validation
+    tier: numerical
+    statement: "In a separate 4-model mixed-precision benchmark (gpt2, SmolLM2-360M, NuExtract-1.5-tiny, LFM2.5-1.2B-Instruct) over 32 matched block/branch budgets, op6b_kkt_scalar beats local_out_mse_kkt in 23/24 budgets (-17.77% geom-mean KL) on {3b,4b} and 31/32 budgets (-27.26% geom-mean KL) across {2b,3b,4b}. On hybrid LFM2.5-1.2B-Instruct branches, op6b_kkt_scalar_3b achieves Spearman rho = +0.7958 (Signed-RHT) and +0.8996 (RTN) versus -0.0059 and +0.2089 for local_out_mse_3b."
+    evidence: "mixed_precision_cross_validation"
+
+  - id: C10_ergo_1_1t_partial_rho_limit
+    tier: not_claimed
+    statement: "We do not claim depth-controlled partial correlation superiority on Amazon-FMR/Ergo 1.1T (2,063.5 GiB unpacked BF16 streamed in 22.2 GiB allocated VRAM vs 15.5 GiB preflight estimate): marginal Rank-1/Op6-F rho = +0.4857/+0.5297 and drift rho = +0.7670 on 14 sampled layers, but partial pRho adjusted for relative and boundary depth is negative (-0.2854/-0.7055) alongside strong depth correlation (rho = +0.826) and Top-1 miss (L49 predicted vs L34 sampled live)."
+    evidence: "frontier_live_h200_master"
+
+  - id: C11_glm_5_3_flash_paused
+    tier: not_claimed
+    statement: "The 10th target model, zai-org/GLM-5.3-Flash, has no sealed full-scan receipt: it passed CUDA smoke (native max diff 0.0, VJP max diff 0.0001206) and key-mapping audits (L0 24/24, L3 29/29, L4 28/28) but was paused cleanly under the cloud GPU runway guardrail ($2.04 remaining / ~22.5 min vs ~28 min required)."
+    evidence: "glm_5_3_flash_status_receipt"
+
+  - id: C12_2bit_negative_control_and_scope
+    tier: not_claimed
+    statement: "At nominal 3.00 bpw with {2,3,4}-bit options (Signed-RHT, effective ~3.24-3.25 bpw), the reverse negative control yielded uniform 3-bit allocations and beat op6b_kkt_scalar in 3/4 block settings and 2/4 branch settings (tied 1/4 each, lost 1/4 branch), motivating live KL validation when permitting 2-bit units. Sub-2.5 bpw budgets were not evaluated. Nor do we claim causal effects of residual topology, exhaustive model-wide Top-1 rankings on frontier models, full orthogonal/GL(d) gauge coverage, exact invariance of epsilon-stabilized floats, or Lean verification of PyTorch execution/GPU kernels."
+    evidence: "mixed_precision_cross_validation, gauge_unit_verifier, StreamingFisherEquiv.lean"

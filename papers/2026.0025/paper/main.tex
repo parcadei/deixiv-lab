@@ -1,0 +1,431 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.69in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.6ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.25ex minus 0.1ex}{0.35ex plus 0.1ex}
+
+\setlength{\parskip}{0.26em}
+\setlength{\parindent}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Sparse Transcoders, RoPE Routing, and Auto-Interpretability}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Sparse Transcoder Shortcut Hallucinations,\\Pure-Rank RoPE Routing, and Gauge-Centered\\Auto-Interpretability}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}\small
+\noindent When do sparse dictionary explanations preserve the true causal mechanisms inside transformers, and how can automated audits catch hidden shortcuts, unmodeled attention routing, spurious feature labels, and artificial dictionary splits?
+\textbf{Methods.} We unify two formal-and-empirical verification suites backed by \LeanTotalPub{} public \LeanToolchain{} theorems (plus \LeanTotalPriv{} private helper). First, across four pretrained architectures (\texttt{distilgpt2}, \texttt{gpt2}, \texttt{SmolLM2-360M}, and \texttt{bert-base-uncased}), we train \NTranscoders{} transcoders under uniform $L_1$, amortized $L_1$, and skip-disabled rules, audit intermediate causal mediation with an unlabeled path-commutator, and benchmark matrix-free $O(Fr)$ factored bilinear query-key routing (including pure rank-$r$ per-offset rotary embeddings) against live PyTorch interventions. Second, across \texttt{distilgpt2}, \texttt{gpt2}, and \texttt{ESM-2-8M}, we test bidirectional necessity-and-sufficiency certification (\texttt{CFC}) on \HThreeNHyp{} sparse autoencoder hypotheses under identical calibration, and separate artificial feature splitting from semantic hierarchy using softmax-gauge-centered downstream Jacobians.
+\textbf{Results.} All \LeanTotalPub{} public theorems compile with \LeanSorry{} \texttt{sorry} and \LeanCustomAxioms{} custom axioms. Amortized $L_1 = 3.0$ raises skip-shortcut fraction to $0.773$--$0.825$ and reduces mediation recovery to $-0.0010$--$0.0045$ (uniform $L_1 = 3.0$: $0.0174$--$0.0968$); the path-commutator flags below-median recovery at AUROC \PooledRawCommAUROC{} pooled raw (\PooledStdCommAUROC{} within-model standardized; partial $\rho = \PooledRawPartialRho{}$ and $\PooledStdPartialRho{}$), while clean output KL fails (\PooledRawKLAUROC{} raw, \PooledStdKLAUROC{} standardized). Pure rank-$r$ rotary routing matches live probabilities at uncentered shift $R^2 = \SmolRoPEREight{}/\SmolRoPERSixteen{}/\SmolRoPERThirtyTwo{}$ ($r = 8/16/32$) with \NBoundViol{}/\NBoundChecks{} numerical spectral-bound violations and $\le \MaxJointErr{}$ joint patch parity error; on a separate synthetic $64$-query non-RoPE benchmark, factored execution beats dense GEMM by \SpeedupFourKMin{}--\SpeedupFourKMax{} at $F = 4096$. Raw \texttt{CFC} attains AUROC \HThreeCFCAUROC{} (calibrated probability AUROC $0.8895$), calibrated Brier \HThreeCFCBrier{}, and TPR@0\%FPR \HThreeCFCTPR{} (\HThreeTPRRatio{} above observational top-$K$ precision \HThreeTopKTPR{}). Softmax-gauge centering lowers leading rank-$1$ Jacobian energy from $97.7\%$--$99.3\%$ to $13.2\%$--$16.3\%$ on GPT-2 models, and gauge-centered JVP alignment reaches AUROC \HThreeVJPAUROC{} (\texttt{GSHI}: \HThreeGSHIAUROC{}) versus naive decoder cosine \HThreeCosAUROC{}.
+A separate live check on Qwen3-14B found that a public layer-20 transcoder missed more than 61\% of the measured path effect despite having no affine skip. Accounting for relative position nearly reproduced the attention response; ignoring rotation gave negative $R^2$.
+\textbf{Scope.} Lean proves finite integer algebra (including Frobenius-residual single-sided Q--K bounds) rather than floating-point execution or spectral $\sigma_{r+1}$ bounds; strict out-of-vocabulary splits lower transcoder $R^2$ (\ObsRTwoMin{}--\ObsRTwoMax{}); synthetic factored timing wins only above $F = 2048$; single-axis necessity slightly beats \texttt{CFC} on pooled Brier ($0.1199$ vs.\ \HThreeCFCBrier{}); and zero raw \texttt{CFC} scores map to calibrated probabilities $0.2465$--$0.3137$.
+\end{abstract}
+
+\section{Why Sparse Explanations Mislead}
+
+Sparse dictionaries promised to turn dense transformer activations into readable parts, yet observational fit hides four distinct causal failures. First, cross-layer transcoders (CLTs) allow early features to jump straight to late layers \citep{ameisen2025circuit}, so sparsity pressure rewards one-hop shortcuts that preserve clean output loss while bypassing intermediate layers. Second, MLP-only replacement models freeze attention patterns, leaving query-key routing invisible even when sparse interventions reshape attention logits. Third, automated interpretability pipelines score natural-language labels using correlated feature activations \citep{paulo2024autointerp}, letting confounded labels earn high observational precision while failing causal tests. Fourth, widening a sparse autoencoder (SAE) dictionary from $1\times$ to $8\times$ breaks single features into smaller children, and raw decoder cosine cannot tell artificial duplicates apart from genuine semantic refinements.
+
+Volume~I of this monograph diagnosed those structural limits across architectures and recast neural perturbations in geometric terms \citep{volumeI2026fourwalls,volumeI2026glassstandard,volumeI2026stratifiedbundles,volumeI2026maurercartan}. That foundation tells us where post-hoc surrogates lose causal fidelity, but practitioners still need verifiable tests that separate real internal circuits from convenient approximations. This paper converts all four failure modes into exact finite-dimensional algebraic theorems in \LeanToolchain{} and tests the two primary suites on pretrained language and protein transformers under strict post-truncation data disjointness.
+
+Each failure shares a single root cause: an observational score collapses two mechanisms that diverge under intervention. A one-hop skip edge and a two-hop causal chain produce the same clean output on unpatched inputs, so clean KL divergence stays blind when mediation collapses. A constant shift across vocabulary logits leaves softmax probabilities identical, so uncentered output Jacobians spend nearly all Frobenius energy on an invisible gauge mode. Naming those blind spots first lets us replace heuristic surrogates with targeted, falsifiable diagnostics.
+
+We present four scoped contributions tied to sealed SHA-256 receipts:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Formal Verification (\S\ref{sec:lean}):} We prove \LeanTotalPub{} public theorems (plus \LeanTotalPriv{} private helper) in \LeanToolchain{} with \LeanSorry{} \texttt{sorry}, zero \texttt{native\us{}decide}, zero floating-point types, and \LeanCustomAxioms{} custom axioms, covering shortcut non-identifiability, bilinear attention error bounds, strictly proper calibration regret, super-additive split deletion, and softmax-gauge annihilation.
+  \item \textbf{Shortcut Auditing and Pure-Rank RoPE Routing (\S\ref{sec:h21}):} Across \NTranscoders{} transcoders and \NLiveInt{} live PyTorch attention interventions on four architectures, we verify that clean KL stays blind to mediation collapse, validate the unlabeled path-commutator audit under both raw and within-model standardized pooling, and certify matrix-free $O(Fr)$ query-key routing (including exact per-offset rotary embeddings) with \NBoundViol{}/\NBoundChecks{} spectral bound violations.
+  \item \textbf{Calibrated Auto-Interp and Gauge-Centered Splitting (\S\ref{sec:h23}):} Across \texttt{distilgpt2}, \texttt{gpt2}, and \texttt{ESM-2-8M}, we show bidirectional \texttt{CFC} beats every observational baseline under identical calibration, uncover strong leading rank-$1$ dominance in raw causal-LM Jacobians, and achieve \HThreeVJPAUROC{} AUROC separating artificial splits from semantic hierarchies on strictly disjoint splits.
+  \item \textbf{Transparent Boundaries and Reproducibility (\S\ref{sec:verify}):} We report every negative control and attenuation alongside measured positive findings, sealing both upstream receipts via verify-twice SHA-256 digests and automated asset parity tests.
+\end{enumerate}
+
+\section{Four Formal Failure Modes}
+\label{sec:formalism}
+
+Before stating machine-checked proofs or empirical scores, we fix the four mathematical objects that unify both suites. Transcoder circuits compose layerwise maps with optional skip edges; attention heads act as bilinear operators between query and key dictionaries; explanation certificates score both necessity and sufficiency under proper loss; and feature-lineage audits project downstream Jacobians off the softmax-invariant constant shift.
+
+\subsection{Shortcuts and Bilinear Attention}
+
+Consider a three-slot causal chain with early, middle, and target residual blocks representing MLP layers $l_1 < l_2 < l_3$. A pure layer transcoder (PLT) restricts each layer's sparse code $z_i$ to write only into its local output slot $i$ \citep{dunefsky2024transcoders}. A cross-layer transcoder (CLT) permits skip decoders $W_{\mathrm{dec}}[s \to t] z_s$ for all $s \le t$ \citep{ameisen2025circuit}. When an intermediate patch shifts the middle state by $\Delta h_2$ while holding the early input fixed, any one-hop skip edge $W_{\mathrm{dec}}[1 \to 3] z_1$ depends only on slot $1$ and cancels identically in the output difference. Consequently, adding $L_1$ sparsity penalties creates a structural bias: replacing a two-hop chain through slot $2$ with a direct skip from slot $1$ to slot $3$ avoids paying middle-layer sparsity cost while matching clean target outputs.
+
+To detect shortcut collapse without running expensive counterfactual patches at deployment time, we evaluate an unlabeled on-manifold \emph{path-commutator defect} on calibration prompts. Let $T_{1 \to 3}$ denote the end-to-end transcoder map and let $T_{2 \to 3} \circ T_{1 \to 2}$ denote the mediated path passing through the middle slot. When a CLT routes cleanly through intermediate features, perturbing the middle slot produces matching shifts in the composed surrogate and the real target output; when it relies on skips, the mediated branch vanishes while clean reconstruction still appears healthy. We measure the resulting mediation recovery defect on calibration data and test whether it predicts true counterfactual collapse on strictly disjoint evaluation prompts.
+
+MLP-only transcoders freeze attention weights, dropping query-key interaction pathways entirely. For attention head $h$ with dimension $d_h$, query matrix $W_Q$, key matrix $W_K$, and relative rotary transformation $R(\Delta)$ \citep{su2021roformer} at offset $\Delta = j - i$, the bilinear operator acting on sparse query dictionary $D_Q \in \mathbb{R}^{d \times F}$ and key dictionary $D_K \in \mathbb{R}^{d \times F}$ is
+\begin{equation}
+\label{eq:bilinear_qk}
+B_h(\Delta) = \frac{1}{\sqrt{d_h}} D_Q^\top W_Q^\top R(\Delta) W_K D_K \in \mathbb{R}^{F \times F}.
+\end{equation}
+Materializing $B_h(\Delta)$ densely costs $O(F^2)$ memory and query work, which becomes prohibitive as $F$ grows. Instead, we compute a thin QR factorization of the projected dictionaries $W_Q D_Q$ and $W_K D_K$ and extract a rank-$r$ singular value decomposition (or randomized Krylov approximation \citep{halko2011finding}) inside the $d_h$-dimensional head core. Storing $U_r \in \mathbb{R}^{F \times r}$ and $V_r \in \mathbb{R}^{F \times r}$ lowers memory and query cost to $O(Fr)$, strictly smaller whenever $2r < F$. On rotary heads, applying the core rotation $R(\Delta)$ at each causal offset $j \le i$ yields a pure rank-$r$ operator at every offset without falling back to full-rank tables. Moreover, exact bilinear perturbation expands as $\Delta u^\top B_h v + u^\top B_h \Delta v + \Delta u^\top B_h \Delta v$, retaining the joint cross-term. In \LeanToolchain{}, we prove squared Frobenius-residual bounds $(\Delta_{\mathrm{true}} - \Delta_{\mathrm{approx}})^2 \le \|G - PQ^\top\|_F^2 \|\Delta u\|_2^2 \|v\|_2^2$ separately for single-sided query and key perturbations; separately, our numerical PyTorch suite checks the tighter spectral operator-norm bound $\sigma_{r+1} \|\Delta u\|_2 \|v\|_2$ against live single-sided perturbations.
+
+\subsection{Certification and Gauge Splitting}
+
+Automated interpretability labels map an SAE latent $z_j$ to a natural-language concept $C$. Under observational evaluation, precision and Pearson correlation rise whenever a spurious tag $S$ co-occurs frequently with $C$. A hypothesis can earn high observational precision even when $z_j$ carries zero causal effect on $C$. We replace observational correlation with a bidirectional causal faithfulness certificate (\texttt{CFC}) built from two interventions on held-out prompts: ablation necessity $N(j, C) = \Delta_C\big(\mathrm{do}(z_j = 0)\big)$ and clamping sufficiency $S(j, C) = \Delta_C\big(\mathrm{do}(z_j = \alpha_{\mathrm{cal}})\big)$. In \LeanToolchain{}, we define \texttt{cfcScore nec suf cal := min nec suf * cal} over natural numbers; in floating-point experiments, we normalize both causal effects to $[0, 1]$ and scale by the calibration reliability factor $c_{\mathrm{cal}} = 1 - \mathrm{Brier}_{\mathrm{cal}}$ ($0.868$--$0.894$ across models):
+\begin{equation}
+\label{eq:cfc}
+\mathrm{CFC}(j, C) = c_{\mathrm{cal}} \cdot \min\!\big(\tilde{N}(j, C),\, \tilde{S}(j, C)\big).
+\end{equation}
+Because a minimum vanishes whenever either argument is zero, raw \texttt{CFC} rejects both zero-sufficiency hallucinations and zero-necessity shortcuts. Note that fitting a downstream monotone logistic calibrator maps zero raw \texttt{CFC} values to strictly positive probabilities ($0.2465$--$0.3137$ here), so guaranteed zero rejection applies to the raw certificate rather than calibrated probabilities. When evaluated as probabilities, the Brier score $\mathbb{E}[(p - y)^2]$ \citep{brier1950verification} acts as a strictly proper scoring rule that penalizes overconfident hallucinated labels strictly more than honest uncertainty.
+
+When widening an SAE dictionary from $1\times$ to $8\times$, a parent latent breaks into child latents $(d_i, d_j)$ in two qualitatively distinct ways. An \emph{artificial split} clones a single functional direction with small orthogonal noise inside the downstream Jacobian's nullspace; naive decoder cosine $\cos(d_i, d_j)$ drops, yet both children produce identical downstream logit effects and co-firing siblings yield super-additive joint deletion ($\Delta L_{\mathrm{joint}}^2 > \Delta L_i^2 + \Delta L_j^2$). A \emph{semantic hierarchy} partitions genuinely distinct downstream concepts, yielding orthogonal Jacobian images and Pythagorean joint deletion ($\Delta L_{\mathrm{joint}}^2 \approx \Delta L_i^2 + \Delta L_j^2$).
+
+Computing the downstream output Jacobian $J_{\mathrm{out}} \in \mathbb{R}^{V \times d}$ against raw uncentered logits introduces a large linear blind spot. Adding any constant $c\mathbf{1}$ to all $V$ vocabulary logits leaves softmax probabilities completely unchanged. We remove this invariance via the softmax-gauge projection
+\begin{equation}
+\label{eq:gauge_center}
+J_{\mathrm{out}}^{\mathrm{gauge}} = \left(I - \frac{1}{V}\mathbf{1}\mathbf{1}^\top\right) J_{\mathrm{out}}.
+\end{equation}
+This projection annihilates every constant shift while preserving every pairwise logit margin $(z_a - z_b)$ exactly. Combining decoder cone cosine, gauge-centered directional Jacobian-vector product (JVP) alignment $\cos(J_{\mathrm{out}}^{\mathrm{gauge}} d_i, J_{\mathrm{out}}^{\mathrm{gauge}} d_j)$ (stored under legacy field key \texttt{cos\us{}vjp} in the upstream receipt), co-activation disjointness, and the quadratic deletion ratio $\Delta L_{\mathrm{joint}}^2 / (\Delta L_i^2 + \Delta L_j^2)$ defines the Geometric Splitting-vs-Hierarchy Index (\texttt{GSHI}).
+
+\section{Lean 4 Proof Suite}
+\label{sec:lean}
+
+We formalize all core finite-dimensional identities and inequalities across two zero-dependency \LeanToolchain{} modules compiled with \texttt{-DwarningAsError=true}. Both files contain \LeanSorry{} \texttt{sorry}, zero \texttt{native\us{}decide}, zero floating-point types, and depend exclusively on Lean's standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), audited by \texttt{\#print axioms} across every public theorem. Table~\ref{tab:lean_summary} summarizes the \LeanTotalPub{} public theorems (plus \LeanTotalPriv{} private helper \texttt{cs\us{}step\us{}aux}) grouped by role; the Appendix lists every individual theorem name and source line.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrr>{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+File & Group & Pub. & Priv. & Exact finite-dimensional statement proved \\
+\midrule
+\texttt{CltFaithfulnessQkRouting.lean} & Algebra \& norms & 14 & 1 & Finite sums, Cauchy--Schwarz, Frobenius and bilinear bounds \\
+ & CLT shortcuts & 10 & 0 & Skip cancellation, non-identifiability witness, $L_1$ bias, path commutator \\
+ & Bilinear Q--K & 14 & 0 & Exact pullback, intervention cross-term, low-rank bounds, $2Fr < F^2$ \\
+\midrule
+\texttt{AutoInterpSplittingCerts.lean} & Auto-interp \& \texttt{CFC} & 7 & 0 & Observational blindness, quotient descent, \texttt{CFC} separation \\
+ & Brier scoring & 5 & 0 & Decomposition, strict proper regret, unique minimizer, overconfidence \\
+ & Vector/sum helpers & 20 & 0 & Finite sums, inner products, linear operator identities \\
+ & Splitting \& gauge & 13 & 0 & Nullspace jitter, super-additive vs.\ Pythagorean gap, gauge centering \\
+\midrule
+\textbf{Total} & \textbf{2 zero-dep.\ files} & \textbf{83} & \textbf{1} & \textbf{All theorems within \{propext, Classical.choice, Quot.sound\}} \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Summary of all \LeanTotalPub{} public theorems (plus \LeanTotalPriv{} private helper) compiled under \LeanToolchain{} with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\us{}decide}, zero \texttt{Float}, and zero custom axioms. Source SHA-256 prefixes: \texttt{\HOneLeanHashShort{}} and \texttt{\HThreeLeanHashShort{}}.}
+\label{tab:lean_summary}
+\end{table}
+
+Three proof patterns anchor our empirical hypotheses. In \texttt{CltFaithfulnessQkRouting.lean}, \texttt{clt\us{}skip\us{}cancels\us{}under\us{}intermediate\us{}patch} and \texttt{clt\us{}l1\us{}sparsity\us{}shortcut\us{}dominance} prove that any one-hop skip vanishes under middle-layer patching while saving sparsity cost, and \texttt{path\us{}functoriality\us{}iff\us{}causal\us{}preservation} equates exact composition with faithful mediation. Three theorems in this file (\texttt{factor\us{}unique\us{}of\us{}surjective}, \texttt{finSum\us{}congr}, and \texttt{two\us{}hop\us{}functorial\us{}composition}) require zero axioms at all. In \texttt{AutoInterpSplittingCerts.lean}, \texttt{nullspace\us{}jitter\us{}lowers\us{}decoder\us{}cos\us{}preserves\us{}vjp} proves that adding orthogonal nullspace noise fools decoder cosine without moving the downstream JVP, while \texttt{gauge\us{}center\us{}annihilates\us{}constant\us{}shift} and \texttt{gauge\us{}center\us{}preserves\us{}margins} justify Equation~\eqref{eq:gauge_center}.
+
+\section{Transcoder Shortcuts and RoPE}
+\label{sec:h21}
+
+We now test the first Lean module on four pretrained transformers loaded offline in eager mode: \texttt{distilgpt2} \citep{huggingface2019distilgpt2} (6L Pre-LN GELU distilled from GPT-2 following \citet{sanh2019distilbert}, layers $[1,3,5]$, Q--K layer $3$), \texttt{gpt2} (12L Pre-LN GELU, layers $[2,6,10]$, Q--K layer $6$), \texttt{HuggingFaceTB/SmolLM2-360M} \citep{allal2025smollm2} (32L GQA 15/5, RoPE, RMSNorm, SwiGLU, layers $[10,14,18]$, Q--K layer $14$), and \texttt{bert-base-uncased} \citep{devlin2019bert} (12L bidirectional Post-LN GELU, layers $[2,6,10]$, Q--K layer $6$). Post-truncation non-special token ID sets across train, calibration, and evaluation splits satisfy strict $0/0/0$ pairwise overlap for every tokenizer.
+
+\subsection{CLT Shortcuts and Path-Commutator}
+
+We train \NTranscoders{} transcoders ($F = 192$, 2 seeds per setting) across three families: uniform-$L_1$ CLT with weights $(1.0, 1.0, 1.0)$ and $\lambda \in \{0.0, 0.25, 1.0, 3.0\}$, cross-layer amortized-$L_1$ CLT with weights $(0.2, 1.2, 1.6)$ and $\lambda \in \{0.25, 1.0, 3.0\}$ reflecting early-feature amortization across downstream layers, and skip-disabled PLT. Every trained transcoder strictly lowers its objective ($\text{loss}_{\mathrm{end}} < \text{loss}_{\mathrm{start}}$), and every live intermediate patch preserves early-layer invariance ($\text{max drift} = \MaxEarlyDrift{}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_clt_shortcut_audit.pdf}
+\caption{Cross-layer transcoder shortcut collapse and unlabeled path-commutator auditing across \NTranscoders{} trained transcoders (4 architectures, $0/0/0$ token overlap; source: \texttt{code/data/receipts.json}). \textbf{(a)} Raising $L_1$ pressure shifts weight onto one-hop skip edges and drives intermediate causal mediation recovery down; hollow markers show amortized $L_1 = 3.0$ ($0.773$--$0.825$ skip, $-0.0010$--$0.0045$ recovery). \textbf{(b)} AUROC detecting below-median mediation recovery (balanced median split within each cohort): the unlabeled calibration path-commutator stays between $0.967$ and $1.000$ per model, whereas clean output KL stays blind or inverted on non-SmolLM2 models ($0.174$--$0.355$ per model; pooled raw $0.284$, pooled std.\ $0.399$; \texttt{SmolLM2-360M} $0.810$).}
+\label{fig1:clt_shortcut}
+\end{figure}
+
+For binary auditing, we define mediation \emph{collapse} as a balanced median split within each cohort ($y = 1$ when mediation-recovery defect is strictly worse than the cohort median), rather than asserting strictly zero mediation. Figure~\ref{fig1:clt_shortcut} and Table~\ref{tab:clt_results} confirm the predicted shortcut shift on every architecture. Raising uniform $L_1$ from $0.0$ to $3.0$ increases skip fraction from $0.318$--$0.506$ up to $0.452$--$0.677$ and drives causal mediation recovery down to $0.0174$--$0.0968$. Under amortized $L_1 = 3.0$, skip fraction climbs to $0.773$--$0.825$ and intermediate mediation virtually vanishes ($-0.0010$ to $0.0045$). Clean replacement-model output KL fails to flag that collapse on three of four models and both pooled cohorts (pooled raw AUROC \PooledRawKLAUROC{}, pooled standardized \PooledStdKLAUROC{}), because shortcut CLTs achieve lower clean KL while erasing intermediate causal flow.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model / Cohort & Skip ($\lambda{=}0\!\to\!3$ / am.) & Med.\ ($\lambda{=}0\!\to\!3$ / am.) & Comm. & Obs.\ $R^2$ & Clean KL & $\rho(\mid R^2)$ \\
+\midrule
+\texttt{distilgpt2} & $0.506\!\to\!0.677$ / $0.777$ & $0.252\!\to\!0.077$ / $0.005$ & $0.983$ & $1.000$ & $0.355$ & $+0.870$ \\
+\texttt{gpt2} & $0.401\!\to\!0.452$ / $0.773$ & $0.177\!\to\!0.097$ / $-0.001$ & $1.000$ & $0.983$ & $0.281$ & $+0.915$ \\
+\texttt{SmolLM2-360M} & $0.318\!\to\!0.588$ / $0.825$ & $0.208\!\to\!0.035$ / $0.001$ & $0.992$ & $0.959$ & $0.810$ & $+0.869$ \\
+\texttt{bert-base-uncased} & $0.322\!\to\!0.627$ / $0.784$ & $0.098\!\to\!0.017$ / $0.000$ & $0.967$ & $0.959$ & $0.174$ & $+0.850$ \\
+\midrule
+Pooled raw ($N{=}88$) & -- & -- & \textbf{\PooledRawCommAUROC{}} & \PooledRawObsAUROC{} & \PooledRawKLAUROC{} & \textbf{\PooledRawPartialRho{}} \\
+Pooled std.\ ($N{=}88$) & -- & -- & \textbf{\PooledStdCommAUROC{}} & \PooledStdObsAUROC{} & \PooledStdKLAUROC{} & \textbf{\PooledStdPartialRho{}} \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{CLT one-hop shortcut collapse and path-commutator faithfulness audit (\NTranscoders{} transcoders, \NPerm{} permutations, $0/0/0$ post-truncation token overlap). Per-model and pooled metrics trace directly to \texttt{code/data/receipts.json}. All path-commutator AUROCs have one-sided permutation $p = 0.0005$.}
+\label{tab:clt_results}
+\end{table}
+
+Two nuances matter for honest interpretation. First, in raw cross-model pooling, the path-commutator beats observational $R^2$ error by $+\PooledRawGainPP{}$ percentage points (\PooledRawCommAUROC{} vs.\ \PooledRawObsAUROC{}); after within-model standardization removes cross-architecture $R^2$ scale differences, both scores tie closely (\PooledStdCommAUROC{} vs.\ \PooledStdObsAUROC{}, $+0.05$~pp). Even when controlling for observational $R^2$, however, the path-commutator keeps strong partial Spearman correlation with true mediation failure ($+0.850$ to $+0.915$ per model; \PooledRawPartialRho{} pooled raw, \PooledStdPartialRho{} pooled standardized). Second, enforcing strict $0/0/0$ token overlap on a small corpus depresses target reconstruction $R^2$ (\ObsRTwoMin{}--\ObsRTwoMax{}), so absolute mediation magnitudes stay modest relative to in-distribution training.
+
+\subsection{Pure-Rank RoPE Routing}
+
+Next we test our matrix-free $O(Fr)$ bilinear query-key factorization across \NLiveHeads{} active attention heads ($4$ heads per model) and \NLiveInt{} live PyTorch interventions ($96$ per model) using learned $F = 384$ sparse dictionaries. On \texttt{SmolLM2-360M}, we apply the exact rotary core $R(\Delta)$ at every causal key offset $j \le \text{pos}_q$ strictly inside rank $r$, with zero full-rank fallback.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_bilinear_qk_rope_scaling.pdf}
+\caption{Matrix-free $O(Fr)$ bilinear Q--K routing across \NLiveHeads{} live heads and \NLiveInt{} interventions (source: \texttt{code/data/receipts.json}). Attention $R^2$ denotes uncentered shift energy $1 - \|y - \hat{y}\|_2^2 / \|y\|_2^2$. \textbf{(a)} Live attention-logit $R^2$ for exact factored thin-QR SVD (solid) and randomized Krylov ($q=2$, open markers) against the frozen-attention MLP-only baseline ($0.000$). Pure rank-$r$ per-offset rotary factors on \texttt{SmolLM2-360M} reach probability $R^2 = \SmolRoPEREight{}/\SmolRoPERSixteen{}/\SmolRoPERThirtyTwo{}$. \textbf{(b)} Separate synthetic $64$-query non-RoPE benchmark: dense-to-factored net wall-clock speedup including factorization build crosses $1.0\times$ between $F = 2048$ and $F = 4096$ (\SpeedupFourKMin{}--\SpeedupFourKMax{} at $F = 4096$), while memory reduction ($8\times$--$256\times$) holds whenever $2r < F$.}
+\label{fig2:bilinear_qk}
+\end{figure}
+
+Figure~\ref{fig2:bilinear_qk} and Table~\ref{tab:qk_results} show high live fidelity alongside exact numerical parity. Full bilinear pullback matches live PyTorch attention probabilities within $\le \MaxQKErr{}$ for single-sided edits and $\le \MaxJointErr{}$ for joint query-and-key patches. At $r = 32$, factored SVD captures $0.856$--$0.931$ of live attention-logit variance across all four architectures while the frozen-attention MLP-only baseline scores exactly $0.000$. Randomized Krylov ($q = 2$) tracks exact factored SVD within $\le \MaxKrylovDiff{}$ logit $R^2$ across every model and rank.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & Q--K err. & Joint err. & MLP $R^2$ & $r{=}8$ logit & $r{=}16$ logit & $r{=}32$ logit & $r{=}32$ prob. & Violations \\
+\midrule
+\texttt{distilgpt2} & $1.39{\times}10^{-6}$ & $1.55{\times}10^{-6}$ & $0.000$ & $0.827$ & $0.868$ & $0.885$ & $0.770$ & $0 / 288$ \\
+\texttt{gpt2} & $2.69{\times}10^{-6}$ & $2.40{\times}10^{-6}$ & $0.000$ & $0.772$ & $0.819$ & $0.856$ & $0.852$ & $0 / 288$ \\
+\texttt{SmolLM2-360M} & $3.64{\times}10^{-6}$ & $3.20{\times}10^{-6}$ & $0.000$ & $0.910$ & $0.921$ & $0.931$ & $0.936$ & $0 / 288$ \\
+\texttt{bert-base-uncased} & $1.83{\times}10^{-6}$ & $1.10{\times}10^{-6}$ & $0.000$ & $0.876$ & $0.867$ & $0.896$ & $0.482$ & $0 / 288$ \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Live PyTorch Q--K intervention fidelity and certified spectral error checks (\NLiveHeads{} active heads, \NLiveInt{} interventions, \NBoundChecks{} total rank checks; source: \texttt{code/data/receipts.json}).}
+\label{tab:qk_results}
+\end{table}
+
+On rotary-equipped \texttt{SmolLM2-360M}, pure rank-$r$ per-offset softmax evaluation yields attention-probability $R^2$ of \SmolRoPEREight{} ($r=8$), \SmolRoPERSixteen{} ($r=16$), and \SmolRoPERThirtyTwo{} ($r=32$; Krylov \SmolRoPEKrylovThirtyTwo{}). Ablating relative rotation $R(i)^\top R(j)$ to naive $R = I$ drops $R^2$ from \RoPEExactRTwo{} to \RoPEUnrotRTwo{}, confirming that displacement-aware core rotation matters even at small sequence lengths. Across all \NBoundChecks{} checks, the numerical operator-norm spectral bound logs \NBoundViol{} violations (distinct from Lean's Frobenius-residual theorems), though it remains conservative (\BoundLooseMin{}--\BoundLooseMax{} looser than empirical maximum error) because sparse codes rarely align with trailing singular vectors. Two practical limits also stand out: on \texttt{bert-base-uncased}, small mean probability shifts ($4.0\times 10^{-4}$) keep $r = 32$ probability $R^2$ ($0.482$) below logit $R^2$ ($0.896$); and on a separate synthetic $64$-query non-RoPE timing benchmark (not live per-offset rotary execution), dense GEMM beats thin-QR for $F \le 2048$ (\SpeedupSmallMin{}--\SpeedupSmallMax{}), crossing break-even before $F = 4096$ (\SpeedupFourKMin{}--\SpeedupFourKMax{} speedup, $64\times$--$256\times$ memory compression).
+
+\section{Auto-Interp and Feature Splitting}
+\label{sec:h23}
+
+We now test the second Lean module across three pretrained models spanning two modalities: \texttt{distilgpt2} (layer $4/6$, $d = 768$), \texttt{gpt2} (layer $8/12$, $d = 768$), and protein masked language model \texttt{facebook/esm2\us{}t6\us{}8M\us{}UR50D} \citep{lin2023evolutionary} (layer $4/6$, $d = 320$). Every split passes strict post-truncation disjointness: zero row overlap and zero body $3$-gram overlap (text) or peptide $4$-mer overlap (protein) across train, calibration, and evaluation prompts. All $12$ TopK SAEs \citep{gao2024scaling} across width multipliers $\{1\times, 2\times, 4\times, 8\times\}$ strictly lower training loss and achieve evaluation $R^2$ in \SAERTwoMin{}--\SAERTwoMax{}.
+
+\subsection{Confounded Auto-Interp}
+
+To test whether observational explanation metrics survive confounding, we build \HThreeNHyp{} real trained $2\times$ TopK SAE hypotheses ($32$ per model: $16$ faithful causal pairs versus $16$ hallucination traps under $87.5\%$ observational concept-tag co-occurrence). Every method passes through the exact same calibration-only monotone logistic calibrator so Brier score, Brier skill, and expected calibration error (ECE) compare under identical calibration on held-out evaluation prompts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_cfc_calibration_trap.pdf}
+\caption{Identical \texttt{cal}-calibrated evaluation of automated interpretability scores across \HThreeNHyp{} hypotheses (\texttt{distilgpt2}, \texttt{gpt2}, \texttt{ESM-2-8M}; $87.5\%$ confounding; source: \texttt{code/data/receipts.json}). \textbf{(a)} Pooled raw-score AUROC and TPR@0\%FPR: raw \texttt{CFC} reaches \HThreeCFCTPR{} TPR@0\%FPR (\HThreeTPRRatio{} above observational top-$K$ precision at \HThreeTopKTPR{}). \textbf{(b)} Calibrated Brier score across every model and pooled cohort (lower is better); causal certificates lower pooled Brier from $0.212$--$0.232$ down to $0.120$--$0.139$ ($38\%$--$45\%$ relative drop vs.\ \texttt{Obs Combined}).}
+\label{fig3:cfc_calib}
+\end{figure}
+
+Figure~\ref{fig3:cfc_calib} and Table~\ref{tab:cfc_results} separate causal methods cleanly from observational ones. Observational top-$K$ precision achieves only \HThreeTopKAUROC{} AUROC, \HThreeTopKTPR{} TPR@0\%FPR, and \HThreeTopKBrier{} calibrated Brier, because high-precision spurious traps reach $0.750$--$0.875$ precision across the three models. Raw \texttt{CFC} jumps to \HThreeCFCAUROC{} AUROC ($p = 0.0005$; calibrated probability \texttt{prob\us{}cfc} reaches AUROC $0.8895$), \HThreeCFCTPR{} TPR@0\%FPR (\HThreeTPRRatio{} over top-$K$ precision; $3.4\times$ over combined observational calibrated \HThreeCombTPR{}), and \HThreeCFCBrier{} Brier (skill \HThreeCFCSkill{}, ECE \HThreeCFCECE{}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method (pooled, $n{=}96$) & AUROC & Perm.\ $p$ & TPR@0\%FPR & Cal.\ Brier & Brier skill & Cal.\ ECE \\
+\midrule
+Observational top-$K$ precision & \HThreeTopKAUROC{} & $0.0020$ & \HThreeTopKTPR{} & \HThreeTopKBrier{} & $+0.0731$ & $0.0951$ \\
+Observational Pearson $r$ & \HThreePearsonAUROC{} & $0.0015$ & $0.2708$ & $0.2118$ & $+0.1527$ & $0.0861$ \\
+Observational combined (cal.) & \HThreeCombAUROC{} & $0.0005$ & \HThreeCombTPR{} & \HThreeCombBrier{} & $+0.1072$ & $0.0890$ \\
+Causal sufficiency only & \HThreeSufAUROC{} & $0.0005$ & \HThreeSufTPR{} & \HThreeSufBrier{} & $+0.4447$ & $0.0978$ \\
+Causal necessity only & \HThreeNecAUROC{} & $0.0005$ & \HThreeNecTPR{} & \HThreeNecBrier{} & $+0.5202$ & $0.1137$ \\
+\textbf{\texttt{CFC} certificate (ours)} & \textbf{\HThreeCFCAUROC{}} & \textbf{0.0005} & \textbf{\HThreeCFCTPR{}} & \textbf{\HThreeCFCBrier{}} & \textbf{\HThreeCFCSkill{}} & \textbf{\HThreeCFCECE{}} \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Pooled (\HThreeNHyp{} hypotheses across \texttt{distilgpt2}, \texttt{gpt2}, and \texttt{ESM-2-8M}) auto-interpretability results under identical \texttt{cal}-only monotone logistic calibration (\NPerm{} permutations; source: \texttt{code/data/receipts.json}). Uncalibrated Brier scores remain archived in the upstream receipt.}
+\label{tab:cfc_results}
+\end{table}
+
+We highlight an explicit tradeoff visible in Table~\ref{tab:cfc_results}. Under this benchmark's confounding structure, single-axis causal necessity edges out raw \texttt{CFC} on pooled raw AUROC (\HThreeNecAUROC{} vs.\ \HThreeCFCAUROC{}; calibrated probability AUROC $0.8976$ vs.\ $0.8895$), calibrated Brier (\HThreeNecBrier{} vs.\ \HThreeCFCBrier{}), and TPR@0\%FPR (\HThreeNecTPR{} vs.\ \HThreeCFCTPR{}). Single-axis sufficiency, however, collapses to \HThreeSufTPR{} TPR@0\%FPR because spurious tags can mimic sufficiency without necessity. By taking $\min(\tilde{N}, \tilde{S})$, raw \texttt{CFC} pays a small calibration margin ($0.0085$ Brier) to guarantee zero-score rejection of both zero-necessity and zero-sufficiency hallucinations, matching the Lean theorems in \S\ref{sec:lean}; after logistic calibration, those $52$ zero raw certificates map to probabilities $0.2465$--$0.3137$.
+
+\subsection{Gauge-Centered Splitting}
+
+Finally, we audit downstream output Jacobians $J_{\mathrm{out}}$ over task probe vocabularies ($72$ single-token BPE targets on GPT-2 models; all $20$ standard amino acids on \texttt{ESM-2-8M}) computed on strictly disjoint train and calibration splits ($\cos(J_{\mathrm{train}}, J_{\mathrm{cal}}) = 0.984, 0.963, 0.884$). Before gauge centering, the leading rank-$1$ singular component captures $97.70\%$ of Frobenius energy on \texttt{distilgpt2} and $99.32\%$ on \texttt{gpt2} (Figure~\ref{fig4:gshi_gauge}(a)). Applying Equation~\eqref{eq:gauge_center} drops that leading rank-$1$ fraction to $13.17\%$ and $16.33\%$, consistent with strong constant-shift dominance along $\mathbf{1}$, while already-balanced \texttt{ESM-2-8M} moves only from $14.30\%$ to $15.64\%$. (Our receipt logs total leading rank-$1$ energy rather than a direct cosine with $\mathbf{1}$, and we do not isolate centering alone against an uncentered-JVP detector ablation.)
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_gshi_gauge_splitting.pdf}
+\caption{Leading rank-$1$ Jacobian energy reduction and disjoint-train feature-splitting discrimination (source: \texttt{code/data/receipts.json}). \textbf{(a)} Leading rank-$1$ Frobenius energy fraction of $J_{\mathrm{out}}$ drops sharply on both GPT-2 causal LMs after projecting off $\mathbf{1}\mathbf{1}^\top/V$. \textbf{(b)} On the $96$-pair non-circular splitting benchmark, naive decoder cosine (\HThreeCosAUROC{}, $p = 0.0910$) and co-activation disjointness (\HThreeCoActAUROC{}) fail near chance, whereas gauge-centered JVP reaches \HThreeVJPAUROC{} AUROC and \HThreeVJPTPR{} TPR@0\%FPR (\texttt{GSHI}: \HThreeGSHIAUROC{}).}
+\label{fig4:gshi_gauge}
+\end{figure}
+
+To avoid algebraic circularity, our controlled $96$-pair feature-splitting benchmark ($32$ per model: $16$ artificial splits vs.\ $16$ semantic hierarchies) perturbs artificial splits strictly along the trailing $32$ right singular vectors of the disjoint \emph{training} Jacobian $J_{\mathrm{out}}^{\mathrm{train}}$, never touching $J_{\mathrm{out}}^{\mathrm{cal}}$. Positive leak norms ($\|J_{\mathrm{out}}^{\mathrm{cal}} B_{\mathrm{null}}^\top\|_F = 0.0987, 0.1113, 0.0867$) confirm genuine out-of-sample evaluation. Table~\ref{tab:gshi_results} shows naive decoder cosine stays statistically null (\HThreeCosAUROC{}, $p = 0.0910$, TPR@0\%FPR $= 0.0000$) and co-activation disjointness fails (\HThreeCoActAUROC{}, $p = 0.9330$). Gauge-centered JVP reaches \HThreeVJPAUROC{} pooled AUROC ($1.0000$ on \texttt{distilgpt2} and \texttt{ESM-2-8M}; $0.9922$ on \texttt{gpt2}) and \HThreeVJPTPR{} TPR@0\%FPR, while \texttt{GSHI} achieves \HThreeGSHIAUROC{} AUROC.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & Pooled AUROC & Perm.\ $p$ & TPR@0\%FPR & \texttt{distilgpt2} & \texttt{gpt2} & \texttt{ESM-2-8M} \\
+\midrule
+Co-activation disjointness only & \HThreeCoActAUROC{} & $0.9330$ & $0.0000$ & $0.4062$ & $0.4688$ & $0.3750$ \\
+Naive decoder cosine only & \HThreeCosAUROC{} & $0.0910$ & $0.0000$ & $0.5312$ & $0.6875$ & $0.5312$ \\
+Quadratic deletion ratio only & \HThreeDelAUROC{} & $0.0005$ & $0.5000$ & $0.7344$ & $0.6953$ & $0.8008$ \\
+\texttt{GSHI} full tensor (ours) & \HThreeGSHIAUROC{} & $0.0005$ & \HThreeGSHITPR{} & $1.0000$ & $0.9531$ & $1.0000$ \\
+\textbf{Gauge-centered JVP only} & \textbf{\HThreeVJPAUROC{}} & \textbf{0.0005} & \textbf{\HThreeVJPTPR{}} & \textbf{1.0000} & \textbf{0.9922} & \textbf{1.0000} \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Controlled non-circular feature-splitting vs.\ semantic-hierarchy benchmark ($96$ pooled pairs, null jitter drawn strictly from disjoint $J_{\mathrm{out}}^{\mathrm{train}}$, deletion evaluated on held-out eval prompts; source: \texttt{code/data/receipts.json}).}
+\label{tab:gshi_results}
+\end{table}
+
+Regime means validate the Lean deletion law directly: co-firing artificial splits exhibit super-additive quadratic deletion ratios ($1.963$, $1.897$, and $1.759$ across models), whereas real sibling hierarchies stay Pythagorean ($0.975$, $1.008$, and $0.936$). On $96$ natural $1\times \to 2\times \to 4\times \to 8\times$ lineages filtered strictly on calibration prompts, \texttt{GSHI} classifies \HThreeNatSplit{} artificial splits ($\ge 0.65$), \HThreeNatBorder{} ambiguous borderline pairs ($0.35 < \text{GSHI} < 0.65$), and \HThreeNatHier{} semantic hierarchies ($\le 0.35$). One notable failure mode lowers \texttt{gpt2} \texttt{GSHI} TPR@0\%FPR to $0.3125$: the \emph{artificially parent-augmented} \texttt{geo\us{}europe}/\texttt{geo\us{}asia} pair (\texttt{hier\us{}parent\us{}inh\us{}2x}) scores $\cos_{\mathrm{dec}} = 0.634$, $\cos_{\mathrm{jvp}} = 0.943$, and $\text{GSHI} = 0.882$, whereas the unmodified real sibling pair (\texttt{hier\us{}sibling\us{}2x}) scores $\cos_{\mathrm{dec}} = 0.195$, $\cos_{\mathrm{jvp}} = 0.822$, and $\text{GSHI} = 0.695$. Both illustrate that a single-layer linear Jacobian cannot see nonlinear separation occurring downstream of layer~$8$.
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+We generate the paper assets from two upstream receipts, a separate live Qwen3-14B receipt and two zero-dependency Lean 4 files using one script (\texttt{code/build\us{}paper\us{}assets.py}). \texttt{make verify} rebuilds the pooled data, macros, metadata, four vector PDF and 300-DPI PNG figures, compiles this manuscript via \texttt{tectonic} with \texttt{SOURCE\us{}DATE\us{}EPOCH=0}, and runs parity tests in normal and optimized Python. Table~\ref{tab:verification} collects all sealed digests and invariant checks.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Artifact / Gate & Value / SHA-256 prefix & Status \\
+\midrule
+Track A receipt (\texttt{h2\us{}1\us{}clt\us{}qk}) & \texttt{\HOneHashShort{}\dots} (\HOneWallSec{}~s) & Verify-twice identical \\
+Track A Lean (\texttt{CltFaithfulnessQkRouting}) & \texttt{\HOneLeanHashShort{}\dots} (\LeanHOnePub{} pub., \LeanHOnePriv{} priv.) & \texttt{warningAsError}, 3 ax.-free \\
+Track B receipt (\texttt{h2\us{}3\us{}autointerp}) & \texttt{\HThreeHashShort{}\dots} (\HThreeWallSec{}~s) & Verify-twice identical \\
+Track B Lean (\texttt{AutoInterpSplittingCerts}) & \texttt{\HThreeLeanHashShort{}\dots} (\LeanHThreePub{} pub., 0 priv.) & \texttt{warningAsError}, core only \\
+Qwen3-14B live receipt & \texttt{\LiveHash{}\dots} & File SHA-256 verified \\
+Post-truncation disjointness & 0/0/0 tokens (A); 0 rows/3-g/4-mers (B) & Fail-closed pass (7/7) \\
+Training \& patch invariance & 88/88 transcoders, 12/12 SAEs, drift \MaxEarlyDrift{} & Fail-closed pass \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Sealed reproducibility digests, formal verification counts, and data-hygiene gates across both upstream tracks and this unified manuscript build.}
+\label{tab:verification}
+\end{table}
+
+\subsection{Frontier Scale-Up Verification}
+
+We tested the public transcoder
+\texttt{\LiveTranscoder{}} at layer~\LiveLayer{} of \texttt{\LiveModel{}}.
+It has no affine skip and the measured shortcut fraction was zero. Yet it recovered
+less than two fifths of the measured intervention effect (Table~\ref{tab:frontier}).
+The commutator detects a mismatch here, but does not identify its cause.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Calibration path & Value & Attention routing & $R^2$ \\
+\midrule
+Norm defect & $\LiveNorm$ & Exact relative rotation & $\LiveExact$ \\
+Recovery & $\LiveRecovery$ & No rotation & $\LiveNaive$ \\
+Recovery defect & $\LiveMiss$ & Factored SVD, rank 8 & $\LiveEight$ \\
+ & & Factored SVD, rank 16 & $\LiveSixteen$ \\
+ & & Factored SVD, rank 32 & $\LiveThirtyTwo$ \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Live Qwen3-14B check (seed \LiveSeed{}, \texttt{\LiveDevice{}}, measured peak \LivePeak{} bytes).
+The rank sweep measures live attention probabilities; the rotation ablation is a separate comparison.
+\newline Source: \texttt{code/data/frontier\us{}scaleup\us{}0025\us{}0026\us{}transcoder\us{}darkmatter\us{}14b.json}.}
+\label{tab:frontier}
+\end{table}
+
+As on SmolLM2-360M, routing improved with rank. The exact relative rotation
+outperformed the unrotated control. This single run supplies neither an 8B nor a
+3.5B Huginn-0125 comparison. It does not test adapter convergence (0019) or
+whether distributed circuits resist intervention (0028/0029).
+
+\section{Related Work}
+
+\paragraph{Sparse Autoencoders and Transcoders.} Sparse autoencoders disentangle polysemantic residual activations into overcomplete monosemantic features \citep{cunningham2023sparse}, with TopK activation functions eliminating $L_1$ shrinkage tradeoffs \citep{gao2024scaling}. Transcoders extend dictionary learning to map MLP inputs directly to outputs for weights-based circuit tracing \citep{dunefsky2024transcoders}, and cross-layer transcoders generalize those edges across depth to produce whole-model attribution graphs \citep{ameisen2025circuit}. Our work isolates the exact shortcut bias induced by cross-layer skip edges under $L_1$ pressure and supplies an unlabeled path-commutator audit paired with tractable bilinear attention routing.
+
+\paragraph{Automated Interpretability and Causal Mediation.} Early causal mediation work framed internal neurons and attention heads as mediators via counterfactual patching \citep{vig2020causal}. Scalable automated interpretability pipelines score natural-language explanations using LLM simulators and intervention probes \citep{paulo2024autointerp}. We formalize observational blindness under confounding in Lean 4, evaluate bidirectional \texttt{CFC} against observational baselines under strictly proper Brier calibration \citep{brier1950verification}, and document the exact trade between necessity-only calibration and bidirectional hallucination rejection.
+
+\paragraph{Low-Rank Attention and Rotary Geometry.} Rotary position embeddings encode absolute positions through relative rotation matrices inside self-attention \citep{su2021roformer}, while randomized Krylov decompositions approximate leading singular subspaces without materializing dense tables \citep{halko2011finding}. We apply core-space thin-QR SVD and Krylov iteration to sparse query-key dictionary operators with exact per-offset rotary factors and verify \NBoundViol{}/\NBoundChecks{} numerical spectral-bound violations live.
+
+\section{Conclusion and Discussion}
+
+Sparse interpretability stops failing silently once every surrogate faces an exact causal check matched to its algebra. On cross-layer transcoders, clean output KL cannot distinguish genuine multi-hop mediation from one-hop shortcuts, whereas the unlabeled path-commutator tracks mediation failure across the four training architectures. On attention layers, matrix-free $O(Fr)$ factorization with per-offset rotary cores replaces frozen-attention assumptions with certified low-rank routing. On sparse autoencoder explanations and multi-width lineages, raw bidirectional \texttt{CFC} certification separates confounded precision traps from causal effects, and projecting out the softmax-invariant constant shift lets gauge-centered JVP alignment separate artificial splits from semantic hierarchies cleanly.
+
+The 14B check extends the path and routing tests, not the pooled detection rates, label tests or feature-splitting results. First, our Lean 4 theorems verify finite integer and rational identities (including Frobenius-residual single-sided Q--K bounds); extending certification to directed-rounding interval enclosures and live spectral bounds remains challenging at billion-parameter scale. Second, our strict $0/0/0$ token-disjoint corpus deliberately suppresses transcoder $R^2$ (\ObsRTwoMin{}--\ObsRTwoMax{}); testing amortized-$L_1$ shortcut collapse and path-commutator audits at production token budgets will sharpen in-distribution effect sizes. Third, the \texttt{gpt2} layer-$8$ geography siblings (both unmodified and parent-augmented) highlight an inherent limit of single-layer linear Jacobians: separating siblings split by downstream nonlinear routing will require multi-layer pullback operators across attention and MLP boundaries. Fourth, our probe Jacobians cover task-focused vocabularies ($72$ BPE targets and $20$ amino acids); scaling gauge-centered projections to full $50\text{K}$--$128\text{K}$ unembedding heads via sketched randomized SVD \citep{halko2011finding} is a natural next step.
+
+{\small\setlength{\bibsep}{0.5pt plus 0.5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\clearpage
+\section*{\Large Appendix}
+
+This appendix provides the complete machine-checked theorem index for both \LeanToolchain{} modules (\LeanTotalPub{} public theorems plus \LeanTotalPriv{} private helper) and representative borderline natural lineages from our $1\times \to 2\times \to 4\times \to 8\times$ TopK SAE sweep. All names and line numbers match the sealed source files verbatim.
+
+\subsection*{Complete Lean 4.37.1 Theorem Index}
+
+Table~\ref{tab:app_lean_h21} enumerates all \LeanHOnePub{} public theorems (plus private helper \texttt{cs\us{}step\us{}aux}) in \texttt{CltFaithfulnessQkRouting.lean}, and Table~\ref{tab:app_lean_h23} enumerates all \LeanHThreePub{} public theorems in \texttt{AutoInterpSplittingCerts.lean}. Together they verify every algebraic identity, error bound, calibration law, and gauge projection cited in the main text without custom axioms.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{12.1cm}@{}}
+\toprule
+Group (count) & Declarations with source line anchors \\
+\midrule
+Algebra \& norms (14) & \texttt{sq\us{}nonneg\us{}int} (73), \texttt{finSum\us{}congr*} (80), \texttt{finSum\us{}nonneg} (88), \texttt{finSum\us{}le\us{}finSum} (96), \texttt{finSum\us{}add} (104), \texttt{finSum\us{}sub} (113), \texttt{finSum\us{}mul\us{}left} (122), \texttt{finSum\us{}mul\us{}right} (130), \texttt{finSum\us{}swap} (138), \texttt{normSq\us{}nonneg} (154), \texttt{frobNormSq\us{}nonneg} (157), \texttt{cauchy\us{}schwarz\us{}sq} (276), \texttt{matVec\us{}normSq\us{}le\us{}frob} (289), \texttt{bilinear\us{}sq\us{}le\us{}frob} (296) \\
+CLT shortcuts (10) & \texttt{clt\us{}skip\us{}cancels\us{}under\us{}intermediate\us{}patch} (340), \texttt{clt\us{}shortcut\us{}non\us{}identifiability\us{}general} (353), \texttt{clt\us{}shortcut\us{}non\us{}identifiability\us{}concrete\us{}witness} (383), \texttt{clt\us{}l1\us{}sparsity\us{}shortcut\us{}dominance} (406), \texttt{kernel\us{}refines\us{}iff\us{}exists\us{}factor} (430), \texttt{factor\us{}unique\us{}of\us{}surjective*} (445), \texttt{two\us{}hop\us{}functorial\us{}composition*} (457), \texttt{path\us{}functoriality\us{}iff\us{}causal\us{}preservation} (471), \texttt{faithful\us{}clt\us{}forces\us{}constant\us{}skip} (498), \texttt{path\us{}commutator\us{}bounds\us{}causal\us{}defect} (520) \\
+Bilinear Q--K (14) & \texttt{dot\us{}vecAdd\us{}left} (534), \texttt{dot\us{}vecAdd\us{}right} (540), \texttt{dot\us{}vecSub\us{}right} (546), \texttt{matVec\us{}vecAdd} (552), \texttt{matVec\us{}matSub} (557), \texttt{matVec\us{}matMul} (564), \texttt{dot\us{}matVec\us{}transpose} (580), \texttt{bilinear\us{}qk\us{}pullback\us{}exact} (601), \texttt{low\us{}rank\us{}factor\us{}eval\us{}eq} (614), \texttt{low\us{}rank\us{}bilinear\us{}error\us{}bound} (627), \texttt{bilinear\us{}intervention\us{}exact\us{}decomp} (645), \texttt{low\us{}rank\us{}query\us{}intervention\us{}error\us{}bound} (660), \texttt{low\us{}rank\us{}key\us{}intervention\us{}error\us{}bound} (685), \texttt{low\us{}rank\us{}storage\us{}strictly\us{}smaller} (710) \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{All \LeanHOnePub{} public theorems (plus private helper \texttt{cs\us{}step\us{}aux} at line 161) in \texttt{CltFaithfulnessQkRouting.lean} (\LeanToolchain{}, SHA-256 prefix \texttt{\HOneLeanHashShort{}}). Starred (*) entries use zero Lean axioms.}
+\label{tab:app_lean_h21}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{12.1cm}@{}}
+\toprule
+Group (count) & Declarations with source line anchors \\
+\midrule
+Auto-interp \& \texttt{CFC} (7) & \texttt{observational\us{}precision\us{}blind\us{}to\us{}confound} (64), \texttt{observational\us{}non\us{}identifiability\us{}constructive} (93), \texttt{quotient\us{}causal\us{}descent\us{}factorization} (123), \texttt{cfc\us{}rejects\us{}zero\us{}sufficiency} (144), \texttt{cfc\us{}rejects\us{}zero\us{}necessity} (151), \texttt{cfc\us{}monotone} (158), \texttt{cfc\us{}strict\us{}separation\us{}from\us{}hallucination} (169) \\
+Brier scoring (5) & \texttt{brier\us{}expected\us{}decomposition} (192), \texttt{sq\us{}pos\us{}of\us{}ne\us{}zero} (198), \texttt{brier\us{}strictly\us{}proper\us{}regret} (211), \texttt{brier\us{}unique\us{}minimizer} (223), \texttt{brier\us{}overconfident\us{}hallucination\us{}penalty} (239) \\
+Vector/sum helpers (20) & \texttt{finSum\us{}zero} (300), \texttt{finSum\us{}add} (306), \texttt{finSum\us{}smul} (315), \texttt{finSum\us{}congr} (323), \texttt{finSum\us{}nonneg} (332), \texttt{finSum\us{}strict\us{}part\us{}lt\us{}total} (342), \texttt{dotProd\us{}comm} (381), \texttt{dotProd\us{}zero\us{}right} (387), \texttt{dotProd\us{}add\us{}right} (394), \texttt{dotProd\us{}add\us{}left} (402), \texttt{dotProd\us{}smul\us{}right} (406), \texttt{dotProd\us{}smul\us{}left} (415), \texttt{normSq\us{}nonneg} (419), \texttt{normSq\us{}smul} (430), \texttt{normSq\us{}add} (435), \texttt{matVec\us{}zero} (441), \texttt{matVec\us{}add} (446), \texttt{matVec\us{}smul} (451), \texttt{matVec\us{}finSum} (456), \texttt{vecFinSum\us{}smul\us{}same} (464) \\
+Splitting \& gauge (13) & \texttt{positive\us{}cone\us{}vjp\us{}collinear\us{}sq} (485), \texttt{positive\us{}cone\us{}nullspace\us{}jitter\us{}vjp\us{}invariance} (511), \texttt{nullspace\us{}jitter\us{}lowers\us{}decoder\us{}cos\us{}preserves\us{}vjp} (534), \texttt{positive\us{}cone\us{}k\us{}split\us{}joint\us{}deletion\us{}exact} (553), \texttt{positive\us{}cone\us{}split\us{}reduces\us{}single\us{}necessity} (573), \texttt{positive\us{}cone\us{}cofiring\us{}superadditive} (608), \texttt{orthogonal\us{}hierarchy\us{}pythagorean\us{}additivity} (621), \texttt{dotProd\us{}vecFinSum\us{}left} (628), \texttt{orthogonal\us{}k\us{}hierarchy\us{}pythagorean} (641), \texttt{splitting\us{}vs\us{}hierarchy\us{}strict\us{}gap} (678), \texttt{finSum\us{}const} (701), \texttt{gauge\us{}center\us{}annihilates\us{}constant\us{}shift} (718), \texttt{gauge\us{}center\us{}preserves\us{}margins} (728) \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{All \LeanHThreePub{} public theorems in \texttt{AutoInterpSplittingCerts.lean} (\LeanToolchain{}, SHA-256 prefix \texttt{\HThreeLeanHashShort{}}). Every theorem uses only standard Lean core axioms.}
+\label{tab:app_lean_h23}
+\end{table}
+
+\subsection*{Representative Borderline Lineages}
+
+Natural width expansion produces a continuum rather than two crisp clusters, and \HThreeNatBorder{} of $96$ real $1\times \to 2\times \to 4\times \to 8\times$ lineages fall in the ambiguous band $0.35 < \text{GSHI} < 0.65$ (Table~\ref{tab:app_borderline}). Reporting those intermediate pairs explicitly prevents overstating binary separation on real dictionaries: children can exhibit low decoder cosine while sharing moderate downstream JVP alignment (\texttt{distilgpt2}), or high decoder cosine with partial co-activation and mildly super-additive deletion (\texttt{gpt2}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Parent $\to$ children & $\cos_{\mathrm{dec}}$ & $\cos_{\mathrm{jvp}}$ & Co-act.\ disj. & $\Delta L^2$ ratio & \texttt{GSHI} \\
+\midrule
+\texttt{distilgpt2} & $p{=}685 \to (39, 140)$ & $0.050$ & $0.469$ & $1.000$ & $1.000$ & $0.385$ \\
+\texttt{gpt2} & $p{=}729 \to (1414, 158)$ & $0.672$ & $0.482$ & $0.436$ & $1.212$ & $0.502$ \\
+\texttt{ESM-2-8M} & $p{=}296 \to (49, 369)$ & $0.422$ & $0.518$ & $1.000$ & $1.000$ & $0.499$ \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Three representative ambiguous borderline lineages ($0.35 < \text{GSHI} < 0.65$) from the $1\times \to 2\times$ TopK SAE transition filtered strictly on calibration prompts (source: \texttt{code/data/receipts.json}).}
+\label{tab:app_borderline}
+\end{table}
+
+\end{document}

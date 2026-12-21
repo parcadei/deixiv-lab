@@ -1,0 +1,58 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0021",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0021",
+  "lean_custom_axiom_count": 0,
+  "lean_private_helper_count": 3,
+  "lean_sorry_count": 0,
+  "lean_source_sha256": "5677a95bb07f537d5fd22edcabaa7e641114b572298477a11e26ea8b434f1687",
+  "lean_theorem_count": 46,
+  "license": "MIT",
+  "metrics": {
+    "cond_median_improvement_factor": 201900000.0,
+    "gated_cosine_median_pct": 19.58,
+    "gated_hidden_improved": 52,
+    "gated_hidden_mean_pct": 12.65,
+    "gated_hidden_median_pct": 9.98,
+    "gated_hidden_regressed": 0,
+    "gated_kl_median_pct": 23.8,
+    "kl_merges": 39,
+    "lean_theorem_count": 46,
+    "live_models": 4,
+    "oas_hidden_median_pct": 10.2,
+    "oas_kl_median_pct": 21.71,
+    "total_merges": 52
+  },
+  "receipts": [
+    {
+      "path": "code/data/op5_kfac_kuranishi_receipt.json",
+      "sha256": "6e824ea0d0206df96e2df40cb223f72741afbbd5dfaac8dfeb1fe27b9b054088"
+    },
+    {
+      "path": "code/data/frontier_scaleup_0021_oas_kfac_merge_14b.json",
+      "sha256": "0c7f90abf93cc8c59dff46ffc825eca3e8db3b2d673ad727c9b0e06db6115e2d"
+    }
+  ],
+  "receipts_canonical_sha256": "18b95da44e017e0e47de159a210c23da042a256fd0803fba86d60e4d7d1d814e",
+  "receipts_file_sha256": "6e824ea0d0206df96e2df40cb223f72741afbbd5dfaac8dfeb1fe27b9b054088",
+  "short_title": "OAS-KFAC Kuranishi Merging",
+  "tags": [
+    "model-merging",
+    "k-fac",
+    "oas-shrinkage",
+    "kuranishi-compensation",
+    "maurer-cartan",
+    "mechanistic-interpretability",
+    "lean4"
+  ],
+  "title": "OAS-KFAC Kuranishi Merging: Zero-Regression Multi-Task Model Gluing"
+}

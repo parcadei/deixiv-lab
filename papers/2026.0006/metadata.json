@@ -1,0 +1,95 @@
+{
+  "id": "deixiv:2026.0006",
+  "number": "2026.0006",
+  "title": "Four walls of post-hoc interpretability and glass brains by design",
+  "shortTitle": "Four walls and glass brains",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-19",
+  "categories": [
+    "cs.LG",
+    "cs.CC",
+    "cs.AI"
+  ],
+  "msc2020": [
+    "68T07",
+    "68Q15",
+    "68Q60"
+  ],
+  "keywords": [
+    "mechanistic interpretability",
+    "circuit discovery",
+    "model editing",
+    "saltation calculus",
+    "modular routing",
+    "formal verification"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pages": 10,
+  "repository": "https://github.com/parcadei",
+  "pdf": "assets/papers/2026.0006/main.pdf",
+  "bib": "assets/papers/2026.0006/citation.bib",
+  "bibtex": "@misc{dei2026fourwalls,\n  author = {dei},\n  title = {{Four walls of post-hoc interpretability and glass brains by design}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0006},\n  url = {https://deixiv.org/papers/2026.0006/}\n}\n",
+  "structuredAbstract": {
+    "question": "When post-hoc circuit discovery faces worst-case NP-hard and Sigma_2^p-complete search problems, which weight-only scans, edits, and local calculi survive, and what changes when models carry explicit architectural boundaries?",
+    "methods": "We run four five-seed controlled crucibles (#226-#229) backed by 160-bit MPFR witnesses (with #227 using a 1e-30 numerical guard) and cross-ISA deterministic reversible C99 integer transport checks: weight-only decompilation across four regimes, single and sequential surgical editing, nonlinear circuit calculus across router switches, and a nine-arm glass-brain ablation.",
+    "results": "A signed graph gap reaches 0.986 AUROC on aligned paths (vs 0.503 path singular ratio), yet blind scanners fall near 0.50 on rare specialists and parity with 174.3x box inflation. Single edits E6@128 and E4@16 hold 53.1% and 52.8% clean accuracy, yet both reach 0.0% by sequential edit eight while only oracle-fenced E7C holds 100.0%. Lifted branch-reset calculus C5 lowers wrong signs from 40.93% to 0.161% (R^2 from -9.99 to 0.9983) at 10.96x replay runtime. G4 beats G0 by +3.17 pp ID and +41.96 pp aggregate OOD via its exact-arithmetic symbolic module and lowers sign flips from 6.78% to 2.95%, while G3 lifts raw edits from 43.5% to 95.1%.",
+    "scope": "These finite synthetic crucibles do not prove complexity lower bounds. Rare-specialist misses reflect normalized scanner choices, E7C uses oracle entity routing, C5 is slower than exact replay, and G4 leaves probe angle at 68.5 deg with 0/245 zero-collateral edits."
+  },
+  "abstract": "Question. When post-hoc circuit discovery faces worst-case NP-hard and Sigma_2^p-complete search problems, which weight-only scans, edits, and local calculi survive, and what changes when models carry explicit architectural boundaries? Methods. We run four five-seed controlled crucibles (#226-#229) backed by 160-bit MPFR witnesses (with #227 using a 1e-30 numerical guard) and cross-ISA deterministic reversible C99 integer transport checks: weight-only decompilation across four regimes, single and sequential surgical editing, nonlinear circuit calculus across router switches, and a nine-arm glass-brain ablation. Results. A signed graph gap reaches 0.986 AUROC on aligned paths (vs 0.503 path singular ratio), yet blind scanners fall near 0.50 on rare specialists and parity with 174.3x box inflation. Single edits E6@128 and E4@16 hold 53.1% and 52.8% clean accuracy, yet both reach 0.0% by sequential edit eight while only oracle-fenced E7C holds 100.0%. Lifted branch-reset calculus C5 lowers wrong signs from 40.93% to 0.161% (R^2 from -9.99 to 0.9983) at 10.96x replay runtime. G4 beats G0 by +3.17 pp ID and +41.96 pp aggregate OOD via its exact-arithmetic symbolic module and lowers sign flips from 6.78% to 2.95%, while G3 lifts raw edits from 43.5% to 95.1%. Scope. These finite synthetic crucibles do not prove complexity lower bounds. Rare-specialist misses reflect normalized scanner choices, E7C uses oracle entity routing, C5 is slower than exact replay, and G4 leaves probe angle at 68.5 deg with 0/245 zero-collateral edits.",
+  "metrics": {
+    "experiments": 4,
+    "seedsPerExperiment": 5,
+    "mpfrBits": 160,
+    "d3AlignedAuroc": 0.986,
+    "d4ShortcutHits": "12/13",
+    "d5BoxInflation": 174.28,
+    "e6SingleCleanPct": 53.125,
+    "e4SingleCleanPct": 52.8125,
+    "e6Seq8CleanPct": 0.0,
+    "e7cSeq8CleanPct": 100.0,
+    "c5WrongSignPct": 0.161,
+    "c1WrongSignPct": 40.93,
+    "c5CostMultiple": 10.96,
+    "g4DeltaIdPp": 3.17,
+    "g4DeltaOodPp": 41.96,
+    "g4ProbeAngleDeg": 68.5,
+    "g4ZeroCollateralEdits": "0/245"
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0006/fig1.png",
+      "caption": "Blind weight-only detection AUROC and D5 box inflation (#226)."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0006/fig2.png",
+      "caption": "Single-edit transfer vs sequential edit-8 drop (#227)."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0006/fig3.png",
+      "caption": "Nonlinear circuit calculus sign error vs forward replay runtime ratio (#228)."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0006/fig4.png",
+      "caption": "Glass-brain selected arms (6-arm and 8-arm subsets) across accuracy, edits, sign-flips, and probe angle (#229)."
+    }
+  ],
+  "leanTheorems": [],
+  "constants": [],
+  "receipts": [
+    {
+      "file": "code/data/receipts.json",
+      "sha256": "8267c0a2781918f8854d3208bf50b69e2c9648c7599d24bf3d3bf18b45b50246",
+      "url": "../../assets/papers/2026.0006/code/data/receipts.json"
+    }
+  ]
+}

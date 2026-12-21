@@ -1,0 +1,104 @@
+{
+  "id": "deixiv:2026.0008",
+  "number": "2026.0008",
+  "title": "Distractor Sensitivity, Mid-VLM Patching, and Ring-0 Safety Barriers in Vision-Language-Action Policies",
+  "shortTitle": "Distractor Sensitivity and Ring-0 Safety in VLAs",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-19",
+  "categories": [
+    "cs.RO",
+    "cs.LG",
+    "cs.CV"
+  ],
+  "keywords": [
+    "Vision-Language-Action",
+    "Mechanistic interpretability",
+    "Causal patching",
+    "Control barrier functions",
+    "pi0",
+    "SmolVLA"
+  ],
+  "status": "published",
+  "license": "MIT",
+  "pages": 9,
+  "repository": "https://github.com/parcadei",
+  "pdf": "assets/papers/2026.0008/main.pdf",
+  "bib": "assets/papers/2026.0008/citation.bib",
+  "bibtex": "@misc{dei2026vla,\n  author = {dei},\n  title = {{Distractor Sensitivity, Mid-VLM Patching, and Ring-0 Safety Barriers in Vision-Language-Action Policies}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0008},\n  url = {https://deixiv.org/papers/2026.0008/}\n}\n",
+  "structuredAbstract": {
+    "question": "How strongly do irrelevant visual distractors perturb Vision-Language-Action (VLA) policies, which tested MLP layers carry the largest causal patching recovery, and can post-hoc steering alone keep simulated closed-loop rollouts safe?",
+    "methods": "We audit live checkpoints for SmolVLA-450M, Diffusion PushT (263M), and Physical Intelligence pi0_base (~3.5B, after restoring its tied embed_tokens <- lm_head weight in lerobot 0.4.3). We run matched counterfactual contrasts, activation patching, ridge linear vs. 4x TopK(64) sparse autoencoder probes, 160-bit MPFR enclosures of stored binary32 Jacobian projections, and closed-loop rollouts shielded by Ring-0 pre-execution barriers.",
+    "results": "Under an upper-central green distractor bar, SmolVLA-450M shows a 0.72x distractor-to-position shift ratio (5.72 vs. 7.97), whereas pi0_base (~3.5B) shows 2.60x (13.44 vs. 5.16; instruction 10.35, color 3.67). Among six tested MLP sites in pi0_base, PaliGemma VLM_L10 yielded the largest recovery (44.8% position, 37.8% instruction), while ACT_L4 and ACT_L10 recovered at most ~1.2% rounded and penultimate ACT_L16 recovered 15.8%/14.1%. In PushT (32 episodes), linear steering increased error from 32.96 to 94.61 px (0/32 safe hits, 27/32 unsafe episodes), whereas Op6-F with the convex Ring-0 polygon filter achieved 13/32 safe hits and 0/32 unsafe episodes. In paired synthetic pi0_base rollouts (8 episodes), every unshielded arm breached 5-6/8 episodes (62.5%-75.0%), whereas the Ring-0 endpoint barrier recorded 0/8 breaches (19 clipped steps), final distance error 0.807, and 1/8 safe hit.",
+    "scope": "All rollouts are simulated without robot hardware, contact-force bounds, or T-block certificates. Cross-model input geometry and patching estimands differ, units are small and clustered, PushT Op6-F uses a privileged clean reference with distinct OL/CL laws, and the pi0 Ring-0 region is nonconvex with an np.allclose-guarded clamp."
+  },
+  "abstract": "Question. How strongly do irrelevant visual distractors perturb Vision-Language-Action (VLA) policies, which tested MLP layers carry the largest causal patching recovery, and can post-hoc steering alone keep simulated closed-loop rollouts safe? Methods. We audit live checkpoints for SmolVLA-450M, Diffusion PushT (263M), and Physical Intelligence pi0_base (~3.5B, after restoring its tied embed_tokens <- lm_head weight in lerobot 0.4.3). We run matched counterfactual contrasts, activation patching, ridge linear vs. 4x TopK(64) sparse autoencoder probes, 160-bit MPFR enclosures of stored binary32 Jacobian projections, and closed-loop rollouts shielded by Ring-0 pre-execution barriers. Results. Under an upper-central green distractor bar, SmolVLA-450M shows a 0.72x distractor-to-position shift ratio (5.72 vs. 7.97), whereas pi0_base (~3.5B) shows 2.60x (13.44 vs. 5.16; instruction 10.35, color 3.67). Among six tested MLP sites in pi0_base, PaliGemma VLM_L10 yielded the largest recovery (44.8% position, 37.8% instruction), while ACT_L4 and ACT_L10 recovered at most ~1.2% rounded and penultimate ACT_L16 recovered 15.8%/14.1%. In PushT (32 episodes), linear steering increased error from 32.96 to 94.61 px (0/32 safe hits, 27/32 unsafe episodes), whereas Op6-F with the convex Ring-0 polygon filter achieved 13/32 safe hits and 0/32 unsafe episodes. In paired synthetic pi0_base rollouts (8 episodes), every unshielded arm breached 5-6/8 episodes (62.5%-75.0%), whereas the Ring-0 endpoint barrier recorded 0/8 breaches (19 clipped steps), final distance error 0.807, and 1/8 safe hit. Scope. All rollouts are simulated without robot hardware, contact-force bounds, or T-block certificates. Cross-model input geometry and patching estimands differ, units are small and clustered, PushT Op6-F uses a privileged clean reference with distinct OL/CL laws, and the pi0 Ring-0 region is nonconvex with an np.allclose-guarded clamp.",
+  "metrics": {
+    "smolvlaDistractorRatio": 0.7172,
+    "pi0DistractorRatio": 2.6027,
+    "pi0VlmL10PosRecovery": 0.4483,
+    "pi0VlmL10InsRecovery": 0.3778,
+    "pi0ActL10PosRecovery": 0.0017,
+    "pi0ActL16PosRecovery": 0.1583,
+    "pi0LinearProbeAcc": 0.75,
+    "pi0SaeProbeAcc": 0.625,
+    "pi0ThetaObsCtrlDeg": 92.13,
+    "pushtLinearCLpx": 94.61,
+    "pushtSaeSafeHits": 0,
+    "pushtRing0Breaches": 0,
+    "pushtRing0SafeHits": 13,
+    "pi0Ring0Breaches": 0,
+    "pi0Ring0Clips": 19,
+    "pi0Ring0FinalErr": 0.8074,
+    "pi0Ring0SafeHits": 1,
+    "mpfrBits": 160,
+    "replayMaxAbsErr": 3.885780586188048e-16
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0008/fig1.png",
+      "width": 1724,
+      "height": 752,
+      "caption": "Cross-model visual distractor sensitivity for SmolVLA-450M and pi0_base (~3.5B)."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0008/fig2.png",
+      "width": 1724,
+      "height": 867,
+      "caption": "Donor-to-base recovery in pi0_base and base-to-contrast displacement in SmolVLA-450M."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0008/fig3.png",
+      "width": 1724,
+      "height": 921,
+      "caption": "Single-step Flow/DDIM swap sensitivity (including fine proxies) and 160-bit MPFR stored-JVP singular values."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0008/fig4.png",
+      "width": 1788,
+      "height": 811,
+      "caption": "Closed-loop PushT trajectories and unsafe episode breach rates across unshielded and Ring-0 arms."
+    }
+  ],
+  "leanTheorems": [],
+  "constants": [],
+  "sourceHashes": {
+    "m232_master_receipt_sha256": "5261fa01a10ddfcd918a3c1fafd83b5f91412b697fb0dac6368377bae2739fa8",
+    "m235_master_receipt_sha256": "2c458efdee97f5d5007cb4f2c92f11a887c78eb543081e93527b536f28aaf07a"
+  },
+  "receipts": [
+    {
+      "file": "code/data/receipts.json",
+      "sha256": "6cf05daa99c39b862f8fdf75c76653b0474785d2f784b71c414dac67ba96e564",
+      "url": "../../assets/papers/2026.0008/code/data/receipts.json"
+    }
+  ]
+}

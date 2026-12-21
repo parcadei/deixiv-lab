@@ -1,0 +1,295 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.68in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{url}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=4pt}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+}
+
+\input{generated_macros.tex}
+
+\newcommand{\OpSixF}{\textsc{Op6-F}}
+\newcommand{\SmolVLM}{\textsc{SmolVLM-500M}}
+\newcommand{\QwenNine}{\textsc{Qwen3.5-9B}}
+\newcommand{\QwenTwoB}{\textsc{Qwen3.5-2B}}
+\newcommand{\WhisperSmall}{\textsc{Whisper-small}}
+\newcommand{\QwenAudio}{\textsc{Qwen2-Audio-7B}}
+\newcommand{\deixivid}{deixiv:2026.0007}
+
+\setlength{\parskip}{2.1pt}
+\setlength{\parindent}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\title{\vspace{-1.4em}\textbf{Across the Multimodal Projector Seam:\\Modality Gaps, Hybrid Attention Attribution, and Downweighting Without Erasure}}
+\author{dei (\texttt{@parcadei})\\
+\small Independent Research \quad $\cdot$ \quad \deixivid \quad $\cdot$ \quad 19 December 2026}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+
+\begin{abstract}
+\noindent How do multimodal projector seams couple vision, speech, and language across 242M to 9B parameters, and does a drop in relative between-class variance share or single-pass linear projection eliminate nuisance attributes?
+
+\noindent\textbf{Methods.} We run a model-specific suite of geometry, patching, linear-versus-SAE probing, subspace-projection, and steering (\OpSixF{}) experiments across VLMs (\SmolVLM{}, \QwenNine{} with 24 Gated DeltaNet and 8 Full-Attention layers, plus a \QwenTwoB{} behavioral check) and speech models (\WhisperSmall{}, 241.7M parameters, 24 blocks; \QwenAudio{}, 12 sampled sites across 64 layers plus projector). Upstream high-precision 160-bit MPFR numerical angle enclosures (heuristic $+10^{-22}$ residual allowance) on \SmolVLM{} and standalone deterministic reversible C99 integer transport checks are summarized in the snapshot.
+
+\noindent\textbf{Results (Vision).} Observed entry angles are $\SmolAngleP^\circ$ (\SmolVLM{}, uncentered single-image spans) and $\QwenAngleEntry^\circ$ (\QwenNine{}, centered 16-scene features; L15: $\QwenAngleLFifteen^\circ$). On \QwenNine{}, Full-Attention averages $\QwenFAImgAll$ image and $\QwenFATxtAll$ text-prior normalized absolute margin displacement versus $\QwenGDNImg$ and $\QwenGDNTxt$ for Gated DeltaNet; excluding L31 reverses that difference ($\QwenFAImgNoLast$, $\QwenFATxtNoLast$), and also excluding L29--L30 reverses it again ($\QwenGDNImgNoLate$, $\QwenGDNTxtNoLate$). On \SmolVLM{} L26, \OpSixF{} cuts VQA control KL by $\SmolKLRatioLin\times$ versus linear steering ($\SmolKLOpLTwentySix$ vs.\ $\SmolKLLinLTwentySix$ nats), alongside $2/4$ versus $4/4$ conflict corrections ($0$ regressions; transition counts sealed in \texttt{receipts.json}), two zero-norm edits, and a smaller 4-color mean norm ($\SmolNormOpLTwentySix$ vs.\ $\SmolNormLinLTwentySix$). On \QwenNine{} L27, all four methods yield $0/12$ post-edit target-over-source preferences at $0.18\|h\|$ (up to $0.32\|h\|$ for 4-step \OpSixF{}); 1-step \OpSixF{} records the lowest in-sample control KL ($\QwenOpOneKL$ nats, $0$ flips in $128$ calibration-set evaluations).
+
+\noindent\textbf{Results (Speech).} Speaker-profile variance share ($\eta^2$) drops $\WhisperSpkDrop\times$ (\WhisperSmall{}, E0 to D11) and $\AudioSpkDropLTF\times$ (\QwenAudio{}, E0 to L24; $\AudioSpkDropLTO\times$ to L31), and tempo share drops $\AudioTmpDropProj\times$ to L24 ($\AudioTmpDropProjLTS\times$ to L27) from the projector peak, while linear probes stay $100\%$ at every sampled site. In restricted 3D word coordinates (already at $25.0\%$ linear chance before projection), \WhisperSmall{} D9 MLP averages $\WhisperDNineMLPMean\%$ across 10 seeds ($\WhisperDNineMLP\%$ single run); in full-residual ridge-basis projection, \QwenAudio{} retains $\AudioLeakLTSLin\%$--$\AudioLeakEOneLin\%$ linear accuracy. Equal-norm \OpSixF{} lifts \WhisperSmall{} D9 flips from $\WhisperDNineLinFlip\%$ to $\WhisperDNineOpFlip\%$ while raising teacher-forced control KL from $\WhisperDNineLinKL$ to $\WhisperDNineOpKL$ nats.
+
+\noindent\textbf{Scope.} Conflict edits use oracle targets, cross-model angle estimators differ, \SmolVLM{} \OpSixF{} uses smaller realized norms, Qwen control KL reuses the 32 SVD-basis prompts (in-sample) and Qwen target counts measure post-edit target-over-source logit preference, and audio holdouts vary onset padding on synthetic eSpeak NG profiles. \SmolVLM{} MPFR angle summaries use a heuristic $+10^{-22}$ residual allowance rather than interval-rounded intermediate products; exact standalone reversible C99 integer transport checks exclude neural inference.
+\end{abstract}
+
+\section{Introduction}
+
+Multimodal foundation models splice a pretrained perception encoder into a language backbone through a thin projector or merger seam. A common working hypothesis is that this seam acts as a translation boundary where sensory noise is discarded and visual or spoken tokens behave like ordinary text. Two risks follow if that hypothesis fails: text priors can override grounded perception after the seam, and nuisance traits such as synthetic speaker profile or speaking rate can shrink in variance share while remaining decodable downstream.
+
+Formal complexity results motivate careful limits on post-hoc auditing. Deciding whether a network admits a sufficient circuit within specified size bounds is NP-complete in the local setting and $\Sigma_2^p$-complete in the global setting, under the network and input assumptions of \citet{adolfi2025computational}. Separately, automated formal verification methods combine piecewise-linear verifiers with distinct robustness and minimality criteria \citep{hadad2026formal}. A natural question is whether real multimodal transformers behave more simply across the tested interfaces by merging modalities and discarding nuisance acoustic factors across depth.
+
+We examine that question across four live-weight multimodal models spanning 242M to 9B parameters (500M to 9B in vision-language models, plus a \QwenTwoB{} behavioral check). In vision-language models (VLMs), we inspect \SmolVLM{} (pure attention) and \QwenNine{} (a 3:1 hybrid of Gated DeltaNet and Full-Attention blocks). In speech models, we inspect \WhisperSmall{} (24 encoder-decoder blocks) and \QwenAudio{} (64 blocks spanning encoder and language decoder, plus the projector).
+
+Our findings organize into three empirical results. First, within each VLM, observed minimum modality angles remain tens of degrees apart through the trunk (for \QwenNine{}'s merger-versus-L0 pair, holding L0 text fixed), and the difference between mean Full-Attention and Gated DeltaNet normalized absolute margin displacement changes sign twice depending on whether terminal L31 and late GDN L29--L30 are included. Second, both speech models show sharp reductions in relative between-class variance share for synthetic speaker profile and tempo while retaining $100\%$ linear probe accuracy at every sampled site (absolute nuisance amplitude was not measured to decrease); single-pass linear projection leaves either nonlinear recovery in restricted coordinates or linear recovery in full residual space. Third, local-feedback control (\OpSixF{}, using Bernoulli Fisher weights on \SmolVLM{}/\WhisperSmall{} and a regularized control-subspace solve on \QwenNine{}/\QwenAudio{}) trades collateral KL, target success, and norm budget differently across mid-scale and 7B--9B decoders, and records $0/12$ post-edit target-over-source preferences at $0.18\|h\|$ (up to $0.32\|h\|$ for 4-step \OpSixF{}) on \QwenNine{} L27.
+
+\section{Models and Protocol}
+
+We describe the checkpoints, synthetic benchmarks, and five measurement estimators used across Sections~\ref{sec:vlm} and~\ref{sec:audio}. In a fixed rendering environment, generated macros, vector figures, web metadata, and BibTeX recompute deterministically from \texttt{code/data/receipts.json} (abbreviated SHA-256 prefix \texttt{\ReceiptsSHA}), while certain denominators, configuration literals, and prose fields reside in the generator and several protocol facts are transcribed from upstream logs (Section~\ref{sec:verify}).
+
+\subsection{Checkpoints and Datasets}
+
+For VLMs, we evaluate \texttt{HuggingFaceTB/SmolVLM-500M-Instruct} (BF16 on CPU, 12-block vision tower, 64 visual slots, 32 decoder blocks), \texttt{Qwen/Qwen3.5-2B} (behavioral check only), and \texttt{Qwen/Qwen3.5-9B} (BF16 on NVIDIA A100-SXM4-80GB, 32 decoder layers: 24 Gated DeltaNet \texttt{linear\_attention} layers and 8 \texttt{full\_attention} layers at zero-based indices 3, 7, 11, 15, 19, 23, 27, and 31 \citep{qwen2026qwen35config}). Visual scenes draw colored shapes (red, blue, green, yellow; circle, square, triangle) on white canvases. Conflict prompts pair an image with a repeated false color claim. Controls for \SmolVLM{} comprise 16 spatial VQA prompts and 16 arithmetic text prompts; controls for \QwenNine{} comprise 32 factual and arithmetic text-only prompts.
+
+For speech models, we evaluate \texttt{openai/whisper-small} (241,734,912 unique parameters, FP32 on CPU, 12 encoder plus 12 decoder blocks) and \texttt{Qwen/Qwen2-Audio-7B-Instruct} (BF16 on NVIDIA A100-SXM4-80GB, 32 encoder plus 32 LLM blocks). We synthesize utterances with eSpeak NG 1.51 (\texttt{en-us}) crossing 4 color words (blue, green, white, yellow), 4 synthetic profile labels (\texttt{m3}/36, \texttt{m3}/65, \texttt{f3}/40, \texttt{f2}/62), and 2 rates (140 and 175 wpm). \WhisperSmall{} uses 8 onset shifts per cell (192 train, 64 held-out test) plus 32 control utterances; \QwenAudio{} uses 4 onset shifts (96 train, 32 test) plus 32 controls. All audio holdouts vary leading silence padding rather than speaker recording identity.
+
+Conflict evaluations use distinct partitions across stages. On \SmolVLM{}, native evaluation records 24 original conflict evaluations (\texttt{prior\_orig}: $17/24$) and 24 agreement-counterfactual evaluations (\texttt{prior\_cf}: $24/24$); \OpSixF{} calibration uses \texttt{prior[0:4]} (targets) and \texttt{prior[4:12]} (margin controls), while evaluation runs on the disjoint held-out conflict split \texttt{prior[36:48]} (12 items containing 4 baseline errors) alongside separate 12 clean color, 12 shape, 16 spatial VQA, and 16 arithmetic prompts. On \QwenNine{}, native conflict testing evaluates 12 conflict scenes (comparing true-color versus false-caption logits); the first 8 pairs supply two-way causal patching, while L27 steering runs on the 12 held-out clean color scenes (indices 36--47).
+
+\subsection{Estimators and Steering}
+
+We keep five estimators distinct so observational geometry is separated from causal intervention. First, principal angles measure subspace separation between visual and text representations. On \SmolVLM{}, we record uncentered 64-visual-slot versus 8-text-slot matrices on one red-circle prompt and compute upstream high-precision 160-bit MPFR numerical enclosures (\texttt{certify.py}): exact integer Gram matrices $G = Z Z^\top 2^{-2s}$ and block-diagonal $B = \operatorname{diag}(G_{vv}, G_{tt})$ yield float64 generalized eigenpairs $(d, V)$ of $(G-B, B)$; MPFR row-sum congruence residuals $e = \|V^\top(G-B)V - \operatorname{diag}(d)\|_\infty + 10^{-22}$ and $b = \|V^\top B V - I\|_\infty + 10^{-22}$ (the $+10^{-22}$ term is a heuristic allowance rather than an interval-rounded bound on intermediate matrix products; verifying $b<1$, $r = 2(e+b\max|d|)/(1-b) < 10^{-3}$, and per-block checks $\lambda_{\min}(G_{vv}) > r_v$, $\lambda_{\min}(G_{tt}) > r_t$) wrap $\arccos(\operatorname{rnd}(d_k \pm r))\cdot 180/\pi$ via directed rounding across the top eight ordered cosines. On \QwenNine{}, we average visual tokens (\texttt{h[vmask]}) and non-visual text tokens (\texttt{h[\textasciitilde vmask]}) per scene across 16 scenes ($16\times d$), center each matrix across scenes (max rank 15), take the leading 12 left singular vectors of each transposed matrix (a fixed discretionary truncation), and compute principal angles from the singular values of $Q_a^\top Q_b$.
+
+Second, causal patching uses two distinct metrics and explicit hook operators: (i) on \QwenNine{} layers, a forward hook on \texttt{layers[li]}'s post-residual output replaces only the final token \texttt{h[0,-1]} with the donor's final-token state at the same layer (\emph{image} donor: flipped-color image with the same fake caption; \emph{text} donor: original image with a true-color confirmation caption; readout \texttt{logits[0,-1]}), reporting unsigned \emph{normalized absolute margin displacement} $R_{\mathrm{abs}} = \frac{1}{n}\sum_{i=1}^{n} |m_{\text{patch},i} - m_{\text{base},i}| / (|m_{\text{donor},i} - m_{\text{base},i}| + 10^{-4})$ ($n=8$ pairs; discards sign, so it measures displacement magnitude rather than guaranteed movement toward the donor, and terminal block L31 restores $\approx 1.000$ structurally because it immediately precedes the final norm and unembedding head); (ii) for signed donor-gap recovery, \SmolVLM{} held-out head pools compute group-mean ratios without stabilization, $(\bar{m}_{\text{in}} - \bar{m}_{\text{base}})/(\bar{m}_{\text{donor}} - \bar{m}_{\text{base}})$ for knock-in and $(\bar{m}_{\text{donor}} - \bar{m}_{\text{out}})/(\bar{m}_{\text{donor}} - \bar{m}_{\text{base}})$ for knock-out (allowing negative values such as $-1.49\%$), while \QwenAudio{} time-by-depth patching hooks \texttt{enc\_layers[es\_i]} output to overwrite frame spans $[w_s, w_e)$ of each \texttt{blue} utterance with the paired \texttt{green} donor's frames and averages per-pair signed ratios $(m_{\text{patch},i} - m_{\text{base},i})/(m_{\text{donor},i} - m_{\text{base},i} + 10^{-4})$ over $n=6$ pairs (allowing negative values such as $-0.22\%$). On \WhisperSmall{}, encoder-window patching uses one held-out quartet (base utterance plus three factor donors for word, speaker profile, and tempo), overwriting 6 contiguous 20-frame (0.4\,s) windows in \texttt{0..120} at each encoder layer E0--E11; shifts measure raw logit differences ($z_{\text{green}}-z_{\text{blue}}$ for word; D9 ridge-probe logit differences for speaker profile and tempo) relative to $\text{donor}-\text{base}$, alongside top-$10\%$ cross-attention and self-attention head pools.
+
+Third, linear probes fit closed-form centered dual ridge classifiers ($\lambda = 0.01\times\overline{\text{diag}}$ on \SmolVLM{}/\WhisperSmall{}; $\lambda = 0.001\times\overline{\text{diag}}$ on \QwenNine{}/\QwenAudio{}), paired against $4\times$-width TopK ($k=64$) sparse autoencoders (SAEs) \citep{gao2024scaling} trained with Adam (160--200 steps, lr $10^{-3}$--$2\times 10^{-3}$), followed by dual ridge on sparse codes. All centering means, RMS scalars, SAE dictionaries, and ridge weights are fitted exclusively on training splits (VLM scenes 0--35, with held-out 36--47 reused for steering; \WhisperSmall{} $n=192$ train / $64$ test; \QwenAudio{} $96$ train / $32$ test; no holdout hyperparameter selection recorded). VLM probe readouts use pooled visual tokens for \SmolVLM{} seam P / image-slot runs and the final prompt token for last-token \SmolVLM{} and \QwenNine{} (\texttt{h[-1]}).
+
+Fourth, we run two train-only QR subspace-projection tests. On \WhisperSmall{}, we compute grand-mean-centered training class centroids ($n=192$, FP64), form $Q = \operatorname{QR}(G_{\text{word}}^\top)$ from the 3 independent word contrasts ($\bar{x}_{w}-\bar{x}_{0}$ for $w\in\{1,2,3\}$) and $R = \operatorname{QR}(G_{\text{spk}}^\top)$ from the 3 independent speaker-profile contrasts ($\bar{x}_{s}-\bar{x}_{0}$ for $s\in\{1,2,3\}$), and re-orthonormalize $O = \operatorname{QR}(Q - R R^\top Q)$ (both bases full rank 3). Raw and projected 3D inputs are $XQ$ and $XO$, reporting Frobenius basis defect $\|O^\top R\|_F$, dual ridge ($\lambda=0.01\times\overline{\text{diag}}$), and 64-unit GELU MLPs (AdamW, lr $6\times 10^{-3}$, 150 steps, train-only centering and RMS scaling). On \QwenAudio{} and \QwenNine{}, we fit QR on the full residual-space ridge weight matrix ($K=4$ speaker or $K=3$ shape columns, yielding complement dimensions $d-4$ and $d-3$; exact centered contrast rank is at most $K-1$), center with training means, report the entrywise maximum residual $\max_{i,j}|(X_{\text{test},\perp} Q)_{ij}|$, and evaluate 128-unit GELU MLPs (AdamW, lr $3\times 10^{-3}$, weight decay $10^{-2}$, 150 steps, 5 seeds). Speech relative variance share reports the multivariate trace ratio $\eta^2 = \operatorname{tr}(S_B)/\operatorname{tr}(S_T) = \sum_c n_c \|\bar{x}_c - \bar{x}\|_2^2 / \sum_i \|x_i - \bar{x}\|_2^2$, computed on the training split ($n=192$, FP64) for \WhisperSmall{} and on train+test ($n=128$, FP32) for \QwenAudio{}, pooling encoder frames (first 120 on \WhisperSmall{}; first 160 encoder / 80 projector on \QwenAudio{}) versus the final decoder/LLM token. Because $\eta^2$ divides by total variance across differing readouts, lower $\eta^2$ measures relative variance-share reduction rather than established suppression of absolute nuisance amplitude.
+
+Fifth, steering directions and control-set overlap differ by model scale. On \SmolVLM{} (colors ordered red, blue, green, yellow; bitwise XOR $c\oplus 1$ pairing $\text{red}\leftrightarrow\text{blue}$ and $\text{green}\leftrightarrow\text{yellow}$), Linear uses normalized ridge contrasts $\operatorname{unit}(W_{:,c} - W_{:,c\oplus 1})$ and SAE maps sparse-code ridge weights via $\operatorname{unit}(W_{\text{dec}}(P_{:,c}-P_{:,c\oplus 1}))$, both scaled to the training centroid gap $\mathrm{cap}_c = \|\mu_c - \mu_{c\oplus 1}\|_2$. \SmolVLM{} \OpSixF{} initializes $u_0=0$ and runs four weighted dual-ridge updates maximizing $\mathrm{goal}_c = z_{\text{true}} - \max_{j\neq\text{true}} z_j$ with deficit $(1-\mathrm{goal}_c)_+$ against 8 control margin differences ($b_k = \mathrm{ref}_k - \mathrm{keep}_k$): step 0 uses unit weights and $\lambda=10^{-8}$; steps 1--3 use Bernoulli Fisher weights $(1, \sqrt{\sigma(m_k)\sigma(-m_k)+10^{-4}})$ and $\lambda=0.03$, clipping $\|u_c\|_2 \le \mathrm{cap}_c$ each step (yielding zero norm when initial target and control deficits vanish). Calibration uses \texttt{prior[0:4]} (targets) and \texttt{prior[4:12]} (controls), while evaluation uses disjoint \texttt{prior[36:48]} and separate VQA/text controls (all held-out relative to Fisher calibration).
+
+On \WhisperSmall{}, Linear and SAE use class-centroid differences (sparse centroids mapped via $W_{\text{dec}} \cdot s$), all norm-matched to 4-step \OpSixF{} (weights $\sqrt{p(1-p)+10^{-4}}$, $\lambda=0.001\times\overline{\text{diag}}$, calibrated on 16 main non-blue/green utterances); E11 broadcasts the edit across the first 120 encoder frames, D9 adds it at the final decoder prompt token, and teacher-forced control KL averages the single next-token position immediately following the prefix ``\texttt{The word is}'' over the 32 held-out (though baseline-selected) control utterances. On \QwenNine{} and \QwenAudio{}, Linear and SAE use $\operatorname{unit}(W_{:,\text{tgt}} - W_{:,\text{src}})$ and $\operatorname{unit}(W_{\text{dec}}(P_{:,\text{tgt}} - P_{:,\text{src}}))$ at step norm $0.18\|h\|$; \OpSixF{} forms an orthonormal 25-direction basis via QR on $[d_{\text{lin}}, u_1, \dots, u_{24}]$ (24 random vectors; finite-difference step $\epsilon=0.02\|h\|$, no unobserved-energy correction) to compute the estimated gradient $\hat{g}$, and solves the non-Fisher regularized control-subspace projection $v = (I + \lambda^{-1} C^\top C)^{-1} \hat{g}$ ($\lambda=0.05$) once from the unedited activation $h$, normalizing $d_{\text{op}} = v / \|v\|_2$ (falling back to $\hat{g}/\|\hat{g}\|_2$ if $\|v\|_2 < 10^{-8}$), where $C \in \mathbb{R}^{16\times d}$ holds the top-16 centered SVD directions of the \emph{same} 32 control prompts later evaluated for KL and flips (making Qwen collateral metrics in-sample calibration-set evaluations). The 1-step arm applies $0.18\|h\|_2 d_{\text{op}}$; the 4-step arm reuses the fixed $d_{\text{op}}$ and unedited norm $\|h\|_2$ (no gradient recomputation or basis resampling), initializes $\delta_0=0$, stops early if $z_{\text{target}}-z_{\text{source}}>0.5$, and otherwise updates $\delta_{t+1}=\delta_t+0.08\|h\|_2 d_{\text{op}}$ (max norm $0.32\|h\|_2$). Success requires exact normalized target-sentence match on \WhisperSmall{}, argmax flip on \SmolVLM{}, and post-edit target-over-source preference ($z_{\text{target}} - z_{\text{source}} > 0$, which neither implies a pre-edit negative margin nor a full-vocabulary argmax flip) on \QwenNine{}/\QwenAudio{}. Control KL denotes $\mathrm{KL}(p_{\text{clean}} \| p_{\text{edited}})$ in nats; the 128 Qwen control evaluations apply the exact fixed perturbation $\delta$ calibrated for each of the first 4 held-out edit targets (\QwenNine{}: scenes 36--39; \QwenAudio{}: first 4 held-out \texttt{blue}/\texttt{green} items), using each target's own $\|h\|_2$ and 4-step stopping state (not re-stopped on controls), across all 32 control prompts ($4 \times 32 = 128$). For both Qwen models, $\hat{\theta}$ is measured using the finite-difference gradient estimate $\hat{g}$ ($\epsilon=0.02\|h\|$) inside the probe-containing QR span $P$. For the \emph{idealized} exact projection $Pg$, $\cos\theta_{\text{proj}} = d_{\text{lin}}^\top g / \|Pg\|$ satisfies $|\cos\theta_{\text{proj}}| \ge |\cos\theta|$ (downward angle bias for positive alignment); because $\hat{g}$ is only a finite-difference estimate, that inequality is not guaranteed for the measured $\hat{\theta}$, whose bias direction is undetermined. Pre-edit target-preference counts are absent from the compact snapshot for Qwen steering, so net intervention effects remain unidentified.
+
+\section{Vision-Language Seams}\label{sec:vlm}
+
+We ask whether VLM modality gaps close inside the trunk, how layer-type attribution behaves in a 3:1 hybrid architecture, and how linear, SAE, and \OpSixF{} steering compare on collateral drift. Figure~\ref{fig:vlm_geom} summarizes geometry and hybrid patching.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_vlm_geometry_hybrid.pdf}
+\caption{\textbf{VLM modality-gap angles and \QwenNine{} two-way causal patching.} (a) Smallest principal angle from seam P to L31 using two distinct estimators: uncentered single-image token spans on \SmolVLM{} (all 33 sites; 160-bit MPFR numerical enclosures) and centered rank-12 features across 16 scenes on \QwenNine{} (6 sampled sites; dashed segments are visual guides). Cross-model entry differences are not attributed solely to scale. (b) Normalized absolute margin displacement ($R_{\mathrm{abs}}$) across all 32 \QwenNine{} decoder layers (24 Gated DeltaNet, 8 Full-Attention). Mean difference reverses sign twice depending on whether L31 and L29--L30 are excluded (Table~\ref{tab:hybrid_patch}).}
+\label{fig:vlm_geom}
+\end{figure}
+
+\subsection{Does the Gap Close?}
+
+On clean rendered scenes, \SmolVLM{} scores $48/48$ on color ($48/48$ counterfactual), $12/12$ on shape ($11/12$ counterfactual), $10/12$ on left/right ($12/12$ counterfactual), and $9/12$ numeric count ($10/12$ counterfactual; strict spelled-word count is $0/12$ because the model emits digit-form answers rather than spelled-out words, sometimes with leading whitespace). \QwenTwoB{} scores $4/4$ on color, shape, left/right, and conflict (original and counterfactual), and $0/4$ ($0/4$ counterfactual) on strict spelled-word count. \QwenNine{} reaches $100\%$ native color accuracy ($48/48$) and $100\%$ control accuracy ($32/32$). Under conflicting captions, \SmolVLM{} records $7/24$ baseline conflict errors (upstream binary color logs attribute all 7 to the planted false caption), whereas \QwenNine{} shows \texttt{prior\_vis\_follow\_rate = 0.0} ($0/12$ visual-color logits exceeding the false-caption logit).
+
+On \SmolVLM{}, the smallest angle falls from $\SmolAnglePExact^\circ$ at P to $\SmolAngleLZero^\circ$ at L0, reaches $\SmolAngleLTwentySix^\circ$ at L26 (overall minimum $20.680^\circ$ at L30), and widens to $\SmolAngleLThirtyOne^\circ$ at L31 (maximum recorded cosine-bound radius across all 33 sites is $8.26\times 10^{-13}$, attained at L1). On \QwenNine{}, holding the L0 text representation fixed, replacing visual merger features with L0 visual features reduces the centered 16-scene smallest principal angle from $\QwenAngleEntry^\circ$ to $\QwenAngleLZero^\circ$ (not a symmetric pre-L0 versus post-L0 comparison); the angle then re-widens to $\QwenAngleLFifteen^\circ$ at L15 and measures $\QwenAngleLTwentyThree^\circ$--$\QwenAngleLThirtyOne^\circ$ across the three sampled late sites L23, L27, and L31. Because estimator centering, sample count, rank, and architecture differ between the two models, we treat these strictly as within-model trajectories; moreover, without a matched-rank random or within-modality geometric null, we do not establish how much of the nonzero separation is modality-specific.
+
+\subsection{Which Hybrid Layers Drive Decisions?}
+
+We test whether the 8 Full-Attention blocks in \QwenNine{} dominate visual grounding and text-prior override relative to the 24 Gated DeltaNet (GDN) layers \citep{yang2025gated}. Table~\ref{tab:hybrid_patch} shows that the difference between mean Full-Attention and Gated DeltaNet normalized absolute margin displacement ($R_{\mathrm{abs}}$) changes sign twice as late-depth layers are excluded.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Layer subset & Count & Image $R_{\mathrm{abs}}$ & Text-prior $R_{\mathrm{abs}}$ \\
+\midrule
+Full-Attention (all: L3--L31) & 8 & \QwenFAImgAll & \QwenFATxtAll \\
+Full-Attention (excl.\ L31: L3--L27) & 7 & \QwenFAImgNoLast & \QwenFATxtNoLast \\
+Gated DeltaNet (all: L0--L30) & 24 & \QwenGDNImg & \QwenGDNTxt \\
+Gated DeltaNet (excl.\ L29--L30: L0--L28) & 22 & \QwenGDNImgNoLate & \QwenGDNTxtNoLate \\
+\midrule
+Late step-up: GDN L29 / L30 & 2 & 0.678 / 0.893 & 0.437 / 0.623 \\
+Terminal layer: FA L31 & 1 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Depth-subset sensitivity in \QwenNine{} two-way causal patching.} Normalized absolute margin displacement ($R_{\mathrm{abs}}$) averaged over 8 conflict pairs per layer; because $|m_{\text{patch}}-m_{\text{base}}|$ discards sign, $R_{\mathrm{abs}}$ measures displacement magnitude rather than guaranteed movement toward the donor. Excluding terminal L31 reverses the raw Full-Attention advantage over GDN; additionally excluding GDN L29 and L30 reverses the difference again. These aggregates quantify depth sensitivity rather than isolating layer-type computation.}
+\label{tab:hybrid_patch}
+\end{table}
+
+Including all 8 Full-Attention layers gives mean $R_{\mathrm{abs}}$ of $\QwenFAImgAll$ (image) and $\QwenFATxtAll$ (text prior), above the 24 GDN layers ($\QwenGDNImg$ and $\QwenGDNTxt$). Excluding terminal L31 ($0.99996$ image, $0.99999$ text), which sits directly before the unembedding head, drops the 7 remaining Full-Attention layers (L3--L27) to $\QwenFAImgNoLast$ and $\QwenFATxtNoLast$, below all 24 GDN layers. However, that second comparison is also depth-confounded because it keeps GDN L29 ($0.678$ image, $0.437$ text) and L30 ($0.893$ image, $0.623$ text) while dropping L31. Excluding L29--L30 leaves 22 GDN layers averaging $\QwenGDNImgNoLate$ (image) and $\QwenGDNTxtNoLate$ (text), reversing the difference a second time.
+
+\SmolVLM{} shows low pooled recovery across attention heads (measured with the signed group-mean ratio in Section~2.2, distinct from \QwenNine{}'s unsigned $R_{\mathrm{abs}}$). In upstream head scans across all 480 heads, the largest single image-position effect is \texttt{L10H10} ($+0.156$) and the largest caption-position effect is \texttt{L19H2} ($+1.156$), with $2/24$ overlap in the top-24 pool. On held-out pairs (Figure~\ref{fig:vlm_steer}a), pooling the top $1\%$ to $25\%$ of heads yields knock-in recovery of only $2.9\%$ to $4.8\%$ of the image-donor gap and $16.4\%$ to $25.5\%$ of the text-donor gap (knock-out curves differ, including negative text recovery at the $1\%$ budget).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_vlm_steering_pools.pdf}
+\caption{\textbf{Head-pool recovery and late-layer VLM control drift.} (a) Held-out donor-gap recovery in \SmolVLM{} across pooled budgets of 480 attention heads. (b) Mean control KL (nats, log scale) on late-layer color edits: spatial VQA controls for \SmolVLM{} L26 and factual/arithmetic text-only controls for \QwenNine{} L27 (1-step \OpSixF{} at $0.18\|h\|$). Realized norms and target criterion counts differ across models (Table~\ref{tab:vlm_steer}).}
+\label{fig:vlm_steer}
+\end{figure}
+
+\subsection{Probing, Drift, and Control}
+
+Linear dual-ridge probes and $4\times$ TopK-64 SAEs each achieve $100\%$ held-out accuracy ($12/12$ color and $12/12$ shape) at every tested site on \SmolVLM{} (P, L15, L26) and \QwenNine{} (L15, L23, L27). High decoding accuracy does not align the linear probe vector with local causal gradients. On \SmolVLM{}, seam P provides a shared pooled visual-token baseline ($\theta = 85.9^\circ$, identical across both branches; not measured separately for SAE or \OpSixF{}). At decoder blocks L15 and L26, the mean vector angle $\theta$ (measured in $[0^\circ, 180^\circ]$ between the linear probe contrast and the local target margin gradient) depends on intervention position: last-token angles are $90.1^\circ$ at L15 (three of four colors are obtuse, up to $90.8^\circ$) and $75.6^\circ$ at L26, whereas image-slot matched angles are $84.7^\circ$ (L15) and $85.1^\circ$ (L26). On \QwenNine{} L27, the 25-direction finite-difference subspace angle averages $\hat{\theta} = \QwenThetaMean^\circ$ (distinct from the idealized projected angle $\theta_{\text{proj}}$, so bias direction is undetermined; not directly comparable to \SmolVLM{}'s exact autograd gradient angle). Shape projection at \QwenNine{} L27 (QR removal of the 3-column shape ridge matrix, entrywise max residual $1.83\times 10^{-6}$) leaves $\QwenShapeLeakLin\%$ linear accuracy and $\QwenShapeLeakMLP\%$ mean 5-seed MLP accuracy (chance $33.3\%$).
+
+On \SmolVLM{} L26 (last prompt token, Table~\ref{tab:vlm_steer}), \OpSixF{} corrects $2/4$ baseline conflict errors (sealed transition counts: $2$ wrong-to-right, $0$ right-to-wrong, $8$ unchanged correct, $2$ unchanged wrong) with $0/12$ clean-color argmax changes, $0/16$ VQA flips, $0/16$ text flips, and VQA control KL of $\SmolKLOpLTwentySix$ nats, a factor of $\SmolKLRatioLin$ smaller than Linear ($\SmolKLLinLTwentySix$) and $\SmolKLRatioSAE$ smaller than SAE ($\SmolKLSAELTwentySix$). The 4-color \OpSixF{} mean norm was $\SmolNormOpLTwentySix$ versus $\SmolNormLinLTwentySix$ for Linear and SAE; two \OpSixF{} edits had zero norm and the remaining two active edits averaged $23.55$ (still $5.7\times$ smaller than Linear and SAE). Conflict corrections used oracle targets. When interventions are matched to image-slot positions at L26, Linear and SAE drop to $1/4$ conflict corrections (mean norm $34.55$, VQA KL $0.000499$ and $0.000468$, reducing the Linear/\OpSixF{} KL ratio to $1.37\times$), while \OpSixF{} keeps $2/4$ corrections (mean norm $\SmolNormOpMatchedLTwentySix$, VQA KL $\SmolKLOpMatchedLTwentySix$, $1/12$ shape flip). Projecting the \SmolVLM{} seam color edit off two shape contrasts (residual $2.23\times 10^{-15}$ FP64, $\SmolLeakBF$ after BF16 rounding) flipped $2/12$ shapes (upstream logs record unconstrained outputs switching between \texttt{square} and \texttt{rect}; KL $0.0177$) and $0/12$ intended colors.
+
+On \QwenNine{} L27, every tested method produced $0/12$ post-edit target-over-source preferences ($z_{\text{target}} - z_{\text{source}} > 0$) at step norm $0.18\|h\|$ (or up to $0.32\|h\|$ for 4-step \OpSixF{}). Zero hits could reflect high decision margins, step-budget limits, direction mismatch, or finite-difference noise; our receipt does not isolate margin stiffness. Across 128 in-sample control evaluations (4 edit directions $\times$ the same 32 factual/arithmetic prompts used to fit the top-16 SVD basis; $0/128$ flips for all arms), 1-step \OpSixF{} recorded the lowest calibration-set control KL ($\QwenOpOneKL$ nats vs.\ $\QwenSAEKL$ SAE, $\QwenLinKL$ Linear, and $\QwenOpFourKL$ for 4-step \OpSixF{}).
+
+\begin{table}[t]
+\centering
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model / site & Method & Target criterion met & Control flips & VQA / ctrl KL & Norm / budget \\
+\midrule
+\SmolVLM{} L26 (last tok.) & Linear & 4/4 (6/12 clean) & 2/16 VQA, 0/16 txt & \SmolKLLinLTwentySix & \SmolNormLinLTwentySix \\
+\SmolVLM{} L26 (last tok.) & $4\times$ SAE & 4/4 (9/12 clean) & 3/16 VQA, 0/16 txt & \SmolKLSAELTwentySix & \SmolNormLinLTwentySix \\
+\SmolVLM{} L26 (last tok.) & \OpSixF{} & 2/4 (0/12 clean) & 0/16 VQA, 0/16 txt & \SmolKLOpLTwentySix & \SmolNormOpLTwentySix \\
+\SmolVLM{} L26 (img.\ slots) & Linear & 1/4 (0/12 clean) & 0/16 VQA, 0/16 txt & 0.000499 & 34.55 \\
+\SmolVLM{} L26 (img.\ slots) & $4\times$ SAE & 1/4 (0/12 clean) & 0/16 VQA, 0/16 txt & 0.000468 & 34.55 \\
+\SmolVLM{} L26 (img.\ slots) & \OpSixF{} & 2/4 (0/12 clean) & 0/16 VQA, 0/16 txt & \SmolKLOpMatchedLTwentySix & \SmolNormOpMatchedLTwentySix \\
+\midrule
+\QwenNine{} L27 & Linear & 0/12 & 0/128 evals & \QwenLinKL & $0.18\|h\|$ \\
+\QwenNine{} L27 & $4\times$ SAE & 0/12 & 0/128 evals & \QwenSAEKL & $0.18\|h\|$ \\
+\QwenNine{} L27 & \OpSixF{} (1-step) & 0/12 & 0/128 evals & \QwenOpOneKL & $0.18\|h\|$ \\
+\QwenNine{} L27 & \OpSixF{} (4-step) & 0/12 & 0/128 evals & \QwenOpFourKL & $\le 0.32\|h\|$ \\
+\bottomrule
+\end{tabular}}
+\caption{\textbf{Late-layer VLM steering and collateral control drift (KL in nats).} \SmolVLM{} directional conflict-correction counts (vs.\ 4 baseline errors; 0 regressions on 8 initially correct items for every arm) are sealed in \texttt{receipts.json} under \texttt{l26\_prior\_transitions}; parenthetical clean-color counts report unrestricted argmax prediction changes (\texttt{color\_flips}), not verified paired-target attainment. Mean norms average all four color edits (two \OpSixF{} edits had zero norm; active-edit means are $23.55$ last-token and $31.99$ image-slot matched), and VQA controls are held-out relative to Fisher calibration. On image-slot \OpSixF{}, 1/12 shape predictions also flipped (0/12 for image-slot Linear and SAE). \QwenNine{} target counts are post-edit target-over-source logit preferences ($z_{\text{target}}-z_{\text{source}}>0$); control evaluations are in-sample, repeating the 32 prompts used for the top-16 SVD basis across 4 edit directions.}
+\label{tab:vlm_steer}
+\end{table}
+
+\section{Speech Superposition Seams}\label{sec:audio}
+
+Next we test whether speech LLMs exhibiting sharp reductions in relative between-class variance share for synthetic speaker profile and tempo also lose linear decodability for those factors. Figure~\ref{fig:audio_depth} shows that the tested linear probes retain $100\%$ accuracy at every sampled site.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_audio_downweighting.pdf}
+\caption{\textbf{Downweighting without erasure in speech LLMs.} Marginal between-class variance share ($\eta^2$) for word, synthetic speaker profile, and tempo across (a) all 24 blocks of \WhisperSmall{} and (b) 12 sampled sites across 64 layers plus projector of \QwenAudio{}. The dotted line plots the speaker ridge probe curve, representative of coincident 100\% linear accuracy for word, speaker profile, and tempo at every sampled site.}
+\label{fig:audio_depth}
+\end{figure}
+
+\subsection{Relative Variance Share vs.\ Linear Readout}
+
+Both speech models pass native decoding checks before analysis. \WhisperSmall{} transcribes $256/256$ main utterances exactly (following an upstream $26/32$ discarded pilot) and passes $18/32$ initial control utterances (upstream logs report replacing three failing control words with reserve words to select a baseline-passing $32/32$ control set; this selection affects collateral interpretation). \QwenAudio{} reaches $97.7\%$ ($125/128$) native word accuracy and passes its 4-word Canary-1 check (upstream log duration $2.07\text{ s}$).
+
+At late decoder sites, spoken word identity accounts for a larger share of total variance than at encoder entry (with intermediate dips such as \WhisperSmall{} E5$\to$E6 and \QwenAudio{} E24 $9.74\%\to$E31 $1.53\%\to$Projector $0.81\%$). In \WhisperSmall{}, synthetic speaker-profile $\eta^2$ drops $\WhisperSpkDrop\times$ from $\WhisperSpkStart\%$ (E0) to $\WhisperSpkEnd\%$ (D11), with the largest single-block drop at E5$\to$E6 ($46.9\%\to 10.6\%$). Tempo $\eta^2$ peaks at E6 ($50.0\%$) and drops $187.5\times$ to $0.27\%$ at D11 ($28.1\times$ below E0's $7.48\%$), while word $\eta^2$ rises from $5.9\%$ (E0) to $\WhisperWordEnd\%$ (D11).
+
+\QwenAudio{} shows a sharp reorganization at the projector seam. At the projector output (pooled over the first 80 frames), tempo $\eta^2$ is $\AudioTmpProj\%$ while word $\eta^2$ is $0.81\%$ and speaker-profile $\eta^2$ is $6.17\%$. In the final-token L0 readout, speaker-profile $\eta^2$ is $43.0\%$ (decoder-only peak at L8: $50.1\%$, below E0's $59.9\%$), falling to $\AudioSpkLTF\%$ at L24 ($\AudioSpkDropLTF\times$ below E0; $\AudioSpkDropLTO\times$ from E0 to L31's $2.25\%$). Because the projector pools 80 frames while L0--L31 take the final token, cross-seam differences combine layer processing and readout changes rather than isolating either alone. Tempo $\eta^2$ drops $244.2\times$ from Projector to L24 ($\AudioTmpLTF\%$), $254.2\times$ from Projector to L27 (the sampled maximum), and $87.5\times$ from E0 ($31.7\%$) to L24, while word $\eta^2$ reaches $\AudioWordLTF\%$ at L24. Every linear ridge probe across all 24 \WhisperSmall{} blocks and all 12 sampled \QwenAudio{} sites scores $100.0\%$ on these onset-shift holdouts. Because holdouts reuse deterministic eSpeak NG synthesis profiles with shifted leading silence, perfect accuracy may exploit stable acoustic signatures rather than speaker-general identity cues.
+
+Time-by-depth patching locates where acoustic cues transfer across the seam. On \WhisperSmall{}, the global maximum word shift occurs at E11 in the 1.6--2.0\,s window ($+13.56$ of $14.21$, $95.5\%$; upstream logs report this window leads across all 12 encoder blocks), speaker-profile shift peaks at E1 ($+0.76$ of $1.39$), and tempo peaks at E4 ($1.2$--$1.6\text{ s}$, $+1.39$ of $1.85$). In upstream head-budget sweeps, the top $10\%$ of \WhisperSmall{} cross-attention heads recover $93.5\%$ of the word donor gap (knock-out $95.4\%$) versus $57.8\%$ for encoder self-attention heads, led by \texttt{D10H5} ($+2.33$). On \QwenAudio{}, word transfer spreads across both 0.8--1.6\,s and 1.6--2.4\,s windows across E0, E16, and E31 ($39.3\%$--$52.5\%$ recovery), while outer silence windows stay below $0.5\%$ in absolute magnitude (E16 window 0: $-0.22\%$).
+
+\subsection{Post-Projection Recovery}
+
+We test whether single-pass linear subspace projection removes synthetic speaker-profile or shape decodability. Figure~\ref{fig:audio_erase}a and Table~\ref{tab:erasure} report raw versus post-projection accuracies across two distinct projection designs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_erasure_and_steering.pdf}
+\caption{\textbf{Post-projection recovery and audio steering comparison.} (a) Held-out accuracy after QR projection (distinct checks: basis defect $< 9.21\times 10^{-17}$ on \WhisperSmall{}; entrywise max feature residual $< 1.84\times 10^{-6}$ on \QwenAudio{} and \QwenNine{}). Asterisk (*) denotes \WhisperSmall{} D9 restricted to 3 word coordinates orthogonal to the fitted speaker mean-contrast span: linear ridge is at chance (25.0\%, matching its 25.0\% raw baseline) while 10-seed MLP averages 68.3\%. Full-residual projection on \QwenAudio{} and \QwenNine{} leaves 96.9\%--100.0\% linear accuracy. (b) Target criterion met ($n=16$): exact normalized \texttt{blue}$\to$\texttt{green} transcript flips on \WhisperSmall{}, versus post-edit target-over-source logit preference ($z_{\text{target}}-z_{\text{source}}>0$) on bidirectional \texttt{blue}/\texttt{green} edits (8 each) for \QwenAudio{} L27 (4-step \OpSixF{}, $\le 0.32\|h\|$).}
+\label{fig:audio_erase}
+\end{figure}
+
+\begin{table}[t]
+\centering
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model / site & Input (QR cols / dim) & Ortho.\ check & Raw (1-run) lin./MLP & Post lin. & Post MLP (1 / mean) \\
+\midrule
+\WhisperSmall{} E6 & 3D word $\perp$ spk-mean & $8.1\times 10^{-17}$ & 34.4\% / 46.9\% & 25.0\% & 51.6\% / 54.7\% \\
+\WhisperSmall{} E11 & 3D word $\perp$ spk-mean & $7.9\times 10^{-17}$ & 25.0\% / 70.3\% & 25.0\% & 53.1\% / 50.8\% \\
+\WhisperSmall{} D9 & 3D word $\perp$ spk-mean & $9.2\times 10^{-17}$ & 25.0\% / 70.3\% & 25.0\% & 70.3\% / \WhisperDNineMLPMean\% \\
+\midrule
+\QwenAudio{} E31 & Full $d-4$ (QR, $K=4$ spk) & $6.7\times 10^{-8}$ & 100.0\% / -- & \AudioLeakEOneLin\% & -- / 100.0\% \\
+\QwenAudio{} L27 & Full $d-4$ (QR, $K=4$ spk) & $1.5\times 10^{-6}$ & 100.0\% / -- & \AudioLeakLTSLin\% & -- / \AudioLeakLTSMLP\% \\
+\QwenNine{} L27 & Full $d-3$ (QR, $K=3$ shape) & $1.8\times 10^{-6}$ & 100.0\% / -- & \QwenShapeLeakLin\% & -- / \QwenShapeLeakMLP\% \\
+\bottomrule
+\end{tabular}}
+\caption{\textbf{Raw and post-projection recovery across two subspace tests.} Chance is 25.0\% (4-way speaker profile) and 33.3\% (3-way shape). The orthogonality check reports distinct diagnostics: Frobenius basis defect $\|O^\top R\|_F$ on \WhisperSmall{} versus entrywise maximum residual $\max_{i,j}|(X_{\text{test},\perp}Q)_{ij}|$ on \QwenAudio{} and \QwenNine{}. On \WhisperSmall{}, raw entries and the first post-MLP value are single runs; the second averages 10 optimization seeds on the fixed holdout (E6 48.4--59.4\%, E11 48.4--53.1\%, D9 62.5--76.6\%). On \QwenAudio{} and \QwenNine{}, post-MLP means average 5 seeds (L27 93.8--96.9\%, shape 91.7--100.0\%).}
+\label{tab:erasure}
+\end{table}
+
+On \WhisperSmall{}, restricting activations to 3 word coordinates orthogonal to the fitted speaker mean-contrast span achieves numerical orthogonality of those selected bases (measured defects $< 9.21\times 10^{-17}$), and linear speaker-profile ridge accuracy is at chance ($25.0\%$) after projection across E6, E11, and D9. Comparing against the single-run raw 3D word baseline ($34.4\%$ at E6, $25.0\%$ at E11 and D9) shows linear accuracy at E11 and D9 was already at chance before projection; because raw and replicated MLP regimes differ, we do not treat the raw-minus-mean difference as a causal projection effect. Across 10 optimization seeds on the fixed holdout, a 64-unit GELU MLP averages $\WhisperDNineMLPMean\%$ on D9 (range $\WhisperDNineMLPMin\%$--$\WhisperDNineMLPMax\%$; single-run $\WhisperDNineMLP\%$), $54.7\%$ at E6, and $50.8\%$ at E11. Linear orthogonality in restricted coordinates does not imply statistical independence.
+
+On \QwenAudio{} and \QwenNine{}, single-pass QR projection of the primary ridge weight matrix in full residual space leaves residual linear decodability intact. After removing the four-column QR basis constructed from the speaker ridge matrix (entrywise max residual $6.7\times 10^{-8}$ at E31, $1.5\times 10^{-6}$ at L27; exact centered label rank is at most $3$ before numerical QR completion), fresh linear ridge probes recover synthetic speaker profile at $\AudioLeakEOneLin\%$ ($32/32$) at E31 and $\AudioLeakLTSLin\%$ ($31/32$) at L27, comparable to 5-seed MLP accuracy ($100.0\%$ at E31; $\AudioLeakLTSMLP\%$ mean at L27). This demonstrates residual linear decodability outside the removed operational basis rather than uniquely proving physically distinct stored copies; distributed encoding, regularization geometry, or incomplete span removal remain compatible explanations.
+
+\subsection{Audio Steering Tradeoffs}
+
+Color-word steering shows clear tradeoffs rather than uniform Pareto dominance (Figure~\ref{fig:audio_erase}b and Table~\ref{tab:audio_steer}). \WhisperSmall{} edits 16 held-out \texttt{blue}$\to$\texttt{green} utterances; \QwenAudio{} L27 edits all 16 held-out \texttt{blue} and \texttt{green} utterances bidirectionally (\texttt{blue}$\leftrightarrow$\texttt{green}, 8 each). On \WhisperSmall{}, the site-level linear probe contrast sits far from the local target margin gradient ($\theta = 73.1^\circ$ at E11, $76.4^\circ$ at D9; not measured separately for SAE or \OpSixF{}). At D9 (norm-matched to numerical precision near $10.928$), local 4-step \OpSixF{} lifts free-running word flips from $2/16$ ($\WhisperDNineLinFlip\%$) for both Linear and SAE to $15/16$ ($\WhisperDNineOpFlip\%$) and lowers control sentence changes from $2/32$ to $1/32$, but raises teacher-forced control KL from $\WhisperDNineLinKL$ (Linear) and $0.097$ (SAE) to $\WhisperDNineOpKL$ nats. At E11 (norm-matched near $14.169$), \OpSixF{} raises target flips ($5/16\to 15/16$) while increasing both control changes ($3/32\to 5/32$) and KL ($0.186\to 0.387$ nats).
+
+On \QwenAudio{} L27 (25-direction finite-difference subspace angle $\hat{\theta} = \AudioThetaMean^\circ$, distinct from idealized $\theta_{\text{proj}}$; bias direction undetermined), fixed-step edits record fewer post-edit target-over-source preferences ($z_{\text{target}} - z_{\text{source}} > 0$): Linear and 1-step \OpSixF{} record $1/16$ ($6.25\%$, in-sample KL $0.0275$ and $0.0243$, $8/128$ calibration-set control evaluations flipped), while SAE and 4-step \OpSixF{} ($\le 0.32\|h\|$) both record $2/16$ ($12.50\%$). Because pre-edit target-preference counts are absent from the snapshot, the net steering-induced effect is unidentified. At equal $2/16$ target count, SAE incurs lower in-sample collateral drift than 4-step \OpSixF{} on both control flips ($10/128$ vs.\ $16/128$) and control KL ($0.0232$ vs.\ $0.0830$ nats).
+
+\begin{table}[t]
+\centering
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Model / site & Method & Target criterion met & Ctrl flips & Ctrl KL (nats) & Budget & Site $\theta$ \\
+\midrule
+\WhisperSmall{} E11 & Linear & 5/16 (31.25\%) & 3/32 & 0.1856 & 14.17 & $73.1^\circ$ \\
+\WhisperSmall{} E11 & $4\times$ SAE & 5/16 (31.25\%) & 3/32 & 0.1835 & 14.17 & $73.1^\circ$ \\
+\WhisperSmall{} E11 & \OpSixF{} & 15/16 (93.75\%) & 5/32 & 0.3874 & 14.17 & $73.1^\circ$ \\
+\WhisperSmall{} D9 & Linear & 2/16 (12.50\%) & 2/32 & 0.0993 & 10.93 & $76.4^\circ$ \\
+\WhisperSmall{} D9 & $4\times$ SAE & 2/16 (12.50\%) & 2/32 & 0.0967 & 10.93 & $76.4^\circ$ \\
+\WhisperSmall{} D9 & \OpSixF{} & 15/16 (93.75\%) & 1/32 & 0.2160 & 10.93 & $76.4^\circ$ \\
+\midrule
+\QwenAudio{} L27 & Linear & 1/16 (6.25\%) & 8/128 evals & 0.0275 & $0.18\|h\|$ & $\AudioThetaMean^\circ$ \\
+\QwenAudio{} L27 & $4\times$ SAE & 2/16 (12.50\%) & 10/128 evals & 0.0232 & $0.18\|h\|$ & $\AudioThetaMean^\circ$ \\
+\QwenAudio{} L27 & \OpSixF{} (1-step) & 1/16 (6.25\%) & 8/128 evals & 0.0243 & $0.18\|h\|$ & $\AudioThetaMean^\circ$ \\
+\QwenAudio{} L27 & \OpSixF{} (4-step) & 2/16 (12.50\%) & 16/128 evals & 0.0830 & $\le 0.32\|h\|$ & $\AudioThetaMean^\circ$ \\
+\bottomrule
+\end{tabular}}
+\caption{\textbf{Speech steering comparison on \WhisperSmall{} and \QwenAudio{}.} Site $\theta$ is a shared diagnostic (exact autograd gradient on \WhisperSmall{}; 25-direction finite-difference subspace angle $\hat{\theta}$ on \QwenAudio{}, distinct from idealized $\theta_{\text{proj}}$; not method-specific). \WhisperSmall{} edits 16 held-out \texttt{blue}$\to$\texttt{green} utterances (norm-matched to numerical precision) and reports free-running transcript flips alongside single-position teacher-forced control KL after ``\texttt{The word is}'' (held-out relative to Fisher calibration, though baseline-selected). \QwenAudio{} L27 edits all 16 held-out \texttt{blue}/\texttt{green} utterances bidirectionally (8 each) using post-edit target-over-source preference ($z_{\text{target}}-z_{\text{source}}>0$; pre-edit baseline counts absent from snapshot); control evaluations are in-sample on the 32 prompts used for the top-16 SVD basis (repeated across 4 edit directions).}
+\label{tab:audio_steer}
+\end{table}
+
+\section{Verification and Reproducibility}\label{sec:verify}
+
+We distinguish four categories of evidence. First, in a fixed rendering environment, generated macros, vector figures, web metadata, and BibTeX recompute deterministically via \texttt{make verify} from \texttt{code/data/receipts.json} (abbreviated SHA-256 prefix \texttt{\ReceiptsSHA}), while selected denominators, model configuration literals, and abstract framing reside inside the generator script (consistency checks cover receipt-derived macros, metadata assertions, and selected invariants rather than independent experimental reproduction).
+
+Second, transcribed protocol facts require the referenced upstream artifact files, whose 25 SHA-256 digests are recorded in \texttt{receipts.json}: individual head IDs (\texttt{L10H10}/\texttt{L19H2}) and $2/24$ overlap, per-block Whisper window maxima, the $10\%$ head-budget mapping, exact scene partitioning, two zero-norm \OpSixF{} edits, the discarded $26/32$ pilot, three replaced control words, \texttt{square}/\texttt{rect} output identities, Canary-1 duration ($2.07\text{ s}$), and per-edit norm ceilings. Directional \SmolVLM{} L26 conflict transition counts are sealed directly in \texttt{receipts.json} under \texttt{l26\_prior\_transitions}.
+
+Third, all 33 \SmolVLM{} principal-angle sites summarize upstream high-precision 160-bit MPFR numerical enclosures over dyadic BF16 integer Gram pencils (maximum cosine-bound radius $8.26\times 10^{-13}$ at L1, using a heuristic $+10^{-22}$ residual allowance; Section~2.2).
+
+Fourth, standalone deterministic reversible C99 integer transport checks record matching ARM64/x86-64 summary counters on \SmolVLM{} (zero rewind XOR defect, $1{,}024/1{,}024$ single-bit mutations rejected per ISA; upstream logs record 4,352 bytes) and a Boolean equality flag on \WhisperSmall{} (upstream logs record a 128-byte witness and $1{,}024/1{,}024$ rejections). Neither summary certifies transformer floating-point inference or cross-dataset generalization. All cloud GPU resources for labs \texttt{\#233}--\texttt{\#234} were terminated cleanly (HTTP 204, total spend USD 3.12).
+
+\section{Related Work}
+
+\paragraph{Multimodal Seams and Modality Gaps.} \citet{liang2022mind} showed that contrastive encoders place image and text embeddings inside separated cones. Autoregressive VLMs such as LLaVA \citep{liu2023visual} and \SmolVLM{} \citep{marafioti2025smolvlm} map visual representations into the language-model embedding space with linear or pixel-shuffle projectors, while hybrid backbones interleave Gated DeltaNet recurrence \citep{yang2025gated} with periodic Full-Attention layers. In speech, \WhisperSmall{} \citep{radford2023robust} links encoder to decoder via cross-attention, and \QwenAudio{} \citep{chu2024qwen2audio} maps a 32-layer audio tower through a projector into a 32-layer LLM. Our measurements trace representation geometry and causal sensitivity across depth rather than solely at initialization.
+
+\paragraph{Concept Erasure.} Iterative Nullspace Projection (INLP) \citep{ravfogel2020null} repeatedly removes empirical linear classifier directions, though prior evaluations note cases where linear probes can retain above-majority accuracy after 20 iterations \citep{belrose2023leace}. Closed-form LEACE \citep{belrose2023leace} establishes formal linear guardedness for linear predictors under convex losses, rather than blocking arbitrary nonlinear classifiers. Our single-pass ridge-basis QR projection is neither full INLP nor LEACE; it probes how much synthetic-profile or shape signal remains accessible to linear and MLP readers immediately outside one removed basis.
+
+\paragraph{Localization, Sparse Autoencoders, and Complexity.} Causal tracing \citep{meng2022locating} localizes factual associations in language models, yet \citet{hase2023does} showed that localization often fails to predict where edits succeed. TopK sparse autoencoders \citep{gao2024scaling} improve reconstruction-sparsity tradeoffs; on both tested VLMs, SAE and dual-ridge probes match on held-out color and shape accuracy ($12/12$ each), while speech readouts are near ceiling yet not uniformly identical (\WhisperSmall{} D9 SAE tempo is $98.4\%$ vs.\ $100.0\%$ linear). Causal-steering differences are mixed (higher VQA KL than Linear on \SmolVLM{} L26 at equal $4/4$ conflict corrections; $2/16$ vs.\ $1/16$ post-edit target-over-source preferences with slightly lower in-sample KL on \QwenAudio{} L27). In complexity theory, \citet{adolfi2025computational} prove NP-completeness for bounded local sufficient-circuit decision and $\Sigma_2^p$-completeness for bounded global sufficient-circuit decision, distinguishing decision from checking a supplied circuit, while \citet{hadad2026formal} combine formal neural-network verification with automated circuit discovery under distinct robustness and minimality criteria.
+
+\section{Conclusion and Discussion}
+
+Across the tested interfaces and synthetic tasks, nonzero minimum modality angles and synthetic-profile decodability persist at every sampled downstream site (without a matched geometric null establishing how much angular separation is modality-specific). On \QwenNine{}, the difference between mean Full-Attention and GDN normalized absolute margin displacement changes sign twice when terminal L31 and late GDN L29--L30 are excluded, and the 25-direction finite-difference subspace angle averages $\hat{\theta} = \QwenThetaMean^\circ$ (distinct from idealized $\theta_{\text{proj}}$; not directly comparable to \SmolVLM{}'s exact gradient angle). In speech models, speaker-profile variance share fell $45.1\times$ (\WhisperSmall{}) and $41.6\times$ (\QwenAudio{} to L24), while tempo variance share fell $187.5\times$ from E6 to D11 (maximum sampled reduction $193.2\times$ at D10) and $254.2\times$ from Projector to L27 (full endpoints in Section~4.1 and Figure~3). Linear probes retained $100\%$ accuracy at every sampled site, and single-pass linear projection left either nonlinear recovery in restricted 3D coordinates (\WhisperSmall{}) or $96.9\%$--$100.0\%$ linear recovery in full residual space (\QwenAudio{}, \QwenNine{}).
+
+On \WhisperSmall{} D9, equal-norm 4-step \OpSixF{} achieved higher target flip rates ($15/16$ vs.\ $2/16$) with fewer control sentence changes ($1/32$ vs.\ $2/32$) at the cost of higher next-word KL ($0.216$ vs.\ $0.099$ nats), while on \QwenAudio{} L27 the SAE direction incurred lower in-sample collateral drift than 4-step \OpSixF{} at equal $2/16$ post-edit target-over-source preferences. On \SmolVLM{} L26, lower control KL occurred alongside an $11.4\times$ smaller 4-color mean norm, and on \QwenNine{} L27, $0/12$ items met the post-edit target-over-source preference criterion at $0.18\|h\|$ (up to $0.32\|h\|$ for 4-step \OpSixF{}).
+
+All interventions here operate on stylized scenes, synthetic eSpeak NG profiles with onset-shift holdouts, and oracle conflict labels. Testing full iterative INLP or LEACE across multi-rank speech subspaces, calibrating step budgets across 7B--9B decoders, and moving to natural images, independent human speakers, and unprompted hallucination detection remain open empirical steps.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

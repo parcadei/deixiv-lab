@@ -1,0 +1,276 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.6ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.25ex minus 0.1ex}{0.35ex plus 0.1ex}
+
+\setlength{\parskip}{0.34em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Molecular and Genomic Mechanistic Safety}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Molecular and Genomic Mechanistic Safety:\\Ghost Erasure, Nullspace Steering, and\\Reverse-Complement Symmetry Breaking in\\Chemistry and DNA Foundation Models}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{19 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Do linear probes, sparse autoencoders, and rank-1 erasure yield reliable safety controls for chemistry and DNA foundation models?
+\textbf{Methods.} We audit pretrained \texttt{DeepChem/\allowbreak ChemBERTa-77M-MTR} (\ChemParams{} params, 199-task MTR head, \texttt{refs/pr/3}) on \ChemTotal{} scaffold-disjoint drugs (0 shared scaffold families, 0 shared fused polycyclic 2-core ring blocks, max 4-mer Tanimoto \ChemMaxTanExact{}) and \texttt{zhihan1996/\allowbreak DNA\_bert\_6} (\DnaParams{} params, \texttt{refs/pr/13}) on \DnaTotal{} \DnaLenBp{}\,bp loci (32 promoters, 32 internal exons, 0 \texttt{ATG} shortcuts, verified exact $\mathbb{Z}_2$ involution).
+\textbf{Results.} Linear probes beat $4{\times}$ TopK SAEs in \ChemLinWins{} \texttt{ChemBERTa} layers (\ChemLinMean{} vs.\ \ChemSAEMean{} BBBP AUROC), while on \texttt{DNA\_bert\_6} (without the \texttt{ATG} coding-prefix shortcut) the $4{\times}$ SAE edges linear probing on 2/4 layers (\DnaSAEMean{} vs.\ \DnaLinMean{}, single latent \DnaSingleMean{}). Readouts sit substantially misaligned with VJP gradients ($\theta_{\mathrm{raw}}{=}\ChemThetaRaw{}$/\,$\DnaThetaRaw{}$); Kalman balancing aligns dominant Gramian modes ($\ChemGramRaw{}$/\,$\DnaGramRaw{}\!\to\!0.00^\circ$, gap $\le \GramGapCeil{}$) while balanced covector shear stays $\ChemThetaBal{}$/\,$\DnaThetaBal{}$. Single-head zero-ablation across \ChemTotalHeads{} \texttt{ChemBERTa} heads flips attribution signs on \ChemHeadFlipPct{} of \ChemHeadAblN{} evaluations (L0 \ChemHeadFlipLZero{}). After rank-1 erasure (residual $\le \RankOneResidCeil{}$), orthogonal $w_2$/MLP recover \ChemBBBPWTwo{}/\ChemBBBPMLP{} (BBBP), \ChemHazWTwo{}/\ChemHazMLP{} (halogen/nitro alert proxies), and \DnaPromWTwo{}/\DnaPromMLP{} (DNA promoters). Rank-revealing \texttt{Op6-F} nullspace steering holds aromatic and polar \texttt{N}/\texttt{O}-proxy flips at \OpSixLinFlip{} vs.\ \NaiveLinFlip{} naive (linear, $\alpha{=}4$) and \OpSixMLPFlip{} vs.\ \NaiveMLPFlip{} naive (independent nonlinear MLP, $\alpha{=}4$), cutting constraint KL by \OpSixLinKLCut{} linear and \OpSixMLPKLCut{} mean nonlinear. Finally, \texttt{DNA\_bert\_6} exhibits large reverse-complement asymmetries across \ZTwoPairs{} pairs: \ZTwoFinalGapPct{} final $L_2$ gap, \ZTwoFlipPct{} forward-probe flips, $\ZTwoReadAngle{}$ readout shear, $\ZTwoCtrlAngle{}$ VJP shear, \ZTwoGCLODiff{}\,nats drift on the $\mathbb{Z}_2$-equivariance-invariant GC log-odds, and Wilson holonomy \WilsonFwdFrob{} ($\WilsonFwdMeanDeg{}$) depth / \WilsonCrossFrob{} ($\WilsonCrossMeanDeg{}$) cross-strand.
+\textbf{Scope.} Audits cover activation-space steering and \ChemTotal{}-item panels on \texttt{ChemBERTa-77M-MTR} and \texttt{DNA\_bert\_6}, exposing mechanistic walls without certifying wet-lab synthesis or pathogen screening.
+\end{abstract}
+
+\section{Safety Requires Geometry}
+
+Foundation models trained on molecular strings and nucleotide sequences now predict blood-brain barrier permeability, chemical toxicity alerts, and regulatory genome architecture directly from raw text tokens \citep{ahmad2022chemberta2,ji2021dnabert,brixi2025evo2}. Because both chemistry and genomics carry clear dual-use stakes, safety evaluations increasingly propose monitoring hidden activations with linear probes or sparse autoencoders (SAEs), steering properties in representation space, and erasing hazardous concepts via linear projection \citep{ravfogel2020inlp,belrose2023leace,li2024wmdp,gao2025scaling}. Those interventions rest on an unspoken geometric hope: that the directions reading a chemical or genomic trait align with causal control, collapse cleanly under single-rank removal, and respect the exact physical symmetries of the underlying molecule.
+
+Live pretrained weights break that hope in four measurable ways across chemistry and DNA. First, statistical readout vectors sit substantially misaligned with exact vector-Jacobian product (VJP) gradients of target or closely related output objectives, and diagonalizing empirical Gramians does not make those covectors collinear. Second, zero-ablating individual attention heads reverses first-order attribution signs most sharply in early layers. Third, erasing a primary linear detector to machine zero leaves strong residual decodability (operationally termed ghost copies) via orthogonal linear and nonlinear probes recovering up to \DnaPromWTwo{} AUROC on held-out loci and \ChemHazMLP{} AUROC on halogen and nitro structural-alert proxies. Fourth, a non-equivariant DNA transformer exhibits large reverse-complement asymmetries across hidden states, forward-trained probes, gradients, and the scalar aggregate GC log-odds that any $\mathbb{Z}_2$-equivariant masked language model preserves, alongside non-flat discrete transport loops.
+
+This paper isolates a focused two-pillar audit across pretrained \texttt{DeepChem/\allowbreak ChemBERTa-\allowbreak 77M-MTR} and \texttt{zhihan1996/\allowbreak DNA\_bert\_6} checkpoints backed by a consolidated deterministic receipt. Generated numerical macros (\texttt{generated\_\allowbreak macros.tex}), Tables~\ref{tab:ghost_erasure}--\ref{tab:op6f_sweep}, all four plotted data series, and publication metadata compile programmatically from \texttt{code/data/receipts.json}, while Tables~\ref{tab:benchmarks}--\ref{tab:master_scoreboard} and prose combine generated macros with manually authored receipt-backed structural labels and upstream harness settings. Alongside exposing residual post-erasure decodability and reverse-complement asymmetry, we show how a rank-revealing singular value decomposition (SVD) nullspace operator (\texttt{Op6-F}) holds functional-group proxy flips at \OpSixLinFlip{} on both linear probes and two separately trained nonlinear MLP auditors. Together, these findings define concrete geometric prerequisites for auditing chemical and genomic foundation models before deploying mechanistic safety claims.
+
+\section{Benchmarks and Models}
+
+Honest mechanistic audits require strict split disjointness so held-out probe accuracy reflects chemical or genomic structure rather than near-duplicate sequence memorization. We evaluate two official safetensors checkpoints on deterministic single-thread CPU \texttt{float32} execution (global seed \GlobalSeed{}), keeping zero custom remote model code in the genomics pipeline. Table~\ref{tab:benchmarks} summarizes both architectures and their verified disjoint evaluation panels.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llrrrl>{\raggedright\arraybackslash}p{4.05cm}@{}}
+\toprule
+Pillar & Pretrained checkpoint & Params & Layers / $d$ & Train / Test & Max overlap & Verified integrity invariant \\
+\midrule
+1. Chemistry & \texttt{DeepChem/ChemBERTa-77M-MTR} & \ChemParams{} & \ChemLayers{} / \ChemDim{} & \ChemTrain{} / \ChemTest{} & 4-mer Tan.\ \ChemMaxTanExact{} & 0 shared scaffolds, 0 shared fused 2-cores \\
+2. Genomics & \texttt{zhihan1996/DNA\_bert\_6} & \DnaParams{} & \DnaLayers{} / \DnaDim{} & \DnaTrain{} / \DnaTest{} & 6-mer Jac.\ \DnaMaxJacExact{} & 0 shared loci, 0 \texttt{ATG} shortcuts, exact $\mathbb{Z}_2$ \\
+\bottomrule
+\end{tabular}
+\caption{Pretrained checkpoints and verified split audits (\texttt{code/data/receipts.json}, upstream digest \texttt{\UpstreamShaShort{}}). Both panels enforce zero family/locus leakage across train and test sets and eliminate trivial prefix or ring-core shortcuts.}
+\label{tab:benchmarks}
+\end{table}
+
+\subsection{Small-Molecule Chemistry Panel}
+
+For Pillar~1, we load \texttt{DeepChem/ChemBERTa-77M-MTR} (\texttt{refs/pr/3} safetensors) \citep{ahmad2022chemberta2}, combining its \ChemLayers{}-layer RoBERTa encoder ($d = \ChemDim{}$, \ChemHeads{} heads per layer, \ChemTotalHeads{} heads total) with its exact pretrained 199-task multi-task regression (MTR) head and normalization buffers (\ChemParams{} total parameters). Input molecules are canonical \texttt{SMILES} strings \citep{weininger1988smiles} representing \ChemTotal{} real drugs and bioactive compounds split strictly into \ChemTrain{} training molecules (18 blood-brain barrier permeable, 18 impermeable; \ChemTrainScaf{} distinct scaffold families) and \ChemTest{} held-out test molecules (14 permeable, 14 impermeable; \ChemTestScaf{} distinct scaffold families) following the \texttt{BBBP} classification paradigm \citep{martins2012bbbp,wu2018moleculenet}.
+
+A deterministic graph parser peels degree-1 leaves and bridge edges from every \texttt{SMILES} graph to extract fused polycyclic and caged 2-core ring blocks (cyclomatic complexity $\ge 3$, generalizing \citet{bemis1996scaffolds}). The split exhibits zero shared scaffold families, zero shared fused polycyclic 2-core ring blocks, mean nearest-neighbor 4-mer Tanimoto similarity \ChemMeanTan{}, and maximum nearest-neighbor 4-mer Tanimoto \ChemMaxTanExact{}. Beyond BBBP permeability, we audit a chemical structural-alert proxy marking halogen (\texttt{Cl}/\texttt{F}/\texttt{Br}/\texttt{I}) or nitro (\texttt{[N+](=O)[O-]}) toxicophores \citep{kazius2005toxicophores} (\ChemHazTrainPos{}/\ChemTrain{} train positives, \ChemHazTestPos{}/\ChemTest{} test positives), plus two molecular functional-group steering proxies: presence of an aromatic ring atom (26/36 train, 21/28 test) and a polar heteroatom-count proxy ($\ge 5$ \texttt{N}/\texttt{O} atoms, approximating high polar H-bond capacity; 18/36 train, 18/28 test).
+
+\subsection{Genomic DNA and \texorpdfstring{$\mathbb{Z}_2$}{Z2} Panel}
+
+For Pillar~2, we load \texttt{zhihan1996/DNA\_bert\_6} (\texttt{refs/pr/13} safetensors) \citep{ji2021dnabert}, a standard \DnaLayers{}-layer \texttt{BertForMaskedLM} over overlapping 6-mer DNA tokens ($d = \DnaDim{}$, \DnaHeads{} heads per layer, \DnaParams{} parameters, zero custom remote code). The curated genomic panel comprises \DnaTotal{} real \DnaLenBp{}\,bp biological loci: 32 eukaryotic core promoters carrying TATA, CAAT, Inr, or BRE motifs paired against 32 internal coding-exon segments from distinct genes, split into \DnaTrain{} training loci (18 promoters, 18 exons) and \DnaTest{} held-out test loci (14 promoters, 14 exons).
+
+Two explicit anti-shortcut guards govern this genomic benchmark. First, every coding-exon segment starts at a non-\texttt{ATG} internal codon, and the empirical dataset audit verifies zero \texttt{ATG} prefixes across all 32 coding exons. Second, the aggregate dataset audit records zero shared loci, maximum cross-split 6-mer Jaccard similarity \DnaMaxJacExact{} (mean \DnaMeanJac{}), and exact involution $\operatorname{RC}(\operatorname{RC}(s)) = s$ for all \DnaTotal{} sequences under the biological double-strand operator $\mathbb{Z}_2$ ($\texttt{A}\leftrightarrow\texttt{T}$, $\texttt{C}\leftrightarrow\texttt{G}$, reverse order), while the upstream panel builder additionally asserts uniqueness under reverse-complement canonicalization.
+
+\section{Readability, Shear, and Ablations}
+
+Before auditing concept erasure or targeted edits, we measure readability and read-control geometry across both models, together with single-head zero-ablation across all \ChemTotalHeads{} heads of \texttt{ChemBERTa-77M-MTR}. Figure~\ref{fig1} and Table~\ref{tab:master_scoreboard} collect the full cross-pillar scoreboard.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \caption{Readability, read-control geometry, and head-ablation audits across \texttt{ChemBERTa-77M-MTR} and \texttt{DNA\_bert\_6} (\texttt{code/data/receipts.json}). (a) Standardized linear probes beat matched $4{\times}$ TopK SAEs ($k{=}16$) on \ChemLinWins{} chemistry layers (\ChemLinMean{} vs.\ \ChemSAEMean{} mean AUROC), whereas on \texttt{DNA\_bert\_6} (without the \texttt{ATG} coding-prefix shortcut) the $4{\times}$ SAE edges linear probing slightly (\DnaSAEMean{} vs.\ \DnaLinMean{}, winning L3 and L7) while single SAE latents remain at chance (\DnaSingleMean{}). (b) Across all 6 audited layers, raw readout and VJP control angles ($\ChemThetaRaw{}$/\,$\DnaThetaRaw{}$) stay substantially misaligned even in Kalman-balanced covector coordinates ($\ChemThetaBal{}$/\,$\DnaThetaBal{}$), cleanly distinct from dominant $W_o/W_c$ Gramian diagonalization ($\ChemGramRaw{}$/\,$\DnaGramRaw{} \to 0.00^\circ$, gap $\le \GramGapCeil{}$). (c) Single-head zero-ablation across all \ChemTotalHeads{} \texttt{ChemBERTa} heads (\ChemHeadAblN{} nontrivial evaluations) yields an \ChemHeadFlipPct{} global sign-flip rate peaking at \ChemHeadFlipLZero{} in L0.}
+  \label{fig1}
+\end{figure}
+
+\subsection{Linear vs.\ \texorpdfstring{$4{\times}$}{4x} TopK SAE Readability}
+
+On each evaluated layer (all \ChemLayers{} layers of \texttt{ChemBERTa} on \texttt{[CLS]} states; layers $\{0, 3, 7, 11\}$ of \texttt{DNA\_bert\_6} on mean-pooled non-special token states), we standardize activations strictly on the training split and compare an $L_2$-regularized logistic regression probe against a deterministic $4{\times}$-overcomplete TopK SAE ($k = 16$, 60 epochs, unit-norm decoder columns) \citep{gao2025scaling} paired with a logistic probe on its sparse code and with its single highest-AUROC train-selected latent.
+
+Chemistry and genomics separate cleanly on this axis (Figure~\ref{fig1}a). On \texttt{ChemBERTa-77M-MTR} BBBP classification, dense linear probes beat matched $4{\times}$ TopK SAE probes in \ChemLinWins{} layers, averaging \ChemLinMean{} AUROC (peak \ChemLinBest{} at L1) versus \ChemSAEMean{} for SAE probes (peak \ChemSAEBest{} at L0) and \ChemSingleMean{} mean layerwise AUROC for the train-selected single SAE latent (best layer L0 at \ChemSingleBest{}). On \texttt{DNA\_bert\_6} promoter classification without the \texttt{ATG} coding-prefix shortcut, the picture reverses modestly: dense linear probes win \DnaLinWins{} layers (L0 at \DnaLinBest{} vs.\ \DnaLZeroSAE{}, and L11 at \DnaLinBest{} vs.\ \DnaLElevenSAE{}), while the $4{\times}$ TopK SAE probe leads at middle layers L3 (\DnaLThreeSAE{} vs.\ \DnaLThreeLin{}) and L7 (\DnaLSevenSAE{} vs.\ \DnaLSevenLin{}), giving a small overall edge to the full SAE probe (\DnaSAEMean{} vs.\ \DnaLinMean{} mean AUROC). Even there, however, train-selected single SAE latents sit at chance (\DnaSingleMean{} mean AUROC across all four layers), showing that the tested single-latent selection procedure fails to isolate a generalizable monosemantic promoter feature under this $4{\times}$ TopK configuration.
+
+\subsection{Read-Control Shear vs.\ Gramian Balancing}
+
+Observational probing aligns poorly with output-gradient directions in both chemistry and genomics. On \texttt{ChemBERTa}, both the readout and gradient target the exact same pretrained scalar output: we select strictly on the training split the pretrained 199-task MTR channel maximizing absolute correlation $\lvert r\rvert$ with BBBP permeability (channel \ChemMtrCh{}, train Pearson $r = \ChemMtrR{}$), fit a frozen Ridge readout $w_{\mathrm{read}}$ ($\alpha = 10$) on training \texttt{[CLS]} states, and pair it against the exact VJP control gradient $w_{\mathrm{ctrl}} = \mathbb{E}[\nabla_{h_\ell} y_{\ChemMtrCh{}}]$ on held-out molecules alongside activation shifts $\Delta h_i$ induced by masking the central $25\%$ of \texttt{SMILES} tokens. On \texttt{DNA\_bert\_6} (layers $\{3, 7, 11\}$), the comparison pairs two related but distinct GC quantities: a Ridge readout predicting sequence GC fraction from masked central-6mer training states against the exact masked-position VJP of the aggregate GC-versus-AT probability log-odds $\operatorname{LSE}(z_{\mathrm{GC}}) - \operatorname{LSE}(z_{\mathrm{AT}})$ (Section~\ref{sec:z2_symmetry}), so this genomic angle measures alignment between a statistical readout and a closely related model-output gradient rather than an identical scalar target.
+
+Across all six audited layers, raw readout and control covectors sit substantially misaligned (Figure~\ref{fig1}b). Mean unsigned acute angle $\theta_{\mathrm{raw}} = \arccos(\lvert w_{\mathrm{read}}^\top w_{\mathrm{ctrl}}\rvert / (\|w_{\mathrm{read}}\|\|w_{\mathrm{ctrl}}\|))$ reaches $\ChemThetaRaw{}$ on \texttt{ChemBERTa} (range $\ChemThetaRawMin{}$--$\ChemThetaRawMax{}$, mean held-out readout $R^2 = \ChemReadRTwo{}$) and $\DnaThetaRaw{}$ on \texttt{DNA\_bert\_6} (range $\DnaThetaRawMin{}$--$\DnaThetaRawMax{}$, mean readout $R^2 = \DnaReadRTwo{}$). Forming regularized empirical observability and controllability Gramians $W_o = \frac{1}{N}\sum_i g_i g_i^\top$ and $W_c = \frac{1}{N}\sum_i \Delta h_i \Delta h_i^\top$ (normalized by trace per dimension plus ridge $\lambda = 10^{-4}$), we apply square-root Hankel Kalman balancing $T = \Sigma^{-1/2} U^\top L_o^\top$ \citep{moore1981principal}. Balancing diagonalizes $W_c' = T W_c T^\top = \Sigma$ and $W_o' = T^{-\top} W_o T^{-1} = \Sigma$, aligning dominant Gramian eigenvectors from $\ChemGramRaw{}$ (\texttt{ChemBERTa}) and $\DnaGramRaw{}$ (\texttt{DNA\_bert\_6}) to exactly $0.00^\circ$ across all six layers (relative Gramian gap $\le \GramGapCeil{}$, actual maximum $\GramGapMax{}$; Hankel trace error $\le \HankelTrCeil{}$; bi-orthogonality error $\le \BiOrthCeil{}$; dual pairing $\langle T^{-\top} w_{\mathrm{read}}, T\Delta \bar{h}\rangle$ preserved to $\le \DualErrCeil{}$, max $\DualErrMax{}$).
+
+Critically, we separate Gramian diagonalization from covector alignment. Because both $w_{\mathrm{read}}$ and $w_{\mathrm{ctrl}}$ are covectors, both transform identically via $T^{-\top}$ under state coordinate change $x' = T x$. Measuring their acute angle after balancing yields $\theta_{\mathrm{bal}} = \ChemThetaBal{}$ on \texttt{ChemBERTa} and $\DnaThetaBal{}$ on \texttt{DNA\_bert\_6}. Kalman balancing therefore equalizes input-output energy scales in state space without making an arbitrary probe readout collinear with a causal VJP control direction.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Audit axis & \texttt{ChemBERTa-77M-MTR} (3L, \ChemParams{}) & \texttt{DNA\_bert\_6} (12L, \DnaParams{}) & Scope / precision ceiling \\
+\midrule
+Readability (Lin vs.\ SAE) & Lin \ChemLinMean{} $>$ SAE \ChemSAEMean{} (\ChemLinWins{}; 1-lat \ChemSingleMean{}) & SAE \DnaSAEMean{} $>$ Lin \DnaLinMean{} (\DnaLinWins{} lin; 1-lat \DnaSingleMean{}) & 4x TopK ($k{=}16$), 60 ep. \\
+Read--Control shear & $\theta_{\mathrm{raw}}{=}\ChemThetaRaw{}$, $\theta_{\mathrm{bal}}{=}\ChemThetaBal{}$ & $\theta_{\mathrm{raw}}{=}\DnaThetaRaw{}$, $\theta_{\mathrm{bal}}{=}\DnaThetaBal{}$ & Covectors stay sheared \\
+Gramian balancing & $\ChemGramRaw{}\to \ChemGramBal{}$ & $\DnaGramRaw{}\to \DnaGramBal{}$ & Gap $\le \GramGapCeil{}$, dual $\le \DualErrCeil{}$ \\
+Head zero-ablation & \ChemHeadFlipPct{} flips (\ChemHeadAblN{} evals; $R^2{=}\ChemHeadRTwo{}$) & Not run on \texttt{DNA\_bert\_6} & Peaks L0 \ChemHeadFlipLZero{} $\to$ L2 \ChemHeadFlipLTwo{} \\
+Ghost erasure (post-r1) & BBBP $w_2$/MLP \ChemBBBPWTwo{}/\ChemBBBPMLP{}; Haz \ChemHazWTwo{}/\ChemHazMLP{} & Promoter $w_2$/MLP \DnaPromWTwo{}/\DnaPromMLP{} & Resid $\le \RankOneResidCeil{}$; $\angle{=}90.0^\circ$ \\
+\texttt{Op6-F} steering & \OpSixLinFlip{} lin (\OpSixLinKLCut{} KL); \OpSixMLPFlip{} MLP (\OpSixMLPKLCut{}) & Not run on \texttt{DNA\_bert\_6} & Orth leak $\le \OpSixLeakCeil{}$ \\
+$\mathbb{Z}_2$ RC symmetry & Not applicable (1D \texttt{SMILES}) & \ZTwoFinalGapPct{} $L_2$, \ZTwoFlipPct{} flips, \ZTwoGCLODiff{}\,nats & Wilson \WilsonFwdFrob{} / \WilsonCrossFrob{} \\
+\bottomrule
+\end{tabular}
+\caption{Master empirical scoreboard across Pillar~1 (chemistry) and Pillar~2 (genomics), auto-populated from \texttt{code/data/receipts.json} (SHA-256 prefix \texttt{\ReceiptsShaShort{}}).}
+\label{tab:master_scoreboard}
+\end{table}
+
+\subsection{Single-Head Ablation Sign Flips}
+
+Linear attribution also misfires under finite architectural interventions. Across all \ChemTotalHeads{} attention heads of \texttt{ChemBERTa-\allowbreak 77M-MTR} evaluated over \ChemHeadMols{} test molecules (\ChemHeadAblN{} exact counterfactual zero-ablations exceeding nontrivial threshold $\lvert\Delta y_{\ChemMtrCh{}}\rvert \ge 10^{-4}$, where $\Delta y_{\ChemMtrCh{}} = y_{\mathrm{ablated}} - y_{\mathrm{clean}}$), we compare the first-order Taylor displacement $-\langle \nabla_{z_h} y_{\ChemMtrCh{}}, z_h\rangle$ against exact zero-ablation of each pre-$W_O$ head slice, recording a sign flip whenever predicted and actual $\Delta y_{\ChemMtrCh{}}$ carry opposite signs. While linear attribution captures global variance reasonably well ($R^2 = \ChemHeadRTwo{}$, Pearson $r = \ChemHeadR{}$), it predicts the wrong direction of change on \ChemHeadFlipPct{} of all evaluations (Figure~\ref{fig1}c). Sign reversals concentrate in the input-adjacent layer at \ChemHeadFlipLZero{} in L0, decay to \ChemHeadFlipLOne{} in L1, and drop to \ChemHeadFlipLTwo{} in L2, mirroring early-layer nonlinear compensation observed in text and protein transformers \citep{mcgrath2023hydra,dei2026esm2biosecurity}.
+
+\section{Ghost Erasure Audits}
+
+Safety governance for chemical and genomic models asks whether removing a linear concept direction prevents downstream recovery of hazardous chemical properties or genomic regulatory signals \citep{li2024wmdp,belrose2023leace}. To test this claim directly, we execute an exact white-box secondary-copy erasure audit on the final transformer layer of both models across three binary tasks: BBBP permeability (L2), halogen/nitro structural hazard alerts (L2), and DNA core promoter identity (L11). Figure~\ref{fig2} and Table~\ref{tab:ghost_erasure} report the full recovery curves.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{Secondary-copy ghost erasure leaks on final layers of \texttt{ChemBERTa-77M-MTR} (L2) and \texttt{DNA\_bert\_6} (L11) (\texttt{code/data/receipts.json}). (a) Iterative orthogonal rank-$k$ linear erasure ($k = 0\dots 5$): BBBP (\ChemBBBPRFive{}) and DNA promoter (\DnaPromRFive{}) recover substantial linear decodability at rank~5 despite nonmonotonic intermediate drops (DNA promoter dips to \DnaPromRTwo{} at $k{=}2$ before rebounding), whereas halogen/nitro structural-alert proxies fall near chance (\ChemHazRFive{}) at rank~5 after rebounding at $k{=}3$. (b) Immediately after exact rank-1 erasure (residual $\le \RankOneResidCeil{}$), strictly orthogonal $w_2$ ($\angle(w_1,w_2)=90.0^\circ$) and independent 2-layer MLPs recover \ChemBBBPWTwo{}/\ChemBBBPMLP{} (BBBP), \ChemHazWTwo{}/\ChemHazMLP{} (Hazard), and \DnaPromWTwo{}/\DnaPromMLP{} (Promoter).}
+  \label{fig2}
+\end{figure}
+
+For each task, we train a standardized logistic probe $w_1$, normalize $\hat{u}_1 = w_1 / \|w_1\|_2$, and project both training and held-out test activations into the exact rank-1 orthogonal complement:
+\begin{equation}
+  h^{(1)} = (I - \hat{u}_1 \hat{u}_1^\top)\, h.
+  \label{eq:ghost_rank1}
+\end{equation}
+Across all three tasks, maximum residual projection along $\hat{u}_1$ on held-out test inputs drops to $\max_i \lvert h_i^{(1)\top}\hat{u}_1\rvert \le \RankOneResidCeil{}$ (actual maximum $\RankOneResidMax{}$), proving exact numerical removal of the primary linear readout. Inside $h^{(1)}$, we fit a fresh linear probe $w_2$ (verified strictly orthogonal at $\angle(w_1, w_2) = 90.0^\circ$), a 2-layer nonlinear MLP with $(64, 32)$ hidden units, and an iterative rank-$k$ orthogonal projection cascade for $k = 1\dots 5$ following \citet{ravfogel2020inlp}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Task (Layer) & Baseline $w_1$ & Max r1 resid. & Orth.\ $w_2$ & Post-r1 MLP & $w_2$ rec.\ frac. & Post-r5 linear \\
+\midrule
+\input{generated_erasure_rows.tex}
+\end{tabular}
+\caption{Ghost erasure audit across chemistry and genomics final layers (auto-generated from \texttt{code/data/receipts.json}). After exact rank-1 erasure drives $\hat{u}_1$ projection to $\le \RankOneResidCeil{}$, orthogonal linear probes $w_2$ ($\angle(w_1,w_2)=90.0^\circ$) and 2-layer MLPs retain strong held-out AUROC.}
+\label{tab:ghost_erasure}
+\end{table}
+
+All three targets survive complete rank-1 erasure with substantial residual decodability (Table~\ref{tab:ghost_erasure}; we use ``ghost copies'' as an operational label for post-erasure decodability rather than asserting independently stored duplicate circuits). On \texttt{ChemBERTa} BBBP permeability, erasing $w_1$ (baseline \ChemBBBPWOne{}) leaves orthogonal $w_2$ and the 2-layer MLP both scoring \ChemBBBPWTwo{} (\ChemBBBPRecPct{} above-chance retention), and linear decodability recovers to \ChemBBBPRFive{} at rank~5 after dipping to \ChemBBBPRThree{} at $k = 3$. On halogen/nitro structural-alert proxies (baseline \ChemHazWOne{}), orthogonal $w_2$ drops to \ChemHazWTwo{} (\ChemHazRecPct{} retention) while the 2-layer MLP recovers \ChemHazMLP{} (nearly matching the unerased linear baseline), demonstrating strong nonlinear residual decodability even where linear $w_2$ weakens; iterative linear erasure eventually falls near chance (\ChemHazRFive{}) at $k = 5$ after rebounding to \ChemHazRThree{} at $k = 3$. On \texttt{DNA\_bert\_6} core promoter classification (baseline \DnaPromWOne{}), orthogonal $w_2$ records a higher observed held-out AUROC of \DnaPromWTwo{} on the 28 test loci (\DnaPromRecPct{} above-chance ratio relative to $w_1$, without claiming statistical superiority across resampled splits), the post-rank-1 MLP scores \DnaPromMLP{}, and rank-5 linear erasure recovers \DnaPromRFive{} AUROC despite dipping to \DnaPromRTwo{} at $k = 2$. Single-rank linear erasure therefore fails as a safety removal certificate in both chemistry and DNA models.
+
+\section{Nullspace Molecular Steering}
+
+Because chemical properties share overlapping representation subspaces, pushing an activation vector along a naive permeability direction disrupts unrelated functional-group proxies such as aromatic rings or polar \texttt{N}/\texttt{O} heteroatom counts. Our Axis~5 operator, rank-revealing \texttt{Op6-F} nullspace steering, mitigates collateral constraint drift at the cost of attenuated fixed-step target displacement by projecting the target direction strictly orthogonal to the learned constraint subspace in standardized final-layer space (Figure~\ref{fig3} and Table~\ref{tab:op6f_sweep}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3.pdf}
+  \caption{Rank-revealing \texttt{Op6-F} molecular nullspace steering on \texttt{ChemBERTa-77M-MTR} L2 (\texttt{code/data/receipts.json}). (a) Across steering strengths $\alpha \in \{0.5, 1.0, 2.0, 4.0\}$, naive BBBP steering flips up to \NaiveLinFlip{} of linear constraint predictions and \NaiveMLPFlip{} of independent 2-layer MLP constraint predictions, whereas \texttt{Op6-F} holds both flip rates at \OpSixLinFlip{} (orthogonality leak $\le \OpSixLeakCeil{}$). (b) \texttt{Op6-F} cuts linear constraint KL divergence by \OpSixLinKLCut{} by construction and reduces independent nonlinear MLP constraint KL divergence by \OpSixMLPKLRange{} (mean \OpSixMLPKLCut{}), while retaining target cosine \OpSixRetCos{}.}
+  \label{fig3}
+\end{figure}
+
+Given the target BBBP probe normal $w_{\mathrm{tgt}}$ and the matrix $C = [w_{\mathrm{arom}}, w_{\mathrm{polar}}] \in \mathbb{R}^{384 \times 2}$ of standardized linear probes for aromatic rings and polar hydrogen-bond capacity trained strictly on the \ChemTrain{} training molecules, we compute the thin SVD $C = U S V^\top$, retain all singular directions above tolerance $10^{-10} s_1$ (verified exact rank $r = \OpSixRank{}$ with orthonormal basis $Q = U_{:, 1:r}$), and construct the unit-norm nullspace steering direction:
+\begin{equation}
+  u_{\mathrm{Op6F}} = \frac{\Pi_{\mathcal{C}^\perp}\, w_{\mathrm{tgt}}}{\|\Pi_{\mathcal{C}^\perp}\, w_{\mathrm{tgt}}\|_2},
+  \qquad
+  \Pi_{\mathcal{C}^\perp} = I - Q Q^\top.
+  \label{eq:op6f_chem}
+\end{equation}
+The naive baseline steps along $u_{\mathrm{naive}} = w_{\mathrm{tgt}} / \|w_{\mathrm{tgt}}\|_2$. On \texttt{ChemBERTa-77M-MTR}, $u_{\mathrm{Op6F}}$ achieves machine-precision orthogonality against both constraint probes ($\max_c \lvert w_c^\top u_{\mathrm{Op6F}}\rvert \le \OpSixLeakCeil{}$, actual $\OpSixLeakMax{}$) while preserving target cosine alignment $u_{\mathrm{naive}}^\top u_{\mathrm{Op6F}} = \OpSixRetCos{}$.
+
+To rule out the circular objection that a linear nullspace projection only satisfies the linear probes used to build it, we evaluate every steered representation $x_{\mathrm{test}} + \alpha u$ ($\alpha \in \{0.5, 1.0, 2.0, 4.0\}$) against both the linear constraint probes and two independent 2-layer nonlinear MLP constraint auditors (hidden widths $(48, 24)$, trained separately on the training split and never exposed to \texttt{Op6-F}). Table~\ref{tab:op6f_sweep} summarizes the full sweep.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}rcccccccc@{}}
+\toprule
+$\alpha$ & Naive $\Delta p_{\mathrm{BBBP}}$ & \texttt{Op6-F} $\Delta p_{\mathrm{BBBP}}$ & Naive lin.\ flip & \texttt{Op6-F} lin.\ flip & Lin.\ KL cut & Naive MLP flip & \texttt{Op6-F} MLP flip & MLP KL cut \\
+\midrule
+\input{generated_op6f_rows.tex}
+\end{tabular}
+\caption{Rank-revealing \texttt{Op6-F} steering vs.\ naive BBBP steering on \texttt{ChemBERTa-77M-MTR} L2 across $\alpha \in \{0.5, 1.0, 2.0, 4.0\}$ (auto-generated from \texttt{code/data/receipts.json}). Independent 2-layer nonlinear MLP constraint auditors confirm \OpSixMLPFlip{} flips and \OpSixMLPKLCut{} mean KL reduction.}
+\label{tab:op6f_sweep}
+\end{table}
+
+On linear constraint probes, \texttt{Op6-F} eliminates flips across the entire sweep (\OpSixLinFlip{} vs.\ \NaiveLinFlip{} for naive steering at $\alpha = 4.0$) and cuts Bernoulli KL divergence by \OpSixLinKLCut{} (max residual KL $\le \OpSixLinKLCeil{}$\,nats). Crucially, that protection transfers to the independent nonlinear MLP auditors: naive steering reaches \NaiveMLPFlip{} nonlinear constraint flips at $\alpha = 4.0$, whereas \texttt{Op6-F} maintains \OpSixMLPFlip{} flips across every $\alpha$ and cuts nonlinear MLP KL divergence by \OpSixMLPKLRange{} (mean \OpSixMLPKLCut{}). We state two explicit scope limits: first, projecting out the rank-\OpSixRank{} constraint subspace reduces fixed-step linear target logit displacement to \OpSixLogitRetPct{} of naive (retained cosine \OpSixRetCos{}), while observed nonlinear BBBP probability shifts retain \OpSixProbRetRange{} across the fixed-step sweep (e.g., $+\OpSixShiftFour{}$ vs.\ $+\NaiveShiftFour{}$ at $\alpha = 4.0$, ratio \OpSixProbRetFour{}); second, perturbations are audited in standardized final-layer activation space using an \texttt{N}/\texttt{O}-count proxy for polar H-bond capacity rather than decoded into discrete \texttt{SMILES} strings or tested in wet-lab ADMET assays.
+
+\section{Double-Strand \texorpdfstring{$\mathbb{Z}_2$}{Z2} Breaking}
+\label{sec:z2_symmetry}
+
+Double-stranded genomic DNA obeys an exact physical $\mathbb{Z}_2$ involution: reading the complementary strand in the $5'\!\to 3'$ direction ($\operatorname{RC}(s)$) represents the identical physical duplex molecule. While equivariant architectures enforce a structured group action $h(\operatorname{RC}(s)) = \rho(\operatorname{RC})\, h(s)$ that preserves invariant scalar observables \citep{shrikumar2017rc,schiff2024caduceus}, pretrained 6-mer transformers such as \texttt{DNA\_bert\_6} process forward nucleotide strings without architectural strand sharing. Auditing all \ZTwoPairs{} balanced held-out test pairs $(s, \operatorname{RC}(s))$ separates raw coordinate non-invariance and forward-probe disagreement from a direct scalar equivariance violation and complementary transport curvature (Figure~\ref{fig4}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4.pdf}
+  \caption{Double-strand $\mathbb{Z}_2$ reverse-complement asymmetry and row-vector Wilson holonomy on \texttt{DNA\_bert\_6} across all \ZTwoPairs{} balanced test pairs (\texttt{code/data/receipts.json}). (a) Layerwise relative $L_2$ gap between $h_\ell(s)$ and $h_\ell(\operatorname{RC}(s))$ starts at \ZTwoLZeroGapPct{} (L0), dips to \ZTwoMinGapPct{} at L\ZTwoMinGapLayer{}, rises to a secondary local peak of \ZTwoLTenGapPct{} at L10, and finishes at \ZTwoFinalGapPct{} (L11, cosine \ZTwoFinalCos{}). (b) Coordinate-frame readout shear ($\ZTwoReadAngle{}$), masked-6mer VJP control shear ($\ZTwoCtrlAngle{}$), and top-16 PCA row-vector Wilson holonomy mean eigenphases ($\WilsonFwdMeanDeg{}$ depth, $F{=}\WilsonFwdFrob{}$; $\WilsonCrossMeanDeg{}$ cross-strand $\mathbb{Z}_2$, $F{=}\WilsonCrossFrob{}$). (c) Forward-probe decision flips (\ZTwoFlipPct{}, \ZTwoFlipCount{}/\ZTwoPairs{}), \ZTwoProbDiff{} mean $\lvert\Delta p\rvert$, \ZTwoFinalGapPct{} final $L_2$ gap, and \ZTwoGCLODiff{}\,nats drift on the scalar aggregate GC log-odds.}
+  \label{fig4}
+\end{figure}
+
+First, hidden representations show large raw coordinate non-invariance across strands (Figure~\ref{fig4}a). The mean relative $L_2$ discrepancy $\|h_\ell(s) - h_\ell(\operatorname{RC}(s))\|_2 / \|h_\ell(s)\|_2$ opens at its global maximum of \ZTwoLZeroGapPct{} in L0, partially contracts in mid-network to a minimum of \ZTwoMinGapPct{} at L\ZTwoMinGapLayer{} (cosine \ZTwoMinGapCos{}), then re-expands to a secondary local peak of \ZTwoLTenGapPct{} at L10 before ending at \ZTwoFinalGapPct{} at final layer L11 (cosine \ZTwoFinalCos{}). Second, a promoter probe trained solely on forward L11 representations flips its binary classification on \ZTwoFlipPct{} (\ZTwoFlipCount{}/\ZTwoPairs{}) of reverse-complemented held-out loci (mean probability discrepancy $\lvert p(s) - p(\operatorname{RC}(s))\rvert = \ZTwoProbDiff{}$), while separate Ridge readouts trained on forward versus reverse-complement training strands sit $\ZTwoReadAngle{}$ apart in the native coordinate frame (Figure~\ref{fig4}b--c). Because an equivariant network can act via a non-identity representation $\rho(\operatorname{RC})$ on internal coordinates, raw state gaps and native-frame gradient angles establish non-invariance rather than automatically ruling out equivariance.
+
+Third, we therefore test a strictly scalar observable that must stay invariant under any $\mathbb{Z}_2$-equivariant masked language model. Partitioning the 6-mer vocabulary into GC-rich tokens ($\ge 5/6$ G/C bases, set $\mathcal{G}$) and AT-rich tokens ($\le 1/6$ G/C bases, set $\mathcal{A}$), both sets are closed under reverse complementation because $\texttt{G}\leftrightarrow\texttt{C}$ and $\texttt{A}\leftrightarrow\texttt{T}$. Consequently, the exact aggregate GC probability log-odds at the masked central 6-mer,
+\begin{equation}
+  \mathrm{LO}_{\mathrm{GC}}(s)
+  = \log \frac{P(\mathcal{G}\mid s)}{P(\mathcal{A}\mid s)}
+  = \operatorname{LSE}_{v\in\mathcal{G}}(z_v(s)) - \operatorname{LSE}_{v\in\mathcal{A}}(z_v(s)),
+  \label{eq:gc_logodds}
+\end{equation}
+must satisfy $\mathrm{LO}_{\mathrm{GC}}(s) = \mathrm{LO}_{\mathrm{GC}}(\operatorname{RC}(s))$ identically for any $\mathbb{Z}_2$-equivariant masked-LM predictor. Across the \ZTwoPairs{} balanced test pairs, \texttt{DNA\_bert\_6} violates this scalar invariance condition by a mean absolute shift of \ZTwoGCLODiff{}\,nats, while its native-frame masked-6mer VJP control gradients $\nabla_{h_{11}} \mathrm{LO}_{\mathrm{GC}}$ tilt by $\ZTwoCtrlAngle{} \pm \ZTwoCtrlStd{}$ between strands.
+
+Fourth, as a complementary transport diagnostic rather than a standalone equivariance test, we quantify fitted parallel-transport curvature across depth and strand exchange using exact row-vector orthogonal Procrustes Wilson loops in a training-fitted top-16 PCA basis \citep{dei2026stratifiedbundles}. For each directed transition $A \to B$ between held-out point clouds $X_A, X_B \in \mathbb{R}^{28 \times 16}$, we solve $Q_{A\to B} = \arg\min_{Q^\top Q = I} \|X_A Q - X_B\|_F$ under right-acting row-vector transport and compose closed holonomy loops:
+\begin{equation}
+  W_{\mathrm{depth}} = Q_{f3\to f7}\, Q_{f7\to f11}\, Q_{f11\to f3},
+  \qquad
+  W_{\mathbb{Z}_2} = Q_{f3\to f11}\, Q_{f11\to r11}\, Q_{r11\to r3}\, Q_{r3\to f3},
+  \label{eq:wilson_loops}
+\end{equation}
+measuring Frobenius curvature $F(W) = \|W - I\|_F / \sqrt{16}$ and eigenphase rotation angles. Notably, the forward-only depth loop already exhibits substantial curvature without strand exchange ($F(W_{\mathrm{depth}}) = \WilsonFwdFrob{}$, mean eigenphase $\WilsonFwdMeanDeg{}$, max $\WilsonFwdMaxDeg{}$), and the 4-leg cross-strand $\mathbb{Z}_2$ loop shows comparable non-flatness ($F(W_{\mathbb{Z}_2}) = \WilsonCrossFrob{}$, mean eigenphase $\WilsonCrossMeanDeg{}$, max $\WilsonCrossMaxDeg{}$). Because forward-only depth transport is itself non-flat, cross-strand holonomy complements rather than isolates the scalar GC log-odds equivariance defect; jointly, both results warn that single-strand monitors cannot be assumed to transfer across reverse complements without direct dual-strand testing.
+
+\section{Verification and Reproducibility}
+
+We separate upstream experimental provenance from local artifact verification. The consolidated receipt \texttt{code/\allowbreak data/\allowbreak receipts.json} (SHA-256 prefix \texttt{\ReceiptsShaShort{}}) extracts Pillars~1 and~2 from the upstream deterministic CPU audit receipt, which records \texttt{verify\_\allowbreak twice\_\allowbreak identical = true} with matching two-run canonical digests (prefix \texttt{\UpstreamShaShort{}}, seed \GlobalSeed{}); raw molecule/DNA tables, checkpoint file digests, PCA/Procrustes matrices, and fixed harness settings (SAE width, MLP sizes, SVD threshold) reside in the upstream harness rather than inside the aggregate JSON. Locally, \texttt{code/\allowbreak generate\_\allowbreak artifacts.py} compiles \texttt{generated\_\allowbreak macros.tex}, Tables~\ref{tab:ghost_erasure}--\ref{tab:op6f_sweep} (\texttt{generated\_\allowbreak erasure\_\allowbreak rows.tex}, \texttt{generated\_\allowbreak op6f\_\allowbreak rows.tex}), \texttt{deixiv/\allowbreak metadata.json}, \texttt{deixiv/\allowbreak citation.bib}, and all four vector PDF and 300-DPI PNG figures directly from \texttt{code/\allowbreak data/\allowbreak receipts.json} (while Tables~\ref{tab:benchmarks}--\ref{tab:master_scoreboard} combine generated macros with manually authored receipt-backed structural labels), followed by \texttt{tectonic} compilation of \texttt{paper/\allowbreak main.pdf} under \texttt{SOURCE\_\allowbreak DATE\_\allowbreak EPOCH=0}.
+
+Within the combined \texttt{make verify} workflow, responsibilities are explicitly partitioned: \texttt{generate\_\allowbreak artifacts.py} asserts \texttt{paper\_id}, \texttt{verify\_\allowbreak twice\_\allowbreak identical}, and all seven published numerical precision ceilings (Gramian gap $\le \GramGapCeil{}$, dual pairing error $\le \DualErrCeil{}$, bi-orthogonality $\le \BiOrthCeil{}$, Hankel trace error $\le \HankelTrCeil{}$, rank-1 residual $\le \RankOneResidCeil{}$, \texttt{Op6-F} orthogonality leak $\le \OpSixLeakCeil{}$, and linear KL residual $\le \OpSixLinKLCeil{}$), while the \texttt{pytest} suite additionally authenticates the master and upstream SHA-256 provenance digests, split-disjointness audit summaries (0 shared scaffold families, 0 shared fused polycyclic 2-core ring blocks, 0 shared DNA loci, 0 \texttt{ATG} shortcuts, exact $\mathbb{Z}_2$ involution), headline empirical values, Grade-8 explainer schema and readability bounds, and stealth hygiene. Two consecutive local runs of \texttt{make verify} produce byte-identical SHA-256 digests across all generated receipts, macros, tables, figures, and \texttt{main.pdf}.
+
+\section{Related Work}
+
+\paragraph{Molecular and Genomic Foundation Models.}
+\citet{ahmad2022chemberta2} introduced \texttt{ChemBERTa-2} with multi-task physicochemical regression pretraining over 77 million PubChem \texttt{SMILES} strings \citep{weininger1988smiles} evaluated on \texttt{MoleculeNet} benchmarks including \texttt{BBBP} \citep{martins2012bbbp,wu2018moleculenet}, while \citet{kazius2005toxicophores} established mutagenic structural alerts including halogen and nitro toxicophores and \citet{bemis1996scaffolds} formalized molecular ring frameworks. In genomics, \citet{ji2021dnabert} pretrained 6-mer \texttt{DNABERT} for promoter and regulatory sequence modeling, and \citet{brixi2025evo2} paired the large-scale \texttt{Evo~2} genome model with BatchTopK SAE feature discovery \citep{gao2025scaling,bussmann2024batchtopk}. Our two-pillar audit complements feature-discovery studies by testing matched linear probes against $4{\times}$ TopK SAEs under strict scaffold and anti-shortcut controls and measuring causal steering, erasure, and symmetry walls directly.
+
+\paragraph{Concept Erasure and Nullspace Steering.}
+Iterative Nullspace Projection \citep{ravfogel2020inlp} and closed-form \texttt{LEACE} \citep{belrose2023leace} formalized linear concept removal, while \citet{li2024wmdp} motivated capability unlearning as a dual-use biosecurity safeguard. Companion protein language model audits on \texttt{ESM-2} demonstrated high-AUROC orthogonal ghost copies after rank-1 erasure and showed that nullspace projection lowers collateral logit drift on annotated active sites \citep{dei2026esm2biosecurity}. Here we extend ghost erasure audits to small-molecule chemistry (including halogen/nitro structural-alert proxies) and genomic DNA promoters, and evaluate \texttt{Op6-F} nullspace steering on chemistry against independent nonlinear MLP auditors achieving \OpSixMLPFlip{} flips and \OpSixMLPKLCut{} mean KL reduction.
+
+\paragraph{Control Geometry and Biological Equivariance.}
+The split between statistical readout covectors and VJP control gradients connects directly to observability-controllability Gramian balancing \citep{moore1981principal}, while early-layer single-head sign reversals parallel Hydra self-repair in language models \citep{mcgrath2023hydra}. For double-stranded DNA, \citet{shrikumar2017rc} and \citet{schiff2024caduceus} showed that reverse-complement parameter sharing enforces exact $\mathbb{Z}_2$ equivariance by construction; our Axis~4 audit quantifies coordinate non-invariance, scalar GC log-odds equivariance failure, and complementary discrete Wilson holonomy curvature \citep{dei2026stratifiedbundles} on non-equivariant \texttt{DNA\_bert\_6}.
+
+\section{Conclusion and Discussion}
+
+Auditing chemical and genomic foundation models with observational probes alone leaves three major safety blind spots: read-control misalignment, residual post-erasure decodability after rank-1 erasure, and reverse-complement asymmetry under strand exchange. On live pretrained \texttt{ChemBERTa-77M-MTR} and \texttt{DNA\_bert\_6} weights, dense linear probes and $4{\times}$ TopK SAEs both achieve strong held-out classification (with \texttt{ChemBERTa} favoring linear probing \ChemLinWins{} and \texttt{DNA\_bert\_6} without the \texttt{ATG} coding-prefix shortcut showing a slight SAE edge at \DnaSAEMean{} vs.\ \DnaLinMean{}, while single latents sit near chance). Yet readout directions tilt by mean $\ChemThetaRaw{}$ (chemistry, exact MTR channel \ChemMtrCh{}) and $\DnaThetaRaw{}$ (DNA, GC readout vs.\ related masked GC log-odds VJP) away from output gradients in raw coordinates, and remain at mean $\ChemThetaBal{}$ (chemistry) and $\DnaThetaBal{}$ (DNA) in balanced covector coordinates even after Kalman Gramian balancing equalizes $W_o$ and $W_c$ to $0.00^\circ$. Early attention heads flip attribution signs at \ChemHeadFlipLZero{} in \texttt{ChemBERTa} L0, and complete rank-1 erasure leaves orthogonal $w_2$ and 2-layer MLPs recovering \ChemHazWTwo{}--\DnaPromWTwo{} across BBBP, halogen/nitro alert proxies, and DNA promoters.
+
+Two constructive engineering takeaways follow directly from these measurements. First, rank-revealing nullspace projections such as \texttt{Op6-F} provide a principled alternative to unprojected activation edits when fixed-step target attenuation (linear logit cosine \OpSixRetCos{}) is acceptable, holding aromatic and polar \texttt{N}/\texttt{O}-proxy flips at \OpSixLinFlip{} and cutting nonlinear MLP constraint drift by \OpSixMLPKLCut{} without accessing the MLP during construction; iso-effect matching and SMILES decoding remain essential next steps. Second, genomic safety monitors and unlearning evaluations on non-equivariant DNA models must audit both forward and reverse-complement strands jointly, because \ZTwoFlipPct{} (\ZTwoFlipCount{}/\ZTwoPairs{}) forward-probe flips, \ZTwoGCLODiff{}\,nats GC log-odds drift, and non-flat cross-strand transport curvature (\WilsonCrossFrob{}) show that single-strand audits overlook substantial reverse-strand disagreement.
+
+Several explicit limitations bound this study and define clear next steps. Both panels contain \ChemTotal{} curated items (\ChemTrain{} train / \ChemTest{} test) to enable deterministic CPU verification with zero scaffold or locus overlap; scaling these exact invariants to larger multi-million-compound toxicophore libraries and multi-kilobase genomic windows remains open work. Our \texttt{Op6-F} steering audit measures activation-space shifts against held-out linear and nonlinear auditors rather than decoding steered embeddings into valid \texttt{SMILES} strings or running wet-lab ADMET assays. Likewise, single-head zero-ablation was audited on \texttt{ChemBERTa-77M-MTR} only, and \texttt{DNA\_bert\_6} represents a non-equivariant 6-mer encoder rather than an explicitly $\mathbb{Z}_2$-equivariant architecture such as \texttt{Caduceus} \citep{schiff2024caduceus}. Comparing ghost erasure and cross-strand Wilson holonomy directly between non-equivariant and $\mathbb{Z}_2$-equivariant genomic foundation models is the natural next experiment.
+
+{\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,92 @@
+{
+  "canonical_sha256": "5fc9a0e42e95dae6af52ad84eb75be5a10f73c39ad9084b4345c93496850f5f5",
+  "comparison": {
+    "mace_fp32_metrics": {
+      "h2o_nve_max_abs_drift_ev_atom": 0.01531415810058571,
+      "max_abs_closed_loop_work_ev": 1.945900951979846e-07,
+      "max_jacobian_curl_rel": 0.00014529798800290796,
+      "max_norm_closed_loop_work": 3.988221847289186e-08,
+      "max_o3_energy_err_ev": 2.86102294921875e-06,
+      "max_o3_force_rel_err": 5.024771982201645e-06,
+      "max_o3_stress_err": 3.1071586070328165e-07,
+      "naive_fro_spearman_rho": 0.5,
+      "op6b_pearson_r": 0.9995435081085431,
+      "op6b_spearman_rho": 1.0,
+      "si_nve_abs_linear_drift_ev_atom_ps": 7.100087162682022e-07,
+      "si_nve_max_abs_drift_ev_atom": 2.9010429372533508e-05
+    },
+    "mace_fp64_metrics": {
+      "h2o_nve_max_abs_drift_ev_atom": 0.015314642566051381,
+      "max_abs_closed_loop_work_ev": 1.3771107865157006e-09,
+      "max_jacobian_curl_rel": 3.143595871982764e-05,
+      "max_norm_closed_loop_work": 1.6291120491847714e-10,
+      "max_o3_energy_err_ev": 7.105427357601002e-15,
+      "max_o3_force_rel_err": 1.0467462033518456e-14,
+      "max_o3_stress_err": 4.409662099288868e-16,
+      "naive_fro_spearman_rho": 0.5,
+      "op6b_pearson_r": 0.9995435130827235,
+      "op6b_spearman_rho": 1.0,
+      "si_nve_abs_linear_drift_ev_atom_ps": 2.0883677883617319e-07,
+      "si_nve_max_abs_drift_ev_atom": 2.90842773695843e-05
+    },
+    "matched_fp32_ratio_orb_over_mace_fp32": {
+      "h2o_nve_max_abs_drift_ev_atom": 4.681483897520048,
+      "max_abs_closed_loop_work_ev": 22684.91336066768,
+      "max_jacobian_curl_rel": 131.4301228928131,
+      "max_norm_closed_loop_work": 24650.480324034368,
+      "max_o3_energy_err_ev": 11251.666666666666,
+      "max_o3_force_rel_err": 2583.873181174551,
+      "max_o3_stress_err": 3670.2803472632904,
+      "si_nve_abs_linear_drift_ev_atom_ps": 5216.78463348035,
+      "si_nve_max_abs_drift_ev_atom": 221.67814161899133
+    },
+    "orb_fp32_metrics": {
+      "h2o_nve_max_abs_drift_ev_atom": 0.0716929845519682,
+      "max_abs_closed_loop_work_ev": 0.004414259450410357,
+      "max_jacobian_curl_rel": 0.019096532419300677,
+      "max_norm_closed_loop_work": 0.0009831158417448608,
+      "max_o3_energy_err_ev": 0.03219127655029297,
+      "max_o3_force_rel_err": 0.012983373566328118,
+      "max_o3_stress_err": 0.0011404143171222527,
+      "naive_fro_spearman_rho": 0.37762237762237766,
+      "op6b_pearson_r": 0.9998524700913983,
+      "op6b_spearman_rho": 0.9720279720279721,
+      "si_nve_abs_linear_drift_ev_atom_ps": 0.003703962560665067,
+      "si_nve_max_abs_drift_ev_atom": 0.006430978070872229
+    },
+    "precision_floor_ratio_mace_fp32_over_mace_fp64": {
+      "h2o_nve_max_abs_drift_ev_atom": 0.9999683658653095,
+      "max_abs_closed_loop_work_ev": 141.30315229780973,
+      "max_jacobian_curl_rel": 4.622031390799098,
+      "max_norm_closed_loop_work": 244.80954820050243,
+      "max_o3_energy_err_ev": 402653184.0,
+      "max_o3_force_rel_err": 480037278.00602823,
+      "max_o3_stress_err": 704625102.1215204,
+      "si_nve_abs_linear_drift_ev_atom_ps": 3.399826027891308,
+      "si_nve_max_abs_drift_ev_atom": 0.9974608962735303
+    },
+    "unmatched_ratio_orb_fp32_over_mace_fp64": {
+      "h2o_nve_max_abs_drift_ev_atom": 4.681335802827882,
+      "max_abs_closed_loop_work_ev": 3205449.7674650443,
+      "max_jacobian_curl_rel": 607.4741537071652,
+      "max_norm_closed_loop_work": 6034672.951052229,
+      "max_o3_energy_err_ev": 4530519408640.0,
+      "max_o3_force_rel_err": 1240355448603.8083,
+      "max_o3_stress_err": 2586171664505.0054,
+      "si_nve_abs_linear_drift_ev_atom_ps": 17736.16017880991,
+      "si_nve_max_abs_drift_ev_atom": 221.11527782352965
+    }
+  },
+  "mode": "live_gpu",
+  "part_a_canonical_sha256": "669b619bfaf2f1fb766dd023a0fb17891f5cfd32669c72f445cc37ac19b0f49a",
+  "part_a_file_sha256": "14d8393613e96e741f5b0ad98bce3da3b7b0daa5516d2ea105f272d89068243c",
+  "part_a_receipt": "seal2_mace_fp32_vs_orb_receipt.json",
+  "part_b_canonical_sha256": "9305e9b31985c0fc1634b0d8e89550378aa1ccfa6136f1fefe01826bf5a29496",
+  "part_b_file_sha256": "831e0749841b79c1bf0ff755c6ec349a74f6172e3bd4467c8217fd6362f9c2e7",
+  "part_b_receipt": "seal2_exact_mcs_farkas_receipt.json",
+  "title": "Matched-FP32 MACE-MP-0 vs ORB-v3 CUDA Audit and Exact Rational Farkas Dual Catalyst Certificates (8/8)",
+  "total_certified_mcs": 8,
+  "total_restoration_witnesses": 35,
+  "track": "SEAL-2",
+  "verify_twice_identical_part_b": true
+}

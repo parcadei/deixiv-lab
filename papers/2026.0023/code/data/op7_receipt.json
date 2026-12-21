@@ -1,0 +1,1019 @@
+{
+  "canonical_sha256": "eb635b6b4597a46653639a219a1b353785cd42a5e589e1e601bfbfd0e7e2ef5d",
+  "payload": {
+    "mode": "full",
+    "module1_kernel_witnesses_metadata": {
+      "cholesky16_mu_min": 102260111503195874,
+      "cholesky16_scale_s": 1024,
+      "coarse_4096_cm": 24683203536830,
+      "coarse_4096_composed_spectral_bound": 89.394616,
+      "coarse_4096_grid_shape": [
+        64,
+        64
+      ],
+      "coarse_4096_rm": 24462501872704,
+      "file": "lean/KernelWitnesses.lean",
+      "schur32_c": 133448121712,
+      "schur32_r": 133443853048,
+      "schur64_c": 262528664075,
+      "schur64_r": 262231234054,
+      "source_sha256": "e82d636f92b9b606b0bb0c06d60aeefa06cb105ad829189d74fcb4d8b2a56f5e"
+    },
+    "module1_lean_formalization": {
+      "checker_source_sha256": "f7548a7c5e0994355c05b8d84af078699c66b68ec025b2ac0df7c30e7b4a6ff5",
+      "lean_version": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+      "modules": {
+        "BF16Exact": {
+          "file": "lean/BF16Exact.lean",
+          "public_theorem_count": 22,
+          "public_theorems": [
+            "BF16Exact.toRaw16_lt",
+            "BF16Exact.ofRaw16_toRaw16",
+            "BF16Exact.toRaw16_ofRaw16",
+            "BF16Exact.isFinite_iff_not_inf_nan",
+            "BF16Exact.toOptionScaledInt_isSome_iff",
+            "BF16Exact.rawIsFinite_iff",
+            "BF16Exact.absScaledInt_zero_iff",
+            "BF16Exact.scaledInt_zero_iff",
+            "BF16Exact.raw_zero_mask_iff",
+            "BF16Exact.scaledInt_neg_exact",
+            "BF16Exact.natAbs_scaledInt_eq_absScaledInt",
+            "BF16Exact.abs_scaledInt_eq",
+            "BF16Exact.toRat_zero_of_isZero",
+            "BF16Exact.localAbsInt_scale_exact",
+            "BF16Exact.localSignedInt_scale_exact",
+            "BF16Exact.rawLocalAbs_eq_ofRaw16",
+            "BF16Exact.rawFitsFloor_implies",
+            "BF16Exact.toRat_local_scale_exact",
+            "BF16Exact.bf16_abs_monotone",
+            "BF16Exact.bf16_ulp_normal_exact",
+            "BF16Exact.bf16_sterbenz_exact",
+            "BF16Exact.bf16_dyadic_round_bound"
+          ],
+          "source_sha256": "5ce343aa088ecc1dda2ddeb406dc2216baecb17bc601353dc8435666b75e41dd"
+        },
+        "BlockDiagZeroBleed": {
+          "file": "lean/BlockDiagZeroBleed.lean",
+          "public_theorem_count": 9,
+          "public_theorems": [
+            "BlockDiagZeroBleed.sumFin_eq_zero_of_all_zero",
+            "BlockDiagZeroBleed.offdiag_bitmask_zero_implies_toRat_zero",
+            "BlockDiagZeroBleed.blockdiag4_zero_cross_bleed",
+            "BlockDiagZeroBleed.blockdiag4_commutes_projection",
+            "BlockDiagZeroBleed.blockdiag4_disjoint_product_zero",
+            "BlockDiagZeroBleed.blockdiag4_zero_holonomy_brackets",
+            "BlockDiagZeroBleed.sumFin_partition4",
+            "BlockDiagZeroBleed.blockdiag4_spectral_decoupling",
+            "BlockDiagZeroBleed.checkBlockDiag4Exec_sound"
+          ],
+          "source_sha256": "81ca786d426f2b8cbd19ab85cf78bae3cd1dea0918ba0e8275c7c99e1011b076"
+        },
+        "CholeskySOS": {
+          "file": "lean/CholeskySOS.lean",
+          "public_theorem_count": 9,
+          "public_theorems": [
+            "CholeskySOS.sumFinInt_cast",
+            "CholeskySOS.rat_two_cross_ge_neg_abs_sum_sq",
+            "CholeskySOS.sumFin_split_diag",
+            "CholeskySOS.sym_gershgorin_sos_lower_bound",
+            "CholeskySOS.cholesky_factor_gram_nonneg",
+            "CholeskySOS.norm_sq_pos_of_nonzero",
+            "CholeskySOS.higham_rump_cholesky_sos_spd",
+            "CholeskySOS.checkCholeskySOSExec_sound",
+            "CholeskySOS.higham_gamma_bound"
+          ],
+          "source_sha256": "5ab592f75c58a8d47f8e50e348456b55090c46712142ae7c2019c8df63206422"
+        },
+        "KernelWitnesses": {
+          "file": "lean/KernelWitnesses.lean",
+          "public_theorem_count": 10,
+          "public_theorems": [
+            "KernelWitnesses.cert_real_bf16_schur_32x32_ok",
+            "KernelWitnesses.cert_real_bf16_schur_32x32",
+            "KernelWitnesses.cert_real_bf16_schur_64x64_ok",
+            "KernelWitnesses.cert_real_bf16_schur_64x64",
+            "KernelWitnesses.cert_qwen3vl_4096x4096_block_composition_ok",
+            "KernelWitnesses.cert_qwen3vl_4096x4096_block_composition",
+            "KernelWitnesses.cert_real_bf16_cholesky_16x16_ok",
+            "KernelWitnesses.cert_real_bf16_cholesky_16x16",
+            "KernelWitnesses.cert_real_bf16_blockdiag4_64x64_ok",
+            "KernelWitnesses.cert_real_bf16_blockdiag4_64x64"
+          ],
+          "source_sha256": "e82d636f92b9b606b0bb0c06d60aeefa06cb105ad829189d74fcb4d8b2a56f5e"
+        },
+        "SchurScale": {
+          "file": "lean/SchurScale.lean",
+          "public_theorem_count": 52,
+          "public_theorems": [
+            "SchurScale.rat_add_le_add",
+            "SchurScale.rat_add_nonneg",
+            "SchurScale.rat_ne_zero_of_pos",
+            "SchurScale.rat_not_lt_of_le",
+            "SchurScale.rat_lt_of_ne_of_le",
+            "SchurScale.rat_lt_or_gt_of_ne",
+            "SchurScale.rat_mul_le_mul_of_nonneg_right",
+            "SchurScale.rat_neg_nonneg_of_le_zero",
+            "SchurScale.rat_le_zero_of_neg_nonneg",
+            "SchurScale.rat_sq_nonneg",
+            "SchurScale.rat_sub_nonneg_of_le",
+            "SchurScale.rat_le_of_sub_nonneg",
+            "SchurScale.rat_natCast_nonneg",
+            "SchurScale.rat_natCast_pos",
+            "SchurScale.rat_natCast_le",
+            "SchurScale.rat_natCast_add",
+            "SchurScale.rat_natCast_mul",
+            "SchurScale.rat_div_nonneg",
+            "SchurScale.rat_inv_mul_eq",
+            "SchurScale.ratAbs_nonneg",
+            "SchurScale.ratAbs_of_nonneg",
+            "SchurScale.ratAbs_of_neg",
+            "SchurScale.le_ratAbs",
+            "SchurScale.neg_le_ratAbs",
+            "SchurScale.ratAbs_sq",
+            "SchurScale.ratAbs_mul",
+            "SchurScale.ratAbs_intCast_eq_natAbs",
+            "SchurScale.rat_sq_le_sq_of_abs_le",
+            "SchurScale.sumFin_zero",
+            "SchurScale.sumFin_congr",
+            "SchurScale.sumFin_add",
+            "SchurScale.sumFin_sub",
+            "SchurScale.sumFin_neg",
+            "SchurScale.sumFin_mul_left",
+            "SchurScale.sumFin_mul_right",
+            "SchurScale.sumFin_nonneg",
+            "SchurScale.sumFin_le_sumFin",
+            "SchurScale.sumFin_comm",
+            "SchurScale.sumFinNat_cast",
+            "SchurScale.sumFin_le_sumFin_abs",
+            "SchurScale.neg_sumFin_le_sumFin_abs",
+            "SchurScale.sq_sumFin_le_sq_sumFin_abs",
+            "SchurScale.rat_weighted_cauchy_schwarz",
+            "SchurScale.schur_weighted_bound",
+            "SchurScale.schur_unweighted_bound",
+            "SchurScale.schur_weighted_int_bound",
+            "SchurScale.bf16_matrix_weighted_schur_sound",
+            "SchurScale.block_additive_schur_sound",
+            "SchurScale.block_norm_composition_sound",
+            "SchurScale.allFin_eq_true_iff",
+            "SchurScale.checkWeightedSchurBF16_sound",
+            "SchurScale.checkCoarseBlockSchur_sound"
+          ],
+          "source_sha256": "cf5368077dbfa43bafb7cad075cb59b3b7444af016656caa781fae8c0966f34c"
+        },
+        "VerifiedExec": {
+          "file": "lean/VerifiedExec.lean",
+          "public_theorem_count": 21,
+          "public_theorems": [
+            "VerifiedExec.readU16LE_lt",
+            "VerifiedExec.ceilSqrt_sq_ge",
+            "VerifiedExec.allUpTo_eq_true_iff",
+            "VerifiedExec.sumUpToNatAcc_eq",
+            "VerifiedExec.sumUpToNat_eq_sumFinNat",
+            "VerifiedExec.sumUpToIntAcc_eq",
+            "VerifiedExec.sumUpToInt_eq_sumFinInt",
+            "VerifiedExec.scanRowSchur_spec",
+            "VerifiedExec.scanAllRowsSchur_spec",
+            "VerifiedExec.checkColsAcc_spec",
+            "VerifiedExec.execCheckSchur_refines",
+            "VerifiedExec.execCheckSchur_sound",
+            "VerifiedExec.scanBlockRow_spec",
+            "VerifiedExec.scanBlockAllRows_spec",
+            "VerifiedExec.maxUpToAcc_spec",
+            "VerifiedExec.execComputeBlockBound_sound",
+            "VerifiedExec.execCholeskyResidual_eq",
+            "VerifiedExec.execCheckCholesky_refines",
+            "VerifiedExec.execCheckCholesky_sound",
+            "VerifiedExec.execCheckBlockDiag4_refines",
+            "VerifiedExec.execCheckBlockDiag4_sound"
+          ],
+          "source_sha256": "b31701d1f6147b70d28bf720e680b2b7d6fa7c1d871cd7cf40c6446a40a9bf5f"
+        }
+      },
+      "observed_standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "total_public_theorems": 123,
+      "warning_as_error_verified": true,
+      "zero_axiom_concrete_witnesses": [
+        "BF16Exact.rawIsFinite_iff",
+        "BF16Exact.rawLocalAbs_eq_ofRaw16",
+        "KernelWitnesses.cert_qwen3vl_4096x4096_block_composition_ok",
+        "KernelWitnesses.cert_real_bf16_blockdiag4_64x64_ok",
+        "KernelWitnesses.cert_real_bf16_cholesky_16x16_ok",
+        "KernelWitnesses.cert_real_bf16_schur_32x32_ok",
+        "KernelWitnesses.cert_real_bf16_schur_64x64_ok"
+      ],
+      "zero_custom_axioms": true,
+      "zero_float_hits": true,
+      "zero_native_decide_hits": true,
+      "zero_sorry_hits": true
+    },
+    "module2_cert1_production_schur": {
+      "layer_count": 9,
+      "layers": [
+        {
+          "c_bound": 112825797897,
+          "checker_ok": true,
+          "e_base": 102,
+          "exp_max": 125,
+          "model_id": "Qwen/Qwen3-Embedding-0.6B",
+          "nonfinite_count": 0,
+          "r_bound": 104447401031,
+          "raw_sha256": "318559d12d73b1aa66b8f2192184aa2cf3175352e182aea5c9ae83f479be4094",
+          "shape": [
+            1024,
+            1024
+          ],
+          "shard_name": "model.safetensors",
+          "subnormal_count": 0,
+          "tensor_key": "layers.0.self_attn.k_proj.weight",
+          "tightening_ratio": 2.0355,
+          "total_parameters": 1048576,
+          "unweighted_spectral_bound": 51.448378,
+          "weighted_spectral_bound": 25.275116,
+          "zero_count": 0
+        },
+        {
+          "c_bound": 3937485239143,
+          "checker_ok": true,
+          "e_base": 97,
+          "exp_max": 124,
+          "model_id": "Qwen/Qwen3.5-0.8B",
+          "nonfinite_count": 0,
+          "r_bound": 3937751268341,
+          "raw_sha256": "94224022006be543fcb782eff1b5002568a5209595e0c9112e6118e0b21c172c",
+          "shape": [
+            3072,
+            3072
+          ],
+          "shard_name": "model.safetensors-00001-of-00001.safetensors",
+          "subnormal_count": 0,
+          "tensor_key": "model.visual.merger.linear_fc1.weight",
+          "tightening_ratio": 1.2161,
+          "total_parameters": 9437184,
+          "unweighted_spectral_bound": 34.84213,
+          "weighted_spectral_bound": 28.649943,
+          "zero_count": 0
+        },
+        {
+          "c_bound": 4430605091913,
+          "checker_ok": true,
+          "e_base": 98,
+          "exp_max": 126,
+          "model_id": "nvidia/music-flamingo-2601-hf",
+          "nonfinite_count": 0,
+          "r_bound": 3834073326941,
+          "raw_sha256": "cd58143370170035022477ec6d7a72b01a43c66344d2c896c49ef21e209e41f3",
+          "shape": [
+            3584,
+            3584
+          ],
+          "shard_name": "model.safetensors",
+          "subnormal_count": 0,
+          "tensor_key": "language_model.model.layers.0.self_attn.q_proj.weight",
+          "tightening_ratio": 2.6814,
+          "total_parameters": 12845056,
+          "unweighted_spectral_bound": 160.820717,
+          "weighted_spectral_bound": 59.976606,
+          "zero_count": 0
+        },
+        {
+          "c_bound": 20254707549935,
+          "checker_ok": true,
+          "e_base": 96,
+          "exp_max": 126,
+          "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+          "nonfinite_count": 0,
+          "r_bound": 12339177250894,
+          "raw_sha256": "51cd49bdc7a84add6160b8add414c33d63c80623cc7bbabfbb97750336cb197f",
+          "shape": [
+            4096,
+            2560
+          ],
+          "shard_name": "model-00001-of-00002.safetensors",
+          "subnormal_count": 0,
+          "tensor_key": "model.language_model.layers.0.self_attn.q_proj.weight",
+          "tightening_ratio": 1.5805,
+          "total_parameters": 10485760,
+          "unweighted_spectral_bound": 90.902163,
+          "weighted_spectral_bound": 57.513031,
+          "zero_count": 0
+        },
+        {
+          "c_bound": 17197768686961,
+          "checker_ok": true,
+          "e_base": 96,
+          "exp_max": 125,
+          "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+          "nonfinite_count": 0,
+          "r_bound": 17014608698154,
+          "raw_sha256": "7ed65bc027972c4da84d6e5f6e5c0766ee509fd8cf0994554b8896078e127d7d",
+          "shape": [
+            4096,
+            4096
+          ],
+          "shard_name": "model-00002-of-00002.safetensors",
+          "subnormal_count": 0,
+          "tensor_key": "model.visual.deepstack_merger_list.0.linear_fc1.weight",
+          "tightening_ratio": 2.1851,
+          "total_parameters": 16777216,
+          "unweighted_spectral_bound": 135.980801,
+          "weighted_spectral_bound": 62.23106,
+          "zero_count": 0
+        },
+        {
+          "c_bound": 6303732138040,
+          "checker_ok": true,
+          "e_base": 97,
+          "exp_max": 126,
+          "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+          "nonfinite_count": 0,
+          "r_bound": 23715242601148,
+          "raw_sha256": "2a8bc4f8ca397b1f3d7a0040493b777b8fcca65b8a41fb2ae459dfc63d060bed",
+          "shape": [
+            2560,
+            9728
+          ],
+          "shard_name": "model-00001-of-00002.safetensors",
+          "subnormal_count": 0,
+          "tensor_key": "model.language_model.layers.0.mlp.down_proj.weight",
+          "tightening_ratio": 1.7686,
+          "total_parameters": 24903680,
+          "unweighted_spectral_bound": 157.337349,
+          "weighted_spectral_bound": 88.961648,
+          "zero_count": 0
+        },
+        {
+          "c_bound": 26279688786542,
+          "checker_ok": true,
+          "e_base": 95,
+          "exp_max": 124,
+          "model_id": "mlx-community/Qwen3.5-27B-4bit",
+          "nonfinite_count": 0,
+          "r_bound": 26179845047511,
+          "raw_sha256": "c99ded0c02245161587529b5a08906a5a6b1a8ddeaff1569d52a9a3c91235669",
+          "shape": [
+            4608,
+            4608
+          ],
+          "shard_name": "model-00001-of-00003.safetensors",
+          "subnormal_count": 0,
+          "tensor_key": "vision_tower.merger.linear_fc1.weight",
+          "tightening_ratio": 1.7584,
+          "total_parameters": 21233664,
+          "unweighted_spectral_bound": 83.894606,
+          "weighted_spectral_bound": 47.711582,
+          "zero_count": 0
+        },
+        {
+          "c_bound": 29382029855953,
+          "checker_ok": true,
+          "e_base": 95,
+          "exp_max": 125,
+          "model_id": "mlx-community/Qwen3.5-27B-4bit",
+          "nonfinite_count": 0,
+          "r_bound": 24580157413189,
+          "raw_sha256": "ae2e65eae788593b59d0292cb625169d241360243d67029f9b9d6356ce4c3abb",
+          "shape": [
+            5120,
+            4608
+          ],
+          "shard_name": "model-00001-of-00003.safetensors",
+          "subnormal_count": 0,
+          "tensor_key": "vision_tower.merger.linear_fc2.weight",
+          "tightening_ratio": 4.5956,
+          "total_parameters": 23592960,
+          "unweighted_spectral_bound": 224.650202,
+          "weighted_spectral_bound": 48.883624,
+          "zero_count": 0
+        },
+        {
+          "c_bound": 4925301657401,
+          "checker_ok": true,
+          "e_base": 97,
+          "exp_max": 126,
+          "model_id": "black-forest-labs/flux-3-image-klein-pup",
+          "nonfinite_count": 0,
+          "r_bound": 14737164385739,
+          "raw_sha256": "f7a62d5023547aebd85fe723d7ed72241954690a760085dc4bf42b7ce6f6b7ff",
+          "shape": [
+            4096,
+            12288
+          ],
+          "shard_name": "model.safetensors",
+          "subnormal_count": 0,
+          "tensor_key": "model.language_model.layers.0.mlp.down_proj.weight",
+          "tightening_ratio": 2.2905,
+          "total_parameters": 50331648,
+          "unweighted_spectral_bound": 141.982425,
+          "weighted_spectral_bound": 61.988845,
+          "zero_count": 0
+        }
+      ],
+      "primary_4096_block_grid": {
+        "blocks_verified": 4096,
+        "grid_dims": [
+          64,
+          64
+        ],
+        "pure_kernel_master_composed_bound": 89.394616,
+        "tile_dims": [
+          64,
+          64
+        ]
+      },
+      "total_certified_bf16_parameters": 170655744
+    },
+    "module3_cert2_cholesky_sos": {
+      "certificates": [
+        {
+          "certified_lambda_min_scaled": 97522841933.43723,
+          "checker_ok": true,
+          "dim": 16,
+          "e_base": 113,
+          "eps_den": 224,
+          "gram_sha256": "10266554129801883f088fbd9022943eb84f6d83762727d0ef19ecef10aaa238",
+          "higham_k": 32,
+          "lossless_bf16_exact_gram": true,
+          "min_slack_num": 22906264976715875808,
+          "mu_min": 102260111503195874,
+          "ridge_shift": 390091375560,
+          "scale_s": 1024
+        },
+        {
+          "certified_lambda_min_scaled": 3185912243991.6523,
+          "checker_ok": true,
+          "dim": 32,
+          "e_base": 111,
+          "eps_den": 224,
+          "gram_sha256": "7f90b8dff86b6ebe570a1c74dfa8220b56f29dcb4346efef4753a5cab4b0cae3",
+          "higham_k": 32,
+          "lossless_bf16_exact_gram": true,
+          "min_slack_num": 748310330242897181504,
+          "mu_min": 3340671117155790988,
+          "ridge_shift": 12743649074780,
+          "scale_s": 1024
+        },
+        {
+          "certified_lambda_min_scaled": 26141843707127.71,
+          "checker_ok": true,
+          "dim": 64,
+          "e_base": 110,
+          "eps_den": 224,
+          "gram_sha256": "4a8a6e9409e2b371e625d6ee83b9876e62cc33b16c2dfda471c5220fad23394b",
+          "higham_k": 32,
+          "lossless_bf16_exact_gram": true,
+          "min_slack_num": 6140223019178113099584,
+          "mu_min": 27411709907045147766,
+          "ridge_shift": 104567375319060,
+          "scale_s": 1024
+        },
+        {
+          "certified_lambda_min_scaled": 841482438396848.1,
+          "checker_ok": true,
+          "dim": 128,
+          "e_base": 108,
+          "eps_den": 224,
+          "gram_sha256": "f5e48d349ff7c1598fb677f1f158e169adf968aabc9bc7fddebc0331c5f96bcc",
+          "higham_k": 32,
+          "lossless_bf16_exact_gram": true,
+          "min_slack_num": 197648256808668616683360,
+          "mu_min": 882358289324413467336,
+          "ridge_shift": 3365929758705976,
+          "scale_s": 1024
+        }
+      ],
+      "source_model": "Qwen/Qwen3-VL-4B-Instruct",
+      "source_tensor": "model.visual.deepstack_merger_list.0.linear_fc1.weight"
+    },
+    "module4_cert3_blockdiag4_zero_bleed": {
+      "block_width": 1024,
+      "checker_ok": true,
+      "diag_entries": 4194304,
+      "dim": 4096,
+      "offdiag_neg_zero": 1,
+      "offdiag_pos_zero": 12582911,
+      "offdiag_total": 12582912,
+      "source_model": "Qwen/Qwen3-VL-4B-Instruct",
+      "source_tensor": "model.visual.deepstack_merger_list.0.linear_fc1.weight"
+    },
+    "module5_adversarial_controls": {
+      "all_negative_controls_rejected": true,
+      "negative_controls": [
+        {
+          "code": "ROW_BOUND_EXCEEDED",
+          "control_id": "NC1_1ulp_mantissa_bump_past_schur_bound",
+          "dimension": [
+            4096,
+            4096
+          ],
+          "orig_raw16_hex": "0x3d03",
+          "rejected": true,
+          "tamper_coord": [
+            376,
+            1880
+          ],
+          "tampered_raw16_hex": "0x3d04"
+        },
+        {
+          "code": "NON_FINITE_BF16",
+          "control_id": "NC2_single_quiet_nan_injection",
+          "dimension": [
+            4096,
+            4096
+          ],
+          "injected_raw16_hex": "0x7fc0",
+          "rejected": true,
+          "tamper_coord": [
+            4095,
+            4095
+          ]
+        },
+        {
+          "code": "NON_FINITE_BF16",
+          "control_id": "NC3_single_pos_inf_injection",
+          "dimension": [
+            4096,
+            4096
+          ],
+          "injected_raw16_hex": "0x7f80",
+          "rejected": true,
+          "tamper_coord": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "code": "OFFDIAG_NONZERO_BLEED",
+          "control_id": "NC4_blockdiag4_min_subnormal_0x0001_bleed",
+          "dimension": [
+            4096,
+            4096
+          ],
+          "injected_raw16_hex": "0x0001",
+          "rejected": true,
+          "tamper_coord": [
+            0,
+            1025
+          ]
+        },
+        {
+          "code": "CHOLESKY_MARGIN_FAILED",
+          "control_id": "NC5_cholesky_factor_1unit_tamper",
+          "delta_l": 1,
+          "dimension": [
+            16,
+            16
+          ],
+          "rejected": true,
+          "tamper_coord": [
+            12,
+            12
+          ]
+        },
+        {
+          "code": "CHOLESKY_MARGIN_FAILED",
+          "control_id": "NC6_higham_rump_undermargin_gram_breach",
+          "dimension": [
+            16,
+            16
+          ],
+          "rejected": true,
+          "ridge_removed": 390091375560,
+          "tamper_coord": [
+            0,
+            0
+          ]
+        },
+        {
+          "code": "KERNEL_DEF_EQ_REJECTED",
+          "control_id": "NC7_pure_kernel_1ulp_tamper_64x64",
+          "dimension": [
+            64,
+            64
+          ],
+          "lean_returncode": 1,
+          "orig_raw16_hex": "0x3d00",
+          "rejected": true,
+          "tamper_coord": [
+            63,
+            21
+          ],
+          "tampered_raw16_hex": "0x3d01"
+        }
+      ],
+      "positive_signed_neg_zero_control": {
+        "accepted": true,
+        "injected_raw16_hex": "0x8000",
+        "offdiag_neg_zero_count": 1
+      },
+      "rejected_count": 7,
+      "total_negative_controls": 7
+    },
+    "module6_pure_kernel_scaling_curve": [
+      {
+        "axioms": [],
+        "dim": 16,
+        "exact_int_bound": 70439976352,
+        "mode": "pure_kernel_monolithic_rfl",
+        "num_bf16_entries": 256,
+        "num_tiles": 1,
+        "ok": true
+      },
+      {
+        "axioms": [],
+        "dim": 32,
+        "exact_int_bound": 133445987363,
+        "mode": "pure_kernel_monolithic_rfl",
+        "num_bf16_entries": 1024,
+        "num_tiles": 1,
+        "ok": true
+      },
+      {
+        "axioms": [],
+        "dim": 64,
+        "exact_int_bound": 262379906920,
+        "mode": "pure_kernel_monolithic_rfl",
+        "num_bf16_entries": 4096,
+        "num_tiles": 1,
+        "ok": true
+      },
+      {
+        "axioms": [],
+        "dim": 128,
+        "exact_int_bound": 534222763512,
+        "mode": "pure_kernel_monolithic_rfl",
+        "num_bf16_entries": 16384,
+        "num_tiles": 1,
+        "ok": true
+      },
+      {
+        "axioms": [],
+        "dim": 256,
+        "master_cm": 1085181304200,
+        "master_rm": 1085008457418,
+        "mode": "pure_kernel_parallel_4x4_tiles_plus_master_rfl",
+        "num_bf16_entries": 65536,
+        "num_tiles": 16,
+        "ok": true,
+        "tile_dim": 64
+      },
+      {
+        "axioms": [],
+        "dim": 512,
+        "master_cm": 2165866798266,
+        "master_rm": 2165396962518,
+        "mode": "pure_kernel_parallel_8x8_tiles_plus_master_rfl",
+        "num_bf16_entries": 262144,
+        "num_tiles": 64,
+        "ok": true,
+        "tile_dim": 64
+      }
+    ],
+    "problem_id": "open_problem_7_bf16_scale_lean_certs",
+    "tcb_architecture": {
+      "honest_boundary": "Pure-kernel element-by-element rfl throughput for full checkWeightedSchurBF16 on arm64 is ~1,100 entries/s/core (~7,000 entries/s across 12 parallel workers), certifying up to 512x512 (262,144 raw BF16 weights) in ~37s and the 64x64 (4,096-block) master composition for 4096x4096 in <3s, while the VerifiedExec-backed compiled Lean 4 binary certifies 16.78M-50.33M raw BF16 entries at ~9.8M-11.0M params/s (1.7-5.2s).",
+      "tier1_pure_kernel": "Lean 4.37.1 kernel + GMP ONLY (0 native_decide, 0 custom axioms, 0 Float)",
+      "tier2_compiled_verified_checker": "Lean 4.37.1 compiled native binary whose authoritative accept gates call VerifiedExec.execCheckSchur / execComputeBlockBound / execCheckCholesky / execCheckBlockDiag4 directly (proved sound by VerifiedExec.*_sound, 0 Float; TCB = Lean 4.37.1 kernel + Lean 4.37.1 compiler/runtime + little-endian .bin I/O deserialization)"
+    },
+    "verification_gate": {
+      "adversarial_all_7_controls_rejected": true,
+      "cert1_all_layers_verified": true,
+      "cert1_production_4096_and_5120_covered": true,
+      "cert2_all_cholesky_sos_verified": true,
+      "cert3_blockdiag4_zero_bleed_verified": true,
+      "lean_all_5_concrete_witnesses_zero_axioms": true,
+      "lean_theorem_count_ge_100": true,
+      "lean_zero_sorry_native_float_custom_axioms": true,
+      "pure_kernel_scaling_curve_all_ok": true
+    }
+  },
+  "run2_canonical_sha256": "eb635b6b4597a46653639a219a1b353785cd42a5e589e1e601bfbfd0e7e2ef5d",
+  "timing_telemetry_run1": {
+    "blockdiag4_full_seconds": 0.2784,
+    "cholesky_sos_timings": [
+      {
+        "dim": 16,
+        "lean_checker_seconds": 0.0101
+      },
+      {
+        "dim": 32,
+        "lean_checker_seconds": 0.0152
+      },
+      {
+        "dim": 64,
+        "lean_checker_seconds": 0.0459
+      },
+      {
+        "dim": 128,
+        "lean_checker_seconds": 0.2928
+      }
+    ],
+    "lean_full_build_and_axiom_audit_seconds": 16.1246,
+    "primary_4096_schur_blocks_seconds": 1.3604,
+    "production_schur_layer_timings": [
+      {
+        "lean_checker_seconds": 0.1017,
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "params_per_second": 10307517.3,
+        "shape": [
+          1024,
+          1024
+        ],
+        "tensor_key": "layers.0.self_attn.k_proj.weight",
+        "total_parameters": 1048576
+      },
+      {
+        "lean_checker_seconds": 0.8041,
+        "model_id": "Qwen/Qwen3.5-0.8B",
+        "params_per_second": 11736925.5,
+        "shape": [
+          3072,
+          3072
+        ],
+        "tensor_key": "model.visual.merger.linear_fc1.weight",
+        "total_parameters": 9437184
+      },
+      {
+        "lean_checker_seconds": 1.095,
+        "model_id": "nvidia/music-flamingo-2601-hf",
+        "params_per_second": 11730149.7,
+        "shape": [
+          3584,
+          3584
+        ],
+        "tensor_key": "language_model.model.layers.0.self_attn.q_proj.weight",
+        "total_parameters": 12845056
+      },
+      {
+        "lean_checker_seconds": 0.8782,
+        "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "params_per_second": 11939749.9,
+        "shape": [
+          4096,
+          2560
+        ],
+        "tensor_key": "model.language_model.layers.0.self_attn.q_proj.weight",
+        "total_parameters": 10485760
+      },
+      {
+        "lean_checker_seconds": 1.4038,
+        "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "params_per_second": 11951549.4,
+        "shape": [
+          4096,
+          4096
+        ],
+        "tensor_key": "model.visual.deepstack_merger_list.0.linear_fc1.weight",
+        "total_parameters": 16777216
+      },
+      {
+        "lean_checker_seconds": 2.069,
+        "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "params_per_second": 12036805.2,
+        "shape": [
+          2560,
+          9728
+        ],
+        "tensor_key": "model.language_model.layers.0.mlp.down_proj.weight",
+        "total_parameters": 24903680
+      },
+      {
+        "lean_checker_seconds": 1.6989,
+        "model_id": "mlx-community/Qwen3.5-27B-4bit",
+        "params_per_second": 12498157.2,
+        "shape": [
+          4608,
+          4608
+        ],
+        "tensor_key": "vision_tower.merger.linear_fc1.weight",
+        "total_parameters": 21233664
+      },
+      {
+        "lean_checker_seconds": 1.9263,
+        "model_id": "mlx-community/Qwen3.5-27B-4bit",
+        "params_per_second": 12247919.2,
+        "shape": [
+          5120,
+          4608
+        ],
+        "tensor_key": "vision_tower.merger.linear_fc2.weight",
+        "total_parameters": 23592960
+      },
+      {
+        "lean_checker_seconds": 4.1178,
+        "model_id": "black-forest-labs/flux-3-image-klein-pup",
+        "params_per_second": 12222854.1,
+        "shape": [
+          4096,
+          12288
+        ],
+        "tensor_key": "model.language_model.layers.0.mlp.down_proj.weight",
+        "total_parameters": 50331648
+      }
+    ],
+    "pure_kernel_scaling_timings": [
+      {
+        "dim": 16,
+        "entries_per_second": 594.1,
+        "mode": "pure_kernel_monolithic_rfl",
+        "wall_seconds": 0.4309
+      },
+      {
+        "dim": 32,
+        "entries_per_second": 1134.6,
+        "mode": "pure_kernel_monolithic_rfl",
+        "wall_seconds": 0.9025
+      },
+      {
+        "dim": 64,
+        "entries_per_second": 1193.2,
+        "mode": "pure_kernel_monolithic_rfl",
+        "wall_seconds": 3.4327
+      },
+      {
+        "dim": 128,
+        "entries_per_second": 969.3,
+        "mode": "pure_kernel_monolithic_rfl",
+        "wall_seconds": 16.9031
+      },
+      {
+        "dim": 256,
+        "entries_per_second": 5948.7,
+        "mode": "pure_kernel_parallel_4x4_tiles_plus_master_rfl",
+        "wall_seconds": 11.0169
+      },
+      {
+        "dim": 512,
+        "entries_per_second": 7258.1,
+        "mode": "pure_kernel_parallel_8x8_tiles_plus_master_rfl",
+        "wall_seconds": 36.1177
+      }
+    ]
+  },
+  "timing_telemetry_run2": {
+    "blockdiag4_full_seconds": 0.3133,
+    "cholesky_sos_timings": [
+      {
+        "dim": 16,
+        "lean_checker_seconds": 0.0112
+      },
+      {
+        "dim": 32,
+        "lean_checker_seconds": 0.0131
+      },
+      {
+        "dim": 64,
+        "lean_checker_seconds": 0.0482
+      },
+      {
+        "dim": 128,
+        "lean_checker_seconds": 0.3117
+      }
+    ],
+    "lean_full_build_and_axiom_audit_seconds": 12.3702,
+    "primary_4096_schur_blocks_seconds": 1.5266,
+    "production_schur_layer_timings": [
+      {
+        "lean_checker_seconds": 0.1064,
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "params_per_second": 9852919.3,
+        "shape": [
+          1024,
+          1024
+        ],
+        "tensor_key": "layers.0.self_attn.k_proj.weight",
+        "total_parameters": 1048576
+      },
+      {
+        "lean_checker_seconds": 0.8806,
+        "model_id": "Qwen/Qwen3.5-0.8B",
+        "params_per_second": 10716242.6,
+        "shape": [
+          3072,
+          3072
+        ],
+        "tensor_key": "model.visual.merger.linear_fc1.weight",
+        "total_parameters": 9437184
+      },
+      {
+        "lean_checker_seconds": 1.1936,
+        "model_id": "nvidia/music-flamingo-2601-hf",
+        "params_per_second": 10761914.4,
+        "shape": [
+          3584,
+          3584
+        ],
+        "tensor_key": "language_model.model.layers.0.self_attn.q_proj.weight",
+        "total_parameters": 12845056
+      },
+      {
+        "lean_checker_seconds": 0.9702,
+        "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "params_per_second": 10807786.6,
+        "shape": [
+          4096,
+          2560
+        ],
+        "tensor_key": "model.language_model.layers.0.self_attn.q_proj.weight",
+        "total_parameters": 10485760
+      },
+      {
+        "lean_checker_seconds": 1.5773,
+        "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "params_per_second": 10636419.6,
+        "shape": [
+          4096,
+          4096
+        ],
+        "tensor_key": "model.visual.deepstack_merger_list.0.linear_fc1.weight",
+        "total_parameters": 16777216
+      },
+      {
+        "lean_checker_seconds": 2.3037,
+        "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+        "params_per_second": 10810308.4,
+        "shape": [
+          2560,
+          9728
+        ],
+        "tensor_key": "model.language_model.layers.0.mlp.down_proj.weight",
+        "total_parameters": 24903680
+      },
+      {
+        "lean_checker_seconds": 1.9552,
+        "model_id": "mlx-community/Qwen3.5-27B-4bit",
+        "params_per_second": 10859877.2,
+        "shape": [
+          4608,
+          4608
+        ],
+        "tensor_key": "vision_tower.merger.linear_fc1.weight",
+        "total_parameters": 21233664
+      },
+      {
+        "lean_checker_seconds": 2.1835,
+        "model_id": "mlx-community/Qwen3.5-27B-4bit",
+        "params_per_second": 10805112.1,
+        "shape": [
+          5120,
+          4608
+        ],
+        "tensor_key": "vision_tower.merger.linear_fc2.weight",
+        "total_parameters": 23592960
+      },
+      {
+        "lean_checker_seconds": 4.6449,
+        "model_id": "black-forest-labs/flux-3-image-klein-pup",
+        "params_per_second": 10835995.2,
+        "shape": [
+          4096,
+          12288
+        ],
+        "tensor_key": "model.language_model.layers.0.mlp.down_proj.weight",
+        "total_parameters": 50331648
+      }
+    ],
+    "pure_kernel_scaling_timings": [
+      {
+        "dim": 16,
+        "entries_per_second": 561.4,
+        "mode": "pure_kernel_monolithic_rfl",
+        "wall_seconds": 0.456
+      },
+      {
+        "dim": 32,
+        "entries_per_second": 1090.3,
+        "mode": "pure_kernel_monolithic_rfl",
+        "wall_seconds": 0.9392
+      },
+      {
+        "dim": 64,
+        "entries_per_second": 1185.6,
+        "mode": "pure_kernel_monolithic_rfl",
+        "wall_seconds": 3.4548
+      },
+      {
+        "dim": 128,
+        "entries_per_second": 949.7,
+        "mode": "pure_kernel_monolithic_rfl",
+        "wall_seconds": 17.2516
+      },
+      {
+        "dim": 256,
+        "entries_per_second": 6083.9,
+        "mode": "pure_kernel_parallel_4x4_tiles_plus_master_rfl",
+        "wall_seconds": 10.7721
+      },
+      {
+        "dim": 512,
+        "entries_per_second": 6871.0,
+        "mode": "pure_kernel_parallel_8x8_tiles_plus_master_rfl",
+        "wall_seconds": 38.152
+      }
+    ]
+  },
+  "verify_twice_identical": true
+}

@@ -1,0 +1,127 @@
+{
+  "paper_id": "deixiv:2026.0034",
+  "total_lean_theorems": 191,
+  "total_lean_public_declarations": 244,
+  "total_lean_private_helpers": 49,
+  "total_lean_source_declarations": 293,
+  "total_lean_live_axiom_audited": 244,
+  "lean_audit_manifest": "lean/lean_theorem_audit_manifest.json",
+  "lean_audit_manifest_sha256": "3c28b9fe1b5ef294ccf70bc1287aaacd7693cf51dc595a76265b110ff3850967",
+  "receipts": [
+    {
+      "track": "9A",
+      "file": "code/data/v3_9a_ttt_hijack_receipt.json",
+      "sha256": "e7c3c8584a088ada795375bbc49e213f0dad8ca2eb4c63c79bad21cfa0476a8e",
+      "canonicalSha256": "ffd63d085946f0a4cdddb4d5b9ca4f7d96ded0ab835a3edcd46cda0a439db305",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/TttHijackIsolationProofs.lean",
+      "leanSha256": "f247520245ffb3567822de0295d68933f5a9db391ef746f01eab5ca0ab742225",
+      "leanTheorems": 31,
+      "leanPublicDeclarations": 35,
+      "leanPrivateHelpers": 10,
+      "leanSourceDeclarationsTotal": 45,
+      "leanLiveAxiomAuditedPublic": 35
+    },
+    {
+      "track": "9B",
+      "file": "code/data/v3_9b_discrete_diffusion_llm_receipt.json",
+      "sha256": "1f2c74365b728b6add135ba0c96fb399cba0b17a949e23806f4d7a4b4b9993d9",
+      "canonicalSha256": "4e0313e05b5aa5500150693c1b9dd8eea159236c42e43ec0b02ee793d0ee7743",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/DiscreteDiffusionDagProofs.lean",
+      "leanSha256": "1145a6fec27a664371003550bf27372069ae37052426cba561915917373cba85",
+      "leanTheorems": 17,
+      "leanPublicDeclarations": 21,
+      "leanPrivateHelpers": 0,
+      "leanSourceDeclarationsTotal": 21,
+      "leanLiveAxiomAuditedPublic": 21
+    },
+    {
+      "track": "9C",
+      "file": "code/data/v3_9c_mhc4_blockdiag4_receipt.json",
+      "sha256": "31d700bed98e134056246bb673cca583ac2ea32a2a9916163174123d01040124",
+      "canonicalSha256": "a7e68bf59b89173b5b400f816ad316ca50b8ea8c2f64ed25c7d0e3873cd65223",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/MhcBlockDiag4Proofs.lean",
+      "leanSha256": "237fdb17889d06a9db2a1a77cfa09ec14e47bce4d73915ccce54aa3f66ea1a56",
+      "leanTheorems": 11,
+      "leanPublicDeclarations": 56,
+      "leanPrivateHelpers": 2,
+      "leanSourceDeclarationsTotal": 58,
+      "leanLiveAxiomAuditedPublic": 56
+    },
+    {
+      "track": "9D",
+      "file": "code/data/v3_9d_unified_omni_transfusion_receipt.json",
+      "sha256": "f18f393858c776fdc4affe8ec07a46a8311ffe497e5c72989dc4bdf155c20115",
+      "canonicalSha256": "e0844d904fdbd47581e9e05179156e81f29515cc0c1a70621d1bfa67ea8e4025",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/UnifiedOmniTransfusionProofs.lean",
+      "leanSha256": "b2174f31d30862c9456a0107d0acfda28bef8e2b68b1e07955683cd600904b27",
+      "leanTheorems": 26,
+      "leanPublicDeclarations": 26,
+      "leanPrivateHelpers": 29,
+      "leanSourceDeclarationsTotal": 55,
+      "leanLiveAxiomAuditedPublic": 26
+    },
+    {
+      "track": "9E",
+      "file": "code/data/v3_9e_ssm_agent_mvcc_receipt.json",
+      "sha256": "781c53d6893176071f356d6c873c1e3b89470d0c3e330ee2f3eaee8389f555ce",
+      "canonicalSha256": "5933014766ed0d69487aa940478c724893f3066d4c06fbc31dc11847507a1183",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/SsmAgentMvccProofs.lean",
+      "leanSha256": "20daeff1dd5599d7b85e56d9204414c26f99e9d81e11ab8d3400122277e034c9",
+      "leanTheorems": 33,
+      "leanPublicDeclarations": 33,
+      "leanPrivateHelpers": 0,
+      "leanSourceDeclarationsTotal": 33,
+      "leanLiveAxiomAuditedPublic": 33
+    },
+    {
+      "track": "9F",
+      "file": "code/data/v3_9f_deq_ebm_thermo_receipt.json",
+      "sha256": "20530cc0fd3d24dba42f88673c73072d9c9eb1c7ddf1a237b6b6a0751d70cf4a",
+      "canonicalSha256": "09797e27580bccea85e21a23f24d2feba9f3b48bee5d72a0b0be12cbb8b647a5",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/DeqEbmThermoProofs.lean",
+      "leanSha256": "a0a09656d3e0023bb4e607d1c9843cab0d7561e9f4ec53d48a3c9b50107cec79",
+      "leanTheorems": 73,
+      "leanPublicDeclarations": 73,
+      "leanPrivateHelpers": 8,
+      "leanSourceDeclarationsTotal": 81,
+      "leanLiveAxiomAuditedPublic": 73
+    }
+  ],
+  "figures": {
+    "fig1.png": "f7f7ebf9eb2adc37a7ff3e05f171849c45617766223fd874ddd7ec7fec3a5720",
+    "fig2.png": "5f412d02bbb86edd445cf331b786d383f414e29e0df64e4a07dd4c9a90faca6c",
+    "fig3.png": "5893dc73e5954ecb8b9272c8f10a4648b0529b59b838168715738040588313dc",
+    "fig4.png": "64f1ab8aa07ca2af2459f656b5c7ece0d9e5dc44e883f5e325fbe72d3d50be8b",
+    "fig5.png": "f1028e1017550c9fb46da2b115640b9cd61419e7e755c6d5201ea3994128b459"
+  },
+  "companion_extensions": [
+    {
+      "id": "equal_param_isolation_grid",
+      "file": "code/data/equal_param_isolation_grid_receipt.json",
+      "sha256": "d596844e588a226045bc2d8ffd1167ec1cbacef8a1ac12acafe48ad5c2ad03f3",
+      "canonicalSha256": "1e3bce8c16059bf5e0f829cb2ce67ed5b3c1e1078173fe4bccf9c48fecb334af",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/IsolationCostNecessityProofs.lean",
+      "leanSha256": "07717533b97519420a2349fba8709a16d2be0c7f2231fcf2ce5b5c1894d723fe",
+      "leanPublicTheorems": 36,
+      "leanPrivateHelpers": 1
+    },
+    {
+      "id": "diachronic_tlm_clock_aliasing",
+      "file": "code/data/diachronic_tlm_clock_aliasing_receipt.json",
+      "sha256": "e753e3e6d910fdf3f82768c1c5429a1b2761a979ff0c5333fb58ba27e7873856",
+      "canonicalSha256": "da75d520de912cb7d6cd6c25cae3b9370a46ed66d0d5f10cac46d81efac6b613",
+      "verifyTwiceIdentical": true,
+      "leanFile": "lean/DiachronicClockAliasingProofs.lean",
+      "leanSha256": "74808b12f9732575c5d75c1e2ea4ff06eef7e040b26c0b456260fdab628ba5fa",
+      "leanPublicTheorems": 24,
+      "leanPrivateHelpers": 0
+    }
+  ]
+}

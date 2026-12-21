@@ -1,0 +1,306 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.35ex minus 0.2ex}{0.55ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{0.95ex plus 0.25ex minus 0.1ex}{0.3ex plus 0.1ex}
+
+\setlength{\parskip}{0.28em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{1pt plus 0.2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}OAS-KFAC Kuranishi Merging}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{OAS-KFAC Kuranishi Merging:\\Zero-Regression Multi-Task Model Gluing}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Why did tiny-sample Kuranishi compensation fail to reliably reduce merge interference across live transformers, and can exact covariance shrinkage turn algebraic obstruction cancellation into a zero-regression multi-task merge operator with zero extra inference parameters?
+\textbf{Methods.} We combine Oracle Approximating Shrinkage (OAS) input-Gram whitening, exact dual-Gram Woodbury Cholesky solves, a two-stage calibration-gated Kuranishi counterterm folded directly into layer weights, and a SwiGLU-aware miscibility gate. We formalize finite-matrix multi-adapter gluing, strict positive definiteness, condition-number contraction, and gated soundness in \LeanToolchain{} (\texttt{OasKfacKuranishiMerge.lean}). We then benchmark five merge arms strictly against a common original additive target across \ModelCount{} pretrained architectures (\TotalMerges{} merges spanning pairwise, triple, quad, and immiscible stress-boundary settings) alongside a fixed-norm Freedman--Lane predictability audit.
+\textbf{Results.} All \LeanPubCount{} public Lean theorems (plus \LeanPrivCount{} private helpers) compile with \LeanSorryCount{} \texttt{sorry} and \LeanAxiomCount{} custom axioms; \texttt{\#print axioms} verifies all \LeanPubCount{} public declarations. Across the \TotalMerges{} merges, OAS K-FAC lowers median input-Gram condition numbers from $\CondUnregMed{}$ to $\CondOasMed{}$ (median of paired contraction ratios $\CondImpMed{}\times$, minimum $\CondImpMin{}\times$; ratio of medians $2.26\times 10^8\times$) and certifies strict positive definiteness via Cholesky on \TotalMerges{}/\TotalMerges{} merges. Against naive linear summation, the gated pipeline reduces held-out hidden interference on \GatedHImp{}/\TotalMerges{} merges (\GatedHReg{} regressions; median \GatedHMed{}, mean \GatedHMean{}, range \GatedHMin{}--\GatedHMax{}, merge-level Wilcoxon $p = \GatedHWp{}$), cosine tearing on \GatedHImp{}/\TotalMerges{} (median \GatedCosMed{}), and symmetric KL on \KLMerges{}/\KLMerges{} logit-bearing merges (median \GatedKLMed{}, Wilcoxon $p = \GatedKLWp{}$), while unregularized $4$-prompt Kuranishi regresses on \UnregHReg{}/\TotalMerges{} hidden and \UnregKLReg{}/\KLMerges{} KL.
+\textbf{Scope.} In a separate Qwen3-14B merge, whitened OAS-KFAC reduced both symmetric KL and hidden interference relative to linear addition, but all three methods scored zero on task accuracy. The primary experiments cover single coupled MLP blocks on four compact checkpoints ($8$M--$0.6$B parameters); pooled Wilcoxon $p$-values are merge-level tests over shared models and corpora. Quadruple ($n=4$) merges lack two-sided Wilcoxon power ($p = 0.125$ hidden, $0.250$ KL). The miscibility score $\Delta_r$ is weak standalone after sum-norm control (significant on $2$/\ModelCount{} models). Two immiscible-boundary accepted blow-ups trail pure OAS-KFAC on held-out hidden error (though both still beat linear summation). Lean proofs cover finite integer matrices rather than general-dimensional real operators, IEEE-754 arithmetic, or downstream task benchmarks.
+\end{abstract}
+
+\section{Why Tiny-Sample Compensation Fails}
+\label{sec:intro}
+
+Adding task-specific low-rank adapters directly into pretrained weights lets one deployed model serve multiple domains with zero extra parameters at inference time \citep{hu2022lora,ilharco2023editing}. In earlier work on the Maurer--Cartan deformation complex \citep{dei_2026_maurercartan}, we showed that adding flat degree-$1$ edits creates an exact symmetric cross-bracket $\{\alpha,\beta\} = \alpha\beta + \beta\alpha$, yet our initial $4$-prompt SVD-stabilized Kuranishi repair produced mixed and negative held-out shifts. That empirical gap raises a concrete engineering question: did second-order Kuranishi compensation fail because the cross-bracket model breaks on coupled nonlinear layers, or simply because inverting an unregularized Gram matrix estimated from a handful of tokens blows up small-sample noise?
+
+Sample-starved Gram inversion is a plausible driver of the collapse alongside tiny calibration size and lack of global pullback refinement. Inside a transformer MLP block with thousands of hidden coordinates, calibrating a second-order counterterm from a few dozen tokens produces a rank-deficient empirical covariance matrix with near-zero trailing eigenvalues. Inverting that matrix amplifies high-frequency calibration noise by many orders of magnitude, overwhelming the genuine cross-layer obstruction. Shrinking the sample Gram toward a scaled identity target via the Oracle Approximating Shrinkage (OAS) estimator \citep{chen2010shrinkage} restores strict positive definiteness and damps sub-isotropic noise directions before a single counterterm entry is applied.
+
+Two additional hazards appear when scaling from synthetic pairs to real multi-adapter merges. First, evaluating an orthogonalized adapter pair against its own projected solo outputs masks drift away from the original unprojected task targets, a distinction we enforce by evaluating every arm strictly on a common original additive target. Second, rotating intermediate fibers in SwiGLU blocks without co-rotating the parallel gate projection scrambles Hadamard gating, turning unguarded orthogonal blow-up into a severe regression. Our gated pipeline guards against both hazards while keeping zero extra parameters in the final merged checkpoint.
+
+We deliver four concrete, receipt-backed contributions:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Formal Lean~4.37.1 Proofs (\S\ref{sec:formal}):} \LeanPubCount{} public theorems (plus \LeanPrivCount{} private helpers, \LeanSorryCount{} \texttt{sorry}, \LeanAxiomCount{} custom axioms) certify multi-adapter Maurer--Cartan gluing ($n=2,3,4$), exact dual-Gram identities, OAS strict positive definiteness, Rayleigh and inverse-norm bounds, condition-number contraction, noise-mode filter damping, exact whitened Kuranishi cancellation, and gated pipeline soundness.
+  \item \textbf{Zero-Regression Two-Stage Merge Engine (\S\ref{sec:method}--\S\ref{sec:results}):} Combining exact dual-Gram Woodbury OAS K-FAC Cholesky solves with a calibration-gated local bilinear warm-start and global pullback refinement achieves \GatedHImp{}/\TotalMerges{} hidden and cosine wins and \KLMerges{}/\KLMerges{} symmetric-KL wins with zero regressions and zero extra inference parameters.
+  \item \textbf{Baselines and Failure Audits (\S\ref{sec:boundaries}):} Head-to-head controls expose \UnregHReg{}/\TotalMerges{} regressions from tiny-sample unregularized Kuranishi, \OrthHReg{}/\TotalMerges{} regressions from unguarded orthogonal blow-up (including $8$/$8$ immiscible-boundary and $13$/$13$ SwiGLU regressions, i.e., $0$/$8$ and $0$/$13$ improved), and the target-shift gap between projected self-consistency and common-target fidelity.
+  \item \textbf{Controlled Predictability and Sealed Reproducibility (\S\ref{sec:boundaries}--\S\ref{sec:verify}):} Fixed-norm Freedman--Lane audits verify that cross-bracket magnitude $\|\{\alpha,\beta\}_{\mathrm{block}}\|_F$ predicts held-out interference on \ModelCount{}/\ModelCount{} models after sum-norm control ($p \le \FLPMax{}$), while $\Delta_r$ alone is significant on only $2$/\ModelCount{} models.
+\end{enumerate}
+
+\section{OAS K-FAC Kuranishi Framework}
+\label{sec:method}
+
+This section builds the merge operator from three clean pieces. First, we write the exact cross-layer bilinear tearing created when $n$ coupled low-rank adapters are added to a two-layer MLP block. Second, we whiten the counterterm solve with an exact dual-Gram OAS K-FAC Cholesky system that remains strictly positive definite even when token count $N$ is far smaller than layer width $d$. Third, we pair that solver with an architecture-aware miscibility gate that routes colliding non-SwiGLU merges through a calibration-certified orthogonal blow-up candidate while preserving original targets.
+
+\subsection{Coupled-Block Cross-Brackets}
+
+Following the canonical bundle setup \citep{dei_2026_stratifiedbundles} and the Maurer--Cartan deformation complex \citep{dei_2026_maurercartan}, consider a coupled two-layer linear sub-block with frozen weights $W_1 \in \mathbb{R}^{d_{\mathrm{in}} \times d_{\mathrm{mid}}}$ and $W_2 \in \mathbb{R}^{d_{\mathrm{mid}} \times d_{\mathrm{out}}}$ written in right-multiply orientation ($z \mapsto (z W_1) W_2$). Merging $n$ domain adapters $\alpha_i = (M_{1,i}, M_{2,i})$ by naive weight summation produces $(W_1 + \sum_i M_{1,i})(W_2 + \sum_i M_{2,i})$. Subtracting the base map and every individual adapter contribution isolates the exact algebraic tearing term:
+\begin{equation}
+\label{eq:coupled_bracket}
+T_{\mathrm{block}}(\alpha_1,\ldots,\alpha_n) = \sum_{1 \le i < j \le n} \{\alpha_i, \alpha_j\}_{\mathrm{block}}, \qquad \{\alpha_i, \alpha_j\}_{\mathrm{block}} = M_{1,i} M_{2,j} + M_{1,j} M_{2,i}.
+\end{equation}
+Folding a single counterterm $\Gamma_2$ into layer~$2$ (producing $W_2 + \sum_i M_{2,i} + \Gamma_2$ with zero extra inference parameters) cancels Equation~\eqref{eq:coupled_bracket} locally whenever the hidden-state residual $R_{\mathrm{cal}} = Y_{2,\mathrm{sum}} - Y_{2,\mathrm{add}}$ satisfies $Z_{\mathrm{cal}} \Gamma_2 + R_{\mathrm{cal}} \approx 0$ on calibration activations $Z_{\mathrm{cal}} \in \mathbb{R}^{N \times d_{\mathrm{mid}}}$.
+
+\subsection{Exact Dual-Gram OAS Shrinkage}
+
+With $N$ unpadded calibration tokens and layer width $d$, the empirical input Gram matrix $S = (Z^\top Z) / N \in \mathbb{R}^{d \times d}$ is singular whenever $N < d$ and poorly conditioned near $N \approx d$. Following \citet{chen2010shrinkage} and the shrinkage tradition of \citet{ledoit2004well}, we replace $S$ with the Oracle Approximating Shrinkage operator
+\begin{equation}
+\label{eq:oas_gram}
+G_{\mathrm{OAS}} = (1 - \rho_{\mathrm{OAS}})\,S + \rho_{\mathrm{OAS}}\,\mu\,I_d, \qquad \mu = \frac{\operatorname{tr}(S)}{d},
+\end{equation}
+where the closed-form shrinkage weight $\rho_{\mathrm{OAS}} \in [0, 1]$ is
+\begin{equation}
+\label{eq:oas_rho}
+\rho_{\mathrm{OAS}} = \operatorname{clip}_{[0,1]}\!\left(\frac{(1 - 2/d)\operatorname{tr}(S^2) + \operatorname{tr}(S)^2}{(N + 1 - 2/d)\bigl(\operatorname{tr}(S^2) - \operatorname{tr}(S)^2/d\bigr)}\right).
+\end{equation}
+When the denominator in Equation~\eqref{eq:oas_rho} vanishes up to floating-point tolerance ($10^{-15}\max(\operatorname{tr}(S^2), 10^{-12})$), the estimator falls back to $\rho_{\mathrm{OAS}} = 1$. Whenever $\rho_{\mathrm{OAS}} \ge 1 - 10^{-12}$, the solver returns $X = B / (\rho_{\mathrm{OAS}} \mu)$ directly and bypasses the Woodbury branch. Otherwise, because the dual Gram $K = (Z Z^\top)/N \in \mathbb{R}^{N \times N}$ satisfies $\operatorname{tr}(S) = \operatorname{tr}(K)$ and $\operatorname{tr}(S^2) = \operatorname{tr}(K^2)$, we compute $\rho_{\mathrm{OAS}}$ and solve $G_{\mathrm{OAS}} X = B$ via exact Woodbury Cholesky factorization on $K + \tfrac{\rho_{\mathrm{OAS}}}{1-\rho_{\mathrm{OAS}}}\mu I_N$ whenever $N < d$. That switch reduces solve cost from $O(d^3)$ to $O(N^3)$ with zero algebraic approximation error and certifies strict positive definiteness through explicit Cholesky factorization on every solve, avoiding explicit matrix inversion \citep{higham2002accuracy}.
+
+\subsection{Two-Stage Repair and Miscibility Gate}
+
+Real transformer blocks append nonlinearities, residual skips, and LayerNorm or RMSNorm downstream of $W_2$. To account for both local cross-brackets and downstream curvature without leaking evaluation data, we run a two-stage calibration-only solver following the K-FAC curvature framework \citep{martens2015kfac,dangel2025kfac}:
+\begin{enumerate}\setlength{\itemsep}{1.2pt}
+  \item \textbf{Stage~1 (Local Bilinear Warm-Start):} Solve $G_{\mathrm{OAS}} \Gamma_2^{\mathrm{loc}} = -Z_{2,\mathrm{cal}}^\top (Y_{2,\mathrm{sum}} - Y_{2,\mathrm{add}}) / N$ and pick a scalar weight $\alpha_{\mathrm{loc}} \in \{0.0, 0.5, 1.0\}$ minimizing the global calibration objective. Across our \TotalMerges{} merges, Stage~1 selects $0.0$ on \StageOneZero{}, $0.5$ on \StageOneHalf{}, and $1.0$ on \StageOneOne{} merges.
+  \item \textbf{Stage~2 (Global Pullback Refinement):} Execute up to two scale-free Gauss--Newton strict-decrease backtracking steps (at most $6$ halvings per step; both steps execute on all \TotalMerges{} pure OAS runs) preconditioned by exact OAS K-FAC input Grams on both layers $(W_1, W_2)$ against the calibration loss combining $0.5\times$ normalized final-hidden MSE and (when logits exist) $0.25\times$ symmetric KL divergence.
+\end{enumerate}
+
+To decide whether to combine pure OAS-KFAC compensation with orthogonal fiber lifting, we compute three bounded calibration-free diagnostics across every adapter pair $(i, j)$:
+\begin{equation}
+\label{eq:misc_metrics}
+\delta_r^{\mathrm{spec}} = \max_{i<j}\frac{\|\sigma(P_i) - \sigma(P_j)\|_2}{\max(\|\sigma(P_i)\|_2, \|\sigma(P_j)\|_2)}, \quad
+\delta_r^{\mathrm{bracket}} = \frac{\eta_{\mathrm{MC}}}{1+\eta_{\mathrm{MC}}}, \quad
+\rho_{\mathrm{sub}} = \max_{i<j}\frac{\|Q_i^\top Q_j\|_F}{\sqrt{\min(r_i, r_j)}},
+\end{equation}
+where $\sigma(P_i)$ holds the top-$4$ singular values of $P_i = M_{1,i} M_{2,i}$, $\eta_{\mathrm{MC}} = \|T_{\mathrm{block}}\|_F / \sum_i \|P_i\|_F$ measures normalized Maurer--Cartan bracket strain, and $Q_i$ is an orthonormal basis for the active intermediate fiber of adapter~$i$.
+
+Setting $\Delta_r = \max(\delta_r^{\mathrm{spec}}, \delta_r^{\mathrm{bracket}}, \rho_{\mathrm{sub}}) \in [0, 1]$, the gate uses threshold $\tau_{\mathrm{misc}} = \TauMisc{}$ (matching $\eta_{\mathrm{MC}} = 1$, a $2{:}1$ spectral radius ratio, and $50\%$ fiber overlap). When the block uses SwiGLU gating (where rotating \texttt{up\us{}proj}/\texttt{down\us{}proj} without \texttt{gate\us{}proj} scrambles Hadamard gating), the pipeline routes directly to pure OAS-KFAC. On non-SwiGLU blocks with $\Delta_r > \TauMisc{}$, it tests sequential orthogonal fiber blow-up followed by two-stage OAS-KFAC targeting the \emph{common original} calibration objective, accepting blow-up only if it strictly lowers calibration loss below pure OAS-KFAC. All counterterms $(\Gamma_1, \Gamma_2)$ fold into $(W_1, W_2)$ with zero extra inference parameters.
+
+\section{Formal Lean 4.37.1 Proofs}
+\label{sec:formal}
+
+Before running live benchmarks, we formalize the algebraic core of multi-adapter gluing, OAS spectral conditioning, whitened Kuranishi cancellation, and gated soundness in \texttt{OasKfacKuranishiMerge.lean} under \LeanToolchain{} with \texttt{-DwarningAsError=true} and zero external dependencies. Independent \texttt{\#print axioms} checks verify that all \LeanPubCount{} public declarations use \LeanSorryCount{} \texttt{sorry}, zero \texttt{native\us{}decide}, and \LeanAxiomCount{} custom axioms, depending solely on Lean's standard core axioms (\texttt{Classical.choice}, \texttt{Quot.sound}, \texttt{propext}); the \LeanPrivCount{} private integer helpers are counted from source and not independently queried by that script. All theorems operate on finite $2\times 2$ integer matrix structures (\texttt{Mat2}, \texttt{Sym2}, and \texttt{BlockDiag4}), so they formalize algebraic motivation rather than general-dimensional real operators or floating-point arithmetic. We reuse the \texttt{BlockDiag4} lifting pattern introduced in prior work \citep{dei_2026_stratifiedbundles,dei_2026_maurercartan} rather than repeating its motivation.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.6cm}r>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Part & Representative declarations & Count & Exact finite-matrix statement proved \\
+\midrule
+1. Gluing \& Dual Gram & \texttt{mc\us{}merge\us{}gluing\us{}\{pair,triple,quad\}}, \texttt{coupled\us{}block\us{}bilinear\us{}\{pair,triple\}}, \texttt{dual\us{}gram\us{}frob\us{}sq\us{}eq} & 16 & Exact $\mathrm{MC}_Q$ gluing for $n=2,3,4$ flat edits ($1,3,6$ brackets); bilinear cross-terms; counterterm annihilation; $\operatorname{tr}(Z^\top Z) = \operatorname{tr}(ZZ^\top)$ and $\operatorname{tr}((Z^\top Z)^2) = \operatorname{tr}((ZZ^\top)^2)$. \\
+\addlinespace[2pt]
+2. OAS SPD \& Filters & \texttt{oas\us{}gram\us{}strictly\us{}pos\us{}def}, \texttt{oas\us{}resolves\us{}rank1\us{}singularity}, \texttt{oas\us{}inverse\us{}norm\us{}bound}, \texttt{oas\us{}condition\us{}number\us{}strict\us{}contraction} & 16 & \texttt{Sym2} integer model: rank-$1$ null vector; strict SPD and Sylvester minors; Rayleigh bounds; scaled quadratic inequality $(\rho\mu)^2\|x\|_2^2 \le \|G_{\mathrm{OAS}} x\|_2^2$; strict $\kappa(G_{\mathrm{OAS}}) < \kappa(G)$ given $0<\lambda_{\min}<\mu\le\lambda_{\max}$ and $r>0$; noise filter $\le 1$ ($<1$ if $\lambda<\mu$) and signal ceiling $(1-\rho)^{-1}$. \\
+\addlinespace[2pt]
+3. Whitened Kuranishi & \texttt{whitened\us{}kuranishi\us{}\{pair,triple,quad\}\us{}exact\us{}cancellation}, \texttt{witness\us{}whitened\us{}kuranishi\us{}cancels} & 6 & Invertible whitening preserves exact degree-$1$ obstruction cancellation for $n=2,3,4$; complete annihilation under orthogonality and $\kappa^2=0$; decidable SPD unimodular witness $W_{\mathrm{OAS}} = [[2,1],[1,1]]$. \\
+\addlinespace[2pt]
+4. Miscibility \& Gate & \texttt{miscibility\us{}scale\us{}invariant}, \texttt{miscibility\us{}ratio\us{}bound}, \texttt{blowup\us{}exact\us{}additive\us{}gluing}, \texttt{gated\us{}pipeline\us{}soundness} & 8 & Symmetry, boundedness, positive scale invariance, ratio bound $(\tau_d-\tau_n)\max \le \tau_d\min$; \texttt{BlockDiag4} cross-bracket vanishing; conditional soundness for squared-Frobenius predicate \texttt{adaptersMiscible} assuming flatness, invertible whitening, and solved cancellation. \\
+\midrule
+Total & \texttt{OasKfacKuranishiMerge.lean} (+ 3 private helpers) & 46 & Zero \texttt{sorry}, zero \texttt{native\us{}decide}; all 46 public theorems checked via \texttt{\#print axioms}. \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Summary of all \LeanPubCount{} public theorems (plus \LeanPrivCount{} private helpers counted from source) in \texttt{OasKfacKuranishiMerge.lean} (\LeanToolchain{}, \texttt{-DwarningAsError=true}, source SHA-256 prefix \texttt{\LeanHashShort{}}). All \LeanPubCount{} public declarations pass \texttt{\#print axioms} with zero custom axioms.}
+\label{tab:lean}
+\end{table}
+
+Table~\ref{tab:lean} highlights three theorems that motivate the numerical solver. First, \texttt{dual\us{}gram\us{}frob\us{}sq\us{}eq} proves exact equality between $2\times 2$ primal and dual Frobenius-squared traces, mirroring why $O(N^3)$ Woodbury OAS matches the $O(d^3)$ primal shrinkage weight $\rho_{\mathrm{OAS}}$. Second, \texttt{oas\us{}inverse\us{}norm\us{}bound} (in scaled integer \texttt{Sym2} form for $b = G_{\mathrm{OAS}} x$) and \texttt{oas\us{}noise\us{}mode\us{}filter\us{}strict\us{}contraction} demonstrate algebraically that isotropic shrinkage bounds the inverse quadratic response and strictly damps every sub-isotropic mode $\lambda < \mu$ (and contracts $\kappa$ whenever $0 < \lambda_{\min} < \mu \le \lambda_{\max}$). Third, \texttt{gated\us{}pipeline\us{}soundness} models a simplified squared-Frobenius predicate \texttt{adaptersMiscible} (distinct from the operational three-component $\Delta_r$ gate in Equation~\eqref{eq:misc_metrics}), proving under flatness, invertible whitening, and pre-solved cancellation that miscible pairs cancel degree-$1$ obstructions while immiscible pairs lift into a \texttt{BlockDiag4} chart with zero cross-bracket.
+
+\section{Live Four-Model Experiments}
+\label{sec:results}
+
+We evaluate five merge arms across \ModelCount{} locally cached pretrained checkpoints spanning causal language modeling (\texttt{distilgpt2}, \texttt{gpt2}), causal-attention sentence embedding with SwiGLU MLPs (\texttt{Qwen/Qwen3-Embedding-0.6B}), and masked protein language modeling (\texttt{facebook/\allowbreak esm2\us{}t6\us{}8M\us{}UR50D}). For each model, we train four genuine rank-$4$ LoRA adapters \citep{hu2022lora} on disjoint real domains (English math/science, systems code, biomedicine, and finance/law; or four non-homologous protein fold families for ESM-2), verify that every adapter lowers its training loss, and scale each adapter to $5\%$ of the base layer Frobenius norm. An automated post-truncation audit certifies zero identical sequences, zero shared truncated $4$-grams ($5$-grams for proteins), and maximum protein shifted residue identity $0.25 < 0.30$ across train, calibration, and evaluation splits.
+
+Enumerating all combinations yields $11$ real-domain merges per model ($\binom{4}{2}=6$ pairwise, $\binom{4}{3}=4$ triple, $\binom{4}{4}=1$ quad) plus $2$ immiscible stress-boundary merges: a fiber-collision stress adapter formed with a $0.85$ opposing-polarity mixing coefficient (yielding measured $\rho_{\mathrm{sub}} \approx 1.000$ across all four models) and a spectral-mismatch adapter scaling both factors $(M_1, M_2)$ by $2.5\times$ (scaling the product $M_1 M_2$ by $6.25\times$), totaling \TotalMerges{} merges (\KLMerges{} on logit-bearing models, since \texttt{Qwen3-Embedding-0.6B} has no LM head). Every primary metric compares all five arms against the \emph{common original additive target} $(h_{\mathrm{add}}^{\mathrm{orig}}, \ell_{\mathrm{add}}^{\mathrm{orig}})$ on strictly untouched evaluation tokens: naive linear sum, unguarded orthogonal blow-up, naive $4$-prompt unregularized Kuranishi ($\epsilon = 10^{-10}$), pure two-stage OAS-KFAC Kuranishi, and the full SwiGLU-aware calibration-certified gated pipeline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1.pdf}
+\caption{Head-to-head five-arm evaluation against the common original additive target across \TotalMerges{} live merges (\KLMerges{} logit-bearing merges for symmetric KL), drawn directly from \texttt{code/data/op5\us{}kfac\us{}kuranishi\us{}receipt.json}. \textbf{(a)} Median relative error reduction versus naive linear summation; positive values indicate improvement. \textbf{(b)} Percentage of merges strictly improved over linear summation (counts printed above bars). Both OAS-KFAC arms achieve zero regressions (\GatedHImp{}/\TotalMerges{} hidden and cosine, \KLMerges{}/\KLMerges{} KL), whereas tiny-sample unregularized Kuranishi regresses on \UnregHReg{}/\TotalMerges{} hidden and \UnregKLReg{}/\KLMerges{} KL.}
+\label{fig:headline}
+\end{figure}
+
+Figure~\ref{fig:headline} and Table~\ref{tab:primary} summarize the primary results. Because merges share base checkpoints, trained adapters, and evaluation corpora, all pooled Wilcoxon and sign-flip $p$-values below report merge-level paired comparisons rather than independent model-level evidence. Across all \TotalMerges{} merges, the gated OAS-KFAC pipeline reduces held-out hidden interference on \GatedHImp{}/\TotalMerges{} merges (median \GatedHMed{}, mean \GatedHMean{}, range \GatedHMin{}--\GatedHMax{}, Wilcoxon $p = \GatedHWp{}$, sign-flip $p = \GatedSignP{}$), cosine tearing on \GatedHImp{}/\TotalMerges{} (median \GatedCosMed{}, mean \GatedCosMean{}, range \GatedCosMin{}--\GatedCosMax{}), and symmetric KL on \KLMerges{}/\KLMerges{} (median \GatedKLMed{}, mean \GatedKLMean{}, range \GatedKLMin{}--\GatedKLMax{}, Wilcoxon $p = \GatedKLWp{}$). Pure un-rotated OAS-KFAC retains $1.0000$ edit cosine similarity and also achieves zero regressions (\GatedHImp{}/\TotalMerges{} hidden median \OasHMed{}, \GatedHImp{}/\TotalMerges{} cosine median \OasCosMed{}, \KLMerges{}/\KLMerges{} KL median \OasKLMed{}). On the \RealMerges{} real-domain merges alone, the gated pipeline improves hidden interference by a median of \RealGatedHMed{} (mean \RealGatedHMean{}), cosine tearing by \RealGatedCosMed{}, and symmetric KL by \RealGatedKLMed{} (\RealKLMerges{}/\RealKLMerges{}, Wilcoxon $p = \RealGatedKLWp{}$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arm (vs.\ naive linear sum) & Hidden med.\ & Hidden wins & Cosine med.\ & KL med.\ & KL wins & Edit ret.\ \\
+\midrule
+Gated OAS-KFAC + Blow-Up & \textbf{\GatedHMed{}} & \textbf{\GatedHImp{}/\TotalMerges{}} & \GatedCosMed{} & \textbf{\GatedKLMed{}} & \textbf{\KLMerges{}/\KLMerges{}} & \GatedEditRet{} \\
+OAS-KFAC Kuranishi only & \OasHMed{} & \GatedHImp{}/\TotalMerges{} & \OasCosMed{} & \OasKLMed{} & \KLMerges{}/\KLMerges{} & 1.0000 \\
+Orthogonal blow-up (unguarded) & \OrthHMed{} & 30/\TotalMerges{} & 9.37\% & 19.07\% & 27/\KLMerges{} & 0.9274 \\
+4-prompt unreg.\ Kuranishi & \UnregHMed{} & 11/\TotalMerges{} & \UnregCosMed{} & \UnregKLMed{} & 4/\KLMerges{} & 1.0000 \\
+\textit{Secondary self-target:} Orth.\ blow-up & \OrthSelfHMed{} & \OrthSelfHImp{}/\TotalMerges{} & 36.90\% & \OrthSelfKLMed{} & 35/\KLMerges{} & 0.9274 \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Primary common-original-target performance across all \TotalMerges{} live merges (\KLMerges{} with logits) and paired two-sided Wilcoxon tests from \texttt{op5\us{}kfac\us{}kuranishi\us{}receipt.json}. \textit{Paired head-to-head tests (common original target):} OAS vs.\ 4p-unreg.\ med.\ \HtoHOasVsUnregHMed{} hidden (\GatedHImp{}/\TotalMerges{}, $p=\GatedHWp{}$), \HtoHOasVsUnregKLMed{} KL (\KLMerges{}/\KLMerges{}, $p=\GatedKLWp{}$); Gated vs.\ Blow-up med.\ \HtoHGatedVsOrthHMed{} hidden (\HtoHGatedVsOrthHImp{}/\TotalMerges{}, $p=\HtoHGatedVsOrthHWp{}$), \HtoHGatedVsOrthKLMed{} KL (32/\KLMerges{}); Gated vs.\ OAS-only: \HtoHGatedVsOasHImp{}/\TotalMerges{} hidden wins, \HtoHGatedVsOasHReg{} regressions ($p=\HtoHGatedVsOasHWp{}$), 11/\KLMerges{} KL wins, 1 reg.\ ($p=\HtoHGatedVsOasKLWp{}$). Final row separates the secondary projected self-consistency metric for unguarded orthogonal blow-up to avoid conflating target shifts.}
+\label{tab:primary}
+\end{table}
+
+Figure~\ref{fig:profile} contrasts the full two-stage OAS-KFAC pipeline against the $4$-prompt unregularized baseline (note that sample size, shrinkage regularization, and two-stage pullback refinement all change together, so this comparison evaluates pipeline superiority rather than isolated OAS causality). Panel~(a) plots the hidden-interference reduction across all \TotalMerges{} merges sorted by the gated pipeline: the gated curve stays strictly above zero from its $+3.07\%$ floor up to $+32.31\%$, while the unregularized $4$-prompt baseline drops below zero on \UnregHReg{}/\TotalMerges{} merges (worst $-48.61\%$) and unguarded blow-up drops below zero on \OrthHReg{}/\TotalMerges{} merges (worst $-179.61\%$). Panel~(b) reports input-Gram conditioning (per-merge OAS condition aggregates the maximum across Stage~1/2 solves and $\rho_{\mathrm{OAS}}$ aggregates the mean): across all four architectures, OAS shrinkage ($\rho_{\mathrm{OAS}} \in [\OasRhoMin{}, \OasRhoMax{}]$, median \OasRhoMed{}) brings the median Gram condition number from $\CondUnregMed{}$ down to $\CondOasMed{}$ (median of paired contraction ratios $\CondImpMed{}\times$, minimum $\CondImpMin{}\times$; ratio of medians $2.26\times 10^8\times$). All \TotalMerges{} OAS K-FAC solves pass explicit Cholesky SPD certification.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2.pdf}
+\caption{Per-merge profiles and input-Gram conditioning across the two-stage OAS-KFAC pipeline versus the $4$-prompt unregularized baseline (source: \texttt{op5\us{}kfac\us{}kuranishi\us{}receipt.json}). \textbf{(a)} Sorted per-merge hidden interference reduction across all \TotalMerges{} merges; unguarded blow-up values below $-60\%$ (minimum $-179.61\%$) are clipped for readability. Both OAS-KFAC arms stay strictly above zero across every merge (floor $+3.07\%$). \textbf{(b)} Log-scale median input-Gram condition number per architecture comparing unregularized $4$-prompt solves against OAS K-FAC (maximum across Stage~1/2), annotating medians of paired contraction ratios ($1.5\times 10^8\times$ to $2.4\times 10^8\times$).}
+\label{fig:profile}
+\end{figure}
+
+Table~\ref{tab:categories} breaks the \TotalMerges{} merges down by multiplicity ($n=2, 3, 4$) and immiscible stress boundaries. Gains grow steadily as multiplicity increases: the gated pipeline's median hidden reduction rises from $10.49\%$ at $n=2$ to $11.42\%$ at $n=3$ and $13.36\%$ at $n=4$, while median symmetric-KL reduction climbs from $22.34\%$ to $30.52\%$ and $37.36\%$. We note statistical power at $n=4$: because only $4$ quad merges exist ($3$ with logits), the smallest attainable exact two-sided Wilcoxon $p$-values are $0.125$ and $0.250$, so $n=4$ wins are uniform ($4/4$, $3/3$) but underpowered for $p < 0.05$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Category ($N$, KL $N$) & Gated H (p) & Gated KL & OAS H & Blow-up H & 4p-unreg H & Trig.\ & Acc./Rej.\ & SwiGLU \\
+\midrule
+Pairwise $n=2$ (24, 18) & 10.49\% ($1.2\times 10^{-7}$) & 22.34\% & 10.20\% & 2.67\% & $-$8.93\% & 15 & 7/2 & 6 \\
+Triple $n=3$ (16, 12) & 11.42\% ($3.1\times 10^{-5}$) & 30.52\% & 11.12\% & 4.71\% & $-$13.74\% & 15 & 2/9 & 4 \\
+Quad $n=4$ (4, 3) & 13.36\% ($1.25\times 10^{-1}$) & 37.36\% & 13.36\% & 5.20\% & $-$12.64\% & 4 & 1/2 & 1 \\
+Immiscible (8, 6) & 7.62\% ($7.8\times 10^{-3}$) & 13.17\% & 8.15\% & $-$32.83\% & $-$0.61\% & 8 & 2/4 & 2 \\
+\midrule
+All merges (\TotalMerges{}, \KLMerges{}) & \GatedHMed{} ($\GatedHWp{}$) & \GatedKLMed{} & \OasHMed{} & \OrthHMed{} & \UnregHMed{} & \GateTriggeredCount{} & \BlowupAcceptedCount{}/\BlowupRejectedCount{} & \SwigluProtectedCount{} \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Per-category breakdown (common original target) from \texttt{op5\us{}kfac\us{}kuranishi\us{}receipt.json}. Values show median reduction vs.\ naive linear sum for Gated OAS-KFAC, pure OAS-KFAC, unguarded Orthogonal Blow-Up, and $4$-prompt unregularized Kuranishi, alongside Wilcoxon $p$ for Gated hidden error and routing counts. At $n=4$, exact two-sided Wilcoxon cannot reach $p < 0.05$.}
+\label{tab:categories}
+\end{table}
+
+\section{Routing, Negative Controls, and Boundaries}
+\label{sec:boundaries}
+
+Understanding where an algorithm stops working matters as much as reporting where it wins. Here we dissect the gated pipeline's routing decisions, expose the target-shift artifact inside projected self-consistency evaluation, and report both the strong and weak outcomes of the controlled Freedman--Lane predictability audit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3.pdf}
+\caption{Routing behavior and target-shift audit (source: \texttt{op5\us{}kfac\us{}kuranishi\us{}receipt.json}). \textbf{(a)} Exact branch allocation of all \TotalMerges{} merges inside the gated pipeline: \MiscibleOnlyCount{} miscible OAS-only, \SwigluProtectedCount{} SwiGLU gate-protected, \BlowupRejectedCount{} calibration-gate fallbacks to pure OAS-KFAC, and \BlowupAcceptedCount{} accepted common-target blow-ups. \textbf{(b)} Comparing unguarded orthogonal blow-up evaluated against its own projected solo outputs (hatched gray) versus the common original target (solid gray) and Gated OAS-KFAC (blue); on immiscible stress merges, projected self-consistency reports $+11\%$ while common-target error degrades by $-33\%$.}
+\label{fig:routing}
+\end{figure}
+
+Figure~\ref{fig:routing}(a) displays how the gated pipeline handles the \TotalMerges{} merges. Out of \GateTriggeredCount{} merges exceeding $\tau_{\mathrm{misc}} = \TauMisc{}$ (driven by spectral mismatch on $35$, fiber overlap on $4$, and bracket strain on $3$), the SwiGLU guard diverts all \SwigluProtectedCount{} \texttt{Qwen3-Embedding-0.6B} merges to pure OAS-KFAC, preventing the $-21.27\%$ median collapse ($0/13$ improved) that unguarded blow-up suffers when rotating \texttt{up\us{}proj}/\texttt{down\us{}proj} without \texttt{gate\us{}proj}. On the remaining non-SwiGLU triggered merges, the common-target calibration gate rejects blow-up \BlowupRejectedCount{} times (falling back cleanly to pure OAS-KFAC) and accepts it \BlowupAcceptedCount{} times. All $10$ accepted real-domain blow-ups strictly improve held-out hidden error over pure OAS-KFAC (up to $+14.56$ percentage points vs.\ linear summation, or $+16.28\%$ relative to pure OAS-KFAC, on \texttt{gpt2} \texttt{systems\us{}code+biomed\us{}clin}, and $+18.84$ percentage points, or $+28.40\%$ relative, on KL for \texttt{distilgpt2} \texttt{biomed\us{}clin+finance\us{}law}). Conversely, both immiscible-boundary accepted blow-ups modestly overshoot pure OAS-KFAC on held-out hidden error ($-2.53$ percentage points, or $-2.83\%$ relative, on \texttt{ESM-2} spectral mismatch, and $-1.96$ percentage points, or $-2.23\%$ relative, on \texttt{gpt2} fiber collision), though both still comfortably beat naive linear summation ($+7.99\%$ and $+10.04\%$).
+
+Figure~\ref{fig:routing}(b) reveals why strict common-original-target evaluation is indispensable for merge reporting. Evaluated against its own projected solo outputs, unguarded orthogonal blow-up appears to win \OrthSelfHImp{}/\TotalMerges{} merges (median \OrthSelfHMed{} hidden, \OrthSelfKLMed{} KL). Yet measured fairly against the original unprojected adapters, the same unguarded arm regresses on \OrthHReg{}/\TotalMerges{} merges overall and regresses on $8/8$ immiscible stress merges ($0/8$ improved; median \OrthImmHMed{}, worst $-179.61\%$ on \texttt{Qwen3-Embedding-0.6B} fiber collision). That $44$-percentage-point swing on immiscible merges demonstrates in these stress cases that projected self-consistency hides edit drift when adapters are rotated sharply away from their original subspaces.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model (coupled block) & Cal/Eval toks & Disjoint & Cond.\ ratio & Gated H (13) & Bracket $\rho$ ($p$) & $\Delta_r$ $\rho$ ($p$) & Sum span \\
+\midrule
+\texttt{distilgpt2} (h.2 MLP) & 444/210 & Pass (0) & $1.84\times 10^8\times$ & 19.05\% & 0.572 (0.0035) & 0.296 (0.1699) & 0.525 \\
+\texttt{gpt2} (h.4 MLP) & 444/210 & Pass (0) & $2.32\times 10^8\times$ & 13.95\% & 0.536 (0.0080) & 0.413 (0.0460) & 0.526 \\
+\texttt{Qwen3-0.6B} (L12 SwiGLU) & 427/207 & Pass (0) & $2.38\times 10^8\times$ & 5.15\% & 0.599 (0.0045) & 0.424 (0.0410) & 0.456 \\
+\texttt{ESM-2-8M} (L2 dense) & 448/224 & Pass (0.25) & $1.52\times 10^8\times$ & 8.86\% & 0.611 (0.0040) & 0.379 (0.0790) & 0.482 \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{Per-model configuration, post-truncation disjointness, condition-number contraction, and Freedman--Lane (1983) partial Spearman audit ($24$ fixed-norm pairs per model, controlling for $\|\alpha+\beta\|_F$) from \texttt{op5\us{}kfac\us{}kuranishi\us{}receipt.json}. Bracket $p \le \FLPMax{}$ on $4/4$ models; $\Delta_r$ alone reaches $p < 0.05$ on only $2/4$ models.}
+\label{tab:models}
+\end{table}
+
+Figure~\ref{fig:fl} and Table~\ref{tab:models} test whether our calibration-free algebraic quantities actually predict held-out merge interference once total merged norm $\|\alpha + \beta\|_F$ is controlled via Freedman--Lane permutation testing \citep{freedman1983nonstochastic} ($24$ fixed-norm pairs per model, confound relative span $\FLSpanMin{}$--$\FLSpanMax{} > 0.15$). On \ModelCount{}/\ModelCount{} architectures, the coupled-block cross-bracket norm $\|\{\alpha,\beta\}_{\mathrm{block}}\|_F$ significantly predicts both held-out hidden interference (Spearman $\rho = \FLRhoMin{}$--$\FLRhoMax{}$, all $p \le \FLPMax{}$) and held-out tearing ($\rho = \FLTearRhoMin{}$--$\FLTearRhoMax{}$, all $p \le \FLTearPMax{}$). By contrast, we record a negative boundary for the unified miscibility scalar $\Delta_r$: after sum-norm control, $\Delta_r$ yields only borderline correlation that reaches $p < 0.05$ on $2/4$ models (\texttt{Qwen3-0.6B} $p=0.0410$, \texttt{gpt2} $p=0.0460$) and misses significance on \texttt{ESM-2-8M} ($p=0.0790$) and \texttt{distilgpt2} ($p=0.1699$). Thus $\Delta_r$ serves as a conservative routing trigger for the calibration gate rather than a standalone interference estimator.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig4.pdf}
+\caption{Controlled predictability and architecture breakdown (source: \texttt{op5\us{}kfac\us{}kuranishi\us{}receipt.json}). \textbf{(a)} Freedman--Lane partial Spearman $\rho$ controlling for $\|\alpha+\beta\|_F$ across $24$ fixed-norm pairs per model: cross-bracket norm $\|\{\alpha,\beta\}_{\mathrm{block}}\|_F$ is significant on $4/4$ models ($p \le 0.0080$), whereas $\Delta_r$ alone is significant on $2/4$ (\texttt{gpt2}, \texttt{Qwen3-0.6B}) and nonsignificant (hatched) on \texttt{distilgpt2} and \texttt{ESM-2-8M}. \textbf{(b)} Median hidden interference reduction across all $13$ merges per model; the SwiGLU guard eliminates the $-21.3\%$ unguarded blow-up collapse on \texttt{Qwen3-0.6B}.}
+\label{fig:fl}
+\end{figure}
+
+\subsection{Frontier Scale-Up Verification}
+We tested one merge on \texttt{\ScaleModel} (seed \ScaleSeed{}, device \texttt{\ScaleDevice}, measured peak \ScalePeak{} bytes). The Cholesky check confirmed positive definiteness with shrinkage $\rho=\ScaleRho$ and first-stage step $\alpha=\ScaleAlpha$. We exclude this single run from the four-model statistics.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Symmetric KL & Hidden interference & Task accuracy \\
+\midrule
+Linear sum & \ScaleLinear \\
+Ungated OAS-KFAC & \ScaleUngated \\
+Whitened OAS-KFAC Kuranishi & \ScaleWhitened \\
+\specialrule{\heavyrulewidth}{\aboverulesep}{0pt}
+\end{tabular}
+\caption{One Qwen3-14B merge. Lower is better for the first two metrics. Source: \texttt{code/data/\allowbreak frontier\us{}scaleup\us{}0021\us{}oas\us{}kfac\us{}merge\us{}14b.json}.}
+\label{tab:scale}
+\end{table}
+
+Whitened OAS-KFAC Kuranishi gave the lowest error on both measures, but task accuracy was unchanged (Table~\ref{tab:scale}). This result establishes neither adapter convergence nor resistance to interference across distributed circuits. The receipt contains no 8B or Huginn-0125 (3.5B) comparisons.
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+The formal results and four-model study come from, \texttt{code/data/op5\us{}kfac\us{}kuranishi\us{}receipt.json} (file SHA-256 prefix \texttt{\ReceiptFileShort{}}, canonical payload SHA-256 prefix \texttt{\ReceiptCanonShort{}}, verified byte-identical across two full end-to-end runs with \texttt{verify\us{}twice\us{}identical: true} and seed \texttt{20260501}). All $12$ fail-closed verification gates pass, certifying Lean theorem count ($\ge 40$), zero forbidden tokens, compiler and \texttt{\#print axioms} closure (\texttt{OasKfacKuranishiMerge.lean} SHA-256 prefix \texttt{\LeanHashShort{}}), post-truncation corpus disjointness, convergence of all $16$ domain LoRAs, non-constant Freedman--Lane confounds, common-target metric alignment, zero extra inference parameters on all $52 \times 5 = 260$ arm evaluations, Cholesky SPD certification on \TotalMerges{}/\TotalMerges{} OAS solves, $>100\times$ condition-number contraction, and miscibility gate exercise. Running \texttt{make verify} in this paper repository deterministically regenerates \texttt{paper/generated\us{}macros.tex}, \texttt{deixiv/metadata.json}, \texttt{deixiv/citation.bib}, four vector PDF figures, four $300$-DPI PNGs, and \texttt{paper/main.pdf}, and passes our \texttt{pytest} parity and stealth suite.
+
+\section{Related Work}
+
+\paragraph{Heuristic and Fisher-weighted merging.}
+Task arithmetic \citep{ilharco2023editing} adds fine-tuned weight deltas linearly, while TIES-Merging \citep{yadav2023ties}, DARE \citep{yu2024dare}, and EMR-Merging \citep{huang2024emr} resolve sign conflicts or drop/mask redundant coordinates heuristically. Fisher-weighted averaging \citep{matena2022fisher} and RegMean \citep{jin2023regmean} introduce second-order or activation-Gram weighting to reduce linear-layer regression error. Our method departs from diagonal Fisher and layerwise averaging by explicitly solving the coupled two-layer Kuranishi obstruction equation \citep{kuranishi1962locally} and pairing local bilinear repair with global pullback refinement.
+
+\paragraph{SVD-aligned LoRA and Kronecker-factored merging.}
+Recent SVD approaches align low-rank adapter subspaces before merging: KnOTS \citep{stoica2025knots} transforms LoRA updates into a shared singular-vector basis, while TSV-M \citep{gargiulo2025tsv} orthogonalizes task singular vectors across layers to lower interference. Most closely related in curvature estimation, \citet{porrello2026dataless} apply K-FAC \citep{martens2015kfac,dangel2025kfac} as a dataless training-time regularizer to disentangle task arithmetic. By contrast, our method acts purely post hoc on already-trained adapters, replaces unregularized tiny-sample inversion with closed-form dual-Gram OAS shrinkage \citep{chen2010shrinkage,ledoit2004well}, certifies finite-matrix bounds in Lean~4.37.1, and guards orthogonal rotation with SwiGLU-aware common-target calibration.
+
+\paragraph{Series context.}
+This monograph builds directly on the Glass Brain Engineering Standard \citep{dei_2026_engineeringstandard}, stratified fiber-bundle holonomy isolation \citep{dei_2026_stratifiedbundles}, and the Maurer--Cartan deformation complex \citep{dei_2026_maurercartan}, closing the empirical loop between exact degree-$1$ cross-bracket geometry and zero-regression multi-adapter weight gluing.
+
+\section{Conclusion and Discussion}
+
+Replacing the $4$-prompt unregularized Kuranishi baseline (\UnregHReg{}/\TotalMerges{} hidden regressions) with the full calibration two-stage OAS K-FAC pipeline yields a zero-regression multi-task merge operator (\GatedHImp{}/\TotalMerges{} hidden and cosine wins, \KLMerges{}/\KLMerges{} symmetric-KL wins, zero extra inference parameters). The combined pipeline keeps every Gram solve strictly positive definite (median paired condition-number contraction $\CondImpMed{}\times$; ratio of medians $2.26\times 10^8\times$) and damps sub-isotropic calibration noise before folding weights back into the checkpoint.
+
+Four explicit boundaries define the agenda for future work. First, our primary benchmarks measure hidden interference, cosine tearing, and output KL on single coupled MLP blocks across four compact checkpoints ($8$M--$0.6$B parameters); the separate 14B result concerns one merge. Scaling OAS-KFAC Kuranishi simultaneously across all layers of multi-billion-parameter models and evaluating full downstream task benchmarks (reasoning, coding, protein folding) remain open. Second, our SwiGLU guard currently routes \texttt{Qwen3-Embedding-0.6B} to pure OAS-KFAC without co-rotating \texttt{gate\us{}proj}; jointly orthogonalizing the triplet (\texttt{up\us{}proj}, \texttt{gate\us{}proj}, \texttt{down\us{}proj}) may unlock blow-up gains on gated MLPs. Third, tightening calibration-to-eval generalization on extreme immiscible stress merges may reduce the $2$ slight overshoots relative to pure OAS-KFAC. Fourth, lifting our finite-matrix integer Lean proofs into directed-rounding IEEE-754 interval certificates would close the gap between exact algebraic soundness and floating-point execution.
+
+\begingroup\footnotesize
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

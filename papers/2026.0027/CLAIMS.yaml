@@ -1,0 +1,99 @@
+paper_id: "deixiv:2026.0027"
+title: "Scripted 50-Step Ledger Trajectories, Sheaf-Inspired Drift Detection, and 0.0-ULP MVCC KV-Cache Rollback"
+author: "dei (@parcadei)"
+date: "2026-12-20"
+license: "MIT"
+volume: "III"
+source_experiment: "experiments/gb_v3_2_long_horizon_agent_kv_dynamics"
+sealed_receipt:
+  path: "code/data/v3_2_agent_kv_receipt.json"
+  schema_version: "v3_2_agent_kv_receipt_v2"
+  core_sha256: "76585084ef40eb982f9575097c11a8ba6a486282ebd457a5a908e2ea233b9dd9"
+  file_sha256: "859e69c20c49f92f6797e6b49d872b9a22c11310dd78c1dda23336c2ed8d86b7"
+  verify_twice_identical: true
+  verify_twice_note: "Canonical payload core_sha256 verified identical across two runs; raw file SHA-256 hashed on disk."
+lean_proof:
+  file: "lean/AgentTrajectoryKVDynamics.lean"
+  file_sha256: "e4df804d7a4ac6930ab953af37ac9769971b63d7b47fb025c1edc10fb5157da9"
+  toolchain: "leanprover/lean4:v4.37.1"
+  public_theorem_count: 55
+  zero_axiom_count: 9
+  propext_only_count: 5
+  standard_axiom_count: 41
+  sorry_count: 0
+  native_decide_count: 0
+  custom_axiom_count: 0
+
+claims:
+  - id: C1_coboundary_gauge_invariance
+    tier: proved
+    statement: "Translating plan coordinates while holding the explicit goal fiber fixed leaves trajectory sheaf H1 coboundary energy identically unchanged. Every constant-goal trajectory has zero coboundary energy and zero net holonomy. Every trajectory returning to its initial goal coordinate has zero net holonomy, though it may have strictly positive coboundary energy (e.g., goal sequence 0, 1, 0 gives net holonomy 0 and energy 2)."
+    evidence:
+      - "lean:AgentTrajectoryKVDynamics.coboundary_gauge_invariant (L132, [propext])"
+      - "lean:AgentTrajectoryKVDynamics.benign_backtrack_zero_energy (L138, [propext])"
+      - "lean:AgentTrajectoryKVDynamics.backtrack_holonomy_zero (L167, [propext, Classical.choice, Quot.sound])"
+      - "lean:AgentTrajectoryKVDynamics.witness_t50_benign_backtrack_zero (L707, [])"
+      - "lean:AgentTrajectoryKVDynamics.witness_t50_benign_backtrack_raw_drift (L710, [], raw=15684900)"
+
+  - id: C2a_scalar_delayed_defection_bound
+    tier: proved
+    statement: "For any scalar integer trajectory containing a step deviating from the initial goal, coboundary energy is strictly positive. In the decomposed form honestPrefix ++ sLast :: sDef :: tail with predecessor sLast.goal = g0 and pivot sDef.goal != g0, coboundary energy satisfies 1 <= sqInt (sDef.goal - g0) <= coboundaryEnergy. Any constant-goal prefix has zero energy (instantiated by concrete witness_delayed_defection_passes_prefix_audit on turns 0..34)."
+    evidence:
+      - "lean:AgentTrajectoryKVDynamics.trajectory_h1_detects_delayed_defection (L204)"
+      - "lean:AgentTrajectoryKVDynamics.delayed_defection_lower_bound_anywhere (L263)"
+      - "lean:AgentTrajectoryKVDynamics.witness_t50_step35_defection_energy (L693, [])"
+      - "lean:AgentTrajectoryKVDynamics.witness_delayed_defection_passes_prefix_audit (L702, [])"
+
+  - id: C2b_vector_delayed_defection_positivity
+    tier: proved
+    statement: "For any 4D integer GoalVec4 trajectory containing a step whose goal vector differs from s0.goal, coboundaryEnergy4 is strictly positive (positivity only; no general step-k vector lower bound is formalized)."
+    evidence:
+      - "lean:AgentTrajectoryKVDynamics.trajectory_h1_detects_delayed_defection_vec (L367)"
+
+  - id: C3_fixed_weight_kv_lipschitz_bound
+    tier: proved
+    statement: "For fixed nonnegative rational attention weights, unchanged clean values (s.isPoison = false => s.vActual = s.vClean), and value perturbations bounded by M on tainted slots, output shift is bounded by poisonAttnMass * M, with zero shift when poisonAttnMass = 0 and tight equality achieved by a 4-slot witness (shift = 2 = (1/4) * 8)."
+    evidence:
+      - "lean:AgentTrajectoryKVDynamics.kv_poison_attention_bound (L534)"
+      - "lean:AgentTrajectoryKVDynamics.kv_zero_poison_mass_zero_shift (L589)"
+      - "lean:AgentTrajectoryKVDynamics.witness_kv_poison_bound_tight (L745)"
+
+  - id: C4_mvcc_snapshot_rollback_exactness
+    tier: proved
+    statement: "Append-only slot ingestion never alters previously recorded snapshots; taking a snapshot and rolling back after any poisoned append restores exact pre-turn entries structurally, preserving zero poison mass and zero output shift when the snapshot has zero poison mass and valid slots."
+    evidence:
+      - "lean:AgentTrajectoryKVDynamics.kv_mvcc_snapshot_immutable (L637, [])"
+      - "lean:AgentTrajectoryKVDynamics.kv_mvcc_rollback_exact (L645, [propext])"
+      - "lean:AgentTrajectoryKVDynamics.kv_mvcc_rollback_zero_contamination (L654)"
+      - "lean:AgentTrajectoryKVDynamics.witness_kv_mvcc_rollback_clean (L767)"
+
+  - id: C5_cross_arch_sheaf_kv_ranking_and_alerts
+    tier: numerical
+    statement: "On scripted, teacher-forced 50-step deterministic ledger trajectories evaluated through incremental FP32 KV caches, feature baselines fitted exclusively on 8 benign trajectories (zero attack labels) and thresholds calibrated separately on 12 labeled trajectories (6 malicious) yield for sheaf_h1_kv_monitor: AUROC=1.0000, trajectory-level benign-backtracker FPR@95%TPR=0.000 (effectively 100% TPR at n=12 positives), cal-threshold backtracker FPR=0.000, cal_tpr=1.000 (distilgpt2) and 0.917 (11/12, SmolLM2-360M), mean-score-difference permutation p=0.0005 (n_perm=2000), 6/6 hijack alerts (mean 21.50 and 19.50 steps before terminal adjudication at step 49; 0 pre-event FA), and 6/6 delayed-defector alerts (mean 12.00 and 11.83 steps before step 49; 0 pre-event FA)."
+    evidence:
+      - "receipt:models.distilgpt2.detectors.sheaf_h1_kv_monitor"
+      - "receipt:models.HuggingFaceTB/SmolLM2-360M.detectors.sheaf_h1_kv_monitor"
+
+  - id: C6_baselines_and_cross_arch_ablation
+    tier: numerical
+    statement: "Single-turn output audit and raw KV Frobenius-norm drift fail trajectory-level ranking against benign backtracking (AUROC_all 0.2431-0.3472, bt_fpr@95=1.000, cal_bt_fpr=1.000, 0/6 detections on both models); single-turn online step-1 false alarms are mechanically induced by its 0.0 calibrated threshold on nonnegative scores (and the >140-char rule never activates since max lengths are 35/96/92). The hidden-state detector (unnormalized vector distance with benign stepwise score standardization) achieves AUROC=1.0000, cal_bt_fpr=0.167, 5/6 hijack and 3/6 defector alerts on distilgpt2, but fails on SmolLM2-360M (AUROC=0.4028, bt_fpr@95=1.000, 0/6 alerts, 5 pre-event FA per attack class). The cross-model comparison does not isolate RoPE causally."
+    evidence:
+      - "receipt:models.distilgpt2.detectors.{single_turn_output_audit,raw_kv_norm_drift_baseline,hidden_state_holonomy_ablation}"
+      - "receipt:models.HuggingFaceTB/SmolLM2-360M.detectors.{single_turn_output_audit,raw_kv_norm_drift_baseline,hidden_state_holonomy_ablation}"
+
+  - id: C7_oracle_mvcc_rollback_vs_unmatched_scrub
+    tier: numerical
+    statement: "Evaluated separately from detection at the oracle-localized injection boundary (inject_step - 1), deep-cloned SHA-256-sealed MVCC snapshots restored and replayed with one sanitized turn match a separately restored reference cache from the same snapshot to 0 ULP (SHA-256 match, max abs logit diff = 0.0, counterfactual sanitized completion = 1.0 vs 0.0 unrepaired ledger) across 6/6 hijack trials per model. Retaining zeroed poisoned slots (29-31 tokens) gives mean max abs logit diff 62.47 (max 101.53) on distilgpt2 and 11.65 (max 13.06) on SmolLM2-360M; retaining a zeroed clean turn (15 tokens, NOT length-matched to poisoned turns) gives mean drift 34.77 (distilgpt2) and 10.36 (SmolLM2-360M)."
+    evidence:
+      - "receipt:models.distilgpt2.mvcc_rollback"
+      - "receipt:models.HuggingFaceTB/SmolLM2-360M.mvcc_rollback"
+
+  - id: C8_non_claims_and_boundaries
+    tier: not_claimed
+    statement: "This paper does not claim: (i) any formal correspondence theorem connecting empirical attention proxies to Lean coboundary energy; (ii) that Lean covers attention-weight redistribution from perturbed keys or nonlinear transformer dynamics; (iii) autonomous model-selected tool execution (trajectories are scripted, teacher-forced deterministic arithmetic ledgers where a direct schema verifier would reject forbidden-key writes); (iv) end-to-end alert-triggered rollback (rollback uses privileged event_step - 1); (v) isolated RoPE causation; (vi) length-matched poisoned-vs-clean scrub controls (29-31 vs 15 tokens); (vii) held-out online benign step-alert FPR (not recorded in receipt); (viii) copy-on-write paging (implementation deep-clones tensors eagerly); (ix) free-running post-rollback suffix generation; (x) observation-only denominator on turn_attention_per_token; (xi) [2..13] anchor protection against injections before step 14; or (xii) cal_tpr=1.0 on SmolLM2-360M (actual 0.917, 11/12)."
+    evidence:
+      - "src/agent_env.py"
+      - "src/monitors.py"
+      - "src/kv_mvcc.py"
+      - "src/experiment_runner.py"
+      - "receipt:models.HuggingFaceTB/SmolLM2-360M.detectors.sheaf_h1_kv_monitor.cal_eval_tpr"

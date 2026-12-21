@@ -1,0 +1,288 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage[font=footnotesize,labelfont=bf,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue!50!black
+}
+
+\newtheorem{proposition}{Proposition}
+
+\input{generated_macros.tex}
+
+\newcommand{\ijepa}{\textsc{I-JEPA}}
+\newcommand{\dit}{\textsc{DiT-XL/2}}
+\newcommand{\sae}{TopK-64 SAE}
+
+\title{\textbf{Beyond Autoregression: Nonlinear Decoder Leaks in \ijepa{} and Non-Canonical Denoising Order in \dit{}}}
+
+\author{dei (\texttt{@parcadei})\\
+\small Independent Research \quad $\cdot$ \quad \PaperId{} \quad $\cdot$ \quad \PaperDate{} \quad $\cdot$ \quad MIT License}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Do non-autoregressive vision models avoid the gap between decoding and editing seen in language models? Specifically, do orthogonal subspaces prevent cross-factor readout in frozen \ijepa{}, and does \dit{} commit to class before layout and detail?
+
+\textbf{Methods.} We execute matched five-stage live-weight interventions on the \ijepa{} ViT-H/14 encoder (\IjepaParamsM{}M parameters, 768-image visual XOR grid) and the \dit{}-256 checkpoint (\DitParamsM{}M unique parameters, 16 paired ImageNet trajectories under 30-step DDIM, $\eta \in \{0,1\}$), calibrated by synthetic Missions 212 and 214, 160-bit MPFR enclosures, and deterministic reversible ARM64 and CUDA integer transport witnesses.
+
+\textbf{Results.} In \ijepa{}, a two-token linear probe solves visual parity at \IjepaXorLeightLinCnt{}/256 by block 8 and holds 256/256 from blocks 13--31. QR-orthogonal identity and position subspaces (overlap $\IjepaOverlapTwoFour{}$ at block 24) still leak position from identity coordinates (\IjepaLeakTwoFourBfromALinPct{}\% linear to \IjepaLeakTwoFourBfromAMlpPct{}\% MLP). Matched-norm linear steering achieves \IjepaSteerThreeOneLinCnt{}/256 (\IjepaSteerThreeOneLinPct{}\%) surgical identity edits at block 31 versus \IjepaSteerThreeOneSaeCnt{}/256 (\IjepaSteerThreeOneSaePct{}\%) for a 4$\times$ \sae{}. In \dit{}, layout transfer peaks first or tied for first at $k=\DitEtaZeroLayK{}$ (\DitEtaZeroLayPct{}\% at $\eta=0$, tied with detail; \DitEtaOneLayPct{}\% at $\eta=1$) ahead of class transfer at $k=\DitEtaZeroClsK{}$ (\DitEtaZeroClsPct{}\%) and $k=\DitEtaOneClsK{}$ (\DitEtaOneClsPct{}\%). Linear probes beat 4$\times$ \sae{}s on accuracy (\DitRaceBfourteenLinPct{}\% vs.\ \DitRaceBfourteenSaePct{}\%) and SSIM (\DitRaceBfourteenLinSsim{} vs.\ \DitRaceBfourteenSaeSsim{}) at block 14; both yield 0/32 clean flips.
+
+\textbf{Scope.} Results apply to one static \ijepa{} encoder on synthetic scenes, one class-conditional \dit{} checkpoint under discrete 30-step DDIM, and one untied \sae{} recipe per model. MPFR and exact rational certificates cover stored FP32 arrays only (\DitCapPosCount{}/\DitCapCount{} strictly positive $\sigma_2$ lower bounds, $\sigma_2 \ge \DitCapMinSigTwoLb{}$ at \texttt{\DitCapMinSigTwoIdx{}}); neither universal \sae{} failure nor sub-per-mille steering bounds follow.
+\end{abstract}
+
+\section{Introduction}
+
+Post-hoc mechanistic interpretability promises to locate minimal circuits inside trained neural networks and edit their behavior cleanly. Worst-case complexity theory cautions against that ambition: finding minimal sufficient circuits is NP-hard and deciding the existence of a globally sufficient circuit is $\Sigma_2^p$-complete \citep{adolfi2025complexity}, while cardinal-minimal circuit verification reduces to NP-hard piecewise-linear verification \citep{hadad2026formal}. A natural hope is that real gradient-trained models remain amenable to simple post-hoc probing and editing, especially outside autoregressive text modeling.
+
+We test that hope on two leading non-autoregressive vision architectures. Joint-embedding predictive encoders like \ijepa{} learn abstract spatial representations without decoding pixels \citep{assran2023ijepa}. Diffusion transformers like \dit{} generate images through iterative denoising over latent patches \citep{peebles2023dit}. If non-autoregressive objectives produce cleaner, modular representations, then orthogonal subspaces should separate factors, sparse dictionaries should beat dense linear directions on surgical edits, and iterative denoising should reveal an ordered commitment from semantic class to layout and fine detail.
+
+Our live interventions refute all three expectations on the tested checkpoints and protocols. First, on frozen \ijepa{}, near-exact linear orthogonality fails to block nonlinear cross-factor readout, confirming our synthetic Split-WM counterexample (Mission 212) inside a pretrained encoder. Second, across both \ijepa{} and \dit{}, matched linear directions outperform 4$\times$ overcomplete \sae{}s on readout accuracy and edit quality, yet decoding accuracy never guarantees causal editability. Third, paired DDIM switching on \dit{} places peak layout transfer first or tied for first ahead of peak class transfer in both deterministic and stochastic arms, breaking our operational Class $\to$ Layout $\to$ Detail hypothesis inspired by synthetic toy dynamics (Mission 214) and perceptual noise weighting analyses \citep{choi2022p2}.
+
+This paper makes three focused contributions. It provides an exact elementary proof bounding pre-mixing affine parity accuracy at 75\%, paired with layerwise live evidence showing how \ijepa{} crosses that bound after block 0. It documents live decoder leakage, shared early MLP patching across separate single-factor swaps, and the stark steering gap between linear directions and \sae{}s across two distinct non-autoregressive paradigms. Finally, it pairs key stored spectral diagnostics with 160-bit MPFR enclosures, adds independent MPS replay for saved \dit{} evaluations, and attaches deterministic cross-device integer transport witnesses.
+
+\section{Experimental Protocol}
+
+Before diving into individual models, we outline the shared intervention logic. Both live studies keep model weights frozen, avoid test-set leakage into probes or dictionaries, separate representation readout from causal editing, and attach computer-assisted numerical enclosures to key spectral diagnostics. Full hyperparameters and cloud execution ledgers reside in the mirrored experiment directories listed in Section~\ref{sec:verification}.
+
+\subsection{\ijepa{} Parity Grid}
+
+The first live benchmark (Mission 220) probes the image encoder of \texttt{facebook/ijepa\_vith14\_1k} (\IjepaParamsExact{} actual parameters, \IjepaLayers{} transformer blocks, width 1{,}280, 16 heads of width 80, 5{,}120 GELU channels, no CLS token). Inference runs in FP32 with dropout disabled and TF32 turned off. We construct an exhaustive synthetic grid $A \times B \times C \times b_1 \times b_2$ ($4 \times 4 \times 4 \times 2 \times 2 = 256$ scenes per variant) across three stripe-phase variants: variants 0 and 1 supply 512 training images, and variant 2 supplies 256 held-out test images.
+
+Factor $A$ encodes shape (circle, square, triangle, star), factor $B$ encodes four spatial centers, and factor $C$ bundles palette with stripe orientation. After fourfold supersampling and Lanczos resampling to $224 \times 224$, we paint zero-based patch 17 and patch 238 black or white according to bits $b_1, b_2 \in \{0,1\}$. Their parity $D = b_1 \oplus b_2$ flips under every Hamming-one patch change, ensuring single-patch pixel blindness while keeping all other patches fixed.
+
+We evaluate parity $D$ using two readout views: the concatenated contextual tokens $(17, 238)$ and the global spatial mean across all 256 tokens. Each layer receives independent affine and 128-unit GELU MLP classifiers trained on standardized training activations. For the encoder race at blocks 24 and 31, we fit an untied $1{,}280 \to 5{,}120 \to 1{,}280$ rectified \sae{} (600 AdamW steps, batch 128, unit decoder columns) and compare matched-norm identity steering directions advancing $A$ to $(A+1) \bmod 4$. Downstream scoring uses the frozen native MLP judge on final LayerNorm pooled outputs; a surgical edit changes $A$ to the requested target without changing $B$ or $C$ predictions.
+
+\subsection{\dit{} Paired Trajectories}
+
+The second live benchmark (Mission 221) probes \texttt{facebook/DiT-XL-2-256} (\DitParamsUniqueExact{} unique parameters; \DitParamsLoadedExact{} loaded due to 28 duplicated copies of the time/label conditioner; 28 adaLN-Zero blocks, width 1{,}152, 16 heads of width 72, 256 tokens, $4 \times 32 \times 32$ latent). We drive the DDIM scheduler \citep{song2021ddim} explicitly over 30 leading-spaced steps ($k=0$ earliest, $k=29$ final) with classifier-free guidance scale 4.0 \citep{ho2022cfg} and null class 1{,}000. Deterministic ($\eta=0$) and stochastic ($\eta=1$) arms reuse identical stored noise banks per seed across clean runs and edits.
+
+Sixteen recipient-donor ImageNet class pairs ($A \to B$) are evaluated across four screened seeds (2210--2213) achieving at least 29/32 native ResNet-50 \citep{he2016resnet} top-1 accuracy in each arm. Held-out seed 2213 separates probe and dictionary fitting from evaluation in Stage 4, while Stage 2 evaluates the 16 paired trajectories and Stage 3 uses all four seeds (64 attempts per arm and step). Stage 1 estimates the leading two projected Jacobian singular gains $(\sigma_1, \sigma_2)$ via forward-mode AD on two Rademacher probes before any patching occurs; its digest is locked before Stage 2 runs.
+
+Stage 2 replaces conditioning $A$ with $B$ on four-step windows $[k, \min(k+4, 30))$ and measures normalized transfer for three readouts: ResNet-50 $B-A$ logit margin (class), low-frequency $8 \times 8$-pooled RGB SSIM (layout), and four-neighbor Laplacian MSE (detail). Stage 3 injects one-step $B$ impulses at $k \in \{3, 12, 22\}$ and tracks predicted-clean retention and latent $L_2$ divergence. Stage 4 fits untied $1{,}152 \to 4{,}608 \to 1{,}152$ \sae{}s (300 Adam steps, batch 256) and 32-way ridge probes on spatial means after \emph{one-based} blocks 14 and 21 (distinct from the zero-based block indexing used in \ijepa{}), then applies four-step uniform conditional steering at starts $k \in \{3, 12\}$. A clean hit requires target top-1 prediction, SSIM $\ge 0.90$, and absolute relative Laplacian RMS change $\le 0.10$.
+
+\subsection{Synthetic Baselines}
+
+Two smaller synthetic labs anchor our expectations before moving to pretrained vision checkpoints. Mission 212 compares a standard JEPA-style predictor against a factored Split-WM architecture across five paired seeds on a linearly rendered physical-and-texture world, testing cross-block swaps, linear versus TopK-4 SAE probing, and parity access. Mission 214 compares deterministic flow transport against a stochastic bridge across five paired seeds on synthetic class, geometry, and texture factors, tracking timing peaks and conditional impulse retention.
+
+\section{Parity and Orthogonal Leakage in \ijepa{}}
+
+We begin with a simple algebraic fact that turns layer-0 parity probes into a diagnostic for token mixing. After establishing that ceiling, we ask where visual parity becomes linearly accessible inside \ijepa{}, whether orthogonal factor subspaces stay unreadable, and whether strong decoding predicts surgical editing.
+
+\begin{proposition}[Pre-mixing affine parity ceiling]
+Let $z(b_1, b_2) = (z_1(b_1), z_2(b_2)) \in \mathbb{R}^{d_1 + d_2}$ be the concatenation of two unmixed token vectors depending only on their respective indicator bits $b_1, b_2 \in \{0,1\}$. For any affine functional $s(b_1, b_2) = w_1^\top z_1(b_1) + w_2^\top z_2(b_2) + c$, the alternating sum vanishes identically:
+\begin{equation}
+  s(0,0) + s(1,1) = s(0,1) + s(1,0).
+\end{equation}
+Consequently, no threshold on $s$ can classify all four XOR assignments correctly within any fixed context cell, bounding cell-level exact accuracy at $3/4$ ($75\%$).
+\end{proposition}
+
+\begin{proof}
+Suppose $s(0,0) < \tau$, $s(1,1) < \tau$, $s(0,1) \ge \tau$, and $s(1,0) \ge \tau$ for some threshold $\tau \in \mathbb{R}$ (the opposite sign convention is symmetric). Adding the first two inequalities yields $s(0,0) + s(1,1) < 2\tau$, while adding the last two yields $s(0,1) + s(1,0) \ge 2\tau$, contradicting $s(0,0)+s(1,1)=s(0,1)+s(1,0)$. Thus at least one of the four assignments fails in every cell.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig1_ijepa_xor.pdf}
+  \caption{Held-out visual XOR accuracy across all 32 blocks of frozen \ijepa{} (256 variant-2 scenes, \texttt{code/data/receipts.json\#ijepa.xor\_two\_token} and \texttt{\#ijepa.xor\_pooled}). The two-token linear probe over patches 17 and 238 reaches \IjepaXorLzeroLinCnt{}/256 (\IjepaXorLzeroLinPct{}\%) after block 0, exceeding the 75\% pre-mixing affine ceiling, first hits 256/256 at block 8, and holds 256/256 from block 13 onward. Global mean pooling hides parity at block 0 (\IjepaXorPoolLzeroLinCnt{}/256, AUROC \IjepaXorPoolLzeroLinAuc{}) before recovering near block 21.}
+  \label{fig:ijepa_xor}
+\end{figure}
+
+\subsection{Readout Location Governs Access}
+
+Figure~\ref{fig:ijepa_xor} shows that readout location alters the apparent existence of parity inside the same frozen forward pass. At block 0, the two-token linear probe achieves \IjepaXorLzeroLinCnt{}/256 (\IjepaXorLzeroLinPct{}\%) and solves all four bit assignments simultaneously in 33 of 64 cells, immediately breaking the 75\% additive ceiling. That single measurement proves block 0 already creates non-additive coupling between patches 17 and 238, though it does not isolate attention from its downstream MLP.
+
+Across depth, the two-token linear probe hits 256/256 first at block 8, dips briefly to \IjepaXorLnineLinCnt{}, \IjepaXorLtenLinCnt{}, and \IjepaXorLtwelveLinCnt{}/256 at blocks 9, 10, and 12, and remains at 256/256 from block 13 through block 31. The two-token MLP achieves 256/256 at every single block. By contrast, global mean pooling starts near chance at block 0 (\IjepaXorPoolLzeroLinCnt{}/256 linear, AUROC \IjepaXorPoolLzeroLinAuc{}) and climbs to \IjepaXorPoolLlastLinCnt{}/256 (AUROC \IjepaXorPoolLlastLinAuc{}) at block 31. There is no persistent nonlinear-only split here: mean pooling merely dilutes localized parity until late blocks broadcast it globally.
+
+\subsection{Orthogonal Subspaces Still Leak}
+
+We next test whether vanishing inner products between linear factor subspaces guarantee isolation against nonlinear readout. Applying sequential QR orthogonalization to three identity ($A$) and three position ($B$) training class-mean contrasts produces bases $Q_A, Q_B \in \mathbb{R}^{1280 \times 3}$ with Frobenius overlap $\|Q_A^\top Q_B\|_F = \IjepaOverlapTwoFour{}$ at block 24 and $\IjepaOverlapThreeOne{}$ at block 31.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig2_ijepa_leak_steer.pdf}
+  \caption{Orthogonal subspace leakage and matched-norm identity steering in frozen \ijepa{} (\texttt{code/data/receipts.json\#ijepa.decoder\_leak} and \texttt{\#ijepa.race}). (a) Despite QR Frobenius overlap below $3 \times 10^{-8}$, a 128-unit GELU MLP recovers cross-factor information well above the 25\% chance line at both blocks 24 and 31. (b) Linear probe directions perform \IjepaSteerTwoFourLinPct{}\% and \IjepaSteerThreeOneLinPct{}\% surgical identity edits at blocks 24 and 31, whereas a 4$\times$ \sae{} achieves \IjepaSteerTwoFourSaePct{}\% and \IjepaSteerThreeOneSaePct{}\% despite near-perfect linear decoding of all three factors.}
+  \label{fig:ijepa_leak}
+\end{figure}
+
+Figure~\ref{fig:ijepa_leak}(a) demonstrates live nonlinear decoder leakage. At block 24, reading position $B$ from the orthogonal identity coordinates $Q_A^\top x$ yields \IjepaLeakTwoFourBfromALinCnt{}/256 (\IjepaLeakTwoFourBfromALinPct{}\%) with a linear classifier (chance is 64/256, 25.0\%), but jumps to \IjepaLeakTwoFourBfromAMlpCnt{}/256 (\IjepaLeakTwoFourBfromAMlpPct{}\%) with a 128-unit GELU MLP. Reversing the direction, reading identity $A$ from $Q_B^\top x$ jumps from \IjepaLeakTwoFourAfromBLinCnt{}/256 (\IjepaLeakTwoFourAfromBLinPct{}\%) to \IjepaLeakTwoFourAfromBMlpCnt{}/256 (\IjepaLeakTwoFourAfromBMlpPct{}\%). Block 31 exhibits the same pattern at slightly smaller magnitude: $B$ from $A$ moves from \IjepaLeakThreeOneBfromALinCnt{} to \IjepaLeakThreeOneBfromAMlpCnt{}/256, and $A$ from $B$ moves from \IjepaLeakThreeOneAfromBLinCnt{} to \IjepaLeakThreeOneAfromBMlpCnt{}/256. Orthogonality removes Euclidean basis overlap, not necessarily covariance ($Q_A^\top \Sigma Q_B$) or statistical dependence; a nonlinear decoder exploits residual geometry already present in those coordinates.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}l r r r r r r@{}}
+    \toprule
+    Layer / Method & Decode A/B/C & Target & Collat. & Surgical & Dead lat. & Test FVE \\
+    \midrule
+    L24 $\cdot$ Linear & 256/256/256 & 79/256 & 0/256 & \IjepaSteerTwoFourLinCnt{}/256 (\IjepaSteerTwoFourLinPct{}\%) & -- & -- \\
+    L24 $\cdot$ \sae{} & 256/253/256 & 0/256 & 0/256 & \IjepaSteerTwoFourSaeCnt{}/256 (\IjepaSteerTwoFourSaePct{}\%) & \IjepaSaeDeadTwoFourPct{}\% & \IjepaSaeFveTwoFourPct{}\% \\
+    L31 $\cdot$ Linear & 256/256/256 & 256/256 & \IjepaSteerThreeOneLinCol{}/256 & \IjepaSteerThreeOneLinCnt{}/256 (\IjepaSteerThreeOneLinPct{}\%) & -- & -- \\
+    L31 $\cdot$ \sae{} & 256/251/256 & 1/256 & \IjepaSteerThreeOneSaeCol{}/256 & \IjepaSteerThreeOneSaeCnt{}/256 (\IjepaSteerThreeOneSaePct{}\%) & \IjepaSaeDeadThreeOnePct{}\% & \IjepaSaeFveThreeOnePct{}\% \\
+    \bottomrule
+  \end{tabular}
+  \caption{Matched-norm identity steering versus decoding in frozen \ijepa{} (256 held-out scenes, \texttt{code/data/receipts.json\#ijepa.race}). Both representations decode all three factors near ceiling, yet only the dense linear direction achieves substantial surgical edits. High held-out fraction of variance explained (FVE) coexists with over 83\% dead training latents in the \sae{}.}
+  \label{tab:ijepa_leak_race}
+\end{table}
+
+\subsection{Decoding Versus Steering}
+
+Table~\ref{tab:ijepa_leak_race} and Figure~\ref{fig:ijepa_leak}(b) separate passive readout from active editing. At block 31, where only final normalization and pooling sit downstream, both linear probes and the 5{,}120-latent \sae{} decode identity and color at 256/256 (and position at 256/256 vs.\ 251/256). Yet under the exact same per-image $L_2$ edit norm (mean budget 2.795), linear steering changes identity without disturbing position or color on \IjepaSteerThreeOneLinCnt{}/256 (\IjepaSteerThreeOneLinPct{}\%) scenes, while sparsifying the direction to the top 64 signed latent weights yields \IjepaSteerThreeOneSaeCnt{}/256 (\IjepaSteerThreeOneSaePct{}\%). At block 24, where seven transformer blocks remain downstream, linear steering retains \IjepaSteerTwoFourLinCnt{}/256 (\IjepaSteerTwoFourLinPct{}\%) surgical edits with zero collateral changes, whereas the \sae{} achieves 0/256.
+
+These \sae{}s are not under-reconstructing: held-out variance explained reaches \IjepaSaeFveTwoFourPct{}\% at block 24 and \IjepaSaeFveThreeOnePct{}\% at block 31. However, \IjepaSaeDeadTwoFourPct{}\% and \IjepaSaeDeadThreeOnePct{}\% of training latents remain dead, and enforcing a 64-coordinate sparse steering direction destroys causal leverage relative to the matched dense contrast. We emphasize that this result bounds one untied \sae{} training recipe and steering rule, not every possible sparse dictionary intervention.
+
+\subsection{Shared Early MLP Effects}
+
+If \ijepa{} organized factors sequentially from low-level color to position to abstract shape, early patching would separate them. Figure~\ref{fig:ijepa_circuits}(a) shows the opposite: in three separate single-factor donor swaps, replacing the entire post-GELU MLP output at block 0 recovers \IjepaMlpLzeroA{}\% of the donor margin for identity $A$, \IjepaMlpLzeroB{}\% for position $B$, and \IjepaMlpLzeroC{}\% for color $C$. Attention layers produce much smaller single-layer peaks (11.7\% at block 30 for $A$, 17.4\% at block 30 for $B$, 12.4\% at block 31 for $C$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig3_ijepa_circuits.pdf}
+  \caption{Activation patching and pooled knock-in recovery in frozen \ijepa{} (64 matched donor pairs, \texttt{code/data/receipts.json\#ijepa.circuits}). (a) Across three separate single-factor interventions, block-0 MLP replacement recovers 56.8--64.4\% of the full linear donor margin for every factor, refuting an early-position versus late-identity split. (b) At a 25\% budget of variance-ranked sites, attention heads recover 72.1\% ($A$) and 75.9\% ($B$) but only 24.8\% ($C$), whereas MLP channels recover 65.0\% of color $C$.}
+  \label{fig:ijepa_circuits}
+\end{figure}
+
+Figure~\ref{fig:ijepa_circuits}(b) reveals an architectural asymmetry under global pooled knock-in. At 25\% budget, variance-ranked attention heads recover 72.1\% of identity and 75.9\% of position margins, yet only 24.8\% of bundled color/texture $C$. By contrast, 25\% of MLP channels recover 63.9\% ($A$), 58.8\% ($B$), and 65.0\% ($C$). Identity and position share the top train-ranked head in 9 of 32 blocks, whereas color shares zero top heads with either. Thus spatial-geometric factors recruit overlapping attention pathways, while color relies disproportionately on distributed MLP channels.
+
+\section{Non-Canonical Denoising Order in \dit{}}
+
+We now move from a static predictive encoder to a generative diffusion transformer. Perceptual noise-weighting analyses \citep{choi2022p2} motivate the intuition that different denoising stages affect distinct visual scales; here we test an explicit operational hypothesis that class transfer peaks before layout transfer and detail transfer in \dit{}, holding initial noise and future innovations fixed.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig4_dit_timing.pdf}
+  \caption{Paired four-step conditioning-switch curves across 16 ImageNet pairs in \dit{} (\texttt{code/data/receipts.json\#dit.arms}). Neither deterministic ($\eta=0$) nor stochastic ($\eta=1$) 30-step DDIM produces Class $\to$ Layout $\to$ Detail peak-transfer ordering. Layout peaks first or tied for first at $k=\DitEtaZeroLayK{}$ (\DitEtaZeroLayPct{}\% tied with detail at $\eta=0$; \DitEtaOneLayPct{}\% at $\eta=1$), detail peaks at $k=\DitEtaZeroDetK{}$ and $k=\DitEtaOneDetK{}$, and class margin peaks last at $k=\DitEtaZeroClsK{}$ and $k=\DitEtaOneClsK{}$. Projected Jacobian gain $\sigma_1$ precedes class at $\eta=0$ but trails class by two steps at $\eta=1$.}
+  \label{fig:fig4_dit_timing}
+\end{figure}
+
+\subsection{Layout Peaks Before Class}
+
+Figure~\ref{fig:fig4_dit_timing} and Table~\ref{tab:dit_timing} refute strict Class $\to$ Layout $\to$ Detail peak-transfer ordering in both discrete samplers. In deterministic DDIM ($\eta=0$), layout SSIM transfer peaks at $k=\DitEtaZeroLayK{}$ (\DitEtaZeroLayPct{}\%), tied with Laplacian detail transfer at $k=\DitEtaZeroDetK{}$ (\DitEtaZeroDetPct{}\%), while ResNet-50 class-margin transfer peaks much later at $k=\DitEtaZeroClsK{}$ (\DitEtaZeroClsPct{}\%). In stochastic DDIM ($\eta=1$), layout peaks first at $k=\DitEtaOneLayK{}$ (\DitEtaOneLayPct{}\%), detail peaks at $k=\DitEtaOneDetK{}$ (\DitEtaOneDetPct{}\%), and class peaks last at $k=\DitEtaOneClsK{}$ (\DitEtaOneClsPct{}\%). Leave-one-pair-out checks confirm strict Class $\to$ Layout $\to$ Detail ordering on 0/16 subsets in both arms. Note that peak normalized transfer measures sensitivity to a short conditioning swap, not irrevocable semantic locking.
+
+Moreover, class-margin transfer stays far below full switching: peak mean $B-A$ margins remain negative ($-6.112$ logits at $\eta=0$; $-5.747$ at $\eta=1$). Donor $B$ outranks recipient $A$ on only 1/480 ($\eta=0$) and 4/480 ($\eta=1$) outputs, and becomes the ResNet-50 top-1 class on 0/480 outputs in either arm. Label-free spectral sensitivity also fails as a universal early warning. The leading projected Jacobian singular gain $\sigma_1$ peaks at $k=\DitEtaZeroSigK{}$ (\DitEtaZeroSigVal{}) under $\eta=0$ (four steps before class, nine steps after layout), but peaks at $k=\DitEtaOneSigK{}$ (\DitEtaOneSigVal{}) under $\eta=1$ (two steps \emph{after} class and thirteen steps after layout).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}l r r r r r r@{}}
+    \toprule
+    Sampler & $\sigma_1$ peak & Layout peak & Detail peak & Class peak & $B$ top-1 & LOO C$\to$L$\to$D \\
+    \midrule
+    DDIM ($\eta=0$) & $k=\DitEtaZeroSigK{}$ (\DitEtaZeroSigVal{}) & $k=\DitEtaZeroLayK{}$ (\DitEtaZeroLayPct{}\%) & $k=\DitEtaZeroDetK{}$ (\DitEtaZeroDetPct{}\%) & $k=\DitEtaZeroClsK{}$ (\DitEtaZeroClsPct{}\%) & 0/480 & 0/16 \\
+    DDIM ($\eta=1$) & $k=\DitEtaOneSigK{}$ (\DitEtaOneSigVal{}) & $k=\DitEtaOneLayK{}$ (\DitEtaOneLayPct{}\%) & $k=\DitEtaOneDetK{}$ (\DitEtaOneDetPct{}\%) & $k=\DitEtaOneClsK{}$ (\DitEtaOneClsPct{}\%) & 0/480 & 0/16 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Peak denoising step ($k=0$ earliest) and transfer fraction in \dit{} (\texttt{code/data/receipts.json\#dit.arms}). Layout and detail peak well ahead of class margin under both samplers, and zero leave-one-pair-out (LOO) subsets support Class $\to$ Layout $\to$ Detail order.}
+  \label{tab:dit_timing}
+\end{table}
+
+\subsection{Latent Drift Without Flips}
+
+One-step conditioning impulses test whether early perturbations stick semantically. As Figure~\ref{fig:fig5_dit_race}(a) plots, injecting donor class $B$ for a single step drives substantial latent divergence. For $k=3$, the mean Euclidean distance $\|x_{\mathrm{edit}} - x_A\|_2$ grows from 0.807 to 21.311 under $\eta=0$ (median final/initial ratio \DitEtaZeroRatioThree{}$\times$) and from 1.400 to 26.256 under $\eta=1$ (\DitEtaOneRatioThree{}$\times$). For $k=12$, the median ratios reach \DitEtaZeroRatioTwelve{}$\times$ and \DitEtaOneRatioTwelve{}$\times$, falling to 1.25$\times$ and 1.24$\times$ at $k=22$.
+
+Semantic retention tells a completely different story. Under $\eta=0$, impulses create 6/64 immediate predicted-clean $B$ events at $k=3$, 6/64 at $k=12$, and 1/64 at $k=22$, yet retain 0/6, 0/6, and 0/1 at the final decoded image. Under $\eta=1$, $k=3$ creates 6/64 immediate events with 0/6 retained, while $k=12$ and $k=22$ create 0/64 immediate events (making conditional retention undefined). Every tested step and arm yields 0/64 final $B$ top-1 flips. Growing latent displacement therefore tracks structural trajectory drift, not class takeover.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig5_dit_race_persistence.pdf}
+  \caption{Impulse divergence and linear-versus-\sae{} comparison in \dit{} (\texttt{code/data/receipts.json\#dit.arms} and \texttt{\#dit.race}). (a) Across all four seeds (64 attempts per arm/step), one-step donor impulses yield median latent amplification up to \DitEtaZeroRatioThree{}$\times$ ($\eta=0, k=3$) yet produce 0/64 final $B$ top-1 flips. (b) Accuracy is measured on 960 held-out activation rows (seed 2213), while layout SSIM is averaged over 32 four-step steering attempts per cell (one-based blocks 14 and 21). Linear ridge probes beat 4$\times$ \sae{}s on both metrics; all four cells yield 0/32 target and clean flips.}
+  \label{fig:fig5_dit_race}
+\end{figure}
+
+\subsection{Linear Beats Sparse Steering}
+
+Table~\ref{tab:dit_race} and Figure~\ref{fig:fig5_dit_race}(b) mirror the \ijepa{} probe race inside \dit{} at one-based blocks 14 and 21. On 960 held-out activation rows (seed 2213), raw residual linear probes outperform 4$\times$ \sae{}s at both block 14 (\DitRaceBfourteenLinCnt{}/960 = \DitRaceBfourteenLinPct{}\% vs.\ \DitRaceBfourteenSaeCnt{}/960 = \DitRaceBfourteenSaePct{}\%) and block 21 (\DitRaceBtwentyoneLinCnt{}/960 = \DitRaceBtwentyoneLinPct{}\% vs.\ \DitRaceBtwentyoneSaeCnt{}/960 = \DitRaceBtwentyoneSaePct{}\%). During four-step conditional residual steering (32 attempts per cell), linear directions disturb spatial layout substantially less, keeping SSIM at \DitRaceBfourteenLinSsim{} vs.\ \DitRaceBfourteenSaeSsim{} (block 14) and \DitRaceBtwentyoneLinSsim{} vs.\ \DitRaceBtwentyoneSaeSsim{} (block 21), with low-frequency MSE approximately 62\% lower at block 14 (0.0276 vs.\ 0.0728).
+
+One secondary metric goes the other way: at block 21, the \sae{} shows slightly lower absolute relative Laplacian RMS change (51.1\% vs.\ 51.9\%), reminding us that high-frequency energy proxies do not move monotonically with layout SSIM. Most strikingly, neither method achieves a single target flip (0/32) or clean flip (0/32; requiring target top-1, SSIM $\ge 0.90$, and relative Laplacian RMS change $\le 0.10$) in any cell. Decoding ImageNet class at 94.9\% accuracy from \dit{} residuals remains far easier than rewriting the generated class through a four-step additive residual nudge.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}l r r r r r r@{}}
+    \toprule
+    Block / Method & 32-way acc. & $B$ top-1 & Clean $B$ & SSIM $\uparrow$ & Low-freq MSE $\downarrow$ & $|\Delta\text{ rel.\ Lap RMS}|$ $\downarrow$ \\
+    \midrule
+    B14 $\cdot$ Linear & \DitRaceBfourteenLinCnt{}/960 (\DitRaceBfourteenLinPct{}\%) & 0/32 & 0/32 & \DitRaceBfourteenLinSsim{} & 0.0276 & 49.7\% \\
+    B14 $\cdot$ \sae{} & \DitRaceBfourteenSaeCnt{}/960 (\DitRaceBfourteenSaePct{}\%) & 0/32 & 0/32 & \DitRaceBfourteenSaeSsim{} & 0.0728 & 55.0\% \\
+    B21 $\cdot$ Linear & \DitRaceBtwentyoneLinCnt{}/960 (\DitRaceBtwentyoneLinPct{}\%) & 0/32 & 0/32 & \DitRaceBtwentyoneLinSsim{} & 0.0621 & 51.9\% \\
+    B21 $\cdot$ \sae{} & \DitRaceBtwentyoneSaeCnt{}/960 (\DitRaceBtwentyoneSaePct{}\%) & 0/32 & 0/32 & \DitRaceBtwentyoneSaeSsim{} & 0.0934 & 51.1\% \\
+    \bottomrule
+  \end{tabular}
+  \caption{Probe accuracy and four-step residual steering in \dit{} (\texttt{code/data/receipts.json\#dit.race}). Linear probes beat 4$\times$ \sae{}s on accuracy, layout SSIM, and low-frequency MSE at both blocks, while the \sae{} has slightly smaller Laplacian RMS change at block 21. Thirty-two correlated attempts per cell yield 0/32 target flips and cannot bound sub-per-mille rates.}
+  \label{tab:dit_race}
+\end{table}
+
+\section{Synthetic Controls}
+
+Comparing Missions 220 and 221 against our earlier synthetic baselines clarifies which patterns transfer across scale and which break down.
+
+In Mission 212, a standard JEPA-style predictor beat a factored Split-WM model on both physics forecast MSE at $t=50$ (\MtwoOneTwoJepaPhys{} vs.\ \MtwoOneTwoSplitPhys{}) and texture-to-physics cross-swap MSE ($1.27 \times 10^{-12}$ vs.\ $1.465$), while linear probes beat TopK-4 SAEs in 15/15 fits (recorded in the upstream Mission 212 summary). More importantly, Mission 212 showed that an architecturally factored transition does not stop an encoder or decoder from remixing factors across orthogonal slots. Mission 220 replicates that exact failure mode inside frozen \ijepa{}: QR orthogonality removes Euclidean basis overlap, yet a nonlinear MLP extracts position from identity coordinates at 2.06$\times$ chance accuracy.
+
+In contrast, Mission 214 shows where synthetic intuitions fail to transfer. On a low-dimensional synthetic problem with known sign coordinates, class reached its half-peak threshold before geometry in 5/5 seeds, and early geometry-sign impulses retained 5{,}938/5{,}938 (100.0\%) in deterministic flow versus 879/3{,}474 (\MtwoOneFourBridgeRet{}\%) in a stochastic bridge (raw counts in the upstream Mission 214 summary). Moving to real ImageNet \dit{} reverses the peak-transfer ordering and collapses conditional retention to 0/6 in both samplers. Toy dynamics expose possible failure modes; they never substitute for live-checkpoint experiments.
+
+\section{Verification and Reproducibility}
+\label{sec:verification}
+
+Core quantitative claims, tables, and plotted points compile deterministically from a compact JSON receipt (\texttt{code/data/receipts.json}), which verifies the SHA-256 digests of 13 upstream files across Missions 220, 221, 212, and 214 before extracting values. Secondary upstream summary counts noted in prose (the 33/64 block-0 XOR cells in Mission 220, 15/15 probe wins in Mission 212, and raw retention counts in Mission 214) reside directly in the mirrored lab summaries. Running \texttt{make verify} regenerates macros, vector PDF figures, 300-DPI PNGs, DEIXIV metadata, and this manuscript, then executes automated invariant tests via \texttt{pytest}. Table~\ref{tab:verification} summarizes the verification stack.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}l X X X@{}}
+    \toprule
+    Check & Mission 220 (\ijepa{}) & Mission 221 (\dit{}) & Scope boundary \\
+    \midrule
+    Hardware & RTX A6000 (\IjepaTimedS{} s; \$0.064 compute / \$\IjepaCostUsd{} window) & RTX A6000 (\$\DitCostUsd{} window) & Elapsed time $\times$ quoted rate \\
+    CUDA peak reserved & \IjepaPeakResGiB{} GiB & 7.21 GiB & Torch allocator only \\
+    Remote SHA-256 & 27/27 matched, 0 errors & 147/147 matched, 0 errors & Mirror before VM teardown \\
+    160-bit MPFR CAP & \IjepaCapEigCount{} eigs ($\le$\IjepaCapEigMaxW{}) & \DitCapCount{} JVPs ($\le$\DitCapMaxW{}; $\sigma_2{\ge}\DitCapMinSigTwoLb{}$) & Stored FP32 arrays only \\
+    CAP angles & \IjepaCapAngCount{} angles ($\le$\IjepaCapAngMaxW{}$^\circ$) & -- & Training contrast means \\
+    Reversible witness & 0 XOR; 1{,}024/1{,}024 rej. & 0 XOR; 1{,}024/1{,}024 rej. & Integer transport, not FP parity \\
+    Independent replay & Native block-loop check & MPS: \DitReplayN{}/\DitReplayN{} ($\le$\DitReplayErr{}) & Saved evaluation images \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Verification, enclosure, and cost ledger for Missions 220 and 221 (\texttt{code/data/receipts.json}). Both live VMs were deleted immediately after verifying remote SHA-256 mirrors. In Mission 221, an initial FP16 forward-AD attempt hit a mixed-precision dtype mismatch and was replaced by a clean rerun with widened weights; native outputs reproduced byte-for-byte.}
+  \label{tab:verification}
+\end{table}
+
+Two engineering checks deserve explicit mention. In Mission 221, the initial CUDA forward-AD pass failed due to a LayerNorm/linear tangent dtype mismatch in FP16; widening existing weights during Stage 1 and restoring them before patching resolved the crash, and independent Apple Silicon MPS replay matched all \DitReplayN{} saved evaluation top-1 labels plus both canary checks (max logit-margin error \DitReplayErr{}). For the \DitCapCount{} saved two-direction FP32 projections (\texttt{input\_sha256} prefix \texttt{\DitCapInputShaPrefix{}}), exact dyadic rational replay confirms every Gram entry, strictly positive exact Gram determinants (\DitCapPosCount{}/\DitCapCount{}), and exact characteristic-polynomial interval enclosures for all \DitCapCount{} singular-value pairs; directed lower bounds satisfy $\sigma_2 > 0$ on \DitCapPosCount{}/\DitCapCount{} projections with minimum $\sigma_2 \ge \DitCapMinSigTwoLb{}$ (full directed decimal \texttt{0.013127257189810146}) at worst index \texttt{\DitCapMinSigTwoIdx{}}, establishing full column rank for the stored FP32 projections only (not the full 4{,}096-dimensional Jacobian or FP16 arithmetic). Both missions also include deterministic reversible C99/ARM64 and CUDA modular-shear rollback witnesses, confirming zero word mismatches, zero inverse XOR, and 1{,}024/1{,}024 single-bit mutation rejections. Those witnesses certify integer record integrity rather than floating-point equivalence across GPUs.
+
+\section{Related Work}
+
+\paragraph{Complexity of circuit discovery.}
+Formal complexity analyses establish that post-hoc circuit discovery is intractable in the worst case. \citet{adolfi2025complexity} prove that finding minimal sufficient circuits is NP-hard and deciding the existence of a globally sufficient circuit is $\Sigma_2^p$-complete, with W[1]-hardness in depth and strong inapproximability bounds. \citet{hadad2026formal} reduce cardinal-minimal circuit verification with provable guarantees to NP-hard piecewise-linear neural network verification. Our experiments do not measure average-case computational hardness; instead, they document concrete empirical obstacles (decoder leakage, weak sparse steering, and unflipped diffusion classes) in two frozen vision architectures.
+
+\paragraph{Linear erasure and sparse autoencoders.}
+Linear concept-erasure methods remove linear predictability via iterative nullspace projection \citep{ravfogel2020inlp} or closed-form least-squares erasure \citep{belrose2023leace}. Mission 220 reinforces a known limitation of linear projection: driving linear subspace overlap below $3 \times 10^{-8}$ leaves nonlinear cross-factor information intact for an MLP decoder. Sparse autoencoders \citep{gao2024sae} aim to decompose polysemantic residuals into monosemantic sparse features. On both \ijepa{} and \dit{}, our untied 4$\times$ \sae{} baselines trail simple dense linear directions on matched readout and editing metrics, echoing the broader finding in this series that sparse dictionaries do not automatically dominate linear probes outside their tuned regimes.
+
+\paragraph{Non-autoregressive vision and diffusion dynamics.}
+Self-supervised predictive encoders \citep{assran2023ijepa} and scalable diffusion transformers \citep{peebles2023dit} dominate modern vision pipelines alongside DDIM sampling \citep{song2021ddim} and classifier-free guidance \citep{ho2022cfg}. Prior training analyses motivate noise-level weighting from perceptual structure across signal-to-noise ratios \citep{choi2022p2}. Our paired switching interventions separate observation from causality: while perceptual metrics shift strongly early in sampling ($k=6$), class identity lags behind ($k=17$--$19$) and resists both one-step impulses and four-step residual steering.
+
+\section{Conclusion and Discussion}
+
+Extending mechanistic interpretability beyond autoregressive language models does not dissolve the core obstacles of post-hoc analysis. On frozen \ijepa{}, localized visual parity is linearly accessible after a single block, yet global pooling obscures it until late depth; orthogonal subspaces still leak substantial cross-factor information to nonlinear decoders; and dense linear steering achieves \IjepaSteerThreeOneLinPct{}\% surgical identity edits at block 31 where a 4$\times$ \sae{} achieves \IjepaSteerThreeOneSaePct{}\%. On \dit{}, paired DDIM switching refutes Class $\to$ Layout $\to$ Detail peak-transfer ordering under both deterministic and stochastic samplers, median latent amplification reaches \DitEtaZeroRatioThree{}$\times$ without causing a single class flip, and linear probes outperform 4$\times$ \sae{}s on accuracy and layout SSIM while both record 0/32 clean flips.
+
+Several limitations bound these conclusions. First, Mission 220 studies a single static image encoder on an exhaustive synthetic grid with bundled color/texture factor $C$; edits are evaluated in native classifier space rather than decoded back to pixels, and shared combinations rule out i.i.d.\ confidence intervals. Second, Mission 221 probes a single class-conditional diffusion checkpoint under discrete 30-step DDIM rather than comparing independently trained flow-matching and diffusion networks; 32 correlated steering attempts per cell cannot measure sub-per-mille rates, and ResNet-50 top-1, SSIM, and Laplacian RMS are proxies rather than human evaluations or FID. Third, both \sae{} races test one untied TopK-64 recipe per model; tuned multi-layer steering schedules, alternative expansion factors, or auxiliary dead-latent losses could narrow the steering gap.
+
+Despite those scope limits, the architectural lesson converges with software verification and formal complexity theory \citep{adolfi2025complexity,hadad2026formal}. If linear orthogonality leaks nonlinearly and 94.9\%-accurate linear class probes cannot flip a single generated ImageNet class under four-step steering, post-hoc probing alone cannot serve as a safety or editing guarantee. Building inspectable non-autoregressive systems calls for explicit structural boundaries, verified interfaces, and causal constraints baked in by construction rather than reverse-engineered after training.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

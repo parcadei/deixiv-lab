@@ -1,0 +1,39 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-19",
+  "deixiv_id": "deixiv:2026.0011",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0011",
+  "lean_custom_axiom_count": 0,
+  "lean_sorry_count": 0,
+  "lean_theorem_count": 29,
+  "license": "MIT",
+  "metrics": {
+    "hatano_nelson_n20_transient_peak": 6273334330.59,
+    "lean_public_theorem_count": 29,
+    "pow2_max_forward_drift": 0.0,
+    "pow2_max_min_conditioning_gain_max_x": 81.12,
+    "qwen35_gdn_entropy_p": 0.027,
+    "qwen3_emb_single_pass_gain_x": 4.599,
+    "total_2d_weight_matrices": 678,
+    "weight_audited_models": 5
+  },
+  "receipts_sha256": "24a92dfb3f1ddd2c79cf644a01bef4261f8c5bd3c70f2b2248e5e9310a4b6745",
+  "short_title": "Phases of Neural Matter",
+  "tags": [
+    "neural-matter",
+    "non-hermitian-skin-effect",
+    "pseudospectra",
+    "odd-elasticity",
+    "symplectic-preconditioning",
+    "lean4"
+  ],
+  "title": "Phases of Neural Matter: Thermodynamic Weight Phases, Non-Hermitian Skin Pseudospectra, Odd Elasticity, and Symplectic Adjoint Preconditioning"
+}

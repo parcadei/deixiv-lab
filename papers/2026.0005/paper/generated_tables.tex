@@ -1,0 +1,162 @@
+\begin{table}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Checkpoint & $N_{\mathrm{tot}}$ (B) & $N_{\mathrm{act}}$ (B) & $d / L$ & Clean & Lin. acc. & SAE acc. & Lin. KL / SAE KL \\
+\midrule
+Qwen3.5-0.8B & 0.75 & 0.75 & 1024/24 & 35/48 & 79.2\% & 75.0\% & 0.0073 / 0.0075 \\
+Qwen3.5-2B & 1.88 & 1.88 & 2048/24 & 41/48 & 89.6\% & 85.4\% & 0.0251 / 0.0236 \\
+Qwen3.5-4B & 4.21 & 4.21 & 2560/32 & 48/48 & 97.9\% & 97.9\% & 0.0051 / 0.0042 \\
+Qwen3.5-9B & 8.95 & 8.95 & 4096/32 & 48/48 & 93.8\% & 89.6\% & 0.0042 / 0.0036 \\
+Qwen3.5-27B & 26.90 & 26.90 & 5120/64 & 48/48 & 89.6\% & 79.2\% & 0.0012 / 0.0014 \\
+Qwen3.5-35B-A3B & 34.66 & 3.45 & 2048/40 & 48/48 & 81.2\% & 77.1\% & 0.0029 / 0.0019 \\
+\midrule
+DeepSeek-V3.2 (FP8) & 671 & 37 & 7168/61 & 29/48 & 89.6\% & 83.3\% & 0.0523 / 0.0784 \\
+Amazon-FMR/Ergo (MXFP4) & 1100 & 55 & 8192/64 & 48/48 & 100.0\% & 93.8\% & 0.3377 / 0.3930 \\
+\bottomrule
+\end{tabular}}
+\caption{Evaluated checkpoints spanning 3.2 orders of magnitude in total text parameters ($N_{\mathrm{tot}}$), from Qwen3.5-0.8B (BF16, Mission 224) to Amazon-FMR/Ergo (MXFP4, Mission 225). Linear and $4\times$ TopK SAE ($k=64$) decoding accuracies and mean control KL divergences (nats) are averaged over the 75\% and 90\% depth sites on the 24 held-out answer rows (384 transfers per arm). Linear probes match or exceed the SAE at every scale, and reverse the ladder's minor SAE KL edge on both frontier MoEs. Source: \texttt{code/data/receipts.json}.}
+\label{tab:overview}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Checkpoint & $\theta$ ($^\circ$) & Leakage & Lin. flip & Op6-F1 & Op6-F4 & $k_{80} / k_{90}$ layers & Sign-flip \\
+\midrule
+Qwen3.5-0.8B & 82.1 & 10.91 & 0/12 & 6/12 & 9/12 & 4/24 / 5/24 & 14.5\% \\
+Qwen3.5-2B & 82.9 & 8.93 & 1/12 & 3/12 & 10/12 & 4/24 / 8/24 & 15.4\% \\
+Qwen3.5-4B & 80.8 & 5.11 & 7/12 & 1/12 & 12/12 & 32/32 / 32/32 & 22.2\% \\
+Qwen3.5-9B & 85.9 & 4.52 & 0/12 & 1/12 & 12/12 & 11/32 / 11/32 & 22.8\% \\
+Qwen3.5-27B & 84.4 & 4.43 & 1/12 & 4/12 & 12/12 & 10/64 / 10/64 & 9.6\% \\
+Qwen3.5-35B-A3B & 85.0 & 4.28 & 3/12 & 1/12 & 12/12 & 3/40 / 5/40 & 19.8\% \\
+\midrule
+DeepSeek-V3.2 & withheld$^{\dagger}$ & withheld$^{\dagger}$ & 4/12 & 2/12 & 3/12 & 9/61 / 13/61 & 29.7\% \\
+Amazon-FMR/Ergo & withheld$^{\dagger}$ & withheld$^{\dagger}$ & 11/12 & 0/12 & 3/12 & 11/64 / 44/64 & 49.2\% \\
+\bottomrule
+\end{tabular}}
+\caption{Steering geometry, constrained editing success, causal layer concentration, and top-10 ablation sign-reversal rates on the 12 held-out prompt pairs. $^{\dagger}$Frontier $\theta$ and leakage are withheld as \textsc{unscored} under the fail-closed $R^2 \ge 0.95$ held-out linearization gate (DeepSeek-V3.2 $R^2 = 0.785$; Ergo $R^2 = -0.319$ using rank-32 forward finite differences instead of exact reverse-mode VJP). Source: \texttt{code/data/receipts.json}.}
+\label{tab:steering}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Metric group & Scored & Inside 95\% & Outside 95\% & Key takeaway \\
+\midrule
+Readouts, clean acc. and gaps & 20 & 17 & 3 & Acc. gaps held; DeepSeek clean acc. and both KL gaps outside \\
+Target steering flips & 18 & 14 & 4 & Linear/Op6-F1 mostly inside; Op6-F4 fell to 25\% \\
+Control KL and flip collateral & 36 & 1 & 35 & 17/18 abs. KL outside (DeepSeek Op6-F4 KL inside) \\
+Layer $k_{80}/k_{90}$ and sign-flips & 6 & 5 & 1 & Wide $[0,1]$ bands (inverted pts); Ergo sign-flip outside \\
+Exchangeable-layer routing null & 6 & 0 & 6 & Ergo nudge Jaccard broke low (0.8665 vs 0.9825) \\
+\midrule
+Total (both frontier anchors) & 86 & 37 & 49 & DeepSeek: 20/43 inside; Ergo: 17/43 inside \\
+\bottomrule
+\end{tabular}}
+\caption{Blind out-of-sample scorecard for the 86 scored metrics out of 94 sealed scalar forecasts (47 per model; 4 withheld per model: $k_{80}$ and $k_{90}$ subblocks, $\theta$, and leakage) timestamped by Sectigo RFC-3161 before cloud GPU collection began. Many \textsc{inside\_95} hits on accuracy and layer counts reflect wide six-point bootstrap bands (spanning $[0,1]$ for $k_{80}/k_{90}$, with inverted point forecasts $k_{80}>k_{90}$). Seventeen of 18 absolute collateral KL metrics exceeded their near-zero bands, with DeepSeek-V3.2 Op6-F4 KL (0.0415 nats) the lone hit; both KL-gap forecasts fell below band. Source: \texttt{code/data/receipts.json}.}
+\label{tab:scorecard}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+MoE diagnostic (256 experts, top-8) & Qwen3.5-35B-A3B & DeepSeek-V3.2 (671B) & Amazon-FMR/Ergo (1.1T) \\
+\midrule
+MoE layers / total layers & 40 / 40 & 58 / 61 & 63 / 64 \\
+Active layer-expert slots & 979/10,240 & 2,294/14,848 & 2,493/16,128 \\
+Specialist fraction ($\ge$60\% share) & 6.75\% & 8.85\% & 8.63\% \\
+1\% router-nudge Jaccard & 0.9825 & 0.9863 & 0.8665 \\
+Clean/counterfactual pair Jaccard & 0.8360 & 0.7722 & 0.7507 \\
+Held-out Jacobian $R^2$ (gate $\ge 0.95$) & exact VJP & 0.785 & -0.319 \\
+Layer $k_{80}$ / $k_{90}$ fraction & 7.5\% / 12.5\% & 14.8\% / 21.3\% & 17.2\% / 68.8\% \\
+Ablation sign-flip rate & 19.8\% & 29.7\% & 49.2\% \\
+Single-expert ablation flips (A / B / C) & not measured & 1/32, 1/32, 3/32 & 0/32, 0/32, 0/32 \\
+Linear mean control KL (nats) & 0.0029 & 0.0523 & 0.3377 \\
+\bottomrule
+\end{tabular}}
+\caption{Comparison across all three sparse MoE checkpoints (256 routed experts, top-8 active per token). DeepSeek-V3.2 (671B) preserves higher 1\% router-nudge Jaccard overlap than Qwen3.5-35B-A3B and achieves higher held-out rank-32 finite-difference $R^2$ ($0.785$, still below the $0.95$ acceptance gate) with $k_{90} = 21.3\%$. Amazon-FMR/Ergo (1.1T) drops to $0.8665$ nudge Jaccard, negative $R^2 = -0.319$, and $k_{90} = 68.8\%$, while showing zero top-1 flips under single-expert ablation of the highest-count specialist per family (0/96 total, versus 5/96 on DeepSeek-V3.2). Source: \texttt{code/data/receipts.json}.}
+\label{tab:moe}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Quantity ($y = c + a x^\beta$) & $c$ & $a$ & $\beta_{\mathrm{OLS}}$ [95\% CI] & $\beta_{\mathrm{TLS}}$ & $\beta_{\mathrm{active}}$ & $\beta_{\mathrm{width}}$ \\
+\midrule
+Jacobian leakage & 3.903 & 5.435 & -0.785 [-1.10, -0.42] & -0.812 & -0.393 & -0.640 \\
+Linear accuracy & 1.729 & -0.849 & -0.005 [-0.08, 0.09] & -0.005 & -0.080 & -0.286 \\
+SAE accuracy & 1.896 & -1.044 & 0.005 [-0.08, 0.10] & 0.005 & -0.013 & -0.078 \\
+Linear$-$SAE acc. & -0.241 & 0.269 & 0.032 [-0.03, 0.14] & 0.032 & 0.079 & 0.105 \\
+Linear$-$SAE KL & 0.008 & -0.008 & 0.001 [-0.05, 0.08] & 0.001 & 0.028 & 0.014 \\
+$\theta$ (deg) & 65.373 & 16.588 & 0.047 [-0.02, 0.11] & 0.047 & -0.036 & 0.085 \\
+Linear flip (85\%) & 2.917 & -2.779 & -0.007 [-0.05, 0.08] & -0.007 & -0.003 & 0.004 \\
+Op6-F1 flip & -0.239 & 0.543 & -0.121 [-0.37, 0.21] & -0.126 & -0.044 & -0.151 \\
+Op6-F4 flip & 1.085 & -0.248 & -0.367 [-0.68, 0.00] & -0.383 & -0.355 & -0.681 \\
+Subblock $k_{80}$ & 4.661 & -4.412 & -0.021 [-0.08, 0.06] & -0.021 & 0.098 & 0.103 \\
+Subblock $k_{90}$ & 4.500 & -4.167 & -0.018 [-0.07, 0.07] & -0.019 & 0.065 & 0.101 \\
+Ablation sign-flip & 0.754 & -0.582 & -0.003 [-0.07, 0.09] & -0.003 & 0.007 & -0.001 \\
+\bottomrule
+\end{tabular}}
+\caption{Profiled-offset power-law fits $y = c + a x^\beta$ across the six Qwen3.5 checkpoints (Mission 224). Primary columns report OLS on total text parameters in decimal billions with conditional paired bootstrap 95\% intervals (4,096 seeded draws); sensitivity columns report orthogonal TLS, active parameters, and hidden width $d$. Source: \texttt{code/data/receipts.json}.}
+\label{tab:fits}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Model & Metric & Forecast & 95\% band & Observed & Status \\
+\midrule
+DS-V3.2 & Linear acc. & 0.909 & [0.554, 1.000] & 0.896 & \textsc{inside\_95} \\
+DS-V3.2 & SAE acc. & 0.820 & [0.332, 1.000] & 0.833 & \textsc{inside\_95} \\
+DS-V3.2 & L$-$S acc. gap & 0.0892 & [-0.0171, 0.2718] & 0.0625 & \textsc{inside\_95} \\
+DS-V3.2 & Linear KL & 0.0000 & [0.0000, 0.0122] & 0.0523 & \textsc{outside\_95} \\
+DS-V3.2 & SAE KL & 0.0000 & [0.0000, 0.0095] & 0.0784 & \textsc{outside\_95} \\
+DS-V3.2 & Op6-F4 flip & 1.000 & [0.954, 1.000] & 0.250 & \textsc{outside\_95} \\
+DS-V3.2 & Op6-F4 KL & 0.0171 & [0.0000, 0.0780] & 0.0415 & \textsc{inside\_95} \\
+DS-V3.2 & $k_{80}$ layers & 0.149 & [0.000, 1.000] & 0.148 & \textsc{inside\_95} \\
+DS-V3.2 & $k_{90}$ layers & 0.109 & [0.000, 1.000] & 0.213 & \textsc{inside\_95} \\
+DS-V3.2 & Sign-flip rate & 0.184 & [0.000, 0.408] & 0.297 & \textsc{inside\_95} \\
+DS-V3.2 & Nudge Jaccard & 0.982 & [0.979, 0.985] & 0.986 & \textsc{outside\_95} \\
+DS-V3.2 & Pair Jaccard & 0.836 & [0.800, 0.870] & 0.772 & \textsc{outside\_95} \\
+DS-V3.2 & Specialist frac. & 0.067 & [0.055, 0.080] & 0.088 & \textsc{outside\_95} \\
+DS-V3.2 & $\theta$ (deg) & 87.920 & [83.067, 90.000] & withheld & \textsc{unscored} \\
+DS-V3.2 & Leakage & 3.936 & [3.172, 5.471] & withheld & \textsc{unscored} \\
+\midrule
+Ergo & Linear acc. & 0.911 & [0.484, 1.000] & 1.000 & \textsc{inside\_95} \\
+Ergo & SAE acc. & 0.817 & [0.257, 1.000] & 0.938 & \textsc{inside\_95} \\
+Ergo & L$-$S acc. gap & 0.0944 & [-0.0262, 0.3072] & 0.0625 & \textsc{inside\_95} \\
+Ergo & Linear KL & 0.0000 & [0.0000, 0.0109] & 0.3377 & \textsc{outside\_95} \\
+Ergo & SAE KL & 0.0000 & [0.0000, 0.0085] & 0.3930 & \textsc{outside\_95} \\
+Ergo & Op6-F4 flip & 1.000 & [0.954, 1.000] & 0.250 & \textsc{outside\_95} \\
+Ergo & Op6-F4 KL & 0.0175 & [0.0000, 0.0834] & 0.1563 & \textsc{outside\_95} \\
+Ergo & $k_{80}$ layers & 0.130 & [0.000, 1.000] & 0.172 & \textsc{inside\_95} \\
+Ergo & $k_{90}$ layers & 0.080 & [0.000, 1.000] & 0.688 & \textsc{inside\_95} \\
+Ergo & Sign-flip rate & 0.185 & [0.000, 0.418] & 0.492 & \textsc{outside\_95} \\
+Ergo & Nudge Jaccard & 0.982 & [0.979, 0.985] & 0.867 & \textsc{outside\_95} \\
+Ergo & Pair Jaccard & 0.836 & [0.801, 0.870] & 0.751 & \textsc{outside\_95} \\
+Ergo & Specialist frac. & 0.067 & [0.055, 0.080] & 0.086 & \textsc{outside\_95} \\
+Ergo & $\theta$ (deg) & 88.452 & [82.530, 90.000] & withheld & \textsc{unscored} \\
+Ergo & Leakage & 3.925 & [3.165, 5.458] & withheld & \textsc{unscored} \\
+\bottomrule
+\end{tabular}}
+\caption{Selected pre-registered predictions versus live 8$\times$H200 observations on DeepSeek-V3.2 (671B) and Amazon-FMR/Ergo (1.1T). Routing rows use the Qwen3.5-35B-A3B exchangeable-layer null rather than a power-law fit. All 86 scored entries appear in \texttt{code/data/receipts.json}.}
+\label{tab:sample_scorecard}
+\end{table}

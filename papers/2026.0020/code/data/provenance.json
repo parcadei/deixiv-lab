@@ -1,0 +1,50 @@
+{
+  "cross_scale": {
+    "sanitized_for_release": false,
+    "upstream_canonical_sha256": "76bf2cf55984f78cc8dc0c6138bfbe9877b4e6d15b64e35c0276e67943853d54",
+    "upstream_file_sha256": "b72c8950a48fcc3f6be5fc58e319e83af1f20a50550ed3f8209ae315be4f9db6",
+    "upstream_filename": "cross_scale_82m_to_1_1t_scaling_receipt.json"
+  },
+  "deepseek": {
+    "sanitized_for_release": false,
+    "upstream_canonical_sha256": "75d6f34278c15475dcd6fdc8f5c5fac348e5fb16550cdf158f2cb5fa2f2a4fc6",
+    "upstream_file_sha256": "2a390916ad1dfe2f44123cb432554bbba255c65bde27a12eb20dc3f3eadebd3e",
+    "upstream_filename": "deepseek_v4_1_flash_receipt.json"
+  },
+  "ergo": {
+    "sanitized_for_release": false,
+    "upstream_canonical_sha256": "34eca13217aafccdcc171112c0a2d95649498d808e7fe48351352d9e96768d64",
+    "upstream_file_sha256": "8f9a007fd82bf487ed090ab4e8779101487269e2be79fc153dbb89d44dd953d6",
+    "upstream_filename": "amazon_ergo_1_1t_receipt.json"
+  },
+  "gauge": {
+    "sanitized_for_release": false,
+    "upstream_canonical_sha256": "fc5d484c1c5298a2520adf5dd75650819a9c0ec08df58d19b1f51d6f026d0e40",
+    "upstream_file_sha256": "b3e50883e08632072e9993b69a2355da5b91ec288046f748633a5abcdcf1ebe6",
+    "upstream_filename": "gauge_unit_verifier_receipt.json"
+  },
+  "glm_status": {
+    "sanitized_for_release": false,
+    "upstream_canonical_sha256": "3db98b62c6c041fabdf92f5f115badaf87e9b61a4e478f09ec7f190bf8eec86e",
+    "upstream_file_sha256": "735342a573c0205bcdce5f3657d285984419a8b8bbae956b72fc36f38c2f1ace",
+    "upstream_filename": "glm_5_3_flash_status_receipt.json"
+  },
+  "master": {
+    "sanitized_for_release": false,
+    "upstream_canonical_sha256": "8658e8cc0d6ddf0e97a7292666e4392056eb2a27444fec7808f6ed15b5c3be95",
+    "upstream_file_sha256": "1a60f52d62701fe2e9c669bd1592b9ac6617a6fc9407f854f100ae401b1fdf8f",
+    "upstream_filename": "frontier_atlas_live_h200_master_receipt.json"
+  },
+  "mixed_prec": {
+    "sanitized_for_release": true,
+    "upstream_canonical_sha256": "fd572f45c8a63308c04565563f4b3a9ebd3f1cca29b8fbe9b4604df7d710bb44",
+    "upstream_file_sha256": "2707a732cb7c6d23d766aa14a7c8d926625a7d8d2030bab496ca3a93cedb67a9",
+    "upstream_filename": "op6b_coherent_mixed_precision_receipt.json"
+  },
+  "op6b": {
+    "sanitized_for_release": false,
+    "upstream_canonical_sha256": "6213edff761e66be6eba43e4d3d646700ac80ba972e5dc6d2bb0c2f95cfca72d",
+    "upstream_file_sha256": "3374b635b91f5babe26ec49376381d598c7fee8832ab310b127aa8f27d6b5baf",
+    "upstream_filename": "op6b_activation_fragility_receipt.json"
+  }
+}

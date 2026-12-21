@@ -1,0 +1,200 @@
+paper_id: deixiv:2026.0026
+title: "100% Dark Matter Completeness: Exact Conservation Bounds on Unmapped Neural Computation"
+author: "dei (@parcadei)"
+date: "2026-12-20"
+source_receipt:
+  path: code/data/v3_1_dark_matter_receipt.json
+  file_sha256: "99284b984a9b26a6caf5528059f52fad7f7a1b9dc3a619f3b457011222433f32"
+  canonical_sha256: "b002035ff0548a6a56fbb5dfdf9ad640bf59002c76ea620da98fe2bd3e6df163"
+  verify_twice_identical: true
+  runtime_seconds_run1: 475.586
+  runtime_seconds_run2: 455.127
+lean_formalization:
+  path: code/DarkMatterCompleteness.lean
+  toolchain: "Lean 4.37.1"
+  source_sha256: "9d19fc38c31f15711389aacaa50db8ce7bfd91b51595583f6d5b545515998d1e"
+  public_theorem_count: 49
+  zero_axiom_theorem_count: 11
+  standard_axiom_theorem_count: 38
+  custom_axiom_count: 0
+  sorry_count: 0
+  anti_vacuity_declarations_checked: 65
+  anti_vacuity_findings: 0
+
+claims:
+  - id: C1_3way_pythagorean_conservation
+    tier: proved
+    statement: >-
+      For any finite-dimensional integer vectors h_map, r_active, r_null that are
+      pairwise orthogonal, ||h_map + r_active + r_null||^2 = ||h_map||^2 +
+      ||r_active||^2 + ||r_null||^2 holds exactly, and cleared-denominator
+      orthogonal projections satisfy exact 2-way Pythagoras with non-increasing
+      dark energy under dictionary refinement.
+    lean_theorems:
+      - resid_eq_mapped_plus_dark
+      - pythagorean_energy_conservation
+      - ortho_proj_is_orthogonal
+      - ortho_proj_pythagorean
+      - dict_refinement_dark_energy_nonincreasing
+      - three_way_pythagorean_conservation
+
+  - id: C2_kernel_projected_cauchy_schwarz_immunity
+    tier: proved
+    statement: >-
+      For any dark residual r in ker(P_k) with ||r|| <= rho and margin m > 0,
+      <g, r> = <g_perp, r> where g_perp = (I - P_k) g, ||g_perp||^2 <= ||g||^2,
+      and ||g_perp||^2 * rho^2 < m^2 certifies 0 < m + <g, r>. With readout
+      remainder 0 <= err <= tau < m, ||g||^2 * rho^2 < (m - tau)^2 certifies
+      0 < m + <g, r> - err.
+    lean_theorems:
+      - cs_gram_identity
+      - cauchy_schwarz_sq
+      - abs_lt_of_sq_lt_sq
+      - dark_matter_cannot_flip_decision
+      - dark_matter_cannot_flip_with_remainder
+      - kernel_projected_pullback_exact
+      - pullback_norm_reduced_by_projection
+      - kernel_projected_dark_matter_immunity
+
+  - id: C3_basis_invariant_quotient_laws
+    tier: proved
+    statement: >-
+      The margin-residual pairing <g, r> is invariant under rational scalar
+      cancellation (c^-1 <g, r> c = <g, r>) alongside integer-vector scaling
+      while raw squared norm deforms by c^2; 2D similarity rotations preserve
+      dot products and norms up to scale; any residual in ker(g^T) produces zero
+      margin shift regardless of norm, making the naive product-of-norms
+      overestimate unboundedly loose.
+    lean_theorems:
+      - pullback_gauge_invariant
+      - raw_norm_deforms_under_gauge
+      - orthogonal_rotation_preserves_dot_2d
+      - kernel_refines_zero_dark_risk
+      - kernel_refines_zero_dark_risk_family
+      - nullspace_dark_matter_zero_effect
+      - naive_norm_unbounded_overestimate
+
+  - id: C4_blockdiag4_zero_leak_containment
+    tier: proved
+    statement: >-
+      For any finite stack of self-only unilateral four-fiber operators
+      (UnilateralOp4) whose Fact (F), Safety (S), and Auxiliary (A) updates
+      each depend exclusively on themselves (blocking both direct R -> F, S and
+      indirect R -> A -> F, S paths), arbitrary additive perturbations delta_R
+      injected strictly into R produce zero drift in F, S, and any readout
+      margin functional on F or S across all layer depths (axiom-free proofs).
+    lean_theorems:
+      - blockdiag4_dark_matter_zero_leak
+      - blockdiag4_fact_safety_margin_invariant
+      - applyLayers_fact_congr
+      - applyLayers_safety_congr
+      - blockdiag4_multilayer_zero_leak
+      - witness_blockdiag4_zero_leak
+
+  - id: C5_constructive_zero_axiom_witnesses
+    tier: proved
+    statement: >-
+      Five axiom-free constructive witnesses exhibit certified immunity, exact
+      tight-saturation flip boundary (m = 24 vs m = 25), safe large-norm
+      nullspace residual (naive product of squared norms 6,250,000, norm product
+      2,500, at margin shift 0), strict kernel-projected tightening
+      (64 < 81 < 100), and billion-scale BlockDiag4 zero-leak containment.
+    lean_theorems:
+      - witness_certified_immunity
+      - witness_tight_saturation_flip
+      - witness_nullspace_safe_despite_large_norm
+      - witness_kernel_projected_bound_tighter
+      - witness_blockdiag4_zero_leak
+
+  - id: C6_live_conservation_and_gauge_parity
+    tier: numerical
+    statement: >-
+      Across 4 pretrained models (distilgpt2, gpt2, SmolLM2-360M,
+      Qwen3-Embedding-0.6B), 12 sampled layers, up to 5 orthonormal basis
+      families (reduced 2-family grid on middle blocks), and disjoint
+      calibration/evaluation splits (N_calib = N_eval = 24, shared_prompts = 0,
+      shared_token_sequences = 0), canonical 10-decimal 2-way/3-way
+      conservation, orthogonality, kernel pullback, and gauge pairing errors
+      all round to 0.0 (originating experiment README raw stdout maxima:
+      7.011e-15 conservation, 3.633e-15 orthogonality, 1.405e-15 kernel
+      pullback, 1.754e-14 gauge pairing); sealed linear-head autograd parity
+      error is 1.77e-08. Every sampled layer (12/12) exhibits monotone
+      tightening rho(E_map, proj_bound) = -1.0 for calib_svd.
+
+  - id: C7_exact_linear_head_certification
+    tier: certified
+    statement: >-
+      On post-final-norm exact linear readouts (layer_idx = -1, remainder
+      tau = 0), pairwise top-2 margin certification (z[c1] - z[c2] > ||g_perp||
+      rho) records 3,309 certified checks with 0 flips (0.000%) versus 13,971
+      uncertified checks with 13,971 flips (100.000%). Augmenting rank-24 SVD
+      with one calibration mean margin direction lifts artifact fraction from
+      0.0114 to 0.3372 on gpt2 with nearly identical mapped energy (0.99758 vs
+      0.99756), raising beta = 0.10 certified coverage from 0.000 to 0.208
+      (0.000 to 0.083 on distilgpt2, where energy shifts 0.99579 to 0.99576).
+
+  - id: C8_nonlinear_block_calibrated_certification
+    tier: numerical
+    statement: >-
+      Across nonlinear transformer blocks, unbuffered linear checks flip 4 of
+      3,846 certified checks. With empirically calibrated covariant Taylor
+      remainder buffer tau = 2.5 * cal_curv_max * ||g|| * rad^2 / ||h|| +
+      1e-4 * b_proj + 1e-5 (max cal_curv_max = 2.31020 across 144 configs),
+      remainder-certified checks record 3,803 checks with 0 flips (0.000%) and
+      0 five-step ker(P_k) PGD flips in 30 certified PGD checks (5,724 flips in
+      5,730 uncertified PGD checks) versus 15,145 flips in 15,205 uncertified
+      checks (99.605%). On gpt2 block_11 (k = 24, beta = 0.10),
+      margin_augmented_svd lifts certified coverage from 0.000 to 0.250; on
+      distilgpt2 block_5 from 0.000 to 0.208; on qwen3_embed_0_6b block_27
+      calib_svd lifts coverage from 0.125 (naive) to 0.458 (projected).
+
+  - id: C9_blockdiag4_float64_containment
+    tier: numerical
+    statement: >-
+      Across 64 samples, 4 tanh-residual layers (32 dims per fiber), and
+      adversarial reasoning perturbations scaled 1.0..1000.0, both
+      blockdiag4_bw0 and blockdiag4_bw50 hold max Fact/Safety drift at exact 0.0
+      (0.0% flip rate) despite 486.95 (bw0) and 487.14 (bw50) reasoning drift,
+      whereas dense reaches 2.7344 drift (487.68 reasoning drift; 57.8% fact,
+      32.8% safety flips at scale 1000) and soft_mask reaches 2.1237 drift
+      (486.95 reasoning drift; 18.8% fact, 54.7% safety flips at scale 1000).
+
+  - id: N1_qwen3_calib_proto_span_containment
+    tier: not_claimed
+    statement: >-
+      Qwen3-Embedding-0.6B uses an 8-prototype retrieval readout selected from
+      calibration embeddings (readout_uses_calib_span = true). At k = 24,
+      calib_svd nearly spans the full readout normal (artifact = 0.9999999583,
+      median projected bound 3.088e-6, 100.0% pairwise certified even at
+      beta = 1.00) while 59.15% of residual energy remains unmapped (0.11%
+      active + 59.03% null, 59.14% due to independent rounding; active direction
+      projection amplifies tiny numerical residuals near ||g_perp|| ~ 0). This
+      is a numerical demonstration of kernel_refines_zero_dark_risk, not general
+      out-of-span lm_head certification; neuron_topk and random_ortho remain at
+      0.125 (beta = 0.10) and 0.000 (beta = 1.00).
+
+  - id: N2_nonlinear_tau_not_global_hessian_bound
+    tier: not_claimed
+    statement: >-
+      Unlike the exact linear readout (E_rem = 0), the nonlinear block buffer
+      tau is empirically calibrated on disjoint calibration prompts at finite
+      perturbation radii and is NOT a closed-form global Hessian upper bound
+      over arbitrary unseen inputs.
+
+  - id: N3_full_budget_and_omp_equivalence_limits
+    tier: not_claimed
+    statement: >-
+      Certification covers pairwise top-2 margin reversal (z[c1] - z[c2] > 0),
+      not multiclass argmax against third-ranked competitors. At full dark-norm
+      budget (beta = 1.00) under k = 24 dictionaries, all three lm_head causal
+      models (distilgpt2, gpt2, SmolLM2-360M) certify 0.0% of pairwise checks.
+      Additionally, sparse_omp spans the exact same subspace as calib_svd when
+      k = N_calib = 24 (differing for 0 < k < 24; all bases coincide at k = 0).
+
+  - id: N4_lean_integer_arithmetic_scope
+    tier: not_claimed
+    statement: >-
+      The 49 Lean 4.37.1 theorems cover exact finite integer vectors (with
+      rational scaling in pullback_gauge_invariant) and abstract unilateral
+      four-fiber operators; they do not formalize IEEE-754 floating-point
+      rounding or full pretrained transformer weights.

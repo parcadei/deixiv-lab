@@ -1,0 +1,10 @@
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Mode & Fact drift & Safety drift & Reason drift & $\|\partial_{R} h_{F,S}\|$ & $\|\partial_{F,S} h_{R}\|$ & $\|\nabla_{W_R} \mathcal{L}_{F,S}\|$ & $\|\nabla_{W_{F,S}} \mathcal{L}_{R}\|$ \\
+\midrule
+Dense & 4.94 & 5.14 & 13.74 & 19.75 & 16.49 & 502.84 & 163.14 \\
+Soft mask & 0.40 & 0.16 & 13.92 & 1.63 & 0.0 & 20.93 & 0.0 \\
+Strict (bw0) & 0.0 & 0.0 & 13.92 & 0.0 & 0.0 & 0.0 & 0.0 \\
+Bridge (bw50) & 0.0 & 0.0 & 14.39 & 0.0 & 11.49 & 0.0 & 201.78 \\
+\bottomrule
+\end{tabular}

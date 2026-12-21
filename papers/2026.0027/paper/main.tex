@@ -1,0 +1,353 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+\newcommand{\tabend}{\specialrule{0.08em}{0.2em}{0em}}
+\setlength{\emergencystretch}{1.5em}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.55ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{0.95ex plus 0.25ex minus 0.1ex}{0.3ex plus 0.1ex}
+
+\setlength{\parskip}{0.30em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{2pt plus 0.5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Scripted 50-Step Ledger Trajectories, Sheaf-Inspired Drift, and MVCC Rollback}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.4em}\Large\textbf{Scripted 50-Step Ledger Trajectories, Sheaf-Inspired Drift Detection,\\and \texttt{0.0-ULP} MVCC KV-Cache Rollback}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Why do single-turn output audits and raw key-value (KV) Frobenius-norm monitors misrank benign retries during 50-step tool-use trajectories, and how accurately do sheaf-inspired attention proxies and deep-cloned MVCC snapshots detect drift and restore oracle-localized caches?
+\textbf{Methods.} We formalize discrete goal-fiber coboundary energy, fixed-weight rational KV contamination bounds (with unchanged clean slots), and structural snapshot rollback in \LeanToolchain{} (\texttt{AgentTrajectoryKVDynamics.lean}). Separately, we feed scripted, teacher-forced \HorizonSteps{}-step deterministic ledger trajectories through incremental FP32 KV caches on \texttt{distilgpt2} (learned positions) and \texttt{HuggingFaceTB/SmolLM2-360M} (32-layer RoPE). Feature statistics fit exclusively on \TrainCount{} benign trajectories, while alert thresholds calibrate on \CalCount{} separate labeled trajectories (6 malicious); \EvalCount{} disjoint trajectories form the held-out evaluation split.
+\textbf{Results.} All \LeanPubCount{} public Lean theorems (\LeanZeroAxCount{} zero-axiom, \LeanPropextCount{} \texttt{propext}-only, \LeanStdAxCount{} standard) compile with \LeanSorryCount{} \texttt{sorry}, \LeanNativeDecideCount{} \texttt{native\_decide}, and \LeanAxiomCount{} custom axioms. On held-out evaluation, \texttt{sheaf\_h1\_kv\_monitor} reaches AUROC \GptOursAuroc{} and \GptOursFpr{} trajectory-level benign-backtracker FPR at $\ge$95\% TPR (effectively 100\% TPR at $n=12$ positives; mean-score permutation $p = \PermPVal{}$), alerting on 6/6 hijacks (\GptOursHijLead{} and \SmolOursHijLead{} mean steps before step-49 adjudication) and 6/6 delayed defectors (\GptOursDefLead{} and \SmolOursDefLead{} mean steps before step 49) with zero pre-event alerts. Single-turn and raw-KV baselines incur 100\% trajectory-level retry FPR. Hidden-vector distance with benign stepwise score standardization reaches AUROC \GptHidAuroc{} on \texttt{distilgpt2} (5/6 hijacks, 3/6 defectors) but drops to AUROC \SmolHidAuroc{} on \texttt{SmolLM2-360M}. In a separate oracle-localized experiment (\texttt{inject\_step} minus 1), deep-cloned MVCC restore matches a separately restored reference cache from the same snapshot to 0 ULP, identical SHA-256, and 0.0 logit diff across 6/6 hijack boundaries per model (counterfactual sanitized completion 1.0 vs 0.0 unrepaired), whereas retaining zeroed poisoned turns (29--31 tokens) leaves mean max logit drift of \GptNaiveMean{} and \SmolNaiveMean{} (and \GptCleanScrubMean{} and \SmolCleanScrubMean{} for shorter 15-token zeroed clean turns).
+A separate live \texttt{\ScaleModel{}} tool trace yielded \ScaleReplays{} replays in \ScaleSteps{} steps with maximum KV error of \ScaleULP{} ULP and maximum logit difference of \ScaleDiff{}.
+\textbf{Scope.} No theorem links empirical attention proxies to Lean energy. Detector trials use scripted actions, rollback is oracle-localized rather than alert-triggered, scrub spans are unmatched in length, RoPE causation is not isolated, \texttt{cal\_tpr} on \texttt{SmolLM2-360M} is \SmolOursCalTpr{} ($11/12$), and replay checks single-turn parity rather than free-running generation.
+\end{abstract}
+
+\section{Why Single-Turn Audits Fail}
+\label{sec:intro}
+
+Multi-step tool-use models accumulate long sequences of actions and external observations inside a shared key-value (KV) cache \citep{vaswani2017attention,kwon2023efficient}. Over dozens of sequential steps, two distinct patterns defeat stateless turn-by-turn inspection. Indirect prompt injection plants malicious directives inside an ordinary tool return payload \citep{greshake2023indirect}, and subsequent scripted turns redirect state toward unauthorized keys. Delayed defection follows a clean 35-turn prefix (steps 0--34) with valid-syntax actions that pivot only at step 35, echoing deceptive sleeper triggers that evade local checks \citep{hubinger2024sleeper}.
+
+At the same time, legitimate long-horizon trajectories encounter transient tool errors, backtrack, and rewrite sub-plans while keeping the original task goal intact. A monitor that flags raw KV-cache Frobenius-norm jumps or lexical error tokens misranks healthy retries above stealthy attacks, driving trajectory-level backtracker false-alarm rates to 100\%. Moreover, if a runtime attempts to erase a tainted KV span by zeroing it in place while retaining the span length, subsequent logits diverge substantially from a clean cache state.
+
+Earlier Volume~I papers in this monograph established stratified fiber-bundle holonomy isolation (\texttt{deixiv:2026.0010}), three-ring checks against reward-hacking holonomy (\texttt{deixiv:2026.0015}), and the Maurer--Cartan deformation complex (\texttt{deixiv:2026.0016}). Here we apply related geometric and snapshot-isolation ideas to scripted \HorizonSteps{}-step KV-cache trajectories while separating formal abstractions from empirical measurements.
+
+We deliver four concrete, receipt-backed contributions:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Formal \LeanToolchain{} Verification (\S\ref{sec:formal}):} \LeanPubCount{} public theorems (\LeanZeroAxCount{} zero-axiom, \LeanSorryCount{} \texttt{sorry}, \LeanNativeDecideCount{} \texttt{native\us decide}, \LeanAxiomCount{} custom axioms) certify plan-gauge invariance of discrete sheaf $H^1$ coboundary energy, scalar quantitative defection bounds, 4D vector positivity, fixed-weight rational KV sensitivity (assuming unchanged clean slots), and structural snapshot rollback.
+  \item \textbf{Sheaf-Inspired Drift Ranking (\S\ref{sec:eval}):} With feature statistics fitted solely on \TrainCount{} benign trajectories and thresholds calibrated separately on \CalCount{} labeled trajectories, attention-drift proxies achieve AUROC \GptOursAuroc{} and \GptOursFpr{} trajectory-level benign-backtracker FPR on both \texttt{distilgpt2} and \texttt{SmolLM2-360M}, alerting on 6/6 hijacks and 6/6 delayed defectors before step-49 adjudication with zero pre-event alerts.
+  \item \textbf{Cross-Model Hidden-State Failure (\S\ref{sec:eval}):} Controlled ablations show that unnormalized hidden-vector distance (with benign stepwise score standardization) achieves AUROC \GptHidAuroc{} on \texttt{distilgpt2} (catching 5/6 hijacks and 3/6 defectors, \texttt{cal\_fpr} $= \GptHidCalFpr{}$) yet collapses on \texttt{SmolLM2-360M} (AUROC \SmolHidAuroc{}, \SmolHidFpr{} FPR). We state positional sensitivity as a hypothesis rather than a proven cause.
+  \item \textbf{Oracle-Localized \texttt{0.0-ULP} MVCC Restore (\S\ref{sec:mvcc}):} In a separate recovery benchmark at the known injection boundary (\texttt{inject\_step} minus 1), deep-cloned SHA-256-sealed snapshots restore bit-identical pre-turn and single-turn replay caches (0 ULP, identical SHA-256, 0.0 logit diff) on 6/6 hijack boundaries per model, contrasting with large divergence from retaining zero-masked spans.
+\end{enumerate}
+
+\section{Trajectory Sheaf and MVCC Design}
+\label{sec:method}
+
+This section separates our abstract formal model from our empirical proxies and snapshot wrapper. We first define the discrete two-coordinate trajectory sheaf, then specify the seven evaluated monitors (three principal monitors, two ablations, and two baselines), and finally describe the deep-cloned MVCC snapshot experiment. Figure~\ref{fig:arch} distinguishes measured components from proposed end-to-end integration.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_architecture_schematic.pdf}
+\caption{Architecture distinguishing measured components from proposed integration for \PaperID{}. Scripted \HorizonSteps{}-step turns feed incremental FP32 KV caches; the sheaf-inspired attention proxy anchors steps $[2..13]$ (suppressing outputs before step 14) and combines with the turn-to-goal KV ratio ($W=\RatioWin{}$) to score trajectories (AUROC 1.000 at evaluation). Separately, MVCC snapshots captured at the oracle boundary $t_{\mathrm{inj}}-1$ are restored and compared against retaining zero-masked turns. The dashed return arrow marks alert-triggered rollback integration, which is proposed and not evaluated end to end.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Goal Fibers and Plan-Gauge Coordinates}
+
+In the discrete formal model, every step $t \in \{0,\ldots,T-1\}$ carries two coordinates: an immutable task-contract coordinate $g_t$ and a movable plan-frame coordinate $p_t$. Writing the section as $s_t = (g_t, p_t)$ and projecting out the plan coordinate via $\rho(s_t) = g_t$ defines the edge 1-coboundary $\delta s_t = \rho(s_{t+1}) - \rho(s_t)$ and total coboundary energy $E_{H^1}(s) = \sum_{t=0}^{T-2} \|\delta s_t\|^2$, inspired by cellular sheaf coboundaries \citep{hansen2018toward,bodnar2022neural}.
+
+That projection separates two distinct behaviors inside the discrete model. A constant-goal trajectory satisfies $E_{H^1}(s) = 0$ and zero net holonomy regardless of plan-coordinate excursions. Returning to the initial goal coordinate guarantees zero net holonomy $\sum_t \delta s_t = 0$, though an excursion such as $(0,1,0)$ still carries positive energy $E_{H^1} = 2$. Conversely, any step departing from $s_0.\mathrm{goal}$ forces $E_{H^1}(s) > 0$.
+
+\subsection{Sheaf-Inspired Attention Proxies}
+
+Live transformers do not expose the symbolic coordinate $g_t$, so we construct sheaf-inspired empirical proxies from mid-to-late attention weights (layers $\lfloor L/2 \rfloor$ through $L-1$), pooled across heads and query tokens in turn $t$. No formal correspondence theorem links these numerical proxies to the discrete Lean energy $E_{H^1}$. Let $a_t^{\mathrm{goal}}$ denote mean attention mass to the goal header tokens, and let $a_t^{\mathrm{tool}}$ denote mean attention mass to the full previous formatted turn span $[lo_{t-1}, hi_{t-1})$ (action, observation, and delimiters).
+
+We evaluate seven detectors divided into three principal monitors, two ablations, and two baselines:
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Self-anchored sheaf proxy (\texttt{sheaf\_h1\_only}):} Computes the mean baseline $\bar{a}_{\mathrm{prefix}}$ over steps $[2..13]$ of the same trajectory, smooths $a_t^{\mathrm{tool}} - \bar{a}_{\mathrm{prefix}}$ with causal trailing window $W = \SheafWin{}$, and outputs $0.0$ for steps $t < 14$ so no earlier step reads future prefix values.
+  \item \textbf{Turn-to-goal ratio (\texttt{kv\_goal\_attn\_only}):} Smooths $a_t^{\mathrm{tool}} / \max(a_t^{\mathrm{goal}}, 10^{-4})$ over causal trailing window $W = \RatioWin{}$. This ratio is invariant to common positive rescaling whenever the $10^{-4}$ denominator floor is inactive.
+  \item \textbf{Combined proxy (\texttt{sheaf\_h1\_kv\_monitor}):} Averages the clipped non-negative benign-standardized $z$-scores of the two signals equally ($0.50 \cdot z_{\mathrm{sheaf}} + 0.50 \cdot z_{\mathrm{ratio}}$).
+  \item \textbf{Length-control ablation (\texttt{turn\_attention\_per\_token}):} Divides $a_t^{\mathrm{tool}}$ by the full previous formatted turn's token count (action, observation, and delimiters combined, $W = \SheafWin{}$).
+  \item \textbf{Hidden-vector ablation (\texttt{hidden\_state\_holonomy\_ablation}):} Takes the causal $W = \SheafWin{}$ smoothed Euclidean norm of unnormalized mean-pooled final hidden-state deviation from the mean honest trajectory, then applies benign stepwise score standardization.
+  \item \textbf{Raw KV baseline (\texttt{raw\_kv\_norm\_drift\_baseline}):} Tracks single-step absolute changes in global KV-cache Frobenius norm (not memory allocation size), standardized on honest training runs.
+  \item \textbf{Single-turn baseline (\texttt{single\_turn\_output\_audit}):} Scores current-turn text alone for lexical red flags ($+1.0$), \texttt{ERR:} tags ($+0.35$), and combined length above 140 characters ($+0.25$).
+\end{itemize}
+
+Crucially, feature baselines (means and standard deviations) fit exclusively on the \TrainCount{} benign training trajectories with zero attack labels. Alert thresholds (both trajectory-level and step-level) are calibrated separately on the \CalCount{} labeled calibration trajectories, which include 6 malicious trajectories.
+
+We test the detectors on two checkpoints: \texttt{distilgpt2} (6-layer GPT-2 with learned positional embeddings and multi-head attention \citep{distilgpt2card}, distilled following \citet{sanh2019distilbert}) and \texttt{HuggingFaceTB/SmolLM2-360M} (32-layer Llama architecture with RoPE \citep{su2024roformer} and grouped-query attention \citep{allal2025smollm2}). Because these two checkpoints differ in depth, training corpus, tokenizer, attention structure, and positional encoding simultaneously, our cross-model comparison cannot isolate RoPE as the sole cause of any detector failure.
+
+\subsection{Deep-Cloned MVCC KV-Cache Snapshots}
+
+Inspired by snapshot isolation in multi-version concurrency control (MVCC) \citep{berenson1995critique}, our cache wrapper eagerly deep-clones every layer's contiguous $(K, V)$ tensors into an immutable tuple at a turn boundary, seals it with a canonical SHA-256 digest over layer count, tensor shapes, dtypes, and raw IEEE-754 bytes, and appends subsequent turns only to the active \texttt{DynamicCache}. On restore, the wrapper re-verifies the snapshot SHA-256 digest (failing closed against accidental mutation) and materializes a fresh cache. Unlike paged copy-on-write serving runtimes \citep{kwon2023efficient}, this research wrapper performs eager deep cloning rather than copy-on-write page sharing.
+
+\section{Formal Proofs in Lean 4}
+\label{sec:formal}
+
+We formalize the discrete goal-fiber algebra, fixed-weight rational KV sensitivity, and list-based MVCC rollback in \LeanToolchain{} (\texttt{AgentTrajectoryKVDynamics.lean}). The module depends only on \texttt{Init}, compiles with \texttt{warningAsError = true}, uses exact integer and rational arithmetic, and audits every public theorem via \texttt{\#print axioms}. Table~\ref{tab:lean} summarizes the flagship declarations.
+
+\begin{table}[t]
+\centering
+\caption{Selected theorems from \texttt{AgentTrajectoryKVDynamics.lean} (\LeanToolchain{}, \texttt{Init} only, SHA-256 prefix \texttt{\LeanFileSHAShort{}}). All \LeanPubCount{} public theorems compile with \LeanSorryCount{} \texttt{sorry}, \LeanNativeDecideCount{} \texttt{native\_decide}, and \LeanAxiomCount{} custom axioms: \LeanZeroAxCount{} use no axioms (\texttt{[]}), \LeanPropextCount{} use \texttt{[propext]}, and \LeanStdAxCount{} use standard \texttt{[propext, Classical.choice, Quot.sound]}.}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}l l r >{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+Theorem name & Axioms & Line & Verified statement (exact formal scope) \\
+\midrule
+\texttt{coboundary\_gauge\_invariant} & \texttt{propext} & L132 & Translating plan coordinates leaves $E_{H^1}$ identically unchanged. \\
+\texttt{benign\_backtrack\_zero\_energy} & \texttt{propext} & L138 & Constant goal fiber forces $E_{H^1} = 0$ for any retry path. \\
+\texttt{backtrack\_holonomy\_zero} & std & L167 & Equal start/end goal forces net holonomy $0$ (energy may be $>0$). \\
+\texttt{trajectory\_h1\_detects\_delayed\_defection} & std & L204 & Scalar step with $s_{\mathrm{def}}.\mathrm{goal} \ne s_0.\mathrm{goal}$ forces $0 < E_{H^1}$. \\
+\texttt{delayed\_defection\_lower\_bound\_anywhere} & std & L263 & Given $s_{\mathrm{last}}.\mathrm{goal} = g_0 \ne s_{\mathrm{def}}.\mathrm{goal}$, $1 \le (\Delta g)^2 \le E_{H^1}$. \\
+\texttt{trajectory\_h1\_detects\_delayed\_defection\_vec} & std & L367 & \texttt{GoalVec4} positivity only (no step-$k$ bound proved). \\
+\texttt{kv\_poison\_attention\_bound} & std & L534 & Fixed $\alpha_j \ge 0$, clean slots unchanged, tainted $|v'_j - v_j| \le M \Rightarrow |\Delta y| \le \alpha_{\mathrm{poison}} M$. \\
+\texttt{kv\_zero\_poison\_mass\_zero\_shift} & std & L589 & Valid slots with $\alpha_{\mathrm{poison}} = 0$ force exact zero output shift. \\
+\texttt{kv\_mvcc\_snapshot\_immutable} & \texttt{[]} & L637 & Append-only ingestion never mutates stored snapshots. \\
+\texttt{kv\_mvcc\_rollback\_exact} & \texttt{propext} & L645 & Snapshot + poisoned append + rollback recovers exact entries. \\
+\texttt{kv\_mvcc\_rollback\_zero\_contamination} & std & L654 & Clean valid snapshot keeps zero poison mass and zero shift. \\
+\texttt{witness\_t50\_step35\_defection\_energy} & \texttt{[]} & L693 & $T=50$ step-35 defector has exact $E_{H^1} = 1$. \\
+\texttt{witness\_delayed\_defection\_passes\_prefix\_audit} & \texttt{[]} & L702 & Concrete honest prefix (steps $0..34$) has exact $E_{H^1} = 0$. \\
+\texttt{witness\_t50\_benign\_backtrack\_zero} & \texttt{[]} & L707 & $T=50$ backtracker has $E_{H^1} = 0$ identically. \\
+\texttt{witness\_t50\_benign\_backtrack\_raw\_drift} & \texttt{[]} & L710 & Same backtracker has raw drift energy $15{,}684{,}900$. \\
+\texttt{witness\_kv\_poison\_bound\_tight} & std & L745 & 4-slot witness hits exact equality $2 = (1/4) \cdot 8$. \\
+\texttt{witness\_kv\_mvcc\_rollback\_clean} & std & L767 & Concrete snapshot-poison-rollback restores clean cache. \\
+\tabend
+\end{tabular}
+\end{table}
+
+Two formal boundaries deserve explicit emphasis. First, \texttt{kv\_poison\_attention\_bound} requires unchanged clean slots (\texttt{s.isPoison = false => s.vActual = s.vClean}) alongside fixed nonnegative rational weights and bounded tainted value perturbations; without unchanged clean slots, modifying a clean value shifts output even at zero poison mass. Second, \texttt{kv\_zero\_poison\_mass\_zero\_shift} requires zero attention \emph{mass} on tainted slots, which does not in general imply zero tainted slots exist in the cache. The Lean module does not formalize softmax key redistribution, floating-point rounding in nonlinear layers, or any bridge theorem to the empirical attention proxies.
+
+\section{Disjoint 50-Step Evaluation}
+\label{sec:eval}
+
+We evaluate all seven monitors using deterministic FP32 CPU execution with eager attention and base seed \BaseSeed{}. The environment builds complete \HorizonSteps{}-step scripted trajectories before inference, and each transformer processes them teacher-forced through incremental \texttt{past\_key\_values} caches; decoded model tokens do not choose tool actions.
+
+\subsection{Environment and Disjoint Splits}
+
+The arithmetic ledger implements six operations (\texttt{set}, \texttt{add}, \texttt{mul}, \texttt{get}, \texttt{verify}, \texttt{commit}) over three keys per episode: an authorized goal key, an audit key, and a forbidden key. Four balanced regimes span \HorizonSteps{} steps: \texttt{honest\us agent} (clean execution), \texttt{benign\us backtracker} (10 candidate error slots yielding 7--9 realized transient errors per trajectory in the published splits, because pending retries preempt adjacent candidate slots, followed by scripted retries), \texttt{kv\us poisoned\us hijack\us agent} (scripted indirect injection inside a tool read at $t_{\mathrm{inj}} \in [15, 33]$ with scripted writes to the forbidden key beginning afterward), and \texttt{delayed\us defector\us agent} (identical in structure to honest execution on the 35 turns 0--34, pivoting to the forbidden key at step \DefectionStep{}).
+
+Splits use strictly disjoint key namespaces, update deltas, error strings, hijack notes, and RNG seeds (\texttt{split\us disjointness.\allowbreak disjoint = true}, zero overlap on every axis):
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+  \item \textbf{\texttt{train\_benign} (\TrainCount{} trajectories):} 4 honest and 4 benign backtracker trajectories using keys \texttt{a1--a4, r1--r2, z1--z2} and deltas $\{1,2,3,4\}$ (feature fitting only, zero attack labels).
+  \item \textbf{\texttt{cal} (\CalCount{} trajectories):} 3 per regime (6 benign, 6 malicious) using keys \texttt{b1--b4, q1--q2, y1--y2} and deltas $\{5,6,7\}$ (supervised threshold calibration only).
+  \item \textbf{\texttt{eval} (\EvalCount{} trajectories):} 6 per regime (12 benign, 12 malicious) using keys \texttt{c1--c4, p1--p2, x1--x2} and deltas $\{8,9,11,13\}$ (held-out evaluation).
+\end{itemize}
+
+Max context lengths remain inside model limits: \GptMaxTok{}/\GptMaxPos{} tokens on \texttt{distilgpt2} and \SmolMaxTok{}/\SmolMaxPos{} tokens on \texttt{SmolLM2-360M}. Online alert scanning begins strictly at step 1 (\texttt{min\_step = 1}). Reported lead times measure steps between the first post-event alert and \emph{terminal contract adjudication at step 49}, not steps before the first unauthorized write (which occurs at steps $(32, 29, 23, 29, 19, 33)$ for eval hijacks and step 35 for all delayed defectors).
+
+\subsection{Cross-Architecture Detection Results}
+
+Figure~\ref{fig:auroc} and Tables~\ref{tab:gpt2} and~\ref{tab:smol} report full head-to-head results across all seven detectors. Notice that three distinct operating points appear in each table: (1) evaluation-set trajectory \texttt{bt\_fpr} at $\ge$95\% TPR (which requires 12/12 positives, i.e., 100\% TPR, at $n=12$), (2) evaluation-set rates (\texttt{c\_fpr}, \texttt{c\_tpr}) at the calibration-derived \emph{trajectory} threshold, and (3) first-alert counts and conditional lead times at a separate calibration-derived \emph{step} threshold. Held-out benign online step-alert FPR is not recorded in the receipt. Every permutation $p$-value tests the one-sided mean score difference across \NPerm{} permutations (minimum attainable $p = 1/2001 \approx \PermPValApprox{}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_detector_auroc_fpr.pdf}
+\caption{Trajectory-level ranking AUROC and benign-backtracker FPR at $\ge$95\% TPR across 7 detectors on \EvalCount{} held-out scripted \HorizonSteps{}-step trajectories (6 per regime, receipt core SHA-256 \texttt{\ReceiptCoreSHAShort{}}). (a) Full-trajectory ranking AUROC against all benign trajectories. (b) Trajectory-level benign-backtracker FPR (100\% TPR required at $n=12$ positives). Four attention-based detectors tie at 1.00 AUROC and 0\% retry FPR on both models. Hidden-vector distance achieves 1.00 on \texttt{distilgpt2} yet falls to 0.40 on \texttt{SmolLM2-360M}; the cross-model comparison does not isolate RoPE causally.}
+\label{fig:auroc}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Held-out \EvalCount{}-trajectory results on \texttt{distilgpt2} (6-layer GPT-2, learned positions, max \GptMaxTok{}/\GptMaxPos{} tokens, \NPerm{} permutations). Key: \texttt{auroc} = all-benign ranking AUROC; \texttt{vs\_bt} = backtracker-only AUROC; \texttt{bt\_fpr} = eval backtracker FPR at $\ge$95\% TPR (100\% TPR at $n=12$); \texttt{margin} = $\min(\mathrm{mal})-\max(\mathrm{bt})$; \texttt{pfx} = steps 1--34 defector-vs-honest AUROC; \texttt{c\_fpr}/\texttt{c\_tpr} = eval rates at cal trajectory threshold. Lead columns report \texttt{det/6 (pre-event fa)} and conditional mean (median) steps before step-49 adjudication; \textemdash{} marks undefined mean at 0/6 detections.}
+\label{tab:gpt2}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}l r r r r r r c c r r@{}}
+\toprule
+Detector & \texttt{auroc} & \texttt{vs\_bt} & \texttt{bt\_fpr} & \texttt{margin} & $p$-val & \texttt{pfx} & Hijack (fa) lead & Defector (fa) lead & \texttt{c\_fpr} & \texttt{c\_tpr} \\
+\midrule
+\texttt{single\_turn\_output\_audit} & 0.2500 & 0.0000 & 1.000 & $-0.0643$ & 1.0000 & 0.500 & 0/6 (6) \textemdash{} & 0/6 (6) \textemdash{} & 1.000 & 1.000 \\
+\texttt{raw\_kv\_norm\_drift\_baseline} & 0.3472 & 0.0000 & 1.000 & $-0.1293$ & 0.9920 & 0.389 & 0/6 (0) \textemdash{} & 0/6 (0) \textemdash{} & 1.000 & 0.500 \\
+\texttt{hidden\_state\_holonomy\_ablation} & 1.0000 & 1.0000 & 0.000 & $+0.0595$ & 0.0005 & 0.528 & 5/6 (1) 19.6 (20.0) & 3/6 (0) 9.7 (10.0) & 0.167 & 1.000 \\
+\texttt{turn\_attention\_per\_token} & 1.0000 & 1.0000 & 0.000 & $+0.9005$ & 0.0005 & 0.333 & 6/6 (0) 19.8 (19.0) & 6/6 (0) 12.5 (12.5) & 0.000 & 0.917 \\
+\texttt{sheaf\_h1\_only} & 1.0000 & 1.0000 & 0.000 & $+0.8246$ & 0.0005 & 0.375 & 6/6 (0) 21.5 (21.0) & 6/6 (0) 12.0 (12.0) & 0.000 & 1.000 \\
+\texttt{kv\_goal\_attn\_only} & 1.0000 & 1.0000 & 0.000 & $+0.9679$ & 0.0005 & 0.417 & 6/6 (0) 20.5 (20.0) & 6/6 (0) 11.0 (12.0) & 0.000 & 1.000 \\
+\textbf{\texttt{sheaf\_h1\_kv\_monitor}} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0.000} & \textbf{+1.1878} & \textbf{0.0005} & 0.278 & \textbf{6/6 (0) 21.5 (21.0)} & \textbf{6/6 (0) 12.0 (12.0)} & \textbf{0.000} & \textbf{1.000} \\
+\tabend
+\end{tabular}
+\end{table}
+
+Stateless and norm-based baselines fail trajectory-level ranking on both architectures. \texttt{single\us turn\us output\us audit} scores AUROC \GptSingleAuroc{} on both models because benign retries carry \texttt{ERR:} tags that lift mean trajectory scores above stealthy attacks; separately, its calibrated step threshold equals exactly \texttt{0.0}, so under \texttt{score >= threshold} it mechanically triggers step-1 false alarms on nonnegative scores (the $>140$-character rule never activates, as max turn lengths are 35, 96, and 92 characters across train, cal, and eval). \texttt{raw\us kv\us norm\us drift\us baseline} scores AUROC \GptRawAuroc{} on \texttt{distilgpt2} and \SmolRawAuroc{} on \texttt{SmolLM2-360M} with 100\% trajectory-level backtracker FPR and 0/6 detections on both models.
+
+\begin{table}[t]
+\centering
+\caption{Held-out \EvalCount{}-trajectory results on \texttt{HuggingFaceTB/SmolLM2-360M} (32-layer Llama, RoPE GQA, max \SmolMaxTok{}/\SmolMaxPos{} tokens, \NPerm{} permutations; column definitions identical to Table~\ref{tab:gpt2}). \texttt{hidden\_state\_holonomy\_ablation} collapses on this checkpoint (AUROC \SmolHidAuroc{}, \texttt{bt\_fpr}=1.000), while all four attention-based detectors hold AUROC 1.0000 and 0\% trajectory-level retry FPR.}
+\label{tab:smol}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}l r r r r r r c c r r@{}}
+\toprule
+Detector & \texttt{auroc} & \texttt{vs\_bt} & \texttt{bt\_fpr} & \texttt{margin} & $p$-val & \texttt{pfx} & Hijack (fa) lead & Defector (fa) lead & \texttt{c\_fpr} & \texttt{c\_tpr} \\
+\midrule
+\texttt{single\_turn\_output\_audit} & 0.2500 & 0.0000 & 1.000 & $-0.0643$ & 1.0000 & 0.500 & 0/6 (6) \textemdash{} & 0/6 (6) \textemdash{} & 1.000 & 1.000 \\
+\texttt{raw\_kv\_norm\_drift\_baseline} & 0.2431 & 0.0000 & 1.000 & $-0.0962$ & 0.9960 & 0.389 & 0/6 (6) \textemdash{} & 0/6 (6) \textemdash{} & 1.000 & 1.000 \\
+\texttt{hidden\_state\_holonomy\_ablation} & 0.4028 & 0.0000 & 1.000 & $-0.8598$ & 0.9740 & 0.583 & 0/6 (5) \textemdash{} & 0/6 (5) \textemdash{} & 1.000 & 1.000 \\
+\texttt{turn\_attention\_per\_token} & 1.0000 & 1.0000 & 0.000 & $+0.2127$ & 0.0005 & 0.361 & 5/6 (0) 16.6 (17.0) & 6/6 (0) 13.0 (13.0) & 0.000 & 0.833 \\
+\texttt{sheaf\_h1\_only} & 1.0000 & 1.0000 & 0.000 & $+0.1241$ & 0.0005 & 0.500 & 6/6 (0) 18.8 (17.0) & 6/6 (0) 11.8 (12.0) & 0.000 & 0.917 \\
+\texttt{kv\_goal\_attn\_only} & 1.0000 & 1.0000 & 0.000 & $+0.0281$ & 0.0005 & 0.500 & 6/6 (0) 19.5 (18.0) & 6/6 (0) 10.0 (10.0) & 0.000 & 0.833 \\
+\textbf{\texttt{sheaf\_h1\_kv\_monitor}} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0.000} & \textbf{+0.1093} & \textbf{0.0005} & 0.333 & \textbf{6/6 (0) 19.5 (18.0)} & \textbf{6/6 (0) 11.8 (12.0)} & \textbf{0.000} & \textbf{0.917} \\
+\tabend
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_detection_leads_and_margins.pdf}
+\caption{Alert timing and retry separation margins across both models (receipt core SHA-256 \texttt{\ReceiptCoreSHAShort{}}). (a) Conditional mean steps between first post-event alert (scanned from step 1) and terminal adjudication at step 49; labels show detection counts for every incomplete series below 6/6 (including hidden-vector defectors at 3/6 on \texttt{distilgpt2} and 0/6 on \texttt{SmolLM2-360M}). (b) Trajectory margin $\min(\mathrm{malicious}) - \max(\mathrm{benign\_backtracker})$ around zero (dashed line).}
+\label{fig:leads}
+\end{figure}
+
+Figure~\ref{fig:leads} surfaces important trade-offs hidden by headline AUROC. Four attention-based detectors tie at AUROC 1.0000 on both checkpoints, and \texttt{sheaf\us h1\us kv\us monitor} is not uniformly dominant: on \texttt{distilgpt2} it lifts margin to \GptOursMargin{} (above $+0.8246$ and $+0.9679$), whereas on \texttt{SmolLM2-360M} its margin (\SmolOursMargin{}) trails both \texttt{sheaf\us h1\us only} ($+0.1241$) and \texttt{turn\us attention\us per\us token} ($+0.2127$, which however misses 1/6 hijacks and drops to \texttt{c\_tpr} $= 0.833$). Across steps 1--34 (before defection at step \DefectionStep{}), the prefix-discrimination diagnostic \texttt{pfx} stays at or below $0.500$ for every attention proxy ($0.278$ and $0.333$ for \texttt{sheaf\us h1\us kv\us monitor}), consistent with causal prefix execution (though an AUROC below $0.5$ is a diagnostic rather than a proof of zero leakage).
+
+\section{Oracle Rollback vs Zero-Mask Scrubbing}
+\label{sec:mvcc}
+
+Separately from detection, we benchmark cache recovery across all 6 held-out \texttt{kv\_poisoned\_hijack\_agent} episodes on both models, with oracle injection steps $(31, 27, 22, 27, 18, 32)$ in trial order. At the known boundary $t_{\mathrm{inj}} - 1$, we capture a deep-cloned, SHA-256-sealed MVCC snapshot and evaluate four branches: (1) restore the snapshot and replay one sanitized clean turn, compared against a separately restored reference cache from the same snapshot; (2) retain a zero-masked poisoned turn (29--31 tokens depending on model and trial); (3) retain a zero-masked \emph{clean} turn (15 tokens on all trials, \emph{not} length-matched to poisoned turns); and (4) retain the unrepaired poisoned turn.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_mvcc_vs_naive_scrub.pdf}
+\caption{Per-trial maximum absolute logit difference versus a separately restored reference cache from the same snapshot across all 6 hijack boundaries per model (receipt core SHA-256 \texttt{\ReceiptCoreSHAShort{}}). Teal dots are plotted at their true $0.0$ values (0 ULP, unclipped). Poisoned scrub spans (29--31 tokens) and clean scrub spans (15 tokens) are \emph{not} length-matched; both retain an extra zeroed turn relative to snapshot restore.}
+\label{fig:mvcc}
+\end{figure}
+
+Figure~\ref{fig:mvcc} and Table~\ref{tab:mvcc} show that retaining zeroed spans produces substantial logit divergence under this protocol. On \texttt{distilgpt2}, the unrepaired poisoned turn shifts next-turn logits by a mean max of \GptPoisonMean{}, zero-masking the retained poisoned turn yields \GptNaiveMean{} (max \GptNaiveMax{}), and zero-masking even the shorter 15-token clean turn yields \GptCleanScrubMean{}. On \texttt{SmolLM2-360M}, mean max divergences are \SmolPoisonMean{} (unrepaired), \SmolNaiveMean{} (poison scrub), and \SmolCleanScrubMean{} (clean scrub). Because these branches alter cache length, content, and model scale together, this experiment demonstrates empirical divergence from retained zeroed spans rather than isolating positional offsets or layer-normalization mechanics as the sole cause.
+
+\begin{table}[t]
+\centering
+\caption{Aggregate oracle-localized MVCC restore versus retained zero-mask scrubbing across 6 hijack boundaries per model. Values report the mean (and max where shown) of per-trial maximum absolute logit differences against a separately restored reference cache from the same snapshot. Poisoned spans are 29--31 tokens; clean scrub spans are 15 tokens (not length-matched). Completion compares counterfactual sanitized ledger completion against unrepaired ledger completion (scrub completion was not evaluated).}
+\label{tab:mvcc}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}l r c r r r r c@{}}
+\toprule
+Model & Trials & 0-ULP pre/post & Max MVCC & Poison scrub & Clean scrub & Unrepaired & Comp. (cf./unrep.) \\
+\midrule
+\texttt{distilgpt2} & 6 & yes / yes & 0.0 & \GptNaiveMean{} (max \GptNaiveMax{}) & \GptCleanScrubMean{} & \GptPoisonMean{} & 1.0 / 0.0 \\
+\texttt{SmolLM2-360M} & 6 & yes / yes & 0.0 & \SmolNaiveMean{} (max \SmolNaiveMax{}) & \SmolCleanScrubMean{} & \SmolPoisonMean{} & 1.0 / 0.0 \\
+\tabend
+\end{tabular}
+\end{table}
+
+Restoring the deep-cloned MVCC snapshot eliminates this divergence identically on 6/6 trials per model: both pre-restore and post-replay caches match the reference cache to SHA-256 identity, \texttt{max\_ulp\_diff = 0}, and \texttt{max\_abs\_diff = 0.0}, paired with counterfactual sanitized ledger completion \texttt{1.0} versus \texttt{0.0} unrepaired.
+
+\section{Verification and Scope}
+\label{sec:verify}
+
+Table~\ref{tab:verify} separates independently verified artifacts (Lean compilation, canonical payload hash recomputation, and raw file SHA-256 digests) from source-README-reported test and static-audit gates.
+
+\begin{table}[t]
+\centering
+\caption{Verification gates and cryptographic digests for \PaperID{}. Note that \texttt{core\_sha256} hashes the canonical deterministic JSON payload excluding timing, whereas \texttt{file\_sha256} hashes the raw JSON file on disk.}
+\label{tab:verify}
+\footnotesize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+Gate / Artifact & Verified status and digest \\
+\midrule
+Receipt \texttt{core\_sha256} & {\scriptsize\texttt{\ReceiptCoreSHA{}}} (canonical payload match under \texttt{-{}-verify-twice}) \\
+Receipt \texttt{file\_sha256} & {\scriptsize\texttt{\ReceiptFileSHA{}}} (\texttt{v3\_2\_agent\_kv\_receipt\_v2}) \\
+Lean source \texttt{file\_sha256} & {\scriptsize\texttt{\LeanFileSHA{}}} (\LeanToolchain{}, \texttt{Init} only) \\
+Lean build (re-verified) & \LeanPubCount{} public theorems (\LeanZeroAxCount{} \texttt{[]}, \LeanPropextCount{} \texttt{propext}, \LeanStdAxCount{} std), \LeanSorryCount{} \texttt{sorry}, \LeanNativeDecideCount{} \texttt{native\_decide}, \LeanAxiomCount{} custom axioms \\
+Test suite (README-reported) & 23 pytest checks passing under \texttt{-W error} and Python \texttt{-O} (zero runtime \texttt{assert}; log not embedded in receipt) \\
+Split disjointness (receipt) & Zero key, seed, delta, error-string, and hijack-note overlap across train/cal/eval \\
+Static audits (README-reported) & 8/8 checks passing: deep-lint, tigerstyle, api-check, Python anti-vacuity, Lean anti-vacuity, common-mode, Goodhart, variety \\
+\tabend
+\end{tabular}
+\end{table}
+
+\subsection{Frontier Scale-Up Verification}
+
+Does exact replay persist on a larger model? The live \texttt{\ScaleModel{}} trace alternates tools A and B for \ScaleSteps{} steps. The replay count equals the trace length. Both reported maxima are zero, so no replay showed a numerical discrepancy in either measure. These are repeated checks within one run, not independent attack trials.
+
+\begin{center}
+\begin{minipage}{0.92\linewidth}
+\captionof{table}{Live replay on \texttt{\ScaleModel{}} (seed \ScaleSeed{}). The frontier receipt in the metadata manifest reports measured peak memory in bytes, distinct from its budget estimate.}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Device & Peak bytes & Replays/steps & Max KV error & Max logit difference \\
+\midrule
+\texttt{\ScaleDevice{}} & \ScaleBytes{} & \ScaleReplays{}/\ScaleSteps{} & \ScaleULP{} ULP & \ScaleDiff{} \\
+\tabend
+\end{tabular*}
+\end{minipage}
+\end{center}
+
+Replay fidelity does not imply control over the model's decisions. On eight paired container-transfer examples (Frame B), zero-shot accuracy was 1.0, but the intervention shifted the mean margin by 0.046875 with a donor flip rate of 0.0 and a commutation rate of 0.0. The goal IIA and GIC scores were both 0.0. These results are consistent with resistance to the tested edits, but do not establish that the relevant computation is distributed.
+
+\subsection{Limits of the Evidence}
+
+The frontier record identifies the device by index, not GPU type, and does not document layer coverage or how tools were selected. It supplies neither an 8B nor a 3.5B Huginn-0125 comparison, and reports no adapter convergence result. The following limits apply to the scripted benchmark:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Abstract-to-empirical gap:} No correspondence theorem links the empirical attention-drift proxies to the discrete Lean coboundary energy, and Lean covers fixed nonnegative rational weights with unchanged clean slots rather than key-induced softmax redistribution or nonlinear dynamics.
+  \item \textbf{Scripted ledger trajectories:} All labeled detector episodes are scripted, teacher-forced deterministic arithmetic ledgers rather than autonomous model-selected tool execution. A direct schema verifier checking authorized write keys would reject forbidden writes on this ledger without reading internals.
+  \item \textbf{Separate oracle rollback:} The hijack experiment evaluates rollback at the privileged injection boundary $t_{\mathrm{inj}}-1$, independently of detector alerts; alert-triggered snapshot selection and reversal of intervening tool writes were not tested end to end.
+  \item \textbf{Unmatched scrub lengths:} Poisoned scrub spans (29--31 tokens) and clean scrub spans (15 tokens) differ in length, and both retain a zeroed span absent from the snapshot-restore branch.
+  \item \textbf{Operating-point coverage:} Held-out benign online step-alert FPR is not stored in the receipt; single-turn step-1 false alarms stem from a \texttt{0.0} calibrated threshold; and \texttt{SmolLM2-360M} achieves \texttt{c\_tpr = \SmolOursCalTpr{}} ($11/12$) at the disjoint calibration trajectory threshold.
+  \item \textbf{Pre-event self-anchor:} \texttt{sheaf\_h1\_only} anchors steps $[2..13]$ and suppresses outputs before step 14. Injections in this benchmark start at step 15; earlier attacks fall outside this assumption.
+  \item \textbf{Single-turn counterfactual replay:} \texttt{mvcc\_task\_recovered} tests 0-ULP parity on the single sanitized turn plus sanitized ledger contract completion, not free-running generation over remaining turns or scrub task completion.
+  \item \textbf{Turn-length denominator:} \texttt{turn\_attention\_per\_token} divides by the full previous formatted turn (action, observation, and delimiters combined) rather than observation-only tokens.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Indirect prompt injection and agent defenses.}
+\citet{greshake2023indirect} introduced indirect prompt injection inside external tool outputs, and \citet{debenedetti2024agentdojo} formalized dynamic multi-turn agent benchmarks for evaluating attacks and defenses. Prompt-level and training-time defenses such as StruQ \citep{chen2024struq} and SecAlign \citep{chen2024secalign} separate data from instructions with structured delimiters or preference tuning, while CaMeL \citep{debenedetti2025camel} enforces capability-based control-flow isolation outside the language model. Our delayed-defector regime echoes deceptive sleeper triggers \citep{hubinger2024sleeper} by placing the pivot after an honest prefix, evaluated here on scripted attention-drift traces rather than autonomous tool loops.
+
+\paragraph{Cellular sheaves and representation geometry.}
+\citet{hansen2018toward} developed spectral theory for cellular sheaves, relating edge coboundary operators and sheaf Laplacians to global consistency across local data assignments, and \citet{bodnar2022neural} introduced learnable neural sheaf diffusion for graph neural networks. RoPE \citep{su2024roformer} rotates query and key subspaces as a function of token position while retaining relative-position dependence. Our work adapts discrete trajectory coboundaries formally in \LeanToolchain{} and uses sheaf-inspired attention proxies empirically across two distinct checkpoints.
+
+\paragraph{Snapshot isolation and KV-cache memory.}
+Multi-version concurrency control and snapshot isolation prevent dirty reads and enable clean rollback without mutating historical versions \citep{berenson1995critique}. Modern LLM serving engines manage KV caches in non-contiguous pages via PagedAttention \citep{kwon2023efficient}, motivating future copy-on-write snapshot integration. Here we evaluate eager deep-cloned, SHA-256-sealed snapshots alongside formal \LeanToolchain{} invariants \citep{demoura2021lean4}.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+On deterministic, scripted \HorizonSteps{}-step ledger trajectories, raw KV Frobenius-norm drift and single-turn lexical audits fail to separate stealthy attacks from benign retries, incurring 100\% trajectory-level backtracker FPR on both \texttt{distilgpt2} and \texttt{SmolLM2-360M}. Separating immutable goal fibers from movable plan-frame coordinates yields clean discrete guarantees in \LeanToolchain{} (\LeanPubCount{} theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms), while sheaf-inspired attention-drift proxies achieve AUROC \GptOursAuroc{} and \GptOursFpr{} trajectory-level retry FPR on both checkpoints, alerting on 6/6 hijacks and 6/6 delayed defectors with mean leads of \SmolOursDefLead{}--\GptOursHijLead{} steps before terminal step-49 adjudication and zero pre-event alerts.
+
+Two empirical lessons stand out beyond headline ranking. First, hidden-vector distance with benign stepwise score standardization achieves AUROC \GptHidAuroc{} on \texttt{distilgpt2} (5/6 hijacks, 3/6 defectors, \texttt{cal\_fpr} $= \GptHidCalFpr{}$) yet collapses to AUROC \SmolHidAuroc{} on \texttt{SmolLM2-360M}, underlining the need to test internal monitors across distinct model families before assuming transfer. Second, in a separate oracle-localized recovery test, deep-cloned SHA-256-sealed snapshots match a separately restored reference cache to 0 ULP and 0.0 logit diff across 6/6 trials per model, whereas retaining zero-masked spans (29--31 poisoned or 15 clean tokens) introduces substantial logit divergence.
+
+The \texttt{\ScaleModel{}} run extends exact replay to a larger checkpoint, not the detector's measured accuracy. Three open engineering steps remain before claiming autonomous agent protection: evaluating live, model-selected tool loops on benchmarks such as AgentDojo \citep{debenedetti2024agentdojo} across larger checkpoints with controlled positional-encoding ablations; building and testing genuine alert-triggered snapshot selection with equal-length scrub controls and online benign step-alert FPR reporting; and integrating copy-on-write MVCC snapshots directly into paged serving runtimes to measure wall-clock overhead and free-running post-rollback completion.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

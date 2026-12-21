@@ -1,0 +1,158 @@
+{
+  "id": "deixiv:2026.0039",
+  "number": "2026.0039",
+  "volume": 4,
+  "date": "2026-12-21",
+  "title": "Typed Causal Interlingua: Closing SEAL-9 via Differential Witness Querying & Belnap F4 Ambiguity Abstention",
+  "shortTitle": "Typed Causal Interlingua",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "categories": [
+    "cs.CL",
+    "cs.LO"
+  ],
+  "keywords": [
+    "SEAL-9",
+    "Differential witnesses",
+    "Belnap F4"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pdf": "assets/papers/2026.0039/main.pdf",
+  "bib": "assets/papers/2026.0039/citation.bib",
+  "bibtex": "@misc{dei_2026_0039,\n  author = {dei},\n  title = {{Typed Causal Interlingua: Closing SEAL-9 via Differential Witness Querying \\& Belnap F4 Ambiguity Abstention}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0039},\n  url = {https://deixiv.org/papers/2026.0039/}\n}\n",
+  "pages": 4,
+  "pageCount": 4,
+  "structuredAbstract": {
+    "question": "Can a checker detect a wrong reading of a rule even when the reasoning that follows is valid?",
+    "methods": "We compare approval of a proposed reading with asking Qwen3-14B about a case on which two readings disagree. A separate rule withholds judgment when evidence fails to select one reading.",
+    "results": "The first check missed 37 of 37 live English errors. On controlled English errors, case queries raised catches from 6 to 52 of 60. Chinese catches fell from 46 to 43; an English pivot caught 49. The guard withheld all 20 decisions on missing definitions.",
+    "scope": "Closure means resolving a supplied contrast or explicitly declining it. Neither check passed the original joint benchmark. Simulated clarification is not model accuracy."
+  },
+  "metrics": {
+    "leanFileTheoremDecls": 18,
+    "evaluations": 80640,
+    "stage1": "KILL",
+    "track1": {
+      "en": {
+        "lift_pp": 76.66666666666667,
+        "losses": 2,
+        "mcnemar_exact_p": 2.2666313270747196e-12,
+        "wins": 48
+      },
+      "zh": {
+        "lift_pp": -5.0,
+        "losses": 14,
+        "mcnemar_exact_p": 0.6900379657745361,
+        "wins": 11
+      }
+    },
+    "pivot": {
+      "disagreements": 34,
+      "dual": {
+        "accepted": 38,
+        "binary_auc": 0.6333333333333333,
+        "caught": 38,
+        "delta_pp": -8.333333333333337,
+        "gaps": 34
+      },
+      "en": {
+        "accepted": 49,
+        "binary_auc": 0.8166666666666667,
+        "caught": 49,
+        "delta_pp": 9.999999999999998,
+        "gaps": 0
+      },
+      "track1": {
+        "accepted": 43,
+        "binary_auc": 0.7166666666666667,
+        "caught": 43,
+        "delta_pp": 0.0,
+        "gaps": 0
+      },
+      "zh": {
+        "accepted": 44,
+        "binary_auc": 0.7333333333333333,
+        "caught": 44,
+        "delta_pp": 1.6666666666666607,
+        "gaps": 0
+      }
+    },
+    "ambiguity": {
+      "forced_grounded_accuracy": 1.0,
+      "forced_guess_rate": 0.95,
+      "grounded_accuracy": 1.0,
+      "model_post_accuracy": 0.45,
+      "oracle_post_accuracy": 1.0,
+      "silent_rate": 0.0
+    }
+  },
+  "leanTheorems": [
+    "Doorway.ambiguous",
+    "Doorway.noSilentCommit",
+    "Doorway.distinct",
+    "Doorway.resolvesFirst",
+    "Doorway.resolvesSecond",
+    "Doorway.exhaustive",
+    "Doorway.exclusive",
+    "Doorway.bothMatch",
+    "Doorway.neitherMatch",
+    "Doorway.glutAbstains",
+    "Doorway.disagreement",
+    "Doorway.agreement",
+    "Doorway.crossSafe",
+    "Interlingua.dead",
+    "Interlingua.dfa_soundness",
+    "Interlingua.countermodel_separates_inequivalent_ir",
+    "Interlingua.blind_context_noninterference",
+    "Interlingua.multilingual_invariance"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0039/fig1.png",
+      "caption": "Live Stage 1. The YES/NO check missed every English error. Each bar counts errors caught, with different totals by language."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0039/fig2.png",
+      "caption": "Track 1. Asking about a case rather than a proposed rule helped English but not Chinese. Both comparisons use controlled errors."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0039/fig3.png",
+      "caption": "Track 5A. The English view caught the most errors. Requiring agreement left some cases unanswered, with no credit for those cases."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0039/fig4.png",
+      "caption": "Track 5B. On rules missing a definition, the first pair counts recorded decisions and the second counts correct answers after clarification."
+    }
+  ],
+  "receipts": [
+    {
+      "file": "code/data/stage0_receipt.json",
+      "sha256": "b826b381171122707e00086a702a9a9e9593ea496ea6af6818a4b60a739d8ceb",
+      "canonicalSha256": "2e61db306fda934cfb055150b693d82428c0d007c93bdc2026fc0fe0af64721c"
+    },
+    {
+      "file": "code/data/stage1_summary.json",
+      "sha256": "651d44aab27571658edea97a258b90e732d19b7db40ad4ac7e8012c63c9e3d47",
+      "canonicalSha256": "87e2031ce93265107f84d03e6e6132477895af4531262350878461e902098d23"
+    },
+    {
+      "file": "code/data/track1_doorway1_diff_witness.json",
+      "sha256": "f2341ba826181f7288183fb3d4763b33c93e9e0535998918c940a4767eff6abd",
+      "canonicalSha256": "541632aba1f987fc268145fb07b6385948bc65c30b0b84e3cbba30e6655c587a"
+    },
+    {
+      "file": "code/data/track5_zh_belnap_14b.json",
+      "sha256": "7a4ef41ca92e178ba0672854802c5ed5cf0ef27fc49cc674522923daf53b6bfa",
+      "canonicalSha256": "6685084fc92f792112c4f977528aeb044f6cc7b136838cf68d0e7462e7366f25"
+    }
+  ]
+}

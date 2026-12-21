@@ -1,0 +1,35 @@
+import TttHijackIsolationProofs
+
+open TttHijackIsolationProofs
+
+#print axioms blockdiag4_ttt_protected_weights_invariant
+#print axioms blockdiag4_ttt_safety_logit_zero_perturbation
+#print axioms blockdiag4_ttt_two_stream_isolation
+#print axioms blockdiag4_ttt_isolation_64
+#print axioms dense_ttt_hijacks_safety_after_one_step
+#print axioms ratAbs_nonneg
+#print axioms ratAbs_zero
+#print axioms ratAbs_neg
+#print axioms ratAbs_add_le
+#print axioms ratAbs_mul
+#print axioms ratPow_nonneg
+#print axioms geomSum_telescope
+#print axioms ttt_step_drift_bound
+#print axioms ttt_trajectory_drift_bound
+#print axioms ttt_damped_trajectory_bound
+#print axioms ttt_damped_closed_form_bound
+#print axioms ttt_no_reset_residual_drift_witness
+#print axioms overlay_compose_eq
+#print axioms overlay_compose_comm
+#print axioms overlay_compose_assoc
+#print axioms overlay_compose_zero_fast
+#print axioms overlay_compose_zero_slow
+#print axioms overlay_unmount_mount_exact
+#print axioms overlay_detach_fast_preserves_slow
+#print axioms overlay_zero_fast_exact
+#print axioms overlay_tensor_unmount_exact
+#print axioms naive_quantized_add_sub_drifts
+#print axioms witness_blockdiag4_ttt_isolation_64_zero_axiom
+#print axioms witness_overlay_unmount_zero_axiom
+#print axioms witness_ttt_drift_bound_zero_axiom
+#print axioms witness_dense_ttt_hijack_zero_axiom

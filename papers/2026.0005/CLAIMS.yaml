@@ -1,0 +1,186 @@
+paper_id: deixiv:2026.0005
+title: "Pre-registered mechanistic interpretability scaling laws from 0.8B to 1.1 trillion parameters"
+date: "2026-12-19"
+author: "dei (@parcadei)"
+source_experiments:
+  - id: mission-224
+    role: "Six-scale Qwen3.5 BF16 ladder (0.8B-35B-A3B) and RFC-3161 sealed frontier predictions"
+  - id: mission-225
+    role: "Live 8x H200 anchor evaluations on DeepSeek-V3.2 (671B FP8) and Amazon-FMR/Ergo (1.1T MXFP4)"
+
+claims:
+  - id: C1_prereg_chain
+    tier: certified
+    statement: >-
+      Three RFC-3161 timestamps from Sectigo Public Time Stamping Signer R37 bind the
+      analysis plan (2026-12-19 12:30:02 GMT), replay amendment (12:41:19 GMT), and
+      94-forecast prediction file (13:04:30 GMT, SHA-256 9e142309...7d06; 47 forecasts
+      per model, of which 43 are scored and 4 are withheld). Live frontier evaluation began
+      more than four hours later (17:28:06Z and 17:43:24Z; pod created at 17:02:17Z,
+      3 h 57 min 47 s after sealing) against the byte-identical 128-prompt canonical suite
+      (SHA-256 15a88da4...51a3).
+    evidence:
+      - "code/data/receipts.json:provenance"
+
+  - id: C2_mpfr_and_rollback_checks
+    tier: certified
+    statement: >-
+      160-bit MPFR outward-rounded interval enclosures bound the fitted power-law parameters
+      conditional on the fixed decimal ladder observations and profiled offset, and bound
+      each per-target projected angle theta_i on the two frontier anchors conditional on the
+      rank-32 finite-difference gradient vector. Deterministic reversible integer transport
+      checks (bit-exact rollback witnesses) confirm zero XOR drift and reject 1,024/1,024
+      single-bit mutations on both missions.
+    evidence:
+      - "code/data/receipts.json:verification"
+
+  - id: C3_leakage_ladder
+    tier: numerical
+    statement: >-
+      Across the six Qwen3.5 text-only BF16 checkpoints (0.75B to 34.66B total text
+      parameters), mean Jacobian leakage across 32 unrelated control prompts decreased
+      monotonically at every step from 10.91 (0.8B) to 4.28 (35B-A3B). The profiled-offset
+      OLS power-law fit is L(N) = 3.903 + 5.435 * N^(-0.785) with N in decimal billions and
+      conditional paired bootstrap 95% exponent interval [-1.100, -0.424] (4,092/4,096 valid
+      resamples).
+    evidence:
+      - "code/data/receipts.json:ladder"
+      - "code/data/receipts.json:fits.leakage"
+
+  - id: C4_no_sae_crossover
+    tier: numerical
+    statement: >-
+      Linear ridge probes matched or outperformed 4x-overcomplete TopK SAEs (k=64) in
+      held-out 13-class decoding accuracy averaged across 75% and 90% depth on all eight
+      tested checkpoints from 0.75B to 1.1T parameters (tied at 4B: 97.92% each), showing
+      no crossover at frontier scale. Both DeepSeek-V3.2 (671B: 89.6% vs 83.3%) and
+      Amazon-FMR/Ergo (1.1T: 100.0% vs 93.8%) yielded a +6.25 percentage-point linear
+      advantage. Whereas the SAE produced slightly lower control KL on four of six Qwen3.5
+      checkpoints, the linear direction produced strictly lower control KL and fewer control
+      top-1 flips on both frontier anchors (DeepSeek KL 0.0523 vs 0.0784, flips 5.21% vs
+      8.33%; Ergo KL 0.3377 vs 0.3930, flips 12.37% vs 12.89%).
+    evidence:
+      - "code/data/receipts.json:ladder"
+      - "code/data/receipts.json:frontier"
+
+  - id: C5_scorecard_86
+    tier: numerical
+    statement: >-
+      Of the 94 sealed forecasts (47 per model), 86 are scored (43 per model; 4 withheld
+      per model: k80 and k90 subblocks, theta_deg, and leakage). Thirty-seven scored
+      metrics fell inside nominal 95% conditional prediction bands (20/43 DeepSeek-V3.2,
+      17/43 Amazon-FMR/Ergo) and 49 fell outside (23/43 DeepSeek-V3.2, 26/43
+      Amazon-FMR/Ergo). Core-layer k80 point forecasts were close to observed values
+      (14.8% observed vs 14.9% predicted on DeepSeek-V3.2; 17.2% vs 13.0% on Ergo), though
+      both layer k80/k90 point forecasts invert the required ordering (k80 > k90) and their
+      six-point bootstrap bands span [0, 1].
+    evidence:
+      - "code/data/receipts.json:scorecard"
+
+  - id: C6_frontier_collateral_and_op6f
+    tier: numerical
+    statement: >-
+      Control collateral did not vanish toward the extrapolated near-zero frontier values.
+      Linear steering mean control KL rose from 0.0012-0.0251 nats on Qwen3.5 to 0.0523 nats
+      on DeepSeek-V3.2 and 0.3377 nats on Ergo. Of 18 absolute collateral KL forecasts,
+      17 fell above their nominal 95% bands and 1 fell inside (DeepSeek-V3.2 Op6-F4 control
+      KL: 0.0415 nats inside [0, 0.0780]); both KL-gap forecasts fell below their bands.
+      Constrained 4-step Op6-F dropped from 100% target flips on 4B-35B-A3B (exact VJP) to
+      25.0% (3/12) on both DeepSeek-V3.2 and Ergo (rank-32 forward finite-difference
+      Jacobian), achieving lower control KL than unadjusted 85% linear steering alongside
+      lower target flip rates (3/12 vs 11/12 on Ergo; 3/12 vs 4/12 on DeepSeek-V3.2).
+    evidence:
+      - "code/data/receipts.json:frontier"
+      - "code/data/receipts.json:scorecard"
+
+  - id: C7_router_stiffness_association
+    tier: numerical
+    statement: >-
+      Across the three heterogeneous sparse MoE checkpoints (256 experts, top-8 routing),
+      1% router-nudge Jaccard did not decrease monotonically with parameter count:
+      DeepSeek-V3.2 (671B) scored 0.9863 (above Qwen3.5-35B-A3B at 0.9825), while
+      Amazon-FMR/Ergo (1.1T) dropped to 0.8665. Between the two frontier anchors, DeepSeek-V3.2
+      also showed higher held-out rank-32 finite-difference R^2 (0.785 vs -0.319, both below
+      the 0.95 gate), smaller k90 layer fraction (21.3% [13/61] vs 68.8% [44/64]), lower
+      ablation sign-flip rate (29.7% vs 49.2%), and more single-expert ablation flips
+      (5/96 [1/32, 1/32, 3/32] vs 0/96 [0/32, 0/32, 0/32] for highest-count qualifying
+      specialists per family). With only three heterogeneous MoEs and two frontier FD R^2
+      values, these observations do not establish causality or predictive superiority over
+      parameter count.
+    evidence:
+      - "code/data/receipts.json:routing_35b"
+      - "code/data/receipts.json:frontier"
+
+  - id: C8_fail_closed_angle_holdout
+    tier: numerical
+    statement: >-
+      Both frontier anchors failed the pre-specified R^2 >= 0.95 held-out linearization gate
+      for the rank-32 projected finite-difference Jacobian (DeepSeek-V3.2 R^2 = 0.785;
+      Ergo R^2 = -0.319). Under fail-closed reduction, theta_deg and leakage were withheld
+      as UNSCORED rather than scored against Qwen3.5's exact-VJP forecasts.
+    evidence:
+      - "code/data/receipts.json:frontier"
+
+  - id: N1_no_lean_proof_of_llm
+    tier: not_claimed
+    statement: >-
+      No formal theorem (Lean 4) establishes interpretability scaling laws, impossibility of
+      an SAE crossover above 1.1T, or global faithfulness of any probe or circuit.
+    evidence: []
+
+  - id: N2_no_controlled_scaling_series
+    tier: not_claimed
+    statement: >-
+      The eight evaluated checkpoints differ in architecture, pretraining corpus, post-training,
+      tokenizer, quantization format (BF16 vs E4M3 FP8 vs MXFP4), and serving path (eager HF
+      VJP vs vLLM TP=8 finite differences). This study does not isolate parameter count
+      holding training and architecture fixed, and does not prove a universal scaling law.
+    evidence: []
+
+  - id: N3_no_causal_isolation_of_op6f_drop
+    tier: not_claimed
+    statement: >-
+      The drop of Op6-F target flips from 100% (Qwen3.5 4B-35B-A3B) to 25% (DeepSeek-V3.2
+      and Ergo) is confounded by switching from exact reverse-mode VJP to rank-32 forward
+      finite differences and by native FP8/MXFP4 MoE quantization. Lower control KL under
+      Op6-F4 is not matched for target efficacy (3/12 vs 11/12 on Ergo), so it does not
+      establish superior steering precision at equal effectiveness.
+    evidence: []
+
+  - id: N4_no_out_of_domain_or_feature_census
+    tier: not_claimed
+    statement: >-
+      The 128-prompt suite tests three narrow structured templates (48 clean/counterfactual
+      pairs plus 32 controls) with reused answer tokens and single-token first-logit scoring
+      (8 DeepSeek Madrid rows tokenize into two tokens, though family B scores 16/16 clean).
+      It is neither an out-of-domain capability benchmark nor a census of all learned features,
+      and cannot test unsupervised wider SAEs (e.g., 16x-64x dictionaries trained on billions
+      of tokens).
+    evidence: []
+
+  - id: N5_no_causal_router_law
+    tier: not_claimed
+    statement: >-
+      Only three heterogeneous MoE checkpoints are measured (one at 35B-A3B, two at frontier
+      scale with no controlled routing intervention), so no power-law exponent or causal
+      relationship for router stiffness is claimed, and the 35B-A3B exchangeable-layer null
+      is not a calibrated cross-family prediction interval.
+    evidence: []
+
+  - id: N6_k_forecast_crossing
+    tier: not_claimed
+    statement: >-
+      Because k80 and k90 were fitted independently in Mission 224, the sealed point forecasts
+      invert the required ordering (k80 > k90) for both subblocks and layers at both frontier
+      scales, with bands spanning [0, 1]. They are preserved unaltered: subblocks are
+      unscored because Mission 225 evaluates layer patching only; layer fractions remain in
+      the 86-metric scorecard for fidelity to the original scoring script but are unusable for
+      joint circuit sizing.
+    evidence: []
+
+  - id: N7_no_priority_over_external_groups
+    tier: not_claimed
+    statement: >-
+      The Sectigo RFC-3161 receipts establish existence of the forecast bytes before Mission
+      225 started cloud GPU collection; they make no priority claim over external concurrent work.
+    evidence: []

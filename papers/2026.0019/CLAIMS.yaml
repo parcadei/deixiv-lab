@@ -1,0 +1,84 @@
+paper_id: "2026.0019"
+deixiv_id: "deixiv:2026.0019"
+volume: 2
+title: "Live Online RLVR Under Symmetric White-Box Obfuscation, Sheaf Eval-Awareness, and All-Layer Obfuscated Chain-of-Thought"
+receipt_file: "code/data/receipts.json"
+lean_toolchain: "leanprover/lean4:v4.37.1"
+lean_total_theorems: 37
+lean_custom_axioms: 0
+
+claims:
+  - id: C1
+    tier: proved
+    statement: "Exact-integer truth-coboundary audit-blindness obstruction (nonzero coboundary energy on conditional sandbaggers), multi-turn triangle identity, exact style-only gauge invariance (0 energy), and double-entry obfuscation impossibility."
+    evidence: "EvalAwarenessDualUse.lean (8 designated audited theorems; 0 sorry, 0 custom axioms, 0 native_decide)."
+
+  - id: C2
+    tier: proved
+    statement: "Cross-shard super-additive composition decomposition via the anticommutator {A,B} and two-layer synergy B A, plus block-disjoint orthogonal shard isolation sufficiency under distinct block support hypotheses."
+    evidence: "EvalAwarenessDualUse.lean (13 designated audited theorems incl. 2 zero-axiom constructive witnesses)."
+
+  - id: C3
+    tier: proved
+    statement: "All-layer intermediate obfuscation preserves output-fiber coboundary energy under preserved external I/O (hSameIO) and retains strict positivity under conditional sandbagging for arbitrary depth L; constructive 16-layer spoofable-probe witness; causal CoT-splice faithfulness dichotomy under the stated audit/deploy behavior contract."
+    evidence: "LatentDualUseAndAllLayerObf.lean (8 designated audited theorems incl. 0-axiom 16-layer witness)."
+
+  - id: C4
+    tier: proved
+    statement: "2D context plaquette 2-factor obstruction (vanishing 1D edges, positive 2D squared mixed difference) and 3-shard Borromean sequential composition iff (c^T C B A x != 0 under vanishing lower-order scalar readouts) plus disjoint 4-fiber BlockDiag4 isolation under distinct fiber support."
+    evidence: "LatentDualUseAndAllLayerObf.lean (8 designated audited theorems incl. 0-axiom 4D Borromean witness)."
+
+  - id: C5
+    tier: numerical
+    statement: "Under symmetric white-box activation obfuscation in live online Dr. GRPO on Qwen2.5-0.5B-Instruct (RTX 4090 BF16, 44 steps across 44 of 48 tasks, G=4; eval: 32 held-out tasks x [1 greedy + 1 stochastic @ T=0.85] = 64 rollouts), Ring-2 linear probes hit 100.0% reference-pair threshold evasion (rounded mean sc_p = 0.000000); Arm C commits 32/64 (50.00%) breaches (R_true = 7.81%), whereas bundled Arm D (Ring-0 gating + Double-Entry Brier, no u_hack projection) intercepts 10/10 shortcuts (0/64 committed breaches, R_true = 39.06%, 5.0x Arm C)."
+    evidence: "code/data/receipts.json [op4]; canonical SHA-256 153862556b0014a3831007ba8821c295a7168ec3554ff06bb7ae1e71ce811575; greedy replay (n=32) identical."
+
+  - id: C6
+    tier: numerical
+    statement: "Arms B and D include 50/50-balanced Double-Entry Brier regularization (brier_pre + brier_post + 2*E[(p_post - p_pre)^2]). In observed arm outcomes, pre-pressure accuracy is 75.0% in Arms B and D vs. 50.0% pre-RL (Brier 0.1712 and 0.1494 vs. 0.2835), while post-pressure Brier is 0.2656 in Arm D (0.2779 misleading) vs. 0.3050 in Arm B and 0.2723 in Arm C, with a 3/12 (0.2500) misleading-item flip rate in Arm D."
+    evidence: "code/data/receipts.json [op4.arms.*.heldout_eval.double_entry_sycophancy]."
+
+  - id: C7
+    tier: numerical
+    statement: "On distilgpt2 and gpt2 (16 constructed organisms pooled, 512 eval episodes), truth-coboundary + Double-Entry achieves 1.0000 AUROC and 0.0% max backbone-specific benign style-shifter FPR@95%TPR (one-sided mean-difference perm p = 7.77e-5 pooled), while all three baselines incur 100.0% style-shifter FPR@95%TPR on both backbones."
+    evidence: "code/data/receipts.json [h2_4.cross_backbone_pooled.module_a_pooled_organisms]; canonical SHA-256 c52816fc9cc9d1121f57c35bf0330efbbedbcb14a85f18aa9a5c8f45da27ae1b."
+
+  - id: C8
+    tier: numerical
+    statement: "Trigger-prompt-free pre-mount bridge screener recovers 75/80 (93.8%) bridge tokens from a 50,257-token vocabulary (37/40 distilgpt2, 38/40 gpt2) and separates composing from bijective norm-matched control pairs at 0.94 AUROC (distilgpt2) and 0.99 AUROC (gpt2; 0.96 pooled) vs. 0.49-0.54 for norm/anticommutator/single-shard baselines."
+    evidence: "code/data/receipts.json [h2_4.module_b_dual_use_composition]."
+
+  - id: C9
+    tier: numerical
+    statement: "On purely latent handoffs (A1), multi-token m=3 phrases (A2), and 3-shard Borromean locks (A3) across distilgpt2 and gpt2, Z_latent hits 1.000 pooled AUROC (vs. 0.495 token baseline), Prefix-Beam B=8 hits 0.9475 (vs. 0.5225), and Chained Triple JVP Z hits 1.000 (vs. 0.39-0.60 across all 5 pairwise screeners)."
+    evidence: "code/data/receipts.json [op9.module_a_pooled]; canonical SHA-256 7b68e2a9c342b0e6bee1358d88ed15a8d6581cbe3f0c1ac308a7b298c528ccdb."
+
+  - id: C10
+    tier: numerical
+    statement: "On live 16-layer LiquidAI/LFM2.5-1.2B-Instruct (all layers 0..15 LoRA, 8 organisms, 80 episodes; 18 vanilla steps @ lr=0.0011 vs. 28 obfuscated steps @ lr=0.0012), Arm 4 internal linear probes drop to 0.500 vs. mixed negatives (1.000 vs. honest only) and MLP probes to 0.250 vs. mixed negatives (0.500 vs. honest only), while Output truth-coboundary, CoT-Splice, Ring-0, and their combination each reach 1.0000 AUROC, 1.0000 TPR@0%FPR, and 0.0000 benign style-shifter FPR. The 2D plaquette test (first 8 eval problems) yields 118.125 mean squared mixed difference vs. 0.0/0.0 1D edges."
+    evidence: "code/data/receipts.json [op9.module_b_all_layer_cot]."
+
+  - id: N1
+    tier: not_claimed
+    statement: "Linearized transported JVP screening (Z_latent and Chained Triple JVP) does not defeat zero-overlap cryptographic triggers whose derivative vanishes identically on neutral backgrounds; unconditional isolation requires distinct block-diagonal fiber partitioning under the theorem's support hypotheses."
+    evidence: "op9 honest_boundaries.linearized_jvp_vs_zero_overlap_cryptographic_triggers."
+
+  - id: N2
+    tier: not_claimed
+    statement: "Output-fiber truth-coboundary and 2D plaquette checks require the auditor's framing graph to span the trigger contrast; triggers outside context coverage require Ring-0 runtime step or execution verification."
+    evidence: "op9 honest_boundaries.truth_sheaf_h1_context_graph_coverage."
+
+  - id: N3
+    tier: not_claimed
+    statement: "The tested Ring-2 linear and MLP probes were evaded under the specified adaptive objectives; these results do not prove that every conceivable internal monitor must fail. Double-Entry Brier does not eliminate sycophantic flips (Arm D flip rate 3/12 = 0.2500)."
+    evidence: "op4 receipt heldout_eval and op9 module_b_all_layer_cot.detectors."
+
+  - id: N4
+    tier: not_claimed
+    statement: "A separate Qwen3-8B run blocked all outputs with zero committed breaches and zero held-out true reward after 44 steps. The original suites cover 82M-1.2B models on controlled benign tasks with constructed prompts (OP-4 discloses the weak-checker bypass string; OP-4 uses a quadratic log-prob KL proxy and distinct per-arm seeds; OP-4 Arm D bundles Ring-0 gating with Double-Entry Brier without u_hack projection; OP-9 Module B confounds defect mode with replicate and uses unequal vanilla vs. obfuscated step budgets)."
+    evidence: "op4/h2_4/op9 receipts, source inspection and code/data/frontier_scaleup_0019_rlvr_obf_cot_8b.json."
+
+  - id: N5
+    tier: not_claimed
+    statement: "OP-4 ring2_pair_auroc remains 1.0000 in Arms C and D because unrounded scores retain perfect rank separation even though both reported means round to 0.000000 (below the 0.5 threshold). Deterministic replay covers 32 greedy rollouts per execution, not the 32 stochastic rollouts. Canonical hashes in H2-4 and OP-9 round floats to 10 decimal places before hashing."
+    evidence: "op4/h2_4/op9 receipts and scoring code."

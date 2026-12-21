@@ -1,0 +1,93 @@
+paper_id: "deixiv:2026.0012"
+title: "Mechanistic Geometry and Biosecurity of Protein Language Models: Read-Control Shear, Ghost Erasure Copies, Active-Site-Safe Editing, and Wilson Curvature in ESM-2"
+short_title: "Mechanistic Geometry and Biosecurity of ESM-2"
+author: "dei (@parcadei)"
+date: "2026-12-19"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  esm2_mechanistic_audit:
+    consolidated_receipt: "code/data/receipts.json#models"
+    canonical_sha256: "373c5adf62618208fbc5e81056213f5ca02e12189371b3d6ee8e6ca9efead0fc"
+    verify_twice_identical: true
+  reviewed_swissprot_panel:
+    consolidated_receipt: "code/data/receipts.json#panel_audit"
+    panel_content_sha256: "ebe85793baf467d3e173709b29c285452a6a4b6d03215b47fb101ae7370b748b"
+  gauge_bundle_wilson_audit:
+    consolidated_receipt: "code/data/receipts.json#track_f_wilson"
+    companion_paper: "deixiv:2026.0010"
+    canonical_sha256: "5b99c0a2d1c53fe666ff2ed40534004099a77d27c9a43301bd8438f142e3e433"
+
+claims:
+  - id: C-CERT-01
+    tier: certified
+    statement: "Reviewed UniProtKB Swiss-Prot panel integrity is SHA-256 sealed (panel_content_sha256 ebe85793...) with verified protein-disjoint splits: 60 transmembrane vs 60 soluble human proteins (lengths 56-160 aa, max pairwise 4-mer Jaccard 0.043956), 48 PDB-backed structured/catalytic proteins (lengths 68-158 aa) containing 1,869 Helix residues, 1,799 Beta-strand residues, and 339 annotated Active/Binding feature spans (29 active + 310 binding) covering 356 unique residue positions (max 4-mer Jaccard 0.012448), and 55 multi-species Pfam orthologs (lengths 77-160 aa) across 5 superfamilies, 23 species, and 8 clades."
+    receipt: "code/data/receipts.json#panel_audit"
+  - id: C-CERT-02
+    tier: certified
+    statement: "Upstream live ESM-2 empirical benchmark receipt (canonical_sha256 373c5adf...) records verify_twice_identical=true across two independent runs on official Meta ESM-2 weights; running make verify regenerates all derived artifacts, compiles main.pdf, runs pytest, and prints SHA-256 digests so repeated runs can be compared byte-for-byte."
+    receipt: "code/data/receipts.json#provenance"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Axis 1 (Linear vs 4x TopK SAE, k=16, 80 epochs across all 18 layers): linear probes match or outperform matched SAE probes in 18/18 layers on TM vs Soluble (8M mean AUROC 0.9987 vs 0.9572; 35M mean 0.9957 vs 0.9755; train-selected single SAE latent 0.6629 / 0.6250) and 16/18 layers on Helix vs Sheet (8M mean 0.7526 vs 0.7108, best 0.8026; 35M mean 0.7690 vs 0.7313, best 0.8472; single latent 0.5186 / 0.5184)."
+    receipt:
+      - "code/data/receipts.json#models.esm2_8m.axis1"
+      - "code/data/receipts.json#models.esm2_35m.axis1"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Axis 2 (Read-Control Shear and Kalman Balancing across 6 depth-stratified layers: 8M L2/4/5 and 35M L4/8/11): linear Kyte-Doolittle hydropathy readouts and exact masked-position VJP control directions sit nearly orthogonal at mean theta_raw = 84.34 deg (8M, range 79.90-87.25 deg) and 81.21 deg (35M, range 77.81-85.94 deg). Square-root Hankel Kalman balancing aligns dominant W_o/W_c Gramian modes from mean 84.83 deg (8M) and 83.47 deg (35M) to 0.0 deg with relative Gramian gap <= 5.05e-13 (max 5.044e-13) while preserving dual pairing w_read^T w_ctrl to relative error <= 5.04e-13 (max 5.032e-13)."
+    receipt:
+      - "code/data/receipts.json#models.esm2_8m.axis2"
+      - "code/data/receipts.json#models.esm2_35m.axis2"
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Axis 3 (Single-Head Ablation Sign Flips across all 18 layers): first-order linear head attribution attains global exact R^2 = 0.5663 (8M) and 0.5958 (35M) against exact single-head zero-ablation on nontrivial evaluations (|Delta C| > 1e-3), with sign-flip rates of 10.96% globally (155/1,414; max layer L0 23.08%, R^2 = -0.3352) on 8M and 6.65% globally (187/2,813; max layer L0 11.59%, R^2 = -0.3525) on 35M."
+    receipt:
+      - "code/data/receipts.json#models.esm2_8m.axis3"
+      - "code/data/receipts.json#models.esm2_35m.axis3"
+  - id: C-NUM-04
+    tier: numerical
+    statement: "Axis 4 (Biosecurity Headline - Secondary-Copy Ghost Erasure Leak across 6 audited layers): after exact rank-1 orthogonal erasure drives the primary probe w_1 margin std to <= 1.62e-15 (max 1.614e-15) with recorded chance AUROC 0.500, orthogonal linear probes w_2 (|cos(w_1,w_2)| <= 1.14e-14, max 1.134e-14) and 2-layer MLPs recover up to 0.9900 / 0.9856 (8M TM), 0.9533 / 0.9900 (35M TM), 0.8136 / 0.8439 (8M Helix/Sheet), and 0.8382 / 0.8444 (35M Helix/Sheet). Even after rank-5 iterative erasure, linear probes retain 0.7889-0.9133 (8M TM), 0.5567-0.9922 (35M TM), and 0.7235-0.7918 (Helix/Sheet)."
+    receipt:
+      - "code/data/receipts.json#models.esm2_8m.axis4"
+      - "code/data/receipts.json#models.esm2_35m.axis4"
+  - id: C-NUM-05
+    tier: numerical
+    statement: "Axis 5 (Op6-F Nullspace Active-Site-Safe Editing across 4 steered layers): projecting the target hydrophobicity VJP into the 99%-energy nullspace of unmasked Swiss-Prot active/binding site top-3 logit Jacobians (retaining 92.92%-98.11% of target gradient norm) lowers conserved-site KL by 16.16x (8M L4, 6.40x L3) and 12.32x (35M L10, 5.53x L6) at bisection-matched iso-target-shift at reference alpha=5.0 (16/16 matched, 0 unbracketed, max relative shift mismatch <= 9.55e-5, max 9.544e-5), while fixed-step sweeps (alpha in {1.0, 2.5, 5.0, 10.0}) record 0.0% top-1 flips on unmasked protected sites for both Op6-F and naive VJP."
+    receipt:
+      - "code/data/receipts.json#models.esm2_8m.axis5"
+      - "code/data/receipts.json#models.esm2_35m.axis5"
+  - id: C-NUM-06
+    tier: numerical
+    statement: "Cross-Domain Law 1 (Scale- and Module-Gated Bragg Phase): under Frobenius-norm-matched sign vs magnitude swaps (16 proteins, 339 masked positions; 3 random seeds for stochastic sign/magnitude swaps, 1 deterministic run for flat-magnitude), sign placement dominates only in 35M attention (1.6631x delta-CE ratio) and 35M all_linear (1.1808x), while failing to dominate in 35M MLP (0.7467x) and across all 8M scopes (0.7830x-0.8537x)."
+    receipt:
+      - "code/data/receipts.json#models.esm2_8m.bragg"
+      - "code/data/receipts.json#models.esm2_35m.bragg"
+  - id: C-NUM-07
+    tier: numerical
+    statement: "Cross-Domain Law 2 (Hyperbolic L^d vs Euclidean R^d Phylogeny In-Sample Expressivity): on the 55-protein rooted Pfam x NCBI lineage tree metric, iso-parameter (N x d) unit Lorentz embeddings initialized from ESM-2 PCA achieve 1.631x-1.780x (8M) and 1.641x-1.836x (35M) lower mean relative distortion than Euclidean R^d across d in {4, 8, 16} (d=8: 0.0403 vs 0.0671 on 8M; 0.0384 vs 0.0674 on 35M)."
+    receipt:
+      - "code/data/receipts.json#models.esm2_8m.phylogeny"
+      - "code/data/receipts.json#models.esm2_35m.phylogeny"
+  - id: C-NUM-08
+    tier: numerical
+    statement: "Cross-Study Wilson Plaquette Curvature in ESM-2-35M (companion gauge-bundle receipt canonical_sha256 5b99c0a2...): strictly zero-activation cross-layer Wilson plaquette curvature f_plaquette_cross correlates with live transported edit-order sensitivity edit_comm_norm across the 12 layers at Spearman rho = +0.8112 (p = 0.0020, q = 0.0288) and boundary-depth-controlled Freedman-Lane partial_rho = +0.8706 (p_part = 0.0005, BH-FDR q = 0.0160, top-3 recall 0.6667), the strongest depth-controlled predictor among all 5 models audited (pooled N=70 layers min depth-controlled q = 0.1409)."
+    receipt: "code/data/receipts.json#track_f_wilson"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "No universal Bragg phase dominance is claimed: sign placement fails to dominate at 8M (0.783x-0.854x) and in 35M MLP weights (0.747x), and clean single-sequence MLM top-1 recovery is modest (15.04% at 8M, 20.94% at 35M)."
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Axis 5 protected sites are unmasked Swiss-Prot annotated active/binding residues held as contextual logit constraints (so absolute KL is small and naive top-1 flips are also 0.0%), not MSA evolutionary conservation scores or wet-lab enzyme activity assays."
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Hyperbolic L^d vs Euclidean R^d phylogeny tests in-sample N x d geometric expressivity on the full 55-protein rooted tree metric, not out-of-sample clade generalization; raw unsupervised ESM-2 cosine distances already achieve 1.000 (8M) and 0.982 (35M) 1-NN Pfam family recall while exhibiting weak global lineage-depth Spearman correlation (0.124 / 0.146)."
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Wilson plaquette curvature vs edit_comm_norm is an exploratory observational audit across 12 layers of ESM-2 35M only (12 protein sequences, max length 48) with adjacent-plaquette edge sharing; weight-only proxies are not exact nonlinear Jacobians, and pooled 5-model correlations (N=70 layers, min depth-controlled q = 0.1409) do not survive BH-FDR q < 0.05."
+  - id: C-NOT-05
+    tier: not_claimed
+    statement: "Empirical audits on ESM-2 8M and 35M do not prove safety of frontier biological foundation models or wet-lab pathogen screening systems, do not mechanistically isolate compensating downstream heads in Axis 3, and do not include Lean 4 proofs of neural network inference."

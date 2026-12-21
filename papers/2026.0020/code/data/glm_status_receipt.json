@@ -1,0 +1,20 @@
+{
+  "canonical_sha256": "3db98b62c6c041fabdf92f5f115badaf87e9b61a4e478f09ec7f190bf8eec86e",
+  "status_payload": {
+    "blocker_resolved": "transformers 5.27.1 Glm5NextTextModel mask contract fixed via create_compression_mask + create_recurrent_attention_mask; 31.1x batched GPU-direct FP8-(128,128) dequant verified (3.64s/layer at 13.81 GiB VRAM); 4.50 GiB isfinite scratch OOM patched to 0-byte amin/amax check and 8-layer tail VRAM cache (~55 GiB).",
+    "cuda_smoke_native_max_diff": 0.0,
+    "cuda_smoke_verified": true,
+    "cuda_smoke_vjp_max_diff": 0.0001206,
+    "key_mapping_verified": {
+      "L0_linear": "24/24",
+      "L3_indexed": "29/29",
+      "L4_linear": "28/28"
+    },
+    "model_id": "zai-org/GLM-5.3-Flash",
+    "pause_reason": "Paused cleanly under explicit cloud GPU runway guardrail ($2.04 remaining / ~22.5 min vs ~28 min full download+scan) after sealing 9/10 models including 1.1T Ergo and DeepSeek-V4.1-Flash-1214.",
+    "schema_version": "gb_frontier_fragility_atlas_status_v1",
+    "slug": "glm_5_3_flash",
+    "status": "paused_runway_guardrail_ready_for_solo_run",
+    "wave": 2
+  }
+}

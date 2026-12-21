@@ -1,0 +1,372 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.63in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=3.5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{0.9ex plus 0.2ex minus 0.1ex}{0.36ex plus 0.08ex}
+\titlespacing*{\subsection}{0pt}{0.75ex plus 0.18ex minus 0.08ex}{0.24ex plus 0.06ex}
+
+\setlength{\parskip}{0.15em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{0.4pt plus 0.2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Frontier Fragility Atlas and Gauge Verifier}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{One-Pass Activation-Coupled Fragility, the Formal Gauge-Unit Verifier,\\and the 20B to 1.1T Frontier Atlas}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent How can engineers map layer fragility, catch coordinate-scaling bugs, and validate mixed-precision quantization across large language models without running exhaustive per-layer trial edits?
+\textbf{Methods.} We combine three components supported by \TotalLeanThms{} public \LeanVersion{} theorems (\OpSixBThms{} + \GaugeThms{} + \FrontierThms{}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms): (i) a one-pass activation-coupled Rademacher Fisher pullback (\texttt{OP-6B}) computed on disjoint calibration prompts; (ii) a three-layer Gauge-Unit Verifier pairing idealized scaling-weight types with a \texttt{float64} exact-rescale fuzzer and automatic residual-conservation hooks; and (iii) a one-layer-streaming reverse vector-Jacobian product (VJP) runner executed on one 141\,GiB H200 GPU.
+\textbf{Results.} Across 11 local models (141 layers), the fitted two-feature pullback \texttt{Tier2\_CalibSens2} reaches leave-one-architecture-out Spearman $\rho=\OpSixBTierTwoLOAORho{}$ on Rank-1 edits and $\OpSixBTierTwoOpSixFLOAORho{}$ on \texttt{Op6-F} edits (11/11 positive). The measured combined Tier~1+2 pipeline took \OpSixBCombinedSec{}\,s (\OpSixBCombinedSpeedupVsSVD{}$\times$ faster than \OpSixBTierZeroSec{}\,s weight SVDs, \OpSixBCombinedSpeedupVsBrute{}$\times$ faster than \OpSixBBruteRankOneSec{}\,s Rank-1 probing; incremental Fisher stage \OpSixBTierTwoSec{}\,s, \OpSixBSpeedupVsSVD{}$\times$ vs.\ SVDs). Across 8 models, the Gauge-Unit Verifier rejects \GaugeHooksRejected{} miswired post-norm hooks, passes \GaugeValidPassed{} valid rescale tests, and catches \GaugeBrokenCaught{} broken formulas. On \FrontierLiveCount{} frontier models (20B to 1.1T), zero-shot scores match the highest measured Rank-1 KL among 14 predictor-stratified layers per model on 6/9 checkpoints (6 standard single-lane models: mean Rank-1 $\rho=\StdSixRankOneRho{}$, AUROC \StdSixAUROC{}), while 4-lane hyper-connection models show \SlopeCompressionRatio{}$\times$ lower mean absolute depth slope and a Simpson-like sign reversal on \texttt{DeepSeek-V4.1-Flash-1214} (marginal $-0.1956$, adjusted $+0.5384$). In a separate 4-model mixed-precision benchmark, the KKT allocator cuts KL in \QuantWinsAll{} budgets (\QuantDeltaAll{} geometric mean), including \QuantWinsThreeFour{} restricted to 3- and 4-bit options (\QuantDeltaThreeFour{}).
+\textbf{Scope.} Earlier work \citep{dei_2026_0005} measured static weight scaling; this monograph measures live pullbacks, sampled edits, unit checks, and quantization. \texttt{Amazon-FMR/Ergo} 1.1T yields negative adjusted $\rho$ ($-0.2854$/$-0.7055$), \texttt{zai-org/GLM-5.3-Flash} is paused cleanly under budget limits, \texttt{DeepSeek-V4.1-Flash-1214} exceeded its 119.85\,GiB planning ceiling (129.8\,GiB allocated), permitting 2-bit options motivates live KL gating, and PyTorch execution, epsilon stabilizers, and GPU kernels sit outside Lean.
+\end{abstract}
+
+\section{Why Fragility Maps Fail}
+
+Safety auditing and post-training quantization both ask which layers and sub-branches cause the largest output distortion when perturbed. Brute-force probing measures that directly, yet running a separate perturbed forward pass per layer scales poorly when checkpoints reach hundreds of billions or 1.1 trillion parameters. Static weight summaries avoid trial edits, yet earlier companion scaling laws \citep{dei_2026_0005} show that static spectral norms miss how real activations and downstream logits route through a block.
+
+Two implementation pathologies compound that blind spot. First, mixing quantities from incompatible coordinate frames creates silent scaling leaks. Dividing a residual branch update $\|\Delta h_b\|$ by a post-normalization activation $\|h_{\mathrm{post\text{-}RMSNorm}}\|$ runs cleanly in Python, yet leaves an uncancelled per-layer scale factor that can reverse which sub-branch ranks most fragile. Second, frontier models with 4-lane hyper-connections \citep{zhu2024hyperconnections,xie2025mhc} distribute sensitivity differently across depth, which can invert naive marginal correlations against causal edits.
+
+This monograph addresses those issues across four decoupled components, keeping static weight scaling \citep{dei_2026_0005} and \texttt{Op6-F} nullspace editing mechanics \citep{dei_2026_0004} strictly cited as prior work:
+\begin{enumerate}\setlength{\itemsep}{1.1pt}
+  \item \textbf{One-pass fragility prediction (\S\ref{sec:op6b}):} A disjoint-calibration Rademacher Fisher pullback ranks both Rank-1 and \texttt{Op6-F} layer damage across 11 models (9 families) in \OpSixBCombinedSec{}\,s combined (\OpSixBCombinedSpeedupVsSVD{}$\times$ faster than weight SVDs; incremental Fisher stage \OpSixBTierTwoSec{}\,s), backed by \OpSixBThms{} \LeanVersion{} theorems.
+  \item \textbf{Formal gauge-unit verification (\S\ref{sec:gauge}):} A three-layer verifier pairs \GaugeThms{} \LeanVersion{} theorems (\ZeroAxiomVerdicts{} zero-axiom concrete verdicts) on idealized homogeneous expressions with automatic residual-conservation hooks and \texttt{float64} exact-rescale fuzzing across 8 real models.
+  \item \textbf{Frontier 1.1T atlas (\S\ref{sec:atlas}):} A one-layer-streaming reverse VJP runner, paired with \FrontierThms{} abstract Lean composition and arithmetic theorems (\FrontierAuditedThms{} headline axiom audits), executes on \FrontierLiveCount{} frontier models (20B to 1.1T, 14 predictor-stratified edited layers each) and synthesizes \TotalModels{} models (\TotalEffLayers{} effective layers).
+  \item \textbf{Mixed-precision cross-validation (\S\ref{sec:quant}):} In a separate 4-model benchmark, the gauge-clean KKT score lowers KL against a local-MSE proxy in \QuantWinsAll{} budgets (\QuantDeltaAll{} geometric mean), while showing why permitting 2-bit options motivates live KL gating.
+\end{enumerate}
+
+\section{Architecture and Proof Boundary}
+\label{sec:arch}
+
+Rather than burying assumptions inside one script, we separate four sequential stages from an explicit Lean trust boundary underneath. Figure~\ref{fig:pipeline} traces how a one-pass sensitivity signal passes through coordinate-frame verification, scales to 1.1 trillion parameters via one-layer streaming, and feeds a separate 4-model quantization benchmark.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_pipeline.pdf}
+\caption{Pipeline architecture and proof boundary for \PaperID{}. Stage~1 extracts activation-coupled features on disjoint calibration data (combined Tier~1+2: \OpSixBCombinedSec{}\,s, \OpSixBCombinedSpeedupVsSVD{}$\times$ vs.\ weight SVDs; incremental Fisher stage: \OpSixBTierTwoSec{}\,s). Stage~2 checks idealized scaling-weight units in \LeanVersion{} and fuzzes runtime hooks in \texttt{float64}. Stage~3 streams one layer at a time on one 141\,GiB H200 across \FrontierLiveCount{} frontier models (14 sampled live-edit layers each). Stage~4 summarizes sampled frontier observations and a separate 4-model quantization test. Derived from \texttt{code/data/provenance.json}.}
+\label{fig:pipeline}
+\end{figure}
+
+The three \LeanVersion{} modules prove theorems over abstract pure functions, integers, natural numbers, and positive rationals with zero floating-point types, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms (using only standard axioms \texttt{Classical.choice}, \texttt{Quot.sound}, and \texttt{propext}, with \ZeroAxiomVerdicts{} concrete gauge verdicts reducing to empty axiom lists \texttt{[]}). PyTorch execution, GPU kernels, \texttt{float64}/\texttt{BF16} rounding, epsilon stabilizers, and checkpoint downloads lie outside Lean. Empirical runs use fixed seeds (\texttt{20261219} for \texttt{OP-6B}, cross-scale synthesis, and mixed-precision quantization; \texttt{20261220} for the Gauge-Unit Verifier); two independent runs of \texttt{OP-6B}, Gauge-Unit Verifier, and cross-scale synthesis yield identical canonical SHA-256 digests (timing telemetry is excluded from canonical digests).
+
+\section{One-Pass Fisher Fragility}
+\label{sec:op6b}
+
+Before scaling to large checkpoints, we test whether a cheap one-pass backward signal beats static weight SVDs across diverse architectures and modalities. We define the exact fitted runtime features, prove chain-rule upper bounds in Lean, enforce strict calibration-evaluation disjointness, and evaluate leave-one-architecture-out (LOAO) and leave-one-family-out (LOFO) transfer.
+
+\subsection{Exact Runtime Features and Chain-Rule Bound}
+
+Consider residual block $l$ mapping input $H_l$ to $H_{l+1} = H_l + \Delta H_l$ under perturbation $\delta W_l$. We evaluate a calibration Fisher scalar $\Psi_{\mathrm{Fisher}}(z_{\mathrm{cal}})$ on 8 disjoint calibration samples per modality, pulled back in one backward pass via Rademacher probing \citep{hutchinson1990stochastic} to obtain cotangent $g_l = \partial \Psi_{\mathrm{Fisher}} / \partial \Delta_l$. Letting $Y_l$ denote the masked mean-pooled block-output matrix, $\widetilde{Y}_l$ its centered version, $\overline{\|Y_{l,i}\|_2}$ the mean pooled-example norm, and $\epsilon = 10^{-12}$, the runtime implementation computes:
+\begin{align}
+  b_l &= \log\!\left(\frac{\|\Delta H_l\|_F}{\|H_{l+1}\|_F + \epsilon} + \epsilon\right), \\
+  s_l &= \log\!\left(\frac{\|g_l \widetilde{Y}_l^\top\|_F}{\max(\|\widetilde{Y}_l\|_F, \epsilon)}\,\overline{\|Y_{l,i}\|_2} + \epsilon\right), \qquad c_l = b_l + s_l.
+\end{align}
+The fitted two-feature predictor recorded in the sealed receipt is \texttt{Tier2\_CalibSens2} $= (s_l, c_l)$, i.e., (\texttt{downstream\_sens}, \texttt{coupled\_product}). On the full 11-model Rank-1 fit, Ridge assigns $+0.6297$ to $s_l$ and $-0.0968$ to $c_l$. These stabilized logged quantities are distinct from the unlogged idealized homogeneous expressions analyzed in Section~\ref{sec:gauge} (under Ridge standardization, $(s_l, c_l)$ is not interchangeable with $(b_l, s_l)$). In \texttt{Op6bActivationFragility.lean} (\OpSixBThms{} public theorems, 17 audited via \texttt{\#print axioms}), we prove arbitrary-dimension Frobenius and Cauchy--Schwarz bounds (\texttt{chain\_rule\_activation\_coupled\_bound}, \texttt{chain\_rule\_coupled\_bound\_tight}), scaling homogeneity identities, and non-negativity.
+
+The 11 local models (141 layers) span 9 distinct families recorded in the receipt: {\footnotesize\texttt{gpt2\us{}causal}}, {\footnotesize\texttt{llama\us{}causal}}, {\footnotesize\texttt{qwen3\us{}embedding}}, {\footnotesize\texttt{bert\us{}text\us{}mlm}}, {\footnotesize\texttt{roberta\us{}text\us{}mlm}}, {\footnotesize\texttt{esm2\us{}protein}}, {\footnotesize\texttt{chemberta\us{}smiles}}, {\footnotesize\texttt{dnabert\us{}genomics}}, and {\footnotesize\texttt{chronos\us{}t5\us{}timeseries}}. Calibration and evaluation splits share zero raw samples, zero sequence rows, and zero non-special token IDs across text and DNA models.
+
+\subsection{Cross-Architecture Transfer and Runtime}
+
+Table~\ref{tab:op6b} reports 11-model LOAO and 9-family LOFO predictions using nested cross-validated Ridge regression across Rank-1 edit KL (\texttt{log\_kl\_rank1}) and nullspace-protected \texttt{Op6-F} edit KL (\texttt{log\_kl\_op6f}, control rank 8, relative edit $\alpha = 0.15$). \texttt{Tier2\_CalibSens2} reaches Rank-1 LOAO $\rho = \OpSixBTierTwoLOAORho{}$ ($R^2 = \OpSixBTierTwoLOAORsq{}$, BH-adjusted $q = 0.0012$ for the marginal association across five primary tiers, 10/11 positive models) and \texttt{Op6-F} LOAO $\rho = \OpSixBTierTwoOpSixFLOAORho{}$ ($R^2 = \OpSixBTierTwoOpSixFLOAORsq{}$, 11/11 positive models). On universal representation drift (\texttt{log\_rel\_drift\_rank1}), \texttt{Tier3\_FullUnified11} reaches LOAO $\rho = \OpSixBTierThreeDriftLOAORho{}$ ($R^2 = +0.7320$).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Feature tier ($k$) & \multicolumn{3}{c}{Rank-1 KL (LOAO)} & \multicolumn{2}{c}{Rank-1 KL (LOFO)} & \multicolumn{2}{c}{\texttt{Op6-F} KL (LOAO)} & Pos. \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+ & $\rho$ & $R^2$ & p$\rho_{\mathrm{depth}}$ & $\rho$ & $R^2$ & $\rho$ & $R^2$ & R1 / O6 \\
+\midrule
+\texttt{Depth-Only} ($2$)        & $+0.0680$ & $+0.0461$ & $-0.1172$ & $+0.0676$ & $+0.0450$ & $+0.2017$ & $+0.1936$ & 8 / 7 \\
+\texttt{Tier0\_Weight4D} ($4$)   & $+0.1655$ & $+0.0222$ & $-0.0234$ & $+0.1412$ & $+0.0138$ & $+0.2933$ & $+0.0865$ & 8 / 9 \\
+\texttt{Tier0\_Best2D\_OP6} ($2$)& $+0.2369$ & $+0.0432$ & $-0.0759$ & $+0.2476$ & $+0.0280$ & $+0.3089$ & $+0.1155$ & 7 / 8 \\
+\texttt{Tier1\_ForwardAct4} ($4$)& $+0.2715$ & $+0.1567$ & $+0.1650$ & $+0.2861$ & $+0.1582$ & $+0.3076$ & $+0.1826$ & 8 / 8 \\
+\texttt{Tier2\_IsotropicAblation2} ($2$) & $+0.2608$ & $+0.1507$ & $+0.3729$ & $+0.2228$ & $+0.1188$ & $+0.3356$ & $+0.2144$ & 7 / 7 \\
+\textbf{\texttt{Tier2\_CalibSens2} ($2$)} & $\mathbf{+0.5451}$ & $\mathbf{+0.3999}$ & $\mathbf{+0.4620}$ & $\mathbf{+0.5435}$ & $\mathbf{+0.3998}$ & $\mathbf{+0.6055}$ & $\mathbf{+0.5260}$ & \textbf{10 / 11} \\
+\texttt{Tier3\_FullUnified11} ($11$) & $+0.4966$ & $+0.3046$ & $+0.2973$ & $+0.4837$ & $+0.2951$ & $+0.5724$ & $+0.4677$ & 10 / 11 \\
+\bottomrule
+\end{tabular}
+\caption{Strict 11-model LOAO and 9-family LOFO transfer on 141 layers (2,000 permutations, disjoint calibration/evaluation splits). Columns report pooled Spearman $\rho$, $R^2$, depth-adjusted partial Spearman p$\rho_{\mathrm{depth}}$, and count of positive per-model correlations (out of 11) for Rank-1 (R1) and \texttt{Op6-F} (O6). \texttt{Tier2\_CalibSens2} achieves BH-adjusted $q = 0.0012$ for its marginal Rank-1 association across five primary tiers. The single negative model on Rank-1 KL is \texttt{bert-base-uncased} ($\rho = -0.1119$). Derived from \texttt{code/data/op6b\_receipt.json}.}
+\label{tab:op6b}
+\end{table}
+
+Two limitations keep this finding grounded. First, replacing the activation-coupled pullback with isotropic Fisher gradients (\texttt{Tier2\_IsotropicAblation2}) drops Rank-1 LOAO $\rho$ to $+0.2608$ (\texttt{Op6-F} $+0.3356$), consistent with an advantage from contracting cotangents onto $\widetilde{Y}_l$. Second, \texttt{bert-base-uncased} is negative on raw Rank-1 KL ($\rho = -0.1119$) despite positive \texttt{Op6-F} transfer on 11/11 models.
+
+For wall-clock accounting (Figure~\ref{fig:op6b}b), forward feature extraction supplies quantities used by \texttt{Tier2\_CalibSens2}, so the complete measured scan is the \textbf{combined Tier~1+2 pipeline}: \OpSixBCombinedSec{}\,s in Run~1 (\OpSixBCombinedSpeedupVsSVD{}$\times$ faster than \OpSixBTierZeroSec{}\,s weight SVDs, \OpSixBCombinedSpeedupVsBrute{}$\times$ faster than \OpSixBBruteRankOneSec{}\,s Rank-1 probing; Run~2: $4.50$\,s vs.\ $106.11$\,s SVDs and $19.55$\,s Rank-1 probing). The incremental Fisher backward stage alone took \OpSixBTierTwoSec{}\,s in Run~1 (\OpSixBSpeedupVsSVD{}$\times$ vs.\ SVDs, \OpSixBSpeedupVsBrute{}$\times$ vs.\ Rank-1 probing; Run~2: $1.45$\,s).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_op6b_transfer.pdf}
+\caption{One-pass activation-coupled transfer and Run~1 scan runtime across 11 models (141 layers). (a) Pooled Spearman $\rho$ for Rank-1 LOAO, Rank-1 LOFO, and \texttt{Op6-F} LOAO (three conditions plotted). (b) Total Run~1 wall-clock cost on a log scale separating the complete combined Tier~1+2 pipeline (\OpSixBCombinedSec{}\,s, \OpSixBCombinedSpeedupVsSVD{}$\times$ faster than weight SVDs) from the incremental Fisher backward stage (\OpSixBTierTwoSec{}\,s). Run~2 timings appear in Section~\ref{sec:op6b}. Derived from \texttt{code/data/op6b\_receipt.json}.}
+\label{fig:op6b}
+\end{figure}
+
+\section{Formal Gauge-Unit Verification}
+\label{sec:gauge}
+
+A fragility estimator breaks silently if an implementation divides a residual update by a post-normalization activation. Just as dimensional analysis catches incompatible physical units, our Gauge-Unit Verifier tracks per-layer positive coordinate-scaling exponents across idealized formulas and live PyTorch hooks.
+
+\subsection{Static Scaling-Weight Algebra in Lean 4}
+
+Under a strictly positive rescaling $c_L > 0$ applied to residual frame $L$, idealized homogeneous quantities transform with fixed exponents: a residual state $H_L$ and branch update $\Delta h_b$ carry $+1$ in frame $L$; a dual gradient $g_L$ carries $-1$; a post-RMSNorm or post-LayerNorm sphere state $h_{\mathrm{norm}}$ carries $0$; a linear map $W : L_{\mathrm{in}} \to L_{\mathrm{out}}$ carries $w(L_{\mathrm{out}}) - w(L_{\mathrm{in}})$; and logits or KL probabilities carry $0$. An idealized homogeneous formula is exactly gauge-invariant when every frame's net exponent sums to zero.
+
+\texttt{GaugeUnitVerifier.lean} (\GaugeThms{} public theorems, zero \texttt{Float} types, zero custom axioms) formalizes this algebra over an expression AST and proves three meta-theorems under standard axioms:
+\begin{enumerate}\setlength{\itemsep}{1.0pt}
+  \item \texttt{dimensional\_soundness}: every idealized formula accepted by \texttt{checkGaugeInvariant} produces identical valuations under every strictly positive per-layer rescaling $c : \mathrm{FrameId} \to \mathbb{Q}_{>0}$.
+  \item \texttt{dimensional\_leak\_counterexample}: if any frame carries a non-zero net exponent, doubling that frame's scale strictly changes the formula's numeric output.
+  \item \texttt{gauge\us{}leak\us{}inverts\us{}branch\us{}ranking}: a separate constructive witness proves that under $c(0)=4, c(1)=1$, \texttt{post\us{}rmsnorm\us{}ratio} reverses the ranking of two sub-branches while \texttt{branch\us{}res\us{}ratio} preserves exact order.
+\end{enumerate}
+
+Notice that an uncancelled exponent permits numeric changes under rescaling; it does not necessarily invert every ranking, whereas the constructive witness proves inversion can occur. Moreover, stabilized floating-point implementations containing additive $\epsilon$ terms (such as $cA / (cB + \epsilon) \ne A / (B + \epsilon)$) are not exact homogeneous expressions, so their approximate invariance is verified empirically by Layer~2 below. Table~\ref{tab:verdicts} lists all \ZeroAxiomVerdicts{} concrete formula verdicts reduced purely inside the Lean kernel with empty axiom lists (\texttt{[]}), matching our Python static typechecker (\texttt{layer1\_python\_ms = 0.63\,ms}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Formula identifier & Idealized expression & Lean verdict (axioms) & Python typecheck \\
+\midrule
+\texttt{branch\_res\_ratio}       & $\|\Delta h_b\| / \|H_{\mathrm{block,out}}\|$ & ACCEPT (\texttt{[]}) & OK (\texttt{weights = \{\}}) \\
+\texttt{downstream\_sens}         & $\|g_l P_{\mathrm{act}}\| \cdot \|H_l\|$      & ACCEPT (\texttt{[]}) & OK (\texttt{weights = \{\}}) \\
+\texttt{coupled\_product}         & \texttt{downstream\_sens} $\cdot$ \texttt{branch\_res\_ratio} & ACCEPT (\texttt{[]}) & OK (\texttt{weights = \{\}}) \\
+\texttt{op6b\_kkt\_scalar}        & $\|g_l P_{\mathrm{act}}\|^2 \cdot \|\Delta h_u\|^2$ & ACCEPT (\texttt{[]}) & OK (\texttt{weights = \{\}}) \\
+\texttt{op6b\_exact\_kl}          & $\langle g_l, \Delta h_u\rangle^2$              & ACCEPT (\texttt{[]}) & OK (\texttt{weights = \{\}}) \\
+\midrule
+\texttt{post\_rmsnorm\_ratio}     & $\|\Delta h_b\| / \|h_{\mathrm{post\text{-}RMSNorm}}\|$ & REJECT (\texttt{[]}) & \texttt{GaugeLeakError} ($+1$ in $L$) \\
+\texttt{raw\_weight\_norm}        & $\|W_l\|$ ($L \to L_{\mathrm{next}}$)           & REJECT (\texttt{[]}) & \texttt{GaugeLeakError} ($-1$ in $L$, $+1$ in $L_{\mathrm{next}}$) \\
+\texttt{isotropic\_grad\_norm}    & $\|g_l\|$                                       & REJECT (\texttt{[]}) & \texttt{GaugeLeakError} ($-1$ in $L$) \\
+\texttt{unscaled\_branch\_delta}  & $\|\Delta h_b\|$                                & REJECT (\texttt{[]}) & \texttt{GaugeLeakError} ($+1$ in $L$) \\
+\texttt{mixed\_frame\_sum}        & $\|H_l\| + \|h_{\mathrm{post\text{-}RMSNorm}}\|$ & REJECT (\texttt{[]}) & \texttt{GaugeLeakError} (mixed frame $L$) \\
+\bottomrule
+\end{tabular}
+\caption{All \ZeroAxiomVerdicts{} concrete verdicts certified in \texttt{GaugeUnitVerifier.lean} (\LeanVersion{}) for idealized homogeneous expressions (without additive $\epsilon$ stabilizers). Every verdict reduces in-kernel with empty axiom list \texttt{[]}, matching the Python static typechecker identically. Derived from \texttt{code/data/gauge\_receipt.json}.}
+\label{tab:verdicts}
+\end{table}
+
+\subsection{Live Residual Mapping and Rescale Fuzzing}
+
+Static formula checking cannot catch a hook wired to the wrong PyTorch submodule. Layers~2 and~3 audit live execution across 8 pretrained models spanning 5 architecture families (Table~\ref{tab:gauge}). Layer~3 discovers $(h_{\mathrm{in}}, [\Delta h_b], H_{\mathrm{parent}})$ without hand-coded hook names and asserts residual conservation below $10^{-4}$ (measured max residual $0.00\times 10^0$ in \texttt{float64}). All \GaugeHooksRejected{} injected miswired post-norm hooks fail closed (100.0\%).
+
+Layer~2 wraps each model in alternating per-layer rescalings $\alpha_l \in \{0.1, 10.0\}$ in \texttt{float64}, asserting logit drift below $10^{-5}$ (measured $0.00\times 10^0$ max). All \GaugeValidPassed{} valid evaluations pass empirically with $\rho = 1.0000$ and zero rank inversions (max relative difference $7.1\times 10^{-7}$ on \texttt{LFM2.5-1.2B-Instruct}), while all \GaugeBrokenCaught{} broken evaluations fail with $\ge 9.00\times$ relative drift and 18 to 532 pairwise inversions on \texttt{post\_rmsnorm\_ratio} (Figure~\ref{fig:gauge_quant}a). Runtime spans $48.6$ to $710.0$\,ms for Layer~3 and $208.0$ to $5897.2$\,ms for Layer~2 fuzzing (Lean check: $1062.4$\,ms).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Model & Family & Norm & Blocks/Br. & Hooks rej. & Valid & Broken & \texttt{post\_rms} inv. & \texttt{post\_rms} $\rho$ \\
+\midrule
+\texttt{distilgpt2}                   & Pre-LN GPT       & pre  & 6 / 12  & 36/36   & 5/5 & 4/4 & 23 / 66    & $0.2517$ \\
+\texttt{gpt2}                         & Pre-LN GPT       & pre  & 12 / 24 & 72/72   & 5/5 & 4/4 & 71 / 276   & $0.5209$ \\
+\texttt{SmolLM2-360M}                 & Pre-RMSNorm GQA  & pre  & 32 / 64 & 192/192 & 5/5 & 4/4 & 532 / 2016 & $0.4807$ \\
+\texttt{Qwen3-Embedding-0.6B}         & Pre-RMSNorm GQA  & pre  & 28 / 56 & 168/168 & 5/5 & 4/4 & 350 / 1540 & $0.5767$ \\
+\texttt{bert-base-uncased}            & Post-LN MLM      & post & 12 / 24 & 72/72   & 5/5 & 4/4 & 68 / 276   & $0.5374$ \\
+\texttt{roberta-base}                 & Post-LN MLM      & post & 12 / 24 & 72/72   & 5/5 & 4/4 & 65 / 276   & $0.5670$ \\
+\texttt{chronos-t5-small}             & Pre-RMSNorm T5   & pre  & 6 / 12  & 36/36   & 5/5 & 4/4 & 18 / 66    & $0.4895$ \\
+\texttt{LFM2.5-1.2B-Instruct}         & Hybrid Conv+Attn & pre  & 16 / 32 & 96/96   & 5/5 & 4/4 & 114 / 496  & $0.5704$ \\
+\midrule
+\textbf{Totals}                       & 5 families       & \textit{N/A} & 124 / 248 & \textbf{744/744} & \textbf{40/40} & \textbf{32/32} & 1241 / 5012 & \textit{N/A} \\
+\bottomrule
+\end{tabular}
+\caption{Live runtime verification of Layers~2 and~3 across 8 pretrained models (\texttt{float64}, alternating per-layer rescalings $\alpha_l \in \{0.1, 10.0\}$). The final two columns report pairwise sub-branch rank inversions (inverted / comparable pairs) and before-vs-after Spearman $\rho$ for \texttt{post\_rmsnorm\_ratio}. Max residual conservation error and max logit drift are both $0.00\times 10^0$ across all 8 models. Derived from \texttt{code/data/gauge\_receipt.json}.}
+\label{tab:gauge}
+\end{table}
+
+\section{Streaming to 1.1 Trillion}
+\label{sec:atlas}
+
+To scale one-pass scans onto a single 141\,GiB H200 GPU, our runner streams one transformer layer at a time in reverse order. Below we separate the abstract Lean composition theorems from the empirical H200 execution, report the sampled 14-layer frontier scoreboard with explicit VRAM accounting, and synthesize all \TotalModels{} models.
+
+\subsection{Abstract Streaming Identities in Lean 4}
+
+\texttt{StreamingFisherEquiv.lean} (\FrontierThms{} public theorems, \FrontierAuditedThms{} headline \texttt{\#print axioms} audits, zero custom axioms) proves four groups of abstract identities and exact integer bounds:
+\begin{itemize}\setlength{\itemsep}{1.0pt}
+  \item \textbf{Reverse-composition identities:} Over arbitrary pure functions \texttt{List ($\alpha \to \alpha$)}, {\footnotesize\texttt{streaming\us{}vjp\us{}eq\us{}monolithic}}, {\footnotesize\texttt{streaming\us{}vjp\us{}split\us{}exact}}, and {\footnotesize\texttt{streaming\us{}batch\us{}vjp\us{}eq\us{}map\us{}monolithic}} prove that left-folding reversed lists equals monolithic composition (including mapped batches). These identities do not certify GPU kernels, floating-point derivatives, shard-read counts, or memory residency.
+  \item \textbf{Rademacher unbiasedness:} \texttt{rademacher\_fisher\_unbiased\_exact} proves $\sum_{r \in \{-1,+1\}^n} \langle a, r\rangle^2 = 2^n \|a\|^2$ for arbitrary dimension $n$.
+  \item \textbf{KKT and gauge bounds:} \texttt{cauchy\us{}schwarz\us{}int} certifies $(\langle u,v\rangle)^2 \le \|u\|^2 \|v\|^2$, and \texttt{parent\us{}residual\us{}ratio\us{}scale\us{}invariant} proves parent-residual normalization invariance over exact integers.
+  \item \textbf{OCP MXFP4 arithmetic:} Five theorems certify E2M1 range bounds over $[-6,+6]$, sign antisymmetry, positive monotonicity, nibble pack/unpack roundtrip, and UE8M0 bounds \citep{rouhani2023microscaling} ({\footnotesize\texttt{e2m1\us{}exact\us{}range\us{}bounds}}, {\footnotesize\texttt{e2m1\us{}sign\us{}antisymmetry}}, {\footnotesize\texttt{e2m1\us{}positive\us{}strict\us{}mono}}, {\footnotesize\texttt{mxfp4\us{}nibble\us{}pack\us{}unpack\us{}roundtrip}}, and {\footnotesize\texttt{ue8m0\us{}valid\us{}exponent\us{}bounds}}).
+\end{itemize}
+
+Empirically on the H200, deployment byte ledgers track estimated versus observed peaks. On \texttt{Amazon-FMR/\allowbreak Ergo} (1.1T total / 55B active, 2,063.5\,GiB or 2.02\,TiB unpacked BF16), preflight estimated 15.5\,GiB VRAM and live execution allocated 22.2\,GiB (well below the 119.85\,GiB planning ceiling). On \texttt{deepseek-ai/\allowbreak DeepSeek-V4.1-Flash-1214} (763B total / 16B active, stored in \texttt{fp8\_ue8m0\_fp4}), the deployment ledger records 510.3\,GB on disk and a 189.1\,GiB lazy CPU table (its \texttt{unpacked\_bf16\_gib} planning field lists 612.0\,GiB, which does not represent a full dense BF16 copy of all 763B parameters, roughly 1,421\,GiB); measured peak allocation reached \textbf{129.824\,GiB allocated (136.629\,GiB reserved)} on the 141\,GiB device, exceeding its 31.65\,GiB preflight estimate and 119.85\,GiB planning ceiling by 9.97\,GiB. Preflight gate flags are therefore not runtime guarantees.
+
+\subsection{Sampled H200 Scoreboard (9/10 Frontier Models)}
+
+Each completed model passes a greedy \texttt{Canary-1} factual check (completing ``The capital of France is'' with ``Paris''). Because live editing all 382 effective frontier layers is prohibitive, every model is evaluated on exactly \textbf{14 predictor-stratified sampled layers} (\FrontierLiveLayers{} total): endpoints, three highest predicted scores, three lowest predicted scores, and remaining positions from a depth grid. Consequently, the predicted Top-1 layer is intentionally inside the sampled set, and all reported Top-1 matches, correlations, and AUROCs in Table~\ref{tab:frontier} characterize this selected 14-layer subset rather than exhaustive model-wide rankings.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrcrrrrrrr@{}}
+\toprule
+Model (public HF ID) & Total / Act. & $L$ (HC) & R1 $\rho$ & R1 p$\rho$ & O6 $\rho$ & O6 p$\rho$ & AUROC & Top-1 (P/L) & VRAM \\
+\midrule
+\texttt{openai/gpt-oss-20b}                   & 21B / 3.6B  & 24 (1)  & $+0.925$ & $+0.923$ & $+0.899$ & $+0.915$ & 0.950 & L7 / L7 (Y)   & 15.1 \\
+\texttt{thinkingmachines/Inkling-2-Mini}      & 26.4B / 5.4B& 48$^*$(1)& $+0.881$& $+0.875$ & $+0.947$ & $+0.944$ & 0.975 & L29 / L29 (Y) & 55.2 \\
+\texttt{google/gemma-4-26B-A4B-it}            & 26B / 3.8B  & 30 (1)  & $+0.837$ & $+0.554$ & $+0.499$ & $+0.568$ & 0.925 & L1 / L1 (Y)   & 62.4 \\
+\texttt{Qwen/Qwen3.8-27B}                     & 27B / 27B   & 64 (1)  & $+0.903$ & $+0.617$ & $+0.886$ & $+0.629$ & 0.975 & L3 / L0 (N)   & 51.4 \\
+\texttt{Qwen/Qwen4-35B-A3B}                   & 35B / 3B    & 40 (4)  & $+0.442$ & $+0.394$ & $+0.521$ & $+0.452$ & 0.900 & L39 / L0 (N)  & 4.5 \\
+\texttt{openai/gpt-oss-120b}                  & 117B / 5.1B & 36 (1)  & $+0.670$ & $-0.154$ & $+0.657$ & $+0.097$ & 0.700 & L35 / L35 (Y) & 21.0 \\
+\texttt{mistralai/Mistral-Small-4-119B-2603}  & 119B / 6.5B & 36 (1)  & $+0.978$ & $+0.980$ & $+0.978$ & $+0.980$ & 1.000 & L5 / L5 (Y)   & 36.3 \\
+\texttt{deepseek-ai/DeepSeek-V4.1-Flash-1214} & 763B / 16B  & 40 (4)  & $-0.196$ & $+0.538$ & $-0.266$ & $+0.493$ & 0.525 & L39 / L39 (Y) & 129.8$^\dagger$ \\
+\texttt{Amazon-FMR/Ergo}                      & 1.1T / 55B  & 64 (1)  & $+0.486$ & $-0.285$ & $+0.530$ & $-0.706$ & 0.700 & L49 / L34 (N) & 22.2 \\
+\midrule
+\textit{\texttt{zai-org/GLM-5.3-Flash}}       & \textit{paused} & \textit{N/A} & \textit{N/A} & \textit{N/A} & \textit{N/A} & \textit{N/A} & \textit{N/A} & \textit{CUDA ok} & \textit{N/A} \\
+\bottomrule
+\end{tabular}
+\caption{Live 1$\times$ NVIDIA H200 (141\,GiB) frontier scoreboard using frozen zero-shot \texttt{Tier2\_CalibSens2} weights ($K=4$ Rademacher draws). Every model is evaluated on 14 predictor-stratified layers (endpoints, top-3 and bottom-3 predicted, and depth grid), so correlations, AUROC (Rank-1 high-fragility binary classification), and Top-1 P/L (predicted vs.\ highest sampled live layer; Y/N hit) reflect that selected subset rather than exhaustive model-wide rankings. R1/O6 denote Rank-1/\texttt{Op6-F} edits; p$\rho$ denotes Spearman partial correlation residualizing ranked scores against both relative depth and boundary depth. $^*$\texttt{Inkling-2-Mini} has 24 physical layers unrolled over 48 effective passes. $^\dagger$Measured 129.824\,GiB allocated (136.629\,GiB reserved) exceeded the 119.85\,GiB planning ceiling. Derived from \texttt{frontier\_master\_receipt.json} and \texttt{glm\_status\_receipt.json}.}
+\label{tab:frontier}
+\end{table}
+
+Across the 6 standard single-lane residual models between 20B and 119B (\texttt{gpt-oss-20b}, \texttt{Inkling-2-Mini}, \texttt{gemma-4-\allowbreak 26B-A4B-it}, \texttt{Qwen3.8-27B}, \texttt{gpt-oss-120b}, and \texttt{Mistral-Small-4-\allowbreak 119B}), frozen zero-shot transfer achieves mean Rank-1 $\rho = \StdSixRankOneRho{}$, mean \texttt{Op6-F} $\rho = \StdSixOpSixFRho{}$, mean AUROC $\StdSixAUROC{}$, and 5/6 exact sampled Top-1 matches. Across all 9 live models, predicted Top-1 matches the highest measured Rank-1 KL among the 14 sampled layers on 6/9 checkpoints.
+
+Two boundary results stand out on the largest checkpoints. On \texttt{Amazon-FMR/\allowbreak Ergo} 1.1T, marginal correlations are positive (Rank-1 $+0.4857$, \texttt{Op6-F} $+0.5297$, and drift $+0.7670$), while depth-adjusted partial correlations are negative ($-0.2854$/$-0.7055$) alongside a strong depth correlation in \texttt{downstream\us{}sens} ($\rho = +0.826$) and a Top-1 miss (\texttt{L49} predicted vs.\ \texttt{L34} sampled live). On \texttt{zai-org/\allowbreak GLM-5.3-Flash}, CUDA smoke (native max diff $0.0$, VJP max diff $0.0001206$) and key mapping (\texttt{L0 24/24}, \texttt{L3 29/29}, \texttt{L4 28/28}) passed, and execution paused cleanly under the runway cap (\$2.04 remaining / $\sim$22.5\,min vs.\ $\sim$28\,min required).
+
+\subsection{20-Model Synthesis and 4-Lane Inversion}
+
+Combining the 11 local \texttt{OP-6B} models (141 layers) with the 9 live frontier models (382 effective passes, 358 physical layers) spans \TotalModels{} models, \TotalEffLayers{} effective layers (\TotalPhysLayers{} physical), a $13{,}414.6\times$ causal LM parameter range (\texttt{distilgpt2} 82M to \texttt{Ergo} 1.1T), and a $323{,}529.4\times$ full range (\texttt{ChemBERTa-77M-MTR} 3.4M to \texttt{Ergo} 1.1T). Figure~\ref{fig:atlas} summarizes two observational patterns across 5.51 decades of scale.
+
+First, we detect no statistically significant association between $\mathrm{Gini}(\exp(\texttt{downstream\us{}sens}))$ and $\log_{10}(N)$ (OLS slope $\GiniDSSlope{}$/decade, 95\% CI $[-0.0132, +0.0551]$, Pearson permutation $p = \GiniDSPval{}$, Spearman $\rho = +0.0451$, $p = 0.8595$). Failure to reject a zero slope does not establish exact flatness. Observationally, the two 4-lane hyper-connection models (\texttt{Qwen4-35B-A3B} $0.081$, \texttt{DeepSeek-V4.1} $0.107$; mean $\HCFourMeanGini{}$) exhibit \GiniCompressionRatio{}$\times$ lower mean sensitivity Gini than the seven 1-lane frontier models ($\HCOneFrMeanGini{}$, range $0.159$ to $0.580$). Measured live-edit KL concentration $\mathrm{Gini}(\mathrm{KL}_{\mathrm{R1}})$ shows a borderline upward trend ($\GiniKLSlope{}$/decade, 95\% CI $[+0.0040, +0.1076]$, Pearson $r = +0.4461$, $p = \GiniKLPval{}$, Spearman $\rho = +0.4286$, $p = 0.0604$). Second, within-model z-scored depth profiles ($u = \ell / (L-1)$) dip early ($u \le 0.15$: mean $-0.583$, live KL $-0.432$), peak in the mid-trunk ($0.15 < u < 0.85$: $+0.145$, live KL $+0.174$), and settle late ($u \ge 0.85$: $-0.020$, live KL $-0.130$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_frontier_atlas_20models.pdf}
+\caption{Observational 20-model Frontier Fragility Atlas spanning 3.4M to 1.1T parameters (5.51 decades, \TotalEffLayers{} effective layers). (a) $\mathrm{Gini}(\exp(\texttt{downstream\_sens}))$ shows no significant association with $\log_{10}(N)$ ($p = 0.366$); the two 4-lane HC models (\texttt{Qwen4-35B-A3B} $0.081$, \texttt{DeepSeek-V4.1} $0.107$) sit \GiniCompressionRatio{}$\times$ below the seven 1-lane frontier models ($\HCOneFrMeanGini{}$). Live-edit KL Gini trends upward borderline ($+0.051$/dec, $p = 0.0501$). (b) Within-model z-scored depth profile across quintiles for predicted sensitivity (523 layers) and sampled live-edit KL (267 layers). Derived from \texttt{code/data/cross\_scale\_receipt.json}.}
+\label{fig:atlas}
+\end{figure}
+
+Figure~\ref{fig:sinkhorn} highlights the key observational contrast in the atlas. All 7/7 single-lane frontier models share matching depth-trend signs between $\rho(\texttt{downstream\_sens}, u)$ and $\rho(\log \mathrm{KL}_{\mathrm{R1}}, u)$ (mean $|\mathrm{slope}| = \HCOneMeanSlope{}$), whereas the two 4-lane hyper-connection models show \SlopeCompressionRatio{}$\times$ smaller mean absolute depth slope ($\HCFourMeanSlope{}$: \texttt{Qwen4-35B-A3B} $-0.004$, \texttt{DeepSeek-V4.1} $+0.234$). On \texttt{DeepSeek-V4.1-Flash-1214} (4-lane Sinkhorn mHC \citep{xie2025mhc}), \texttt{downstream\_sens} drifts mildly positive with depth ($\rho = +0.247$) while sampled live KL declines ($\rho = -0.429$, and $-0.786$ excluding \texttt{L39}; no layers were sampled between \texttt{L24} and \texttt{L39}). Residualizing ranked scores against both relative depth and boundary depth yields a \textbf{Simpson-like marginal-to-partial sign reversal}: Rank-1 and \texttt{Op6-F} flip from $-0.1956$ and $-0.2659$ to $+0.5384$ and $+0.4934$, while \texttt{L39} ($+3.96$ population $\sigma$ in \texttt{downstream\_sens}) matches the highest measured KL among the 14 sampled layers. Because architecture was not independently manipulated, this comparison is observational.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_sinkhorn_hc_inversion.pdf}
+\caption{Observational 4-lane hyper-connection depth comparison across 9 live frontier models. (a) Mean absolute depth slope of \texttt{downstream\_sens} vs.\ $u$ is \SlopeCompressionRatio{}$\times$ smaller in the two 4-lane HC models (\HCFourMeanSlope{}) than in the seven 1-lane models (\HCOneMeanSlope{}). (b) \texttt{DeepSeek-V4.1-Flash-1214} profile showing 40-layer \texttt{downstream\_sens} and 14 sampled Rank-1 KL edits (no layers sampled between \texttt{L24} and \texttt{L39}). Adjusting ranked scores for relative depth and boundary depth reverses marginal $\rho = -0.1956$ to partial $\mathrm{p}\rho = +0.5384$; \texttt{L39} carries a $+3.96\sigma$ spike (population $\sigma$) in \texttt{downstream\_sens}. Derived from \texttt{cross\_scale\_receipt.json} and \texttt{deepseek\_v4\_1\_compact.json}.}
+\label{fig:sinkhorn}
+\end{figure}
+
+\section{Mixed-Precision Quantization}
+\label{sec:quant}
+
+In a separate 4-model benchmark (independent of the H200 frontier runs), we cross-validate the gauge-clean KKT score {\small\texttt{op6b\us{}kkt\us{}scalar}} ($g_{\mathrm{act,rms}}^2 \cdot \|\Delta h_u(b)\|^2$, \texttt{ACCEPT []} in Table~\ref{tab:verdicts}) against a local-output-MSE proxy ({\small\texttt{local\us{}out\us{}mse\us{}kkt}}, modeling AWQ/GPTQ-style weighting) under Signed Randomized Hadamard Transform (Signed-RHT) and plain round-to-nearest (RTN) quantization (group size 64, $K=8$ Rademacher draws).
+
+Across \texttt{gpt2}, \texttt{SmolLM2-360M}, \texttt{NuExtract-1.5-tiny}, and hybrid \texttt{LFM2.5-1.2B-Instruct} (32 matched block and branch budgets), \texttt{op6b\_kkt\_scalar} lowers KL vs.\ \texttt{local\_out\_mse\_kkt} in \textbf{\QuantWinsThreeFour{}} budgets (\textbf{\QuantDeltaThreeFour{}} geometric-mean KL) restricted to $\{3,4\}$-bit options and \textbf{\QuantWinsAll{}} budgets (\textbf{\QuantDeltaAll{}} geometric-mean KL) across all $\{2,3,4\}$-bit options (16/16 block, 15/16 branch; Figure~\ref{fig:gauge_quant}b). The sole loss occurs on \texttt{NuExtract-1.5-tiny} Signed-RHT branch \texttt{3.25\,bpw} ($0.9657$ vs.\ $0.9591$ nats, $+0.7\%$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_gauge_and_quant.pdf}
+\caption{Live gauge-leak inversions and separate 4-model mixed-precision benchmark. (a) Sub-branch pairs inverted under exact rescaling $\alpha_l \in \{0.1, 10.0\}$ for \texttt{post\_rmsnorm\_ratio} ($22.7\%$ to $34.8\%$) vs.\ $0.0\%$ for all valid formulas across 8 models. (b) Relative KL change of \texttt{op6b\_kkt\_scalar} vs.\ \texttt{local\_out\_mse\_kkt} across 32 matched block and branch budgets on 4 small models: 31/32 wins ($-27.26\%$ geometric mean; 23/24, $-17.77\%$ on $\{3,4\}$b). Inset reports \texttt{LFM2.5-1.2B-Instruct} branch Spearman vs.\ true 3-bit KL. Derived from \texttt{gauge\_receipt.json} and \texttt{mixed\_precision\_receipt.json}.}
+\label{fig:gauge_quant}
+\end{figure}
+
+Table~\ref{tab:quant} details \texttt{LiquidAI/LFM2.5-1.2B-Instruct} branches, where local output MSE loses rank correlation ($\rho = -0.0059$ Signed-RHT, $+0.2089$ RTN) and static weight SVD reverses sign ($-0.2045$ and $-0.2551$), while \texttt{op6b\_kkt\_scalar\_3b} tracks single-unit 3-bit KL ($+0.7958$ and $+0.8996$). In the eight Signed-RHT \texttt{bpw\_3.00\_bits234} rows (effective rates $\sim 3.24$ to $3.25$\,bpw; sub-2.5\,bpw budgets were not evaluated), the reverse negative control produces uniform 3-bit allocations and beats \texttt{op6b\_kkt\_scalar} in 3/4 block settings (ties 1/4: \texttt{gpt2} $0.6628$ vs.\ $0.7852$, \texttt{SmolLM2} $2.3217$ vs.\ $3.6405$, \texttt{NuExtract} $1.6031$ vs.\ $3.5599$, \texttt{LFM2.5} tied $1.1855$) and 2/4 branch settings (ties 1/4, loses 1/4). Permitting 2-bit options therefore motivates live KL validation rather than blind one-pass allocation.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model and metric & Regime / Unit & \texttt{local\_mse} & \texttt{weight\_svd} & \texttt{exact\_kl\_k8} & \texttt{kkt\_scalar} & Delta vs.\ MSE \\
+\midrule
+\texttt{LFM2.5-1.2B-Instruct} ($\rho_{\mathrm{3b}}$) & Signed-RHT branch (32) & $-0.0059$ & $-0.2045$ & $+0.7346$ & $\mathbf{+0.7958}$ & $+0.8017$ ($\Delta\rho$) \\
+\texttt{LFM2.5-1.2B-Instruct} ($\rho_{\mathrm{3b}}$) & Plain RTN branch (32)  & $+0.2089$ & $-0.2551$ & $+0.7518$ & $\mathbf{+0.8996}$ & $+0.6907$ ($\Delta\rho$) \\
+\midrule
+\texttt{gpt2} (3.50\,bpw KL, nats)          & Signed-RHT branch & $0.3326$ & \textit{N/A} & \textit{N/A} & $\mathbf{0.2753}$ & $-17.2\%$ (KL) \\
+\texttt{SmolLM2-360M} (3.50\,bpw KL, nats)  & Signed-RHT branch & $0.8600$ & \textit{N/A} & \textit{N/A} & $\mathbf{0.6672}$ & $-22.4\%$ (KL) \\
+\texttt{NuExtract-1.5-tiny} (3.50\,bpw KL)  & Signed-RHT branch & $0.7617$ & \textit{N/A} & \textit{N/A} & $\mathbf{0.7163}$ & $-5.9\%$ (KL) \\
+\texttt{LFM2.5-1.2B-Instruct} (3.50\,bpw KL)& Signed-RHT branch & $0.4998$ & \textit{N/A} & \textit{N/A} & $\mathbf{0.4122}$ & $-17.5\%$ (KL) \\
+\bottomrule
+\end{tabular}
+\caption{Separate 4-model mixed-precision benchmark comparing \texttt{op6b\_kkt\_scalar} against local output MSE and weight SVD (group size 64, $K=8$ Rademacher draws). Top rows report Spearman $\rho$ against true single-branch 3-bit KL on \texttt{LFM2.5-1.2B-Instruct} (final column: $\Delta\rho$). Bottom rows report end-to-end quantized KL vs.\ FP32 at nominal 3.50\,bpw Signed-RHT branch budgets (final column: relative KL change). Derived from \texttt{code/data/mixed\_precision\_receipt.json}.}
+\label{tab:quant}
+\end{table}
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+Table~\ref{tab:receipts} records all Lean source files and sealed JSON snapshots. Running \texttt{make verify} regenerates the publication artifacts from \texttt{code/data/*.json}, compiles this manuscript under \texttt{SOURCE\_DATE\_EPOCH=0}, and executes \texttt{pytest} checks covering snapshot provenance, selected macros, combined runtime accounting, sampled layer counts, explainer readability, and release hygiene.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llrll@{}}
+\toprule
+Artifact / sealed receipt & Verification tier & Size / Thms & Source or canonical SHA-256 (prefix) & Determinism \\
+\midrule
+\texttt{Op6bActivationFragility.lean}     & \LeanVersion{}, 0 custom ax. & 35 (17 aud.) & \texttt{d49d51c428f1ba35...} (src) & \texttt{-DwarningAsError} \\
+\texttt{GaugeUnitVerifier.lean}           & \LeanVersion{}, 0 custom ax. & 80 (10 \texttt{[]}) & \texttt{6093b66e805fa526...} (src) & \texttt{-DwarningAsError} \\
+\texttt{StreamingFisherEquiv.lean}        & \LeanVersion{}, 0 custom ax. & 20 (12 aud.) & \texttt{b8eedfe323c9ba22...} (src) & \texttt{-DwarningAsError} \\
+\midrule
+\texttt{op6b\_activation\_fragility}      & 11 models, 141 layers    & receipt & \texttt{6213edff761e66be...} (can.) & \texttt{verify\_twice = true} \\
+\texttt{gauge\_unit\_verifier}            & 8 models, 744 hooks      & receipt & \texttt{fc5d484c1c5298a2...} (can.) & \texttt{verify\_twice = true} \\
+\texttt{frontier\_live\_h200\_master}     & 9/10 H200 models         & receipt & \texttt{8658e8cc0d6ddf0e...} (can.) & SHA-256 sealed \\
+\texttt{cross\_scale\_82m\_to\_1\_1t}     & 20 models, 523 eff. L    & receipt & \texttt{76bf2cf55984f78c...} (can.) & \texttt{verify\_twice = true} \\
+\texttt{glm\_5\_3\_flash\_status}         & CUDA smoke + pause       & receipt & \texttt{3db98b62c6c041fa...} (can.) & SHA-256 sealed \\
+\texttt{deepseek\_v4\_1\_compact.json}    & 40L / 14 sampled edits   & extract & \texttt{75d6f34278c15475...} (can.) & SHA-256 sealed \\
+\texttt{amazon\_ergo\_compact.json}       & 64L / 14 sampled edits   & extract & \texttt{34eca13217aafccd...} (can.) & SHA-256 sealed \\
+\texttt{op6b\_coherent\_mixed\_precision} & 4 models, 32 budgets     & receipt & \texttt{fd572f45c8a63308...} (can.) & sanitized key copy \\
+\bottomrule
+\end{tabular}
+\caption{Complete provenance ledger for \PaperID{}. Full 64-character SHA-256 digests live in \texttt{CLAIMS.yaml}, \texttt{code/data/provenance.json}, and \texttt{deixiv/metadata.json}. All three Lean modules use only standard axioms (\texttt{Classical.choice}, \texttt{Quot.sound}, \texttt{propext}), with 0 \texttt{sorry}, 0 \texttt{native\_decide}, and 0 custom axioms; the mixed-precision snapshot renames an internal rotation regime key to \texttt{signed\_rht} with identical numeric values.}
+\label{tab:receipts}
+\end{table}
+
+\section{Related Work}
+
+\paragraph{Fisher sensitivity and static scaling.}
+Diagonal Fisher approximations underpin continual-learning regularization \citep{kirkpatrick2017overcoming}, while Rademacher probing \citep{hutchinson1990stochastic} enables unbiased matrix-free trace estimation. Earlier companion monographs introduce \texttt{Op6-F} nullspace editing \citep{dei_2026_0004}, static weight-level scaling laws up to 1.1T \citep{dei_2026_0005}, and the Glass Brain Engineering Standard \citep{dei_2026_0009}. This work extends that line with live one-pass activation-coupled Fisher pullbacks, sampled H200 causal edits, and a formal dimensional-analysis verifier.
+
+\paragraph{Multi-lane residual topologies.}
+Hyper-Connections \citep{zhu2024hyperconnections} replace a single residual stream with learnable multi-lane mixing to trade off gradient flow and feature diversity. Manifold-Constrained Hyper-Connections (\texttt{mHC}) \citep{xie2025mhc} project mixing matrices onto doubly-stochastic Sinkhorn manifolds to restore identity-mapping stability at scale. Our 20-model atlas provides observational perturbation measurements comparing two 4-lane HC checkpoints against seven single-lane frontier models.
+
+\paragraph{Low-bit quantization and formal verification.}
+Second-order and activation-aware quantization methods such as \texttt{GPTQ} \citep{frantar2023gptq} and \texttt{AWQ} \citep{lin2024awq} optimize local layer error, while incoherence transforms in \texttt{QuIP\#} \citep{tseng2024quipsharp} and \texttt{QuaRot} \citep{ashkboos2024quarot} spread outliers before rounding alongside microscaling formats \citep{rouhani2023microscaling}. Pairing \texttt{Lean~4} \citep{demoura2021lean4} dimensional-analysis verification (complementary to \texttt{BF16} and zonotope depth proofs in \citet{dei_2026_0023}) with global Fisher-pullback KKT allocation lowers KL divergence relative to local output MSE across 3- to 4-bit budgets on 4 tested models.
+
+\section{Conclusion and Discussion}
+
+Three empirical lessons emerge across 20 models spanning 5.51 decades of scale. First, the combined one-pass Tier~1+2 pipeline beats weight SVDs in both cross-architecture transfer and runtime (\OpSixBCombinedSec{}\,s vs.\ \OpSixBTierZeroSec{}\,s on 11 models), making single-H200 audits practical up to 1.1T parameters, provided planning ledgers are validated against observed peak VRAM rather than treated as guarantees. Second, coordinate-scaling bugs can survive code review and invert a quarter to a third of sub-branch pairs; formal frame-weight checking in \LeanVersion{} paired with live \texttt{float64} exact-rescale fuzzing closes that bug class on idealized formulas and catches miswired runtime hooks mechanically. Third, in our observational sample we detect no statistically significant association between sensitivity Gini and $\log_{10}(N)$; the two 4-lane HC models exhibit lower mean sensitivity Gini and flatter marginal depth slopes than the seven 1-lane frontier models, and \texttt{DeepSeek-V4.1-Flash-1214} exhibits a Simpson-like sign reversal after adjusting for relative and boundary depth.
+
+Open questions remain. Completing the paused \texttt{zai-org/\allowbreak GLM-5.3-Flash} scan and running exhaustive (non-stratified) layer edits will test whether the observed 4-lane depth patterns and sampled Top-1 rankings generalize. On \texttt{Amazon-FMR/\allowbreak Ergo} 1.1T, resolving the negative adjusted correlation alongside the strong depth slope in sensitivity will require modeling nonlinear gating beyond first-order pullbacks. Finally, extending gauge verification to orthogonal, permutation, and $\mathrm{GL}(d)$ symmetries and pairing KKT allocation with live KL gating when permitting 2-bit or sub-2.5\,bpw quantization defines the natural next step.
+
+\renewcommand{\bibfont}{\footnotesize}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

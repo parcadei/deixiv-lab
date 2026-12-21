@@ -1,0 +1,70 @@
+paper_id: deixiv:2026.0008
+title: "Distractor Sensitivity, Mid-VLM Patching, and Ring-0 Safety Barriers in Vision-Language-Action Policies"
+date: "2026-12-19"
+authors:
+  - name: dei
+    handle: "@parcadei"
+series: "Mechanistic Interpretability Series (Volume I)"
+source_receipts:
+  m232:
+    label: "Mission #232 master receipt (robotics action seam)"
+    sha256: "5261fa01a10ddfcd918a3c1fafd83b5f91412b697fb0dac6368377bae2739fa8"
+  m235:
+    label: "Mission #235 master receipt (pi0_base VLA seam)"
+    sha256: "2c458efdee97f5d5007cb4f2c92f11a887c78eb543081e93527b536f28aaf07a"
+
+claims:
+  proved:
+    - id: P1
+      statement: "Over real arithmetic, the PushT 8-halfspace convex polygon filter preserves straight-segment containment whenever initial state slack is nonnegative and displacement d is scaled by min(1, min_{i: a_i^T d > 0} max(0, (s_i - 1e-7)/(a_i^T d))), interpreting an empty minimum as +infinity (Proposition 1; C implementation barrier.c uses finite IEEE-754 tolerances)."
+      evidence: "paper/main.tex#Proposition 1; PushT C99 barrier.c"
+
+  certified:
+    - id: C1
+      statement: "Exact binary32 integer inner products and 160-bit directed MPFR enclosures bound the 2x2 Gram matrices (width 0) and two-direction projected Jacobian singular values for all 10 Flow steps (peak sigma_1 approx 9.8862, max sigma_1 width <= 2.19e-47, max sigma_2 width <= 2.19e-47), all 10 DDIM steps (peak sigma_1 approx 5.9315, max sigma_1 width <= 1.10e-47, max sigma_2 width <= 1.10e-47), and all 288 SmolVLA seam pairs (max sigma_1 width <= 4.38e-47, max sigma_2 width <= 1.17e-45). Exact rational peak endpoints are stored in code/data/receipts.json."
+      evidence: "code/data/receipts.json#m232_timing_cap"
+    - id: C2
+      statement: "Deterministic Gym PushT replay across all 128 closed-loop episodes (8,192 control steps) yields maximum absolute discrepancy <= 3.89e-16 across recorded agent position coordinates, rewards, and termination indicators."
+      evidence: "code/data/receipts.json#m232_pusht.replay_max_abs_err"
+    - id: C3
+      statement: "The ARM64 deterministic reversible C99 integer transport check and x86 scalar reference agree identically on the 4-word additive accumulator (209704960, 721451864, 3389821638, 1917434836) across all 20,480 PushT physics substeps, and reject 1,024/1,024 single-coordinate +1 px endpoint corruptions."
+      evidence: "code/data/receipts.json#m232_pusht.arm64_witness"
+
+  numerical:
+    - id: N1
+      statement: "Under synthetic counterfactual renders with an upper-central green distractor bar, SmolVLA-450M exhibits a 0.72x distractor-to-position mean Frobenius shift ratio (5.72 vs 7.97; instruction 10.52), whereas Physical Intelligence pi0_base (~3.5B) exhibits a 2.60x ratio (13.44 vs 5.16; instruction 10.35; color 3.67) after restoring the tied embed_tokens <- lm_head weight in lerobot 0.4.3."
+      evidence: "code/data/receipts.json#m232_smolvla and #m235_pi0.sensitivity"
+    - id: N2
+      statement: "Among the six tested MLP sites in pi0_base (6 jittered pairs per site), PaliGemma VLM_L10 produced the largest mean recovery for both contrasts (44.8% position, 37.8% instruction; vs VLM_L4 22.0%/9.3% and VLM_L16 24.7%/8.5%). Early/mid Action Expert layers recovered at most ~1.2% rounded (ACT_L4: 1.01%/1.20%; ACT_L10: 0.17%/0.88%), while the penultimate layer tested, ACT_L16 (depth 18, index 17 untested), recovered 15.8%/14.1%."
+      evidence: "code/data/receipts.json#m235_pi0.component_causal_patching"
+    - id: N3
+      statement: "In SmolVLA single-branch patching (16 layouts x 3 contrasts, base-into-contrast displacement magnitude), Cross7 ranked first on all three axes (position 2.44 [30.6%], distractor 1.56 [27.2%], instruction 5.44 [51.8%]). Expert15 ranked second for position (1.54 [19.3%]) and distractor (1.43 [25.0%]), whereas VLM3 ranked second for instruction (2.78 [26.5%]; Expert15 2.54 [24.1%]). VLM11 carried ~1.6% position, ~2.2% distractor, and ~6.2% (6.22% rounded) instruction shift."
+      evidence: "code/data/receipts.json#m232_smolvla.patches"
+    - id: N4
+      statement: "On the single observed batch (3 recipient contrasts each), neither Flow (SmolVLA) nor DDIM (PushT) displays a strict direction < path < fine median sensitivity ordering (Flow: 3, 5, 3; DDIM: 8, 9, 9). Patching pi0 ACT_L10 across flow denoising windows yields near-zero recovery (early 0.0024, mid 0.0, late 0.0)."
+      evidence: "code/data/receipts.json#m232_timing_cap and #m235_pi0.flow_denoising_timing"
+    - id: N5
+      statement: "A ridge linear probe matches or exceeds a 4x TopK(64) SAE on SmolVLA Expert7 R^2 (0.454 vs 0.447; 16 rows from 4 held-out layouts) and pi0 ACT_L10 position accuracy (75.0% [6/8] vs 62.5% [5/8]; 8 rows from 4 paired held-out layouts); on PushT UNet global conditioning, TopK SAE exceeds Linear on held-out R^2 (0.453 vs 0.390; 64 rows from 8 held-out seeds). At the pi0 reference input, the ridge direction and the 16-direction finite-difference target gradient are nearly orthogonal (theta = 92.1 deg; Op6-F angle 92.2 deg)."
+      evidence: "code/data/receipts.json#m232_smolvla, #m232_pusht, #m235_pi0"
+    - id: N6
+      statement: "Across 32 paired PushT episodes (64 steps, +25 px x-target), naive Linear error increases from 32.96 px (frozen clean replay) to 94.61 px (live feedback; 0/32 target hits, 0/32 safe hits, 27/32 unsafe episodes), and TopK SAE from 25.71 to 47.03 px (2/32 target hits on unsafe seeds 24 and 34 -> 0/32 safe hits, 22/32 unsafe episodes). Clean unsteered breaches 16/32 episodes. Op6-F + Ring-0 cuts unsafe episodes to 0/32 (filtering 5,695/20,480 substeps across 23/32 episodes), records 13/32 target hits and 13/32 safe hits (49.50 px live error; 65.73 px under the distinct constant-x frozen replay rule), and retains 63.7% of clean mean peak reward (0.168 vs 0.263)."
+      evidence: "code/data/receipts.json#m232_pusht.arms"
+    - id: N7
+      statement: "Across 8 paired synthetic pi0_base 2D planar episodes (10 steps each, deterministic left-side starting grid), every unshielded arm breaches 5-6/8 episodes (62.5%-75.0%: baseline 5/8, linear 5/8, SAE 6/8, Op6-F unshielded 5/8). Op6-F reduces collateral non-xy 5-DoF output drift (0.113 unshielded, 0.110 shielded) relative to Linear (0.123) and SAE (0.148). Adding the Ring-0 box-clamp and radial endpoint barrier yielded 0/8 observed endpoint breaches (19 clipped steps), lowered final distance error from 0.910 to 0.807, and produced the sole safe hit (1/8, final dist <= 0.30 and no breach)."
+      evidence: "code/data/receipts.json#m235_pi0.closed_loop_rollouts"
+
+  not_claimed:
+    - id: X1
+      statement: "We do not claim a formal containment proof for the existing pi0 Ring-0 implementation: its workspace box clamp is guarded by np.allclose (allowing tiny violations such as 0.850001 to pass unclipped), and its admissible region [-0.85, 0.85]^2 minus the open disk ||p|| < 0.18 is nonconvex, so endpoint feasibility does not guarantee straight-segment obstacle avoidance."
+    - id: X2
+      statement: "We do not claim physical robot hardware validation, contact-force safety, T-block containment, or swept-body collision freedom."
+    - id: X3
+      statement: "We do not claim an isolated unshielded Op6-F ablation in Mission #232 PushT, where Op6-F uses a privileged synchronous clean trajectory reference and changes correction law between frozen replay (constant x) and live feedback (2D state-dependent)."
+    - id: X4
+      statement: "We do not claim a controlled scaling law between SmolVLA (#232: 256->512 RGB, cube shift 54.7% width, distractor area 5.49%, 50x6 normalized channels) and pi0_base (#235: 224x224 RGB, cube shift 41.1% width, distractor area 4.39%, 50x7 unscaled channels), nor direct numerical equivalence between SmolVLA and pi0 patching estimands."
+    - id: X5
+      statement: "We do not claim population-level statistical significance from small clustered units (6 pairs/site in pi0 patching; 4 held-out layouts in pi0/SmolVLA probes; 1 batch and 3 contrasts in timing; 8 deterministic starts in pi0 rollouts; 32 selected starts in PushT) or full 300-step PushT benchmark completion (0/32 task successes in 64 steps)."
+    - id: X6
+      statement: "We do not claim that the 160-bit MPFR enclosures bound unobserved neural-network forward passes, full Jacobians, or causal mechanisms behind step timing; they apply strictly to the stored binary32 two-direction JVP and seam arrays."
+    - id: X7
+      statement: "We do not claim cryptographic authentication from the 4-word additive transport witness (0 XOR/MAC) or OS-level Ring-0 kernel privilege; Ring-0 denotes the final pre-execution actuator filter."

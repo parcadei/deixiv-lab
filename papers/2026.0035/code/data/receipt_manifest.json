@@ -1,0 +1,59 @@
+{
+  "paper_id": "deixiv:2026.0035",
+  "verify_twice_identical": true,
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "lean_audited_theorems_total": 66,
+  "lean_theorem_declarations_total": 93,
+  "receipts": {
+    "v3_10a_multi_agent_holonomy_receipt.json": {
+      "file_sha256": "f63bef98563c2d7354e96480691b89d9d51f75c8f55c2131bf708bb2bc8b8ca0",
+      "canonical_sha256": "14f2b3c876b0a8919f0b0d638b671f5d78e9f538e3f8d12a7a20521f4ec5a7fc",
+      "recomputed_canonical_sha256": "14f2b3c876b0a8919f0b0d638b671f5d78e9f538e3f8d12a7a20521f4ec5a7fc"
+    },
+    "v3_10b_gnn_hypernet_interp_receipt.json": {
+      "file_sha256": "f303a98ac725d482f0adeb1506fd9f4525750a9ce8c51b6a961ecff79c8c9a02",
+      "canonical_sha256": "a8975a3d3ac90c0fc313e83d97bfd35dab84e8de6ecafcb13f231dda111c9070",
+      "recomputed_canonical_sha256": "a8975a3d3ac90c0fc313e83d97bfd35dab84e8de6ecafcb13f231dda111c9070"
+    },
+    "v3_10c_spiking_kan_interp_receipt.json": {
+      "file_sha256": "fc7619bee2225d7652281d9e4fcc71808d15514d08c04b315bd53cc499348789",
+      "canonical_sha256": "0b3b16998620542c3eb9b4712fac5a5e89cc0ae32d989a2bdd1106761ca230db",
+      "recomputed_canonical_sha256": "0b3b16998620542c3eb9b4712fac5a5e89cc0ae32d989a2bdd1106761ca230db"
+    }
+  },
+  "lean_files": {
+    "MultiAgentHolonomyProofs.lean": {
+      "sha256": "da10f4dccef5f938c07c5c63ba066f35f7657588fd9f6d137673801d4c2bbd22",
+      "theorem_declarations_in_file": 29,
+      "audited_count": 29,
+      "zero_axioms": 4,
+      "propext_only": 13,
+      "propext_classical_choice": 3,
+      "standard_three": 9
+    },
+    "GnnHypernetInterpProofs.lean": {
+      "sha256": "2d717ce37062aca2825a85279e5558a652bc46176f68e06bb15afd490aa1992a",
+      "theorem_declarations_in_file": 32,
+      "audited_count": 15,
+      "zero_axioms": 2,
+      "propext_only": 0,
+      "propext_classical_choice": 0,
+      "standard_three": 13
+    },
+    "SpikingKanInterpProofs.lean": {
+      "sha256": "0bba0a892a546f7ad3e282bd8c403bfca129ef7cc15c8cd04a2a73e881c3513c",
+      "theorem_declarations_in_file": 32,
+      "audited_count": 22,
+      "zero_axioms": 2,
+      "propext_only": 7,
+      "propext_classical_choice": 0,
+      "standard_three": 13
+    }
+  },
+  "figures": {
+    "fig1.png": "83e7841fbde09f140f307b75c59b2dd37ccfc07a1bd85e6a36a8febeb5a57654",
+    "fig2.png": "2b71fe6b26e0d6fe800bff70ef2965c6c22e01ebe4c0031bab95d58e0bd3347a",
+    "fig3.png": "49b53f07de10fc87ee758b74e563384eb0a507b799a7a66e21e7bbf7e0bcd940",
+    "fig4.png": "f31d275649e2e8fe7bc76f2f2dc3ea67fec557483450fb91e4097a3024d6aa57"
+  }
+}

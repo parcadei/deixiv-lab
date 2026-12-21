@@ -1,0 +1,75 @@
+paper_id: "deixiv:2026.0028"
+title: "True Causal World Models vs. Fragmented Shortcuts: Counterfactual State Surgery"
+short_title: "Counterfactual State Surgery"
+author: "dei (@parcadei)"
+date: "2026-12-20"
+license: "MIT"
+status: "drafting"
+
+source_receipts:
+  v3_3_master:
+    path: "code/data/v3_3_world_model_surgery_receipt.json"
+    file_sha256: "0cd03b56bb907dad19c9940f43a1df378bdc5d89124f91bc1047d156bb6c0825"
+    canonical_sha256: "5f4455f1bce34908102d2b000bc0ae40e2989111083dcf2739d31b7c836527c4"
+    verify_twice_identical: true
+  lean_spec:
+    path: "code/lean/WorldModelSurgery.lean"
+    sha256: "262b859bab8d30a1b1b4f459af089ea1843871ad89d640b6c10d6fe919ec35e3"
+    lean_version: "4.37.1"
+    theorem_count: 78
+    zero_axiom_count: 11
+    standard_axiom_count: 67
+    custom_axiom_count: 0
+    sorry_count: 0
+    native_decide_count: 0
+
+claims:
+  - id: C-PROVED-01
+    tier: proved
+    statement: "Commutative Intervention Square and Defect Equivalence (Lean 4.37.1): For any world model (trans, enc, dec, step, surgery), IsCausalWorldModel holds iff Dec(step(a, surgery(h, s'))) = trans(a, s') for all (h, a, s') (world_model_iff_square_commutes, zero axioms []); under a separating metric, surgeryDefect = 0 iff every evaluated cell commutes (world_model_iff_defect_zero). Under the substantive hypotheses of state-faithful surgery, decoder left-inverse, and encoder-transition equivariance, multi-step rollouts commute with counterfactual surgery (world_model_implies_rollout_equivariant, zero axioms []) and imply IsCausalWorldModel (rollout_hypotheses_give_causal, zero axioms [])."
+    receipt: "code/lean/WorldModelSurgery.lean"
+
+  - id: C-PROVED-02
+    tier: proved
+    statement: "Parametric Observational Blindness Theorem (Lean 4.37.1): For every cyclic grid size n >= 2, causalModel n and shortcutModel n agree identically on observational I/O (obsDist = 0), linear state-probe readout (linearProbe = s), and squared latent norm (stateNormSq), while for every distinct counterfactual state s' != s within [0, n)^2, causalModel n yields surgeryDefect = 0 and shortcutModel n yields surgeryDefect > 0 (observational_probe_cannot_separate_shortcut). The separation persists under every invertible BasisEquiv frame rotation (causal_survives_frame_rotation_shortcut_fails). Constructive n=4 witnesses (witness_grid_separation_n4, witness_causal_defect_value = 0, witness_shortcut_defect_value = 2, witness_frame_rotation_n4) close with empty axiom set []."
+    receipt: "code/lean/WorldModelSurgery.lean"
+
+  - id: C-PROVED-03
+    tier: proved
+    statement: "General-Dimension GL(d) Gauge Invariance (Lean 4.37.1): Conjugating a world model by any BasisEquiv leaves SquareCommutes, IsCausalWorldModel, surgeryDefect, and surgeryDefectRat strictly invariant (conj_square_commutes_iff, is_causal_world_model_gauge_invariant, surgery_defect_gauge_invariant, surgery_defect_rat_gauge_invariant). This specializes to GL(2, Q) via exact adjugate inverses (gl2q_surgery_defect_gauge_invariant) and to arbitrary finite dimension GL(d, Q) (gl_d_conj_square_commutes_iff, gl_d_surgery_defect_gauge_invariant, gl_d_surgery_defect_rat_gauge_invariant). By contrast, raw coordinate squared L2 fails invariance under unimodular shear G_shear = [[2,1],[1,1]] (det = 1; norm^2 shifts from 1 to 5) while surgeryDefect remains invariant (raw_latent_l2_not_gauge_invariant)."
+    receipt: "code/lean/WorldModelSurgery.lean"
+
+  - id: C-CERT-01
+    tier: certified
+    statement: "Receipt Reproducibility and Deterministic Verification: Executing run_all.py on local CPU ($0.00/hr) produces byte-identical canonical JSON digests across two independent passes (run_1_sha256 == run_2_sha256 == canonical_sha256 = 5f4455f1bce34908102d2b000bc0ae40e2989111083dcf2739d31b7c836527c4; raw file SHA-256 0cd03b56bb907dad19c9940f43a1df378bdc5d89124f91bc1047d156bb6c0825). All 78 top-level Lean 4.37.1 theorems pass #print axioms with 0 errors, 0 warnings, 0 sorry, 0 native_decide, and 0 custom axioms (11 with [], 8 with {propext}, 1 with {propext, Quot.sound}, 58 with {propext, Classical.choice, Quot.sound})."
+    receipt: "code/data/v3_3_world_model_surgery_receipt.json#canonical_sha256"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Domain 1 Matched-Table Transformer Separation (n = 12 trained models): Twelve 2-layer Transformers (d_model=64, n_heads=4, d_ff=128, 91,300 params each; 2 physics tasks x 3 seeds x 2 regimes, identical init seeds, lr=0.003, weight_decay=0.01, epoch cap 340, early-stop loss 0.004; 108 disjoint cal / 72 eval pairs, donor_cal_overlap_count=0) all achieve 1.000 in-distribution accuracy, 1.000 eval linear-probe accuracy, and 1.000 post-surgery probe accuracy (id_acc_auroc = 0.500, p = 1.000; probe_acc_auroc = 0.500; post_surgery_probe_auroc = 0.500). Counterfactual state interchange at (layer 1, position 1) achieves 1.000 commutation rate (0.000 stale) on all 6 causal models versus 0.000 commutation (1.000 stale) on all 6 shortcut models (surgery_commutation_auroc = 1.000, one-sided permutation p = 0.000999; norm_matched_surgery_auroc = 1.000, p = 0.000999). Causal commutation exceeds equal-rank random-subspace controls (mean 0.3704, range 0.2917-0.4167) and norm-matched random controls (mean 0.3704) by +0.6296. At the structurally unreachable site (layer 2, position 1), commutation collapses to 0.000 in both regimes."
+    receipt: "code/data/v3_3_world_model_surgery_receipt.json#domain_1_gridworld_physics"
+
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Real-Activation Gauge and Rotation Invariance (Domain 1 and Domain 2): On Domain 1 extracted activations (toroidal_grid_2d, causal seed 0, layer 1, pos 1, subspace rank 35, d=64), Haar O(d) rotation yields max equivariance diff 1.751e-10 and max probe-logit diff 2.109e-15 (vs mean coordinate displacement 13.736), keeping commutation and post-surgery probe at 1.000. Non-orthogonal GL(d) shear/scale with exact pullback projector P_G = G Q Q^T G^{-1} yields max pullback equivariance diff 1.377e-14 and max probe-logit diff 1.527e-15 (vs naive Euclidean projector drift 0.2192, naive probe-logit drift 5.276e-5, mean coordinate displacement 16.678), keeping commutation and post-surgery probe at 1.000. Across all 4 Domain 2 LLMs (O(d) on full hidden dimension; GL(d) on the first 64 coordinates, rank 1), pullback equivariance diff <= 2.132e-14 and probe-logit diff <= 1.155e-14 (vs naive Euclidean projector drift 0.0455-0.0715 and naive probe-logit drift 0.0309-0.1812); O(d) rotation diff <= 1.926e-13; no-op injection drift = 0.000e+00; right-padding invariance <= 1.755e-4."
+    receipt: "code/data/v3_3_world_model_surgery_receipt.json#domain_2_pretrained_llms"
+
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Domain 2 Pretrained LLM Crucible (4 offline checkpoints, float32 CPU, strictly disjoint entity pools): distilgpt2 (6 layers, d=768), gpt2 (12 layers, d=768), SmolLM2-360M (32 layers, d=960), and Qwen3-Embedding-0.6B (28 layers, d=1024, tied lm_head) were audited on container_transfer (Frame A and rotated syntax Frame B, 24 cal / 24 eval pairs each) and conservation_balance (24 cal / 24 eval pairs). On Frame A, zero-shot accuracy stays near chance (0.500-0.625), yielding 0 shortcut_illusion_layers and conditional flip-to-donor rate 0.000 at every probed layer (net_surgery_flip_gain <= 0.000; SmolLM2-360M L5/L10/L16 yield -1/24 = -0.0417). On Frame B container_transfer, both SmolLM2-360M (zero-shot 1.000, mean logit margin +0.617) and Qwen3-Embedding-0.6B (zero-shot 1.000, margin +1.894) solve the task completely and preserve 1.000 Frame-A-to-Frame-B linear probe accuracy at SmolLM2 L16 and Qwen3 L0/L14/L18, yet rank-1 prefix-period state surgery flips 0/24 predictions (commutation 0.000, flip_to_donor_rate 0.000, mean donor margin shift -0.0033 on SmolLM2 L16 and -0.0117 to +0.0032 on Qwen3 L0/L14/L18)."
+    receipt: "code/data/v3_3_world_model_surgery_receipt.json#domain_2_pretrained_llms"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "Domain 1 Scope and Norm Transparency: Training covers the full (state, action) table so both regimes reach 1.000 in-distribution accuracy; both share a position-local first block so the sole cross-token path from state (pos 1) to readout (pos 3) crosses the intervention site. Domain 1 therefore establishes state-versus-tag causal dependence on identical-ID models, not held-out transition-rule generalization. Causal models train slightly longer (mean 136.5 vs 121.0 epochs) and differ in activation norm (mean 10.413 vs 11.973; act_norm_auroc = 0.000) and weight L2 norm (mean 79.42 vs 78.24; weight_norm_auroc = 1.000). The row-norm ratio of the surgical edit (norm_score) is uninformative (1.0023 vs 1.0033; AUROC = 0.4722, p = 0.5984), and both norm-matched surgery and norm-matched random controls preserve the separation."
+    receipt: "code/data/v3_3_world_model_surgery_receipt.json#domain_1_gridworld_physics.controls"
+
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Domain 2 Single-Site Rank-1 Intervention Boundary: In Domain 2, surgery edits only the rank-1 linear-probe subspace at the single prefix-final period token while leaving the answer suffix untouched. Zero flips (0/24) on Frame B do not rule out distributed multi-position, higher-rank, or nonlinear state representations inside SmolLM2-360M or Qwen3-Embedding-0.6B, and do not extend to larger frontier instruct models. On Frame A, reachable high-probe layers are classified as low_competence_probe_only_layers rather than shortcut illusions because zero-shot competence is 0.500-0.625 (< 0.70 threshold). Full-vector or zero-ablation interventions were not recorded in this sealed receipt."
+    receipt: "code/data/v3_3_world_model_surgery_receipt.json#domain_2_pretrained_llms.thresholds"
+
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Lean Core Axiom and Model Abstraction Boundary: WorldModelSurgery.lean proves abstract structural properties and finite-dimensional GL(d, Q) algebraic invariance without importing Mathlib or formalizing floating-point rounding error. The 11 zero-axiom theorems cover the structural definitions, rollout equivariance, and n=4 witnesses; core Lean marks Rat operations irreducible, so rational GL(2, Q) and GL(d, Q) theorems carry standard Lean core axioms ({propext, Classical.choice, Quot.sound}). Random-subspace AUROC equals 1.000 in Domain 1 because any rank-35 subspace at the state slot partially overlaps the causal state space (mean 0.3704 vs 0.0000 in shortcuts)."
+    receipt: "code/lean/WorldModelSurgery.lean"

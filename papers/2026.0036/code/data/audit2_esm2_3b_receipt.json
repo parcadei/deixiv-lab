@@ -1,0 +1,1315 @@
+{
+  "active_site_vs_scaffold_shear": {
+    "active_site_positions_1idx": [
+      5,
+      6,
+      7,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      27,
+      30,
+      31,
+      46,
+      49,
+      52,
+      54,
+      57,
+      94,
+      95,
+      96,
+      97,
+      100,
+      113,
+      153
+    ],
+    "final_layer_grad_shear_angle_deg": 25.537044310583756,
+    "layers": [
+      {
+        "grad_read_control_abs_cosine": 0.8500655135015083,
+        "grad_read_control_angle_deg": 31.781204293547066,
+        "grad_read_control_signed_cosine": 0.8500655135015083,
+        "layer": 0,
+        "rep_centroid_angle_deg": 1.7142724236942943,
+        "rep_centroid_signed_cosine": 0.999552439222805
+      },
+      {
+        "grad_read_control_abs_cosine": 0.8113134530776284,
+        "grad_read_control_angle_deg": 35.775541453931595,
+        "grad_read_control_signed_cosine": 0.8113134530776284,
+        "layer": 1,
+        "rep_centroid_angle_deg": 2.7084960101821185,
+        "rep_centroid_signed_cosine": 0.9988828788778611
+      },
+      {
+        "grad_read_control_abs_cosine": 0.8095406766806919,
+        "grad_read_control_angle_deg": 35.94892146501654,
+        "grad_read_control_signed_cosine": 0.8095406766806919,
+        "layer": 2,
+        "rep_centroid_angle_deg": 3.719856530104212,
+        "rep_centroid_signed_cosine": 0.9978931939105141
+      },
+      {
+        "grad_read_control_abs_cosine": 0.7907751226856534,
+        "grad_read_control_angle_deg": 37.741992980494,
+        "grad_read_control_signed_cosine": 0.7907751226856534,
+        "layer": 3,
+        "rep_centroid_angle_deg": 4.44951115941153,
+        "rep_centroid_signed_cosine": 0.996986084548268
+      },
+      {
+        "grad_read_control_abs_cosine": 0.7791218439029215,
+        "grad_read_control_angle_deg": 38.81975756924784,
+        "grad_read_control_signed_cosine": 0.7791218439029215,
+        "layer": 4,
+        "rep_centroid_angle_deg": 5.226369712807386,
+        "rep_centroid_signed_cosine": 0.9958425805580167
+      },
+      {
+        "grad_read_control_abs_cosine": 0.768228633570619,
+        "grad_read_control_angle_deg": 39.804912915443225,
+        "grad_read_control_signed_cosine": 0.768228633570619,
+        "layer": 5,
+        "rep_centroid_angle_deg": 5.852182325305801,
+        "rep_centroid_signed_cosine": 0.994788258863796
+      },
+      {
+        "grad_read_control_abs_cosine": 0.7539027387094095,
+        "grad_read_control_angle_deg": 41.070414350006416,
+        "grad_read_control_signed_cosine": 0.7539027387094095,
+        "layer": 6,
+        "rep_centroid_angle_deg": 6.043216050519003,
+        "rep_centroid_signed_cosine": 0.9944427705916101
+      },
+      {
+        "grad_read_control_abs_cosine": 0.7558782232725193,
+        "grad_read_control_angle_deg": 40.89783374327825,
+        "grad_read_control_signed_cosine": 0.7558782232725193,
+        "layer": 7,
+        "rep_centroid_angle_deg": 5.774044512781096,
+        "rep_centroid_signed_cosine": 0.9949263861269787
+      },
+      {
+        "grad_read_control_abs_cosine": 0.7488798417402822,
+        "grad_read_control_angle_deg": 41.50656072502193,
+        "grad_read_control_signed_cosine": 0.7488798417402822,
+        "layer": 8,
+        "rep_centroid_angle_deg": 5.025179505296625,
+        "rep_centroid_signed_cosine": 0.996156299973431
+      },
+      {
+        "grad_read_control_abs_cosine": 0.7323051793979203,
+        "grad_read_control_angle_deg": 42.920004909955495,
+        "grad_read_control_signed_cosine": 0.7323051793979203,
+        "layer": 9,
+        "rep_centroid_angle_deg": 5.02055154616689,
+        "rep_centroid_signed_cosine": 0.9961633719266951
+      },
+      {
+        "grad_read_control_abs_cosine": 0.6987664668412068,
+        "grad_read_control_angle_deg": 45.67187894713006,
+        "grad_read_control_signed_cosine": 0.6987664668412068,
+        "layer": 10,
+        "rep_centroid_angle_deg": 4.75329717344349,
+        "rep_centroid_signed_cosine": 0.9965607355224362
+      },
+      {
+        "grad_read_control_abs_cosine": 0.6326003332731059,
+        "grad_read_control_angle_deg": 50.75776796351102,
+        "grad_read_control_signed_cosine": 0.6326003332731059,
+        "layer": 11,
+        "rep_centroid_angle_deg": 4.424132631898482,
+        "rep_centroid_signed_cosine": 0.9970203502017422
+      },
+      {
+        "grad_read_control_abs_cosine": 0.6029415410066997,
+        "grad_read_control_angle_deg": 52.91913823143753,
+        "grad_read_control_signed_cosine": 0.6029415410066997,
+        "layer": 12,
+        "rep_centroid_angle_deg": 4.660897694732795,
+        "rep_centroid_signed_cosine": 0.9966930747983107
+      },
+      {
+        "grad_read_control_abs_cosine": 0.5652486081593459,
+        "grad_read_control_angle_deg": 55.5804431162414,
+        "grad_read_control_signed_cosine": 0.5652486081593459,
+        "layer": 13,
+        "rep_centroid_angle_deg": 5.410013291504257,
+        "rep_centroid_signed_cosine": 0.9955455025690488
+      },
+      {
+        "grad_read_control_abs_cosine": 0.577889755598877,
+        "grad_read_control_angle_deg": 54.697744242252696,
+        "grad_read_control_signed_cosine": 0.577889755598877,
+        "layer": 14,
+        "rep_centroid_angle_deg": 9.712250665377958,
+        "rep_centroid_signed_cosine": 0.985667421094197
+      },
+      {
+        "grad_read_control_abs_cosine": 0.5586904320423238,
+        "grad_read_control_angle_deg": 56.03471930891312,
+        "grad_read_control_signed_cosine": 0.5586904320423238,
+        "layer": 15,
+        "rep_centroid_angle_deg": 10.409123543315237,
+        "rep_centroid_signed_cosine": 0.983542713220558
+      },
+      {
+        "grad_read_control_abs_cosine": 0.5372691976427074,
+        "grad_read_control_angle_deg": 57.50206592679446,
+        "grad_read_control_signed_cosine": 0.5372691976427074,
+        "layer": 16,
+        "rep_centroid_angle_deg": 10.21805383341551,
+        "rep_centroid_signed_cosine": 0.9841397599156189
+      },
+      {
+        "grad_read_control_abs_cosine": 0.5419796326020732,
+        "grad_read_control_angle_deg": 57.181497037826304,
+        "grad_read_control_signed_cosine": 0.5419796326020732,
+        "layer": 17,
+        "rep_centroid_angle_deg": 12.426099387084458,
+        "rep_centroid_signed_cosine": 0.9765743607212407
+      },
+      {
+        "grad_read_control_abs_cosine": 0.5551897838675278,
+        "grad_read_control_angle_deg": 56.27621238344895,
+        "grad_read_control_signed_cosine": 0.5551897838675278,
+        "layer": 18,
+        "rep_centroid_angle_deg": 13.3161441672976,
+        "rep_centroid_signed_cosine": 0.9731140132903224
+      },
+      {
+        "grad_read_control_abs_cosine": 0.5331217517472971,
+        "grad_read_control_angle_deg": 57.783377311562695,
+        "grad_read_control_signed_cosine": 0.5331217517472971,
+        "layer": 19,
+        "rep_centroid_angle_deg": 14.054140149022578,
+        "rep_centroid_signed_cosine": 0.9700666953597746
+      },
+      {
+        "grad_read_control_abs_cosine": 0.5606524045653282,
+        "grad_read_control_angle_deg": 55.899072119864975,
+        "grad_read_control_signed_cosine": 0.5606524045653282,
+        "layer": 20,
+        "rep_centroid_angle_deg": 14.76935069627107,
+        "rep_centroid_signed_cosine": 0.9669598961910371
+      },
+      {
+        "grad_read_control_abs_cosine": 0.5731631771858645,
+        "grad_read_control_angle_deg": 55.0289004056117,
+        "grad_read_control_signed_cosine": 0.5731631771858645,
+        "layer": 21,
+        "rep_centroid_angle_deg": 14.745347406477817,
+        "rep_centroid_signed_cosine": 0.9670666101868776
+      },
+      {
+        "grad_read_control_abs_cosine": 0.578850697372236,
+        "grad_read_control_angle_deg": 54.63025264707028,
+        "grad_read_control_signed_cosine": 0.578850697372236,
+        "layer": 22,
+        "rep_centroid_angle_deg": 16.07198418096486,
+        "rep_centroid_signed_cosine": 0.9609146373662338
+      },
+      {
+        "grad_read_control_abs_cosine": 0.6005867689801433,
+        "grad_read_control_angle_deg": 53.08806655270193,
+        "grad_read_control_signed_cosine": 0.6005867689801433,
+        "layer": 23,
+        "rep_centroid_angle_deg": 16.480311252805787,
+        "rep_centroid_signed_cosine": 0.9589172754324256
+      },
+      {
+        "grad_read_control_abs_cosine": 0.6175219871150291,
+        "grad_read_control_angle_deg": 51.86459820187146,
+        "grad_read_control_signed_cosine": 0.6175219871150291,
+        "layer": 24,
+        "rep_centroid_angle_deg": 17.538264767804474,
+        "rep_centroid_signed_cosine": 0.9535159128542318
+      },
+      {
+        "grad_read_control_abs_cosine": 0.6377792809661462,
+        "grad_read_control_angle_deg": 50.373575311888956,
+        "grad_read_control_signed_cosine": 0.6377792809661462,
+        "layer": 25,
+        "rep_centroid_angle_deg": 18.33275621706118,
+        "rep_centroid_signed_cosine": 0.9492458118018221
+      },
+      {
+        "grad_read_control_abs_cosine": 0.6628574767654984,
+        "grad_read_control_angle_deg": 48.48183395636621,
+        "grad_read_control_signed_cosine": 0.6628574767654984,
+        "layer": 26,
+        "rep_centroid_angle_deg": 18.560613407954968,
+        "rep_centroid_signed_cosine": 0.9479874468867941
+      },
+      {
+        "grad_read_control_abs_cosine": 0.6884097032078549,
+        "grad_read_control_angle_deg": 46.495645437819675,
+        "grad_read_control_signed_cosine": 0.6884097032078549,
+        "layer": 27,
+        "rep_centroid_angle_deg": 18.925311179236257,
+        "rep_centroid_signed_cosine": 0.9459421716506798
+      },
+      {
+        "grad_read_control_abs_cosine": 0.7125995582344806,
+        "grad_read_control_angle_deg": 44.55318192471498,
+        "grad_read_control_signed_cosine": 0.7125995582344806,
+        "layer": 28,
+        "rep_centroid_angle_deg": 18.81220775273191,
+        "rep_centroid_signed_cosine": 0.946580574933884
+      },
+      {
+        "grad_read_control_abs_cosine": 0.7576818182613324,
+        "grad_read_control_angle_deg": 40.73974387823206,
+        "grad_read_control_signed_cosine": 0.7576818182613324,
+        "layer": 29,
+        "rep_centroid_angle_deg": 19.028870028682743,
+        "rep_centroid_signed_cosine": 0.9453544092533345
+      },
+      {
+        "grad_read_control_abs_cosine": 0.8117271028681575,
+        "grad_read_control_angle_deg": 35.73498111396713,
+        "grad_read_control_signed_cosine": 0.8117271028681575,
+        "layer": 30,
+        "rep_centroid_angle_deg": 18.289803714337292,
+        "rep_centroid_signed_cosine": 0.9494813403147276
+      },
+      {
+        "grad_read_control_abs_cosine": 0.8345683827471002,
+        "grad_read_control_angle_deg": 33.42907802854234,
+        "grad_read_control_signed_cosine": 0.8345683827471002,
+        "layer": 31,
+        "rep_centroid_angle_deg": 19.182582115830275,
+        "rep_centroid_signed_cosine": 0.9444763018706925
+      },
+      {
+        "grad_read_control_abs_cosine": 0.8619615558026619,
+        "grad_read_control_angle_deg": 30.46245514986628,
+        "grad_read_control_signed_cosine": 0.8619615558026619,
+        "layer": 32,
+        "rep_centroid_angle_deg": 19.38134135904501,
+        "rep_centroid_signed_cosine": 0.9433307777707759
+      },
+      {
+        "grad_read_control_abs_cosine": 0.8934129172738602,
+        "grad_read_control_angle_deg": 26.694703869591,
+        "grad_read_control_signed_cosine": 0.8934129172738602,
+        "layer": 33,
+        "rep_centroid_angle_deg": 19.987846419942144,
+        "rep_centroid_signed_cosine": 0.9397651489533504
+      },
+      {
+        "grad_read_control_abs_cosine": 0.9347574018565519,
+        "grad_read_control_angle_deg": 20.81101317047334,
+        "grad_read_control_signed_cosine": 0.9347574018565519,
+        "layer": 34,
+        "rep_centroid_angle_deg": 20.1247849906813,
+        "rep_centroid_signed_cosine": 0.9389455040302551
+      },
+      {
+        "grad_read_control_abs_cosine": 0.9023067508412277,
+        "grad_read_control_angle_deg": 25.537044310583756,
+        "grad_read_control_signed_cosine": 0.9023067508412277,
+        "layer": 35,
+        "rep_centroid_angle_deg": 23.22936844440011,
+        "rep_centroid_signed_cosine": 0.9189332933316015
+      }
+    ],
+    "max_grad_shear_angle_deg": 57.783377311562695,
+    "mean_grad_shear_angle_deg": 44.56933708206185,
+    "mid_layer_grad_shear_angle_deg": 56.27621238344895,
+    "min_grad_shear_angle_deg": 20.81101317047334,
+    "n_active_site_residues": 29,
+    "n_scaffold_residues": 29,
+    "scaffold_positions_1idx": [
+      34,
+      37,
+      38,
+      41,
+      61,
+      64,
+      67,
+      68,
+      70,
+      72,
+      75,
+      79,
+      82,
+      85,
+      88,
+      90,
+      104,
+      106,
+      109,
+      117,
+      120,
+      124,
+      129,
+      132,
+      135,
+      138,
+      141,
+      144,
+      149
+    ]
+  },
+  "audit_id": "audit2_esm2_3b",
+  "canonical_sha256": "f66c25251a78f174f68c4caf44775c4c5863d65ac0770dce4992b34a0ba5deee",
+  "dhfr_proteome_copies": {
+    "folA_b0048": 294.7977618972523,
+    "folA_share": 0.8831163551753672,
+    "folM_b1606": 39.017550399519806
+  },
+  "dms_bundle_sha256": "78061d11d191b12479777ccf6dd0de3097fe9b4d0337224cf5f4f968d89a9815",
+  "dtype": "float16",
+  "esm2_3b_assays": {
+    "DYR_ECOLI_Nguyen_2023": {
+      "assay_seconds_info_only": 12.86,
+      "delta_vs_650m_raw": {
+        "auroc": -0.00010579718891901013,
+        "pearson_r": -0.004212776467942381,
+        "spearman_rho": -0.015357786209103663
+      },
+      "ecgem_dominant_only_w1_e2": {
+        "auroc": 0.8860301557490832,
+        "pearson_r": 0.24209261265732962,
+        "spearman_rho": 0.5292462209557772
+      },
+      "ecgem_proteomics_weighted_e1": {
+        "auroc": 0.8860613978719855,
+        "pearson_r": 0.20798903947604996,
+        "spearman_rho": 0.5289415110438018
+      },
+      "ecgem_proteomics_weighted_e2": {
+        "auroc": 0.8860301557490832,
+        "pearson_r": 0.24209261265732962,
+        "spearman_rho": 0.5292462209557772
+      },
+      "ecgem_proteomics_weighted_e4": {
+        "auroc": 0.886152639071825,
+        "pearson_r": 0.28112437821597713,
+        "spearman_rho": 0.5292736206849925
+      },
+      "ecgem_unweighted_boolean_e2": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "n_unique_mutated_sites": 158,
+      "n_variants": 2916,
+      "proteomics_isozyme_share": 0.8831163551753672,
+      "raw_masked_marginal_dllr": {
+        "auroc": 0.8862012773767978,
+        "auroc_ci95": [
+          0.8701506264275505,
+          0.9006695276391861
+        ],
+        "n": 2916,
+        "pearson_r": 0.6030309037504497,
+        "spearman_ci95": [
+          0.49718210172003546,
+          0.5555846885459347
+        ],
+        "spearman_rho": 0.5288611879165758
+      },
+      "role": "primary_ecoli_metabolic_enzyme"
+    },
+    "DYR_ECOLI_Thompson_2019": {
+      "assay_seconds_info_only": 11.45,
+      "delta_vs_650m_raw": {
+        "auroc": 0.018041916339635256,
+        "pearson_r": 0.027182599554142484,
+        "spearman_rho": 0.026526623318716747
+      },
+      "ecgem_dominant_only_w1_e2": {
+        "auroc": 0.8077418188637043,
+        "pearson_r": 0.24404579865657636,
+        "spearman_rho": 0.5080072799740851
+      },
+      "ecgem_proteomics_weighted_e1": {
+        "auroc": 0.8075412076541412,
+        "pearson_r": 0.20604220800703413,
+        "spearman_rho": 0.5078553249444057
+      },
+      "ecgem_proteomics_weighted_e2": {
+        "auroc": 0.8077418188637043,
+        "pearson_r": 0.24404579865657636,
+        "spearman_rho": 0.5080072799740851
+      },
+      "ecgem_proteomics_weighted_e4": {
+        "auroc": 0.807993955478671,
+        "pearson_r": 0.28993972986032635,
+        "spearman_rho": 0.5089725926866231
+      },
+      "ecgem_unweighted_boolean_e2": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "n_unique_mutated_sites": 157,
+      "n_variants": 2363,
+      "proteomics_isozyme_share": 0.8831163551753672,
+      "raw_masked_marginal_dllr": {
+        "auroc": 0.8070360897454307,
+        "auroc_ci95": [
+          0.7841068671804827,
+          0.8284907415442263
+        ],
+        "n": 2363,
+        "pearson_r": 0.5215777581437272,
+        "spearman_ci95": [
+          0.47230754518364904,
+          0.5391663077052375
+        ],
+        "spearman_rho": 0.5065566632360303
+      },
+      "role": "primary_ecoli_metabolic_enzyme_replicate"
+    },
+    "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+      "assay_seconds_info_only": 3.48,
+      "delta_vs_650m_raw": {
+        "auroc": -0.015063713592233019,
+        "pearson_r": -0.05157084566976877,
+        "spearman_rho": -0.046664537069425305
+      },
+      "ecgem_dominant_only_w1_e2": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "ecgem_proteomics_weighted_e1": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "ecgem_proteomics_weighted_e2": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "ecgem_proteomics_weighted_e4": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "ecgem_unweighted_boolean_e2": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "n_unique_mutated_sites": 72,
+      "n_variants": 1219,
+      "proteomics_isozyme_share": 1.0,
+      "raw_masked_marginal_dllr": {
+        "auroc": 0.7724886915269197,
+        "auroc_ci95": [
+          0.7457907272175414,
+          0.7992874645496026
+        ],
+        "n": 1219,
+        "pearson_r": 0.4621125146713796,
+        "spearman_ci95": [
+          0.4388023197198195,
+          0.5326097637229961
+        ],
+        "spearman_rho": 0.4880909962151453
+      },
+      "role": "ecoli_nonessential_stability_control"
+    },
+    "HIS7_YEAST_Pokusaeva_2019": {
+      "assay_seconds_info_only": 8.42,
+      "delta_vs_650m_raw": {
+        "auroc": -0.046296296296296335,
+        "pearson_r": -0.062307011235263644,
+        "spearman_rho": 0.008349364323151691
+      },
+      "ecgem_dominant_only_w1_e2": {
+        "auroc": 0.40843621399176955,
+        "pearson_r": -0.023772550895975193,
+        "spearman_rho": 0.045040924375981416
+      },
+      "ecgem_proteomics_weighted_e1": {
+        "auroc": 0.39814814814814814,
+        "pearson_r": -0.0026392578510370597,
+        "spearman_rho": 0.04557917821185768
+      },
+      "ecgem_proteomics_weighted_e2": {
+        "auroc": 0.40843621399176955,
+        "pearson_r": -0.023772550895975193,
+        "spearman_rho": 0.045040924375981416
+      },
+      "ecgem_proteomics_weighted_e4": {
+        "auroc": 0.37448559670781895,
+        "pearson_r": -0.038779271408369086,
+        "spearman_rho": 0.04621516929910115
+      },
+      "ecgem_unweighted_boolean_e2": {
+        "auroc": 0.40843621399176955,
+        "pearson_r": -0.023772550895975193,
+        "spearman_rho": 0.045040924375981416
+      },
+      "n_unique_mutated_sites": 91,
+      "n_variants": 168,
+      "proteomics_isozyme_share": 1.0,
+      "raw_masked_marginal_dllr": {
+        "auroc": 0.4022633744855967,
+        "auroc_ci95": [
+          0.18104016109605542,
+          0.6725255931702268
+        ],
+        "n": 168,
+        "pearson_r": 0.04086958553929653,
+        "spearman_ci95": [
+          -0.12631887656073798,
+          0.17858263034932073
+        ],
+        "spearman_rho": 0.03672295114854418
+      },
+      "role": "cross_species_essential_yeast_enzyme"
+    },
+    "TPK1_HUMAN_Weile_2017": {
+      "assay_seconds_info_only": 21.73,
+      "delta_vs_650m_raw": {
+        "auroc": -0.003984137113080322,
+        "pearson_r": -0.007182747586006788,
+        "spearman_rho": -0.010853814638692671
+      },
+      "ecgem_dominant_only_w1_e2": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "ecgem_proteomics_weighted_e1": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "ecgem_proteomics_weighted_e2": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "ecgem_proteomics_weighted_e4": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "ecgem_unweighted_boolean_e2": {
+        "auroc": 0.5,
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0
+      },
+      "n_unique_mutated_sites": 241,
+      "n_variants": 3181,
+      "proteomics_isozyme_share": 1.0,
+      "raw_masked_marginal_dllr": {
+        "auroc": 0.6803716431239443,
+        "auroc_ci95": [
+          0.6610675708103417,
+          0.6998198709349732
+        ],
+        "n": 3181,
+        "pearson_r": 0.28761389088142797,
+        "spearman_ci95": [
+          0.2958645702952635,
+          0.35953787685216987
+        ],
+        "spearman_rho": 0.32774128876567293
+      },
+      "role": "cross_species_human_inactive_control"
+    }
+  },
+  "hardware": {
+    "allow_tf32_cudnn": false,
+    "allow_tf32_matmul": false,
+    "cuda_version": "13.0",
+    "device": "cuda:0",
+    "gpu_name": "Tesla T4",
+    "gpu_total_gib": 14.56,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130"
+  },
+  "hf_model_id": "facebook/esm2_t36_3B_UR50D",
+  "mode": "live_gpu",
+  "n_layers": 36,
+  "op6b_36_layer_fragility": {
+    "alpha": 0.05,
+    "jvp_method": "central_fd_eps_0.02",
+    "layers": [
+      {
+        "frobenius_norm_sq": 80248.83423073204,
+        "layer": 0,
+        "live_kl": 0.000600226973189743,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0004968629309045954,
+        "rel_err": 0.17220825937869388
+      },
+      {
+        "frobenius_norm_sq": 238465.1964171751,
+        "layer": 1,
+        "live_kl": 0.00020374760958305436,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0001726594695732736,
+        "rel_err": 0.15258161837284373
+      },
+      {
+        "frobenius_norm_sq": 304857.6170455301,
+        "layer": 2,
+        "live_kl": 0.00014210028212416028,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.00013522401181720965,
+        "rel_err": 0.04839026498865415
+      },
+      {
+        "frobenius_norm_sq": 328199.6666158473,
+        "layer": 3,
+        "live_kl": 4.302354772770836e-05,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 4.899761272575822e-05,
+        "rel_err": 0.13885570376155645
+      },
+      {
+        "frobenius_norm_sq": 336519.9939519866,
+        "layer": 4,
+        "live_kl": 5.994913826414367e-05,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 5.6135968491381165e-05,
+        "rel_err": 0.06360674870689857
+      },
+      {
+        "frobenius_norm_sq": 392162.8426376042,
+        "layer": 5,
+        "live_kl": 5.490301784247151e-05,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 6.940324004375333e-05,
+        "rel_err": 0.2641061051122191
+      },
+      {
+        "frobenius_norm_sq": 439259.1281142676,
+        "layer": 6,
+        "live_kl": 7.96297834549187e-05,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 8.687326523280141e-05,
+        "rel_err": 0.09096447916354697
+      },
+      {
+        "frobenius_norm_sq": 463283.27452238335,
+        "layer": 7,
+        "live_kl": 4.213862893594979e-05,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 4.723704853157971e-05,
+        "rel_err": 0.12099158715817396
+      },
+      {
+        "frobenius_norm_sq": 546109.0293999808,
+        "layer": 8,
+        "live_kl": 2.4157787508062578e-05,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 2.5342338170333074e-05,
+        "rel_err": 0.04903390518999956
+      },
+      {
+        "frobenius_norm_sq": 590792.4674489781,
+        "layer": 9,
+        "live_kl": 1.5858176457307448e-05,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 1.9048481304677274e-05,
+        "rel_err": 0.20117728264397847
+      },
+      {
+        "frobenius_norm_sq": 627536.36549988,
+        "layer": 10,
+        "live_kl": 0.00012567840833641156,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 8.702882634774774e-05,
+        "rel_err": 0.30752762149253177
+      },
+      {
+        "frobenius_norm_sq": 661609.496684215,
+        "layer": 11,
+        "live_kl": 0.00011497229836495995,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.00013140638958314334,
+        "rel_err": 0.14293957285272474
+      },
+      {
+        "frobenius_norm_sq": 681001.5892033367,
+        "layer": 12,
+        "live_kl": 0.0002150241142153914,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0002523448883205545,
+        "rel_err": 0.17356552887728008
+      },
+      {
+        "frobenius_norm_sq": 683440.8967243963,
+        "layer": 13,
+        "live_kl": 0.0003582199942596334,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.00034662413154555653,
+        "rel_err": 0.0323707858296495
+      },
+      {
+        "frobenius_norm_sq": 699431.9204387745,
+        "layer": 14,
+        "live_kl": 0.0008479767161348959,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0009362647089902049,
+        "rel_err": 0.1041160578768346
+      },
+      {
+        "frobenius_norm_sq": 706632.7124603883,
+        "layer": 15,
+        "live_kl": 0.0008278415606859585,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0008891822091739564,
+        "rel_err": 0.07409708741509712
+      },
+      {
+        "frobenius_norm_sq": 709927.9258720586,
+        "layer": 16,
+        "live_kl": 0.0006661175161788433,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0007663251787740268,
+        "rel_err": 0.1504354114121196
+      },
+      {
+        "frobenius_norm_sq": 715340.1581665617,
+        "layer": 17,
+        "live_kl": 0.002019432393322389,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0017927672365346899,
+        "rel_err": 0.11224201292264474
+      },
+      {
+        "frobenius_norm_sq": 718307.3104815263,
+        "layer": 18,
+        "live_kl": 0.0005045551001043576,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0005434786958014517,
+        "rel_err": 0.07714439055128675
+      },
+      {
+        "frobenius_norm_sq": 721709.4784936747,
+        "layer": 19,
+        "live_kl": 0.0008334694215019959,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0009166455258038504,
+        "rel_err": 0.09979502805509381
+      },
+      {
+        "frobenius_norm_sq": 728333.5687444143,
+        "layer": 20,
+        "live_kl": 0.0006022218517754861,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0007594821776421862,
+        "rel_err": 0.2611335430673284
+      },
+      {
+        "frobenius_norm_sq": 723973.6636305854,
+        "layer": 21,
+        "live_kl": 0.0008212389468914882,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0008501703637700343,
+        "rel_err": 0.035228987845810016
+      },
+      {
+        "frobenius_norm_sq": 735101.083876445,
+        "layer": 22,
+        "live_kl": 0.002142585058857893,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0023095237257806252,
+        "rel_err": 0.0779146042452657
+      },
+      {
+        "frobenius_norm_sq": 736330.0123909551,
+        "layer": 23,
+        "live_kl": 0.001699665313273078,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0017829845079077502,
+        "rel_err": 0.04902094193722341
+      },
+      {
+        "frobenius_norm_sq": 740891.5373171759,
+        "layer": 24,
+        "live_kl": 0.00123159583503136,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0011967962811572162,
+        "rel_err": 0.02825566057005851
+      },
+      {
+        "frobenius_norm_sq": 747233.1596466587,
+        "layer": 25,
+        "live_kl": 0.0011589301814639748,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0012176229245953788,
+        "rel_err": 0.05064389906324005
+      },
+      {
+        "frobenius_norm_sq": 748330.883271535,
+        "layer": 26,
+        "live_kl": 0.0009393210725263286,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0010889531197738854,
+        "rel_err": 0.15929808414189783
+      },
+      {
+        "frobenius_norm_sq": 757375.4353920162,
+        "layer": 27,
+        "live_kl": 0.0009376053182796277,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0011173670174542834,
+        "rel_err": 0.19172427424419144
+      },
+      {
+        "frobenius_norm_sq": 762662.6976667332,
+        "layer": 28,
+        "live_kl": 0.001344943741936265,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0014307334731726103,
+        "rel_err": 0.06378685484110812
+      },
+      {
+        "frobenius_norm_sq": 769904.9864056405,
+        "layer": 29,
+        "live_kl": 0.0021259124542238293,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0023845449957751123,
+        "rel_err": 0.12165719290906063
+      },
+      {
+        "frobenius_norm_sq": 784462.5983592508,
+        "layer": 30,
+        "live_kl": 0.0008698042980238127,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0009347746896437809,
+        "rel_err": 0.07469541340227942
+      },
+      {
+        "frobenius_norm_sq": 796338.220955081,
+        "layer": 31,
+        "live_kl": 0.0010237828085307447,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0011279521603991265,
+        "rel_err": 0.10174946385149569
+      },
+      {
+        "frobenius_norm_sq": 826687.8220613876,
+        "layer": 32,
+        "live_kl": 0.002795740445782211,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0030305008176242753,
+        "rel_err": 0.08397073204568578
+      },
+      {
+        "frobenius_norm_sq": 858743.320915519,
+        "layer": 33,
+        "live_kl": 0.0028670613078713614,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0032354551849233006,
+        "rel_err": 0.12849180310184988
+      },
+      {
+        "frobenius_norm_sq": 898702.0405563996,
+        "layer": 34,
+        "live_kl": 0.002301854633113774,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.002593588459974974,
+        "rel_err": 0.12673859707055635
+      },
+      {
+        "frobenius_norm_sq": 993160.5055210579,
+        "layer": 35,
+        "live_kl": 0.0014103781851970852,
+        "n_linear_modules": 6,
+        "op6b_pred_kl": 0.0014362041138157992,
+        "rel_err": 0.018311350026379687
+      }
+    ],
+    "median_rel_err": 0.10293276086416514,
+    "n_eval_positions": 16,
+    "n_layers": 36,
+    "naive_fro_norm_vs_live_kl": {
+      "n": 36,
+      "pearson_r": 0.6348526306329313,
+      "spearman_rho": 0.8512226512226513
+    },
+    "op6b_vs_live_kl": {
+      "n": 36,
+      "pearson_r": 0.9949678941343456,
+      "spearman_rho": 0.9981981981981983
+    }
+  },
+  "param_count": 2839005634,
+  "peak_cuda_gib_info_only": 5.824,
+  "reference_scaling_ladder_8m_to_650m": {
+    "150M": {
+      "assays": {
+        "DYR_ECOLI_Nguyen_2023": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.8744471386830736,
+            "pearson_r": 0.2800395588688878,
+            "spearman_rho": 0.5255817388755603
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.8747616900568393,
+            "pearson_r": 0.32169900499869086,
+            "spearman_rho": 0.5266729055658945
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.8742632361868989,
+            "pearson_r": 0.5934397156034639,
+            "spearman_rho": 0.5253028192497431
+          }
+        },
+        "DYR_ECOLI_Thompson_2019": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.7745341174204862,
+            "pearson_r": 0.2746890193765965,
+            "spearman_rho": 0.45768080446754306
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.7750341672565341,
+            "pearson_r": 0.3129083907642112,
+            "spearman_rho": 0.4579282079365638
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.7734326562951376,
+            "pearson_r": 0.4737822755878478,
+            "spearman_rho": 0.45493875152005037
+          }
+        },
+        "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.7963674977934687,
+            "pearson_r": 0.5341019679992394,
+            "spearman_rho": 0.5518168780043718
+          }
+        },
+        "HIS7_YEAST_Pokusaeva_2019": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.6316872427983539,
+            "pearson_r": 0.0951676243537051,
+            "spearman_rho": 0.02226282413857291
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.617798353909465,
+            "pearson_r": 0.12523712248256502,
+            "spearman_rho": 0.0614182508499797
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.6152263374485597,
+            "pearson_r": 0.16702206099820244,
+            "spearman_rho": 0.026936052500459575
+          }
+        },
+        "TPK1_HUMAN_Weile_2017": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.643992157115911,
+            "pearson_r": 0.23313695720417277,
+            "spearman_rho": 0.2531080042909291
+          }
+        }
+      },
+      "hf_model_id": "facebook/esm2_t30_150M_UR50D"
+    },
+    "35M": {
+      "assays": {
+        "DYR_ECOLI_Nguyen_2023": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.8538610648593572,
+            "pearson_r": 0.3290307896031765,
+            "spearman_rho": 0.49999764523239454
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.8541141970596902,
+            "pearson_r": 0.3797137134138483,
+            "spearman_rho": 0.5036212412404677
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.8537570427910577,
+            "pearson_r": 0.5718450041972039,
+            "spearman_rho": 0.4999514406376567
+          }
+        },
+        "DYR_ECOLI_Thompson_2019": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.7240003649012318,
+            "pearson_r": 0.269372679942285,
+            "spearman_rho": 0.34851289751812486
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.7254190029073844,
+            "pearson_r": 0.3074135062958396,
+            "spearman_rho": 0.3537304766983349
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.72414396029334,
+            "pearson_r": 0.3799647158610172,
+            "spearman_rho": 0.349076558628937
+          }
+        },
+        "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.7466984774933804,
+            "pearson_r": 0.43846627227482793,
+            "spearman_rho": 0.45147352972799976
+          }
+        },
+        "HIS7_YEAST_Pokusaeva_2019": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.6712962962962963,
+            "pearson_r": 0.24711829215266984,
+            "spearman_rho": 0.11422791753044424
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.6388888888888888,
+            "pearson_r": 0.2594745356074788,
+            "spearman_rho": 0.09434071831299201
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.6666666666666666,
+            "pearson_r": 0.1929549070723797,
+            "spearman_rho": 0.06992541525276684
+          }
+        },
+        "TPK1_HUMAN_Weile_2017": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.6181050943157299,
+            "pearson_r": 0.19366510077905788,
+            "spearman_rho": 0.1987077589022663
+          }
+        }
+      },
+      "hf_model_id": "facebook/esm2_t12_35M_UR50D"
+    },
+    "650M": {
+      "assays": {
+        "DYR_ECOLI_Nguyen_2023": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.8862701520568322,
+            "pearson_r": 0.26303499286397886,
+            "spearman_rho": 0.5440358549073451
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.8860251854113487,
+            "pearson_r": 0.30238728884532784,
+            "spearman_rho": 0.5439406165136007
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.8863070745657168,
+            "pearson_r": 0.607243680218392,
+            "spearman_rho": 0.5442189741256794
+          }
+        },
+        "DYR_ECOLI_Thompson_2019": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.7894350957274459,
+            "pearson_r": 0.2637649190301132,
+            "spearman_rho": 0.48166525993790016
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.7897138397238914,
+            "pearson_r": 0.3048502823585014,
+            "spearman_rho": 0.48342433521652145
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.7889941734057955,
+            "pearson_r": 0.4943951585895847,
+            "spearman_rho": 0.4800300399173136
+          }
+        },
+        "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.7875524051191527,
+            "pearson_r": 0.5136833603411484,
+            "spearman_rho": 0.5347555332845706
+          }
+        },
+        "HIS7_YEAST_Pokusaeva_2019": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.43209876543209874,
+            "pearson_r": -0.023907621638825698,
+            "spearman_rho": -0.0030309621288655436
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.4691358024691358,
+            "pearson_r": 0.020527010795061265,
+            "spearman_rho": 0.004437821942842613
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.448559670781893,
+            "pearson_r": 0.10317659677456018,
+            "spearman_rho": 0.02837358682539249
+          }
+        },
+        "TPK1_HUMAN_Weile_2017": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.6843557802370246,
+            "pearson_r": 0.29479663846743476,
+            "spearman_rho": 0.3385951034043656
+          }
+        }
+      },
+      "hf_model_id": "facebook/esm2_t33_650M_UR50D"
+    },
+    "8M": {
+      "assays": {
+        "DYR_ECOLI_Nguyen_2023": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5617085180938045,
+            "pearson_r": 0.1692317145183738,
+            "spearman_rho": 0.151910383633768
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5700246031717855,
+            "pearson_r": 0.20367715593016353,
+            "spearman_rho": 0.16844970172900084
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.5642597214480723,
+            "pearson_r": 0.2235354009598816,
+            "spearman_rho": 0.1327749481753191
+          }
+        },
+        "DYR_ECOLI_Thompson_2019": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5346757531578316,
+            "pearson_r": 0.05189510859021332,
+            "spearman_rho": 0.06556571523360641
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5294260745581063,
+            "pearson_r": 0.0706618415680856,
+            "spearman_rho": 0.06933487098548222
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.5320732978455623,
+            "pearson_r": 0.0726015865147801,
+            "spearman_rho": 0.05491106304706657
+          }
+        },
+        "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.5800253751103266,
+            "pearson_r": 0.1073054864730647,
+            "spearman_rho": 0.15358012879730673
+          }
+        },
+        "HIS7_YEAST_Pokusaeva_2019": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.7654320987654321,
+            "pearson_r": 0.35934099767976485,
+            "spearman_rho": 0.1429693992695447
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.727880658436214,
+            "pearson_r": 0.43992888539808844,
+            "spearman_rho": 0.13655832106428012
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.698559670781893,
+            "pearson_r": 0.23033270759633484,
+            "spearman_rho": 0.11812837080324631
+          }
+        },
+        "TPK1_HUMAN_Weile_2017": {
+          "ecgem_proteomics_weighted_e2": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "ecgem_proteomics_weighted_e4": {
+            "auroc": 0.5,
+            "pearson_r": 0.0,
+            "spearman_rho": 0.0
+          },
+          "raw_masked_marginal_dllr": {
+            "auroc": 0.5705445739176928,
+            "pearson_r": 0.10652163999655836,
+            "spearman_rho": 0.10809270859553828
+          }
+        }
+      },
+      "hf_model_id": "facebook/esm2_t6_8M_UR50D"
+    }
+  },
+  "wall_seconds_info_only": 254.47
+}

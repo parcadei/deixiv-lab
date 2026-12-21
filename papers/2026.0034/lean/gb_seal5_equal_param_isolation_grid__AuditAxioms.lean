@@ -1,0 +1,40 @@
+import IsolationCostNecessityProofs
+
+open IsolationCostNecessityProofs
+
+#print axioms isIsolatedA_iff_kerSub_piA
+#print axioms isIsolatedB_iff_kerSub_piB
+#print axioms factors_through_piA_iff_kerSub
+#print axioms isIsolatedA_iff_factors
+#print axioms isBlockDiagIsolated_iff_factors
+#print axioms sqErr_nonneg
+#print axioms sqErr_eq_zero_iff
+#print axioms sqErr_pos_iff
+#print axioms sumSqRisk_nonneg
+#print axioms sumSqRisk_eq_zero_iff
+#print axioms sumSqRisk_pos_of_mem_err
+#print axioms zero_excess_risk_pointwise_of_kerSub
+#print axioms zero_bayes_risk_sum_of_separable
+#print axioms isolated_le_any_coupled_on_separable
+#print axioms zero_risk_blockdiag_of_separable
+#print axioms exact_pair_sqErr_decomp
+#print axioms irreducible_pair_sqErr_lower_bound
+#print axioms positive_pair_sqErr_of_witness
+#print axioms not_kerSub_exists_witness
+#print axioms irreducible_positive_error_of_not_kerSub
+#print axioms irreducible_positive_risk_of_witness_in_support
+#print axioms zero_excess_risk_iff_kerSub
+#print axioms zero_cost_iff_kerSub_blockdiag
+#print axioms finite_zero_risk_iff_kerSub_on_support
+#print axioms coupled_xor_isolated_bayes_floor
+#print axioms separable_bool_isolated_zero_error
+#print axioms coupled_bilinear_int_isolated_floor
+#print axioms coupled_bilinear_dense_zero_error
+#print axioms separable_bilinear_isolated_zero_error
+#print axioms blockdiag_plus_shared_norm_breaks_isolation
+#print axioms sharedMean_nonzero_drift_witness
+#print axioms fiberLocal_preserves_isolation
+#print axioms composition_preserves_isolation
+#print axioms add_preserves_isolation
+#print axioms mul_preserves_isolation
+#print axioms blockdiag_compose_preserves_isolation

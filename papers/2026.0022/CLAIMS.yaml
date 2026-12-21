@@ -1,0 +1,87 @@
+paper_id: "deixiv:2026.0022"
+title: "Exact Z2-Equivariant Genomic Transformers: Closing Reverse-Complement Symmetry Breaking and Multi-Axis Phase Fragility"
+short_title: "Exact Z2-Equivariant Genomic Transformers"
+author: "dei (@parcadei)"
+date: "2026-12-20"
+license: "MIT"
+status: "ready_for_launch"
+volume: "Volume II"
+
+source_receipts:
+  op6_phase_z2:
+    consolidated_receipt: "code/data/op6_phase_z2_receipt.json"
+    file_sha256: "0f0aafd28f8c71bf89f24203f691f709b4506b54ec4795c4339d75b3ef737e2b"
+    upstream_canonical_sha256: "63d9c672d09fbd98e112b2fae6cad7a46c0f54e89e76723ae00541d862be5d74"
+    verify_twice_identical: true
+    seed: 20261219
+  lean_formalization:
+    source_file: "code/Op6PhaseTensorZ2Genomics.lean"
+    source_sha256: "b49e266b2c05cadb6c1a7261bbdaafab007e9c693c79108231382dc5e9374d0c"
+    toolchain: "leanprover/lean4:v4.37.1"
+    public_theorem_count: 39
+    upstream_axiom_checked_theorem_count: 24
+    warning_as_error_passed: true
+    observed_axioms:
+      - "Classical.choice"
+      - "Quot.sound"
+      - "propext"
+
+claims:
+  - id: C-PROVED-01
+    tier: proved
+    statement: "Exact involutive-algebra Z2 equivariance closure (Theorems 1-6): in any associative unital algebra with transpose and symmetric involution J (J^2 = 1, J^T = J), Z2-equivariant operators (W J = J W) are closed under multiplication, addition, residual skip (I + W), arbitrary depth powers W^n, conjugation (J W J = W), and transposition."
+    receipt: "code/Op6PhaseTensorZ2Genomics.lean#L46-L110"
+  - id: C-PROVED-02
+    tier: proved
+    statement: "Cross-strand Wilson loop flatness and separate readout-defect theorems (Theorems 7-22): under orthogonal transport Q_F (Q_F Q_F^T = I) paired with constructed conjugate return Q_R = J Q_F J (Theorem 7), or with equivariant Q_F (Theorem 8), the 4-leg cross-strand Wilson loop equals I identically on abstract algebras, Mat2, and 4x4 integer BlockMat2 (four Mat2 blocks; arbitrary-width real matrices are the algebraic generalization of this concrete instance), giving Frobenius curvature ||W_cross - I||_F^2 = 0. Separately, Theorem 13 proves equal scalar logits for an equivariant layer with invariant readout, Theorem 14 proves equal invariant pooled projections for an equivariant layer, and Theorem 15 proves zero squared angular shear defect for a transported covariant readout and separately for an invariant readout; Theorem 17 exhibits a non-equivariant Mat2 witness with nonzero logit discrepancy and strictly positive squared shear, and Theorem 18 exhibits a separate orthogonal transport witness with strictly positive squared Wilson curvature."
+    receipt: "code/Op6PhaseTensorZ2Genomics.lean#L114-L539"
+  - id: C-PROVED-03
+    tier: proved
+    statement: "Finite-dimensional coordinate and linear-functional separation bounds over integer PhaseVec4 (Theorems 23-29): every single coordinate misses an orthogonal nonzero state (Theorem 23), every linear functional has a nonzero kernel blind spot (Theorem 24), and no single one-sided linear-threshold classifier (w . p > t) separates either the orthogonal fragile shell {+e0, -e0, +e1, -e1} (Theorem 25) or the sign-flipped states (Theorem 26). Separately, the nonlinear scalar normSq p = sum c_j^2 separates every nonzero state from zero (Theorem 27), the bilinear product c0 * c1 separates the sign-flipped states (Theorem 28), and the full 4-coordinate map is injective (Theorem 29)."
+    receipt: "code/Op6PhaseTensorZ2Genomics.lean#L585-L696"
+
+  - id: C-CERT-01
+    tier: certified
+    statement: "Upstream receipt records Lean 4.37.1 compilation passing -DwarningAsError=true with 39 public theorem declarations and 24 upstream #print axioms checks observing only propext, Classical.choice, and Quot.sound (zero custom axioms). The bundled Lean source file matches receipt source_sha256 b49e266b2c05cadb6c1a7261bbdaafab007e9c693c79108231382dc5e9374d0c, and the receipt records verify_twice_identical=true with internal canonical_sha256 63d9c672d09fbd98e112b2fae6cad7a46c0f54e89e76723ae00541d862be5d74 (receipt file SHA-256 0f0aafd28f8c71bf89f24203f691f709b4506b54ec4795c4339d75b3ef737e2b)."
+    receipt: "code/data/op6_phase_z2_receipt.json#lean_verification"
+  - id: C-CERT-02
+    tier: certified
+    statement: "Genomic dataset audit JSON confirms 1,200 train sequences, 480 paired test sequences, and 28 curated biological test loci (1,708 total canonical Z2-unique sequences, 60 bp, 3-mer length 58), 0 ATG coding-exon prefixes, verified exact RC involution on all loci, and GC-only baseline test AUROC 0.5174 (mean test GC 0.5310 promoters vs 0.5233 coding exons). Separately, the upstream dataset builder source code (src/z2_dna_dataset.py; uncertified by the JSON audit summary alone) defines the 1,200 train split as 36 curated loci from deixiv:2026.0013 plus 1,164 synthetic GC-matched sequences."
+    receipt: "code/data/op6_phase_z2_receipt.json#part_b_z2_genomics.dataset_audit"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Iso-parameter 3-arm x 3-seed DNA Transformer benchmark (Standard 1,023,090 params vs Exact Z2-Equivariant 1,018,526 params, 0.45% relative diff, 10 epochs, CPU deterministic float32): Arm 1 (Exact Z2-Equiv, forward-strand training only) drives RC flip rate to 0.0000% +/- 0.0000% (vs 40.42% +/- 1.51% Arm 0, 15.28% +/- 2.75% Arm 2 RC-augmented), mean seedwise max logit defect to 8.2e-7 +/- 1.0e-7 (peak across seeds 9.5e-7; vs 5.370 +/- 1.008 Arm 0, 2.249 +/- 0.265 Arm 2), readout relative L2 gap to 1.0e-7 +/- 1.0e-8 (vs 0.5890 Arm 0, 0.4298 Arm 2), RC readout shear angle to 0.000088 deg +/- 0.000010 deg (vs 86.66 deg +/- 0.40 deg Arm 0, 69.63 deg +/- 3.11 deg Arm 2), and cross-strand Wilson curvature to 6.9e-7 +/- 2.2e-7 (vs 0.7986 +/- 0.1143 Arm 0, 0.8868 +/- 0.0636 Arm 2)."
+    receipt: "code/data/op6_phase_z2_receipt.json#part_b_z2_genomics.arm_summaries"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Genomic predictive accuracy across 3 seeds: Arm 1 achieves the highest curated 28-locus test accuracy at 80.95% +/- 1.68% (vs 76.19% +/- 3.04% Arm 0, 78.57% +/- 2.53% Arm 2), and 70.07% +/- 2.02% held-out strand-balanced accuracy (960 views; 1.53 pp below Arm 2 at 71.60% +/- 0.97%, and 4.93 pp above Arm 0 at 65.14% +/- 1.11%) with test combined loss 0.6518 +/- 0.0517 (vs 0.8056 Arm 0, 0.6040 Arm 2). Full 4m-dim equivariant pooled readout audit (4m = 408) of Arm 1 records mean seedwise max J-equivariance defect 2.62e-6 +/- 1.55e-6 (peak across seeds 4.77e-6) and covariant shear 0.000108 deg +/- 0.000004 deg; separately, intermediate 2m-dim (2m = 204) equivariant layer pools yield cross-strand Procrustes Wilson curvature 8.3e-7 +/- 4.3e-7 (upstream src/z2_dna_transformer.py specifies 16D PCA Procrustes loops, uncertified by the summary JSON alone)."
+    receipt: "code/data/op6_phase_z2_receipt.json#part_b_z2_genomics.arm_summaries"
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Post-rank-1-erasure residual recovery persists inside Exact Z2-Equivariant Arm 1 (recorded rank1_max_residual_projection = 0.0 across all 3 seeds): linear w1 baseline AUROC 0.7325 +/- 0.0342, orthogonal linear w2 0.7432 +/- 0.0415, and 2-layer MLP 0.7145 +/- 0.0467 on z_inv (2m = 204) and 0.7369 +/- 0.0385 on full 4m-dim (4m = 408) equivariant pooled readout, lower than Arm 0 (w2 0.8327, MLP 0.8180) and Arm 2 (w2 0.7915, MLP 0.7722) yet well above chance 0.50."
+    receipt: "code/data/op6_phase_z2_receipt.json#part_b_z2_genomics.arm_summaries"
+  - id: C-NUM-04
+    tier: numerical
+    statement: "Cross-architecture weight-only 4-axis phase-fragility tensor across 11 pretrained models (9 families, 141 layers, 5 modalities, inner-CV Ridge): on Rank-1 KL (log_kl_rank1), the selected 2D subset eta_nn + F_plaq outperforms every 1D scalar in positive signed Spearman rho and AUROC under both LOAO (rho = +0.2625, marginal p = 0.0050, BH q = 0.0750, R2 = +0.0349, AUROC = 0.6848) and 9-family LOFO (rho = +0.2492, marginal p = 0.0065, BH q = 0.0487, AUROC = 0.6850; LOFO 1D eta_spec has larger negative magnitude rho = -0.2776); its LOAO R2 (+0.0349) sits slightly below depth-only (+0.0368), while LOFO R2 (+0.0317) exceeds depth-only (+0.0182); full 4D KL trails both 1D eta_nn and F_plaq in correlation (rho = +0.1636 vs +0.1729 and +0.2116) and trails eta_nn in AUROC (0.6328 vs 0.6666) while exceeding F_plaq (0.6024). On universal representation drift (log_rel_drift_rank1, within-model z-scored targets and top-quartile high-fragility labels), the highest observed weight-only R2 is 2D eta_spec+delta_L_therm (+0.1380, 3.43x best 1D +0.0402), which fails depth control (FL p = 0.3928); 3D (eta_spec+eta_nn+F_plaq) achieves R2 = +0.1094 (2.72x best 1D; FL depth-controlled p = 0.0035; AUROC = 0.6323, below 1D eta_spec 0.6497 and 2D eta_spec+F_plaq 0.6936), while 4D achieves R2 = +0.0947 (2.36x best 1D; FL partial rho = +0.2901, p = 0.0020; AUROC = 0.6281); 4D + depth reaches rho = +0.6022, R2 = +0.4281, AUROC = 0.7277."
+    receipt: "code/data/op6_phase_z2_receipt.json#part_a_phase_tensor"
+  - id: C-NUM-05
+    tier: numerical
+    statement: "VJP-nullspace Op6-F edit protection (up-to-rank-8 SVD control span, matched 15% relative activation norm, evaluated on the same control panel used to construct the projection, held apart from target examples) reduces collateral KL in 10 of 11 architectures, with 31.00% to 65.00% reductions across 8 models (esm2_t12 +65.00%, ChemBERTa +59.03%, DNA_bert_6 +54.82%, Qwen3 +53.34%, chronos-t5 +52.34%, esm2_t6 +51.30%, bert +45.21%, roberta +31.00%, distilgpt2 +9.89%, SmolLM2 +3.80%), while gpt2 increases collateral KL by 10.43%. This measures in-panel control protection rather than generalization to an independent held-out control set."
+    receipt: "code/data/op6_phase_z2_receipt.json#part_a_phase_tensor.architectures"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "Architectural Z2 equivariance reduces strand-flip, readout-shear, and cross-strand Wilson curvature defects to the observed float32 residual scale, but does NOT eliminate residual linear (w2 = 0.7432) or nonlinear MLP (0.7145 / 0.7369) decodability after rank-1 erasure."
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Static weight-only phase tensors do NOT achieve universal Rank-1 KL transfer to every tested checkpoint: negative LOAO 2D (eta_nn+F_plaq) correlations occur on bert-base-uncased (-0.2028), roberta-base (-0.0490), 3-layer ChemBERTa-77M-MTR (-0.5000), and chronos-t5-small (-0.2000), while SmolLM2-360M is slightly positive (+0.0213) under 2D and negative (-0.1254) under 4D. The 2D eta_nn + F_plaq Rank-1 KL signal does not survive Freedman-Lane depth control (partial rho = -0.0639, p = 0.5117), and no formal pairwise hypothesis test is claimed for superiority over competing predictors."
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Part B evaluates 4-layer ~1.02M-parameter DNA Transformers on 60 bp promoter-vs-coding-exon classification (1,200 train [36 curated + 1,164 synthetic], 480 synthetic paired test, and 28 curated test loci = 1,708 total canonical loci); it does not claim foundation-scale pretraining over whole human genomes or multi-species regulatory tasks."
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Lean 4.37.1 proves exact algebraic equivariance closure, Mat2/BlockMat2 Wilson flatness, and PhaseVec4 separation bounds over integers and abstract involutive algebras, not IEEE-754 floating-point rounding bounds of full PyTorch inference. The local Makefile rebuilds artifacts, PDF, and pytest checks from the sealed receipt rather than rerunning Lean or listing the upstream 24-theorem #print axioms transcript."
+  - id: C-NOT-05
+    tier: not_claimed
+    statement: "Op6-F reduces collateral KL in 10/11 tested pretrained models but increases KL by 10.43% on gpt2 under norm-preserving rescaling; it is not claimed to dominate unconstrained Rank-1 edits monotonically on every architecture."

@@ -1,0 +1,211 @@
+paper_id: "deixiv:2026.0003"
+number: "2026.0003"
+title: "Beyond Autoregression: Nonlinear Decoder Leaks in I-JEPA and Non-Canonical Denoising Order in DiT-XL/2"
+date: "2026-12-19"
+author: "dei (@parcadei)"
+source_experiments:
+  primary:
+    - id: 220
+      model: "facebook/ijepa_vith14_1k"
+      parameters_actual: 630762240
+      revision: "f157467ea509bc356ff9f61fd3c0d840eec5e04e"
+      master_receipt_sha256: "2de0f0e88f2b619f73c1c26f76fb54e64b379c11f8d854d66830a2826acf0a78"
+    - id: 221
+      model: "facebook/DiT-XL-2-256"
+      parameters_unique: 674834720
+      parameters_loaded: 749826464
+      revision: "eab87f77abd5aef071a632f08807fbaab0b704d0"
+      master_receipt_sha256: "6f6e74ceab1d43bd0e1bd3a5b65f771a2b9be9eef9bbc680ff34ad539b3acda4"
+  supporting:
+    - id: 212
+      master_receipt_sha256: "50f26affb795c86d55ac77900565a4419feb821b520cf197e552c29d6d1c5da0"
+    - id: 214
+      master_receipt_sha256: "86294d0e55d578defc4676f2456539301d836471ac19e0d978209530540f3a93"
+
+claims:
+  # Tier 1: proved — machine-checked algebraic / symbolic statements
+  - id: C1_PREMIXING_XOR_CEILING
+    tier: proved
+    statement: >-
+      Any affine score defined solely on two raw, unmixed binary indicator patches satisfies
+      s(0,0) + s(1,1) = s(0,1) + s(1,0), bounding exact parity accuracy at 3/4 (75%) per
+      fixed shape/position/color cell; strictly higher accuracy after block 0 requires
+      non-additive coupling of the two patch representations.
+    evidence: "Elementary linear algebra (no Lean file claimed for this paper; stated as a short exact proposition)."
+
+  # Tier 2: certified — rigorous computer-assisted enclosures / exact integer replay
+  - id: C2_IJEPA_MPFR_CAP
+    tier: certified
+    statement: >-
+      160-bit MPFR directed-rounding fraction-free symmetric elimination certifies 160 top-5
+      Gram eigenvalues (max interval width 3.31e-8) and 288 principal angles between rank-3
+      training class-mean contrast spans (max angle width 3.54e-11 deg) on the stored binary32
+      representations of I-JEPA across all 32 blocks.
+    receipt: "code/data/receipts.json#ijepa.cap"
+    scope_limit: "Certifies stored binary32 arrays only, not unrounded floating-point model outputs."
+
+  - id: C3_DIT_MPFR_CAP
+    tier: certified
+    statement: >-
+      160-bit MPFR outward rounding and exact dyadic rational replay over the saved binary32
+      projection array (evidence/remote/jvp.bin, sha256 9c669a7bf937a1fffb93405e0ce22c1aa3ad9b3f2e3087eb80f03ed1fdfbe881)
+      certify all 960 saved two-direction projected Jacobian singular-value pairs
+      (2 arms x 30 steps x 16 pairs) on DiT-XL/2 with maximum singular interval width <= 3.55e-46,
+      exact Gram-matrix match and strictly positive exact Gram determinant on 960/960 projections,
+      and strictly positive directed lower bound sigma_2 > 0 on 960/960 projections
+      (minimum lower bound 0.013127257189810146, exact rational
+      1227872504100569397391797448909298539029461934903/93536104789177786765035829293842113257979682750464,
+      at worst index [0, 0, 10]), establishing full column rank for all 960 saved FP32 projections.
+    receipt: "code/data/receipts.json#dit.cap"
+    scope_limit: "Certifies saved two-vector FP32 projections only, not the full 4096-dim Jacobian or FP16 kernel arithmetic."
+
+  - id: C4_REVERSIBLE_INTEGER_WITNESSES
+    tier: certified
+    statement: >-
+      Deterministic reversible C99/ARM64 and CUDA uint32 modular-shear rollback witnesses
+      agree word-for-word with zero inverse XOR and reject 1024/1024 single-bit
+      state mutations on both Mission 220 and Mission 221.
+    receipt: "code/data/receipts.json#witnesses"
+    scope_limit: "Certifies integer record transport and digest sensitivity, not cross-device floating-point model equality."
+
+  # Tier 3: numerical — controlled empirical measurements on pinned live checkpoints & synthetic controls
+  - id: N1_IJEPA_TWO_TOKEN_XOR
+    tier: numerical
+    statement: >-
+      On the controlled 768-image grid (512 train, 256 held-out variant 2), a two-token affine
+      probe over contextual patches 17 and 238 solves visual parity XOR at 225/256 (87.9%)
+      after block 0, first reaches 256/256 (100.0%) at L8, and stays at 256/256 from L13
+      through L31 (with dips to 254 at L9, 252 at L10, 255 at L12). Global mean pooling lags
+      at 126/256 (AUROC 0.500) at L0 and finishes at 237/256 (AUROC 0.998) at L31.
+    receipt: "code/data/receipts.json#ijepa.xor_two_token, code/data/receipts.json#ijepa.xor_pooled"
+
+  - id: N2_IJEPA_DECODER_LEAK
+    tier: numerical
+    statement: >-
+      Sequential QR orthogonalization between rank-3 identity (A) and position (B) class
+      contrast spans leaves near-zero Frobenius overlap (2.83e-8 at L24, 2.12e-8 at L31).
+      Despite near-exact orthogonality, a 128-unit GELU MLP decoder recovers cross-factor
+      information above the 25% (64/256) chance level: at L24, Position from A rises from
+      65/256 (25.4%) linear to 132/256 (51.6%) MLP, and Identity from B rises from 53/256
+      (20.7%) linear to 128/256 (50.0%) MLP. At L31, Position from A rises from 80/256
+      (31.2%) to 98/256 (38.3%), and Identity from B rises from 64/256 (25.0%) to 108/256
+      (42.2%). This mirrors the synthetic Split-WM counterexample of Mission 212 live in a
+      631M pretrained encoder.
+    receipt: "code/data/receipts.json#ijepa.decoder_leak"
+
+  - id: N3_IJEPA_LINEAR_VS_SAE_STEERING
+    tier: numerical
+    statement: >-
+      At matched per-image L2 edit norm, affine steering changes identity without disturbing
+      position or color predictions on 79/256 (30.9%) scenes at L24 and 250/256 (97.7%) at
+      L31 (0 and 6 collateral changes, respectively). A 4x overcomplete TopK-64 SAE (5,120
+      latents, 97.5% and 96.7% held-out FVE, 84.0% and 83.4% dead train latents) achieves
+      0/256 (0.0%) surgical edits at L24 and 1/256 (0.4%) at L31, despite near-perfect linear
+      decoding of A/B/C (256/253/256 at L24; 256/251/256 at L31).
+    receipt: "code/data/receipts.json#ijepa.race"
+
+  - id: N4_IJEPA_SHARED_MLP_CIRCUITS
+    tier: numerical
+    statement: >-
+      Single-site activation patching at L0 MLP produces large linear margin recoveries in
+      three separate single-factor donor swaps (Identity 64.4%, Position 60.1%, Color 56.8%), refuting
+      a clean early-position / late-identity separation. Under pooled knock-in at 25% budget,
+      variance-ranked heads recover 72.1% (A) and 75.9% (B) but only 24.8% (C), whereas
+      25% MLP channels recover 63.9% (A), 58.8% (B), and 65.0% (C). Identity and Position
+      share the top-ranked head in 9/32 layers; Color shares 0/32 with either.
+    receipt: "code/data/receipts.json#ijepa.circuits"
+
+  - id: N5_DIT_NO_CLASS_LAYOUT_DETAIL_ORDER
+    tier: numerical
+    statement: >-
+      In paired 30-step DDIM switching on DiT-XL/2 (16 held-out ImageNet pairs, fixed noise
+      banks), neither deterministic (eta=0) nor stochastic (eta=1) sampling exhibits
+      Class -> Layout -> Detail peak-transfer ordering. Layout (low-frequency SSIM transfer)
+      peaks first or tied for first at k=6 in both arms (38.9% at eta=0, tied with detail;
+      46.8% at eta=1), Detail (Laplacian MSE transfer) peaks at k=6 (58.6%) and k=10 (56.0%),
+      and Class (B-A logit margin transfer) peaks last at k=19 (7.0%) and k=17 (9.3%).
+      Strict Class->Layout->Detail ordering holds on 0/16 leave-one-pair-out subsets in both
+      arms. Projected Jacobian peak sigma_1 leads Class by 4 steps at eta=0 (k=15 vs 19) but
+      trails Class by 2 steps at eta=1 (k=19 vs 17), and trails both spatial peaks in both arms.
+    receipt: "code/data/receipts.json#dit.arms"
+
+  - id: N6_DIT_PERSISTENCE_WITHOUT_CLASS_FLIP
+    tier: numerical
+    statement: >-
+      One-step class-B conditioning impulses grow substantially in latent L2 distance
+      (median final/initial ratio 25.9x at k=3, eta=0; 17.0x at k=3, eta=1; 7.3x and 7.0x
+      at k=12; 1.25x and 1.24x at k=22), yet retain 0/6 immediate predicted-clean B events
+      at k=3 (both arms), 0/6 at k=12 (eta=0), 0/1 at k=22 (eta=0), and produce 0/64 final
+      top-1 B flips across every tested injection step and arm.
+    receipt: "code/data/receipts.json#dit.arms[*].retention"
+
+  - id: N7_DIT_LINEAR_VS_SAE_RACE
+    tier: numerical
+    statement: >-
+      At matched 32-way one-hot ridge readout (960 held-out rows), raw residual linear probes
+      outperform 4x overcomplete TopK-64 SAEs (1152 -> 4608 -> 1152) at both Block 14
+      (911/960 = 94.9% vs 888/960 = 92.5%) and Block 21 (906/960 = 94.4% vs 863/960 = 89.9%).
+      Under four-step conditional residual steering, linear edits preserve higher layout SSIM
+      (0.661 vs 0.453 at B14; 0.536 vs 0.420 at B21) and lower low-frequency MSE (0.0276 vs
+      0.0728 at B14; 0.0621 vs 0.0934 at B21), though TopK SAE yields slightly lower absolute
+      relative Laplacian RMS change at B21 (51.1% vs 51.9%). Both methods yield 0/32 target
+      top-1 flips and 0/32 clean flips in all four cells.
+    receipt: "code/data/receipts.json#dit.race"
+
+  - id: N8_DIT_MPS_REPLAY_AND_NATIVE
+    tier: numerical
+    statement: >-
+      Native DiT-XL/2 generation achieves 126/128 ResNet-50 top-1 accuracy at eta=0 (both
+      misses: coffee mug -> cup) and 128/128 at eta=1 across the four screened seeds
+      (2210-2213). Independent Apple Silicon MPS replay matches 1,344/1,344 saved top-1
+      labels and both canary trials (max logit-margin error 2.48e-5).
+    receipt: "code/data/receipts.json#dit.replay"
+
+  - id: N9_SUPPORTING_SYNTHETIC_CONTROLS
+    tier: numerical
+    statement: >-
+      Supporting synthetic Mission 212 shows JEPA outperforms Split-WM on texture->physics
+      swap MSE (1.27e-12 vs 1.465 at t=50; unpatched forecast MSE 2.45e-4 vs 9.702) and
+      linear probes beat SAEs in 15/15 fits. Supporting synthetic Mission 214 shows
+      early geometry-sign retention of 5,938/5,938 (100%) in deterministic flow vs
+      879/3,474 (25.3%) in a stochastic bridge, with class locking before geometry in 5/5
+      seeds—highlighting why synthetic timing orders need not transfer to ImageNet DiT-XL/2.
+    receipt: "code/data/receipts.json#supporting"
+
+  # Tier 4: not_claimed — explicit scope boundaries and negative controls
+  - id: X1_NOT_ALL_SAES_OR_STEERING
+    tier: not_claimed
+    statement: >-
+      We do not claim that all sparse autoencoders, alternative sparsities, multi-layer
+      steering schedules, or tuned causal-editing budgets fail on I-JEPA or DiT-XL/2. Our
+      results bound one untied TopK-64 SAE family (600 steps in I-JEPA; 300 steps in DiT-XL/2)
+      and one matched-norm steering protocol per model.
+
+  - id: X2_NOT_IMAGE_SPACE_OR_NATURAL_IMAGES_IJEPA
+    tier: not_claimed
+    statement: >-
+      The I-JEPA study probes a single static encoder (no temporal predictor, no ImageNet
+      evaluation) on one exhaustive 768-image synthetic grid with bundled color/texture
+      factor C. Steering scores are measured in the frozen native MLP readout space, not
+      decoded back to pixels, and reused combinations preclude treating rows as i.i.d.
+
+  - id: X3_NOT_SUB_PERMILLE_OR_CONTINUUM_DIT
+    tier: not_claimed
+    statement: >-
+      In DiT-XL/2, 32 correlated steering attempts per block/method cannot estimate a <0.1%
+      clean-flip rate. DDIM eta=0 and eta=1 are discrete 30-step samplers, not continuum
+      ODE/SDE solutions, and ResNet-50 top-1 / SSIM / Laplacian RMS are proxy readouts
+      rather than human judgment, segmentation, or FID.
+
+  - id: X4_NOT_CROSS_MODEL_FLOW_VS_DIFFUSION
+    tier: not_claimed
+    statement: >-
+      Mission 221 intervenes on one class-conditional diffusion checkpoint (DiT-XL/2-256),
+      not independently trained flow-matching versus diffusion checkpoints.
+
+  - id: X5_NOT_UNCOMPUTED_INFORMATION_ABSENCE
+    tier: not_claimed
+    statement: >-
+      Neither linear probe failure, small single-site patch recovery, nor orthogonal
+      coordinate choice proves information absence, exclusive circuitry, or that a decoder
+      creates leakage rather than exploiting already-present nonlinear structure.

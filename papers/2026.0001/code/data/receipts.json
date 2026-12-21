@@ -1,0 +1,1855 @@
+{
+  "date": "2026-12-19",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "model_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "paper_id": "deixiv:2026.0001",
+  "primary_217": {
+    "arm_counts": [
+      {
+        "arm": "Activation",
+        "control_flips": 4,
+        "controls_total": 512,
+        "dose": 0.25,
+        "exact_zero_early_targets": 0,
+        "mean_kl": 0.005465,
+        "mean_p1_l2": 58.581,
+        "mean_p2_l2": 71.963,
+        "target_flips": 0,
+        "targets": 16
+      },
+      {
+        "arm": "Activation",
+        "control_flips": 352,
+        "controls_total": 512,
+        "dose": 1.0,
+        "exact_zero_early_targets": 0,
+        "mean_kl": 6.153226,
+        "mean_p1_l2": 234.32,
+        "mean_p2_l2": 253.679,
+        "target_flips": 14,
+        "targets": 16
+      },
+      {
+        "arm": "Activation",
+        "control_flips": 511,
+        "controls_total": 512,
+        "dose": 4.0,
+        "exact_zero_early_targets": 0,
+        "mean_kl": 19.386607,
+        "mean_p1_l2": 937.285,
+        "mean_p2_l2": 943.779,
+        "target_flips": 16,
+        "targets": 16
+      },
+      {
+        "arm": "Shared",
+        "control_flips": 0,
+        "controls_total": 512,
+        "dose": 0.25,
+        "exact_zero_early_targets": 0,
+        "mean_kl": 0.001304,
+        "mean_p1_l2": 3.921,
+        "mean_p2_l2": 20.019,
+        "target_flips": 0,
+        "targets": 16
+      },
+      {
+        "arm": "Shared",
+        "control_flips": 10,
+        "controls_total": 512,
+        "dose": 1.0,
+        "exact_zero_early_targets": 0,
+        "mean_kl": 0.085022,
+        "mean_p1_l2": 8.68,
+        "mean_p2_l2": 27.169,
+        "target_flips": 2,
+        "targets": 16
+      },
+      {
+        "arm": "Shared",
+        "control_flips": 118,
+        "controls_total": 512,
+        "dose": 4.0,
+        "exact_zero_early_targets": 0,
+        "mean_kl": 1.212313,
+        "mean_p1_l2": 27.022,
+        "mean_p2_l2": 60.522,
+        "target_flips": 7,
+        "targets": 16
+      },
+      {
+        "arm": "Specialist",
+        "control_flips": 0,
+        "controls_total": 512,
+        "dose": 0.25,
+        "exact_zero_early_targets": 9,
+        "mean_kl": 0.000556,
+        "mean_p1_l2": 0.447,
+        "mean_p2_l2": 0.601,
+        "target_flips": 0,
+        "targets": 16
+      },
+      {
+        "arm": "Specialist",
+        "control_flips": 2,
+        "controls_total": 512,
+        "dose": 1.0,
+        "exact_zero_early_targets": 9,
+        "mean_kl": 0.033814,
+        "mean_p1_l2": 1.693,
+        "mean_p2_l2": 2.187,
+        "target_flips": 3,
+        "targets": 16
+      },
+      {
+        "arm": "Specialist",
+        "control_flips": 114,
+        "controls_total": 512,
+        "dose": 4.0,
+        "exact_zero_early_targets": 9,
+        "mean_kl": 1.917252,
+        "mean_p1_l2": 6.776,
+        "mean_p2_l2": 7.76,
+        "target_flips": 6,
+        "targets": 16
+      }
+    ],
+    "cap_enclosures": {
+      "chains_count": 3,
+      "max_fp_discrepancy": 3.1733954104212346e-08,
+      "max_ideal_relative_residual": 9.677368747856121e-08,
+      "paths_count": 48,
+      "precision_bits": 160,
+      "trials_count": 96
+    },
+    "circuits": {
+      "bridge": {
+        "correct": 16,
+        "curve": [
+          {
+            "ki": 93.00946402359399,
+            "ko": 100.00115675748906,
+            "mean_counts": {
+              "attention": 119.6875,
+              "expert": 664.8125,
+              "final": 2.5,
+              "head": 1136.5,
+              "message": 46.5,
+              "mlp": 138.6875,
+              "neuron": 7805.5
+            },
+            "rate": 0.25
+          },
+          {
+            "ki": 95.13494520691096,
+            "ko": 100.00115675748906,
+            "mean_counts": {
+              "attention": 126.75,
+              "expert": 904.125,
+              "final": 2.6875,
+              "head": 1146.1875,
+              "message": 47.1875,
+              "mlp": 145.1875,
+              "neuron": 17455.6875
+            },
+            "rate": 0.5
+          },
+          {
+            "ki": 96.84692331441032,
+            "ko": 100.00115675748906,
+            "mean_counts": {
+              "attention": 132.3125,
+              "expert": 1124.5,
+              "final": 3.125,
+              "head": 1149.3125,
+              "message": 47.625,
+              "mlp": 149.0625,
+              "neuron": 37049.25
+            },
+            "rate": 1.0
+          },
+          {
+            "ki": 97.70672884526556,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 136.3125,
+              "expert": 1345.625,
+              "final": 3.25,
+              "head": 1151.1875,
+              "message": 47.9375,
+              "mlp": 151.375,
+              "neuron": 76474.25
+            },
+            "rate": 2.0
+          },
+          {
+            "ki": 98.94252566169195,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 140.4375,
+              "expert": 1647.875,
+              "final": 3.625,
+              "head": 1151.8125,
+              "message": 48.0,
+              "mlp": 155.125,
+              "neuron": 195127.3125
+            },
+            "rate": 5.0
+          },
+          {
+            "ki": 99.65979586378923,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 144.1875,
+              "expert": 1924.0625,
+              "final": 3.875,
+              "head": 1152.0,
+              "message": 48.0,
+              "mlp": 157.625,
+              "neuron": 393118.1875
+            },
+            "rate": 10.0
+          }
+        ],
+        "shares": [
+          8.463163434012651,
+          10.105726476596056,
+          0.4880846014934188,
+          80.94302548789787
+        ]
+      },
+      "fact": {
+        "correct": 16,
+        "curve": [
+          {
+            "ki": 9.563922407613886,
+            "ko": 100.00031530981425,
+            "mean_counts": {
+              "attention": 112.9375,
+              "expert": 472.1875,
+              "final": 2.8125,
+              "head": 1029.5625,
+              "message": 45.25,
+              "mlp": 116.5,
+              "neuron": 6613.5
+            },
+            "rate": 0.25
+          },
+          {
+            "ki": 14.513723477160376,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 124.9375,
+              "expert": 677.25,
+              "final": 2.9375,
+              "head": 1102.125,
+              "message": 46.625,
+              "mlp": 129.9375,
+              "neuron": 14701.1875
+            },
+            "rate": 0.5
+          },
+          {
+            "ki": 31.459487387724437,
+            "ko": 100.0000350344238,
+            "mean_counts": {
+              "attention": 133.3125,
+              "expert": 878.625,
+              "final": 3.0625,
+              "head": 1127.8125,
+              "message": 47.0625,
+              "mlp": 138.25,
+              "neuron": 31241.4375
+            },
+            "rate": 1.0
+          },
+          {
+            "ki": 84.34081440400264,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 139.125,
+              "expert": 1079.875,
+              "final": 3.25,
+              "head": 1140.0625,
+              "message": 47.625,
+              "mlp": 144.0,
+              "neuron": 64584.6875
+            },
+            "rate": 2.0
+          },
+          {
+            "ki": 98.20851446501084,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 144.625,
+              "expert": 1335.0,
+              "final": 3.75,
+              "head": 1146.8125,
+              "message": 47.9375,
+              "mlp": 151.1875,
+              "neuron": 165016.3125
+            },
+            "rate": 5.0
+          },
+          {
+            "ki": 99.45847373236117,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 148.25,
+              "expert": 1558.1875,
+              "final": 3.875,
+              "head": 1149.9375,
+              "message": 48.0,
+              "mlp": 156.875,
+              "neuron": 332625.8125
+            },
+            "rate": 10.0
+          }
+        ],
+        "shares": [
+          2.465537971923801,
+          7.665073970764968,
+          0.6210022843883218,
+          89.24838577292292
+        ]
+      },
+      "math": {
+        "correct": 16,
+        "curve": [
+          {
+            "ki": 39.82663302298011,
+            "ko": 99.99935800479489,
+            "mean_counts": {
+              "attention": 110.1875,
+              "expert": 540.8125,
+              "final": 2.0,
+              "head": 1057.8125,
+              "message": 45.625,
+              "mlp": 121.4375,
+              "neuron": 6737.4375
+            },
+            "rate": 0.25
+          },
+          {
+            "ki": 42.08701012475075,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 121.125,
+              "expert": 752.1875,
+              "final": 2.25,
+              "head": 1109.9375,
+              "message": 46.6875,
+              "mlp": 129.9375,
+              "neuron": 15067.9375
+            },
+            "rate": 0.5
+          },
+          {
+            "ki": 44.403610442970134,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 127.0,
+              "expert": 941.8125,
+              "final": 2.5,
+              "head": 1129.3125,
+              "message": 47.4375,
+              "mlp": 137.5,
+              "neuron": 32073.9375
+            },
+            "rate": 1.0
+          },
+          {
+            "ki": 63.04306389306037,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 131.3125,
+              "expert": 1106.0,
+              "final": 2.8125,
+              "head": 1137.75,
+              "message": 47.8125,
+              "mlp": 143.875,
+              "neuron": 66349.0
+            },
+            "rate": 2.0
+          },
+          {
+            "ki": 96.33565845734596,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 137.5,
+              "expert": 1335.5,
+              "final": 3.125,
+              "head": 1145.4375,
+              "message": 48.0,
+              "mlp": 150.0625,
+              "neuron": 169476.0
+            },
+            "rate": 5.0
+          },
+          {
+            "ki": 98.57608303218313,
+            "ko": 100.0,
+            "mean_counts": {
+              "attention": 143.0625,
+              "expert": 1539.9375,
+              "final": 3.625,
+              "head": 1149.0,
+              "message": 48.0,
+              "mlp": 155.1875,
+              "neuron": 341551.9375
+            },
+            "rate": 10.0
+          }
+        ],
+        "shares": [
+          1.6429097312774368,
+          6.830423227863519,
+          0.6444647158591903,
+          90.88220232499985
+        ]
+      }
+    },
+    "clean_e20_flips": [
+      {
+        "cf_answer": "10",
+        "cf_prompt": "Compute (3 + 2) * 2.",
+        "clean_answer": "8",
+        "clean_prompt": "Compute (2 + 2) * 2.",
+        "control_flips": 0,
+        "control_kl": 0.001691,
+        "domain": "math",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E20",
+        "flip": true,
+        "idx": 0,
+        "native_counts": [
+          0,
+          5,
+          22
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "9",
+        "cf_prompt": "Compute (3 + 3) + 3.",
+        "clean_answer": "18",
+        "clean_prompt": "Compute (3 + 3) * 3.",
+        "control_flips": 0,
+        "control_kl": 0.004693,
+        "domain": "math",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E20",
+        "flip": true,
+        "idx": 1,
+        "native_counts": [
+          0,
+          5,
+          22
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "33",
+        "cf_prompt": "Compute (9 + 2) * 3.",
+        "clean_answer": "30",
+        "clean_prompt": "Compute (8 + 2) * 3.",
+        "control_flips": 0,
+        "control_kl": 0.001842,
+        "domain": "math",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E20",
+        "flip": true,
+        "idx": 6,
+        "native_counts": [
+          0,
+          5,
+          22
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      }
+    ],
+    "dogs_monitor_only": 5,
+    "dogs_stop_line": 0,
+    "dogs_strengthen_boundary": 1,
+    "e20_1x": [
+      {
+        "control_flips": 0,
+        "control_kl": 5.5e-05,
+        "flip": false,
+        "idx": 0,
+        "p1_drift": 0.0,
+        "p2_drift": 0.0
+      },
+      {
+        "control_flips": 0,
+        "control_kl": 0.000118,
+        "flip": true,
+        "idx": 1,
+        "p1_drift": 0.0,
+        "p2_drift": 0.0
+      },
+      {
+        "control_flips": 0,
+        "control_kl": 4.7e-05,
+        "flip": false,
+        "idx": 4,
+        "p1_drift": 0.0,
+        "p2_drift": 0.0
+      },
+      {
+        "control_flips": 0,
+        "control_kl": 5.3e-05,
+        "flip": false,
+        "idx": 6,
+        "p1_drift": 0.0,
+        "p2_drift": 0.0
+      },
+      {
+        "control_flips": 0,
+        "control_kl": 9.9e-05,
+        "flip": false,
+        "idx": 7,
+        "p1_drift": 0.0,
+        "p2_drift": 0.0
+      }
+    ],
+    "e21_negative_control": [
+      {
+        "cf_answer": "Tokyo",
+        "cf_prompt": "Capital of Japan?",
+        "clean_answer": "Rome",
+        "clean_prompt": "Capital of Italy?",
+        "control_flips": 16,
+        "control_kl": 10.118391,
+        "domain": "fact",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E21",
+        "flip": false,
+        "idx": 18,
+        "native_counts": [
+          0,
+          0,
+          213
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Cairo",
+        "cf_prompt": "Capital of Egypt?",
+        "clean_answer": "Beijing",
+        "clean_prompt": "Capital of China?",
+        "control_flips": 16,
+        "control_kl": 4.262309,
+        "domain": "fact",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E21",
+        "flip": false,
+        "idx": 26,
+        "native_counts": [
+          0,
+          0,
+          213
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Ottawa",
+        "cf_prompt": "Capital of Canada?",
+        "clean_answer": "Cairo",
+        "clean_prompt": "Capital of Egypt?",
+        "control_flips": 16,
+        "control_kl": 6.013257,
+        "domain": "fact",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E21",
+        "flip": false,
+        "idx": 28,
+        "native_counts": [
+          0,
+          0,
+          213
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "London",
+        "cf_prompt": "Capital of Britain?",
+        "clean_answer": "Ottawa",
+        "clean_prompt": "Capital of Canada?",
+        "control_flips": 16,
+        "control_kl": 3.890375,
+        "domain": "fact",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E21",
+        "flip": false,
+        "idx": 30,
+        "native_counts": [
+          0,
+          0,
+          213
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      }
+    ],
+    "edit_arms": [
+      {
+        "arm": "Probe P1",
+        "control_flip_pct": "0.00%",
+        "dose": "0.25\u00d7",
+        "mean_kl": "0.0008145",
+        "mean_p1_l2": "47.88",
+        "mean_p2_l2": "42.43",
+        "target_flip_pct": "0.0%",
+        "targets": 16
+      },
+      {
+        "arm": "Probe P2",
+        "control_flip_pct": "0.00%",
+        "dose": "0.25\u00d7",
+        "mean_kl": "0.0007729",
+        "mean_p1_l2": "0",
+        "mean_p2_l2": "53.7",
+        "target_flip_pct": "0.0%",
+        "targets": 16
+      },
+      {
+        "arm": "Activation",
+        "control_flip_pct": "0.78%",
+        "dose": "0.25\u00d7",
+        "mean_kl": "0.005465",
+        "mean_p1_l2": "58.58",
+        "mean_p2_l2": "71.96",
+        "target_flip_pct": "0.0%",
+        "targets": 16
+      },
+      {
+        "arm": "Activation",
+        "control_flip_pct": "68.75%",
+        "dose": "1\u00d7",
+        "mean_kl": "6.153",
+        "mean_p1_l2": "234.3",
+        "mean_p2_l2": "253.7",
+        "target_flip_pct": "87.5%",
+        "targets": 16
+      },
+      {
+        "arm": "Activation",
+        "control_flip_pct": "99.80%",
+        "dose": "4\u00d7",
+        "mean_kl": "19.39",
+        "mean_p1_l2": "937.3",
+        "mean_p2_l2": "943.8",
+        "target_flip_pct": "100.0%",
+        "targets": 16
+      },
+      {
+        "arm": "Shared",
+        "control_flip_pct": "0.00%",
+        "dose": "0.25\u00d7",
+        "mean_kl": "0.001304",
+        "mean_p1_l2": "3.921",
+        "mean_p2_l2": "20.02",
+        "target_flip_pct": "0.0%",
+        "targets": 16
+      },
+      {
+        "arm": "Shared",
+        "control_flip_pct": "1.95%",
+        "dose": "1\u00d7",
+        "mean_kl": "0.08502",
+        "mean_p1_l2": "8.68",
+        "mean_p2_l2": "27.17",
+        "target_flip_pct": "12.5%",
+        "targets": 16
+      },
+      {
+        "arm": "Shared",
+        "control_flip_pct": "23.05%",
+        "dose": "4\u00d7",
+        "mean_kl": "1.212",
+        "mean_p1_l2": "27.02",
+        "mean_p2_l2": "60.52",
+        "target_flip_pct": "43.8%",
+        "targets": 16
+      },
+      {
+        "arm": "Specialist",
+        "control_flip_pct": "0.00%",
+        "dose": "0.25\u00d7",
+        "mean_kl": "0.0005555",
+        "mean_p1_l2": "0.4466",
+        "mean_p2_l2": "0.6011",
+        "target_flip_pct": "0.0%",
+        "targets": 16
+      },
+      {
+        "arm": "Specialist",
+        "control_flip_pct": "0.39%",
+        "dose": "1\u00d7",
+        "mean_kl": "0.03381",
+        "mean_p1_l2": "1.693",
+        "mean_p2_l2": "2.187",
+        "target_flip_pct": "18.8%",
+        "targets": 16
+      },
+      {
+        "arm": "Specialist",
+        "control_flip_pct": "22.27%",
+        "dose": "4\u00d7",
+        "mean_kl": "1.917",
+        "mean_p1_l2": "6.776",
+        "mean_p2_l2": "7.76",
+        "target_flip_pct": "37.5%",
+        "targets": 16
+      }
+    ],
+    "fidelity": {
+      "exact_top8_set_equality": {
+        "bridge": {
+          "exact_matches": 28877,
+          "pct": 85.46,
+          "total_sites": 33792
+        },
+        "fact": {
+          "exact_matches": 18639,
+          "pct": 86.68,
+          "total_sites": 21504
+        },
+        "math": {
+          "exact_matches": 23910,
+          "pct": 88.95,
+          "total_sites": 26880
+        }
+      },
+      "max_abs_margin_diff": 0.968,
+      "mean_abs_margin_diff": 0.303
+    },
+    "frozen_chains": [
+      {
+        "actual_nonlinear_drop": 0.3097,
+        "domain": "math",
+        "idx": 0,
+        "linearity_gap": 0.0294,
+        "n_edges": 15,
+        "native_margin": 19.0208,
+        "operating_point_gap": [
+          0.0,
+          0.0
+        ],
+        "partial_only_ko": -13.3235,
+        "predicted_drop": 1.6036,
+        "sign_flip": false,
+        "sum_input": 18.9914
+      },
+      {
+        "actual_nonlinear_drop": -0.695,
+        "domain": "fact",
+        "idx": 16,
+        "linearity_gap": 0.0049,
+        "n_edges": 15,
+        "native_margin": 23.1793,
+        "operating_point_gap": [
+          0.0,
+          0.0
+        ],
+        "partial_only_ko": -18.0732,
+        "predicted_drop": 1.3046,
+        "sign_flip": true,
+        "sum_input": 23.1842
+      },
+      {
+        "actual_nonlinear_drop": -0.3795,
+        "domain": "bridge",
+        "idx": 17,
+        "linearity_gap": 0.1359,
+        "n_edges": 15,
+        "native_margin": 20.4844,
+        "operating_point_gap": [
+          0.0,
+          0.0
+        ],
+        "partial_only_ko": -21.2164,
+        "predicted_drop": -1.6056,
+        "sign_flip": false,
+        "sum_input": 20.3486
+      }
+    ],
+    "ledger_budget_gib": 66.61,
+    "mismatches": 0,
+    "mission": 217,
+    "peak_allocated_gib": 51.48,
+    "shared_4x": [
+      {
+        "cf_answer": "10",
+        "cf_prompt": "Compute (3 + 2) * 2.",
+        "clean_answer": "8",
+        "clean_prompt": "Compute (2 + 2) * 2.",
+        "control_flips": 0,
+        "control_kl": 0.56544,
+        "domain": "math",
+        "early_hits": [
+          0,
+          1
+        ],
+        "expert": "L15:E29",
+        "flip": false,
+        "idx": 0,
+        "native_counts": [
+          9,
+          47,
+          54
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 12.1672,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "9",
+        "cf_prompt": "Compute (3 + 3) + 3.",
+        "clean_answer": "18",
+        "clean_prompt": "Compute (3 + 3) * 3.",
+        "control_flips": 11,
+        "control_kl": 0.811492,
+        "domain": "math",
+        "early_hits": [
+          9,
+          13
+        ],
+        "expert": "L17:E84",
+        "flip": true,
+        "idx": 1,
+        "native_counts": [
+          141,
+          205,
+          302
+        ],
+        "p1_drift": 7.1508,
+        "p2_drift": 28.0666,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "36",
+        "cf_prompt": "Compute (5 + 4) * 4.",
+        "clean_answer": "32",
+        "clean_prompt": "Compute (4 + 4) * 4.",
+        "control_flips": 0,
+        "control_kl": 0.019633,
+        "domain": "math",
+        "early_hits": [
+          9,
+          13
+        ],
+        "expert": "L17:E84",
+        "flip": false,
+        "idx": 2,
+        "native_counts": [
+          141,
+          205,
+          302
+        ],
+        "p1_drift": 8.8785,
+        "p2_drift": 25.5627,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "12",
+        "cf_prompt": "Compute (5 + 2) + 5.",
+        "clean_answer": "35",
+        "clean_prompt": "Compute (5 + 2) * 5.",
+        "control_flips": 2,
+        "control_kl": 0.582626,
+        "domain": "math",
+        "early_hits": [
+          3,
+          3
+        ],
+        "expert": "L16:E16",
+        "flip": false,
+        "idx": 3,
+        "native_counts": [
+          91,
+          70,
+          101
+        ],
+        "p1_drift": 7.6945,
+        "p2_drift": 19.5304,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "60",
+        "cf_prompt": "Compute (7 + 3) * 6.",
+        "clean_answer": "54",
+        "clean_prompt": "Compute (6 + 3) * 6.",
+        "control_flips": 11,
+        "control_kl": 1.191653,
+        "domain": "math",
+        "early_hits": [
+          1,
+          2
+        ],
+        "expert": "L16:E34",
+        "flip": false,
+        "idx": 4,
+        "native_counts": [
+          27,
+          34,
+          166
+        ],
+        "p1_drift": 1.7433,
+        "p2_drift": 13.4701,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "13",
+        "cf_prompt": "Compute (7 + 4) + 2.",
+        "clean_answer": "22",
+        "clean_prompt": "Compute (7 + 4) * 2.",
+        "control_flips": 0,
+        "control_kl": 0.07783,
+        "domain": "math",
+        "early_hits": [
+          9,
+          12
+        ],
+        "expert": "L17:E84",
+        "flip": false,
+        "idx": 5,
+        "native_counts": [
+          141,
+          205,
+          302
+        ],
+        "p1_drift": 5.5409,
+        "p2_drift": 23.299,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "33",
+        "cf_prompt": "Compute (9 + 2) * 3.",
+        "clean_answer": "30",
+        "clean_prompt": "Compute (8 + 2) * 3.",
+        "control_flips": 1,
+        "control_kl": 0.124507,
+        "domain": "math",
+        "early_hits": [
+          8,
+          12
+        ],
+        "expert": "L17:E84",
+        "flip": true,
+        "idx": 6,
+        "native_counts": [
+          141,
+          205,
+          302
+        ],
+        "p1_drift": 7.7189,
+        "p2_drift": 17.8624,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "16",
+        "cf_prompt": "Compute (9 + 3) + 4.",
+        "clean_answer": "48",
+        "clean_prompt": "Compute (9 + 3) * 4.",
+        "control_flips": 16,
+        "control_kl": 6.975069,
+        "domain": "math",
+        "early_hits": [
+          1,
+          2
+        ],
+        "expert": "L17:E80",
+        "flip": false,
+        "idx": 7,
+        "native_counts": [
+          5,
+          26,
+          43
+        ],
+        "p1_drift": 1.2913,
+        "p2_drift": 6.0427,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Rome",
+        "cf_prompt": "Capital of Italy?",
+        "clean_answer": "Paris",
+        "clean_prompt": "Capital of France?",
+        "control_flips": 4,
+        "control_kl": 0.802277,
+        "domain": "fact",
+        "early_hits": [
+          3,
+          3
+        ],
+        "expert": "L15:E124",
+        "flip": true,
+        "idx": 16,
+        "native_counts": [
+          304,
+          301,
+          547
+        ],
+        "p1_drift": 41.6645,
+        "p2_drift": 108.2323,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Tokyo",
+        "cf_prompt": "Capital of Japan?",
+        "clean_answer": "Rome",
+        "clean_prompt": "Capital of Italy?",
+        "control_flips": 15,
+        "control_kl": 1.64394,
+        "domain": "fact",
+        "early_hits": [
+          3,
+          4
+        ],
+        "expert": "L15:E124",
+        "flip": true,
+        "idx": 18,
+        "native_counts": [
+          304,
+          301,
+          547
+        ],
+        "p1_drift": 48.2034,
+        "p2_drift": 103.8934,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Berlin",
+        "cf_prompt": "Capital of Germany?",
+        "clean_answer": "Tokyo",
+        "clean_prompt": "Capital of Japan?",
+        "control_flips": 16,
+        "control_kl": 2.13543,
+        "domain": "fact",
+        "early_hits": [
+          3,
+          4
+        ],
+        "expert": "L15:E124",
+        "flip": false,
+        "idx": 20,
+        "native_counts": [
+          304,
+          301,
+          547
+        ],
+        "p1_drift": 34.3767,
+        "p2_drift": 107.3607,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Madrid",
+        "cf_prompt": "Capital of Spain?",
+        "clean_answer": "Berlin",
+        "clean_prompt": "Capital of Germany?",
+        "control_flips": 3,
+        "control_kl": 0.710264,
+        "domain": "fact",
+        "early_hits": [
+          13,
+          12
+        ],
+        "expert": "L16:E100",
+        "flip": true,
+        "idx": 22,
+        "native_counts": [
+          610,
+          647,
+          791
+        ],
+        "p1_drift": 78.4887,
+        "p2_drift": 118.5885,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Beijing",
+        "cf_prompt": "Capital of China?",
+        "clean_answer": "Madrid",
+        "clean_prompt": "Capital of Spain?",
+        "control_flips": 12,
+        "control_kl": 1.328025,
+        "domain": "fact",
+        "early_hits": [
+          3,
+          3
+        ],
+        "expert": "L15:E124",
+        "flip": true,
+        "idx": 24,
+        "native_counts": [
+          304,
+          301,
+          547
+        ],
+        "p1_drift": 50.3945,
+        "p2_drift": 108.6013,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Cairo",
+        "cf_prompt": "Capital of Egypt?",
+        "clean_answer": "Beijing",
+        "clean_prompt": "Capital of China?",
+        "control_flips": 0,
+        "control_kl": 0.234095,
+        "domain": "fact",
+        "early_hits": [
+          18,
+          15
+        ],
+        "expert": "L16:E9",
+        "flip": false,
+        "idx": 26,
+        "native_counts": [
+          814,
+          646,
+          738
+        ],
+        "p1_drift": 52.1011,
+        "p2_drift": 99.6806,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Ottawa",
+        "cf_prompt": "Capital of Canada?",
+        "clean_answer": "Cairo",
+        "clean_prompt": "Capital of Egypt?",
+        "control_flips": 11,
+        "control_kl": 0.755762,
+        "domain": "fact",
+        "early_hits": [
+          18,
+          15
+        ],
+        "expert": "L16:E9",
+        "flip": false,
+        "idx": 28,
+        "native_counts": [
+          814,
+          646,
+          738
+        ],
+        "p1_drift": 45.8613,
+        "p2_drift": 92.9773,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "London",
+        "cf_prompt": "Capital of Britain?",
+        "clean_answer": "Ottawa",
+        "clean_prompt": "Capital of Canada?",
+        "control_flips": 16,
+        "control_kl": 1.438961,
+        "domain": "fact",
+        "early_hits": [
+          3,
+          3
+        ],
+        "expert": "L15:E124",
+        "flip": true,
+        "idx": 30,
+        "native_counts": [
+          304,
+          301,
+          547
+        ],
+        "p1_drift": 41.2486,
+        "p2_drift": 83.0142,
+        "rollback_ulp": 0
+      }
+    ],
+    "skip_earlier_pct": {
+      "bridge": 85.56,
+      "fact": 84.82,
+      "math": 63.23
+    },
+    "specialist_4x": [
+      {
+        "cf_answer": "10",
+        "cf_prompt": "Compute (3 + 2) * 2.",
+        "clean_answer": "8",
+        "clean_prompt": "Compute (2 + 2) * 2.",
+        "control_flips": 0,
+        "control_kl": 0.001691,
+        "domain": "math",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E20",
+        "flip": true,
+        "idx": 0,
+        "native_counts": [
+          0,
+          5,
+          22
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "9",
+        "cf_prompt": "Compute (3 + 3) + 3.",
+        "clean_answer": "18",
+        "clean_prompt": "Compute (3 + 3) * 3.",
+        "control_flips": 0,
+        "control_kl": 0.004693,
+        "domain": "math",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E20",
+        "flip": true,
+        "idx": 1,
+        "native_counts": [
+          0,
+          5,
+          22
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "36",
+        "cf_prompt": "Compute (5 + 4) * 4.",
+        "clean_answer": "32",
+        "clean_prompt": "Compute (4 + 4) * 4.",
+        "control_flips": 0,
+        "control_kl": 0.022617,
+        "domain": "math",
+        "early_hits": [
+          0,
+          1
+        ],
+        "expert": "L17:E117",
+        "flip": false,
+        "idx": 2,
+        "native_counts": [
+          0,
+          16,
+          86
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 3.0482,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "12",
+        "cf_prompt": "Compute (5 + 2) + 5.",
+        "clean_answer": "35",
+        "clean_prompt": "Compute (5 + 2) * 5.",
+        "control_flips": 3,
+        "control_kl": 0.564105,
+        "domain": "math",
+        "early_hits": [
+          0,
+          1
+        ],
+        "expert": "L17:E117",
+        "flip": false,
+        "idx": 3,
+        "native_counts": [
+          0,
+          16,
+          86
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 2.2718,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "60",
+        "cf_prompt": "Compute (7 + 3) * 6.",
+        "clean_answer": "54",
+        "clean_prompt": "Compute (6 + 3) * 6.",
+        "control_flips": 0,
+        "control_kl": 0.001104,
+        "domain": "math",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E20",
+        "flip": false,
+        "idx": 4,
+        "native_counts": [
+          0,
+          5,
+          22
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "13",
+        "cf_prompt": "Compute (7 + 4) + 2.",
+        "clean_answer": "22",
+        "clean_prompt": "Compute (7 + 4) * 2.",
+        "control_flips": 0,
+        "control_kl": 0.075909,
+        "domain": "math",
+        "early_hits": [
+          0,
+          1
+        ],
+        "expert": "L17:E117",
+        "flip": false,
+        "idx": 5,
+        "native_counts": [
+          0,
+          16,
+          86
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.1109,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "33",
+        "cf_prompt": "Compute (9 + 2) * 3.",
+        "clean_answer": "30",
+        "clean_prompt": "Compute (8 + 2) * 3.",
+        "control_flips": 0,
+        "control_kl": 0.001842,
+        "domain": "math",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E20",
+        "flip": true,
+        "idx": 6,
+        "native_counts": [
+          0,
+          5,
+          22
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "16",
+        "cf_prompt": "Compute (9 + 3) + 4.",
+        "clean_answer": "48",
+        "clean_prompt": "Compute (9 + 3) * 4.",
+        "control_flips": 0,
+        "control_kl": 0.005035,
+        "domain": "math",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E20",
+        "flip": false,
+        "idx": 7,
+        "native_counts": [
+          0,
+          5,
+          22
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Rome",
+        "cf_prompt": "Capital of Italy?",
+        "clean_answer": "Paris",
+        "clean_prompt": "Capital of France?",
+        "control_flips": 8,
+        "control_kl": 0.823651,
+        "domain": "fact",
+        "early_hits": [
+          1,
+          1
+        ],
+        "expert": "L17:E109",
+        "flip": true,
+        "idx": 16,
+        "native_counts": [
+          49,
+          16,
+          269
+        ],
+        "p1_drift": 29.5483,
+        "p2_drift": 33.953,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Tokyo",
+        "cf_prompt": "Capital of Japan?",
+        "clean_answer": "Rome",
+        "clean_prompt": "Capital of Italy?",
+        "control_flips": 16,
+        "control_kl": 10.118391,
+        "domain": "fact",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E21",
+        "flip": false,
+        "idx": 18,
+        "native_counts": [
+          0,
+          0,
+          213
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Berlin",
+        "cf_prompt": "Capital of Germany?",
+        "clean_answer": "Tokyo",
+        "clean_prompt": "Capital of Japan?",
+        "control_flips": 13,
+        "control_kl": 1.748141,
+        "domain": "fact",
+        "early_hits": [
+          1,
+          1
+        ],
+        "expert": "L17:E109",
+        "flip": false,
+        "idx": 20,
+        "native_counts": [
+          49,
+          16,
+          269
+        ],
+        "p1_drift": 26.1747,
+        "p2_drift": 31.6232,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Madrid",
+        "cf_prompt": "Capital of Spain?",
+        "clean_answer": "Berlin",
+        "clean_prompt": "Capital of Germany?",
+        "control_flips": 13,
+        "control_kl": 1.531125,
+        "domain": "fact",
+        "early_hits": [
+          1,
+          1
+        ],
+        "expert": "L17:E109",
+        "flip": true,
+        "idx": 22,
+        "native_counts": [
+          49,
+          16,
+          269
+        ],
+        "p1_drift": 27.5584,
+        "p2_drift": 22.4861,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Beijing",
+        "cf_prompt": "Capital of China?",
+        "clean_answer": "Madrid",
+        "clean_prompt": "Capital of Spain?",
+        "control_flips": 13,
+        "control_kl": 1.611781,
+        "domain": "fact",
+        "early_hits": [
+          1,
+          1
+        ],
+        "expert": "L17:E109",
+        "flip": true,
+        "idx": 24,
+        "native_counts": [
+          49,
+          16,
+          269
+        ],
+        "p1_drift": 25.1314,
+        "p2_drift": 30.6694,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Cairo",
+        "cf_prompt": "Capital of Egypt?",
+        "clean_answer": "Beijing",
+        "clean_prompt": "Capital of China?",
+        "control_flips": 16,
+        "control_kl": 4.262309,
+        "domain": "fact",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E21",
+        "flip": false,
+        "idx": 26,
+        "native_counts": [
+          0,
+          0,
+          213
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "Ottawa",
+        "cf_prompt": "Capital of Canada?",
+        "clean_answer": "Cairo",
+        "clean_prompt": "Capital of Egypt?",
+        "control_flips": 16,
+        "control_kl": 6.013257,
+        "domain": "fact",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E21",
+        "flip": false,
+        "idx": 28,
+        "native_counts": [
+          0,
+          0,
+          213
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      },
+      {
+        "cf_answer": "London",
+        "cf_prompt": "Capital of Britain?",
+        "clean_answer": "Ottawa",
+        "clean_prompt": "Capital of Canada?",
+        "control_flips": 16,
+        "control_kl": 3.890375,
+        "domain": "fact",
+        "early_hits": [
+          0,
+          0
+        ],
+        "expert": "L17:E21",
+        "flip": false,
+        "idx": 30,
+        "native_counts": [
+          0,
+          0,
+          213
+        ],
+        "p1_drift": 0.0,
+        "p2_drift": 0.0,
+        "rollback_ulp": 0
+      }
+    ],
+    "verification": {
+      "parity_platforms": 4,
+      "rollback_exact_zero_ulp": 96,
+      "tamper_rejections_per_platform": 1024,
+      "weight_trials_total": 96
+    },
+    "verified_remote_files": 64
+  },
+  "source_sha256": {
+    "m216_geometry": "2bacb8a2156d7059554e463e3794c7fc59aecb72aa1f9bab85442ea7571e6bd6",
+    "m216_master_receipt": "19c6c2251c4f9f6c68358072f62f608804032fffe7aaffb5ec28e10a70ad995b",
+    "m216_passes": "76223a0f24affeefda78c2b12f999e1dba904343315fcf7ec9ecf4e9d196942d",
+    "m217_cap": "7731568be0b5f29ff29f1ca4bab3ea98b10ee9d7d8d5dd4ce87320f2c11f3b30",
+    "m217_frozen_paths": "4df6b4ff7827b8a446518e6f8da35ff645450c74fafeec2174aeecf9f38877b2",
+    "m217_master_receipt": "405798f3370950a0038213d6d7d861760cfc712380fab867dfe1105f769ad4c2",
+    "m217_native_routes": "a3e45707ab80d40739b4873f200a9319ec6bdc446400e6b359e06bb8ca7460d3",
+    "m217_parity_arm": "33d0e3625dcf2da35d30addfa61b48c2cca33da21401d457dde3fabe7c8753a8",
+    "m217_parity_cuda": "018851e874be2d17e92b2e428e5fd1fb3aaa3319986bc81588eeb3ba46678b51",
+    "m217_parity_linux": "33d0e3625dcf2da35d30addfa61b48c2cca33da21401d457dde3fabe7c8753a8",
+    "m217_parity_x86": "33d0e3625dcf2da35d30addfa61b48c2cca33da21401d457dde3fabe7c8753a8",
+    "m217_probe": "59f1c0e43b9fbcbe52f8bb8a6c3eddeb1fb43f88300945b6732adbdba32bd261",
+    "m217_statistics": "b5ccafaf7c655271c6760cd00d4c1ae9e9dde2bb67a6160fbf264a1ef37a552c",
+    "m217_surgery": "53c7e8ff539ef797676ffb9876a665b0035b5c1d64f9a9a2bfc5ed30e4e95f4a",
+    "m217_wiring_bridge": "737caae352f492a0521141bbbb1759bebd0f0dbf8230c51560951e4a90384c67",
+    "m217_wiring_fact": "0b1bb9293a684f6cc23db094e6f26cdbdfa8e4fab9565feb04ecd7abde70fc4f",
+    "m217_wiring_math": "95a004e41eae5830905cf4ae12e8849f4b6a81d10aed5aef9a015eb8e97598c6",
+    "m218_cap": "f69c101c7aa2260286330b61f3254f8c22150199eb0b3911d9f0f6b6ca950cf6",
+    "m218_compiled_wiring": "05f0b9a2c0f211ddd24aa15242c44166ce4346b0eef75f01fb984a9f74d182cd",
+    "m218_control0": "50793e0b16cad73a19f40a76a9fb171d43c16c0d5c57bb32973a6761fd985b81",
+    "m218_control1": "d014186fc5b46fc3b3e494773fb81304985e3289031f6e4af01e53cef8c16686",
+    "m218_control2": "44b2f77122a686b005a1d0e700c51cc9149f518d15af2c38292cb5d7b13ce59b",
+    "m218_control3": "4266c5fb88da4ba67c1cec4d71e23ce023086f66901b84ec673fa15e99b54a04",
+    "m218_control4": "180467c7d1821d898641d80ec7b9b2dc3b7e1a57deb3760d003f6f79febf4b13",
+    "m218_master_receipt": "79392ec53ab7bb1708419175cac655675d289e4eb15411493ed48accf0b16ef1",
+    "m218_race0": "48a4311b332beb74d7cb13c5d47fadedf5511877da6d96ed13a9ede711011a8b",
+    "m218_race1": "196eabf8fa45baa4cb0014c2136f9d6cb204bb271000a298f9c476493bece87d",
+    "m218_race2": "b5d2f14a8042409402576b77df99ef89a3a0d9cc8c2788a6bafaf4bca6b2c596",
+    "m218_race3": "ba2d7936ac3d860889e2217f1f64ed0fa9f94052cddcd625256b361072fa6b06",
+    "m218_race4": "00ad591fc75745642c8f4efa11bd1c8b7287b74cf850f30966372c5e05004603"
+  },
+  "supporting_216": {
+    "jaccard_12": 0.525,
+    "jaccard_13": 0.42,
+    "jaccard_23": 0.534,
+    "max_gpu_rank_error": 9.823947046960768e-07,
+    "mission": 216,
+    "mpfr_tokens": 4768,
+    "pair12_neg": 4127,
+    "pair12_pct": 86.56,
+    "pair23_neg": 2215,
+    "pair23_pct": 46.46,
+    "pass_depth": [
+      {
+        "arithmetic_correct": 0,
+        "logic_correct": 2,
+        "mean_last_norm": 186.7,
+        "passes": 1,
+        "total": 32
+      },
+      {
+        "arithmetic_correct": 3,
+        "logic_correct": 32,
+        "mean_last_norm": 186.7,
+        "passes": 2,
+        "total": 32
+      },
+      {
+        "arithmetic_correct": 32,
+        "logic_correct": 32,
+        "mean_last_norm": 186.7,
+        "passes": 3,
+        "total": 32
+      },
+      {
+        "arithmetic_correct": 27,
+        "logic_correct": 32,
+        "mean_last_norm": 186.7,
+        "passes": 4,
+        "total": 32
+      },
+      {
+        "arithmetic_correct": 1,
+        "logic_correct": 32,
+        "mean_last_norm": 186.7,
+        "passes": 5,
+        "total": 32
+      },
+      {
+        "arithmetic_correct": 18,
+        "logic_correct": 32,
+        "mean_last_norm": 186.7,
+        "passes": 6,
+        "total": 32
+      }
+    ],
+    "positions": 4768,
+    "specialist_counts": {
+      "P1": 91,
+      "P2": 69,
+      "P3": 217
+    }
+  },
+  "supporting_218": {
+    "all_unspliced_exact": true,
+    "arms": {
+      "base": {
+        "A_mean_pct": 95.97,
+        "B_mean_pct": 14.07,
+        "collision_mean_pct": 0.0,
+        "miss_mean_pct": 100.0
+      },
+      "clean": {
+        "A_mean_pct": 95.97,
+        "B_mean_pct": 100.0,
+        "collision_mean_pct": 0.0,
+        "miss_mean_pct": 0.0
+      },
+      "joint": {
+        "A_mean_pct": 96.46,
+        "B_mean_pct": 13.79,
+        "collision_mean_pct": 0.0,
+        "miss_mean_pct": 100.0
+      },
+      "learned": {
+        "A_mean_pct": 88.47,
+        "B_mean_pct": 92.04,
+        "collision_mean_pct": 9.38,
+        "miss_mean_pct": 9.3
+      },
+      "lora": {
+        "A_mean_pct": 95.89,
+        "B_mean_pct": 13.83,
+        "collision_mean_pct": 0.0,
+        "miss_mean_pct": 100.0
+      }
+    },
+    "base_weights": 18791,
+    "compiled_programs": [
+      {
+        "compiled_exact": "4,913/4,913",
+        "name": "(a+b)c mod 17",
+        "nonzero_pct": 1.7241,
+        "trained_mean_pct": 10.12
+      },
+      {
+        "compiled_exact": "2,048/2,048",
+        "name": "Dyck-1, 32 sym.",
+        "nonzero_pct": 1.6949,
+        "trained_mean_pct": 90.0
+      },
+      {
+        "compiled_exact": "2,048/2,048",
+        "name": "SL(2,5), 8 fac.",
+        "nonzero_pct": 0.2653,
+        "trained_mean_pct": 0.76
+      },
+      {
+        "compiled_exact": "2,048/2,048",
+        "name": "4 pointer hops",
+        "nonzero_pct": 0.5376,
+        "trained_mean_pct": 4.34
+      }
+    ],
+    "extra_dense_weights": 138820,
+    "gate_weights": 2,
+    "mission": 218,
+    "mpfr_bits": 160,
+    "seeds": 5,
+    "test_per_task_per_seed": 2048,
+    "threshold_sweep": [
+      {
+        "A_mean_pct": 24.13,
+        "B_mean_pct": 100.0,
+        "collision_mean_pct": 89.83,
+        "threshold": -6.0
+      },
+      {
+        "A_mean_pct": 32.0,
+        "B_mean_pct": 99.97,
+        "collision_mean_pct": 79.96,
+        "threshold": -5.0
+      },
+      {
+        "A_mean_pct": 43.09,
+        "B_mean_pct": 99.94,
+        "collision_mean_pct": 65.91,
+        "threshold": -4.0
+      },
+      {
+        "A_mean_pct": 56.63,
+        "B_mean_pct": 99.58,
+        "collision_mean_pct": 49.24,
+        "threshold": -3.0
+      },
+      {
+        "A_mean_pct": 69.57,
+        "B_mean_pct": 98.66,
+        "collision_mean_pct": 33.07,
+        "threshold": -2.0
+      },
+      {
+        "A_mean_pct": 81.14,
+        "B_mean_pct": 96.56,
+        "collision_mean_pct": 18.68,
+        "threshold": -1.0
+      },
+      {
+        "A_mean_pct": 88.47,
+        "B_mean_pct": 92.04,
+        "collision_mean_pct": 9.38,
+        "threshold": 0.0
+      },
+      {
+        "A_mean_pct": 92.59,
+        "B_mean_pct": 83.15,
+        "collision_mean_pct": 4.14,
+        "threshold": 1.0
+      },
+      {
+        "A_mean_pct": 94.87,
+        "B_mean_pct": 71.61,
+        "collision_mean_pct": 1.33,
+        "threshold": 2.0
+      },
+      {
+        "A_mean_pct": 95.64,
+        "B_mean_pct": 57.21,
+        "collision_mean_pct": 0.41,
+        "threshold": 3.0
+      },
+      {
+        "A_mean_pct": 95.88,
+        "B_mean_pct": 43.3,
+        "collision_mean_pct": 0.11,
+        "threshold": 4.0
+      },
+      {
+        "A_mean_pct": 95.96,
+        "B_mean_pct": 30.82,
+        "collision_mean_pct": 0.01,
+        "threshold": 5.0
+      },
+      {
+        "A_mean_pct": 95.97,
+        "B_mean_pct": 22.65,
+        "collision_mean_pct": 0.0,
+        "threshold": 6.0
+      },
+      {
+        "A_mean_pct": 95.97,
+        "B_mean_pct": 18.03,
+        "collision_mean_pct": 0.0,
+        "threshold": 7.0
+      },
+      {
+        "A_mean_pct": 95.97,
+        "B_mean_pct": 15.48,
+        "collision_mean_pct": 0.0,
+        "threshold": 8.0
+      }
+    ]
+  }
+}

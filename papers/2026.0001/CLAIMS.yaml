@@ -1,0 +1,134 @@
+paper_id: "deixiv:2026.0001"
+paper_number: "2026.0001"
+title: "Conditional locality and router boundaries in looped MoE wiring"
+date: "2026-12-19"
+authors:
+  - name: "dei"
+    handle: "@parcadei"
+series: "Mechanistic Interpretability Series (Volume I)"
+source_labs:
+  primary_217: "Mission 217 (Inkling-2-Mini live neuron wiring & surgery)"
+  supporting_216: "Mission 216 (Inkling-2-Mini live dynamics & pass depth)"
+  supporting_218: "Mission 218 (Synthetic looped-MoE compiler)"
+
+claims:
+  - id: C1_L17_E20_clean_flips
+    tier: numerical
+    statement: >-
+      In live Inkling-2-Mini (revision 5703cc20), 4x target-gradient edits to the
+      late-leaning expert L17:E20 (native clean route counts 0/5/22 on P1/P2/P3)
+      flipped 3 of 5 arithmetic targets ((2+2)*2: 8->10, (3+3)*3: 18->9, (8+2)*3: 30->33)
+      with exact 0.0000 P1 and P2 L2 endpoint drift, 0/32 greedy control flips each,
+      and nonzero control KL (0.00169, 0.00469, 0.00184 nats).
+    evidence: "code/data/receipts.json#primary_217.clean_e20_flips"
+
+  - id: C2_rollback_exactness
+    tier: certified
+    statement: >-
+      All 96 live BF16 weight-surgery trials (2 weight arms x 3 doses x 16 targets)
+      restored their modified weight slice bit-for-bit (0 ULP), and four reversible
+      record transforms matched across ARM64, x86-64, Linux, and CUDA integer transport checks with
+      1,024/1,024 tamper rejections each.
+    evidence: "code/data/receipts.json#primary_217.verification"
+
+  - id: C3_L17_E21_negative_control
+    tier: not_claimed
+    statement: >-
+      Zero early-pass drift does not guarantee locality. Expert L17:E21 was exclusive
+      to P3 in our clean native sample (0/0/213 routes) and achieved 0.0000 P1/P2 drift
+      at 4x, yet produced 0/4 factual flips and flipped 16/32 control prompts on every
+      target (control KL 3.89 to 10.12 nats).
+    evidence: "code/data/receipts.json#primary_217.e21_negative_control"
+
+  - id: C4_surgery_arm_comparison
+    tier: numerical
+    statement: >-
+      Across 16 targets (8 arithmetic, 8 capitals) with 512 control comparisons per arm
+      at 4x dose, all-pass unembedding steering flipped 16/16 targets but broke 511/512
+      controls (KL 19.39 nats); shared weights flipped 7/16 with 118/512 control flips
+      (KL 1.212); specialist weights flipped 6/16 with 114/512 control flips (KL 1.917).
+      Refit probes (trained on four prefixed variants of each tested target and counterfactual
+      including labels) at 0.25x achieved 0/16 on P1 and 0/16 on P2 and are not independent
+      held-out evaluations.
+    evidence: "code/data/receipts.json#primary_217.edit_arms"
+
+  - id: C5_conditional_no_route_identity
+    tier: proved
+    statement: >-
+      If a modified parameter slice is never selected by the router through pass p on a
+      fixed deterministic execution with unchanged initial state and no parameter aliasing,
+      then all corresponding states through pass p are identical to the unedited run by
+      induction; this sufficient condition explains exact 0.0000 early drift when early
+      native route counts are zero, without establishing necessity or pass isolation on
+      unseen inputs.
+    evidence: "paper/main.tex#Proposition1; code/data/receipts.json#primary_217.specialist_4x"
+
+  - id: C6_knock_in_recovery
+    tier: numerical
+    statement: >-
+      Across 48 clean-correct pairs (16 per domain), prompt-specific oracle knock-in masks
+      reached >=90% pooled recovery at 0.25% kept units for bridge substitution (93.01%),
+      and at 5% for arithmetic (96.34%) and capitals (98.21%, crossing 80% at 2% with 84.34%).
+      Knock-out saturated at >=99.999% at every pooled point, consistent with a downstream
+      bottleneck (on one example per domain, replacing only the final normalized partial slot
+      collapsed the margin) rather than proving distributed fragility.
+    evidence: "code/data/receipts.json#primary_217.circuits"
+
+  - id: C7_frozen_readout_sign_flip
+    tier: not_claimed
+    statement: >-
+      Tight linearized reconstruction does not predict nonlinear single-neuron ablation
+      effects, even in sign. On the three 15-edge frozen value chains, linear dot-product
+      gaps were 0.029 (math), 0.005 (capitals), and 0.136 (bridge) logits, yet predicted
+      versus actual BF16-loaded mixed-precision (FP32 logit-margin) removal drops were
+      +1.604 vs +0.310 (math), +1.305 vs -0.695 (capitals sign flip, margin increased by
+      0.695 logits), and -1.606 vs -0.380 (bridge).
+    evidence: "code/data/receipts.json#primary_217.frozen_chains"
+
+  - id: C8_mpfr_stored_operand_enclosures
+    tier: certified
+    statement: >-
+      160-bit directed MPFR interval arithmetic encloses stored-operand frozen-path
+      products across 48 paths (max FP discrepancy 3.17e-8), 96 ideal ridge residuals
+      (max 9.68e-8), and 3 value chains (operating-point gap 0.0), without certifying
+      BF16 nonlinear causality across unmodeled dynamic gates.
+    evidence: "code/data/receipts.json#primary_217.cap_enclosures"
+
+  - id: C9_union_vs_native_fidelity
+    tier: numerical
+    statement: >-
+      Instrumented union-route traces differed from native execution by mean 0.303 logits
+      (max 0.968) with exact top-8 set equality of 88.95% (math), 86.68% (capitals), and
+      85.46% (bridge). Native route reruns are authoritative for surgery isolation claims.
+    evidence: "code/data/receipts.json#primary_217.fidelity"
+
+  - id: C10_loop_dynamics_context_216
+    tier: numerical
+    statement: >-
+      In Mission 216 (128 short prompts, 4,768 positions), 86.56% of positions reversed
+      update direction between passes 1-2 and 46.46% between passes 2-3, all with
+      three-step effective rank >2.23; top-8 router Jaccard averaged 0.525/0.534/0.420.
+      Trained depth 3 scored 32/32 on both arithmetic and logic, dropping non-monotonically
+      to 1/32 arithmetic at depth 5.
+    evidence: "code/data/receipts.json#supporting_216"
+
+  - id: C11_structural_router_boundary_218
+    tier: certified
+    statement: >-
+      In the Mission 218 synthetic looped-MoE compiler (5 paired seeds, 2,048 test items
+      per task), a frozen compiled lane with an exact task tag retained 95.97% on noisy
+      task A (0.00 percentage points delta, 0.00% collisions) and reached 100.00% on modular
+      sum B; replacing the tag with a 2-parameter gate on an overlapping cue (sigma=0.76)
+      dropped A by 7.50 percentage points (88.47%, 9.38% collisions) and B to 92.04%. None
+      of the 15 tested integer thresholds (-6 to +8) achieved both 0.00% collisions and
+      100.00% B accuracy. Directed 160-bit MPFR encloses deterministic softmax leakage
+      across 16 passes on one-hot legal inputs.
+    evidence: "code/data/receipts.json#supporting_218"
+
+  - id: C12_not_general_pass_isolation_or_minimality
+    tier: not_claimed
+    statement: >-
+      We do not claim general pass-specific parameters, global circuit minimality,
+      held-out dose selection, multi-token free-generation safety, or worst-case
+      tractability of post-hoc circuit discovery in unconstrained looped networks.
+    evidence: "CLAIMS.yaml#C12_not_general_pass_isolation_or_minimality"

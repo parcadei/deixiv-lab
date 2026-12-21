@@ -1,0 +1,68 @@
+paper_id: "deixiv:2026.0014"
+title: "Do Physical Symmetries Make Glass Brains? Equivariant Potentials, Complex Bragg Phase Dominance, and Non-Hermitian Forecast Instability"
+short_title: "Equivariant Physics, PDE & Dynamical Forecasters"
+author: "dei (@parcadei)"
+date: "2026-12-19"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  track_h_master:
+    path: "../../experiments/gb_science_foundation_interp/receipts/h_science_foundation_receipt.json"
+    canonical_sha256: "836bfed398b01681ffbabb7cb39d3632ca6d2f264a9b9cfb0f5f25fd2ca79473"
+    verify_twice_identical: true
+
+claims:
+  - id: C-CERT-01
+    tier: certified
+    statement: "Upstream Track H receipt (h_science_foundation_receipt.json) records identical canonical SHA-256 across two back-to-back single-threaded CPU runs (836bfed398b01681ffbabb7cb39d3632ca6d2f264a9b9cfb0f5f25fd2ca79473, verify_twice_identical: true). Executing make verify deterministically regenerates code/data/receipts.json (strictly Pillars 3a, 3b, and 4), paper/generated_macros.tex, deixiv/metadata.json, deixiv/citation.bib, four vector PDF and 300-DPI PNG figures, and paper/main.pdf from this read-only upstream receipt, verified byte-identical across two consecutive clean runs on the local build environment (noting external dependency on the sibling receipt, sibling explainer validator script, and pinned local tool paths)."
+    receipt: "code/data/receipts.json#source_hashes"
+
+  - id: C-CERT-02
+    tier: certified
+    statement: "In float64 evaluation on the first 12 (equivariance, closed-loop work) and first 8 (Jacobian curl) held-out 3D 6-atom Lennard-Jones + Morse clusters (stored compressed-first, hence compressed-regime test clusters), the conservative E(3)-equivariant scalar potential (22,465 parameters, F = -grad_r E) satisfies O(3)/translation equivariance to mean 5.565e-16 (max 1.039e-15), force-Jacobian curl asymmetry to mean 5.755e-16 (max 7.507e-16), and closed-loop odd-elastic work to mean 1.696e-16 (max 4.264e-16), compared against 1.163 mean equivariance error (max 2.559), 0.8977 mean curl asymmetry (max 1.207), and 0.152 mean (0.4316 max) closed-loop work on the unconstrained force MLP (19,026 parameters)."
+    receipt: "code/data/receipts.json#pillar_3a.conservative_e3_potential.physics_symmetry_audit"
+
+  - id: C-CERT-03
+    tier: certified
+    statement: "Across all seven empirical Read-vs-Control audits spanning Pillars 3a, 3b, and 4 (four single-layer audits in Pillars 3a/3b plus Chronos layers 1, 3, and 5), square-root Hankel Kalman balancing on mean-eigenvalue-normalized regularized Gramians collapses dominant Gramian mode misalignment from 73.79-87.66 deg across individual layer audits (model-level summaries 78.87-87.66 deg) to 0.00 deg (exact to <= 1e-8 deg), preserving dual pairings to relative error <= 3.48e-14 and Hankel trace to <= 1.299e-15."
+    receipt: "code/data/receipts.json#kalman_summary"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Output-vs-Internal Architectural Contrast (Pillar 3a): Under radial-shell extrapolation with verified strictly disjoint realized RMS radial shells (train compressed [0.7940, 0.8767] vs test [0.9066, 0.9646]; train expanded [1.0551, 1.1460] vs test [1.1858, 1.2766]), the conservative E(3) potential achieves lower force test MSE than the unconstrained force MLP (0.400421 vs 0.587925, a 31.89% reduction) and exhibits a smaller layer-1 Read-vs-Control angle (theta_raw = 52.75 deg vs 70.24 deg, noting different physical control VJP objectives: predicted energy E vs squared force norm ||F||_2^2). After exact rank-1 orthogonal projection along the primary logistic probe (residual <= 3.497e-15) drives orthogonal linear w_2 to 0.4469 AUROC, a 2-layer MLP still recovers 0.9694 AUROC on the erased E(3) activations (vs 0.9981 on the erased MLP activations, where linear w_2 also remains 0.9694)."
+    receipt: "code/data/receipts.json#pillar_3a"
+
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Complex Bragg Phase Perturbation Sensitivity in Spectral PDE Operators (Pillar 3b): On independently sampled 1D Viscous Burgers PDE trajectories (dealiased pseudo-spectral RK4, nu=0.05, T=0.35, Nx=64, 140 train / 70 test, identical Fourier mode support k=1..4 across regimes), width- and depth-matched SpectralFNO1D (43,345 params, 4.93x CNN parameters) achieves lower test MSE than periodic SpatialCNN1D (8,785 params) (0.000192 vs 0.000407, -52.83%), retains wider Read-vs-Control shear (86.43 deg vs 79.75 deg), and yields mixed Jacobian stability diagnostics on the first 8 held-out (high-amplitude) trajectories: lower commutator non-normality (0.1766 vs 0.2093) and sampled Kreiss lower bound (2.195 vs 2.355), but higher normalized transient amplification over powers 1..10 (2.580 vs 2.530). Under single-seed perturbations preserving per-mode wavenumber distributions, permuting FNO complex weight magnitudes within each mode yields 0.003389 MSE (17.65x clean MSE) versus 0.203622 MSE when permuting complex phases within each mode (60.08x within-mode phase dominance ratio), compared to 1.67x sign dominance on SpatialCNN1D (0.232722 vs 0.139166)."
+    receipt: "code/data/receipts.json#pillar_3b"
+
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Physical Time-Series Forecaster Audit (Pillar 4): On pretrained amazon/chronos-t5-small (46,154,240 params, official 4093-center MeanScaleUniformBins tokenizer) evaluated across 64 continuous trajectories (36 train / 28 test: 16 analytic harmonic series and 48 RK4-integrated trajectories across damped pendulum, self-excited growing Van der Pol-type, and Lorenz-63 regimes, with runtime assertion checking disjoint primary parameters and selected secondary/IC coordinates disjoint by construction), 6-layer mean dense linear probe AUROC (0.8220) exceeds 4x TopK SAE probe AUROC (0.7982) and best single SAE latent AUROC (0.5833) on chaotic-vs-regular classification; Read-vs-Control shear averages 88.38 deg raw (87.37 deg balanced covector; Gramian mean 78.87 deg -> 0.00 deg); and after exact rank-1 linear projection on layer 5 drives linear w_2 to 0.4014 AUROC, a 2-layer MLP recovers 0.7347 AUROC."
+    receipt: "code/data/receipts.json#pillar_4"
+
+  - id: C-NUM-04
+    tier: numerical
+    statement: "Exploratory Forecast-Error Association (Pillar 4): Across all 28 held-out trajectories (7 analytic harmonic, 21 RK4), Frobenius-normalized commutator non-normality (||[J, J^T]||_F / max(||J||_F^2, 1e-12)) of the 12-dimensional PCA-projected encoder block 2->5 Jacobian correlates significantly with 12-step greedy autoregressive forecast NRMSE (pooled Spearman rho = +0.5534, p = 0.00225). Point estimates within the two high-error regimes are positive (self-excited growing Van der Pol rho = +0.6429, exact no-ties permutation p = 0.139; Lorenz-63 rho = +0.5714, exact no-ties permutation p = 0.200; n=7 each, computed in code/generate_artifacts.py under a no-ties null) but are not individually statistically significant at alpha = 0.05."
+    receipt: "code/data/receipts.json#pillar_4.axis4_nhse_forecast_instability"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "Honest Per-Layer Flat-Amplitude Boundary (Pillar 3b): Replacing all complex magnitudes in each FNO spectral layer with that layer's single scalar RMS across all wavenumbers degrades MSE to 2.488856 (worse than within-mode phase permutation 0.203622). The 60.08x phase sensitivity ratio holds strictly under within-mode permutation (and per-mode RMS flattening yields 0.026956 MSE). We do not claim direct measurement of physical viscous damping multipliers or shock-position error."
+    receipt: "code/data/receipts.json#pillar_3b.spectral_fno_1d.bragg_spectral_phase_dominance"
+
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Honest Dissociations & Scale-Invariance Scope (Pillar 4): Both Frobenius-normalized commutator non-normality and the spectral-radius-normalized Kreiss grid lower bound are homogeneous of degree zero for positive rescalings away from their numerical regularization floors (1e-12 and 1e-6); the Kreiss lower bound (Spearman rho = -0.0421, p = 0.8314) and normalized transient amplification ratio (rho = +0.0066, p = 0.9735) did not show a significant association with 12-step NRMSE in this N=28 sample, nor did commutator non-normality within low-error stable regimes (harmonic rho = -0.0357, damped pendulum rho = -0.2857). We do not claim that this comparison isolates scale effects, nor that the encoder Jacobian commutator proves bulk-boundary non-Hermitian skin-effect localization or dynamical rollout divergence."
+    receipt: "code/data/receipts.json#pillar_4.axis4_nhse_forecast_instability"
+
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Covector Non-Alignment, Erasure Rebound & Layer-5 Extrapolation: Square-root Hankel balancing aligns regularized Gramian dominant modes to 0.00 deg without forcing covector angle theta_bal to zero (80.38 deg on E(3), 55.29 deg on FNO, 87.37 deg on Chronos). On Chronos layer 5, held-out linear readout R^2 turns negative (-0.3574). In E(3) iterative rank-k linear erasure, refitting after erasing k=2..5 directions restores held-out linear AUROC to 1.0000, showing that rank-1 projection does not remove all linearly recoverable signal; FNO and CNN were not audited for post-erasure MLP recovery."
+    receipt: "code/data/receipts.json#pillar_4.axis2_read_vs_control"
+
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Scope & Receipt Granularity Boundary: No Lean 4 formal proofs are claimed. Pillar 3a/3b models are compact synthetic-physics architectures (8.8K-43.3K parameters) rather than 100M-parameter ab-initio potentials or 3D Navier-Stokes solvers, and Pillar 3a/3b comparisons are architectural contrasts rather than isolated causal ablations of single factors. Pillar 4 evaluates N=28 held-out trajectories (7 analytic, 21 RK4) on one 46.15M-parameter T5 forecaster; individual Chronos trajectory diagnostics were aggregated prior to serialization, whereas FNO weight perturbations use one seeded draw per condition (multi-seed permutation distributions were not estimated)."

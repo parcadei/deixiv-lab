@@ -1,0 +1,70 @@
+paper_id: "deixiv:2026.0010"
+title: "Neural Networks as Stratified Fiber Bundles: Discrete Gauge Curvature, Chamber Margins, and Block-Diagonal Holonomy Isolation"
+short_title: "Stratified Fiber Bundles & Holonomy Isolation"
+author: "dei (@parcadei)"
+date: "2026-12-19"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  track_f_master:
+    path: "../../experiments/gb_gauge_bundle_unification/receipts/f_gauge_bundle_unification_receipt.json"
+  track_f_core_parity:
+    path: "../../experiments/gb_gauge_bundle_unification/receipts/f_core_parity.json"
+  track_f_lean:
+    path: "../../experiments/gb_gauge_bundle_unification/lean/StratifiedBundle.lean"
+
+claims:
+  - id: C-PROVED-01
+    tier: proved
+    statement: "StratifiedBundle.lean (Lean 4.37.1, -DwarningAsError=true, 33 theorems, 0 sorry, 0 native_decide, 0 custom axioms) proves conditional finite-dimensional algebraic results over integer Mat2 and integer linear margins: Wilson plaquette flatness iff path independence (wilson_flat_iff_path_independent), gauge-covariant edit commutativity and sequential order independence under shared invertible transport (flat_orthogonal_edits_commute, sequential_edits_order_independent), balanced-metric zero shear defect (balanced_metric_zero_shear, shear_vanishes_iff_balanced), and multi-wall chamber margin invariance (multi_wall_margin_invariant)."
+    receipt: "code/data/receipts.json#lean_verification"
+  - id: C-PROVED-02
+    tier: proved
+    statement: "four_shadow_unification combines four independent sufficient conditions (plaquette flatness, mutually annihilating conjugated slots, balanced Gramians, and strictly dominating wall margins) to imply all four shadow conclusions simultaneously; four_shadow_obstruction provides four existential counterexamples showing that removing each respective sufficient condition permits its corresponding guarantee to fail (it is not a universal converse)."
+    receipt: "code/data/receipts.json#lean_verification"
+  - id: C-PROVED-03
+    tier: proved
+    statement: "Block-Diagonal Holonomy Isolation (block_holonomy_isolation) proves conditionally over BlockDiag4 = diag(fact, reason) that assuming the fact block is flat (hFlatFact) and its edits commute (hCommFact), block-diagonal embedding preserves both properties regardless of arbitrary connections in the reason block; block_holonomy_isolation_witness proves algebraic coexistence of a flat commuting block and a non-Abelian block with 0 Lean axioms (one of 5 axiom-free declarations in StratifiedBundle.lean). The labels fact and reason carry no formally verified semantic content."
+    receipt: "code/data/receipts.json#lean_verification"
+
+  - id: C-CERT-01
+    tier: certified
+    statement: "Canonical SHA-256 receipts seal the upstream core suite (f_core_parity.json, 5298ac999c602dbf), the full 5-model audit (f_gauge_bundle_unification_receipt.json, 5b99c0a2d1c53fe6), and StratifiedBundle.lean (905702145c6ed025); make verify deterministically regenerates code/data/receipts.json, paper/generated_macros.tex, deixiv/metadata.json, deixiv/citation.bib, 4 vector PDF/PNG figures, and paper/main.pdf byte-identically from these sealed read-only inputs."
+    receipt: "code/data/receipts.json#source_hashes"
+  - id: C-CERT-02
+    tier: certified
+    statement: "Pure-NumPy 16-dimensional floating-point witnesses are numerically consistent with the Mat2 theorems: flat vs curved Wilson plaquette norm 0.0 vs 1.3603; orthogonal vs single-edit-rotated commutator 0.0 vs 0.1793 (sequential drift 0.0 vs 1.4347); balanced vs unbalanced top-6 principal-angle shear 1.68e-6 deg mean (2.96e-6 deg max) vs 55.63 deg mean (88.96 deg max)."
+    receipt: "code/data/receipts.json#core_shadows"
+  - id: C-CERT-03
+    tier: certified
+    statement: "Under the sampled nearest-wall-normal perturbation protocol on the 256-expert top-8 affine-score routing surrogate (d=64, 400 tokens, exact all-pairs Euclidean wall delta(h)), all sampled points at or above eta=1.05 (1.05 to 4.00) yield 0.000 crossing rate, 1.0000 Jaccard, high first-order fidelity R^2 >= 0.9996 (relative linearization error 0.0197 at eta=1.05 down to 0.0052 at eta=4.00 due to softmax expert weights), and 0.000 response sign flips; all sampled points at or below eta=0.95 (0.05 to 0.95) step directly across the nearest wall (1.000 crossing rate by construction), collapsing R^2 to 0.0307-0.1625 and raising response sign flips to 0.320-0.338. No sample is evaluated at eta=1.0."
+    receipt: "code/data/receipts.json#core_shadows.shadow4_chamber_geometry"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "In an exploratory zero-activation weight-only curvature audit (0 prompts, 0 forward passes) paired with live activation fragility across 5 pretrained models, 4 architectures, and 2 modalities (70 layers, 96 BH-FDR comparisons), 6 per-model associations survive Freedman-Lane boundary-depth rank adjustment at BH-FDR q_part < 0.05: Qwen/Qwen3-Embedding-0.6B (f_plaquette_cross vs edit_comm_norm partial_rho=+0.692, q=0.0160; f_plaquette_intra vs edit_comm_norm partial_rho=+0.677, q=0.0160; depth-suppressed commutator_weight vs edit_comm_norm rho=-0.101 to partial_rho=+0.639, q=0.0320, top-7 recall=0.000), facebook/esm2_t12_35M_UR50D (f_plaquette_cross vs edit_comm_norm partial_rho=+0.871, q=0.0160), and bert-base-uncased (kappa_weight vs ablation_l2 partial_rho=+0.861, q=0.0320; commutator_weight vs top-8 shear_mean_deg partial_rho=+0.803, q=0.0320)."
+    receipt: "code/data/receipts.json#live_audit.survivors"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "In a shared synthetic-router surrogate calibration (256-expert top-8 topology) matching perturbation Jaccards from sibling DEIXIV 2026.0005 for DeepSeek-V3.2-671B (target 0.9863, achieved 0.9861, calibrated sigma=0.0404, median eta=0.6592) and Ergo-1.1T (target 0.8665, achieved 0.8664, calibrated sigma=0.4994, median eta=0.0533), the thick-wall anchor shows a 12.37x larger calibrated median eta ratio, reflecting the inverse ratio of calibrated isotropic perturbation scales on the same surrogate margin distribution rather than independently measured production MoE wall thicknesses."
+    receipt: "code/data/receipts.json#core_shadows.shadow4_chamber_geometry.calibrated_reference_anchors"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "Pooled N=70 within-model z-scored correlations yield 0/16 survivors at BH-FDR q < 0.05 under BOTH coherent pooled estimators computed from the sealed per-layer data: (1) within-stratum residualization + within-model permutation (kappa_w vs ablation partial_rho=+0.108, q=0.6157; kappa_w vs sign_flip partial_rho=+0.240, q=0.2681; strongest trend F_cross vs sign_flip partial_rho=+0.278, p=0.0235, q=0.1409) and (2) global-slope residualization + unrestricted pooled permutation (partial_rho=+0.108, +0.211, +0.255; min q_96=0.1268, min q_16=0.2266). Upstream summarize_association paired global-slope coefficients with within-stratum p-values; code/data/receipts.json reports both coherent matched tuples explicitly."
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Pre-LN Conv1D GPT-2 models (gpt2, distilgpt2) yield 0 survivors, invert f_plaquette_intra vs ablation_l2 (partial_rho=-0.564, q=0.2095 and partial_rho=-0.294), and concentrate f_plaquette_cross with low dynamic range near the random-orthogonal reference scale sqrt(2) approx 1.414 (1.4026-1.4145 for gpt2; 1.4016-1.4121 for distilgpt2; note the mathematical maximum is 2, and both gpt2 max 1.4145 and ESM-2 max 1.4349 exceed sqrt(2))."
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "On Qwen/Qwen3-Embedding-0.6B, kappa_weight reverses sign against ablation_l2 after depth rank adjustment (rho=+0.454 to partial_rho=-0.537, q=0.0540), and commutator_weight vs edit_comm_norm has 0.000 marginal top-7 recall despite partial_rho=+0.639."
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Qwen/Qwen3.5-0.8B was skipped because installed transformers 5.1.0 does not recognize model_type qwen3_5. Adjacent layers share transition edges in F_cross and kappa_w, inducing serial dependence that unrestricted layer permutations need not preserve; per-model p-values remain exploratory observational findings."
+  - id: C-NOT-05
+    tier: not_claimed
+    statement: "No theorem here derives edit non-commutativity, Gramian imbalance, or chamber instability causally from Wilson plaquette curvature, nor establishes that multi-step latent reasoning mathematically requires non-Abelian curvature, nor shows that weight-only polar plaquettes equal input-conditioned causal transport curvature."
+  - id: C-NOT-06
+    tier: not_claimed
+    statement: "Lean 4 theorems formalize integer Mat2/BlockDiag4 algebra and integer linear margins; they do not prove full nonlinear Transformer training dynamics or universal alignment safety. Crouzeix-Palencia spectral-set bounds and iVAE identifiability are cited strictly as theoretical literature context, and flatness-width trade-offs and topological edge stability are labeled as open proposed research directions."

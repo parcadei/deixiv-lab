@@ -1,0 +1,234 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=6pt}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\Inkling}{\textsc{Inkling-2-Mini}}
+\newcommand{\RJSON}{\texttt{code/\allowbreak data/\allowbreak receipts.json}}
+\input{generated_macros.tex}
+
+\newtheorem{proposition}{Proposition}
+
+\title{\textbf{Conditional locality and router boundaries in looped MoE wiring}}
+\author{dei (\texttt{@parcadei})\\
+\small Series: Mechanistic Interpretability (Volume I) $\cdot$ \texttt{deixiv:2026.0001}}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Can neuron-level wiring trace and edit behavior through a weight modification inside one pass of a live looped mixture-of-experts model without breaking earlier passes or unrelated prompts?
+
+\noindent\textbf{Methods.} We map 48 clean-counterfactual prompt pairs across 48 layer visits in \Inkling{} (revision \texttt{\ModelRevShort{}}) using attribution masks, native-route audits, 15-edge frozen value chains, and 160-bit MPFR enclosures of stored operands. We compare 176 live editing trials (96 BF16 weight edits, 48 activation-steering trials, and 32 refit probe trials) against a 5-seed synthetic looped-MoE compiler contrasting exact task tags with a learned gate.
+
+\noindent\textbf{Results.} At $4\times$ dose, edits to expert \texttt{L17:E20} (0/5/22 native P1/P2/P3 routes) flipped \CleanEZeroFlips{} of 5 arithmetic targets with exact 0.0000 P1 and P2 endpoint drift, 0/32 greedy control flips each, and 0.0017 to 0.0047 nats control KL; all \RollbackExact{} weight trials restored bit-for-bit (0 ULP). However, P3-exclusive \texttt{L17:E21} (0/0/213) flipped 0/4 factual targets and broke 16/32 controls each, and linear chain scoring flipped sign on capitals ($+1.305$ predicted drop versus $-0.695$ actual drop; margin increased by 0.695 logits).
+
+\noindent\textbf{Scope.} These results establish conditional isolation when early routes are absent, not general pass-specific parameters, global circuit minimality, or held-out dose optimality. In our synthetic companion, clean-tag splicing reached \MTwoOneEightCleanB{}\% on task B with 0.00~pp delta on task A, whereas a noisy learned gate cost 7.50~pp on task A.
+\end{abstract}
+
+\section{Introduction}
+
+Post-hoc mechanistic interpretability asks whether a human analyst can inspect a trained neural network, locate the subnetwork responsible for a behavior, and modify that subnetwork without collateral damage. Recent complexity theory makes that goal far harder than informal heuristics suggest. Deciding whether there exists a size-bounded sufficient circuit is NP-complete in the local setting and $\Sigma_2^p$-complete in the global setting studied by \citet{adolfi2025complexity}, while cardinal-minimal circuit verification reduces to piecewise-linear verification \citep{hadad2026formal}. In suitably universal models with unbounded recurrent computation, global semantic equivalence questions cross into Rice's theorem and become undecidable \citep{rice1953classes}; by contrast, the live checkpoint studied here is finite (24 physical layers, 48 ordered visits, and 1 to 6 evaluated passes).
+
+Looped mixture-of-experts (MoE) transformers concentrate both challenges inside a single checkpoint. A shared block of physical layers executes multiple sequential passes, so one weight matrix can participate in early parsing, intermediate computation, and late readout on the same prompt. Dynamic routing changes which experts execute on every token and pass, so a parameter edit that looks localized on one pass can propagate unpredictably whenever an earlier pass or an unrelated prompt selects that expert.
+
+This paper evaluates how far neuron-level wiring and surgical weight editing actually go on a live looped MoE model, \Inkling{}. First, we show that late-leaning expert \texttt{L17:E20} yields three arithmetic flips with exact zero early-pass drift and zero greedy control flips at $4\times$ dose, backed by \RollbackExact{} bit-exact rollbacks. Second, we expose two sharp failure boundaries: P3-exclusive expert \texttt{L17:E21} achieves zero early drift yet breaks 16/32 controls per target, and linearized 15-edge value chains flip sign on nonlinear single-neuron ablation. Third, we link these live findings to a 5-seed synthetic looped-MoE compiler, demonstrating that the router gate, rather than weight storage, governs whether modular edits preserve clean retention.
+
+\section{Model and Protocols}
+
+We inspect a single pinned checkpoint and separate exploratory tracing from authoritative native auditing. Every live measurement runs inside an isolated forward pass without retaining edited weights, while a companion synthetic compiler isolates routing geometry from training noise.
+
+\subsection{Architecture and Visits}
+
+All live experiments target \texttt{thinkingmachines/Inkling-2-Mini} at pinned revision \texttt{\ModelRevShort{}} on a single 80~GiB A100 GPU. The model contains 24 physical layers executed across 48 ordered visits: six prelude visits (\texttt{Pre}, layers 0--5), three recurrent passes through twelve shared layers (\texttt{P1}, \texttt{P2}, \texttt{P3}, layers 6--17), and six readout visits (\texttt{Coda}, layers 18--23). Because physical weights are shared across \texttt{P1}, \texttt{P2}, and \texttt{P3}, no architectural mask prevents a weight slice edited for pass 3 from altering pass 1 or pass 2.
+
+We evaluate 48 clean-counterfactual prompt pairs across three domains (16 arithmetic, 16 capital recall, and 16 bridge substitution), using single-token greedy answers at the native assistant boundary. All 48 clean native predictions match the ground truth. Control specificity is evaluated over 32 held-out arithmetic and capital prompts per edit, yielding 512 control comparisons per arm at each dose.
+
+\subsection{Attribution and Surgery}
+
+To map candidate sites across all 48 visits, we compute signed gradient-times-difference attributions for the answer-token margin across attention heads, router gates, softcapped SwiGLU neurons, and normalized AttnRes slots (\texttt{skip}, \texttt{partial}, \texttt{message}, and \texttt{final}). Because clean and counterfactual inputs activate overlapping expert sets, we trace their union inside one instrumented pass. We separately audit every edit under native routing, since grouped projection shapes change slightly between union and native execution.
+
+For surgical weight editing, we evaluate the first eight non-bridge prompts in each domain (8 arithmetic, 8 capitals). Each trial picks a P3 final-position expert by absolute gradient-times-activation within either the \texttt{specialist} class (P3 share $\ge 0.8$) or the \texttt{shared} class (otherwise, positive route counts on every pass). We apply a target-margin-gradient weight update scaled by the output norm at exploratory doses $0.25\times$, $1\times$, and $4\times$, and compare against all-pass unembedding steering and refit linear probes from Mission~216 at $0.25\times$. Those probes are trained on four prefixed variants of each tested target and counterfactual including their answer labels, so they test steering with access to target content rather than independent held-out generalization. After every weight trial, the context manager restores the entire modified BF16 slice and verifies zero-ULP bit equality.
+
+\subsection{Frozen Chains and Controls}
+
+To test whether linear path reconstructions predict real ablation behavior, we extract one 15-edge backward value chain per domain by freezing softmax attention, message gates, routers, head gates, normalization scales, and operating-point activation ratios. We compare each chain's linear dot-product sum against its operating margin and compare the final selected neuron's frozen score against removing that neuron inside the BF16-loaded mixed-precision model with FP32 logit-margin arithmetic (measuring margin drop, defined as baseline minus ablated margin). Exactness checks use 160-bit directed MPFR intervals over saved binary operands.
+
+We pair these live measurements with two supporting studies. Mission~216 records residual geometry, router Jaccard similarity, and pass-depth accuracy (1 to 6 passes) on 128 short prompts (4,768 positions) in \Inkling{}. Mission~218 implements a fixed-prefix looped-MoE compiler across 5 paired seeds (2,048 test items per task) that splices exact compiled experts for length-eight modular sums (task~B) alongside a noisy learned classification network (task~A), comparing an exact task tag against a two-parameter gate observing a scalar cue with Gaussian noise $\sigma=0.76$.
+
+\section{Can Wiring Isolate Passes?}
+
+Can editing a shared physical expert in \Inkling{} alter a late-pass arithmetic answer while leaving early passes untouched? Yes, conditionally: absence of early native routes is sufficient for exact early-pass invariance, and in our tested sample zero-drift specialist edits coincided with absent early routes, though zero early drift does not imply locality across unrelated prompts.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Arm & Dose & Targets & Target flips & Mean P1/P2 L2 & Control flips & Mean KL (nats) \\
+\midrule
+Probe P1 & $0.25\times$ & 16 & 0/16 (0.0\%) & 47.88 / 42.43 & 0/512 (0.00\%) & 0.00081 \\
+Probe P2 & $0.25\times$ & 16 & 0/16 (0.0\%) & 0.00 / 53.70 & 0/512 (0.00\%) & 0.00077 \\
+Activation & $0.25\times$ & 16 & 0/16 (0.0\%) & 58.58 / 71.96 & 4/512 (0.78\%) & 0.00546 \\
+Activation & $1\times$ & 16 & 14/16 (87.5\%) & 234.3 / 253.7 & 352/512 (68.75\%) & 6.153 \\
+Activation & $4\times$ & 16 & 16/16 (100.0\%) & 937.3 / 943.8 & 511/512 (99.80\%) & 19.39 \\
+Shared weight & $0.25\times$ & 16 & 0/16 (0.0\%) & 3.921 / 20.02 & 0/512 (0.00\%) & 0.00130 \\
+Shared weight & $1\times$ & 16 & 2/16 (12.5\%) & 8.680 / 27.17 & 10/512 (1.95\%) & 0.08502 \\
+Shared weight & $4\times$ & 16 & 7/16 (43.8\%) & 27.02 / 60.52 & 118/512 (23.05\%) & 1.212 \\
+Specialist weight & $0.25\times$ & 16 & 0/16 (0.0\%) & 0.447 / 0.601 & 0/512 (0.00\%) & 0.00056 \\
+Specialist weight & $1\times$ & 16 & 3/16 (18.8\%) & 1.693 / 2.187 & 2/512 (0.39\%) & 0.03381 \\
+Specialist weight & $4\times$ & 16 & 6/16 (37.5\%) & 6.776 / 7.760 & 114/512 (22.27\%) & 1.917 \\
+\bottomrule
+\end{tabular}
+\caption{Surgical editing comparison across 16 targets (8 arithmetic, 8 capitals) with 32 control prompts per edit (512 control comparisons per row) in \Inkling{} (Mission~217, \RJSON{}). Target flips require greedy next-token equality to the single-token counterfactual answer; doses are not norm-matched across arms and are exploratory rather than held out. All-pass activation steering saturates both target and control flips; at $4\times$ dose, specialist edits reduced mean P1 and P2 endpoint drift approximately 4.0-fold and 7.8-fold, respectively, relative to shared edits.}
+\label{tab:surgery}
+\end{table}
+
+Table~\ref{tab:surgery} summarizes all eleven editing configurations across 176 live trials (144 activation and weight trials plus 32 refit probe trials). All-pass unembedding steering at $4\times$ flipped every target (16/16) but destroyed 511/512 control predictions (mean KL 19.39~nats). Refit Mission~216 linear probes at $0.25\times$ produced 0/16 flips on both P1 and P2, matching the zero-flip baseline seen at $0.25\times$ across weight arms. At $4\times$, shared weights flipped 7/16 targets with 118/512 control flips (KL 1.212~nats), while specialist weights flipped 6/16 targets with 114/512 control flips (KL 1.917~nats) and much smaller mean early endpoint drift (6.78 / 7.76 versus 27.02 / 60.52).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1.pdf}
+\caption{Surgical editing outcomes and per-target isolation in \Inkling{} (Mission~217, \RJSON{}). \textbf{(a)} Target versus control flip rates across probe, weight, and activation arms at $4\times$ (probes at $0.25\times$). \textbf{(b)} All 16 specialist $4\times$ targets plotted at exact measured mean P1/P2 L2 endpoint drift versus mean control KL (log scale); filled markers denote flipped targets, and legend triples list native clean route counts across P1/P2/P3. Only \texttt{L17:E20} yields clean flips (exact 0.0000 drift, 0/32 control flips, 0.0017--0.0047~nats). \texttt{L17:E21} achieves exact zero early drift yet flips 16/32 controls on all four factual targets (3.89--10.12~nats).}
+\label{fig:surgery}
+\end{figure}
+
+Figure~\ref{fig:surgery}(b) separates the 16 specialist $4\times$ targets into four distinct experts and exposes the core empirical finding. Expert \texttt{L17:E20} was selected 0, 5, and 22 times on P1, P2, and P3 across clean prompts and never fired on P1 or P2 for any of its five arithmetic targets. Editing \texttt{L17:E20} at $4\times$ produced \CleanEZeroFlips{} clean flips: \texttt{(2+2)*2} ($8 \to 10$, control KL 0.00169~nats), \texttt{(3+3)*3} ($18 \to 9$, KL 0.00469~nats, which also flipped cleanly at $1\times$ with KL 0.000118~nats), and \texttt{(8+2)*3} ($30 \to 33$, KL 0.00184~nats). All three maintained exact 0.0000 P1 and P2 endpoint drift and 0/32 greedy control flips, though control KL remained strictly nonzero because late-pass routing still exposed \texttt{L17:E20} to some controls.
+
+Across all doses, 9 of 16 specialist targets (27/48 trials) held exact 0.0000 early endpoint drift, versus 0 of 16 shared targets (0/48 trials). That observation follows directly from a conditional invariance property of routed layers.
+
+\begin{proposition}[Conditional no-route identity]
+Consider two deterministic executions with identical inputs, tie-breaking rules, and initial state, differing only in an expert parameter slice $E$ that has no parameter aliasing and is read exclusively when expert $E$ is selected. If the unedited execution never selects $E$ at any token position through pass $p$, then all corresponding layer inputs, attention states, router logits, and endpoint activations through pass $p$ are identical between the two executions.
+\end{proposition}
+
+The proof is immediate by induction on the visit index $v$ through pass $p$: the base embedding is unchanged, and if the input state entering visit $v$ is unchanged, then deterministic routing selects the exact same top-$k$ experts excluding $E$, so the layer never reads the modified weights. Importantly, this identity is strictly \emph{sufficient} and \emph{conditional} on the input prompt; it does not establish necessity (zero endpoint drift alone cannot rule out cancellation or zero activations), nor does it certify locality on unseen prompts or later passes.
+
+Expert \texttt{L17:E21} provides the sharpest negative control for over-interpreting early-pass drift. Across clean prompts, \texttt{L17:E21} fired exclusively on P3 (0/0/213 native counts across P1/P2/P3) and delivered exact 0.0000 P1 and P2 endpoint drift on all four factual targets where it was selected (with zero early selections confirmed by the native-route audit). Yet at $4\times$, \texttt{L17:E21} achieved 0/4 factual flips and broke exactly 16/32 controls on every single target (control KL 3.89, 4.26, 6.01, and 10.12~nats). Zero early drift therefore does not protect P3-routed controls, and no factual target met both isolation criteria at any tested dose.
+
+\section{Where Does Signal Flow?}
+
+Before interpreting which units carry task signal, we measure how compactly attribution masks recover behavior across all 48 pairs. The headline pattern is domain-dependent: bridge substitution recovers quickly, arithmetic and capital recall require far more neurons, and naive knock-out collapses immediately.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+Domain & 0.25\% & 0.5\% & 1\% & 2\% & 5\% & 10\% & First $\ge$80\% / $\ge$90\% \\
+\midrule
+Math ($n=16$) & 39.83 & 42.09 & 44.40 & 63.04 & \MathKIFive{} & 98.58 & 5\% / 5\% \\
+Bridge ($n=16$) & \BridgeKIZeroQuarter{} & 95.13 & 96.85 & 97.71 & 98.94 & 99.66 & 0.25\% / 0.25\% \\
+Capitals ($n=16$) & 9.56 & 14.51 & 31.46 & \FactKITwo{} & \FactKIFive{} & 99.46 & 2\% / 5\% \\
+\bottomrule
+\end{tabular}
+\caption{Pooled oracle knock-in recovery (\%) across six tested active-union fractions in \Inkling{} (Mission~217, \RJSON{}). Within each prompt pair, all visit-indexed candidate units are ranked globally by summed absolute attribution over positions, keeping the top prefix at each fraction. Knock-in clamps the complement to counterfactual activations (recovery $= \sum(\mathrm{KI}-\mathrm{CF})/\sum(\mathrm{clean}-\mathrm{CF})$); knock-out clamps selected units (destruction $= \sum(\mathrm{clean}-\mathrm{KO})/\sum(\mathrm{clean}-\mathrm{CF})$) and saturated at $\ge 99.999\%$ at every pooled point. These are prompt-specific oracle masks, not shared learned circuits or proofs of global minimality.}
+\label{tab:knockin}
+\end{table}
+
+Table~\ref{tab:knockin} and Figure~\ref{fig:circuits}(a) show that bridge substitution reached \BridgeKIZeroQuarter{}\% recovery at the smallest tested fraction (0.25\%). By contrast, arithmetic reached 39.83\% at 0.25\% and crossed 90\% only at 5\% (\MathKIFive{}\%), while capital recall began at 9.56\%, crossed 80\% at 2\% (\FactKITwo{}\%), and reached \FactKIFive{}\% at 5\%. Because neurons dominate the active-union denominator, even the 0.25\% bridge mask retained nearly all 1,152 attention heads (mean 1,136.50 heads, 664.81 gates, 7,805.50 neurons, and 307.38 AttnRes sites). At the 90\% crossing, arithmetic kept 169,476 neurons on average and capitals kept 165,016.31.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2.pdf}
+\caption{Attribution recovery and site breakdown across 48 clean-correct pairs in \Inkling{} (Mission~217, \RJSON{}). \textbf{(a)} Pooled oracle knock-in recovery versus kept active-union fraction (log $x$-axis); horizontal lines mark 80\% and 90\% crossings. Knock-out saturated at $\ge 99.999\%$ for every pooled point. \textbf{(b)} Share of summed absolute attribution mass across four overlapping component groups (\texttt{Skip}, \texttt{Partial}, \texttt{Message}, and \texttt{Head + MoE}). These shares overlap across depth and are not additive causal fractions.}
+\label{fig:circuits}
+\end{figure}
+
+Knock-out saturated at $\ge 99.999\%$ at every single tested sparsity across all three domains. That saturation is consistent with a downstream bottleneck and therefore does not establish distributed fragility: on one example per domain, replacing only the final normalized partial AttnRes slot with its counterfactual value moved the margin from 19.02 to $-13.32$ on math, from 23.18 to $-18.07$ on capitals, and from 20.48 to $-21.22$ on bridge. Clamping a shared final readout can erase the answer without proving that every upstream masked unit was necessary.
+
+Completed skip slots accounted for 8.46\% of summed absolute attribution mass on bridge substitution, versus 2.47\% on capitals and 1.64\% on math (Figure~\ref{fig:circuits}(b)). On average, 84.82\% of capital skip mass and 85.56\% of bridge skip mass occurred before the final token position, compared with 63.23\% for arithmetic. Earlier prompt tokens thus carry substantial attribution mass, though overlapping scores across depths prevent interpreting these fractions as causal shares.
+
+\section{When Linear Chains Fail}
+
+Do tight linearized path reconstructions predict what actually happens when we remove a single neuron or trace a live model across extra passes? No: linear fidelity hides both ablation sign flips and fragile recurrent dynamics.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3.pdf}
+\caption{Linearization failures and recurrent-depth fragility in \Inkling{} (Missions~217 and~216, \RJSON{}). \textbf{(a)} Frozen linear score versus actual BF16-loaded mixed-precision (FP32 logit-margin) margin drop (baseline minus ablated) when removing the final selected \texttt{Coda} neuron on one 15-edge chain per domain; parenthetical values report the linear dot-product gap to the operating margin. Capitals exhibits a sign flip ($+1.305$ predicted drop versus $-0.695$ actual drop, meaning the margin increased by 0.695 logits) despite a 0.005-logit reconstruction gap. \textbf{(b)} Pass-depth exact single-token match (/32) across 1 to 6 recurrent passes (Mission~216). Accuracy peaks at the trained depth 3 (32/32 both) and drops non-monotonically to 1/32 arithmetic at depth 5.}
+\label{fig:linear}
+\end{figure}
+
+Figure~\ref{fig:linear}(a) contrasts frozen linear predictions against actual mixed-precision nonlinear removals (BF16-loaded model with FP32 logit-margin arithmetic) on the three 15-edge value chains. Each chain reconstructed its operating margin closely: the gap between the frozen input dot product and the native margin was 0.029 logits on math (18.991 vs.\ 19.021), 0.005 logits on capitals (23.184 vs.\ 23.179), and 0.136 logits on bridge (20.349 vs.\ 20.484). Yet removing the single highest-scoring final \texttt{Coda} neuron produced markedly different nonlinear margin drops (baseline minus ablated): $+1.604$ predicted versus $+0.310$ actual on math, $-1.606$ versus $-0.380$ on bridge, and $+1.305$ predicted versus $-0.695$ actual on capitals, meaning removal increased the capital margin by 0.695 logits (to 23.874) instead of lowering it. Freezing normalization scales, slot attention, and softcap ratios yields an accurate accounting identity at the operating point without predicting counterfactual removal under nonlinear re-normalization.
+
+Instrumentation itself introduces a measurable fidelity gap. Comparing union-route traces against native execution across all 48 pairs gives a mean absolute margin difference of \UnionMarginDiff{} logits (maximum 0.968 logits). Exact top-8 expert set equality across visits and positions averaged \UnionEqMath{}\% on math (23,910/26,880 sites), \UnionEqFact{}\% on capitals (18,639/21,504), and \UnionEqBridge{}\% on bridge (28,877/33,792). One shared expert with measured P2 drift even vanished in the union trace while appearing in native routing, which is why our surgery isolation claims rely strictly on the separate native-route audit.
+
+Supporting dynamics from Mission~216 reinforce this picture of coupled, non-linear recurrence. Across 128 short prompts (4,768 positions), \MTwoOneSixNegOneTwoPct{}\% of positions (4,127/4,768) reversed update direction between passes 1 and 2, and \MTwoOneSixNegTwoThreePct{}\% (2,215/4,768) reversed between passes 2 and 3, yet every negative case had three-step effective rank above 2.23, rejecting a simple one-axis bounce. Top-8 router Jaccard similarity averaged \MTwoOneSixJOneTwo{}, \MTwoOneSixJTwoThree{}, and \MTwoOneSixJOneThree{} for pass pairs 1--2, 2--3, and 1--3, yielding 91, 69, and 217 frequency-selected specialists on P1, P2, and P3. Varying execution depth outside training (Figure~\ref{fig:linear}(b)) broke arithmetic non-monotonically: both arithmetic and logic hit 32/32 at trained depth 3, while arithmetic fell to 27/32 at depth 4, 1/32 at depth 5, and 18/32 at depth 6.
+
+\section{The Router Boundary}
+
+If post-hoc surgery on shared weights only yielded isolated flips in our sample when early routes vanished, what separates reliable editing from brittle collision? Our synthetic looped-MoE compiler in Mission~218 isolates that variable directly: the router decision boundary, rather than the frozen expert weights, determines clean retention.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Arm (5 paired seeds) & Task A acc.\ (\%) & $\Delta$A (pp) & Task B acc.\ (\%) & A $\to$ compiled (\%) \\
+\midrule
+Mixed trained base & 95.97 & 0.00 & 14.07 & 0.00 (disabled) \\
+Continued joint & 96.46 & $+0.49$ & 13.79 & 0.00 (disabled) \\
+B-only LoRA (rank 4) & 95.89 & $-0.08$ & 13.83 & 0.00 (disabled) \\
+Clean-tag splice & \MTwoOneEightCleanA{} & 0.00 & \MTwoOneEightCleanB{} & 0.00 \\
+Learned-gate splice & \MTwoOneEightLearnedA{} & $\MTwoOneEightDeltaA{}$ & \MTwoOneEightLearnedB{} & \MTwoOneEightLearnedColl{} \\
+\bottomrule
+\end{tabular}
+\caption{Five-seed retention and collision comparison in the synthetic looped-MoE compiler (Mission~218, \RJSON{}, 2,048 test items per task per seed). Task~A is a noisy classification problem; task~B is a length-eight modular sum. Splicing adds a frozen compiled lane (138,820 padded dense weights onto an 18,791-weight base). Clean-tag splicing achieves 100.00\% on B with zero collisions; denying the clean tag to a two-parameter gate over an overlapping scalar cue ($\sigma=0.76$) drops A by 7.50~pp.}
+\label{tab:compiler}
+\end{table}
+
+Table~\ref{tab:compiler} and Figure~\ref{fig:compiler}(a) compare conventional adaptation against constructive splicing. Neither continued joint training (13.79\% on B) nor rank-4 B-only LoRA (13.83\% on B) solved length-eight modular addition. Splicing a frozen compiled lane with an exact task tag achieved \MTwoOneEightCleanB{}\% on task~B and preserved \MTwoOneEightCleanA{}\% on task~A with 0.00\% collisions across all five seeds, and every unsplice restored parameter hashes and output bits exactly (0 ULP). However, replacing the exact tag with a two-parameter gate trained on a noisy overlapping cue ($\sigma=0.76$) dropped task~A by 7.50~pp (\MTwoOneEightLearnedA{}\%) with \MTwoOneEightLearnedColl{}\% false triggers and missed 9.30\% of task~B.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4.pdf}
+\caption{The router as the isolation boundary in the synthetic looped-MoE compiler (Mission~218, \RJSON{}). \textbf{(a)} Five-seed mean accuracy on noisy task~A and modular sum task~B across fine-tuning controls, learned-gate splice, and clean-tag splice. \textbf{(b)} Mean trade-off curve sweeping the learned gate logit threshold from $-6$ to $+8$: raising the threshold to $+4$ cuts false triggers to 0.11\% at 43.30\% B accuracy, and $+8$ eliminates observed collisions at 15.48\% B accuracy.}
+\label{fig:compiler}
+\end{figure}
+
+Sweeping the gate threshold (Figure~\ref{fig:compiler}(b)) shows that none of the 15 tested integer thresholds ($-6$ through $+8$) simultaneously achieved zero observed collisions and 100.00\% task-B accuracy: at logit $+4$, false triggers drop to 0.11\% while task~B collapses to 43.30\%; at $+6$, observed collisions reach 0.00\% at 22.65\% task~B; and at $+8$, zero collisions leave 15.48\% on task~B. Note that this experiment deliberately withheld the clean task tag from the gate; its failure isolates an information-boundary constraint rather than an intrinsic limit on learned routers.
+
+Separate compiled programs inside the same fixed-prefix register language confirm how clean structure sidesteps post-hoc discovery: $(a+b)c \bmod 17$ achieved 4,913/4,913 exact exhaustive accuracy (versus 10.12\% trained mean, 1.7241\% nonzero weights); Dyck-1 length 32 achieved 2,048/2,048 (versus 90.00\%, 1.6949\%); SL(2,5) eight-factor products achieved 2,048/2,048 (versus 0.76\%, 0.2653\%); and four-hop pointer lookup achieved 2,048/2,048 (versus 4.34\%, 0.5376\%). These controls illustrate a broader principle echoing software verification: rather than solving worst-case $\text{NP}/\Sigma_2^p$ analysis of entangled weights, systems gain verifiable isolation by enforcing explicit module and router boundaries by construction.
+
+\section{Verification and Reproducibility}
+
+Every reported number traces deterministically to SHA-256-sealed JSON receipts generated from Missions~216, 217, and~218, and all interval checks use directed rounding without claiming more precision than their operands support.
+
+In Mission~217, live execution peaked at \MTwoOneSevenPeakGiB{}~GiB VRAM against a \MTwoOneSevenLedgerGiB{}~GiB pre-run ledger. All three canary generations (primary 11.32~s, supplementary 10.32~s, native audit 10.12~s) passed before data collection, and all \MTwoOneSevenRemoteFiles{} mirrored remote files matched SHA-256 digests with zero mismatches. All \RollbackExact{} live BF16 weight-surgery trials restored modified weight slices bit-for-bit (0 ULP), and four reversible record transforms matched across deterministic ARM64, x86-64, Linux, and CUDA integer transport checks with 1,024/1,024 tamper rejections per platform. Note that this cross-platform parity tests reversible record encoding, not bit-identical floating-point inference.
+
+Our 160-bit directed MPFR checks cover stored operands only: across 48 readout paths (maximum floating discrepancy $3.17 \times 10^{-8}$), 96 ideal ridge residuals (maximum $9.68 \times 10^{-8}$), and 3 frozen value chains (operating-point gap 0.0). In Mission~216, 160-bit MPFR bounds covered 4,768 stored-delta Grams with maximum GPU rank error below $10^{-6}$. In Mission~218, 160-bit MPFR induction bounded deterministic softmax leakage across 16 passes on one-hot legal inputs, and all five seed unsplices restored parameter hashes and output bits exactly. DOGS~2.0 triage on Mission~217 recorded 0 \texttt{STOP\_LINE}, 1 \texttt{STRENGTHEN\_BOUNDARY} (MPFR operand scope), and 5 \texttt{MONITOR\_ONLY}.
+
+Running \texttt{make verify} in this repository regenerates \RJSON{}, the TeX macro file, web metadata, and BibTeX citation, builds all four vector PDFs and 300-DPI PNGs, compiles \texttt{main.pdf} via Tectonic, runs \texttt{pytest}, and asserts byte-identical SHA-256 digests for \texttt{receipts.json} across consecutive runs. Source digests recorded inside \RJSON{} pin 30 upstream files spanning Mission~217 (master receipt, statistics, surgery, CAP, frozen chains, probes, native routes, wiring metadata, and all four platform parity JSONs), Mission~216 (master receipt, geometry, passes), and Mission~218 (master receipt, CAP, compiled-wiring summary, and all five race and control seed JSONs). Exact compiled-program denominators (4,913 and 2,048) match the Mission~218 specification. No modified \Inkling{} checkpoint is retained, and all cloud instances were verified deleted after SHA-256 mirroring.
+
+\section{Related Work}
+
+\paragraph{Circuit discovery and formal limits.} Automated pruning methods such as ACDC \citep{conmy2023towards} and gradient-based approximations such as edge attribution patching \citep{syed2023attribution} and AtP* \citep{kramar2024atp} scale localization to large transformers, yet still rely on heuristic approximations around nonlinearities. Complexity analyses prove that deciding whether a size-bounded sufficient circuit exists is NP-complete locally and $\Sigma_2^p$-complete globally in general networks \citep{adolfi2025complexity}, while formal verification links cardinal-minimal circuits to piecewise-linear verification \citep{hadad2026formal}. In suitably universal models with unbounded recurrent computation, global semantic equivalence crosses into Rice's theorem \citep{rice1953classes}. Our live sign-flip and \texttt{L17:E21} control results illustrate these practical hazards inside a finite, production looped MoE checkpoint.
+
+\paragraph{Weight editing and recurrent models.} Causal tracing and rank-one updates demonstrated localized factual editing in dense feedforward transformers \citep{meng2022locating}, though shared parameter reuse complicates editing in looped architectures. Prior work established that looped transformers can emulate programmable computers with fixed weights \citep{giannou2023looped} and scale test-time compute via latent recurrent depth \citep{geiping2025scaling}. Our measurements bridge both lines by testing surgical edits directly inside the shared 12-layer recurrent trunk of \Inkling{}, documenting both conditional pass isolation (\texttt{L17:E20}) and non-monotone accuracy drops beyond trained depth.
+
+\paragraph{Constructive routing boundaries.} Whereas post-hoc surgery attempts to carve isolation out of entangled shared parameters, our Mission~218 companion builds directly on explicit program-compiled weights \citep{giannou2023looped} to separate weight storage from routing control. That separation parallels type systems and privilege fences in software engineering: verified isolation becomes tractable when interfaces prevent unguarded aliasing before execution rather than inferring it afterward.
+
+\section{Conclusion and Discussion}
+
+Neuron-level wiring in live \Inkling{} produces genuine yet strictly conditional locality. Editing late-leaning expert \texttt{L17:E20} flips three of five arithmetic targets with exact zero early-pass drift and zero greedy control flips at $4\times$ dose, confirming that dynamic routing can shield earlier passes when early route counts vanish. At the same time, three negative results close the door on overly optimistic claims about post-hoc surgery: P3-exclusive \texttt{L17:E21} causes severe collateral damage despite zero early drift, linearized value chains reverse ablation sign on capitals despite a 0.005-logit reconstruction gap, and union-route traces diverge measurably from native execution.
+
+Several scope limits govern interpretation. Our surgery sample tests 16 single-token targets with 32 control prompts per edit and exploratory, non-norm-matched doses; it does not evaluate multi-token free generation, held-out dose selection, or sequential edit accumulation. Likewise, oracle knock-in masks measure prompt-specific recovery rather than shared minimal circuits, and Mission~218's compiler operates on a small fixed-prefix register DSL rather than pretrained \Inkling{}.
+
+Across our broader eight-paper series, these findings motivate a shift from post-hoc recovery toward constructive architecture. Just as systems engineering never bypassed worst-case verification hardness on obfuscated assembly, interpretable looped models will likely require explicit router fences, verifiable symbolic modules, and runtime isolation checks designed into the forward pass. Testing hard-fenced routing at frontier parameter scales and measuring multi-step sequential edit stability remain key directions for the papers that follow.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,101 @@
+{
+  "paper_id": "deixiv:2026.0036",
+  "verify_twice_identical": true,
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "lean_flagship_theorems_total": 110,
+  "lean_audited_declarations_total": 130,
+  "lean_file_theorem_declarations_total": 154,
+  "lean_zero_axiom_theorems_total": 17,
+  "seal2_audit_axioms_sha256": "3c1c253aa270d8ab59bfeda1f03e34b7eb5de46013c06f4c96c64b9d33599244",
+  "receipts": {
+    "v3_11a_chem_mlip_crn_holonomy_receipt.json": {
+      "file_sha256": "0994126e1a4ea121f6715278a19c7b899b3c28b7bf00effa0d82c1e315a38a81",
+      "canonical_sha256": "917d615949657330a35dd11bae2b2e30b982eca1f2f79cc6366ff24d5e43d990"
+    },
+    "v3_11b_physics_pde_cohomology_symplectic_receipt.json": {
+      "file_sha256": "cb816444d2026c50b88bcde4658a3c51d5431db0ad166a8b4f9275b374693fff",
+      "canonical_sha256": "c4c05d25efe1bc8cab60011d7aad334900eb01e999161cf46f4fc201844eca74"
+    },
+    "v3_11c_frontier_sci_gpu_audit_receipt.json": {
+      "file_sha256": "72d17184dcb9d0a91feda0e05a18d55a7fc1a0eacf03f28395c0b2c5fcca8da9",
+      "canonical_sha256": "a5991cda22d586975a39747e1e005ec6971715ab2ca12c5788bb1e2067e569a5"
+    },
+    "audit1_mace_mlip_receipt.json": {
+      "file_sha256": "883fe3949adf5ba0b13b906463fcdc8ac5874187c7af6eca86323c69a414dc7d",
+      "canonical_sha256": "27168908b9d9c2d928d3d2bbd9de19abf1661f2c3b4f68c3a1d6eb1fee896c0d"
+    },
+    "audit2_esm2_3b_receipt.json": {
+      "file_sha256": "0530c9406015dc4d0c39c37d0a8fdfe863bba6dbe199133d4c9991265628a067",
+      "canonical_sha256": "f66c25251a78f174f68c4caf44775c4c5863d65ac0770dce4992b34a0ba5deee"
+    },
+    "audit3_chem_smiles_gauge_receipt.json": {
+      "file_sha256": "4bc84eb6df3f854ca498557cf0dd193691c1f7c1331e5d707e180f02bd62b5ed",
+      "canonical_sha256": "cad4938de61c4f6eff50ac1eea66dc73aaf9f6db86476a6a0ae2ff3525ad8068"
+    },
+    "seal2_mace_fp32_vs_orb_receipt.json": {
+      "file_sha256": "14d8393613e96e741f5b0ad98bce3da3b7b0daa5516d2ea105f272d89068243c",
+      "canonical_sha256": "669b619bfaf2f1fb766dd023a0fb17891f5cfd32669c72f445cc37ac19b0f49a"
+    },
+    "seal2_exact_mcs_farkas_receipt.json": {
+      "file_sha256": "831e0749841b79c1bf0ff755c6ec349a74f6172e3bd4467c8217fd6362f9c2e7",
+      "canonical_sha256": "9305e9b31985c0fc1634b0d8e89550378aa1ccfa6136f1fefe01826bf5a29496"
+    },
+    "seal2_combined_receipt.json": {
+      "file_sha256": "ce66dd3431f60e56f9012b01b29880152da2f432d0d86e56fbac22a6c38e79c9",
+      "canonical_sha256": "5fc9a0e42e95dae6af52ad84eb75be5a10f73c39ad9084b4345c93496850f5f5"
+    }
+  },
+  "lean_files": {
+    "ChemMlipCrnHolonomyProofs.lean": {
+      "sha256": "469e33b80a2158544952a1ebbefe2d03971d88672241caa09ecd1143ff993cf4",
+      "theorem_declarations_in_file": 31,
+      "flagship_count": 22,
+      "helper_count": 9,
+      "audited_total": 31,
+      "zero_axioms": 6,
+      "propext_only": 6,
+      "propext_classical_choice": 5,
+      "standard_three": 14
+    },
+    "PhysicsPdeCohomologySymplecticProofs.lean": {
+      "sha256": "7c55b5f79091128abc107ca149e1dbe1d6ed1f595952fe8975e8cb324ee31068",
+      "theorem_declarations_in_file": 51,
+      "flagship_count": 35,
+      "helper_count": 0,
+      "audited_total": 35,
+      "zero_axioms": 4,
+      "propext_only": 1,
+      "propext_classical_choice": 0,
+      "standard_three": 30
+    },
+    "FrontierSciAuditProofs.lean": {
+      "sha256": "ced125d976f0f1906bf6e853115341afa1f72d55a3be52de3a685537e23292a0",
+      "theorem_declarations_in_file": 24,
+      "flagship_count": 16,
+      "helper_count": 0,
+      "audited_total": 16,
+      "zero_axioms": 4,
+      "propext_only": 0,
+      "propext_classical_choice": 0,
+      "standard_three": 12
+    },
+    "CatalystFarkasCertProofs.lean": {
+      "sha256": "1d1c0e2ee67168673b819132148537a977bf8cddb7ed6720eee8d2e23ac204bc",
+      "theorem_declarations_in_file": 48,
+      "flagship_count": 37,
+      "helper_count": 11,
+      "audited_total": 48,
+      "zero_axioms": 3,
+      "propext_only": 2,
+      "propext_classical_choice": 0,
+      "standard_three": 43
+    }
+  },
+  "figures": {
+    "fig1.png": "451004a0985058c917332ee9b9b3edc95843a5edb4fe131766691505dbc8de6e",
+    "fig2.png": "1e2a516dbf3728fbd396be3cfedf415009fcf16d850231b0d8e8b0f08dc50b70",
+    "fig3.png": "23efb56f2755fb2c8b70f39789e6a10867b6c4a6ea41fe68d70c343e15a602e7",
+    "fig4.png": "c7f876d0a55f27b6de82788753dfb4d4b96e9a699d5e48351c2fa1eceb3ed74f",
+    "fig5.png": "006a750330232a5863b99f29872dfabcc138021006f68903ecd94b28439df1ec"
+  }
+}

@@ -1,0 +1,67 @@
+paper_id: "deixiv:2026.0021"
+title: "OAS-KFAC Kuranishi Merging: Zero-Regression Multi-Task Model Gluing"
+short_title: "OAS-KFAC Kuranishi Merging"
+author: "dei (@parcadei)"
+date: "2026-12-20"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  op5_receipt:
+    path: "code/data/op5_kfac_kuranishi_receipt.json"
+    canonical_sha256: "18b95da44e017e0e47de159a210c23da042a256fd0803fba86d60e4d7d1d814e"
+    file_sha256: "6e824ea0d0206df96e2df40cb223f72741afbbd5dfaac8dfeb1fe27b9b054088"
+  op5_lean:
+    path: "../../experiments/gb_op5_kfac_kuranishi_merge/lean/OasKfacKuranishiMerge.lean"
+    source_sha256: "5677a95bb07f537d5fd22edcabaa7e641114b572298477a11e26ea8b434f1687"
+  op5_toolchain:
+    path: "../../experiments/gb_op5_kfac_kuranishi_merge/lean/lean-toolchain"
+
+claims:
+  - id: C-PROVED-01
+    tier: proved
+    statement: "OasKfacKuranishiMerge.lean (Lean 4.37.1, -DwarningAsError=true, 46 public theorems + 3 private helpers, 0 sorry, 0 native_decide, 0 custom axioms; standard core axioms Classical.choice, Quot.sound, propext only) proves exact finite-dimensional integer Mat2 Maurer-Cartan gluing for n=2, 3, and 4 flat deformations (yielding 1, 3, and 6 pairwise symmetric brackets {a,b}), coupled two-layer bilinear cross-brackets B1*A2 + B2*A1 and triple sums, exact two-layer counterterm annihilation, and dual-Gram trace and Frobenius-squared identities tr(Z^T Z) = tr(Z Z^T) and tr((Z^T Z)^2) = tr((Z Z^T)^2)."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.lean_formalization"
+  - id: C-PROVED-02
+    tier: proved
+    statement: "Part 2 (16 public Sym2 integer theorems) proves PSD preservation, rank-1 singularity witness (det(x x^T) = 0 with nonzero null vector (-x2, x1)), exact trace preservation under OAS shrinkage G_OAS = (1-rho) G + rho*mu*I, Rayleigh lower and upper eigenvalue bounds, strict positive definiteness and Sylvester principal minor positivity, resolution of rank-1 singularity, the 2D Cauchy-Schwarz inequality, scaled quadratic inverse inequality (r*mu)^2 * ||x||_2^2 <= ||G_OAS x||_2^2, strict condition-number contraction kappa(G_OAS) < kappa(G) under 0 < lmin < mu <= lmax and r > 0, noise-mode filter contraction (strict for lam < mu), and signal-mode filter ceiling 1/(1-rho)."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.lean_formalization"
+  - id: C-PROVED-03
+    tier: proved
+    statement: "Parts 3 and 4 (14 public theorems) prove exact cancellation of pairwise (n=2), triple (n=3), and quadruple (n=4) degree-1 graded Maurer-Cartan obstructions under invertible OAS-whitened Kuranishi maps, complete annihilation when orthogonal and square-zero, a decidable constructive witness with unimodular SPD whitening matrix [[2,1],[1,1]], scale invariance and boundedness of the miscibility predicate with ratio bound (tauDen - tauNum)*max(ra, rb) <= tauDen*min(ra, rb), orthogonal blow-up cross-bracket vanishing on BlockDiag4, and conditional gated_pipeline_soundness for the simplified squared-Frobenius predicate adaptersMiscible (distinct from the operational 3-component Delta_r gate) assuming flatness, invertible whitening, and solved cancellation."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.lean_formalization"
+
+  - id: C-CERT-01
+    tier: certified
+    statement: "Canonical SHA-256 verification seals op5_kfac_kuranishi_receipt.json (canonical_sha256 = 18b95da44e017e0e47de159a210c23da042a256fd0803fba86d60e4d7d1d814e, verify_twice_identical: true) and OasKfacKuranishiMerge.lean (source_sha256 = 5677a95bb07f537d5fd22edcabaa7e641114b572298477a11e26ea8b434f1687). All 12 fail-closed verification_gate invariants pass, including post-truncation corpus disjointness (0 identical truncated sequences, 0 shared 4-grams/5-grams, max protein shifted identity 0.25 < 0.30), convergence of all 16 trained domain LoRAs, 0 extra inference parameters across all 5 arms and 52 merges, and Cholesky SPD certification on 52/52 OAS K-FAC merges."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.verification_gate"
+  - id: C-CERT-02
+    tier: certified
+    statement: "Across all 52 live merges, OAS K-FAC brings the median input Gram condition number (per-merge maximum across Stage 1/2 solves) from 1.019e13 (unregularized 4-prompt baseline, eps=1e-10) to 4.517e4: a median of paired contraction ratios of 2.019e8x (minimum 1.038e8x; ratio of medians 2.256e8x), with per-merge mean OAS shrinkage coefficient rho in [0.0091, 0.0333] (median 0.0176) and Cholesky SPD certification passing on 52/52 merges."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.benchmark.cross_model_aggregate_all.condition_number_audit"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Evaluated strictly against the common original additive target across 4 pretrained models (distilgpt2, gpt2, Qwen/Qwen3-Embedding-0.6B, facebook/esm2_t6_8M_UR50D; 52 merges = 24 pairwise n=2, 16 triple n=3, 4 quad n=4, 8 immiscible stress-boundary merges), the SwiGLU-aware calibration-certified gated OAS-KFAC pipeline reduces held-out hidden interference on 52/52 merges (0 regressions; median 9.98%, mean 12.65%, range [3.07%, 32.31%], two-sided Wilcoxon p = 3.50e-10, sign-flip p = 5.00e-4), cosine tearing on 52/52 merges (median 19.58%, mean 22.18%, range [6.23%, 61.51%], Wilcoxon p = 3.50e-10), and symmetric KL on 39/39 logit-bearing merges (median 23.80%, mean 25.40%, range [7.50%, 52.50%], Wilcoxon p = 3.64e-12), with 0 extra inference parameters."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.benchmark.cross_model_aggregate_all.arms_vs_naive_linear.gated_oas_kfac_blowup_pipeline"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Pure un-rotated OAS-KFAC whitened Kuranishi (edit cosine retention = 1.0000 on all 52 merges) also achieves zero regressions: 52/52 hidden interference (median 10.20%, mean 11.77%, range [3.07%, 32.31%]), 52/52 cosine tearing (median 20.34%, mean 20.95%), and 39/39 symmetric KL (median 21.71%, mean 23.16%), outperforming naive 4-prompt unregularized Kuranishi on 52/52 hidden (median +17.83%, p = 3.50e-10) and 39/39 KL (median +41.95%, p = 3.64e-12). The gated pipeline beats pure OAS-KFAC on 10/52 hidden (all 10 real-domain accepted blow-ups; 2/52 immiscible-boundary slight regressions vs pure OAS-KFAC, Wilcoxon p = 1.61e-2) and 11/39 KL (1/39 regression, p = 1.22e-2), and beats unguarded orthogonal blow-up on 42/52 hidden (median +8.44%, p = 5.27e-5) and 32/39 KL (median +10.85%, p = 9.09e-5)."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.benchmark.cross_model_aggregate_all.head_to_head_paired_tests"
+  - id: C-NUM-03
+    tier: numerical
+    statement: "In the fixed-norm coupled-block Freedman-Lane (1983) partial-rank permutation audit (24 pairs per model, confound ||alpha+beta||_F relative span 0.456 to 0.526 > 0.15), the degree-1 cross-bracket norm ||{alpha,beta}_block||_F significantly predicts held-out hidden interference after controlling for ||alpha+beta||_F on 4/4 models (Spearman rho = 0.536 to 0.611, p <= 0.0080) and held-out tearing on 4/4 models (rho = 0.548 to 0.672, p <= 0.0065)."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.benchmark.per_model"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "Naive 4-prompt unregularized Kuranishi is an explicit negative control that regresses on 41/52 merges on hidden interference (median -9.57%, min -48.61%), 42/52 on cosine tearing (median -23.49%, min -116.69%), and 35/39 on symmetric KL (median -26.02%, min -86.10%); the comparison against the full two-stage calibration OAS-KFAC pipeline changes sample size, shrinkage regularization, and pullback refinement together rather than isolating OAS causality alone. Unguarded orthogonal blow-up regresses on 22/52 hidden overall (min -179.61%), including 8/8 immiscible_boundary merges (0/8 improved, median -32.83%) and 13/13 SwiGLU Qwen3-Embedding-0.6B merges (0/13 improved, median -21.27%), exposing why projected self-consistency metrics (49/52 improved, median +21.74% hidden, +47.05% KL) mask original-target drift."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.benchmark.cross_model_aggregate_all"
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "The miscibility mismatch metric Delta_r alone is NOT a strong standalone predictor of interference after Freedman-Lane sum-norm control: rank correlation is borderline and significant on only 2/4 models (Qwen3 rho = 0.424, p = 0.0410; gpt2 rho = 0.413, p = 0.0460; ESM-2 rho = 0.379, p = 0.0790; distilgpt2 rho = 0.296, p = 0.1699). Moreover, on 2/2 immiscible_boundary merges where the calibration gate accepted blow-up, gated OAS-KFAC trailed pure OAS-KFAC on held-out hidden interference (-2.53 percentage points / -2.83% relative on ESM-2 spectral mismatch, -1.96 percentage points / -2.23% relative on gpt2 fiber collision), though both still strictly outperformed naive linear sum (+7.99% and +10.04%)."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.benchmark.honest_failure_and_boundary_cases"
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Quadruple (n=4) real-domain merges (4/4 improved hidden/cosine, 3/3 KL) lack statistical power for two-sided Wilcoxon p < 0.05 (exact minimum p = 0.125 for n=4 and p = 0.250 for n=3). Finite-dimensional integer Mat2/Sym2/BlockDiag4 Lean theorems do not establish IEEE-754 floating-point backward-error proofs, multi-block network-wide global convergence, full downstream task accuracy benchmarks (MMLU/GSM8K/folding), or trillion-parameter GPU validation; Qwen3-Embedding-0.6B lacks an LM head so KL is evaluated on 39/52 merges."
+    receipt: "code/data/op5_kfac_kuranishi_receipt.json#payload.benchmark.cross_model_aggregate_by_category.n4_real_domain"

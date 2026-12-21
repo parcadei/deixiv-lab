@@ -1,0 +1,64 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-19",
+  "deixiv_id": "deixiv:2026.0009",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png",
+    "fig5.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0009",
+  "lean_public_theorems": 76,
+  "lean_sorry_count": 0,
+  "lean_total_theorems": 78,
+  "license": "MIT",
+  "metrics": {
+    "cegar_compression_x": 161.68,
+    "cross_domain_laws": 14,
+    "kalman_truncation_ratio": 14525.0,
+    "lean_public_theorems": 76,
+    "qwen08b_adapter_kb": 373.0,
+    "qwen08b_rollback_ulp": 0,
+    "qwen08b_unseen_transfer_pct": 70.0,
+    "trackb_2_625b_bpb_rel_tax_pct": 4.737,
+    "trackb_2_625b_mvcc_rollback_ulp": 0,
+    "trackb_2_625b_op6f_ratio": 2.0,
+    "trackb_2_625b_raw_sae_r2_gb": 0.7644,
+    "trackb_2_625b_theta_delta_deg": -9.765
+  },
+  "receipts_sha256": "00de8fded31bde6d4544be8a0422dd444182ca52227ed62a2cb91765d8d4d292",
+  "scope_note": "Law #5 (Ring-0) establishes fail-closed suppression of the specified residual channel on tested inputs only (C-NUM-04 reports 0% GPT-2 top-1 utility retention after rank-10 erasure plus Ring-0). SEAL-3 confirms across r in {1,2,4,8,10} that zero non-clamped post-hoc ranks achieve Top-1 >= 0.80 with chance leakage [0.45, 0.55] across all 5 train-frozen observers or IFC, and classifier_inlp_r4 (Top-1=0.489) wipes linear probes to 0.500 while iMLP still reads 0.597 [0.519, 0.687]. Non-oracle Ring-0 prose collapse is specific to the single calibration-mean reference policy.",
+  "seal3_gpt2_pareto_canonical_sha256": "791ff005f1edd23c4dd74169389e7a108965cf02cf459093a8c5fa8d3533be46",
+  "seal3_gpt2_pareto_file_sha256": "940fe1c5bbaeed63f410cd8f6f1a31baeed027e2632e2bef73aa3c7cbbdea69e",
+  "seal3_summary": {
+    "anchor_dim496_d3_energy_share": 0.182127,
+    "anchor_dim496_prose_energy_share": 0.149256,
+    "anchor_r10_pre_barrier_eps_max_l2": 147.93113857,
+    "inlp_r4_imlp_auroc": 0.596667,
+    "inlp_r4_imlp_ci95": [
+      0.518861,
+      0.686667
+    ],
+    "inlp_r4_linear_auroc": 0.5,
+    "inlp_r4_top1": 0.489461,
+    "non_clamped_util80_and_chance_all5_count": 0,
+    "non_clamped_util80_and_ifc_count": 0,
+    "verify_twice_identical": true
+  },
+  "short_title": "Glass Brain Engineering Standard",
+  "stage1_125m_live_present": true,
+  "tags": [
+    "mechanistic-interpretability",
+    "glass-brains",
+    "lean4",
+    "model-editing",
+    "safety-barriers",
+    "airworthiness"
+  ],
+  "title": "The Glass Brain Engineering Standard: 14 Formal Cross-Domain Laws, Mechanistic Airworthiness, and Bit-Exact Reversible Surgical Editing",
+  "trackb_2_625b_cooldown_sha256": "c717af5e312ffe40f28d886e1561431f727dc6352efba290607d84337ba47099"
+}

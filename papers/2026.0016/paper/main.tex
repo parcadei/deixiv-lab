@@ -1,0 +1,286 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.6ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.25ex minus 0.1ex}{0.35ex plus 0.1ex}
+
+\setlength{\parskip}{0.34em}
+\setlength{\parindent}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}The Maurer--Cartan Deformation Complex of Neural Networks}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{The Maurer--Cartan Deformation Complex of Neural Networks:\\Graded Merge Gluing, Tropical Wall Cocycles,\\Non-Normal Wasserstein Drift, and Certified Desingularization}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{19 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Why does adding two individually calibrated neural weight edits trigger nonlinear output tearing, and which algebraic bracket predicts that clash on live transformers?
+\textbf{Methods.} We formalize selected finite-dimensional matrix identities of a $\mathbb{Z}_2$-graded differential graded Lie algebra (DGLA) in \LeanToolchain{} (\texttt{MaurerCartanDeformation.lean}), where degree-$1$ edits pair under the even-parity anticommutator $\{\alpha,\beta\} = \alpha\beta + \beta\alpha$ rather than the degree-$0$ Lie commutator $[\alpha,\beta] = \alpha\beta - \beta\alpha$. Inspired by this identity, we test decoupled fixed-norm rank-$4$ perturbation families across \LiveModelCount{} pretrained models (\PairsPerModel{} pairs/model, Freedman--Lane $\|\alpha+\beta\|_F$ control, both raw and algebraically tie-canonicalized ranks), audit matched-spectrum sliced Wasserstein-$2$ drift and full-width MLP tropical $1$-cocycles, and evaluate a Higham/Rump-inspired guarded binary64 Cholesky verifier.
+\textbf{Results.} All \LeanPubCount{} public Lean theorems (plus \LeanPrivCount{} private helpers) compile with \LeanSorryCount{} \texttt{sorry}, \LeanAxiomCount{} custom axioms, and \LeanZeroAxCount{} axiom-free witnesses, proving $\mathrm{MC}_Q(\alpha+\beta) = \{\alpha,\beta\}$ for individually flat edits. Decoupling $[\alpha,\beta]$ from $\{\alpha,\beta\}$ ($r = \DecoupleR{}$) yields positive norm-controlled interference coupling for $\{\alpha,\beta\}$ on \RawSigAnti{}/\LiveModelCount{} models in raw binary64 ranks ($p \le \EsAntiPP{}$) and \TieSigAnti{}/\LiveModelCount{} after canonicalizing algebraically prescribed zero ties (\texttt{Qwen3-0.6B} eases to $\rho = \QwTieAntiRho{}, p = \QwTieAntiP{}$; linear partial $r = \QwTieAntiPR{}, p = \QwTieAntiPRp{}$), while $[\alpha,\beta]$ stays null on \LiveModelCount{}/\LiveModelCount{} under both checks ($p \ge \TieCommMinP{}$). Orthogonal projection cuts self-consistency interference of the \emph{modified} pair by \OrthInterfMin{}--\OrthInterfMax{} (tearing \OrthTearMin{}--\OrthTearMax{}). Matched-spectrum block shear ($\rho = \IsoRho{}$) reaches $\IsoNonNormPeakX{}$ sliced $W_2$ peak versus $\IsoNormOvershoot{}$ normal overshoot; full-width MLP loops jump from $\TropInteriorVar{}$ to $\TropMinWallVar{}$--$\TropMaxWallVar{}$ across $2$ wall-crossing events; and the guarded Cholesky check passes the $2d=\ResDim{}$ Procrustes chart (guard bound $\ge \ResGuardBound{}$; exact $\lambda_{\min} = 1$) while rejecting \NegControlCount{}/\NegControlCount{} negative traps.
+\textbf{Scope.} Live edits are bracket-inspired probes rather than traceless flat DGLA solutions; orthogonal projection worsens original-target fidelity and raises collateral drift on \LiveModelCount{}/\LiveModelCount{} models; $4$-prompt Kuranishi compensation is mixed (\mbox{\KurInterfMin{}} to \mbox{\KurInterfMax{}} interference; \texttt{ESM-2} KL \mbox{\EsKurTearPct{}}); live layerwise $\eta_{\mathrm{nn}}$--$W_2$ trends vanish without outer boundary layers; and finite-matrix Lean proofs do not establish interval-certified binary64 verification, infinite-dimensional Hironaka resolution, or alignment safety.
+\end{abstract}
+
+\section{Why Merged Edits Tear}
+
+Combining two task-specific adapters or surgical edits by simple weight addition routinely degrades model predictions even when each edit works cleanly on its own \citep{ilharco2023editing,yadav2023ties}. Prior bundle formalisms model sequential edit order sensitivity through the degree-$0$ matrix commutator $[\alpha,\beta] = \alpha\beta - \beta\alpha$ \citep{dei2026stratifiedbundles}, while practical training-free merging heuristics rely on magnitude trimming and sign consensus \citep{yadav2023ties} or random parameter dropping and rescaling \citep{yu2024language}. Yet additive merging across coupled layers composes perturbations through products $\alpha\beta + \beta\alpha$, raising a direct empirical question: on decoupled low-rank edits, does nonlinear merge interference align better with the naive degree-$0$ commutator $[\alpha,\beta]$ or with the symmetric anticommutator $\{\alpha,\beta\}$ highlighted by deformation theory?
+
+Classical deformation theory supplies the motivating algebraic identity. Inside a differential graded Lie algebra (DGLA) \citep{gerstenhaber1964deformation}, infinitesimal operators of degree~$1$ satisfy the Maurer--Cartan equation $\mathrm{MC}_Q(\alpha) = d_1(\alpha) + \alpha^2 = 0$, and the graded bracket of two degree-$1$ elements is the even-parity symmetric anticommutator $\{\alpha,\beta\} = \alpha\beta + \beta\alpha$. When two individually flat edits $\alpha$ and $\beta$ are added, the cross-term reduces identically to $\mathrm{MC}_Q(\alpha+\beta) = \{\alpha,\beta\}$, regardless of whether $[\alpha,\beta]$ vanishes. Commuting symmetric edits with $[\alpha,\beta] = 0$ can therefore carry large $\{\alpha,\beta\}$, whereas Pauli-style anticommuting pairs with $\{\alpha,\beta\} = 0$ and large $[\alpha,\beta]$ cancel the symmetric cross-term. Crucially, live neural weight perturbations need not satisfy $\mathrm{MC}_Q(\alpha) = 0$ for a common nilpotent $Q$; indeed, our live commuting family has strictly positive trace and cannot satisfy $(Q+\alpha)^2 = 0$ for any real nilpotent $Q$, so our live audit tests a bracket-inspired predictor rather than direct applicability of the flat algebraic theorem.
+
+Three companion geometric mechanisms complete this complex. First, conditional second-order Kuranishi compensation \citep{kuranishi1962locally} cancels $\{\alpha,\beta\}$ algebraically whenever flatness holds and $d_1(\gamma) + \{\alpha,\beta\} = 0$ is solvable, motivating an empirical held-out test of linear compensation. Second, non-normal operators generate transient probability-cloud expansion in sliced Wasserstein-$2$ distance even when all eigenvalues lie inside the unit disk \citep{trefethen2005spectra,murphy2009balanced}, while piecewise-linear activation hyperplanes induce discrete $1$-cocycle jumps across tropical chamber walls under unequal-slope non-cancellation conditions \citep{montufar2014linear,zhang2018tropical}. Third, lifting colliding edits and pinched readout-control subspaces into an orthogonal direct sum resolves algebraic clashes into a block-diagonal chart audited with a Higham/Rump-inspired guarded binary64 Cholesky check \citep{higham2002accuracy,rump2006verification}.
+
+We present four scoped contributions tied to sealed receipts:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Machine-Checked Finite-Matrix Proofs (\S\ref{sec:formal}):} We verify \LeanPubCount{} public theorems (plus \LeanPrivCount{} private helpers) in \LeanToolchain{} (\LeanSorryCount{} \texttt{sorry}, \LeanAxiomCount{} custom axioms, \LeanZeroAxCount{} axiom-free witnesses) formalizing concrete \texttt{Mat2} DGLA identities, the exact Maurer--Cartan Merge Gluing Law, conditional Kuranishi cancellation, gauge covariance, \texttt{BlockDiag4} orthogonal lifting, unequal-slope tropical $1$-cocycles, and Sylvester Sum-of-Squares positivity.
+  \item \textbf{Decoupled Live Merge Audit with Tie Sensitivity (\S\ref{sec:merge}):} Across \LiveModelCount{} pretrained models, decoupling $[\alpha,\beta]$ from $\{\alpha,\beta\}$ ($r = \DecoupleR{}$) shows positive norm-controlled interference coupling for $\{\alpha,\beta\}$ on \RawSigAnti{}/\LiveModelCount{} models in raw binary64 ranks and \TieSigAnti{}/\LiveModelCount{} after restoring algebraically prescribed zero ties (\texttt{Qwen3-0.6B} rank $p = \QwTieAntiP{}$, linear partial $p = \QwTieAntiPRp{}$), while $[\alpha,\beta]$ stays null on \LiveModelCount{}/\LiveModelCount{} under both checks. We report both the modified-pair gains and original-target degradation of orthogonal projection alongside mixed $4$-prompt Kuranishi results.
+  \item \textbf{Non-Normal Drift and Tropical Walls (\S\ref{sec:drift}):} A matched-spectrum normal control ($\rho = \IsoRho{}$) isolates $\IsoNonNormPeakX{}$ sliced $W_2$ amplification from $\IsoNormOvershoot{}$ normal overshoot; full-width MLP probes confirm $\TropInteriorVar{}$ interior versus $\TropMinWallVar{}$--$\TropMaxWallVar{}$ wall-crossing ReLU variation across $2$ crossing events alongside boundary-sensitive exploratory layerwise correlations.
+  \item \textbf{Fail-Closed Guarded Cholesky Audit (\S\ref{sec:cert}--\S\ref{sec:verify}):} Our Higham/Rump-inspired binary64 Cholesky verifier passes the $2d = \ResDim{}$ Procrustes blow-up (guard lower-bound estimate $\ge \ResGuardBound{}$; exact analytic $\lambda_{\min} = 1$) while rejecting \NegControlCount{}/\NegControlCount{} adversarial controls, with deterministic SHA-256 sealing and macro-parity tests.
+\end{enumerate}
+
+\section{Deformation Complex Formalism}
+\label{sec:formalism}
+
+Before stating formal proofs or running live sweeps, we fix the finite-dimensional matrix objects shared across all four modules. Edits act as degree-$1$ operators inside a concrete matrix algebra, forward steps propagate activation clouds through potentially non-normal Jacobians across piecewise-linear chambers, and orthogonal direct sums separate colliding fibers while preserving canonical recovery projections.
+
+\subsection{Graded Brackets and Curvature}
+
+Let $\mathcal{A}$ be an associative ring of $d \times d$ matrices (instantiated as concrete integer \texttt{Mat2} in Lean and binary64 matrices in numerical code) equipped with a nilpotent inner differential $Q \in \mathcal{A}$ satisfying $Q^2 = 0$. Treating gauge generators $X$ as even (degree~$0$) and perturbations $\alpha, \beta$ as odd (degree~$1$), even elements act via the Lie commutator $[A, B] = AB - BA$, whereas odd elements pair into even-parity outputs via the symmetric anticommutator $\{A, B\} = AB + BA$. Defining $d_0(X) = [Q, X]$ and $d_1(\alpha) = \{Q, \alpha\}$ yields $d_1(d_0(X)) = 0$ and $d_0(d_1(\alpha)) = 0$ whenever $Q^2 = 0$.
+
+The Maurer--Cartan curvature operator of a degree-$1$ deformation $\alpha$ is
+\begin{equation}
+\label{eq:mc_def}
+\mathrm{MC}_Q(\alpha) = d_1(\alpha) + \alpha^2 = \{Q, \alpha\} + \alpha^2,
+\end{equation}
+so $2\,\mathrm{MC}_Q(\alpha) = 2\,d_1(\alpha) + \{\alpha,\alpha\}$. Because $Q^2 = 0$, Equation~\eqref{eq:mc_def} factors identically as $\mathrm{MC}_Q(\alpha) = (Q + \alpha)^2$. Notice that over real matrices, $(Q+\alpha)^2 = 0$ and $Q^2 = 0$ together imply $\operatorname{tr}(Q+\alpha) = \operatorname{tr}(Q) = 0$, hence $\operatorname{tr}(\alpha) = 0$ is necessary for exact flatness. Expanding $\mathrm{MC}_Q(\alpha + \beta)$ for any two matrices yields the exact identity
+\begin{equation}
+\label{eq:mc_gluing}
+\mathrm{MC}_Q(\alpha + \beta) = \mathrm{MC}_Q(\alpha) + \mathrm{MC}_Q(\beta) + \{\alpha, \beta\}.
+\end{equation}
+Consequently, when two edits are individually flat ($\mathrm{MC}_Q(\alpha) = \mathrm{MC}_Q(\beta) = 0$), their sum satisfies $\mathrm{MC}_Q(\alpha + \beta) = \{\alpha,\beta\}$ identically, so flat additive merging holds if and only if $\{\alpha,\beta\} = 0$. Because $2\,\alpha\beta = \{\alpha,\beta\} + [\alpha,\beta]$, unstructured random pairs couple both norms positively; evaluating whether live interference tracks $\{\alpha,\beta\}$ rather than $[\alpha,\beta]$ therefore requires structured constructions that decorrelate the two brackets.
+
+Three algebraic mechanisms follow from Equation~\eqref{eq:mc_gluing}. First, assuming individual flatness ($\mathrm{MC}_Q(\alpha) = \mathrm{MC}_Q(\beta) = 0$) and existence of a counterterm $\gamma$ solving $d_1(\gamma) + \{\alpha,\beta\} = 0$, second-order Kuranishi compensation reduces $\mathrm{MC}_Q(\alpha + \beta + \gamma)$ to $\{\alpha+\beta, \gamma\} + \gamma^2$ (strictly higher-order under a formal perturbative grading where $\alpha,\beta \sim \epsilon$ and $\gamma \sim \epsilon^2$). Second, fixed-differential gauge transformations $\alpha^G = G(Q+\alpha)G^{-1} - Q$ (with $G^{-1}G = I$ and $Q^2 = 0$) are gauge covariant, $\mathrm{MC}_Q(\alpha^G) = G\,\mathrm{MC}_Q(\alpha)\,G^{-1}$, and therefore preserve the flat locus $\mathrm{MC}_Q = 0$. Third, orthogonal blow-up lifting maps $(\alpha, \beta)$ to $2d \times 2d$ block-diagonal operators $\tilde{\alpha} = \mathrm{diag}(\alpha, 0)$ and $\tilde{\beta} = \mathrm{diag}(0, \beta)$ under $\tilde{Q} = \mathrm{diag}(Q, Q)$; both lifted brackets $\{\tilde{\alpha}, \tilde{\beta}\}$ and $[\tilde{\alpha}, \tilde{\beta}]$ vanish unconditionally, and assuming individual flatness yields exact additive gluing $\mathrm{MC}_{\tilde{Q}}(\tilde{\alpha}+\tilde{\beta}) = 0$ while canonical projections $\Pi_1, \Pi_2$ recover $\alpha$ and $\beta$ verbatim.
+
+\subsection{Drift, Walls, and Blow-Up}
+
+Beyond weight edits, forward propagation across depth $l$ transports a token activation cloud $X^{(l)} \subset \mathbb{R}^d$ under local Jacobian $J_l$. To quantify non-normality independently of scale, we compute the departure commutator ratio
+\begin{equation}
+\label{eq:eta_nn}
+\eta_{\mathrm{nn}}(J_l) = \frac{\|[J_l, J_l^\top]\|_F}{\|J_l\|_F^2} \in [0, \sqrt{2}],
+\end{equation}
+which vanishes for symmetric, skew-symmetric, and orthogonal matrices but stays positive for shear operators. We measure cloud transport via a $32$-projection $1$D-sorted sliced Wasserstein-$2$ distance estimator \citep{bonneel2015sliced} (not full multidimensional optimal-transport $W_2$), holding projection directions fixed across trajectory steps to eliminate Monte Carlo step-to-step jitter.
+
+Inside a feed-forward block with weights $W_1 \in \mathbb{R}^{m \times d}$, bias $b_1 \in \mathbb{R}^m$, and down-projection $W_2 \in \mathbb{R}^{d \times m}$, a piecewise-linear ReLU surrogate defines local Jacobian $J_{\mathrm{PL}}(x) = W_2 \operatorname{diag}(\mathbf{1}_{W_1 x + b_1 > 0}) W_1$. Across a directed edge $(x_i, x_{i+1})$ of a closed polygon, the discrete tropical $1$-cocycle jump is $\omega(x_i, x_{i+1}) = J_{\mathrm{PL}}(x_{i+1}) - J_{\mathrm{PL}}(x_i)$. While the signed coboundary sum around any closed loop telescopes identically to zero, the unsigned total variation $\sum_i \|\omega(x_i, x_{i+1})\|_F$ vanishes inside any single convex chamber. Crossing a single neuron hyperplane $w_j^\top x + b_j = 0$ contributes $\Delta J = \pm W_2[:,j] W_1[j,:]$, producing strictly positive variation whenever the crossed wall has a nonzero rank-$1$ slope jump (analogous to unequal slopes $s_+ \neq s_-$) and does not cancel against simultaneous multi-wall crossings.
+
+Finally, to audit whether a lifted $2d \times 2d$ symmetric metric $G_{\mathrm{cert}}$ is strictly symmetric positive definite (SPD) in IEEE-$754$ binary64 arithmetic, we implement a Higham/Rump-inspired backward-error-guarded Cholesky check \citep{higham2002accuracy,rump2006verification}. With unit roundoff $u = 2^{-53}$, we compute the Wilkinson shift $\tau = \max(10^{-12}, 8(n+1)u\max(\|G\|_F, 1))$, attempt Cholesky factorization $\hat{L}\hat{L}^\top \approx G_{\mathrm{sym}} - \tau I$, and evaluate $\gamma_{n+1} = (n+1)u / \max(1 - (n+1)u, 0.5)$ and the inflated nearest-rounded error bound $\Delta_{\mathrm{HR}} = (1 + 8(n+1)u)(\gamma_{n+1}\||\hat{L}||\hat{L}|^\top\|_F + \tfrac{1}{2}u\|G\|_F)$. Passing requires $\hat{L}$ to succeed and the conservative guard-derived margin $\hat{\lambda}_{\min}^{\mathrm{guard}} = \tau - \max(\Delta_{\mathrm{HR}}, (1+8(n+1)u)\|G_{\mathrm{sym}} - \tau I - \hat{L}\hat{L}^\top\|_F) > 0$. Because the code computes $\Delta_{\mathrm{HR}}$ and residuals in nearest-rounded binary64 rather than directed-rounding interval arithmetic, this check acts as a practical high-margin numerical guard inspired by Higham Theorem~$10.3$ and Rump's verification criterion rather than a fully interval-verified binary64 theorem prover.
+
+\section{Machine-Checked DGLA Proofs}
+\label{sec:formal}
+
+Under \LeanToolchain{} with \texttt{-DwarningAsError=true}, we formalize selected concrete matrix identities of this complex in \texttt{MaurerCartanDeformation.lean} with zero external dependencies, \LeanSorryCount{} \texttt{sorry}, zero \texttt{native\us{}decide}, and \LeanAxiomCount{} custom axioms. Independent \texttt{\#print axioms} checks verify that all \LeanPubCount{} public theorems (plus \LeanPrivCount{} private helpers) depend only on Lean's standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), while \LeanZeroAxCount{} constructive witnesses reduce purely inside the kernel with zero axioms.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of all \LeanPubCount{} public machine-checked theorems (plus \LeanPrivCount{} private integer-square helpers) in \texttt{MaurerCartanDeformation.lean} (\LeanToolchain{}, \texttt{-DwarningAsError=true}, source SHA-256 prefix \texttt{\LeanHashShort{}}). Exactly \LeanZeroAxCount{} constructive witness theorems depend on zero Lean axioms; the remaining theorems use only standard core axioms.}
+\label{tab:lean_theorems}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.8cm}r>{\raggedright\arraybackslash}p{5.2cm}l@{}}
+\toprule
+Theorem group & Representative Lean declarations & Count & Exact algebraic statement proved & Axioms \\
+\midrule
+Ring \& bracket laws & \texttt{graded\us{}leibniz\us{}odd}, \texttt{graded\us{}jacobi\us{}odd}, \texttt{d1\us{}d0\us{}eq\us{}zero} & 14 & Concrete \texttt{Mat2} ring, Jacobi, graded Leibniz/Jacobi, $d_1 d_0 = d_0 d_1 = 0$ & Core only \\
+MC gluing \& gauge & \texttt{mc\us{}merge\us{}gluing}, \texttt{kuranishi\us{}second\us{}order\us{}compensation}, \texttt{gauge\us{}action\us{}covariant} & 10 & Flat $\mathrm{MC}(\alpha{+}\beta) = \{\alpha,\beta\}$; conditional Kuranishi; gauge covariance & Core only \\
+Witnesses \& shear & \texttt{witness\us{}merge\us{}obstruction\us{}nonzero}, \texttt{jordan\us{}shear\us{}nonnormal\us{}pos} & 8 & Concrete flat colliding pair, Kuranishi witness, normal vs.\ shear & Core / \textbf{0 ax.\ (6)} \\
+\texttt{BlockDiag4} blow-up & \texttt{blowup\us{}exact\us{}additive\us{}gluing}, \texttt{blowup\us{}resolves\us{}singular\us{}witness} & 4 & Unconditional zero lifted brackets; flat lifts glue with $\mathrm{MC}=0$ & Core only \\
+Tropical $1$-cocycles & \texttt{tropical\us{}chamber\us{}zero\us{}cocycle}, \texttt{tropical\us{}wall\us{}triangle\us{}pos\us{}variation} & 6 & Zero interior cocycle, loop sum $0$, positive variation ($s_+ \neq s_-$) & Core only \\
+Sylvester SOS PSD & \texttt{sylvester\us{}sos\us{}identity}, \texttt{psd\us{}sos\us{}strictly\us{}positive}, \texttt{singular\us{}pinch\us{}null\us{}vector} & 3 & $g_{11}>0 \land \det>0 \implies$ positivity; $g_{11}>0 \land \det=0 \implies$ null vec. & Core only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:lean_theorems} organizes the \LeanPubCount{} public theorems into six groups. Over concrete $2 \times 2$ integer matrices (\texttt{Mat2}), \texttt{mc\us{}merge\us{}gluing} and \texttt{mc\us{}merge\us{}iff\us{}bracket\us{}zero} prove that assuming $\mathrm{MC}_Q(\alpha) = \mathrm{MC}_Q(\beta) = 0$, flatness of $\alpha+\beta$ holds if and only if $\{\alpha,\beta\} = 0$. The zero-axiom witness \texttt{witness\us{}merge\us{}obstruction\us{}nonzero} instantiates $Q_{\mathrm{wit}} = \bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$, $\alpha_{\mathrm{wit}} = \bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$, and $\beta_{\mathrm{wit}} = \bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$: both edits are individually flat, yet their sum breaks flatness with $\{\alpha_{\mathrm{wit}},\beta_{\mathrm{wit}}\} \neq 0$. Adding $\gamma_{\mathrm{wit}} = \bigl(\begin{smallmatrix}0&0\\-1&0\end{smallmatrix}\bigr)$ solves $d_1(\gamma_{\mathrm{wit}}) + \{\alpha_{\mathrm{wit}},\beta_{\mathrm{wit}}\} = 0$ with $\gamma_{\mathrm{wit}}^2 = 0$ (\texttt{witness\us{}kuranishi\us{}cancels}).
+
+Over the $4 \times 4$ block-diagonal structure \texttt{BlockDiag4}, \texttt{blowup\us{}sbracket\us{}zero} and \texttt{blowup\us{}comm\us{}zero} prove unconditionally that lifted brackets vanish, while \texttt{blowup\us{}exact\us{}additive\us{}gluing} proves that assuming individual flatness, orthogonal lifting guarantees exact additive gluing (and \texttt{blowup\us{}resolves\us{}singular\us{}witness} resolves $(\alpha_{\mathrm{wit}}, \beta_{\mathrm{wit}})$). For non-normality, \texttt{symmetric\us{}nonnormal\us{}zero} and \texttt{skew\us{}nonnormal\us{}zero} prove $[A, A^\top] = 0$, whereas \texttt{jordan\us{}shear\us{}nonnormal\us{}pos} exhibits $\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$ with $\|[A, A^\top]\|_F^2 = 2$ (zero axioms). Six tropical theorems separate zero interior cocycles from strictly positive wall-crossing triangle variation assuming unequal slopes $s_+ \neq s_-$, and three Sylvester Sum-of-Squares theorems prove strict positivity for $g_{11} > 0, \det > 0$ alongside the explicit null vector $(-g_{12}, g_{11})$ whenever $g_{11} > 0$ and $\det = 0$.
+
+These declarations formalize concrete finite-dimensional integer matrix identities rather than a general abstract graded-algebra library, nonlinear gradient descent, or infinite-dimensional moduli spaces.
+
+\section{Decoupled Live Merge Audit}
+\label{sec:merge}
+
+Does the bracket-inspired predictor $\|\{\alpha,\beta\}\|_F$ align better with nonlinear merge interference than the naive commutator $\|[\alpha,\beta]\|_F$ on live pretrained models? We evaluate \LiveModelCount{} cached HuggingFace models spanning three architectures and two modalities: causal Conv1D language models (\texttt{distilgpt2} layers $2$--$3$, \texttt{gpt2} layers $4$--$5$), a causal-attention embedding backbone (\texttt{Qwen/Qwen3-Embedding-0.6B} layers $12$--$13$, loaded via \texttt{AutoModel} and evaluated on tokenwise hidden-state cosine distance rather than retrieval benchmarks), and a protein masked language model (\texttt{facebook/esm2\_t12\_35M\_UR50D} layers $4$--$5$).
+
+Every edit pair enforces fixed Frobenius norm $\|\alpha\|_F = \|\beta\|_F = 0.08\,\bar{W}_F$ (rank~$4$) inside a $16$-dimensional PCA basis fitted strictly on $4$ unpadded calibration prompts (or protein sequences). All reported evaluation metrics are measured on $4$ disjoint held-out sequences with padding masked out (\EvalToksMin{}--\EvalToksMax{} unpadded tokens). The \PairsPerModel{} constructed pairs per model span four algebraic regimes: $4$ disjoint orthogonal pairs ($[\alpha,\beta] = \{\alpha,\beta\} = 0$), $6$ commuting symmetric pairs ($[\alpha,\beta] = 0, \{\alpha,\beta\} \neq 0$), $6$ Pauli anticommuting pairs ($\{\alpha,\beta\} = 0, [\alpha,\beta] \neq 0$), and $12$ oblique rotated pairs. This construction negatively decouples the two bracket norms ($r(\|[\alpha,\beta]\|_F, \|\{\alpha,\beta\}\|_F) = \DecoupleRFour{}, p = \DecoupleP{}$). Because the commuting family uses strictly positive eigenvalues in an orthonormal frame ($\operatorname{tr}(\alpha) > 0$), these live edits are bracket-inspired probes and do not satisfy the traceless flatness hypothesis of the Lean gluing theorem.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1.pdf}
+\caption{Live \LiveModelCount{}-model decoupled bracket audit using algebraically tie-canonicalized ranks (\PairsPerModel{} constructed rank-$4$ pairs/model, $10$ prescribed zero ties per bracket and $10$ equal orthogonal merged norms restored before ranking; $r([\alpha,\beta],\{\alpha,\beta\}) = \DecoupleR{}$, \texttt{code/data/receipts.json}). (a)~Freedman--Lane $\|\alpha+\beta\|_F$-controlled partial Spearman $\rho$ against relative hidden-state interference $\|h_{\alpha+\beta} - (h_\alpha + h_\beta - h_0)\|_F / \|h_0\|_F$: $\{\alpha,\beta\}$ is significant on \TieSigAnti{}/\LiveModelCount{} models (\texttt{Qwen3-0.6B} eases from raw $p=\QwAntiPP{}$ to tie-fixed $p=\QwTieAntiP{}$), while $[\alpha,\beta]$ stays null on \LiveModelCount{}/\LiveModelCount{} ($p \ge \TieCommMinP{}$). (b)~Uncontrolled ordinary Spearman $\rho$ against output tearing (symmetric KL or tokenwise cosine distance): $\{\alpha,\beta\}$ reaches $p < 0.05$ on \TieSigTear{}/\LiveModelCount{} tie-fixed (\RawSigTear{}/\LiveModelCount{} raw), while $[\alpha,\beta]$ stays null on \LiveModelCount{}/\LiveModelCount{}.}
+\label{fig:mc_falsification}
+\end{figure}
+
+An essential methodological subtlety emerges when ranking algebraically constructed zeros in floating point. By construction, $10$ pairs per model have algebraically zero $[\alpha,\beta]$, $10$ have algebraically zero $\{\alpha,\beta\}$, and $10$ (disjoint plus Pauli) share equal merged norm $\sqrt{2}\,\|\alpha\|_F$. In the upstream binary64 receipt, dense matrix products leave $\sim 10^{-15}$ rounding noise that breaks these exact ties before \texttt{rankdata}; we therefore compute and seal an independent $2\times$-verified tie-canonicalized sensitivity receipt (\texttt{\TieCanonShort{}}) that zeroes prescribed brackets $\le 10^{-12}$ and equalizes orthogonal merged norms prior to Freedman--Lane \citep{freedman1983nonstochastic} permutation testing ($2{,}000$ permutations).
+
+Figure~\ref{fig:mc_falsification} and Table~\ref{tab:mc_merge} report both tie-canonicalized and raw binary64 estimates side by side. Under raw upstream ranking, $\|\{\alpha,\beta\}\|_F$ achieves $p < 0.05$ on \RawSigAnti{}/\LiveModelCount{} models ($\rho = \EsAntiPRho{}$ to $\DgAntiPRho{}, p \le \EsAntiPP{}$). After restoring exact algebraic ties, $\{\alpha,\beta\}$ remains strongly significant on \TieSigAnti{}/\LiveModelCount{} models: \texttt{distilgpt2} ($\rho = \DgTieAntiRho{}, p = \DgTieAntiP{}$), \texttt{gpt2} ($\rho = \GpTieAntiRho{}, p = \GpTieAntiP{}$), and \texttt{ESM-2-35M} ($\rho = \EsTieAntiRho{}, p = \EsTieAntiP{}$; linear partial Pearson null at $r = \EsAntiPR{}, p = \EsAntiPRp{}$), while \texttt{Qwen3-0.6B} attenuates to borderline rank significance ($\rho = \QwTieAntiRho{}, p = \QwTieAntiP{}$; linear partial Pearson remains $r = \QwTieAntiPR{}, p = \QwTieAntiPRp{}$). Across both ranking protocols, the naive degree-$0$ commutator $\|[\alpha,\beta]\|_F$ stays nonsignificant on all \LiveModelCount{}/\LiveModelCount{} models (tie-fixed $p \ge \TieCommMinP{}$; raw $p \ge \CommMinP{}$). On uncontrolled output tearing, $\{\alpha,\beta\}$ is significant on \TieSigTear{}/\LiveModelCount{} models after tie correction (\texttt{distilgpt2} $\DgTieTearRho{}$, \texttt{gpt2} $\GpTieTearRho{}$; \texttt{Qwen3-0.6B} $\QwTieTearRho{}, p = \QwTieTearP{}$; \texttt{ESM-2-35M} null at $\rho = \EsTieTearRho{}, p = \EsTieTearP{}$ and linear Pearson $r = \EsAntiTearR{}, p = \EsAntiTearPRp{}$), while $[\alpha,\beta]$ stays null on \LiveModelCount{}/\LiveModelCount{}. We treat these as strong comparative associations on constructed perturbations rather than formal superiority tests, because the two brackets remain negatively correlated ($r = \DecoupleR{}$), tests control merged norm rather than the competing bracket, and pairs share calibration subspaces.
+
+\begin{table}[htbp]
+\centering
+\caption{Live \LiveModelCount{}-model decoupled merge audit (\PairsPerModel{} pairs/model, Freedman--Lane $\|\alpha+\beta\|_F$ control, $2{,}000$ permutations, \texttt{code/data/receipts.json}). Columns $2$--$4$ report tie-canonicalized Spearman correlations (bold marks $p < 0.05$; raw binary64 upstream $\rho$ appears in brackets). Positive reduction percentages denote smaller error; negative percentages denote worsening. Orthogonal projection evaluates self-consistency of the modified pair $(\alpha,\beta_\perp)$ (at cosine retention $\EditCosRet{}$), whereas original-target deviation and collateral drift compare against the original unprojected target and baseline.}
+\label{tab:mc_merge}
+\footnotesize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & $\{\alpha,\beta\}$ $\rho_{\mathrm{tie}}$ ($p$) [raw] & $[\alpha,\beta]$ $\rho_{\mathrm{tie}}$ ($p$) & Mod.\ Int. & Mod.\ Tear & Orig.\ raw$\to$proj & Collat.\ raw$\to$proj & Kur.\ Int. & Kur.\ Tear \\
+\midrule
+\texttt{distilgpt2} & $\mathbf{\DgTieAntiRho{}}$ (\DgTieAntiP{}) [\DgAntiPRho{}] & $\DgTieCommRho{}$ (\DgTieCommP{}) & \DgOrthInterfPct{} & \DgOrthTearPct{} & \DgRawInterf{}$\to$\DgOrthOrigDev{} & \DgRawCollat{}$\to$\DgOrthCollat{} & \DgKurInterfPct{} & \DgKurTearPct{} \\
+\texttt{gpt2} & $\mathbf{\GpTieAntiRho{}}$ (\GpTieAntiP{}) [\GpAntiPRho{}] & $\GpTieCommRho{}$ (\GpTieCommP{}) & \GpOrthInterfPct{} & \GpOrthTearPct{} & \GpRawInterf{}$\to$\GpOrthOrigDev{} & \GpRawCollat{}$\to$\GpOrthCollat{} & \GpKurInterfPct{} & \GpKurTearPct{} \\
+\texttt{Qwen3-0.6B} & $\QwTieAntiRho{}$ (\QwTieAntiP{}) [\QwAntiPRho{}] & $\QwTieCommRho{}$ (\QwTieCommP{}) & \QwOrthInterfPct{} & \QwOrthTearPct{} & \QwRawInterf{}$\to$\QwOrthOrigDev{} & \QwRawCollat{}$\to$\QwOrthCollat{} & \QwKurInterfPct{} & \QwKurTearPct{} \\
+\texttt{ESM-2-35M} & $\mathbf{\EsTieAntiRho{}}$ (\EsTieAntiP{}) [\EsAntiPRho{}] & $\EsTieCommRho{}$ (\EsTieCommP{}) & \EsOrthInterfPct{} & \EsOrthTearPct{} & \EsRawInterf{}$\to$\EsOrthOrigDev{} & \EsRawCollat{}$\to$\EsOrthCollat{} & \EsKurInterfPct{} & \EsKurTearPct{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We next compare two empirical interventions on the highest-bracket oblique conflict pair selected strictly from algebraic bracket norm before seeing evaluation tokens. Orthogonal projection maps $\beta$ into the left and right orthogonal complement of $\alpha$'s active span while preserving $\|\beta\|_F$, driving both bracket norms to the binary64 floor ($\sim 10^{-15}$) while retaining cosine similarity $\EditCosRet{}$ with $\beta$. Crucially, this projection alters the constituent edit from $\beta$ to $\beta_\perp$ and therefore evaluates two distinct estimands (Figure~\ref{fig:remedies} and Table~\ref{tab:mc_merge}). Against the \emph{modified} additive target $h_\alpha + h_{\beta_\perp} - h_0$, self-consistency interference drops by \OrthInterfMin{}--\OrthInterfMax{} and output tearing drops by \OrthTearMin{}--\OrthTearMax{} across all four models. Against the \emph{original} unprojected additive target $h_\alpha + h_\beta - h_0$, however, relative deviation worsens on all four models (\DgRawInterf{}$\to$\DgOrthOrigDev{} on \texttt{distilgpt2}, \GpRawInterf{}$\to$\GpOrthOrigDev{} on \texttt{gpt2}, \QwRawInterf{}$\to$\QwOrthOrigDev{} on \texttt{Qwen3-0.6B}, and \EsRawInterf{}$\to$\EsOrthOrigDev{} on \texttt{ESM-2-35M}), and collateral drift $\|h_{\alpha+\beta_\perp} - h_0\|_F / \|h_0\|_F$ rises across all four models (\DgRawCollat{}$\to$\DgOrthCollat{}, \GpRawCollat{}$\to$\GpOrthCollat{}, \QwRawCollat{}$\to$\QwOrthCollat{}, \EsRawCollat{}$\to$\EsOrthCollat{}). Fixed-width projection thus trades original-target fidelity for modified-pair additive consistency.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2.pdf}
+\caption{Comparison of orthogonal subspace projection (evaluated on modified-pair self-consistency for $(\alpha,\beta_\perp)$) against held-out $4$-prompt SVD-stabilized Kuranishi compensation (evaluated against the original target $(\alpha,\beta)$; \texttt{code/data/receipts.json}). (a)~Orthogonal projection cuts modified-pair interference by \OrthInterfMin{}--\OrthInterfMax{}, while $4$-prompt Kuranishi yields mixed shifts (\mbox{\KurInterfMin{}} to \mbox{\KurInterfMax{}}). (b)~Modified-pair output tearing drops \OrthTearMin{}--\OrthTearMax{} under projection (at cosine retention $\EditCosRet{}$, while original-target fidelity worsens and collateral drift rises on \LiveModelCount{}/\LiveModelCount{} models; Table~\ref{tab:mc_merge}), versus \mbox{\KurTearMin{}} to \mbox{\KurTearMax{}} under Kuranishi.}
+\label{fig:remedies}
+\end{figure}
+
+In contrast, our held-out $4$-prompt SVD-stabilized ridge Kuranishi counterterm $\gamma$ (evaluated against the unchanged original target) yields small mixed shifts: modest reductions on \texttt{gpt2} (\mbox{\GpKurInterfPct{}} interference, \mbox{\GpKurTearPct{}} KL) and on \texttt{distilgpt2} (\mbox{\DgKurInterfPct{}} interference, \mbox{\DgKurTearPct{}} KL), degradation on \texttt{Qwen3-0.6B} (\mbox{\QwKurInterfPct{}} interference, \mbox{\QwKurTearPct{}} cosine tearing), and opposing directions on \texttt{ESM-2-35M} (\mbox{\EsKurInterfPct{}} interference worsening, yet \mbox{\EsKurTearPct{}} KL tearing improvement). Thus small-calibration dense linear compensation does not reliably generalize across held-out sequences.
+
+\section{Drift and Tropical Walls}
+\label{sec:drift}
+
+Does non-normal shear drive transient distributional drift even when eigenvalues stay contractive, and do live MLP layers exhibit discrete tropical $1$-cocycle jumps at neuron walls? We separate a matched-spectrum numerical control from an exploratory live layerwise audit and targeted full-width MLP wall probes.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3.pdf}
+\caption{Non-normal sliced Wasserstein-$2$ amplification and boundary-sensitive live layerwise coupling (\texttt{code/data/receipts.json}). (a)~Under matched contractive spectra ($\rho = \IsoRho{} < 1$, max sorted eigenvalue-magnitude discrepancy $\IsoSpecDiff{}$, $d = \IsoDim{}$, $32$-projection sliced $W_2$ against the origin cloud), the normal Hermitian operator ($\eta_{\mathrm{nn}} = \IsoNormEta{}$) decays monotonically with $\IsoNormOvershoot{}$ overshoot, whereas upper-triangular block shear ($\eta_{\mathrm{nn}} = \IsoNonNormEta{}$) peaks at $\IsoNonNormPeakX{}$ ($\IsoNonNormOvershoot{}$ overshoot at step \IsoNonNormStep{}). (b)~Exploratory correlations across dependent layers show positive full-depth linear trends in \texttt{Qwen3-0.6B} and \texttt{ESM-2-35M} that collapse to $\QwIntR{}$ and $\EsIntR{}$ after removing outer boundary layers, and null coupling in \texttt{distilgpt2} and \texttt{gpt2}.}
+\label{fig:drift}
+\end{figure}
+
+Figure~\ref{fig:drift}(a) isolates the spectral-radius blind spot on a $d = \IsoDim{}$ operator pair sharing identical contractive diagonal eigenvalues ($\rho = \IsoRho{} < 1$, maximum sorted eigenvalue-magnitude discrepancy $\IsoSpecDiff{}$). Using identical $32$-projection sliced $W_2$ directions against the origin cloud at every step across a $16$-step horizon, the normal Hermitian control ($\eta_{\mathrm{nn}} = \IsoNormEta{}$) decays monotonically with exact $\IsoNormOvershoot{}$ transient overshoot. Adding $4 \times 4$ upper-triangular off-diagonal block shear ($\eta_{\mathrm{nn}} = \IsoNonNormEta{}$; distinct diagonal entries rather than a canonical nilpotent Jordan block) drives a $\IsoNonNormPeakX{}$ peak sliced $W_2$ ratio ($\IsoNonNormOvershoot{}$ overshoot at step \IsoNonNormStep{}).
+
+On live transformers, we extract exact $16 \times 16$ autograd vector-Jacobian product (VJP) subspace Jacobians at an unpadded mid-sequence token across every layer and pair $\eta_{\mathrm{nn}}(J_l)$ against standardized inter-layer sliced $W_2$ transport. Because layers inside a single network are serially dependent, we treat these correlations strictly as descriptive exploratory summaries (Figure~\ref{fig:drift}(b) and Table~\ref{tab:drift_tropical}). Full-depth linear coupling is positive in \texttt{Qwen3-0.6B} (\QwLayers{} layers, $r = \QwEtaWTwoR{}, p = \QwEtaWTwoP{}$, $\rho = \QwEtaWTwoRho{}$) and \texttt{ESM-2-35M} (\EsLayers{} layers, $r = \EsEtaWTwoR{}, p = \EsEtaWTwoP{}$, $\rho = \EsEtaWTwoRho{}$), whereas Pre-LN \texttt{distilgpt2} ($r = \DgEtaWTwoR{}, p = \DgEtaWTwoP{}$) and \texttt{gpt2} ($r = \GpEtaWTwoR{}, p = \GpEtaWTwoP{}$) are null. Crucially, removing the first and last layers collapses interior-only linear correlations to $r = \QwIntR{}$ on \texttt{Qwen3-0.6B} and $r = \EsIntR{}$ on \texttt{ESM-2-35M}, confirming that the observed full-depth trends are boundary-layer effects rather than an established causal architecture law.
+
+\begin{table}[!b]
+\centering
+\caption{Live exploratory layerwise $\eta_{\mathrm{nn}}$--$W_2$ correlations (full-depth descriptive $r$/$\rho$ plus interior-only $r_{\mathrm{int}}$ excluding layers $0$ and $L{-}1$) and targeted full-width MLP tropical wall $1$-cocycle audit at captured live activations (\texttt{code/data/receipts.json}). Interior ReLU variation is exact $\TropInteriorVar{}$ ($0$ crossings) on all four models; wall-crossing loops undergo $2$ crossing events with strictly positive ReLU jump, while native smooth activations yield $\QwTropSmoothRatio{}$ across the two tested radii.}
+\label{tab:drift_tropical}
+\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrllrrrrrr@{}}
+\toprule
+Model & Layers & MLP act.\ (width) & Full $r$ ($p$) & Full $\rho$ & Int.\ $r_{\mathrm{int}}$ & Int.\ cocycle & Wall cocycle & Max edge & Smooth ratio \\
+\midrule
+\texttt{Qwen3-0.6B} & \QwLayers{} & \texttt{swiglu} (\QwTropWidth{}) & $\QwEtaWTwoR{}$ (\QwEtaWTwoP{}) & $\QwEtaWTwoRho{}$ & $\QwIntR{}$ & $\TropInteriorVar{}$ & $\QwTropVar{}$ & $\QwTropMaxEdge{}$ & $\QwTropSmoothRatio{}$ \\
+\texttt{ESM-2-35M} & \EsLayers{} & \texttt{gelu} (\EsTropWidth{}) & $\EsEtaWTwoR{}$ (\EsEtaWTwoP{}) & $\EsEtaWTwoRho{}$ & $\EsIntR{}$ & $\TropInteriorVar{}$ & $\EsTropVar{}$ & $\EsTropMaxEdge{}$ & $\EsTropSmoothRatio{}$ \\
+\texttt{distilgpt2} & \DgLayers{} & \texttt{gelu\us{}new} (\DgTropWidth{}) & $\DgEtaWTwoR{}$ (\DgEtaWTwoP{}) & $\DgEtaWTwoRho{}$ & $\DgIntR{}$ & $\TropInteriorVar{}$ & $\DgTropVar{}$ & $\DgTropMaxEdge{}$ & $\DgTropSmoothRatio{}$ \\
+\texttt{gpt2} & \GpLayers{} & \texttt{gelu\us{}new} (\GpTropWidth{}) & $\GpEtaWTwoR{}$ (\GpEtaWTwoP{}) & $\GpEtaWTwoRho{}$ & $\GpIntR{}$ & $\TropInteriorVar{}$ & $\GpTropVar{}$ & $\GpTropMaxEdge{}$ & $\GpTropSmoothRatio{}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To audit tropical wall $1$-cocycles without width truncation, we capture the live MLP input vector $x_0$ at a verified unpadded token across all neurons (\QwTropWidth{} in \texttt{Qwen3-0.6B}, \texttt{distilgpt2}, and \texttt{gpt2}; \EsTropWidth{} in \texttt{ESM-2-35M}), compute exact Euclidean distance $d_{\mathrm{wall}}$ to the nearest hyperplane $w_j^\top x + b_j = 0$, and trace two closed square loops of radii $r_{\mathrm{in}} = 0.25\,d_{\mathrm{wall}}$ and $r_{\mathrm{out}} = 2.5\,d_{\mathrm{wall}}$ (tested radii spanning $\TropRadMin{}$ to $\TropRadMax{}$). Across \LiveModelCount{}/\LiveModelCount{} models (Figure~\ref{fig:trop_cert}(a) and Table~\ref{tab:drift_tropical}), the ReLU surrogate shows $0$ crossings and exact $\TropInteriorVar{}$ variation inside the chamber, exact $\TropInteriorVar{}$ signed coboundary sum, and strictly positive variation ($\TropMinWallVar{}$ to $\TropMaxWallVar{}$) across $2$ crossing events (entering and leaving the nearest wall). Evaluating exact native smooth derivatives (\texttt{gelu\_new}, erf \texttt{gelu}, and product-rule \texttt{swiglu}) at those same vertices yields a $\QwTropSmoothRatio{}$ variation ratio across the two tested radii on all four models, consistent with local linear scaling $r_{\mathrm{out}}/r_{\mathrm{in}} = 10$ of $C^1$ smooth Jacobians rather than a discontinuous jump.
+
+\section{Certified Desingularization}
+\label{sec:cert}
+
+Can a finite-precision verifier audit normal-crossing lifting without missing rank collapse, non-PSD off-diagonal coupling, or dimension traps? Module~$4$ lifts a raw $d = \RawDim{}$ singular configuration with colliding rank-$2$ edits ($\|[\alpha,\beta]\|_F = \|\{\alpha,\beta\}\|_F = \RawBracketNorm{}$) and a $\RawAngleDeg{}$ pinched rank-$\CertRank{}$ readout-control frame into a $2d = \ResDim{}$ orthogonal Procrustes blow-up chart and audits it with our Higham/Rump-inspired guarded Cholesky check alongside \NegControlCount{} fail-closed negative controls.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4.pdf}
+\caption{Full-width MLP tropical wall $1$-cocycle jump and guarded binary64 Cholesky desingularization audit (\texttt{code/data/receipts.json}). (a)~At captured live MLP activations, interior loops have exact $0.00$ ReLU variation ($0$ crossings) versus $\QwTropVar{}$--\GpTropVar{} across $2$ crossing events; native smooth Jacobians yield $\QwTropSmoothRatio{}$ across the two tested radii ($r_{\mathrm{out}}/r_{\mathrm{in}} = 10$). (b)~The $2d = \ResDim{}$ Procrustes blow-up passes with zero brackets, angle $\ResAngleDeg{}$, guard lower-bound estimate $\hat{\lambda}_{\min}^{\mathrm{guard}} \ge \ResGuardBound{}$ (exact analytic $\lambda_{\min} = 1$), and $\le \RecErrObs{}$ recovery error against orthonormalized bases $Q_o, Q_c$, while \NegControlCount{}/\NegControlCount{} negative controls fail closed.}
+\label{fig:trop_cert}
+\end{figure}
+
+Figure~\ref{fig:trop_cert}(b) and Table~\ref{tab:cert_controls} report the positive audit and all \NegControlCount{} rejections. Before blow-up, the raw representation fails with brackets $\RawBracketNorm{}$ and a $\RawAngleDeg{}$ pinch. Lifting into $\mathbb{R}^{\ResDim{}}$ via orthogonal fiber isometry $R_{\mathrm{align}} \in O(\RawDim{})$ (orthogonality error $\FiberIsomErr{}$) achieves exact $0.0$ commutator and anticommutator, shrinks the Golub--Van Loan \citep{golub2013matrix} small-angle principal angle to $\ResAngleDeg{}$, and recovers $\alpha,\beta$ with $\RecErrAlpha{}$ error and the orthonormalized SVD bases $Q_o, Q_c$ (from $\sqrt{2}\,\Pi_1 W_{\mathrm{obs}}^{\mathrm{lift}}$ and $\sqrt{2}\,\Pi_2 W_{\mathrm{ctrl}}^{\mathrm{lift}}$) to $\RecErrObs{}$ and $\RecErrCtrl{}$. By construction, $G_{\mathrm{cert}} = \mathrm{diag}(I + Q_o Q_o^\top, I + Q_c Q_c^\top)$ is analytically SPD with exact eigenvalues $\{1, 2\}$ ($\lambda_{\min} = 1$); under Wilkinson guard $\ResGuard{}$, inflated error term $\ResEnclosure{}$, and Cholesky residual $\ResCholResid{}$, our verifier records a conservative guard-derived lower-bound estimate $\hat{\lambda}_{\min}^{\mathrm{guard}} \ge \ResGuardBound{} > 0$ (rounded downward).
+
+\begin{table}[htbp]
+\centering
+\caption{Higham/Rump-inspired guarded binary64 Cholesky and normal-crossing audit (\texttt{code/data/receipts.json}). The positive Procrustes blow-up passes every check (exact analytic $\lambda_{\min} = 1$; conservative guard-derived margin $\hat{\lambda}_{\min}^{\mathrm{guard}} \ge \ResGuardBound{}$ rounded downward). All \NegControlCount{}/\NegControlCount{} negative controls fail closed; ``N/A'' denotes rejected entries where the verifier halts and emits diagnostic sentinels rather than spectral bounds or matrix norms.}
+\label{tab:cert_controls}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrll@{}}
+\toprule
+Test case & Dim & Rank & $\|\{\alpha,\beta\}\|_F$ & Angle & Guard $\hat{\lambda}_{\min}^{\mathrm{guard}}$ & Verdict / rejection codes \\
+\midrule
+Procrustes blow-up (positive) & \ResDim{} & \CertRank{} & $0.0$ & $\ResAngleDeg{}$ & $\ge \ResGuardBound{}$ & \textbf{CERTIFIED} (no rejections) \\
+\midrule
+1. Raw pinched representation & \RawDim{} & \CertRank{} & $\RawBracketNorm{}$ & $\RawAngleDeg{}$ & $\ge \RawGuardBound{}$ & REJECT: brackets, pinched angle \\
+2. Singular metric ($\mathrm{diag} > 0$) & \ResDim{} & \CertRank{} & $0.0$ & $0.0^\circ$ & N/A & REJECT: \texttt{cholesky\us{}psd\us{}failed} \\
+3. Indefinite metric ($\mathrm{diag} > 0$) & \ResDim{} & \CertRank{} & $0.0$ & $0.0^\circ$ & N/A & REJECT: \texttt{cholesky\us{}psd\us{}failed} \\
+4. Sub-guard metric ($\lambda_{\min} \approx 10^{-15}$) & \ResDim{} & \CertRank{} & $0.0$ & $0.0^\circ$ & N/A & REJECT: \texttt{cholesky\us{}psd\us{}failed} \\
+5. Zero subspace frame & \ResDim{} & $0$ & $0.0$ & $90.0^\circ$ & $\ge \ZeroSubGuardBound{}$ & REJECT: rank deficient, angle $90^\circ$ \\
+6. Dim.\ mismatch ($1{\times}1$ vs.\ $16{\times}16$) & $1$ & N/A & N/A & N/A & N/A & REJECT: incompatible dimensions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Controls~$2$ through~$4$ keep all diagonal entries strictly positive ($1.0$) while adding off-diagonal couplings that make the metric singular ($\lambda_{\min} = 0$), indefinite ($\lambda_{\min} = -0.25$), or sub-guard ($\lambda_{\min} \approx 9.99 \times 10^{-16}$ in binary64, constructed via $1.0 - 10^{-15}$). When Cholesky or dimension checks fail, the implementation halts and populates diagnostic sentinel fields rather than spectral measurements (reported as N/A in Table~\ref{tab:cert_controls}), rejecting \NegControlCount{}/\NegControlCount{} controls cleanly.
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+Every figure, table cell, and prose statistic in this paper derives from two sealed receipts, namely the upstream full live+Lean receipt (\texttt{i\us{}maurer\us{}cartan\us{}receipt.json}, canonical SHA-256 prefix \texttt{\MasterCanonShort{}}, verified twice with seed \PaperSeed{}) and the $2\times$-verified tie-canonicalized sensitivity receipt (\texttt{tie\us{}sensitivity\us{}receipt.json}, prefix \texttt{\TieCanonShort{}}), plus \texttt{MaurerCartan\allowbreak{}Deformation.lean} (prefix \texttt{\LeanHashShort{}}). Running \texttt{make verify} executes \texttt{code/\allowbreak{}generate\us{}artifacts.py} to emit \texttt{receipts.json}, \texttt{generated\us{}macros.tex}, \texttt{metadata.json}, \texttt{citation.bib}, and all four vector PDF/PNG figures, compiles \texttt{paper/\allowbreak{}main.pdf} via deterministic \texttt{tectonic}, and runs the \texttt{pytest} suite verifying receipt hashes, Lean counts, key macro-to-receipt values, explainer validation, and repository-wide hygiene. Consecutive clean runs of \texttt{make verify} produce byte-identical SHA-256 digests across every generated artifact.
+
+We maintain a strict boundary between what is proved here and what remains open. What is \emph{proved and audited} is finite-dimensional: \LeanPubCount{} concrete integer-matrix Lean~$4$ theorems; our Higham/Rump-inspired binary64 Cholesky guard on $2d = \ResDim{}$ Procrustes charts; matched-spectrum sliced $W_2$ amplification ($\IsoNonNormPeakX{}$ vs.\ $\IsoNormOvershoot{}$); and live decoupled bracket associations (\TieSigAnti{}/\LiveModelCount{} tie-fixed, \RawSigAnti{}/\LiveModelCount{} raw for $\{\alpha,\beta\}$ vs.\ \TieSigComm{}/\LiveModelCount{} for $[\alpha,\beta]$). What is \emph{not claimed} is a general directed-rounding interval verifier, an infinite-dimensional Hironaka resolution theorem \citep{hironaka1964resolution1,hironaka1964resolution2} for nonlinear neural moduli stacks, downstream multi-task merging optimality, or formal alignment safety.
+
+\section{Related Work}
+
+\paragraph{Model Merging and Task Arithmetic.}
+\citet{ilharco2023editing} introduced task arithmetic by adding fine-tuned weight deltas, showing that linear combinations compose capabilities yet suffer interference across overlapping parameters. Training-free merging heuristics mitigate weight conflicts via magnitude trimming and sign election in TIES-Merging \citep{yadav2023ties} or random delta dropping and rescaling in DARE \citep{yu2024language}. While we do not directly evaluate TIES-Merging or DARE on downstream benchmarks, our decoupled low-rank experiments refine earlier commutator-based analyses \citep{dei2026stratifiedbundles} by showing that nonlinear hidden-state interference aligns with the symmetric anticommutator $\{\alpha,\beta\}$ rather than the antisymmetric commutator $[\alpha,\beta]$.
+
+\paragraph{Deformation Theory and Tropical Neural Geometry.}
+Formal deformation theory characterizes associative algebra deformations via Maurer--Cartan elements of a differential graded Lie algebra \citep{gerstenhaber1964deformation} and obstructs extension via Kuranishi maps \citep{kuranishi1962locally}, while algebraic geometry resolves singular crossings through blow-ups \citep{hironaka1964resolution1,hironaka1964resolution2}. Independently, piecewise-linear networks partition input space into convex linear regions \citep{montufar2014linear}, and \citet{zhang2018tropical} characterized feedforward ReLU networks via tropical rational maps under their architectural assumptions; glass-brain engineering standards formalize geometric monitoring contracts \citep{dei2026glassbrainstandard}. We link selected finite-dimensional algebraic pieces in Lean~$4$ and probe each observable empirically on pretrained weights.
+
+\paragraph{Non-Normal Dynamics and Verified Numerics.}
+\citet{trefethen2005spectra} established that non-normal operators generate severe transient amplification invisible to eigenvalue spectra, a mechanism used in cortical balanced amplification \citep{murphy2009balanced}. We adapt this diagnostic to $32$-projection sliced Wasserstein-$2$ cloud transport \citep{bonneel2015sliced} alongside exploratory VJP audits. Our desingularization verifier draws on Golub--Van Loan small-angle subspace computation \citep{golub2013matrix} and adapts the backward-error shifted Cholesky criterion of \citet{higham2002accuracy} and \citet{rump2006verification} into a practical binary64 guard.
+
+\section{Conclusion and Discussion}
+
+Algebraic grading points to a sharper empirical predictor for additive weight merging. For flat degree-$1$ operators in Lean~$4$, the additive merge obstruction equals the even-parity symmetric anticommutator $\{\alpha,\beta\}$ rather than the degree-$0$ Lie commutator $[\alpha,\beta]$. Across four pretrained architectures tested with negatively decoupled rank-$4$ perturbations ($r = \DecoupleR{}$), $\|\{\alpha,\beta\}\|_F$ shows positive norm-controlled coupling with nonlinear interference on \RawSigAnti{}/\LiveModelCount{} models in raw binary64 ranks and \TieSigAnti{}/\LiveModelCount{} models after restoring algebraically prescribed zero ties (\texttt{Qwen3-0.6B} eases to $p = \QwTieAntiP{}$ in rank while remaining $p = \QwTieAntiPRp{}$ in linear Pearson), whereas $\|[\alpha,\beta]\|_F$ stays nonsignificant on \LiveModelCount{}/\LiveModelCount{} under both checks.
+
+Three honest limitations define concrete next steps. First, fixed-width orthogonal projection improves modified-pair self-consistency (\OrthInterfMin{}--\OrthInterfMax{} interference reduction) at the cost of altering one edit ($\EditCosRet{}$ cosine retention), worsening original-target fidelity and raising collateral drift across all four models; testing explicit width-expanding block-diagonal adapters during fine-tuning is needed to preserve task fidelity. Second, our $4$-prompt Kuranishi counterterm produced mixed held-out shifts (\mbox{\KurInterfMin{}} to \mbox{\KurInterfMax{}} interference; \texttt{ESM-2} KL \mbox{\EsKurTearPct{}}), showing that dense small-sample linear compensation does not reliably transfer. Third, live layerwise $\eta_{\mathrm{nn}}$--$W_2$ correlations collapse to $\QwIntR{}$ (\texttt{Qwen3-0.6B}) and $\EsIntR{}$ (\texttt{ESM-2-35M}) once outer boundary layers are removed, leaving interior non-normal transport in normalized transformers an open empirical problem.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

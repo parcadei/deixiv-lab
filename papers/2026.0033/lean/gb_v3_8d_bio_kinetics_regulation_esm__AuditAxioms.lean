@@ -1,0 +1,17 @@
+import RegulatedEcGemProofs
+
+#print axioms RegulatedEcGemProofs.dotInt_swap
+#print axioms RegulatedEcGemProofs.evalGpr_antitone
+#print axioms RegulatedEcGemProofs.offMask_feasible_subset
+#print axioms RegulatedEcGemProofs.offMask_subset_unregulated
+#print axioms RegulatedEcGemProofs.cutSet_sound_under_layer1
+#print axioms RegulatedEcGemProofs.extra_ko_no_phantom_rescue
+#print axioms RegulatedEcGemProofs.smoment_implies_stoich_feasible
+#print axioms RegulatedEcGemProofs.smoment_pool_monotone
+#print axioms RegulatedEcGemProofs.gordan_forbids_steady_cycle
+#print axioms RegulatedEcGemProofs.smoment_gordan_compatible
+#print axioms RegulatedEcGemProofs.smoment_farkas_infeasible
+#print axioms RegulatedEcGemProofs.weighted_cap_bounded
+#print axioms RegulatedEcGemProofs.dominant_ko_bounds_by_cryptic
+#print axioms RegulatedEcGemProofs.weighted_cap_strictly_below_boolean_or
+#print axioms RegulatedEcGemProofs.dominant_isozyme_dominates_sensitivity

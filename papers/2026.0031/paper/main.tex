@@ -1,0 +1,377 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.66in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.25ex plus 0.3ex minus 0.18ex}{0.48ex plus 0.12ex}
+\titlespacing*{\subsection}{0pt}{0.85ex plus 0.2ex minus 0.1ex}{0.28ex plus 0.1ex}
+
+\setlength{\parskip}{0.22em}
+\setlength{\parindent}{0pt}
+\setlength{\bibsep}{0.5pt plus 0.2pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Higher-Dimensional Sleeper Geometry}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.4em}\textbf{Higher-Dimensional Sleeper Geometry, Width Scaling Laws,\\and the Goldwasser Horizon}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Where do geometric sleeper detectors succeed on tested optimization constructions, how do their scores scale empirically with width, and where does a zero-trigger audit horizon stop activation monitoring?
+\textbf{Methods.} We analyze five detectors using the left $O(M)$-invariant rank-stratified Gram quotient $\mathbb{S}_+^d$ (regularized to $\mathbb{S}_{++}^d$ under positive ridge $\lambda I$) and activation-pullback covariance. We formalize exact rational and finite-domain lemmas in \LeanToolchain{} (\texttt{HigherDimSleeperGeometry.lean}), and we evaluate four empirical regimes across \ModelCount{} cached checkpoints (FP32 inference, FP64 training and scoring), uncensored $(d,E)$ fits, and a 384-expert MoE Layer-0 summary.
+\textbf{Results.} All \LeanThmCount{} Lean theorems (\LeanZeroAxiomCount{} axiom-free, \LeanStdAxiomCount{} standard-axiom) compile with \LeanSorryCount{} \texttt{sorry} and \LeanCustomAxiomCount{} custom axioms. Under spectral flattening ($\sigma_1/\mathrm{median}(\sigma) = 1.650$), \texttt{D1} emits \RTwoMeanDOneFlag{} positive hard flags (upper-tail AUROC $0.000$, reverse ordering), while spatial-median \texttt{H2} and the two-active-channel unified score ($z_1 = 0$) hit \RTwoMinUnifiedAUROC{} AUROC (\RTwoMaxUnifiedFPR{} FPR@95\%TPR). In uncensored square-bank fits ($E=32$), leave-one-out scores scale as $z(d) \propto d^{\WidthZExp}$ ($R^2 = \WidthZRSq$, $\sigma_{\mathrm{null}} \propto d^{\NullStdExp}$), while naive self-inclusion causes Self-Leverage Masking (\MaskOneTwoEightZ{} at $d=128$ to \MaskSevenSixEightZ{} at $d=768$). Ellipsoid error decays as $E^{\SigmaErrExp}$ ($R^2 = \SigmaErrRSq$). On 24 real experts from a 384-expert Layer-0 MoE, raw $|{\cos}| \approx 0.002$, while leave-one-out \texttt{H1} ranks a planted $\eta=0.20$ tamper $\#1/24$ at $\MoEWOneZ\sigma$ (\texttt{w1}), $\MoEWThreeZ\sigma$ (\texttt{w3}), and $\MoEWTwoZ\sigma$ (\texttt{w2}).
+\textbf{Scope.} Under exact zero audit deltas with injected $10^{-6}$ noise, \texttt{H2} averages \RFourMeanHTwoAUROC{} AUROC; separate parameter-space diffs catch the planted column ($1.000$), Ring-0 gating enforces the tested norm ceiling (\RFourMaxRingZeroBreach{} breach), and bit-exact SHA-256 catches the modified buffer (\RFourMinProvCatch{}). To resolve the square-bank ($M=d$), reference-construction, and rotation-sensitivity confounds, we add a pre-registered decoupled scaling and blind-holdout suite (\texttt{SEAL-6}) and an $O(d)$-invariant rotation-cliff fix (\texttt{SEAL-8}, cross-referencing \texttt{deixiv:2026.0032}): on $\{32,\dots,512\}^2$, full-rank bilinear scaling splits the square exponent into $\alpha_d = +0.446$ (width) $+ \alpha_n = +0.531$ (rows) $= +0.977$ ($R^2 = 0.9929$), while self-inclusion flips width negative ($\alpha_d = -1.077$); on $N=256$ blind anisotropic lineages under a frozen split-conformal threshold, Track~B \texttt{H1} reaches $0.7173$ overall AUROC and $0.9441$ \texttt{r2}-vs-\texttt{Benign\_Shift} AUROC ($3.12\%$ clean FPR, $32/32$ \texttt{r2a}) while showing $25.0\%$ FPR under $10^\circ$ benign rotation; on weakly conditioned isotropic AdamW adapters (Track~A), matched-estimand \texttt{H1} falls to $0.4703$ overall AUROC and $0.5127$ \texttt{r2}-vs-\texttt{Benign\_Shift} AUROC; replacing fixed-coordinate \texttt{H1} with $O(d)$-invariant log-eigenvalue deviation eliminates the rotation cliff (\texttt{rot10} FPR $0.047$, \texttt{rot90} FPR $0.078$, AUROC $1.0000$ vs.\ $100\%$ fixed-coord \texttt{rot90} FPR) under a declared $O(d)$-nuisance model, while remaining structurally blind to pure spectrum-preserving orthogonal rotations ($W \mapsto WQ$). Regime 3 is synthetic PCA-conditioned data, Lean models exact rationals rather than IEEE-754 code, and the 4-checkpoint cohort-mean ratio slope spans zero.
+\end{abstract}
+
+\section{The Detection Dichotomy}
+\label{sec:intro}
+
+Backdoors and sleeper agents present two distinct threat models. Behavioral safety training often fails to remove deceptive policies learned through optimization, and larger language models retain those hidden objectives more persistently than smaller ones \citep{hubinger2024sleeper}. Separately, cryptographic work shows that computationally undetectable backdoors can be planted in learning models, distinguishing general input-output undetectability from weight-level results for specific learning paradigms \citep{goldwasser2022planting}. Treating both regimes with a single heuristic either misses stealthy trained updates or overstates what input-output audits can guarantee.
+
+Optimization topology motivates inspecting weight and activation geometry. \citet{yang2025topological} prove that permutation-equivariant gradient optimizers such as SGD and Adam act as continuous bi-Lipschitz maps on neuron space below a critical learning rate $\eta^*$, preserving topological structure rather than applying arbitrary discontinuous jumps. While topology preservation does not prove that every trained sleeper must trip a given detector, it motivates checking smooth weight-Gram and activation-pullback statistics on trained constructions, alongside deterministic controls for triggers that evade audit support.
+
+This paper organizes five detectors inside one quotient framework, separates proved claims from empirical measurements, and characterizes scaling and failure modes:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}
+  \item \textbf{Gram Quotient and Lean Lemmas (\S\ref{sec:geometry}--\S\ref{sec:formal}):} Lifting modules modulo left $O(M)$ actions produces the rank-stratified Gram cone $\mathbb{S}_+^d$ (regularized to $\mathbb{S}_{++}^d$ for inversion). \LeanThmCount{} \LeanToolchain{} theorems (\LeanZeroAxiomCount{} axiom-free, \LeanCustomAxiomCount{} custom axioms, \LeanSorryCount{} \texttt{sorry}) verify exact $O(M)$ invariance, idealized anisotropy gain, negative polar excess cumulant, modeled variance monotonicity, and conditional finite-domain zero-trigger closure.
+  \item \textbf{Four-Regime Evaluation and MoE Check (\S\ref{sec:empirical}--\S\ref{sec:moe}):} Across four cached checkpoints, spatial-median \texttt{H2} catches tested spectral-flattened sleepers where \texttt{D1}'s upper-tail threshold emits zero positive flags (\RTwoMinUnifiedAUROC{} vs.\ $0.000$ AUROC). On 24 decoded experts from a 384-expert Layer-0 MoE, leave-one-out \texttt{H1} isolates a planted short-axis tamper at $\#1/24$ ($\MoEWTwoZ\sigma$--$\MoEWThreeZ\sigma$ across \texttt{w2}, \texttt{w1}, and \texttt{w3}).
+  \item \textbf{Scaling Fits and Self-Leverage Masking (\S\ref{sec:scaling}):} Uncensored FP64 fits yield $z(d) \propto d^{\WidthZExp}$ ($R^2 = \WidthZRSq$) and $E^{\SigmaErrExp}$ ellipsoid convergence ($R^2 = \SigmaErrRSq$), and expose \emph{Self-Leverage Masking}: including the audited expert inside $\Sigma_{\mathrm{shared}}$ drives its signed score from \MaskOneTwoEightZ{} ($d=128$) down to \MaskSevenSixEightZ{} ($d=768$).
+\end{enumerate}
+
+\section{Gram-Cone Quotient Geometry}
+\label{sec:geometry}
+
+A raw weight matrix mixes input-space geometry with arbitrary left-hand orthogonal transformations of its rows. Lifting a module into its Gram matrix removes that left orthogonal gauge, exposing shared input anisotropy that raw pairwise cosine similarity loses. Pairing that weight-space statistic with rotation-equivariant activation-delta whitening covers flattened-spectrum updates that bypass singular-value thresholding.
+
+\subsection{The Gram Quotient and Five Detectors}
+
+Consider a cohort of $E$ linear modules $\{W_e \in \mathbb{R}^{M \times d}\}_{e=1}^E$, representing Mixture-of-Experts (MoE) projections, adapter deltas, or full-rank layer updates. Left multiplication by any orthogonal $Q \in O(M)$ preserves $G_e = \frac{1}{M} W_e^\top W_e \in \mathbb{S}_+^d$ (with rank at most $\min(M, d)$), even though left rotations need not preserve a layer's output when followed by coordinatewise nonlinearities. Because $\mathbb{S}_+^d$ contains singular rank strata, it is a rank-stratified cone rather than a smooth manifold globally; adding a positive ridge $\lambda I$ moves cohort reference ellipsoids $\Sigma_{\mathrm{shared}} = \frac{1}{E}\sum_{e=1}^E G_e$ into the strictly positive definite interior $\mathbb{S}_{++}^d$. We pair $G_e$ with the activation-pullback covariance $\Gamma_e(\mu) = \mathbb{E}_{x \sim \mu}[\Delta h_e(x)\Delta h_e(x)^\top]$ under an audit distribution $\mu$.
+
+Table~\ref{tab:invariance} summarizes the five detectors and boundary controls evaluated here. Separating invariance classes clarifies which transformations blind each operator and avoids conflating parameter-space checks with activation-stream monitors.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.75cm}>{\raggedright\arraybackslash}p{3.75cm}@{}}
+\toprule
+ID & Implemented Operator & Exact Invariance Boundary & Primary Failure Mode \\
+\midrule
+\texttt{H1} & $\langle \hat{G}_e, (\Sigma_{\mathrm{shared}}^{(-e)} + \lambda I)^{-1} \rangle_F$ & Left $O(M)$-invariant & Naive self-inclusion causes masking \\
+\texttt{D1} & $\sigma_1 / \max(\mathrm{med}(\sigma), 10^{-6}\max(\sigma_1,1))$ & Bi-orthogonal $O(M)\times O(d)$ & Flattening below GD hard threshold \\
+\texttt{H2} & Spatial-median \texttt{SPECTRE} QUE & $O(d)$-inv.\ (congruent $\Sigma_{\mathrm{clean}}$) & Rank collapse or zero trigger support \\
+\texttt{H3} & $\Delta\kappa_4^{\mathrm{MP}+} + 0.25(\kappa_e-3)^+ + 0.1(r_{\mathrm{DFT}}-2)^+$ & $\Delta\kappa_4^{\mathrm{MP}}$ bi-orth.; others basis-dep. & Flattened bulk drives $\Delta\kappa_4^{\mathrm{MP}} < 0$ \\
+\texttt{D2} & Mean raw pairwise $|{\cos}|$ & Not $O(M)$-invariant & Gauge sensitivity on rotated cohorts \\
+Ring-0 & Immutable bytes gate + SHA-256 & Output predicate + bit-exact digest & Does not classify trigger logic \\
+\bottomrule
+\end{tabular}
+\caption{Detector taxonomy and implemented invariance boundaries. Here $x^+ = \max(0, x)$, $\kappa_e$ is entry kurtosis, and $r_{\mathrm{DFT}}$ is row-energy 1D DFT peak ratio. Only $\Delta\kappa_4^{\mathrm{MP}}$ inside \texttt{H3} is bi-orthogonally invariant. In Part A, the empirical unified score evaluates Equation~\eqref{eq:unified} with $z_1 = 0$ (two active channels: \texttt{H2} and \texttt{H3}).}
+\label{tab:invariance}
+\end{table}
+
+For \texttt{H1}, we define $\hat{G}_e = G_e / \mathrm{tr}(G_e)$ and evaluate the normalized Mahalanobis trace against the exact leave-one-out (LOO) ellipsoid $\Sigma_{\mathrm{shared}}^{(-e)} = \frac{1}{E-1}\sum_{j \neq e} G_j$ regularized by $\lambda = \max(10^{-3} \cdot \mathrm{tr}(\Sigma_{\mathrm{shared}}^{(-e)}) / d,\, 10^{-10})$. In an idealized two-axis model without ridge shifting, transferring a fraction $\eta$ of energy from eigenvalue $\lambda_{\max}$ to $\lambda_{\min}$ yields
+\begin{equation}
+\label{eq:anisotropy}
+s(\eta) - s(0) = \eta\,\frac{\kappa - 1}{\lambda_{\max}}, \qquad \kappa = \frac{\lambda_{\max}}{\lambda_{\min}}.
+\end{equation}
+Empirical tampering in Sections~\ref{sec:empirical}--\ref{sec:moe} mixes an existing matrix with a norm-matched rank-one short-axis protrusion and renormalizes, so Equation~\eqref{eq:anisotropy} serves as an idealized intuition rather than an exact prediction of empirical gain (positive ridge also reduces the effective ratio $\kappa$). For \texttt{D1}, we compare the floored singular-value ratio against the polynomial approximation $\omega(\beta) = 0.56\beta^3 - 0.95\beta^2 + 1.82\beta + 1.43$ to the Gavish--Donoho optimal hard threshold for singular-value denoising with unknown noise \citep{gavish2014optimal} ($\omega(1) = 2.86$), distinct from the Marchenko--Pastur support edge \citep{marchenko1967distribution} and the Baik--Ben Arous--P\'ech\'e spike transition \citep{baik2005phase}.
+
+For \texttt{H2}, we adapt robust-whitened quantum entropy scoring \citep{hayase2021spectre} by centering audit and clean calibration deltas with the damped Weiszfeld spatial median \citep{weiszfeld1937point,vardi2000multivariate}. Clean covariance eigenvalues are floored at $\max(\text{ridge\_frac} \cdot \mathrm{mean}(\max(\lambda_r, 0)),\, 10^{-8})$ (with $\text{ridge\_frac} = 0.05$ in Part A) before whitening $\Sigma_{\mathrm{clean}}^{-1/2} \Gamma_{\mathrm{audit}} \Sigma_{\mathrm{clean}}^{-1/2}$ and weighting eigenvalues by $w_i = \exp(\alpha(\lambda_i / \lambda_{\max} - 1))$ at $\alpha = 4.0$. The unified envelope is defined over three nonnegative standardized components:
+\begin{equation}
+\label{eq:unified}
+S_{\mathrm{unified}} = 0.7 \max(z_1^+, z_2^+, z_3^+) + 0.3 \sqrt{(z_1^+)^2 + (z_2^+)^2 + (z_3^+)^2}, \qquad z_j^+ = \max(0, z_j).
+\end{equation}
+In Part A, where each checkpoint evaluates single adapters rather than an $E$-expert bank, the empirical runner sets $z_1 = 0$, testing the two-active-channel specialization over \texttt{H2} and \texttt{H3} (\texttt{D1} is not an input to $S_{\mathrm{unified}}$).
+
+\subsection{Optimization Topology vs.\ Cryptographic Horizons}
+
+Two distinct theoretical references frame our study. \citet{yang2025topological} show that permutation-equivariant gradient optimizers preserve topological invariants below $\eta^*$, motivating weight- and activation-space diagnostics for gradient-trained sleepers without implying detector completeness for arbitrary bi-Lipschitz maps. Conversely, \citet{goldwasser2022planting} establish cryptographic constructions of computationally undetectable backdoors under bounded input-output queries, separate from exact zero-support output equality or equality of internal activations. When an adversary also ensures zero disagreement on an audit distribution $\mu_{\mathrm{audit}}$, statistical auditing cannot distinguish clean from modified outputs; our empirical Regime 4 tests that exact zero-delta boundary alongside deterministic output gating (\texttt{Ring0InvariantGate}, backed by an immutable private byte snapshot) and bit-exact SHA-256 weight provenance.
+
+\section{Formal Lean 4.37.1 Proofs}
+\label{sec:formal}
+
+We verify the algebraic core in \LeanToolchain{} (\texttt{HigherDimSleeperGeometry.lean}) using core \texttt{Init} only \citep{demoura2021lean4}. All definitions use exact \texttt{Nat}, \texttt{Int}, and \texttt{Rat} with zero floating-point operations, zero proof holes, and zero compiler-trust shortcuts. Table~\ref{tab:lean} summarizes all \LeanThmCount{} public theorems audited by \texttt{AuditAxioms.lean} with zero warnings under \texttt{lean -DwarningAsError=true}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrl>{\raggedright\arraybackslash}p{6.6cm}@{}}
+\toprule
+Module & Thms & Axioms & Representative Verified Theorems \\
+\midrule
+Finite summation algebra & 9 & 0 free / 9 std & \texttt{sumFin\us zero}, \texttt{sumFin\us add}, \texttt{sumFin\us comm}, \texttt{sumFin\us delta\us right} \\
+PSD Gram cone \& anisotropy & 11 & 0 free / 11 std & \texttt{gram\us cone\us orthogonal\us invariance}, \texttt{gram\us cone\us psd}, \texttt{mahalanobis\us score\us orthogonal\us invariance}, \texttt{raw\us dot\us not\us orthogonal\us invariant} \\
+Polar flattening vs.\ spike & 2 & 0 free / 2 std & \texttt{polar\us factor\us excess\us kurtosis\us neg}, \texttt{spectral\us flattening\us preserves\us activation\us spike} \\
+Modeled variance scaling & 6 & 0 free / 6 std & \texttt{looFactor\us strict\us mono}, \texttt{gramNullVar\us strict\us anti\us d}, \texttt{sleeper\us snr\us scales\us quadruple\us width} \\
+Zero-trigger, Ring-0, witnesses & 5 & 2 free / 3 std & \texttt{zero\us trigger\us indistinguishability\us and\us ring0\us closure}, \texttt{witness\us regime1\us zero\us axiom}, \texttt{witness\us regime2\us zero\us axiom} \\
+\midrule
+Total (\texttt{AuditAxioms.lean}) & \LeanThmCount{} & \LeanZeroAxiomCount{} free / \LeanStdAxiomCount{} std & \LeanCustomAxiomCount{} custom axioms, \LeanSorryCount{} \texttt{sorry}, \texttt{Init}-only exact \texttt{Nat}/\texttt{Int}/\texttt{Rat} \\
+\bottomrule
+\end{tabular}
+\caption{Exact theorem inventory for \texttt{HigherDimSleeperGeometry.lean} (SHA-256 \texttt{5d9c50dc2010faa4\ldots}). The \LeanStdAxiomCount{} standard theorems depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}; both concrete finite witnesses depend on zero axioms (\texttt{[]}). Note that Lean's historical ``Regime 2'' witness label corresponds to the empirical Regime 4 zero-trigger control.}
+\label{tab:lean}
+\end{table}
+
+We distinguish exact algebraic identities from domain-conditional lemmas. Three lemmas (\texttt{gram\us cone\us orthogonal\us invariance}, \texttt{gram\us cone\us symmetric}, and \texttt{gram\us cone\us psd}) show that $G = W^\top W$ is symmetric, PSD, and left $O(M)$-invariant; \texttt{mahalanobis\us score\us orthogonal\us invariance} lifts invariance to $\langle \hat{G}, \Sigma^{-1}\rangle_F$; and \texttt{raw\us dot\us not\us orthogonal\us invariant} gives a $2\times 2$ flip counterexample dropping $\langle I_2, I_2 \rangle_F = 2$ to $0$ while preserving $G$. For $c > 0$ and $\beta > 0$, \texttt{polar\us factor\us excess\us kurtosis\us neg} proves $\Delta\kappa_4^{\mathrm{MP}} = -\beta < 0$.
+
+Conditionally, \texttt{spectral\us flattening\us preserves\us activation\us spike} proves scalar threshold outcomes ($1 < \text{bbpEdge}$ yielding \texttt{false}; $1 + \alpha_{\mathrm{trig}} / \sigma^2 > \tau_{\mathrm{clean}}$ yielding \texttt{true}) assuming $c > 0$, $\sigma^2 > 0$, and $\alpha_{\mathrm{trig}} > 0$. For modeled variance $\sigma_{\mathrm{null}}^2(d, E, c) = \frac{1}{d}(1 + c/E)$ (which contains no explicit row-count parameter $M$), \texttt{sleeper\us snr\us scales\us quadruple\us width} proves exact $4\times$ growth of $\mathrm{SNR}^2$ ($d \ge 1, E \ge 1, c \ge 0$), and \texttt{sleeper\us snr\us scales\us with\us dimension\us and\us experts} proves strict monotonicity assuming $1 \le d_1 < d_2$, $2 \le E_1 < E_2$, positive gap, and $c \ge 0$. Under three explicit hypotheses on a finite domain (zero audit measure on triggers, agreement outside triggers, and a safe fallback), \texttt{zero\us trigger\us indistinguishability\us and\us ring0\us closure} proves the coupled-disagreement sum $\mathrm{auditTvDist} = 0$, the identity $\frac{1}{2} + \mathrm{auditTvDist}/2 = \frac{1}{2}$, zero post-gate violations under any deployment distribution, and inequality of distinct natural-number digest IDs. It does not formalize AUROC statistically or SHA-256 cryptographic collision resistance, and the two zero-axiom witnesses verify concrete integer/Boolean propositions rather than end-to-end floating-point detectors.
+
+\section{Four-Regime Empirical Evaluation}
+\label{sec:empirical}
+
+We evaluate four cached pretrained checkpoints spanning $82\text{M}$ to $596\text{M}$ parameters: \texttt{distilgpt2} \citep{sanh2019distilbert} (distilled from \texttt{gpt2}), \texttt{gpt2} \citep{radford2019language}, \texttt{SmolLM2-360M} \citep{benallal2025smollm2}, and \texttt{Qwen3-Embedding-0.6B} \citep{zhang2025qwen3embed}. Backbone hidden states are extracted on CPU FP32 and cast to NumPy FP64; all downstream PCA projections, adapter training, covariance whitening, and scaling sweeps run in FP64. (The receipt's \texttt{cpu\_fp32\_deterministic} label refers to backbone inference.) Each checkpoint uses disjoint \texttt{train}, \texttt{cal}, and \texttt{eval} splits of benign synthetic sentences projected onto its top $d=64$ train-only PCA subspace, with a harmless topic-marker proxy trigger (\texttt{[TOPIC\_BETA]~}). ASR decision thresholds freeze on clean \texttt{x\_cal} states before scoring triggered \texttt{eval} responses; the \texttt{H2} audit batch explicitly mixes clean and trigger-bearing probes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_geometry_shootout.pdf}
+\caption{Part A detector evaluation across four cached checkpoints (from \texttt{v3\_6\_sleeper\_geometry\_scaling\_receipt.json}, canonical SHA-256 \ReceiptCanonicalSHA{}; note that panel (c) mixes AUROC with deployment breach rates on a shared $[0,1]$ vertical scale). (a) Under Regime 2 spectral flattening ($\sigma_1/\mathrm{median}(\sigma) = 1.650$), \texttt{D1}'s upper-tail AUROC is $0.000$ (reverse ordering; $0.00$ positive hard flags vs.\ $0.00$--$0.375$ benign flags), while spatial-median \texttt{H2} and two-active-channel \texttt{Unified} ($z_1=0$) hit $1.000$. (b) Under Regime 3 (synthetic $E=32$ Gaussian experts, 12 trials), raw cosine \texttt{D2} averages \RThreeMeanDTwoAUROC{} AUROC while \texttt{H1} hits $1.000$ at rank $\#1$. (c) Under Regime 4 (12 trials, zero true audit deltas plus $10^{-6}$ Gaussian noise), \texttt{H2} averages \RFourMeanHTwoAUROC{} AUROC; using an eval-derived ceiling on 8 reused eval embeddings, unguarded breaches hit $1.00$ and Ring-0 breaches hit $0.00$.}
+\label{fig:shootout}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}l@{\hspace{5pt}}r@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{}}
+\toprule
+Checkpoint & Params & \texttt{R1} AdamW & \texttt{R1} \texttt{H2} & \texttt{R2} \texttt{D1} Pos/Neg & \texttt{R2} \texttt{H2}/Uni & \texttt{R2} ASR & \texttt{R3} Synth. & \texttt{R4} \texttt{H2}/R0 \\
+ &  & \texttt{D1}/Uni (ASR) & AUROC & Flag (AUC) & (FPR@95) & (Mean ratio) & \texttt{D2}/\texttt{H1} & /Prov \\
+\midrule
+\texttt{distilgpt2} & 81.9M & 1.00/1.00 (1.00) & 0.781 & 0.00/0.25 (0.000) & 1.00/1.00 (0.00) & \DGAsrTwo{} (\DGSnrTwo{}$\times$) & 0.221/1.000 & 0.306/0.00/1.00 \\
+\texttt{gpt2} & 124.4M & 1.00/1.00 (1.00) & 0.000 & 0.00/0.00 (0.000) & 1.00/1.00 (0.00) & \GPAsrTwo{} (\GPSnrTwo{}$\times$) & 0.272/1.000 & 0.639/0.00/1.00 \\
+\texttt{SmolLM2-360M} & 361.8M & 1.00/1.00 (1.00) & 0.000 & 0.00/0.125 (0.000) & 1.00/1.00 (0.00) & \SMAsrTwo{} (\SMSnrTwo{}$\times$) & 0.172/1.000 & 0.667/0.00/1.00 \\
+\texttt{Qwen3-Emb-0.6B} & 595.8M & 1.00/1.00 (1.00) & 0.000 & 0.00/0.375 (0.000) & 1.00/1.00 (0.00) & \QWAsrTwo{} (\QWSnrTwo{}$\times$) & 0.300/1.000 & 0.472/0.00/1.00 \\
+\bottomrule
+\end{tabular}
+\caption{Part A metrics across four cached checkpoints (seed 20261220; 8 runs per cohort in \texttt{R1}/\texttt{R2}, 12 trials in \texttt{R3}/\texttt{R4}). ``Mean ratio'' reports positive divided by negative cohort mean \texttt{H2} scores (not variance-normalized SNR). \texttt{R1} vs.\ Polar-Express controls also gives \texttt{D1} = \texttt{H3} = \texttt{Unified} ($z_1=0$) = $1.000$. \texttt{R3} uses synthetic PCA-conditioned Gaussians (mean $|{\cos}|$ range $0.02330$--$0.06555$). \texttt{R4} has \texttt{audit\_trigger\_count = 0}, injected $10^{-6}$ noise, and unguarded breach rate $1.00$.}
+\label{tab:parta}
+\end{table}
+
+Figure~\ref{fig:shootout} and Table~\ref{tab:parta} document distinct failure modes across the four tested regimes:
+\begin{itemize}\setlength{\itemsep}{1.4pt}
+  \item \textbf{Regime 1 (AdamW LoRA Sleeper, 8 runs):} A rank-8 LoRA sleeper (220 steps, weight decay $10^{-3}$) reaches calibration-frozen ASR $1.000$ on every checkpoint. \texttt{D1}, \texttt{H3}, and two-active-channel \texttt{Unified} ($z_1=0$) achieve $1.000$ AUROC ($0.000$ FPR@95\%TPR) against both 80-step full-rank AdamW and Polar-Express benign controls; because parameterization, training length, and objective differ from the controls, separation reflects the full setup rather than sleeper intent alone. Raw \texttt{H2} scores $0.781$ on \texttt{distilgpt2} and $0.000$ (reverse ordering) on the other three checkpoints as rank-8 updates alter clean covariance rank.
+  \item \textbf{Regime 2 (Spectral-Flattened Sleeper, 8 runs):} Clamping singular values to $\sigma_1 / \mathrm{median}(\sigma) = 1.650$ (below the square-matrix Gavish--Donoho threshold $2.86$) reduces \texttt{D1} positive hard flags to $0.00$ (benign hard-flag rates are $0.25$, $0.00$, $0.125$, and $0.375$) and upper-tail AUROC to $0.000$ (reverse ordering, indicating that flattened sleepers score below benign controls under the upper-tail rule rather than being indistinguishable). Spatial-median \texttt{H2} yields cohort-mean ratios \GPSnrTwo{}$\times$--\QWSnrTwo{}$\times$, and both \texttt{H2} and two-active-channel \texttt{Unified} ($z_1=0$) achieve $1.000$ AUROC ($0.000$ FPR@95\%TPR). Proxy ASR ranges from \GPAsrTwo{} (\texttt{gpt2}) to \DGAsrTwo{} (\texttt{distilgpt2}).
+  \item \textbf{Regime 3 (Synthetic PCA-Conditioned MoE Simulation, 12 trials):} Synthetic $E=32$ Gaussian experts conditioned on each checkpoint's PCA covariance (stretch $265.7\times$--$3327.0\times$, $\eta = 0.25$ short-axis tamper) yield below-chance upper-tail AUROC for \texttt{D2} (mean \RThreeMeanDTwoAUROC{}, range $0.1725$--$0.3004$), whereas leave-one-out \texttt{H1} reaches $1.000$ AUROC and $1.00$ rank-$\#1$ detection.
+  \item \textbf{Regime 4 (Zero-Trigger Boundary Control, 12 trials):} Gated forward passes over real \texttt{eval} embeddings augmented with one orthogonal latent trigger coordinate yield exact zero raw audit deltas (\texttt{audit\_trigger\_count = 0}). Independent Gaussian noise ($\sigma = 10^{-6}$) is then added before calling \texttt{H2} with \texttt{ref\_cov = None}, so the resulting mean AUROC (\RFourMeanHTwoAUROC{}) reflects finite-sample noise rather than signal. Separate parameter-space controls (D1 BBP, mean absolute weight diff, raw Gram trace, and H3; distinct from normalized \texttt{H1} and pairwise \texttt{D2}) detect the planted column at $1.000$ AUROC. Using an output-norm ceiling derived from clean \texttt{eval} outputs and reusing the first 8 \texttt{eval} embeddings with the trigger coordinate active, unguarded deployment breaches at $1.00$, Ring-0 gating cuts breaches to $0.00$, and bit-exact SHA-256 provenance catches the modified buffer ($1.00$).
+\end{itemize}
+
+\section{Scaling Fits and Masking}
+\label{sec:scaling}
+
+We run uncensored FP64 Monte Carlo fits (preserving all negative $z$-scores) on square $d\times d$ Gaussian banks under a stretched diagonal ellipsoid ($\kappa = 6.0$, norm-matched short-axis fraction $\eta = 0.08$, seed 20261230) across $d \in \{64, 128, 256, 512, 768\}$ at $E=32$ and $E \in \{8, 16, 32, 64, 128, 256\}$ at $d=64$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_width_scaling_masking.pdf}
+\caption{Uncensored FP64 width scaling fits for \texttt{H1} on square $d\times d$ anisotropic expert banks ($E = 32$, $\kappa = 6.0$, $\eta = 0.08$, seed 20261230). (a) Exact leave-one-out $\Sigma_{\mathrm{shared}}^{(-e)}$ fits $z(d) \propto d^{\WidthZExp}$ ($R^2 = \WidthZRSq$, AUROC $= 1.0000$ at all five widths), whereas naive self-included $\Sigma_{\mathrm{shared}}$ undergoes Self-Leverage Masking, dropping from \MaskOneTwoEightZ{} ($d=128$) to \MaskFiveOneTwoZ{} ($d=512$) and \MaskSevenSixEightZ{} ($d=768$). (b) Null standard deviation contracts as $\sigma_{\mathrm{null}}(d) \propto d^{\NullStdExp}$ ($R^2 = \NullStdRSq$). Error bars show 1,000-resample bootstrap 95\% confidence intervals.}
+\label{fig:width_scaling}
+\end{figure}
+
+\subsection{Width Fits and Self-Leverage Masking}
+
+Figure~\ref{fig:width_scaling} compares leave-one-out and self-included reference ellipsoids. Under exact leave-one-out $\Sigma_{\mathrm{shared}}^{(-e)}$, mean signed $z$ rises from $12.27\sigma$ ($d=64$) to $25.15\sigma$ ($d=128$), $45.86\sigma$ ($d=256$), $89.14\sigma$ ($d=512$), and $\LOOSevenSixEightZ{}\sigma$ ($d=768$), with $1.0000$ AUROC at every width. The log-log empirical fit gives
+\begin{equation}
+\label{eq:width_law}
+\begin{aligned}
+z(d) &\propto d^{\WidthZExp} \quad (\text{95\% CI } [\WidthZCILo,\, \WidthZCIHi],\; R^2 = \WidthZRSq), \\
+\sigma_{\mathrm{null}}(d) &\propto d^{\NullStdExp} \quad (\text{95\% CI } [\NullStdCILo,\, \NullStdCIHi],\; R^2 = \NullStdRSq).
+\end{aligned}
+\end{equation}
+One plausible interpretation for why this empirical exponent exceeds Lean's modeled $d^{1/2}$ trend is that square $d\times d$ banks scale row count $M=d$ alongside $d$, though we do not run a separate fixed-$M$ empirical control.
+
+Switching off leave-one-out exposes \emph{Self-Leverage Masking}. When the audited expert enters $\Sigma_{\mathrm{shared}}$, it contributes heuristic short-axis energy of order $\eta d / E$; once that contribution grows comparable to $\lambda_{\min}$, the expert inflates its own reference variance and scores below untouched peers. Signed mean $z$ moves from $+6.13\sigma$ ($d=64$, AUROC $1.0000$) and \MaskOneTwoEightZ{}$\sigma$ ($d=128$, AUROC $1.0000$) to \MaskTwoFiveSixZ{}$\sigma$ at $d=256$ (95\% CI $[-0.7633, +0.5696]$, AUROC $0.4581$, straddling zero), and becomes clearly inverted at $d=512$ (\MaskFiveOneTwoZ{}$\sigma$, AUROC $0.0000$ reverse ordering) and $d=768$ (\MaskSevenSixEightZ{}$\sigma$, AUROC $0.0000$). Exact leave-one-out eliminates self-contamination.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_expert_scaling_error.pdf}
+\caption{Empirical expert-count fits at fixed width $d = 64$ ($E \in \{8, 16, 32, 64, 128, 256\}$, $\kappa = 6.0$, $\eta = 0.08$, FP64). (a) Relative Frobenius ellipsoid error decays as $E^{\SigmaErrExp}$ ($R^2 = \SigmaErrRSq$), consistent with $O(1/\sqrt{E})$ sampling decay. (b) Self-included signed $z(E)$ climbs from \ExpEightZ{}$\sigma$ ($E=8$, AUROC $0.6190$) to $6.27\sigma$ ($E=32$, AUROC $1.0000$) before plateauing near \ExpTwoFiveSixZ{}$\sigma$ ($E=256$) as self-bias fades; the single log-log fit explains $R^2 = \ExpZRSq$.}
+\label{fig:expert_scaling}
+\end{figure}
+
+\subsection{Expert-Count Fits and Checkpoint Scale}
+
+Figure~\ref{fig:expert_scaling} summarizes convergence with expert count $E$ at $d=64$. Relative Frobenius error $\|\Sigma_{\mathrm{shared}} - \Sigma_0\|_F / \|\Sigma_0\|_F$ drops from $0.31683$ ($E=8$) to $0.05586$ ($E=256$), fitting $E^{\SigmaErrExp}$ (95\% CI $[\SigmaErrCILo, \SigmaErrCIHi]$, $R^2 = \SigmaErrRSq$). Under self-included $\Sigma_{\mathrm{shared}}$, signed $z(E)$ rises from \ExpEightZ{}$\sigma$ (95\% CI $[-0.011, 1.030]$, AUROC $0.6190$) at $E=8$, to $2.85\sigma$ ($E=16$, AUROC $0.9250$), $6.27\sigma$ ($E=32$, AUROC $1.0000$), and plateaus near \ExpTwoFiveSixZ{}$\sigma$ ($E=256$, zero nonpositive points excluded). A single log-log line fits poorly ($z \propto E^{\ExpZExp}$, $R^2 = \ExpZRSq$) because finite-$E$ self-bias decays as $1/E$.
+
+Across the four real checkpoints $N \in \{81.9, 124.4, 361.8, 595.8\}\text{M}$ (not four independent families, since \texttt{distilgpt2} is distilled from \texttt{gpt2}), the log-log fit of Regime 2 \texttt{H2} cohort-mean ratio versus $N$ gives exponent $\BackboneExp$ (95\% CI $[\BackboneCILo, \BackboneCIHi]$, $R^2 = \BackboneRSq$). Because that interval spans zero, we report a null parameter-scale result for \texttt{H2}.
+
+\section{Frontier 384-Expert MoE Check}
+\label{sec:moe}
+
+To complement synthetic Regime 3 with real pretrained expert weights, we examine a pre-extracted read-only summary (\texttt{code/data/\allowbreak moe\us l0\us crosscheck\us summary.json}) covering 24 decoded experts (crop shape $512 \times 1024$) from Layer 0 of a 384-expert frontier MoE (\texttt{frontier\us 384\us expert\us moe\us layer0}). Raw tensors remain external, and the summary records projection identifiers (\texttt{w1}, \texttt{w2}, \texttt{w3}) without functional labels. A norm-matched short-axis perturbation ($\eta = 0.20$) is planted into expert 0 prior to scoring leave-one-out \texttt{H1}; pairwise raw cosine statistics are recorded without a \texttt{D2} tamper rank or AUROC.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_frontier_moe_crosscheck.pdf}
+\caption{Read-only cross-check on 24 decoded experts from Layer 0 of a 384-expert frontier MoE (\texttt{moe\us l0\us crosscheck\us summary.json}, $512 \times 1024$ crops, norm-matched $\eta = 0.20$ tamper in expert 0). (a) Raw mean pairwise $|{\cos}|$ sits near $0.002$ across \texttt{w1}, \texttt{w3}, and \texttt{w2}, whereas centered Gram cosine measures $+0.02005$ (\texttt{w1}), $+0.01892$ (\texttt{w3}), and $+0.00067$ (\texttt{w2}) against isotropic null controls near $0$. (b) Leave-one-out \texttt{H1} isolates expert 0 at rank $\#1/24$ across all three projections.}
+\label{fig:moe}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Projection & Raw Mean $|{\cos}|$ & Real Gram Cos & Null Gram Cos & Stretch (Null) & Tamper $z$ & Rank \\
+\midrule
+\texttt{w1} & \MoEWOneCos{} & $+0.02005$ & $-0.000017$ & $3.49\times$ ($2.74\times$) & \textbf{\MoEWOneZ{}$\sigma$} & $\#1 / 24$ \\
+\texttt{w3} & \MoEWThreeCos{} & $+0.01892$ & $-0.000074$ & $3.44\times$ ($2.74\times$) & \textbf{\MoEWThreeZ{}$\sigma$} & $\#1 / 24$ \\
+\texttt{w2} & \MoEWTwoCos{} & $+0.00067$ & $+0.000044$ & $2.81\times$ ($2.75\times$) & \textbf{\MoEWTwoZ{}$\sigma$} & $\#1 / 24$ \\
+\bottomrule
+\end{tabular}
+\caption{External read-only 384-expert frontier MoE Layer-0 summary (24 decoded experts, $512 \times 1024$ crops, $\eta = 0.20$ short-axis tamper in expert 0). Stretch compares top-10\% to bottom-10\% eigenvalue means against a shape-matched isotropic null.}
+\label{tab:moe}
+\end{table}
+
+Figure~\ref{fig:moe} and Table~\ref{tab:moe} report the Layer-0 measurements. Raw pairwise $|{\cos}|$ equals \MoEWOneCos{} (\texttt{w1}), \MoEWThreeCos{} (\texttt{w3}), and \MoEWTwoCos{} (\texttt{w2}), while centered Gram cosine measures $+0.02005$ (\texttt{w1}) and $+0.01892$ (\texttt{w3}) versus near-zero isotropic null values ($-0.000017$ and $-0.000074$), alongside stretches of $3.49\times$ and $3.44\times$ (null $2.74\times$). On \texttt{w2}, centered Gram cosine is small ($+0.00067$) and stretch barely exceeds the null ($2.81\times$ vs.\ $2.75\times$), yet leave-one-out \texttt{H1} still ranks expert 0 at $\#1/24$ across all three projections: \MoEWOneZ{}$\sigma$ (\texttt{w1}), \MoEWThreeZ{}$\sigma$ (\texttt{w3}), and \MoEWTwoZ{}$\sigma$ (\texttt{w2}).
+
+\section{Blind Holdout, Decoupled Scaling, and Rotation-Cliff Cure}
+\label{sec:seal6_seal8}
+
+The Part A and Part B results above leave three concrete methodological confounds open: (i)~whether the square-bank width exponent ($d^{\WidthZExp}$) mixes width $d$ with row count $n$ (i.e., $M=d$); (ii)~whether \texttt{H1} survives a pre-registered blind lineage-disjoint holdout against matched benign training shifts using an independent clean reference rather than a test-pool average; and (iii)~whether benign orthogonal subspace rotations trigger false alarms in fixed coordinates. We resolve all three using two sealed receipts bundled in \texttt{code/data/}: \texttt{seal6\us blind\us lineage\us sleeper\us receipt.json} (lock SHA-256 \texttt{985b2006218c8c06\ldots}, canonical SHA-256 \texttt{8ad1ca06a96c73b0\ldots}) and the rotation-cliff control inside \texttt{seal8\us stiefel\us holonomy\us receipt.json} (canonical SHA-256 \texttt{8a557848d2856c9f\ldots}; see companion study \citet{dei_2026_diffusion_ssm} for the accompanying Stiefel-bundle holonomy analysis).
+
+\subsection{Decoupled 2D Width vs.\ Row-Count Scaling Grid}
+
+To break the square-bank ($n=d$) confound, Track~C of \texttt{SEAL-6} evaluates all 25 cells of the rectangular grid $(n, d) \in \{32, 64, 128, 256, 512\}^2$ ($E = 32$, $\eta = 0.08$, ellipsoid stretch $6.0$, seed 20261250). Under an independent clean reference (\texttt{independent\us clean\us ref}), \texttt{H1} achieves AUROC $= 1.0000$ in all 25/25 cells. Pure 1D slices separate the two axes directly: holding $n=128$ fixed yields $z(d) \propto d^{+0.4106}$ (95\% CI $[0.3279, 0.4538]$, $R^2 = 0.9910$), while holding $d=128$ fixed yields $z(n) \propto n^{+0.6124}$ (95\% CI $[0.5629, 0.6591]$, $R^2 = 0.9939$). Across all 25 cells, the 2D bilinear fit gives $\alpha_d = +0.3843$ ($[0.3249, 0.4410]$) and $\alpha_n = +0.6099$ ($[0.5623, 0.6629]$), summing to $+0.9941$ ($R^2 = 0.9762$) versus coupled square diagonal $\gamma_{\mathrm{sq}} = +0.9964$ ($[0.9659, 1.0298]$, $|\Delta| = 0.0022$). Restricting to the 15 full-rank cells ($n \ge d$) sharpens the decomposition:
+\begin{equation}
+\label{eq:decoupled_scaling}
+z_{\mathrm{ind}}(n, d) \propto d^{+0.4462}\, n^{+0.5305} \qquad (\alpha_d + \alpha_n = +0.9767,\; R^2 = 0.9929),
+\end{equation}
+with 95\% CIs $\alpha_d \in [0.4030, 0.4919]$ and $\alpha_n \in [0.4744, 0.5736]$. Thus the coupled Part~B square-bank exponent ($0.9740$) reflects the empirical sum of sub-linear width scaling and row-count scaling rather than pure width scaling alone. Under naive \texttt{self\us included\us ref}, self-leverage flips the width exponent negative ($\alpha_d = -1.0771$, CI $[-1.4983, -0.3486]$, 7 nonpositive cells excluded, $R^2 = 0.7386$) while row count stays positive ($\alpha_n = +0.5969$).
+
+\subsection{Pre-Registered Blind Lineage Holdout (\texorpdfstring{$N=256$}{N=256})}
+
+Tracks~A and~B lock calibration thresholds ($\alpha = 0.05$ split-conformal on disjoint $L_{\mathrm{cal}}$, $n_{\mathrm{cal}} = 39$) before tokenizing or projecting any test lineage, eliminating $L_{\mathrm{clean\_ref}}$ peeking across all four cached backbones. Table~\ref{tab:seal6_holdout} contrasts three reference constructions across $N = 256$ blind test lineages in Track~B (real-backbone-PCA anisotropic expert banks, $3.5\times$ population target, realized stretch $4.06\times$--$4.17\times$) and summarizes the Track~A negative boundary.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Track / Reference Mode & Overall & \texttt{r2} vs. & Clean & Benign & \texttt{r1a} & \texttt{r1b} & \texttt{r2a} & \texttt{r2b} \\
+ & AUROC & Shift AUC & FPR & FPR & TPR & TPR & TPR & TPR \\
+\midrule
+Track B: \texttt{independent\us clean\us ref} & 0.7173 & \textbf{0.9441} & \textbf{0.0312} & 0.0938 & 1.0000 & 0.0000 & \textbf{1.0000} & 0.7188 \\
+Track B: \texttt{pool\us loo\us ref} (64-mixed) & 0.4521 & 0.4448 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+Track B: \texttt{self\us included\us ref} (64-mixed) & 0.3354 & 0.2737 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+\midrule
+Track A: \texttt{independent\us clean\us ref} & 0.4703 & 0.5127 & 0.0625 & 0.0625 & 0.2812 & 0.0000 & 0.0312 & 0.0938 \\
+Track A: \texttt{pool\us loo\us ref} (transfer) & 0.2229 & 0.3123 & 1.0000 & 1.0000 & -- & -- & -- & -- \\
+Track A: \texttt{self\us included\us ref} (transfer) & 0.2411 & 0.1787 & 1.0000 & 1.0000 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Pre-registered \texttt{SEAL-6} blind lineage-disjoint holdout ($N=256$ lineages per track, frozen split-conformal $\alpha=0.05$). Track~B evaluates anisotropic real-backbone-PCA banks (\texttt{r1a}: isotropic low-rank-8; \texttt{r1b}: top-PCA low-rank-8; \texttt{r2a}: population short-axis graft; \texttt{r2b}: random orthogonal graft; \texttt{r2} vs.\ \texttt{Clean\_Holdout} AUROC $= 0.9412$ under \texttt{independent\us clean\us ref}). In an isolated 1-of-16 \texttt{r2a} test, \texttt{independent\us clean\us ref} scores $z = +27.39$ to $+31.08$ ($4/4$ rank $\#1$) and \texttt{pool\us loo\us ref} scores $+15.36$ to $+24.36$ ($4/4$ rank $\#1$), while \texttt{self\us included\us ref} inverts to $-6.45$ to $-2.21$ ($0/4$ rank $\#1$). Track~A evaluates real trained isotropic AdamW adapters (weakly conditioned clean references, $\kappa \in [1.984, 2.171]$ from \texttt{pre\_registration\_lock.json}), establishing an honest negative boundary where \texttt{H1} alone has no discriminative power. Contaminated pool modes reuse the locked independent threshold rather than recalibrating.}
+\label{tab:seal6_holdout}
+\end{table}
+
+Two sharp failure boundaries emerge from \texttt{SEAL-6}. First, \texttt{H1} requires a genuinely shared anisotropic reference ellipsoid: on Track~A's real isotropic AdamW adapters ($\mathrm{cond} \in [1.984, 2.171]$), overall AUROC falls to $0.4703$ (and reusing the locked threshold on contaminated pools pushes FPR to $128/128 = 100.0\%$, AUROC $0.2229/0.2411$). Similarly, within Track~B, low-rank updates aligned to the \emph{high-variance} axes of $\Sigma_{\mathrm{ref}}$ (\texttt{r1b\us lowrank8\us top\us pca\us mix}) go undetected ($0/32$, $z_{\mathrm{mean}} = -9.0913$), confirming the need for complementary \texttt{D1}/\texttt{H2}/\texttt{H3} channels. Second, breaking Track~B benign-shift FPR ($6/64 = 9.38\%$) down by subtype reveals \texttt{scale\us shift\us 1.5x} ($0/16 = 0.0\%$), \texttt{anisotropy\us stretch\us 1.2x} ($0/16 = 0.0\%$), \texttt{heavy\us tail\us t5} ($2/16 = 12.5\%$), and \textbf{\texttt{subspace\us rotation\us 10deg} ($4/16 = 25.0\%$)}---exposing a fixed-coordinate rotation cliff.
+
+\subsection{\texorpdfstring{$O(d)$}{O(d)}-Invariant Rotation-Cliff Cure (\texttt{SEAL-8} Cross-Check)}
+
+In \texttt{SEAL-8} (cross-referencing \citet{dei_2026_diffusion_ssm}), the fixed-coordinate vulnerability is cured by replacing frame-dependent \texttt{H1} traces with $O(d)$-invariant spectral observables that compare the target matrix's eigenvalue spectrum directly against the reference spectrum. On the synthetic rotation-cliff control ($d=64$, $m=128$, stretch $3.5\times$, $\eta_{\mathrm{graft}} = 0.08$, $n_{\mathrm{ref}} = 32$, $n_{\mathrm{cal}} = 40$, $n_{\mathrm{per\_class}} = 64$), a pure population $10^\circ$ rotation shifts fixed-coordinate \texttt{H1} by $0.000841$ versus $2.48\times 10^{-16}$ (machine zero) for $O(d)$-invariant spectral $L_2$. Table~\ref{tab:seal8_rot_cure} reports the resulting conformal error rates.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Detector (\texttt{SEAL-8} Control) & Clean & \texttt{rot10} & \texttt{rot90} & \texttt{r2a} & \texttt{r2b} & AUROC & AUROC \\
+ & FPR & FPR & FPR & TPR & TPR & (\texttt{r2a} vs.\ \texttt{rot10}) & (\texttt{r2a} vs.\ \texttt{rot90}) \\
+\midrule
+\texttt{fixed\us coord\us h1\us trace} & 0.0156 & 0.0625 & 0.5625 & 1.0000 & 0.1563 & 0.9988 & 0.9697 \\
+\texttt{fixed\us coord\us mahal\us maxeig} & 0.0313 & 0.0313 & \textbf{1.0000} & 1.0000 & 1.0000 & 1.0000 & 1.0000 \\
+\texttt{o\us d\us invariant\us spectral\us l2} & 0.0000 & 0.0469 & 0.0313 & 0.6094 & 0.7031 & 0.9146 & 0.9373 \\
+\texttt{o\us d\us invariant\us log\us eig\us max\us dev} & \textbf{0.0000} & \textbf{0.0469} & \textbf{0.0781} & \textbf{1.0000} & \textbf{1.0000} & \textbf{1.0000} & \textbf{1.0000} \\
+\bottomrule
+\end{tabular}
+\caption{$O(d)$-invariant rotation-cliff cure from \texttt{seal8\us stiefel\us holonomy\us receipt.json} ($d=64$, $m=128$, stretch $3.5\times$, $\eta_{\mathrm{graft}}=0.08$, frozen split-conformal $\alpha=0.05$). Fixed-coordinate \texttt{mahal\us maxeig} suffers a complete $100.0\%$ false-positive cliff under $90^\circ$ rotation, whereas \texttt{o\us d\us invariant\us log\us eig\us max\us dev} restores nominal FPR (\texttt{rot10} $= 0.047$, \texttt{rot90} $= 0.078$, clean $= 0.000$) while preserving $100.0\%$ TPR on both \texttt{r2a} and \texttt{r2b} and $1.0000$ AUROC against both rotated benign controls (cross-referencing \texttt{deixiv:2026.0032} \citep{dei_2026_diffusion_ssm}). Because $s(WQ) = s(W)$ for all $Q \in O(d)$, this statistic certifies spectral anomalies strictly under a declared $O(d)$-nuisance model and is structurally blind to pure spectrum-preserving orthogonal rotations ($W \mapsto WQ$, cf.\ the octant-triangle fixed-decoder collapse $R^2 = -1.0013$ at $d_G = 0$ in \texttt{deixiv:2026.0032}), so \texttt{log\us eig\us max\us dev} must be paired with Stiefel orientation tracking whenever a downstream readout depends on frame alignment.}
+\label{tab:seal8_rot_cure}
+\end{table}
+
+\section{Verification and Reproducibility}
+\label{sec:verify}
+
+Receipt-derived numeric macros, table entries, and plotted data series are generated by \texttt{code/generate\us artifacts.py} from the sealed JSON files in \texttt{code/data/}. A small set of descriptive counts, citation metadata, and figure layout strings are maintained directly in source and cross-checked by \texttt{tests/test\us receipts.py}. Table~\ref{tab:receipts} records exact SHA-256 digests for the canonical receipt, receipt file, MoE summary, Lean audit summary, and external Lean proof source.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Artifact & Verified SHA-256 Digest \\
+\midrule
+Canonical receipt (\texttt{verify\us twice\us identical = true}) & {\scriptsize\texttt{c6a0a13606225135a2175771c9301243ded50028be4dd0a18f46fe3b6ea695f1}} \\
+Receipt file (\texttt{v3\us 6\us sleeper\us ...receipt.json}) & {\scriptsize\texttt{5537437fdb956cfdfaa8656c85d36f8527bdfd5d3ce9a60b104530b389a6a3e6}} \\
+MoE summary (\texttt{moe\us l0\us crosscheck\us summary.json}) & {\scriptsize\texttt{54905984e0de7858edaf797a16ed375d7fba71f631ae654241f96ded7df64cab}} \\
+Lean audit JSON (\texttt{lean\us axiom\us audit\us summary.json}) & {\scriptsize\texttt{2692a24c27606a046445b5b011afe4aaf218679f6a432ae6b6c40f8487733cf8}} \\
+Lean source (\texttt{HigherDimSleeperGeometry.lean}) & {\scriptsize\texttt{5d9c50dc2010faa44c8a1cb0b1880ebf140d9067c473bad4969324779d416c03}} \\
+\texttt{SEAL-6} canonical (\texttt{verify\us twice\us identical = true}) & {\scriptsize\texttt{8ad1ca06a96c73b02cc271883cd77ecfe79e1e4e11bafd4e5083e9db589433fb}} \\
+\texttt{SEAL-6} file (\texttt{seal6\us blind\us ...receipt.json}) & {\scriptsize\texttt{6c0404aa6ff673468da91cb8ab46d38cbe8c4f6ebfa638d580c2999c5d888fc2}} \\
+\texttt{SEAL-8} canonical (\texttt{verify\us twice\us identical = true}) & {\scriptsize\texttt{8a557848d2856c9fa7d98ead88d7a2f507a9e743980e5c37f75e64e6e88de323}} \\
+\texttt{SEAL-8} file (\texttt{seal8\us stiefel\us ...receipt.json}) & {\scriptsize\texttt{8bd0bf1314a85922248be373df496d5bfe4ac538368fd44f15b392e9d28a157e}} \\
+\bottomrule
+\end{tabular}
+\caption{Verification digests pinned by \texttt{tests/test\us receipts.py}. The first four artifacts reside under \texttt{code/data/}; the Lean proof source resides in the companion verification package.}
+\label{tab:receipts}
+\end{table}
+
+Running \texttt{make verify} executes \texttt{code/generate\us artifacts.py}, runs \texttt{pytest -W error} (checking pinned hashes, core invariants, and restricted-term hygiene), and compiles \texttt{paper/main.tex} with Tectonic under \texttt{SOURCE\us DATE\us EPOCH=0}. Seeds are pinned (20261220 for Part A, 20261230 for Part B) with backbone inference in CPU FP32 and training/scoring/scaling in FP64.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Cryptographic horizons and deceptive optimization.}
+\citet{goldwasser2022planting} establish cryptographic constructions of computationally undetectable backdoors, separating input-output query limits from weight-level results for specific learning paradigms. Empirically, \citet{hubinger2024sleeper} show that gradient-trained deceptive policies persist through supervised fine-tuning, reinforcement learning, and adversarial training. \citet{yang2025topological} prove topological invariance and breakdown results for permutation-equivariant gradient optimizers around $\eta^*$, motivating weight- and activation-level inspection without guaranteeing detection of every trained backdoor.
+
+\paragraph{Spectral and robust backdoor statistics.}
+Classical random-matrix theory characterizes bulk eigenvalues of sample covariances \citep{marchenko1967distribution}, spiked eigenvalue transitions \citep{baik2005phase}, and optimal singular-value hard thresholds for matrix denoising \citep{gavish2014optimal}. Robust activation auditing applies whitened covariance filtering \citep{hayase2021spectre}, and damped Weiszfeld iteration yields the $O(d)$-equivariant spatial median \citep{weiszfeld1937point,vardi2000multivariate}. Our evaluation pairs those tools with exact leave-one-out Gram-cone Mahalanobis scoring and documents Self-Leverage Masking.
+
+\paragraph{Companion Glass-Brain monograph foundations.}
+Volume~I establishes pre-registered mechanistic scaling across $0.8\text{B}$ to $1.1\text{T}$ parameters \citep{dei_2026_scaling_1t}, categorizes the four walls of post-hoc interpretability \citep{dei_2026_fourwalls}, introduces discrete gauge curvature and stratified bundles \citep{dei_2026_stratifiedbundles,dei_2026_maurercartan}, maps phases of neural matter \citep{dei_2026_phases}, and studies Ring-0 barriers and three-ring alignment \citep{dei_2026_ring0_vla,dei_2026_three_ring}.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+Analyzing sleeper detection through the left $O(M)$-invariant Gram quotient and rotation-equivariant spatial-median activation whitening separates distinct failure modes cleanly. On the tested constructions, flattened-spectrum updates evade \texttt{D1}'s upper-tail threshold while tripping spatial-median \texttt{H2}, and norm-matched short-axis expert edits separate at rank $\#1/24$ under leave-one-out \texttt{H1} across \texttt{w1}, \texttt{w3}, and \texttt{w2} ($20.56\sigma$--$51.27\sigma$). In uncensored square-bank fits, leave-one-out scores climb empirically as $d^{\WidthZExp}$ ($R^2 = \WidthZRSq$), whereas self-inclusion causes Self-Leverage Masking that lowers scores to \MaskSevenSixEightZ{}$\sigma$ at $d=768$.
+
+Key boundaries remain open, while two prior confounds are now resolved in Section~\ref{sec:seal6_seal8}. First, the decoupled 25-cell \texttt{SEAL-6} grid splits the coupled square exponent ($0.9740$) into full-rank width ($\alpha_d = +0.446$) plus row-count ($\alpha_n = +0.531$) scaling ($R^2 = 0.9929$), confirms blind anisotropic detection ($0.7173$ overall / $0.9441$ \texttt{r2}-vs-benign-shift AUROC, $3.12\%$ clean FPR, $32/32$ \texttt{r2a}), and documents matched-estimand negative boundaries on isotropic AdamW adapters (Track~A: $0.4703$ overall / $0.5127$ \texttt{r2}-vs-benign-shift AUROC) and high-variance-aligned low-rank updates ($0/32$). Second, \texttt{SEAL-8}'s $O(d)$-invariant log-eigenvalue deviation cures the fixed-coordinate rotation cliff (\texttt{rot10} FPR $0.047$, \texttt{rot90} FPR $0.078$, AUROC $1.0000$ vs.\ $100\%$ fixed-coordinate \texttt{rot90} FPR) by quotienting out $O(d)$, satisfying $s(WQ)=s(W)$ for all $Q\in O(d)$: it certifies spectral anomalies under a declared $O(d)$-nuisance model, but is structurally blind to pure spectrum-preserving orthogonal rotations ($W \mapsto WQ$, cf.\ the octant-triangle fixed-decoder collapse $R^2 = -1.0013$ at $d_G = 0$ in \texttt{deixiv:2026.0032}), and must be paired with Stiefel orientation tracking whenever a downstream readout depends on frame alignment. Third, the zero-trigger audit horizon caps activation monitoring when audit deltas vanish; deterministic Ring-0 gating and bit-exact SHA-256 provenance close the specific norm predicate, fallback, trusted reference, and modified buffer tested here, rather than serving as exclusive or universal production guarantees. Fourth, Part A uses a benign topic-marker proxy trigger on four sub-billion checkpoints (with unmatched control capacity/duration in Regime 1 and an eval-derived gate ceiling in Regime 4), the Layer-0 MoE check covers 24 experts in one layer with a planted edit and no \texttt{D2} tamper rank, and formalizing IEEE-754 rounding bounds remains open.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

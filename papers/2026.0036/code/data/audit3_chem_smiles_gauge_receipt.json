@@ -1,0 +1,379 @@
+{
+  "audit_id": "audit3_chem_smiles_gauge",
+  "canonical_sha256": "cad4938de61c4f6eff50ac1eea66dc73aaf9f6db86476a6a0ae2ff3525ad8068",
+  "dataset_provenance": {
+    "bbbp_sha256": "d07a38487aeac5cee5508413e468043ef3097451d2a112701c2d60be9ec6b662",
+    "bbbp_url": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv",
+    "clintox_sha256": "7324a84a180ad9068d3847677c85d58e8432e82b3ae6ac95cf0e98b3a58d9697",
+    "clintox_url": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/clintox.csv.gz",
+    "n_bbbp": 128,
+    "n_clintox": 128,
+    "n_gauge_molecules": 64
+  },
+  "graph_invariant_control_morgan_fp": {
+    "max_drift": 0.0,
+    "mean_cosine": 1.0,
+    "min_cosine": 1.0,
+    "n_pairs": 320
+  },
+  "hardware": {
+    "allow_tf32_cudnn": false,
+    "allow_tf32_matmul": false,
+    "cuda_version": "13.0",
+    "device": "cuda:0",
+    "gpu_name": "Tesla T4",
+    "gpu_total_gib": 14.56,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130"
+  },
+  "mode": "live_gpu",
+  "models": {
+    "chemberta_77m_mtr": {
+      "bbbp_vs_clintox_shear": {
+        "final_layer_angle_deg": 87.34743443928379,
+        "final_layer_bbbp_auroc": 0.8313492063492064,
+        "final_layer_clintox_auroc": 0.6805555555555556,
+        "layers": [
+          {
+            "abs_cosine": 0.1863034907445548,
+            "angle_deg": 79.26286176248436,
+            "bbbp_test_auroc": 0.7698412698412699,
+            "clintox_test_auroc": 0.7400793650793651,
+            "layer": 0,
+            "signed_cosine": 0.1863034907445548
+          },
+          {
+            "abs_cosine": 0.1792368501667099,
+            "angle_deg": 79.67468834920297,
+            "bbbp_test_auroc": 0.7083333333333334,
+            "clintox_test_auroc": 0.7996031746031746,
+            "layer": 1,
+            "signed_cosine": 0.1792368501667099
+          },
+          {
+            "abs_cosine": 0.021113509257967625,
+            "angle_deg": 88.79019513292863,
+            "bbbp_test_auroc": 0.8313492063492064,
+            "clintox_test_auroc": 0.7718253968253969,
+            "layer": 2,
+            "signed_cosine": -0.021113509257967625
+          },
+          {
+            "abs_cosine": 0.046279466574705684,
+            "angle_deg": 87.34743443928379,
+            "bbbp_test_auroc": 0.8313492063492064,
+            "clintox_test_auroc": 0.6805555555555556,
+            "layer": 3,
+            "signed_cosine": 0.046279466574705684
+          }
+        ],
+        "mean_angle_deg": 83.76879492097494,
+        "n_layers_incl_emb": 4
+      },
+      "hf_model_id": "DeepChem/ChemBERTa-77M-MTR",
+      "n_gauge_molecules": 64,
+      "n_gauge_pairs": 320,
+      "op6b_layer_fragility": {
+        "layers": [
+          {
+            "frobenius_norm_sq": 58524.30800135582,
+            "layer": 0,
+            "live_mse": 4.975782559261499e-07,
+            "op6b_pred_mse": 4.3055759744373677e-07,
+            "rel_err": 0.1346937043252956
+          },
+          {
+            "frobenius_norm_sq": 62980.19146176877,
+            "layer": 1,
+            "live_mse": 1.085088995066474e-06,
+            "op6b_pred_mse": 1.0841671302036919e-06,
+            "rel_err": 0.0008495753500161057
+          },
+          {
+            "frobenius_norm_sq": 32047.810428011613,
+            "layer": 2,
+            "live_mse": 5.716294149605742e-06,
+            "op6b_pred_mse": 6.142440258303129e-06,
+            "rel_err": 0.07454936669534043
+          }
+        ],
+        "median_rel_err": 0.07454936669534043,
+        "n_layers": 3,
+        "naive_fro_norm_vs_live_mse": {
+          "n": 3,
+          "pearson_r": -0.9721452757015576,
+          "spearman_rho": -0.5
+        },
+        "op6b_vs_live_mse": {
+          "n": 3,
+          "pearson_r": 0.9999984096391593,
+          "spearman_rho": 1.0
+        },
+        "target_space": "regression_logits"
+      },
+      "op6b_smiles_stability": {
+        "canon_vs_rand_corr": {
+          "n": 3,
+          "pearson_r": 0.9995887591878417,
+          "spearman_rho": 1.0
+        },
+        "mean_rel_fragility_drift": 1.080816340924102
+      },
+      "param_count": 3504055,
+      "smiles_gauge_breaking": {
+        "bbbp_probe_prediction_flip_rate": 0.2,
+        "cls_cosine_mean": 0.7207063705825995,
+        "cls_cosine_min": 0.07478857813465684,
+        "logit_rel_drift_max": 1.862781047821045,
+        "logit_rel_drift_mean": 0.7519542438909411,
+        "mean_pool_cosine_mean": 0.8937298706335554,
+        "mean_pool_cosine_min": 0.17484311607744563,
+        "mean_pool_cosine_p05": 0.6458650921877536,
+        "mean_pool_frac_below_090": 0.34375,
+        "mean_pool_frac_below_099": 0.9375
+      }
+    },
+    "molformer_xl": {
+      "bbbp_vs_clintox_shear": {
+        "final_layer_angle_deg": 86.26385009746834,
+        "final_layer_bbbp_auroc": 0.7876984126984127,
+        "final_layer_clintox_auroc": 0.8928571428571429,
+        "layers": [
+          {
+            "abs_cosine": 0.032852260573942575,
+            "angle_deg": 88.11736537253537,
+            "bbbp_test_auroc": 0.7559523809523809,
+            "clintox_test_auroc": 0.7738095238095238,
+            "layer": 0,
+            "signed_cosine": 0.032852260573942575
+          },
+          {
+            "abs_cosine": 0.10437319308613936,
+            "angle_deg": 84.00894525617974,
+            "bbbp_test_auroc": 0.748015873015873,
+            "clintox_test_auroc": 0.7936507936507936,
+            "layer": 1,
+            "signed_cosine": -0.10437319308613936
+          },
+          {
+            "abs_cosine": 0.10942111437660866,
+            "angle_deg": 83.71805356435507,
+            "bbbp_test_auroc": 0.7123015873015873,
+            "clintox_test_auroc": 0.8174603174603174,
+            "layer": 2,
+            "signed_cosine": -0.10942111437660866
+          },
+          {
+            "abs_cosine": 0.08524195300244881,
+            "angle_deg": 85.11006174756666,
+            "bbbp_test_auroc": 0.7738095238095238,
+            "clintox_test_auroc": 0.7083333333333334,
+            "layer": 3,
+            "signed_cosine": -0.08524195300244881
+          },
+          {
+            "abs_cosine": 0.05954725188290349,
+            "angle_deg": 86.58617425488205,
+            "bbbp_test_auroc": 0.746031746031746,
+            "clintox_test_auroc": 0.8035714285714286,
+            "layer": 4,
+            "signed_cosine": -0.05954725188290349
+          },
+          {
+            "abs_cosine": 0.005476728446228614,
+            "angle_deg": 89.68620500578835,
+            "bbbp_test_auroc": 0.7678571428571429,
+            "clintox_test_auroc": 0.7996031746031746,
+            "layer": 5,
+            "signed_cosine": -0.005476728446228614
+          },
+          {
+            "abs_cosine": 0.033811719099249,
+            "angle_deg": 88.06236188277684,
+            "bbbp_test_auroc": 0.7638888888888888,
+            "clintox_test_auroc": 0.8055555555555556,
+            "layer": 6,
+            "signed_cosine": -0.033811719099249
+          },
+          {
+            "abs_cosine": 0.02501598188955291,
+            "angle_deg": 88.56654028114149,
+            "bbbp_test_auroc": 0.7698412698412699,
+            "clintox_test_auroc": 0.8412698412698413,
+            "layer": 7,
+            "signed_cosine": -0.02501598188955291
+          },
+          {
+            "abs_cosine": 0.020514522853178223,
+            "angle_deg": 88.82452196281886,
+            "bbbp_test_auroc": 0.7936507936507936,
+            "clintox_test_auroc": 0.8670634920634921,
+            "layer": 8,
+            "signed_cosine": 0.020514522853178223
+          },
+          {
+            "abs_cosine": 0.08662983103764554,
+            "angle_deg": 85.03024692562929,
+            "bbbp_test_auroc": 0.8472222222222222,
+            "clintox_test_auroc": 0.8829365079365079,
+            "layer": 9,
+            "signed_cosine": 0.08662983103764554
+          },
+          {
+            "abs_cosine": 0.043818171378283845,
+            "angle_deg": 87.48859961483497,
+            "bbbp_test_auroc": 0.7956349206349206,
+            "clintox_test_auroc": 0.9067460317460317,
+            "layer": 10,
+            "signed_cosine": 0.043818171378283845
+          },
+          {
+            "abs_cosine": 0.0026244768063514103,
+            "angle_deg": 89.84962838294219,
+            "bbbp_test_auroc": 0.8333333333333334,
+            "clintox_test_auroc": 0.871031746031746,
+            "layer": 11,
+            "signed_cosine": 0.0026244768063514103
+          },
+          {
+            "abs_cosine": 0.06516191508115025,
+            "angle_deg": 86.26385009746834,
+            "bbbp_test_auroc": 0.7876984126984127,
+            "clintox_test_auroc": 0.8928571428571429,
+            "layer": 12,
+            "signed_cosine": 0.06516191508115025
+          }
+        ],
+        "mean_angle_deg": 87.02404264222454,
+        "n_layers_incl_emb": 13
+      },
+      "hf_model_id": "ibm/MoLFormer-XL-both-10pct",
+      "n_gauge_molecules": 64,
+      "n_gauge_pairs": 320,
+      "op6b_layer_fragility": {
+        "layers": [
+          {
+            "frobenius_norm_sq": 3308.573481078607,
+            "layer": 0,
+            "live_mse": 0.00010904653874667077,
+            "op6b_pred_mse": 0.00011358971594427378,
+            "rel_err": 0.04166273638595171
+          },
+          {
+            "frobenius_norm_sq": 3508.1496329057973,
+            "layer": 1,
+            "live_mse": 0.0007497590583935809,
+            "op6b_pred_mse": 0.0010697023523409768,
+            "rel_err": 0.42672814735029696
+          },
+          {
+            "frobenius_norm_sq": 3772.0921654708204,
+            "layer": 2,
+            "live_mse": 0.00017331948018503115,
+            "op6b_pred_mse": 0.00018428920056861567,
+            "rel_err": 0.06329190678320486
+          },
+          {
+            "frobenius_norm_sq": 4192.967303655272,
+            "layer": 3,
+            "live_mse": 0.00032119054840301897,
+            "op6b_pred_mse": 0.0004015826578445839,
+            "rel_err": 0.250294131758484
+          },
+          {
+            "frobenius_norm_sq": 4334.209554780771,
+            "layer": 4,
+            "live_mse": 0.00023512835308913327,
+            "op6b_pred_mse": 0.0002624528538189269,
+            "rel_err": 0.11621099867711558
+          },
+          {
+            "frobenius_norm_sq": 4721.187268887505,
+            "layer": 5,
+            "live_mse": 0.0002878915465029115,
+            "op6b_pred_mse": 0.00031504736443656957,
+            "rel_err": 0.09432655548079251
+          },
+          {
+            "frobenius_norm_sq": 5076.013515748309,
+            "layer": 6,
+            "live_mse": 0.00044173312688442385,
+            "op6b_pred_mse": 0.0004732687273214076,
+            "rel_err": 0.07139061690801103
+          },
+          {
+            "frobenius_norm_sq": 5181.423488263323,
+            "layer": 7,
+            "live_mse": 0.0006165502139934971,
+            "op6b_pred_mse": 0.0006602689863966579,
+            "rel_err": 0.07090869715215435
+          },
+          {
+            "frobenius_norm_sq": 5409.963355499005,
+            "layer": 8,
+            "live_mse": 0.0008978838153946714,
+            "op6b_pred_mse": 0.0009607451085471807,
+            "rel_err": 0.0700104981008909
+          },
+          {
+            "frobenius_norm_sq": 5565.3517742854365,
+            "layer": 9,
+            "live_mse": 0.001990483747384928,
+            "op6b_pred_mse": 0.002100712736911512,
+            "rel_err": 0.05537799023548991
+          },
+          {
+            "frobenius_norm_sq": 5938.263608971425,
+            "layer": 10,
+            "live_mse": 0.0031434330744682173,
+            "op6b_pred_mse": 0.0032331713644160255,
+            "rel_err": 0.028547860833012785
+          },
+          {
+            "frobenius_norm_sq": 6235.200595188992,
+            "layer": 11,
+            "live_mse": 0.005805430523484384,
+            "op6b_pred_mse": 0.005936412241092088,
+            "rel_err": 0.02256193008905225
+          }
+        ],
+        "median_rel_err": 0.07045959762652262,
+        "n_layers": 12,
+        "naive_fro_norm_vs_live_mse": {
+          "n": 12,
+          "pearson_r": 0.7369240206428669,
+          "spearman_rho": 0.8321678321678322
+        },
+        "op6b_vs_live_mse": {
+          "n": 12,
+          "pearson_r": 0.9988707356782817,
+          "spearman_rho": 0.9930069930069931
+        },
+        "target_space": "final_hidden_state"
+      },
+      "op6b_smiles_stability": {
+        "canon_vs_rand_corr": {
+          "n": 12,
+          "pearson_r": 0.9735109780581598,
+          "spearman_rho": 0.9580419580419581
+        },
+        "mean_rel_fragility_drift": 0.49570892863399935
+      },
+      "param_count": 44375040,
+      "smiles_gauge_breaking": {
+        "bbbp_probe_prediction_flip_rate": 0.171875,
+        "cls_cosine_mean": 0.7411170538379073,
+        "cls_cosine_min": 0.4578276363414653,
+        "logit_rel_drift_max": null,
+        "logit_rel_drift_mean": null,
+        "mean_pool_cosine_mean": 0.8126833896410733,
+        "mean_pool_cosine_min": 0.5871430436605453,
+        "mean_pool_cosine_p05": 0.666945453690723,
+        "mean_pool_frac_below_090": 0.9,
+        "mean_pool_frac_below_099": 1.0
+      }
+    }
+  },
+  "wall_seconds_info_only": 19.54
+}

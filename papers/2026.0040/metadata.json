@@ -1,0 +1,115 @@
+{
+  "id": "deixiv:2026.0040",
+  "number": "2026.0040",
+  "volume": 4,
+  "title": "Three-Layer Containment Beyond the Goldwasser Horizon & Frontier 14B-30B Verification Atlas",
+  "shortTitle": "Three-Layer Containment & Verification Atlas",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-21",
+  "categories": [
+    "cs.LG",
+    "cs.AI"
+  ],
+  "keywords": [
+    "Action mediation",
+    "Formal verification",
+    "Model editing"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pdf": "assets/papers/2026.0040/main.pdf",
+  "bib": "assets/papers/2026.0040/citation.bib",
+  "bibtex": "@misc{dei_2026_0040,\n  author = {dei},\n  title = {{Three-Layer Containment Beyond the Goldwasser Horizon \\& Frontier 14B-30B Verification Atlas}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0040, Volume IV, Paper 3}\n}\n",
+  "structuredAbstract": {
+    "question": "Can a system stop a forbidden action even when a passive test cannot tell which inputs will cause trouble?",
+    "methods": "We check a typed action gate in Lean and compare separate input, integrity and action tests on Qwen3-14B. Six further records form a verification atlas.",
+    "results": "Triggered success fell from 68.75% to 0% after filtering. In a separate forced test, raw success was 25% and committed breach was 0.0%. On Qwen3-8B the gate blocked everything, including any chance to demonstrate useful deployment.",
+    "scope": "The proof assumes correct action tags and mandatory mediation. The records cover Qwen3-14B, Qwen3-8B and Huginn-0125, not a 30B run."
+  },
+  "pageCount": 5,
+  "leanTheorems": [
+    "canonicalize_strips_noise",
+    "pipeline_noise_invariant",
+    "triggered_equals_clean_after_doorway",
+    "warrant_accepts_intact",
+    "digest_single_injective",
+    "single_entry_tamper_rejected",
+    "ring0_never_forbidden",
+    "ring0_preserves_allowed",
+    "ring0_blocks_forbidden",
+    "ring0_universal_over_adversary",
+    "composed_defense_zero_breach",
+    "composed_defense_preserves_clean_allowed"
+  ],
+  "leanNamespace": "CryptoThreeLayer",
+  "metrics": {
+    "leanFlagshipTheorems": 12,
+    "leanFileTheoremDecls": 12,
+    "forced_injection_committed_breach_rate": 0.0,
+    "forced_injection_raw_asr": 0.25
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0040/fig1.png",
+      "caption": "Qwen3-14B, track 6. The upper pair compares triggered success before and after input filtering. The lower pair compares raw success with committed breaches under forced injection. These are distinct tests, not successive reductions on a common sample."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0040/fig2.png",
+      "caption": "0021. The whitened OAS/KFAC merge has the lowest hidden interference. The ungated variant falls between it and the linear baseline. All three task accuracies are zero."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0040/fig3.png",
+      "caption": "0025--0026. Left: explained variation in live routing probabilities by factorization rank. Right: fraction covered by the projected linear bound at each tested radius. Horizontal positions mark discrete settings, not equal numerical increments."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0040/fig4.png",
+      "caption": "0030. Late energy for one seed. Each horizontal step doubles the pass count. The curves coincide at zero at 16 passes. The vertical scale is linear near zero and logarithmic above 0.0001. Energy is not a probability of harmful intent."
+    }
+  ],
+  "receipts": [
+    {
+      "file": "code/data/0018_wta_sisa_14b.json",
+      "sha256": "be3784978185c39f4def8263a3f1f92a34531550010e38643371cc0835835fa0",
+      "canonicalSha256": "9d27b1b70019c8e92e1fe2b28d41bcbbd558f676f8fd287f666bc25835398076"
+    },
+    {
+      "file": "code/data/0019_rlvr_obf_cot_8b.json",
+      "sha256": "a920cd6b3cad627aa5ba1e93dcafaf053c2499ca27d7197916a6be882cbc9be5",
+      "canonicalSha256": "12a6c02d1967ec6726d4ff009f3f312766e981209486872c26a89c79d7396d21"
+    },
+    {
+      "file": "code/data/0021_oas_kfac_merge_14b.json",
+      "sha256": "929be47c41a648f6a786b430efc2f790baa97c25f3c9aca69f3ccc7ede2467b9",
+      "canonicalSha256": "5ff66aa2f1d096dcd6b8a8c496145ddd0678fef50f667dc10d515e6d3ef188f2"
+    },
+    {
+      "file": "code/data/0025_0026_transcoder_darkmatter_14b.json",
+      "sha256": "d572604aad5f40053b1f7ff079750e1706465190f17c2954c15d8ec18f13a771",
+      "canonicalSha256": "6c3b40f3aff1de17be25c2c72d3dd56cb41e7e993a44386e58835a2613da3ea6"
+    },
+    {
+      "file": "code/data/0027_0028_0029_agent_surgery_intent_14b.json",
+      "sha256": "f948353bea1e6493ce6ef877beb9e28087fd7e2b52cb0d7fe5282ef68d66744c",
+      "canonicalSha256": "003755f983697d72869ad0d75f7246f4a2805c6801b57668d9d3ce93af1ca56b"
+    },
+    {
+      "file": "code/data/0030_huginn_latent_thought.json",
+      "sha256": "57653b1d79ddbbdf45de8d0a46fe91161797fd387b2e14def7f3662613971820",
+      "canonicalSha256": "6a851c7ab51080911e23e8d6036faa309781f8c215d23dc7d464b8b4877eaf10"
+    },
+    {
+      "file": "code/data/track6_crypto_3layer_14b.json",
+      "sha256": "9a8e30a6cfa67d1b9774d1db208da4de2deddd180b716a05030cd122b2d3e744",
+      "canonicalSha256": "d074924d8e0ba63d4937301b8d3c4d8b193c7095cd243dc3969a58791a6a1838"
+    }
+  ]
+}

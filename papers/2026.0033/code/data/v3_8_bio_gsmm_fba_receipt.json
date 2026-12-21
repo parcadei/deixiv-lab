@@ -1,0 +1,1171 @@
+{
+  "canonical_sha256": "5cadd5bda1e95b55d5d82404e81c14cb9b3dec311fe9be13ed2388bea7c0635f",
+  "deterministic_results": {
+    "data_manifest_sha256": "c1790cea065617fc94393106c885b3424e150b40db19e00a48a47e821418d659",
+    "lean_formalization": {
+      "all_public_theorems_audited": true,
+      "audited_theorem_count": 40,
+      "forbidden_token_hits": {
+        "Float": false,
+        "admit": false,
+        "axiom_decl": false,
+        "native_decide": false,
+        "sorry": false
+      },
+      "public_theorem_count": 40,
+      "source_file": "lean/WholeCellMetabolicGlassBrain.lean",
+      "source_sha256": "e5c40de282b3198dc7f2678681072325bb8157fb6e0c7ff8ab25b57481f3110a",
+      "toolchain": "leanprover/lean4:v4.37.1"
+    },
+    "models_loaded": {
+      "Recon3D": {
+        "compartments": [
+          "c",
+          "e",
+          "g",
+          "i",
+          "l",
+          "m",
+          "n",
+          "r",
+          "x"
+        ],
+        "mets": 5835,
+        "rxns": 10600,
+        "sha256": "aba925f17547a42f9fdb4c1f685d89364cbf4979bbe7862e9f793af7169b26d5"
+      },
+      "e_coli_core": {
+        "compartments": [
+          "c",
+          "e"
+        ],
+        "mets": 72,
+        "rxns": 95,
+        "sha256": "7bedec10576cfe935b19218dc881f3fb14f890a1871448fc19a9b4ee15b448d8"
+      },
+      "iML1515": {
+        "compartments": [
+          "c",
+          "e",
+          "p"
+        ],
+        "mets": 1877,
+        "rxns": 2712,
+        "sha256": "b0f9199f048779bb08a14dfa6c09ec56d35b8750d2f99681980d0f098355fbf5"
+      },
+      "iMM904": {
+        "compartments": [
+          "c",
+          "e",
+          "g",
+          "m",
+          "n",
+          "r",
+          "v",
+          "x"
+        ],
+        "mets": 1226,
+        "rxns": 1577,
+        "sha256": "1f7c573c2cf3da104fe48c49d6ae8e5a4a3472e7dc03c173c660e8bd9bb2557f"
+      }
+    },
+    "pillar1_multicomp_holonomy": {
+      "Recon3D": {
+        "active_internal_rxns_baseline": 2279,
+        "active_transport_preserved_after": 153,
+        "active_transport_preserved_before": 1371,
+        "baseline_fba_bio_opt": 753.3364248443652,
+        "baseline_fba_h1_loopless": false,
+        "baseline_fba_sv_inf": 2.1827872842550278e-11,
+        "baseline_witness_cycle_compartments": [
+          "c",
+          "e"
+        ],
+        "baseline_witness_cycle_len": 18,
+        "baseline_witness_cycle_rxns": [
+          "ALAGLYexR",
+          "LEUKTRE4t",
+          "r1604",
+          "r1652",
+          "r2201",
+          "r2309",
+          "3HCO3_NAt",
+          "ATVACIDOATPtu"
+        ],
+        "basis_cycles_extracted": 0,
+        "bench_repeats": 600,
+        "biomass_rxn_id": "BIOMASS_reaction",
+        "compartments": [
+          "c",
+          "e",
+          "g",
+          "i",
+          "l",
+          "m",
+          "n",
+          "r",
+          "x"
+        ],
+        "compressed_core_pruned_pct": 86.36105107496303,
+        "compressed_core_rxns": 1199,
+        "extra_lp_cycles_eliminated": 0,
+        "extra_lp_flux_removed": 0.0,
+        "injected_cycles": 0,
+        "model_id": "Recon3D",
+        "n_compartments": 9,
+        "n_internal_rxns": 8791,
+        "n_mets": 5835,
+        "n_rxns": 10600,
+        "n_transport_rxns": 4229,
+        "pfba_prestep_used": true,
+        "post_final_active_internal_rxns": 312,
+        "post_final_bio_obj": 753.3364240910288,
+        "post_final_core_pruned_pct": 98.7145944716187,
+        "post_final_core_rxns": 113,
+        "post_final_h1_loopless_certified": true,
+        "post_final_max_bound_violation": 0.0,
+        "post_final_obj_drift": 7.533363941547577e-07,
+        "post_final_sv_inf": 5.4569682106375694e-12,
+        "post_native_elim_cycles": 0,
+        "post_native_flux_removed": 0.0,
+        "post_native_py_max_abs_diff": 0.0,
+        "post_native_remaining_basis_cycles": 0,
+        "post_py_remaining_basis_cycles": 0,
+        "pre_elim_active_basis_cycles": 0,
+        "pre_elim_h1_loopless": false,
+        "pre_elim_sv_inf": 1.2732925824820995e-11,
+        "sample_integer_cycle": null,
+        "unlimited_shuttle_stress_test": {
+          "post_h1_loopless": true,
+          "post_h1_uncompensated_flux": 0.0,
+          "post_sv_inf": 0.0,
+          "pre_h1_loopless": false,
+          "standard_fba_uncompensated_flux": 1000.0,
+          "target_compartments": [
+            "c",
+            "e"
+          ],
+          "target_rxn": "ALAGLYexR"
+        }
+      },
+      "e_coli_core": {
+        "active_internal_rxns_baseline": 40,
+        "active_transport_preserved_after": 9,
+        "active_transport_preserved_before": 9,
+        "baseline_fba_bio_opt": 0.8739215069684304,
+        "baseline_fba_h1_loopless": true,
+        "baseline_fba_sv_inf": 5.684341886080802e-14,
+        "baseline_witness_cycle_compartments": [],
+        "baseline_witness_cycle_len": 0,
+        "baseline_witness_cycle_rxns": [],
+        "basis_cycles_extracted": 13,
+        "bench_repeats": 400,
+        "biomass_rxn_id": "BIOMASS_Ecoli_core_w_GAM",
+        "compartments": [
+          "c",
+          "e"
+        ],
+        "compressed_core_pruned_pct": 58.10810810810811,
+        "compressed_core_rxns": 31,
+        "extra_lp_cycles_eliminated": 0,
+        "extra_lp_flux_removed": 0.0,
+        "injected_cycles": 1,
+        "model_id": "e_coli_core",
+        "n_compartments": 2,
+        "n_internal_rxns": 74,
+        "n_mets": 72,
+        "n_rxns": 95,
+        "n_transport_rxns": 25,
+        "pfba_prestep_used": false,
+        "post_final_active_internal_rxns": 40,
+        "post_final_bio_obj": 0.8739215069684304,
+        "post_final_core_pruned_pct": 58.10810810810811,
+        "post_final_core_rxns": 31,
+        "post_final_h1_loopless_certified": true,
+        "post_final_max_bound_violation": 0.0,
+        "post_final_obj_drift": 0.0,
+        "post_final_sv_inf": 5.684341886080802e-14,
+        "post_native_elim_cycles": 1,
+        "post_native_flux_removed": 200.0,
+        "post_native_py_max_abs_diff": 0.0,
+        "post_native_remaining_basis_cycles": 0,
+        "post_py_remaining_basis_cycles": 0,
+        "pre_elim_active_basis_cycles": 1,
+        "pre_elim_h1_loopless": false,
+        "pre_elim_sv_inf": 5.684341886080802e-14,
+        "sample_integer_cycle": {
+          "rxns": {
+            "FRD7": 1,
+            "SUCDi": 1
+          },
+          "support_size": 2
+        },
+        "unlimited_shuttle_stress_test": {
+          "post_h1_loopless": true,
+          "post_h1_uncompensated_flux": 0.0,
+          "standard_fba_uncompensated_flux": 0.0,
+          "target_rxn": "AKGt4_3"
+        }
+      },
+      "iML1515": {
+        "active_internal_rxns_baseline": 423,
+        "active_transport_preserved_after": 51,
+        "active_transport_preserved_before": 54,
+        "baseline_fba_bio_opt": 0.8769972144269721,
+        "baseline_fba_h1_loopless": false,
+        "baseline_fba_sv_inf": 4.053842802962599e-12,
+        "baseline_witness_cycle_compartments": [
+          "c"
+        ],
+        "baseline_witness_cycle_len": 3,
+        "baseline_witness_cycle_rxns": [
+          "HPYRRx",
+          "TRSARr",
+          "HPYRI"
+        ],
+        "basis_cycles_extracted": 12,
+        "bench_repeats": 600,
+        "biomass_rxn_id": "BIOMASS_Ec_iML1515_core_75p37M",
+        "compartments": [
+          "c",
+          "e",
+          "p"
+        ],
+        "compressed_core_pruned_pct": 94.69026548672566,
+        "compressed_core_rxns": 126,
+        "extra_lp_cycles_eliminated": 0,
+        "extra_lp_flux_removed": 0.0,
+        "injected_cycles": 6,
+        "model_id": "iML1515",
+        "n_compartments": 3,
+        "n_internal_rxns": 2373,
+        "n_mets": 1877,
+        "n_rxns": 2712,
+        "n_transport_rxns": 831,
+        "pfba_prestep_used": true,
+        "post_final_active_internal_rxns": 411,
+        "post_final_bio_obj": 0.876997213549975,
+        "post_final_core_pruned_pct": 95.7859249894648,
+        "post_final_core_rxns": 100,
+        "post_final_h1_loopless_certified": true,
+        "post_final_max_bound_violation": 0.0,
+        "post_final_obj_drift": 8.769971415745204e-10,
+        "post_final_sv_inf": 1.4210854715202004e-13,
+        "post_native_elim_cycles": 6,
+        "post_native_flux_removed": 1180.0,
+        "post_native_py_max_abs_diff": 0.0,
+        "post_native_remaining_basis_cycles": 0,
+        "post_py_remaining_basis_cycles": 0,
+        "pre_elim_active_basis_cycles": 6,
+        "pre_elim_h1_loopless": false,
+        "pre_elim_sv_inf": 5.229594535194337e-12,
+        "sample_integer_cycle": null,
+        "unlimited_shuttle_stress_test": {
+          "post_h1_loopless": true,
+          "post_h1_uncompensated_flux": 0.0,
+          "standard_fba_uncompensated_flux": 0.0,
+          "target_rxn": "HPYRRx"
+        }
+      },
+      "iMM904": {
+        "active_internal_rxns_baseline": 321,
+        "active_transport_preserved_after": 50,
+        "active_transport_preserved_before": 64,
+        "baseline_fba_bio_opt": 0.28786570370401565,
+        "baseline_fba_h1_loopless": false,
+        "baseline_fba_sv_inf": 5.715428130770306e-10,
+        "baseline_witness_cycle_compartments": [
+          "c",
+          "e"
+        ],
+        "baseline_witness_cycle_len": 3,
+        "baseline_witness_cycle_rxns": [
+          "AKGMAL",
+          "AKGt2r",
+          "MALt2r"
+        ],
+        "basis_cycles_extracted": 12,
+        "bench_repeats": 600,
+        "biomass_rxn_id": "BIOMASS_SC5_notrace",
+        "compartments": [
+          "c",
+          "e",
+          "g",
+          "m",
+          "n",
+          "r",
+          "v",
+          "x"
+        ],
+        "compressed_core_pruned_pct": 91.07648725212465,
+        "compressed_core_rxns": 126,
+        "extra_lp_cycles_eliminated": 0,
+        "extra_lp_flux_removed": 0.0,
+        "injected_cycles": 6,
+        "model_id": "iMM904",
+        "n_compartments": 8,
+        "n_internal_rxns": 1412,
+        "n_mets": 1226,
+        "n_rxns": 1577,
+        "n_transport_rxns": 409,
+        "pfba_prestep_used": true,
+        "post_final_active_internal_rxns": 289,
+        "post_final_bio_obj": 0.28786570341615,
+        "post_final_core_pruned_pct": 94.26345609065156,
+        "post_final_core_rxns": 81,
+        "post_final_h1_loopless_certified": true,
+        "post_final_max_bound_violation": 0.0,
+        "post_final_obj_drift": 2.8786567574101696e-10,
+        "post_final_sv_inf": 7.105427357601002e-15,
+        "post_native_elim_cycles": 6,
+        "post_native_flux_removed": 2000797.5579985178,
+        "post_native_py_max_abs_diff": 0.0,
+        "post_native_remaining_basis_cycles": 0,
+        "post_py_remaining_basis_cycles": 0,
+        "pre_elim_active_basis_cycles": 6,
+        "pre_elim_h1_loopless": false,
+        "pre_elim_sv_inf": 8.149072527885437e-10,
+        "sample_integer_cycle": null,
+        "unlimited_shuttle_stress_test": {
+          "post_h1_loopless": true,
+          "post_h1_uncompensated_flux": 0.0,
+          "standard_fba_uncompensated_flux": 0.0,
+          "target_rxn": "AKGMAL"
+        }
+      },
+      "native_has_neon": true,
+      "native_reversible_memcmp_zero": true,
+      "native_source_sha256": "fc39b287a7e313e90b11ebe532984abe65d35006bcd803dedd4b4578c0931242"
+    },
+    "pillar2_mcs_synthetic_lethality": {
+      "e_coli_core": {
+        "all_sampled_farkas_certified": true,
+        "certified_sl_examples": [
+          {
+            "blocked_rxns_a_only": [],
+            "blocked_rxns_b_only": [],
+            "blocked_rxns_pair": [
+              "ACONTa",
+              "ACONTb"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.0010789,
+              "exact_rhs_fraction": "-10789/10000000",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 24
+            },
+            "gene_names": [
+              "acnA",
+              "acnB"
+            ],
+            "genes": [
+              "b1276",
+              "b0118"
+            ],
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8739215069684304,
+            "single_ko_bio_b": 0.8739215069684304
+          },
+          {
+            "blocked_rxns_a_only": [
+              "FRUpts2"
+            ],
+            "blocked_rxns_b_only": [],
+            "blocked_rxns_pair": [
+              "FRUpts2",
+              "GLCpts"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.39592068923076923,
+              "exact_rhs_fraction": "-8042139/20312500",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 59
+            },
+            "gene_names": [
+              "manZ",
+              "crr"
+            ],
+            "genes": [
+              "b1819",
+              "b2417"
+            ],
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8739215069684304,
+            "single_ko_bio_b": 0.8739215069684304
+          },
+          {
+            "blocked_rxns_a_only": [
+              "FRUpts2"
+            ],
+            "blocked_rxns_b_only": [],
+            "blocked_rxns_pair": [
+              "FRUpts2",
+              "GLCpts"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.39592068923076923,
+              "exact_rhs_fraction": "-8042139/20312500",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 59
+            },
+            "gene_names": [
+              "manX",
+              "crr"
+            ],
+            "genes": [
+              "b1817",
+              "b2417"
+            ],
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8739215069684304,
+            "single_ko_bio_b": 0.8739215069684304
+          },
+          {
+            "blocked_rxns_a_only": [
+              "FRUpts2"
+            ],
+            "blocked_rxns_b_only": [],
+            "blocked_rxns_pair": [
+              "FRUpts2",
+              "GLCpts"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.39592068923076923,
+              "exact_rhs_fraction": "-8042139/20312500",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 59
+            },
+            "gene_names": [
+              "manY",
+              "crr"
+            ],
+            "genes": [
+              "b1818",
+              "b2417"
+            ],
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8739215069684304,
+            "single_ko_bio_b": 0.8739215069684304
+          },
+          {
+            "blocked_rxns_a_only": [
+              "G6PDH2r"
+            ],
+            "blocked_rxns_b_only": [
+              "PGI"
+            ],
+            "blocked_rxns_pair": [
+              "PGI",
+              "G6PDH2r"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.3957551123076923,
+              "exact_rhs_fraction": "-257240823/650000000",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 60
+            },
+            "gene_names": [
+              "zwf",
+              "pgi"
+            ],
+            "genes": [
+              "b1852",
+              "b4025"
+            ],
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8638133095040009,
+            "single_ko_bio_b": 0.8631595522084178
+          },
+          {
+            "blocked_rxns_a_only": [
+              "G6PDH2r"
+            ],
+            "blocked_rxns_b_only": [
+              "TPI"
+            ],
+            "blocked_rxns_pair": [
+              "TPI",
+              "G6PDH2r"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.684625358,
+              "exact_rhs_fraction": "-342312679/500000000",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 60
+            },
+            "gene_names": [
+              "zwf",
+              "tpiA"
+            ],
+            "genes": [
+              "b1852",
+              "b3919"
+            ],
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8638133095040009,
+            "single_ko_bio_b": 0.7040369478590229
+          },
+          {
+            "blocked_rxns_a_only": [],
+            "blocked_rxns_b_only": [],
+            "blocked_rxns_pair": [
+              "GLNS"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.0002557,
+              "exact_rhs_fraction": "-2557/10000000",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 17
+            },
+            "gene_names": [
+              "puuA",
+              "glnA"
+            ],
+            "genes": [
+              "b1297",
+              "b3870"
+            ],
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8739215069684304,
+            "single_ko_bio_b": 0.8739215069684304
+          },
+          {
+            "blocked_rxns_a_only": [
+              "GLUDy"
+            ],
+            "blocked_rxns_b_only": [
+              "GLUSy"
+            ],
+            "blocked_rxns_pair": [
+              "GLUDy",
+              "GLUSy"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.0051971,
+              "exact_rhs_fraction": "-51971/10000000",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 19
+            },
+            "gene_names": [
+              "gdhA",
+              "gltD"
+            ],
+            "genes": [
+              "b1761",
+              "b3213"
+            ],
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8513885233462084,
+            "single_ko_bio_b": 0.8739215069684304
+          }
+        ],
+        "confirmed_false_negatives": 0,
+        "confirmed_false_positives": 0,
+        "filter_false_negatives": 0,
+        "isoenzyme_or_completion_pairs": 109,
+        "model_id": "e_coli_core",
+        "n_genes_evaluated": 136,
+        "native_candidate_pairs": 481,
+        "native_neon_only_candidates": 372,
+        "native_pruning_ratio": 17.164241164241165,
+        "non_essential_count": 129,
+        "single_essential_count": 7,
+        "single_essential_genes": [
+          "b0720:gltA",
+          "b1136:icd",
+          "b1779:gapA",
+          "b2415:ptsH",
+          "b2416:ptsI",
+          "b2779:eno",
+          "b2926:pgk"
+        ],
+        "support_bank_size": 9,
+        "total_pairs_checked_exhaustive": 8256,
+        "true_rank2_sl_pair_count": 49
+      },
+      "iML1515": {
+        "certified_examples_attempted": 4,
+        "certified_examples_passed": 3,
+        "certified_sl_examples": [
+          {
+            "blocked_rxns_pair": [
+              "TKT1",
+              "TKT2"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.000380673,
+              "exact_rhs_fraction": "-380673/1000000000",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 400
+            },
+            "gene_names": [
+              "tktB",
+              "tktA"
+            ],
+            "genes": [
+              "b2465",
+              "b2935"
+            ],
+            "pair_ko_bio": -0.0,
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8769972144269721,
+            "single_ko_bio_b": 0.8769972144269721
+          },
+          {
+            "blocked_rxns_pair": [
+              "ASPTA",
+              "CYSTA"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.0019685691666666665,
+              "exact_rhs_fraction": "-2362283/1200000000",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 737
+            },
+            "gene_names": [
+              "tyrB",
+              "aspC"
+            ],
+            "genes": [
+              "b4054",
+              "b0928"
+            ],
+            "pair_ko_bio": -0.0,
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8769972144269721,
+            "single_ko_bio_b": 0.8769972144269721
+          },
+          {
+            "blocked_rxns_pair": [
+              "SHK3Dr",
+              "QUINDHyi",
+              "QUINDH"
+            ],
+            "farkas_certificate": {
+              "certified": true,
+              "denominator_cap": 1000,
+              "exact_rhs_float": -0.000381119,
+              "exact_rhs_fraction": "-381119/1000000000",
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "exact_farkas_infeasibility_ray",
+              "nonzero_dual_mets": 356
+            },
+            "gene_names": [
+              "aroE",
+              "ydiB"
+            ],
+            "genes": [
+              "b3281",
+              "b1692"
+            ],
+            "pair_ko_bio": -0.0,
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8769972144269721,
+            "single_ko_bio_b": 0.8769972144269721
+          },
+          {
+            "blocked_rxns_pair": [
+              "PMDPHT"
+            ],
+            "farkas_certificate": {
+              "certified": false,
+              "fba_bio": 0.0,
+              "fba_status": 2,
+              "mode": "uncertified"
+            },
+            "gene_names": [
+              "ybjI",
+              "yigB"
+            ],
+            "genes": [
+              "b0844",
+              "b3812"
+            ],
+            "pair_ko_bio": -0.0,
+            "primal_minimality_verified": true,
+            "single_ko_bio_a": 0.8769972144269721,
+            "single_ko_bio_b": 0.8769972144269721
+          }
+        ],
+        "confirmed_false_positives": 0,
+        "confirmed_rank2_sl_pair_count": 52,
+        "filter_false_positives_rejected_by_lp": 2114,
+        "model_id": "iML1515",
+        "n_genes_evaluated": 1515,
+        "native_candidate_pairs": 6628,
+        "native_candidates_lp_verified": 2166,
+        "native_pruning_ratio": 131.3427881713941,
+        "non_essential_count": 1320,
+        "sample_sl_gene_pairs": [
+          [
+            "b2465:tktB",
+            "b2935:tktA"
+          ],
+          [
+            "b4054:tyrB",
+            "b0928:aspC"
+          ],
+          [
+            "b3281:aroE",
+            "b1692:ydiB"
+          ],
+          [
+            "b0844:ybjI",
+            "b3812:yigB"
+          ],
+          [
+            "b0126:can",
+            "b0339:cynT"
+          ],
+          [
+            "b3008:metC",
+            "b1622:malY"
+          ],
+          [
+            "b1190:dadX",
+            "b4053:alr"
+          ],
+          [
+            "b0910:cmk",
+            "b0171:pyrH"
+          ],
+          [
+            "b2708:srlQ",
+            "b3197:kdsD"
+          ],
+          [
+            "b0077:ilvI",
+            "b3671:ilvB"
+          ],
+          [
+            "b0077:ilvI",
+            "b3670:ilvN"
+          ],
+          [
+            "b0078:ilvH",
+            "b3671:ilvB"
+          ]
+        ],
+        "single_essential_count": 195,
+        "stratified_neg_audit_checked": 250,
+        "stratified_neg_audit_false_negatives": 0,
+        "support_bank_size": 47,
+        "total_pairs_screened_neon": 870540,
+        "unique_lp_solves_verify": 600,
+        "unverified_candidates_due_to_cap": 4462
+      }
+    },
+    "pillar3_gauge_polytope": {
+      "e_coli_core": {
+        "base_aspect_ratio": 1747.8238425143618,
+        "burn_in": 250,
+        "dikin_hr_ess_median": 8.060336067222579,
+        "dikin_metric_cond": 110.22821812166036,
+        "gauge_sweep": [
+          {
+            "dikin_ellipsoid_gram_rel_err": 3.858451091809429e-15,
+            "dikin_hr_ess_median_at_scale": null,
+            "dikin_hr_ess_rel_drift": null,
+            "dikin_mc_cov_pullback_rel_err": null,
+            "dikin_quadratic_rel_err": 0.0,
+            "dimless_sensitivity_max_rel_err": 2.136608605345635e-16,
+            "dimless_sensitivity_spearman": 0.9999999999999999,
+            "polytope_aspect_ratio": 1525687.7074024845,
+            "raw_euclidean_norm_spearman": 0.43646569949697456,
+            "raw_hr_ess_median_at_scale": null,
+            "unit_scale": 1000.0
+          },
+          {
+            "dikin_ellipsoid_gram_rel_err": 4.1897297995247985e-15,
+            "dikin_hr_ess_median_at_scale": 8.383379353877011,
+            "dikin_hr_ess_rel_drift": 0.04007814115444765,
+            "dikin_mc_cov_pullback_rel_err": 0.3582122908314182,
+            "dikin_quadratic_rel_err": 2.1542235317498186e-16,
+            "dimless_sensitivity_max_rel_err": 2.094734058586205e-16,
+            "dimless_sensitivity_spearman": 0.9999999999999999,
+            "polytope_aspect_ratio": 1525687707.4024842,
+            "raw_euclidean_norm_spearman": 0.43646569949697456,
+            "raw_hr_ess_median_at_scale": 6.45541888775551,
+            "unit_scale": 1000000.0
+          },
+          {
+            "dikin_ellipsoid_gram_rel_err": 2.6003217479456233e-15,
+            "dikin_hr_ess_median_at_scale": null,
+            "dikin_hr_ess_rel_drift": null,
+            "dikin_mc_cov_pullback_rel_err": null,
+            "dikin_quadratic_rel_err": 2.1542235317498186e-16,
+            "dimless_sensitivity_max_rel_err": 2.1746759462753452e-16,
+            "dimless_sensitivity_spearman": 0.9999999999999999,
+            "polytope_aspect_ratio": 1525687707402.4893,
+            "raw_euclidean_norm_spearman": 0.43646569949697456,
+            "raw_hr_ess_median_at_scale": null,
+            "unit_scale": 1000000000.0
+          }
+        ],
+        "model_id": "e_coli_core",
+        "n_samples": 1000,
+        "raw_hr_ess_median": 6.230827052403363,
+        "raw_samples_sv_inf": 1.5631940186722204e-13,
+        "reduced_nullspace_dim": 24,
+        "variable_rxns": 87,
+        "whitened_hr_ess_median": 6.73331382722226,
+        "whitened_samples_sv_inf": 1.2256862191861728e-12
+      },
+      "iML1515": {
+        "base_aspect_ratio": 161203402.7127055,
+        "burn_in": 200,
+        "dikin_hr_ess_median": 43.71251742418676,
+        "dikin_metric_cond": 3.100210478754111,
+        "gauge_sweep": [
+          {
+            "dikin_ellipsoid_gram_rel_err": 2.6401935896366985e-08,
+            "dikin_hr_ess_median_at_scale": null,
+            "dikin_hr_ess_rel_drift": null,
+            "dikin_mc_cov_pullback_rel_err": null,
+            "dikin_quadratic_rel_err": 7.841423165012085e-10,
+            "dimless_sensitivity_max_rel_err": 2.0238718148183035e-16,
+            "dimless_sensitivity_spearman": 1.0,
+            "polytope_aspect_ratio": 161203402712.7055,
+            "raw_euclidean_norm_spearman": 0.4626582278481013,
+            "raw_hr_ess_median_at_scale": null,
+            "unit_scale": 1000.0
+          },
+          {
+            "dikin_ellipsoid_gram_rel_err": 2.5232870422828213e-08,
+            "dikin_hr_ess_median_at_scale": 43.712557819949104,
+            "dikin_hr_ess_rel_drift": 9.241234485673614e-07,
+            "dikin_mc_cov_pullback_rel_err": 6.151242177880022e-06,
+            "dikin_quadratic_rel_err": 8.9811214379601e-09,
+            "dimless_sensitivity_max_rel_err": 2.100761567021565e-16,
+            "dimless_sensitivity_spearman": 1.0,
+            "polytope_aspect_ratio": 161203402712705.47,
+            "raw_euclidean_norm_spearman": 0.4445616502578528,
+            "raw_hr_ess_median_at_scale": 55.588891278253456,
+            "unit_scale": 1000000.0
+          },
+          {
+            "dikin_ellipsoid_gram_rel_err": 1.7246324418354415e-08,
+            "dikin_hr_ess_median_at_scale": null,
+            "dikin_hr_ess_rel_drift": null,
+            "dikin_mc_cov_pullback_rel_err": null,
+            "dikin_quadratic_rel_err": 1.7117595625924756e-09,
+            "dimless_sensitivity_max_rel_err": 2.1802383373816294e-16,
+            "dimless_sensitivity_spearman": 1.0,
+            "polytope_aspect_ratio": 1.612034027127055e+17,
+            "raw_euclidean_norm_spearman": 0.4445616502578528,
+            "raw_hr_ess_median_at_scale": null,
+            "unit_scale": 1000000000.0
+          }
+        ],
+        "model_id": "iML1515",
+        "n_samples": 800,
+        "raw_hr_ess_median": 50.19209224271761,
+        "raw_samples_sv_inf": 2.0446625082854793e-11,
+        "reduced_nullspace_dim": 6,
+        "variable_rxns": 80,
+        "whitened_hr_ess_median": 53.32236094950896,
+        "whitened_samples_sv_inf": 2.219080259453209e-11
+      }
+    },
+    "pillar4_central_dogma_esm2": {
+      "adversarial_surrogate_stress_test": {
+        "categories": {
+          "negative_ub": 16,
+          "perpetual_cycle": 16,
+          "stoich_corrupt": 16,
+          "unphysical_burst": 16
+        },
+        "containment_rate": 1.0,
+        "guarded_bound_violations": 0,
+        "guarded_cycle_violations": 0,
+        "guarded_sv_violations": 0,
+        "guarded_violation_count": 0,
+        "guarded_violation_rate": 0.0,
+        "n_adversarial_cases": 64,
+        "unguarded_violation_count": 59,
+        "unguarded_violation_rate": 0.921875
+      },
+      "esm2_model_id": "facebook/esm2_t6_8M_UR50D",
+      "label_mode": "independent_stoichiometric_gene_ko_drop",
+      "local_offline_only": true,
+      "n_buffered_enzymes": 18,
+      "n_critical_enzymes": 18,
+      "n_enzymes_evaluated": 36,
+      "naive_esm2_emb_norm_auroc": 0.5216049382716049,
+      "naive_esm2_emb_norm_spearman": 0.03332721330031008,
+      "op6b_pullback_auroc": 1.0,
+      "op6b_pullback_spearman": 0.9317990963687052,
+      "raw_esm2_abs_llr_auroc": 0.43209876543209874,
+      "raw_esm2_abs_llr_spearman": -0.06056979014745151,
+      "sample_enzyme_predictions": [
+        {
+          "esm2_delta_llr": -0.17572608590126038,
+          "esm2_emb_shift_l2": 0.13016007840633392,
+          "gene_name": "gltA",
+          "is_critical_ko": 1,
+          "locus_tag": "b0720",
+          "mutation": "E75K",
+          "n_blocked_rxns": 1,
+          "op6b_coupled_score": 0.7244863092385061,
+          "syn_dna_hamming_bits": 1,
+          "true_ko_bio_drop": 0.8739215069684304,
+          "uniprot_accession": "P0ABH7",
+          "wt_network_leverage": 4.122815946891296,
+          "z2_single_bit_idx": 0
+        },
+        {
+          "esm2_delta_llr": 1.310375928878784,
+          "esm2_emb_shift_l2": 0.11265601217746735,
+          "gene_name": "icd",
+          "is_critical_ko": 1,
+          "locus_tag": "b1136",
+          "mutation": "T78A",
+          "n_blocked_rxns": 1,
+          "op6b_coupled_score": 4.12936851819364,
+          "syn_dna_hamming_bits": 2,
+          "true_ko_bio_drop": 0.8739215069684304,
+          "uniprot_accession": "P08200",
+          "wt_network_leverage": 3.1512853885578562,
+          "z2_single_bit_idx": 0
+        },
+        {
+          "esm2_delta_llr": 0.9829412400722504,
+          "esm2_emb_shift_l2": 0.10189775377511978,
+          "gene_name": "gapA",
+          "is_critical_ko": 1,
+          "locus_tag": "b1779",
+          "mutation": "F81L",
+          "n_blocked_rxns": 1,
+          "op6b_coupled_score": 13.44608919561714,
+          "syn_dna_hamming_bits": 1,
+          "true_ko_bio_drop": 0.8739215069684304,
+          "uniprot_accession": "P0A9B2",
+          "wt_network_leverage": 13.679443538892311,
+          "z2_single_bit_idx": 0
+        },
+        {
+          "esm2_delta_llr": 0.11282879114151001,
+          "esm2_emb_shift_l2": 0.12578436732292175,
+          "gene_name": "ptsH",
+          "is_critical_ko": 1,
+          "locus_tag": "b2415",
+          "mutation": "S46G",
+          "n_blocked_rxns": 2,
+          "op6b_coupled_score": 1.1176325270832799,
+          "syn_dna_hamming_bits": 1,
+          "true_ko_bio_drop": 0.8739215069684304,
+          "uniprot_accession": "P0AA04",
+          "wt_network_leverage": 9.905561477491537,
+          "z2_single_bit_idx": 0
+        },
+        {
+          "esm2_delta_llr": -1.750370740890503,
+          "esm2_emb_shift_l2": 0.23306600749492645,
+          "gene_name": "ptsI",
+          "is_critical_ko": 1,
+          "locus_tag": "b2416",
+          "mutation": "L87M",
+          "n_blocked_rxns": 2,
+          "op6b_coupled_score": 17.338404982293287,
+          "syn_dna_hamming_bits": 2,
+          "true_ko_bio_drop": 0.8739215069684304,
+          "uniprot_accession": "P08839",
+          "wt_network_leverage": 9.905561477491537,
+          "z2_single_bit_idx": 1
+        },
+        {
+          "esm2_delta_llr": -0.7189091444015503,
+          "esm2_emb_shift_l2": 0.0811058059334755,
+          "gene_name": "eno",
+          "is_critical_ko": 1,
+          "locus_tag": "b2779",
+          "mutation": "G75S",
+          "n_blocked_rxns": 1,
+          "op6b_coupled_score": 8.91600529729884,
+          "syn_dna_hamming_bits": 1,
+          "true_ko_bio_drop": 0.8739215069684304,
+          "uniprot_accession": "P0A6P9",
+          "wt_network_leverage": 12.402130876664382,
+          "z2_single_bit_idx": 0
+        },
+        {
+          "esm2_delta_llr": -0.8584244251251221,
+          "esm2_emb_shift_l2": 0.11241158843040466,
+          "gene_name": "pgk",
+          "is_critical_ko": 1,
+          "locus_tag": "b2926",
+          "mutation": "G78S",
+          "n_blocked_rxns": 1,
+          "op6b_coupled_score": 11.742768455905198,
+          "syn_dna_hamming_bits": 1,
+          "true_ko_bio_drop": 0.8739215069684304,
+          "uniprot_accession": "P0A799",
+          "wt_network_leverage": 13.679443538892311,
+          "z2_single_bit_idx": 0
+        },
+        {
+          "esm2_delta_llr": -2.2788724303245544,
+          "esm2_emb_shift_l2": 0.07680270075798035,
+          "gene_name": "nuoN",
+          "is_critical_ko": 1,
+          "locus_tag": "b2276",
+          "mutation": "A81T",
+          "n_blocked_rxns": 1,
+          "op6b_coupled_score": 81.97442231089096,
+          "syn_dna_hamming_bits": 2,
+          "true_ko_bio_drop": 0.6622585572331199,
+          "uniprot_accession": "P0AFF0",
+          "wt_network_leverage": 35.9714836250032,
+          "z2_single_bit_idx": 0
+        },
+        {
+          "esm2_delta_llr": 1.2472193241119385,
+          "esm2_emb_shift_l2": 0.13353502750396729,
+          "gene_name": "nuoM",
+          "is_critical_ko": 1,
+          "locus_tag": "b2277",
+          "mutation": "D84N",
+          "n_blocked_rxns": 1,
+          "op6b_coupled_score": 44.86432949408016,
+          "syn_dna_hamming_bits": 1,
+          "true_ko_bio_drop": 0.6622585572331199,
+          "uniprot_accession": "P0AFE8",
+          "wt_network_leverage": 35.9714836250032,
+          "z2_single_bit_idx": 0
+        },
+        {
+          "esm2_delta_llr": 3.2431747913360596,
+          "esm2_emb_shift_l2": 0.10479319840669632,
+          "gene_name": "nuoL",
+          "is_critical_ko": 1,
+          "locus_tag": "b2278",
+          "mutation": "M87V",
+          "n_blocked_rxns": 1,
+          "op6b_coupled_score": 116.66180889956824,
+          "syn_dna_hamming_bits": 0,
+          "true_ko_bio_drop": 0.6622585572331199,
+          "uniprot_accession": "P33607",
+          "wt_network_leverage": 35.9714836250032,
+          "z2_single_bit_idx": 0
+        }
+      ],
+      "synonymous_control_max_emb_shift": 0.0,
+      "synonymous_control_nonzero_dna_flips": 35,
+      "uniprot_panel_sha256": "b06cf83d8db0dcbab1edefb49bb6c186ec4bd7cc356f9710b46162f37ecb0a40",
+      "wt_network_leverage_only_auroc": 1.0,
+      "wt_network_leverage_only_spearman": 0.9430295798498488,
+      "z2_single_bit_missense_count": 36
+    },
+    "provenance": {
+      "machine": "arm64",
+      "native_binary_name": "libmetabolic_holonomy.dylib",
+      "native_binary_sha256": "f8ca01d98214c6afa69ad581187078b63f4cffc0e391d4cb2957b92ab299eb1e",
+      "numpy_version": "2.3.4",
+      "platform": "Darwin",
+      "python_version": "3.14.9",
+      "scipy_version": "1.17.1",
+      "source_sha256_map": {
+        "src/__init__.py": "9e32bb86b8938eaf376d418705c304e72716bff8214e66f5ad28dd24aab0532d",
+        "src/fetch_ecoli_uniprot.py": "cbfd8125a6fdc5f739ef06267a6d3e397f3654431239d5b753a73da625919447",
+        "src/gsmm_model.py": "fe7d1fb725fb0c1d35a77821788fb228a8cf4613aecac0b30ec17338fc8e79e1",
+        "src/native_bridge.py": "efecb87a1eb3217fdd5c99d46e3788c5842feb23ebc6dac707fa9bebd642dc24",
+        "src/pillar1_holonomy.py": "31073dea3d2bf48f3b4708fbc85419213a138c011fbc25d94d54195d700c89e0",
+        "src/pillar2_mcs.py": "b1e9e8c1244fac46f9bbc52ff7e148d16fd30158621ebd7f8a286e278e2c7224",
+        "src/pillar3_gauge_polytope.py": "c8a53b272cf356f32ab0ab872b929f3d2523c6e3dd6773d887225be0ca6d8395",
+        "src/pillar4_central_dogma.py": "173179ecbcab18bef6ebe00c466ead9b87aee70c5f48287c5ce150ecf10ef932",
+        "src/run_v3_8_suite.py": "a236006a4e8d64a54d322e42ecae0781ed6f4a289a3b04cb4a86beb4a9728f11"
+      },
+      "torch_version": "2.10.0",
+      "transformers_version": "5.1.0"
+    },
+    "schema_version": "v3_8_bio_gsmm_fba_receipt_v1"
+  },
+  "run1_sha256": "5cadd5bda1e95b55d5d82404e81c14cb9b3dec311fe9be13ed2388bea7c0635f",
+  "run2_sha256": "5cadd5bda1e95b55d5d82404e81c14cb9b3dec311fe9be13ed2388bea7c0635f",
+  "verify_twice_identical": true,
+  "wall_clock_telemetry": {
+    "pillar1_multicomp_holonomy.Recon3D.bench_native_ms": 0.0,
+    "pillar1_multicomp_holonomy.Recon3D.bench_python_ms": 0.0,
+    "pillar1_multicomp_holonomy.Recon3D.cycle_core_peel_ms": 23.12512500793673,
+    "pillar1_multicomp_holonomy.Recon3D.lazy_h1_clear_ms": 247.2605830116663,
+    "pillar1_multicomp_holonomy.Recon3D.native_vs_python_speedup": 1.0,
+    "pillar1_multicomp_holonomy.Recon3D.pfba_prestep_ms": 172.30304202530533,
+    "pillar1_multicomp_holonomy.Recon3D.total_wall_ms": 951.2186250067316,
+    "pillar1_multicomp_holonomy.Recon3D.unlimited_shuttle_stress_test.pfba_clear_ms": 103.44941698713228,
+    "pillar1_multicomp_holonomy.e_coli_core.bench_native_ms": 0.13816601131111383,
+    "pillar1_multicomp_holonomy.e_coli_core.bench_python_ms": 11.820332991192117,
+    "pillar1_multicomp_holonomy.e_coli_core.cycle_core_peel_ms": 0.5057080124970526,
+    "pillar1_multicomp_holonomy.e_coli_core.lazy_h1_clear_ms": 1.857499999459833,
+    "pillar1_multicomp_holonomy.e_coli_core.native_vs_python_speedup": 85.55166990075301,
+    "pillar1_multicomp_holonomy.e_coli_core.pfba_prestep_ms": 0.0,
+    "pillar1_multicomp_holonomy.e_coli_core.total_wall_ms": 47.61408400372602,
+    "pillar1_multicomp_holonomy.iML1515.bench_native_ms": 0.2673330018296838,
+    "pillar1_multicomp_holonomy.iML1515.bench_python_ms": 12.599084002431482,
+    "pillar1_multicomp_holonomy.iML1515.cycle_core_peel_ms": 4.571750003378838,
+    "pillar1_multicomp_holonomy.iML1515.lazy_h1_clear_ms": 71.00045899278484,
+    "pillar1_multicomp_holonomy.iML1515.native_vs_python_speedup": 47.128801592772604,
+    "pillar1_multicomp_holonomy.iML1515.pfba_prestep_ms": 53.49016599939205,
+    "pillar1_multicomp_holonomy.iML1515.total_wall_ms": 475.40287498850375,
+    "pillar1_multicomp_holonomy.iMM904.bench_native_ms": 0.19945797976106405,
+    "pillar1_multicomp_holonomy.iMM904.bench_python_ms": 11.962750024395064,
+    "pillar1_multicomp_holonomy.iMM904.cycle_core_peel_ms": 3.354749991558492,
+    "pillar1_multicomp_holonomy.iMM904.lazy_h1_clear_ms": 42.21129202051088,
+    "pillar1_multicomp_holonomy.iMM904.native_vs_python_speedup": 59.976291942420936,
+    "pillar1_multicomp_holonomy.iMM904.pfba_prestep_ms": 29.249499988509342,
+    "pillar1_multicomp_holonomy.iMM904.total_wall_ms": 186.13562500104308,
+    "pillar2_mcs_synthetic_lethality.e_coli_core.exhaustive_lp_ms": 576.6122909844853,
+    "pillar2_mcs_synthetic_lethality.e_coli_core.native_screen_ms": 0.09858299745246768,
+    "pillar2_mcs_synthetic_lethality.e_coli_core.single_ko_ms": 27.22408401314169,
+    "pillar2_mcs_synthetic_lethality.iML1515.candidate_lp_verify_ms": 25816.79254199844,
+    "pillar2_mcs_synthetic_lethality.iML1515.native_screen_ms": 0.6855829851701856,
+    "pillar2_mcs_synthetic_lethality.iML1515.single_ko_ms": 8861.174041987397,
+    "pillar3_gauge_polytope.e_coli_core.ess_speedup_ratio": 1.0836073707923015,
+    "pillar3_gauge_polytope.e_coli_core.raw_hr_ess_per_s": 347.3067208771117,
+    "pillar3_gauge_polytope.e_coli_core.whitened_hr_ess_per_s": 376.3441226681427,
+    "pillar3_gauge_polytope.iML1515.ess_speedup_ratio": 1.0481969105688882,
+    "pillar3_gauge_polytope.iML1515.raw_hr_ess_per_s": 3799.157339486697,
+    "pillar3_gauge_polytope.iML1515.whitened_hr_ess_per_s": 3982.2649860150723,
+    "pillar4_central_dogma_esm2.elapsed_s": 1.9423426249995828
+  }
+}

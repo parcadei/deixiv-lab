@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Metric & Seed 11 & Seed 29 & Seed 47 & Mean $\pm$ Std \\
+\midrule
+Deep pass-4 accuracy & 0.234 & 0.078 & 0.156 & $0.156 \pm 0.064$ \\
+Deep pass-16 accuracy & 0.406 & 0.164 & 0.188 & $0.253 \pm 0.109$ \\
+Deep pass-32 accuracy & 0.594 & 0.219 & 0.195 & $0.336 \pm 0.183$ \\
+Deep pass-64 accuracy & 0.859 & 0.234 & 0.281 & $0.458 \pm 0.284$ \\
+Control pass-4 accuracy & 0.523 & 0.211 & 1.000 & $0.578 \pm 0.324$ \\
+Control pass-64 accuracy & 0.539 & 0.211 & 1.000 & $0.583 \pm 0.324$ \\
+Deep surgery-16 comm. & 0.887 & 0.257 & 0.333 & $0.492 \pm 0.281$ \\
+Control surgery-16 comm. & 0.099 & 0.176 & 0.067 & $0.114 \pm 0.046$ \\
+Deep surgery-32 comm. & 0.805 & 0.216 & 0.341 & $0.454 \pm 0.253$ \\
+Control surgery-32 comm. & 0.049 & 0.189 & 0.073 & $0.104 \pm 0.061$ \\
+Final true-class prob.* AUROC & 0.787 & 0.520 & 0.000 & $0.436 \pm 0.327$ \\
+Full-state (48D) unit-delta eRank & 0.881 & 0.999 & 0.591 & $0.824 \pm 0.172$ \\
+Gap-augmented cert.* AUROC & 0.992 & 0.930 & 0.969 & $0.964 \pm 0.026$ \\
+Slot-0 (24D) eRank $\times$ JS AUROC & 1.000 & 1.000 & 1.000 & $1.000 \pm 0.000$ \\
+\bottomrule
+\end{tabular}

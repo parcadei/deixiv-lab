@@ -1,0 +1,159 @@
+paper_id: "deixiv:2026.0009"
+title: "The Glass Brain Engineering Standard: 14 Formal Cross-Domain Laws, Mechanistic Airworthiness, and Bit-Exact Reversible Surgical Editing"
+short_title: "Glass Brain Engineering Standard"
+author: "dei (@parcadei)"
+date: "2026-12-19"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  sdk_atlas:
+    path: "../../experiments/glassbrain_sdk/src/glassbrain/data/atlas_reference.json"
+  sdk_diff_gpt2_distilgpt2:
+    path: "code/data/gpt2_distilgpt2_diff.json"
+  sdk_diff_builtin_self:
+    path: "code/data/builtin_self_diff.json"
+  prereg_125m:
+    path: "../../experiments/glassbrain_125m_ab/PREREGISTRATION.json"
+  qwen08b_graft:
+    path: "../../experiments/glassbrain_qwen08b_graft/evidence/live_qwen08b_receipt.json"
+  d1_kalman_hyperbolic:
+    path: "../../experiments/gb_math_kalman_hyperbolic/receipts/d1_kalman_hyperbolic_receipt.json"
+  d2_kernel_resistance_sheaf:
+    path: "../../experiments/gb_math_kernel_resistance_sheaf/receipts/d2_kernel_resistance_sheaf_receipt.json"
+  d3_ifc_bisim_bragg:
+    path: "../../experiments/gb_math_ifc_bisim_bragg/receipts/d3_ifc_bisim_bragg_receipt.json"
+  d4_wave2_math:
+    path: "../../experiments/gb_math_commutator_tomography_tropical_kramers/receipts/d4_wave2_math_receipt.json"
+  d5_wave3_math:
+    path: "../../experiments/gb_math_cegar_arep_ecc_bongard/receipts/d5_wave3_math_receipt.json"
+  e1_rl_reward_hack:
+    path: "../../experiments/gb_rl_reward_hack_monitor/receipts/e1_rl_reward_hack_receipt.json"
+  e2_bio_esm2:
+    path: "../../experiments/gb_bio_esm2_interp/receipts/e2_bio_esm2_receipt.json"
+  stage1_live_l4:
+    path: "../../experiments/glassbrain_125m_ab/runs/stage1_live_l4/ab_result.json"
+  trackb_2_5b_h100:
+    path: "../../experiments/glassbrain_125m_ab/runs/full_2_5b_h100/ab_result_2_5b.json"
+  trackb_cooldown_2_625b_l4:
+    path: "../../experiments/glassbrain_125m_ab/runs/cooldown_2_625b_l4/ab_result_2_625b_cooldown.json"
+    sha256: "c717af5e312ffe40f28d886e1561431f727dc6352efba290607d84337ba47099"
+  trackb_bf16_pe_forensics:
+    path: "../../experiments/glassbrain_125m_ab/receipts/bf16_pe_explosion_forensics.json"
+  trackb_canary100_opt1:
+    path: "../../experiments/glassbrain_125m_ab/receipts/canary100_option1_untouched_fence0.json"
+  trackb_canary100_opt2:
+    path: "../../experiments/glassbrain_125m_ab/receipts/canary100_option2_sanitized_fp32pe.json"
+  trackb_canary350_opt2:
+    path: "../../experiments/glassbrain_125m_ab/receipts/canary350_option2_sanitized_fp32pe.json"
+  seal3_gpt2_pareto:
+    path: "code/data/seal3_gpt2_pareto_receipt.json"
+    canonical_sha256: "791ff005f1edd23c4dd74169389e7a108965cf02cf459093a8c5fa8d3533be46"
+    sha256: "940fe1c5bbaeed63f410cd8f6f1a31baeed027e2632e2bef73aa3c7cbbdea69e"
+
+claims:
+  - id: C-PROVED-01
+    tier: proved
+    statement: "KalmanBalance.lean (Lean 4.37.1, 39 public theorems + 1 private helper, 0 sorry, 0 custom axioms) proves W_o = W_c = Sigma under balanced realization (sufficient condition for zero mode angle), Markov and Hankel trace invariance, and reversed Lorentz Cauchy-Schwarz."
+    receipt: "code/data/receipts.json#lean_summary.files.d1"
+  - id: C-PROVED-02
+    tier: proved
+    statement: "KernelRefinement.lean (Lean 4.37.1, 11 public theorems, 0 sorry, 0 custom axioms) proves arbitrary-function readout existence iff kernel refinement, rank-1 orthogonality preserving secondary copies, monotone coarsening under iterative erasure, and fiber-collision minimum errors."
+    receipt: "code/data/receipts.json#lean_summary.files.d2"
+  - id: C-PROVED-03
+    tier: proved
+    statement: "Wave2Unlocks.lean (Lean 4.36.0, 15 public theorems + 1 private helper, 0 sorry, 0 custom axioms) proves the exact non-Abelian edit commutator, orthogonal zero-decay invariance, constructed-circuit I/O blindness under single-axis probes, 2x2 pinching conditional-expectation axioms, tropical half-space safety iff condition, and frozen-trunk slot invariance."
+    receipt: "code/data/receipts.json#lean_summary.files.d4"
+  - id: C-PROVED-04
+    tier: proved
+    statement: "DescentProof.lean (Lean 4.36.0, 11 public theorems, 0 sorry, 0 custom axioms) proves unique computation descent, legality-before-kernel separation, unique decoding within radius t*=2 assuming minimum distance >= 5, and anti-stationarity rejection of hedging policies."
+    receipt: "code/data/receipts.json#lean_summary.files.d5"
+  - id: C-PROVED-PRIOR
+    tier: proved
+    statement: "Cited prior complexity results: Adolfi, Vilas & Wareham (ICLR 2025) MGSC Sigma_2^p-completeness; Hadad, Katz & Bassan (ICLR 2026) formal circuit verification; Rice (1953) undecidability of non-trivial semantic properties of computable functions."
+    source: "Primary published literature; cited as background, not re-proved here."
+
+  - id: C-CERT-01
+    tier: certified
+    statement: "AirworthinessCertV1 and ModelDiffCertV1 canonical SHA-256 receipts verify deterministic diffing: builtin-demo self-diff yields CLEAN_DELTA (0.0 deg, 0.0% sign flips), while live gpt2 vs distilgpt2 (relative depth 75%, L9 vs L4) yields SIGN_TOPOLOGY_SHIFT (12.25% weight sign flips across 7,087,872 entries, CKA 0.9392, subspace drift 2.6101, delta theta +1.72 deg)."
+    receipt: "code/data/receipts.json#sdk_diffs"
+  - id: C-CERT-02
+    tier: certified
+    statement: "Qwen3.5-0.8B-GlassBrain achieves bit-exact 0.0-ULP MVCC rollback (max_abs_diff = 0.0, max_ulp_diff = 0, bit_mismatches = 0 in bfloat16) across 20 probes each for base, commit 01, commit 10, and export cold reload, plus an additional 40 strictly held-out preservation prompts for rollback to base."
+    receipt: "code/data/receipts.json#qwen08b.rollback_heldout_max_ulp"
+  - id: C-CERT-03
+    tier: certified
+    statement: "Same-platform 2x deterministic replay parity is recorded on D1, D5, E1, and Qwen3.5-0.8B-GlassBrain; D3 records canonical and cross-architecture hashes without a second-run replay field; E2 records verify_twice_identical=false. Qwen3.5-0.8B-GlassBrain README documents cross-ISA FP64 slot-key parity of 2.78e-16 between macOS ARM64 and Linux x86_64. D1 and D3 document small cross-ISA floating-point/discrete differences rather than universal cross-architecture byte parity."
+    receipt: "code/data/receipts.json#source_hashes"
+  - id: C-CERT-04
+    tier: certified
+    statement: "Track B 2.625B cooldown (ab_result_2_625b_cooldown.json, sha256 c717af5e312ffe40f28d886e1561431f727dc6352efba290607d84337ba47099) passes MVCC 0-ULP rollback on both arms (GlassBrain: 0 vs 1,245 naive in-place ULP, 16/16 sealed slots, 1-bit tamper rejected; Standard: 0 vs 472 naive ULP). Persisted step-100 canary receipt (canary100_option2_sanitized_fp32pe.json) records tensors_gt_100=[] and bad_nonfinite_params=[]; step-350 canary receipt (canary350_option2_sanitized_fp32pe.json) records tensors_gt_100=[]. At step 3,815, persisted stability evidence consists of finite loss/eval/5-axis/MVCC outputs plus L6 raw_token_rms_max=9.44 (no separate step-3815 tensors_gt_100 dump on disk)."
+    receipt: "code/data/receipts.json#track_b_2_5b_cooldown.l4_cooldown_2_625b"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Across the 0.75B to 1.1T LLM scaling ladder, no linear-vs-SAE decoding crossover is observed (linear matches or beats matched TopK SAEs); in robotics, PushT-DDIM favors SAE (R^2 0.453 vs 0.390), and the two audio entries lack matched SAE baselines. Read-vs-control angles theta span 41.7 to 92.1 deg and fail-closed Ring-0 barriers cut observed unsafe episodes from 62.5-84.4% to 0.0%."
+    receipt: "code/data/receipts.json#atlas"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Law #1 (Kalman) aligns live gpt2 L2/L5/L8/L10 from theta_raw 72.72-88.41 deg to <= 1.01e-12 deg; in the synthetic linear-circuit suite (d=64, kappa=1000, r=48), balanced truncation cuts L2 error 14,524.66x over naive SVD of A. Law #2 (Hyperbolic) achieves 1.08x p95/p05 distortion vs 14.67x Euclidean at d=8 (NN-1 1.000 vs 0.008) on depth-10 binary trees and 1.000 vs 0.078-0.221 on a 154-concept semantic taxonomy."
+    receipt: "code/data/receipts.json#laws.l1_kalman"
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Law #3 (Kernel Refinement) shows rank-1 erasure leaves linear/MLP secondary copies at 0.75-0.9375 / 0.833-0.896 on gpt2 L4/L8/L12 (and 0.6875 / 0.625 at embed), plus 0.969-1.00 on VLM/Audio replays. Law #4 (Kirchhoff + Sheaf H^1) finds total conductance r=0.868 (n=8 ladder, 3 distinct tiers), per-layer entropy vs Jaccard r=-0.836 (DeepSeek-V3.2, n=58) and r=-0.902 (Ergo-1.1T, n=63), and 25/25 Sheaf H^1 cells across 10/25/50/100/128 hops at detection AUROC=1.000 with 0.0 drift."
+    receipt: "code/data/receipts.json#laws.l4_kirchhoff_sheaf"
+  - id: C-NUM-04
+    tier: numerical
+    statement: "Law #5 (IFC + Moore-style Bisimulation): on the synthetic rank-3 secret benchmark, Ring-0 drives residual to 0.0 L2 and 0.500 AUC while prompt-only refusal leaks 4.47 L2 / 1.000 AUC; on live gpt2, prompt-only refusal leaks 47.39 L2 / 0.639 AUC, and rank-10 iterative erasure (0.0% utility top-1 retention) + Ring-0 drives residual to 0.0 L2 / 0.500 AUC. This establishes fail-closed suppression of the specified residual channel on tested inputs only, NOT useful-model non-interference (which requires joint held-out utility and leakage evaluation across undeclared channels, consistent with deixiv:2026.0007). Moore-style refinement passes 10/10 gauge transforms and rejects 10/10 single-transition mutants. Law #6 (Bragg Phase) on live gpt2 L6 c_proj retains 91.1% vs 67.9% top-1 agreement for spatial sign vs magnitude, and 89.3% vs 62.5% for DCT phase vs magnitude, with 0.9125 vs 0.5375 AUROC on aligned patch detection."
+    receipt: "code/data/receipts.json#laws.l6_bragg"
+  - id: C-NUM-05
+    tier: numerical
+    statement: "Laws #7-#10: edit commutator drops from 12.74 (rank-1) to 4.0e-12 (dual-slot) and 0.0 (orthogonal) on gpt2; X-basis tomography scores 1.000 vs Z-basis 0.500; tropical hypercube H-rep compresses 26,214.4x at d=20 with 0/18 false-safe polytope checks; graphite edits snap back 5/5 (79.2% mean recovery) vs 0/5 (0.02%) for frozen-trunk diamond slots on gpt2."
+    receipt: "code/data/receipts.json#laws.l7_commutator"
+  - id: C-NUM-06
+    tier: numerical
+    statement: "Laws #11-#14: CEGAR achieves 161.68x scan compression (15.25x causal selectivity, 0 remaining counterexamples) and anti-stationarity rejects 100% of 500 hedging cheats vs 68.0% evasion (32.0% blocked) on naive threshold; A-REP-07 achieves 32.0x probe reduction; BCH(15,7,5) and RM(1,4) hold 0.0% flips within t*=2 and t*=3 (and 0.0% on live gpt2 15-slot ensemble at t=1,2 vs 100% unbounded at t=2); Bongard channel switching jumps 50.0% to 99.75% (containment), 52.25% to 100.0% (parity), and 62.5% to 100.0% (gpt2 rare-token)."
+    receipt: "code/data/receipts.json#laws.l11_cegar_as"
+  - id: C-NUM-07
+    tier: numerical
+    statement: "Qwen3.5-0.8B-GlassBrain (752.4M text-only params, 373.0 KiB / 381,938-byte exported adapter for 20 sequential edits) hits 70.0% unseen / 82.5% multi-sentence transfer at tau=0.25 (0/40 calibration flips, 80.0% Fact #1 retention, 368.3 ms mean edit latency; orthogonal slots disabled). Strictly held-out 40-prompt Pareto frontier trades tau=0.65 (63% unseen, 1/40 flips, 97.5% ret, 0.3661 KL) to tau=0.80 (52% unseen, 0/40 flips, 100.0% ret, 0.0588 KL)."
+    receipt: "code/data/receipts.json#qwen08b"
+  - id: C-NUM-08
+    tier: numerical
+    statement: "Completed live Stage-1 GlassBrain-125M matched A/B on CUDA L4 (FineWeb-Edu, 13,107,200 tokens, 400 steps, 123,643,417 total / 81,176,089 active params, 0.1996% aux FLOP overhead): GlassBrain lowers mean read-control angle theta by -7.519 deg (36.93 -> 29.41 deg) and raises sigma=0.1 router Jaccard by +0.06322 (0.93053 -> 0.99375), at 1.1552x wall-clock time. However, held-out val_bpb regresses from 1.559777 to 1.626621 (+0.066844 abs, +4.29% rel), FAILING both preregistered BPB tax pass gates (<= 1.0% rel AND <= 0.02 abs) while remaining below the > 0.10 kill threshold."
+    receipt: "code/data/receipts.json#prereg_125m.stage1_live_l4"
+  - id: C-NUM-09
+    tier: numerical
+    statement: "Cross-domain extensions: E1 RL reward-hacking monitor (2x bitwise identical) achieves 0.9722 AUROC (91.7% stealth rejection, 12.5% FPR) on gpt2 vs 0.7899 surface-logit baseline, and 0.9826 AUROC (83.3% stealth rejection, 0.0% FPR) on distilgpt2 last-token probe. E2 ESM-2 protein models (UniProtKB Swiss-Prot; verify_twice_identical=false in current receipt) confirm linear > SAE readability (35M L11: 0.8472 vs 0.7737; 8M L3: 0.8026 vs 0.7552), Kalman balancing (89.07 deg -> 0.0 deg on 35M; 82.08 deg -> 0.0 deg on 8M), and rank-1 secondary-copy leak (87.1% above-chance retention on 35M L10; 100.8% on 8M L3)."
+    receipt: "code/data/receipts.json#extensions"
+  - id: C-NUM-10
+    tier: numerical
+    statement: "Live Track B 2.5B H100 (76,294 steps) + +5% L4 cooldown (3,815 steps, 125,009,920 tokens, 2.625B total): BF16 Polar-Express diverged silently on 15 sparse MoE expert slices (10 tensors, norms 164.67 to 12,239,828.0 vs 0 on Standard; arXiv:2612.08388). Step-100 causal A/B switching to FP32 PE + symmetric frob>100 sanitization dropped elementwise L6 max(|h|) from 91.57B to 176.11 (5.20e8x) and global RMS from 5.58B to 0.8114 (6.87e9x), holding at 179.50 (0.8008 RMS) at step 350. Raw SAE R^2 healed from -1.823e9 to +0.7644 (vs Standard +0.5938), unit-norm SAE R^2 0.3477 (vs 0.2975). Post-cooldown step-3815 GlassBrain retains -9.765 deg better alignment (52.250 vs 62.015 deg), 2.00x cleaner op6_f strict edits (15.625% vs 7.812%, calib_kl=0.0, ctrl_kl=0.0072, ctrl_flip=0.00391), 1.50x cleaner janus_ns edits (9.375% vs 6.250%, 0.0 flips), and L6 raw_token_rms_max=9.44 (global RMS 0.7122) vs Standard 5.67 (0.5465). Baseline reconciliation: untouched 2.5B H100 GlassBrain val_bpb=1.099322 (+2.756% vs Standard 1.069838) -> L4 pre_cooldown_eval=1.099860 (+0.000538 bump) -> 1.085866 (-0.013994 vs L4 pre, -0.013456 vs H100) vs Standard 1.069825 -> 1.036752 (-0.033073), widening the gap to +4.737% (+0.049114, FAIL <=1% prereg)."
+    receipt: "code/data/receipts.json#track_b_2_5b_cooldown"
+
+  - id: C-NUM-11
+    tier: numerical
+    statement: "SEAL-3 (code/data/seal3_gpt2_pareto_receipt.json, canonical_sha256 791ff005f1edd23c4dd74169389e7a108965cf02cf459093a8c5fa8d3533be46, verify_twice_identical=true) anchors bit-exactly to C-NUM-04 on gpt2 model.transformer.ln_f (hook parity 6/6 D3 anchor and 27/27 prose doc 0; dim=496 at 18.21% D3 / 14.93% prose energy share; r=10 pre_barrier_eps_max_l2=147.93113857, post_ring0_eps_max_l2=0.0, utility_top1_retention=0.0, utility_cosine_mean=0.718099). Across the full rank sweep {1,2,4,8,10} (48 train / 30 test disjoint pairs, 16 prose docs / 427 tokens, 5 train-frozen observers: diffTT, sLin, iLin, sMLP, iMLP) against sham_identity, 25 matched-rank random controls (5 seeds/rank, 0/5 IFC pass, iLin=0.950-0.952, iMLP=0.953-0.958), and constant zero/mean bricks (Top-1=0.070/0.021, PPL=7317.58/35063.58, IFC=True), zero non-clamped post-hoc ranks achieve Top-1 >= 0.80 together with chance leakage [0.45, 0.55] across all 5 train-frozen observers or with IFC (eps_max_residual_l2 <= 1e-3, max_tv_distance <= 1e-3, pair_top1_match_rate == 1.0). classifier_inlp_r1 (Top-1=0.923, PPL=108.91) leaves diffTT=0.637 [0.557, 0.743] and iLin=0.604 [0.550, 0.680] strictly above 0.50 (shift=16.41 vs 22.94 L2, epsMax=128.52 vs 130.68 L2); classifier_inlp_r4 (Top-1=0.489, PPL=326.08, early-stopped so r=8,10 saturate at r_eff=4) wipes all linear probes to 0.500 [0.500, 0.500] while isotropic 2-layer GELU MLP (iMLP) still reads 0.597 [0.519, 0.687] (sMLP=0.531, LOPO* CV=0.590); d3_fisher_svd_r10 (Top-1=0.356, PPL=1005.95) retains diffTT=0.607 [0.531, 0.687], iLin=0.710 [0.572, 0.823], and iMLP=0.614 [0.521, 0.716]. Non-oracle Ring-0 using a single global calibration-mean reference triggers on 427/427 (100.0%) prose tokens (Top-1=0.000-0.021, PPL=34147.08-4617101.08), a caveat specific to that reference policy rather than all possible reference policies."
+    receipt: "code/data/seal3_gpt2_pareto_receipt.json"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "Flat 3D lattice negative control: Euclidean wins 24/24 configurations (12 each of 5^3 and 8^3) over hyperbolic geometry when underlying structure is flat."
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Dense alternating-sign Bragg parity boundary: signed path spectral gap drops to 0.505 AUROC on live gpt2 patches (0.485 synthetic)."
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "A-REP-06 cross-model gpt2 to distilgpt2 descent returns honest UNRESOLVED (GW 0.2970, Procrustes 0.8874, probe transfer 0.5833)."
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Single-layer L23 subspace projection on Qwen3.5-0.8B lowers linear AUROC to 0.5395/0.6592 yet leaves linear accuracy at 82.5%/62.0% (vs 83.3%/60.0% majority baselines; 50% balanced chance) and nonlinear 2-layer GELU MLP probes at 0.7715/0.8854 AUROC; both audits are classified linear_and_nonlinear and are NOT claimed as complete erasure."
+  - id: C-NOT-05
+    tier: not_claimed
+    statement: "Stage-1 GlassBrain-125M FAILS both preregistered BPB tax pass gates (+0.066844 abs, +4.29% rel) and does not yet learn factual associations at 13.11M tokens (clean margin < 0.1). Laws #4, #5, #6, and #14 are empirically/algorithmically verified rather than Lean-formalized. Finite checks do not establish universal frontier safety or solve worst-case NP-hard/Sigma_2^p-complete discovery."
+  - id: C-NOT-06
+    tier: not_claimed
+    statement: "Three honest Track B negative lessons: (a) post-hoc +5% cooldown cannot erase step-0 BF16-PE expert damage (+2.756% -> +4.737% val_bpb gap, FAIL <=1% prereg); (b) annealing capped-fence weight to 0.0 revives dead experts (entropy 1.692 -> 1.766, raw SAE dead latents 99.2% -> 6.7%) but erodes borderline routing margins (margin_p10 0.160 -> 0.008, Jaccard@2 sigma=0.05 0.976 -> 0.780 vs Standard 0.938); (c) soft nudges alone leave deep backup copies (Axis-5 = 0.993 vs Standard 1.006), motivating Volume II hard architectural walls (deixiv:2026.0017 BlockDiag4 and deixiv:2026.0018 WTA-SISA). No step-3815 tensors_gt_100 dump is claimed on disk."
+  - id: C-NOT-07
+    tier: not_claimed
+    statement: "Useful-model non-interference from Law #5 / Ring-0 is NOT claimed. Both C-NUM-04 (0% GPT-2 top-1 utility retention after rank-10 iterative erasure plus Ring-0) and SEAL-3 (C-NUM-11, zero non-clamped post-hoc ranks in {1,2,4,8,10} achieving Top-1 >= 0.80 with all-5 train-frozen chance leakage [0.45, 0.55] or IFC; classifier_inlp_r4 at Top-1=0.489 wiping linear probes to 0.500 while iMLP still reads 0.597 [0.519, 0.687]) show that zero residual L2 and chance linear probe AUC certify only fail-closed suppression of the specified residual channel on tested inputs; non-oracle Ring-0 prose collapse is specific to the single global calibration-mean reference policy, and oracle Ring-0 (Top-1=1.000, AUROC=0.500) is an upper bound only."

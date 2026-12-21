@@ -1,0 +1,23 @@
+{
+  "locked_at_utc": "2026-12-20T15:37:00.392884+00:00",
+  "locked_files": {
+    "src/blind_organism_transfer.py": "04089e82f8dacafbd79ada0eb504779308e5d2c041bac7dd6581a6530bf2a424",
+    "src/gsmm_loader.py": "a3abab83c7b3b2fffdfbd7bcbe38ea92208b5ff3b2b87cfa833714600ad2ce65",
+    "src/metrics.py": "84a9420da3ae783d76c01c7f46fb36786261ac29240ed43b8e89861639aa9a11"
+  },
+  "planned_organisms": [
+    {
+      "model": "iMM904 (BiGG JSON, already on disk read-only)",
+      "organism": "Saccharomyces cerevisiae",
+      "truth_source": "yeast-GEM verified/inviable ORFs (already on disk read-only)"
+    },
+    {
+      "model": "iYO844 (BiGG API, to be downloaded AFTER this lock)",
+      "organism": "Bacillus subtilis 168",
+      "truth_source": "CarveMe benchmark/essentiality/bsub.tsv (Kobayashi 2003 / Koo 2017, to be downloaded AFTER this lock)"
+    }
+  ],
+  "pre_registration_code_sha256": "04089e82f8dacafbd79ada0eb504779308e5d2c041bac7dd6581a6530bf2a424",
+  "pre_registration_statement": "Evaluator code and universal rel_growth < 0.05 cutoff locked before downloading Bacillus subtilis iYO844 model / CarveMe bsub.tsv essentiality or scoring S. cerevisiae iMM904.",
+  "protocol": "V3-8F Study 4B single-shot blind cross-organism essentiality transfer"
+}

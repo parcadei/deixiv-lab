@@ -1,0 +1,123 @@
+schema_version: "1.0"
+paper_id: "deixiv:2026.0023"
+title: "Formal Nonlinear Certification at Depth: BF16 Scale Certificates and 64-Layer DeepZ Zonotope Chaining"
+author: "dei"
+handle: "@parcadei"
+license: "MIT"
+date: "2026-12-20"
+source_receipts:
+  op7:
+    path: "code/data/op7_receipt.json"
+    canonical_sha256: "eb635b6b4597a46653639a219a1b353785cd42a5e589e1e601bfbfd0e7e2ef5d"
+    lean_theorem_count: 123
+    verify_twice_identical: true
+  op10:
+    path: "code/data/op10_receipt.json"
+    canonical_sha256: "78948b71f0868fb6d9c28bdecf5fe5a5d01d2dae6ed038c95a8e07fc5df09cbb"
+    lean_theorem_count: 127
+    verify_twice_identical: true
+
+claims:
+  # Tier 1: Machine-checked Lean 4.37.1 proofs (Init/Std-only, 0 Float, 0 sorry, 0 native_decide, 0 custom axioms)
+  - id: C1_lean_total_250
+    tier: proved
+    statement: "All 250 public theorems across 11 Lean 4.37.1 modules (123 in BF16 scale modules, 127 in 64-layer nonlinear modules) compile cleanly with warnings-as-errors, zero Float types, zero sorry, zero native_decide, and zero custom axioms, using only standard Lean axioms (propext, Classical.choice, Quot.sound) where needed."
+    receipt: "code/data/op7_receipt.json#payload.module1_lean_formalization; code/data/op10_receipt.json#payload.lean_formal_suite"
+
+  - id: C2_bf16_exact_bijection
+    tier: proved
+    statement: "Every 16-bit BF16 word (< 65536) maps bijectively to a structured (sign, exp, mant) BF16 record; finite patterns (exp < 255) map losslessly to exact integer multiples of 2^(-133) (modulo signed-zero equivalence: +0.0 and -0.0 both denote 0), reject NaN and Inf fail-closed, and satisfy exact local exponent-floor scaling, magnitude monotonicity, 1-ULP normal spacing, Sterbenz exact cancellation, and 2^(-8) dyadic rounding bounds (22 theorems in BF16Exact.lean)."
+    receipt: "code/data/op7_receipt.json#payload.module1_lean_formalization.modules.BF16Exact"
+
+  - id: C3_weighted_schur_and_cholesky_sos
+    tier: proved
+    statement: "Arbitrary-dimension rational two-sided Perron-Frobenius weighted Schur bounds (zero square roots), hierarchical block-norm composition, arbitrary-dimension Higham-Rump scaled-integer Cholesky SOS strict-SPD theorems (for symmetric matrices and symmetric perturbations within row-L1 budget) with Higham Lemma 3.1 rational gamma bound (0 <= k < M), and arbitrary-width BlockDiag4 zero-bleed and bracket vanishing theorems hold in Lean 4.37.1 (70 theorems across SchurScale.lean, CholeskySOS.lean, BlockDiagZeroBleed.lean)."
+    receipt: "code/data/op7_receipt.json#payload.module1_lean_formalization.modules"
+
+  - id: C4_zero_axiom_witnesses
+    tier: proved
+    statement: "Ten designated concrete benchmark rfl witnesses across both tracks (5 in KernelWitnesses.lean including the 64x64 master composition for a 4096x4096 Qwen3-VL layer, real 16x16 Cholesky SOS, and real 64x64 BlockDiag4; 5 in the 64-layer nonlinear track covering a finite SiLU grid check, depth-64 period-2 limit cycle, 64L dissipative IQC, 64L BlockDiag4 global-scale ray invariance, and 64L DeepZ cancellation) check inside the Lean kernel with empty axiom set []. Two auxiliary BF16Exact equivalence lemmas also appear with empty axiom set [] in the OP-7 receipt (12 listed entries total)."
+    receipt: "code/data/op7_receipt.json#payload.module1_lean_formalization.zero_axiom_concrete_witnesses; code/data/op10_receipt.json#payload.lean_formal_suite.zero_axiom_concrete_witnesses"
+
+  - id: C5_softmax_half_lipschitz
+    tier: proved
+    statement: "For every discrete probability simplex p and arbitrary dimension n, the Softmax Jacobian quadratic form satisfies v^T (diag(p) - pp^T) v <= (1/2) ||v||_2^2 (NonlinearBounds.softmax_jacobian_half_lipschitz). At p = (1/2, 1/2), v = (1, -1), the quadratic form equals 1 and the Rayleigh quotient equals 1/2 (||v||_2^2 = 2), refuting the 1/4 bound (softmax_quarter_bound_refuted)."
+    receipt: "code/data/op10_receipt.json#payload.lean_formal_suite.modules.NonlinearBounds"
+
+  - id: C6_limit_cycle_counterexample
+    tier: proved
+    statement: "Bare unit-RMS sphere normalization paired with an orthogonal sign flip (W = -I) preserves exact squared norm at every layer (passing 100% of norm-ratio audits with ratio 1.0) while oscillating in a period-2 limit cycle with Euclidean length 2, squared norm 4, and constant squared step residual 16 > 0 on h0 = (1,1,1,1) at every depth including layer 64. Under the exact IQC formulation P = I, A = -I, B = 0, C = 0, rho^2 <= 1, mu > 0, no strict-SPD margin can hold."
+    receipt: "code/data/op10_receipt.json#payload.lean_formal_suite.modules.NonlinearBounds; code/data/op10_receipt.json#payload.lean_formal_suite.modules.ChainedIQC64"
+
+  - id: C7_four_64l_regimes
+    tier: proved
+    statement: "Lean 4.37.1 proves four non-vacuous depth-64 certification theorems: (a) O(L) exact additive residual state-norm bound; (b) O(1) telescopic IQC/CQLF Lyapunov energy chaining on dissipative sector-bounded stacks (with SPD metrics P_l, incremental sector hypothesis, and 0 <= rho_l <= 1); (c) O(1) 64-layer BlockDiag4 zero cross-fiber bleed (fiber-local per-block RMSNorm and attention) and exact positive ray invariance (giving unit cosine squared for nonzero protected states under global shared RMSNorm when block maps are positively 1-homogeneous — sufficient, not universally necessary); and (d) exact signed-cancellation DeepZ zonotope chaining."
+    receipt: "code/data/op10_receipt.json#payload.lean_formal_suite.modules"
+
+  - id: C8_global_prermsnorm_nonhom_counterexample
+    tier: proved
+    statement: "Naive global Pre-RMSNorm combined with the non-homogeneous activation phi(u) = u^2 strictly breaks ray invariance on a 2D protected block under distinct global RMSNorm scales g1 = 1, g2 = 2 (118^2 = 13924 < 40 * 349 = 13960)."
+    receipt: "code/data/op10_receipt.json#payload.lean_formal_suite.modules.BlockDiag64Nonlinear"
+
+  - id: C9_verified_exec_refinement
+    tier: proved
+    statement: "Executable checkers in VerifiedExec.lean (21 theorems) and VerifiedChain64.lean (11 theorems) carry machine-checked soundness and refinement proofs linking tail-recursive Array/ByteArray/Int loops directly to the arbitrary-dimension rational theorems."
+    receipt: "code/data/op7_receipt.json#payload.module1_lean_formalization.modules.VerifiedExec; code/data/op10_receipt.json#payload.lean_formal_suite.modules.VerifiedChain64"
+
+  # Tier 2: Certified executable checker runs (TCB = Lean kernel + Lean compiler/runtime + CLI/bin I/O)
+  - id: C10_nine_live_bf16_layers
+    tier: certified
+    statement: "The VerifiedExec-backed compiled Lean 4.37.1 checker bf16_cert_checker certifies 9 live production-width BF16 weight layers totaling 170,655,744 parameters (1024x1024 through 5120x4608 and 4096x12288) with tightening ratios 1.2161x to 4.5956x over unweighted Schur, completing the 50.33M-parameter 4096x12288 layer in 4.12 s (run 1) / 4.64 s (run 2)."
+    receipt: "code/data/op7_receipt.json#payload.module2_cert1_production_schur"
+
+  - id: C11_bf16_cholesky_blockdiag_and_7nc
+    tier: certified
+    statement: "bf16_cert_checker certifies lossless exact BF16 Higham-Rump Cholesky SOS strict-SPD on real Gram blocks of dim 16, 32, 64, 128 with explicit positive ridge shifts (0.010-0.293 s run 1), full 4096x4096 BlockDiag4 zero-bleed (12,582,912 off-diagonal entries in 0.28 s run 1, accepting signed -0.0 = 0x8000), and rejects 6/6 executable adversarial controls (one-ULP increment 0x3d03->0x3d04, NaN, Inf, subnormal 0x0001, Cholesky factor, under-margin Gram); a 7th control (NC7, 0x3d00->0x3d01) is rejected by pure Lean kernel definitional equality."
+    receipt: "code/data/op7_receipt.json#payload.module3_cert2_cholesky_sos; code/data/op7_receipt.json#payload.module4_cert3_blockdiag4_zero_bleed; code/data/op7_receipt.json#payload.module5_adversarial_controls"
+
+  - id: C12_iqc_64l_and_tamper_controls
+    tier: certified
+    statement: "chain64_checker accepts the 64-layer dissipative SiLU-sector stack (d=m=12, certified energy gain 1.0 vs naive spectral product 1,273,089.33, min Gershgorin margin 9,183,387,514,233 at layer 57), rejects the period-2 limit cycle at layer 0 (CHOLESKY_SOS_MARGIN_FAILED) despite 100% norm-ratio audit pass rate, and rejects 4/4 integer tamper controls."
+    receipt: "code/data/op10_receipt.json#payload.iqc_64layer_crucible"
+
+  - id: C13_deepz_lean_hull_check
+    tier: certified
+    statement: "For each of 4 live pretrained configurations (SmolLM2-360M 32L and Qwen3-Embedding-0.6B 28L at r0 = 1e-5 and 1e-4), chain64_checker zonotope (Q = 10^9 outward-rounded integers) accepts the supplied worst empirical output against the supplied host-computed hull (OK) and rejects a 1.05x escape negative control (ZONOTOPE_ESCAPE_DETECTED)."
+    receipt: "code/data/op10_receipt.json#payload.zonotope_live_models_crucible"
+
+  # Tier 3: Numerical / empirical evaluations (float64)
+  - id: C14_pure_kernel_scaling
+    tier: numerical
+    statement: "Pure-kernel element-by-element rfl throughput on arm64 reaches 594-1,193 entries/s/core monolithic (d=16..128) and 5,949-7,258 entries/s across 12 parallel workers (d=256 in 11.02 s, d=512 = 262,144 weights in 36.12 s, run 1)."
+    receipt: "code/data/op7_receipt.json#timing_telemetry_run1.pure_kernel_scaling_timings"
+
+  - id: C15_blockdiag4_64l_live
+    tier: numerical
+    statement: "Across 64 nonlinear float64 layers (width 64, 4 blocks of 16, 5.0-sigma perturbation on fibers 1..3), per-block RMSNorm + SiLU holds bleed 0.0 (cos 1.0); global RMSNorm + ReLU and scale-equivariant SiLU hold cos 1.0 (drift < 1e-12; raw L2 bleed not measured); naive global Pre-RMSNorm + SiLU drifts to cos 0.399968 (bleed 9.564241); unisolated dense SiLU collapses to cos 0.304295 (bleed 21.292766)."
+    receipt: "code/data/op10_receipt.json#payload.blockdiag4_64layer_crucible"
+
+  - id: C16_deepz_live_tightening
+    tier: numerical
+    statement: "Live float64 host DeepZ propagation (HF parity 5.895e-6 on SmolLM2-360M, 3.600e-6 on Qwen3-Embedding-0.6B) yields 0/100 live escapes across all 4 configurations, tightening host-computed enclosure radii by 165.397 and 165.875 orders of magnitude on 32L SmolLM2-360M and 68.064 and 68.065 orders of magnitude on 28L Qwen3-Embedding-0.6B, with max(actual/bound) ratios 0.731568 to 0.961599."
+    receipt: "code/data/op10_receipt.json#payload.zonotope_live_models_crucible"
+
+  # Tier 4: Explicit scope boundaries & non-claims
+  - id: N1_no_global_O1_unconstrained
+    tier: not_claimed
+    statement: "We do not claim global O(1) contraction on arbitrary unconstrained expansive pretrained Transformers; SmolLM2-360M (32L) and Qwen3-Embedding-0.6B (28L) have true large global Lipschitz products (log10 radii 162.701 and 65.251 at r0 = 1e-4)."
+
+  - id: N2_tcb_outside_kernel
+    tier: not_claimed
+    statement: "We do not claim that the Lean compiler/runtime, binary/CLI parsers (BF16CertChecker.lean, Chain64CLI.lean), IEEE-754 float64 forward propagation and Higham-shifted Cholesky upper bounds in zonotope_live_models.py, HuggingFace model checkpoints, or downstream semantic safety reside inside the Lean kernel."
+
+  - id: N3_silu_analytic_vs_empirical
+    tier: not_claimed
+    statement: "Theorem naive_global_prermsnorm_nonhom_breaks_ray_invariance proves the ray-invariance counterexample analytically for the non-homogeneous map phi(u) = u^2; the SiLU failure mode (cos = 0.399968) is established empirically in float64."
+
+  - id: N4_deepz_local_probe
+    tier: not_claimed
+    statement: "Live DeepZ enclosures apply locally around a single probe prompt at radii r0 in {1e-5, 1e-4} using 1 to 16 generator tiles in float64; they do not certify global robustness across arbitrary prompts, large perturbations, or token-space edits."
+
+  - id: N6_upstream_receipt_wording_note
+    tier: not_claimed
+    statement: "Read-only upstream op10_receipt.json contains two prose summary strings inside honest_boundary that loosely group compiled chain64_checker execution under kernel checking and call SiLU ray breaking proved; this paper enforces the stricter, accurate boundary (compiled execution is Tier 2 outside the kernel; SiLU drift is empirical while the analytical counterexample covers phi(u)=u^2)."

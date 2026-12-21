@@ -1,0 +1,221 @@
+paper_id: deixiv:2026.0007
+title: "Across the Multimodal Projector Seam: Modality Gaps, Hybrid Attention Attribution, and Downweighting Without Erasure"
+date: "2026-12-19"
+author: "dei (@parcadei)"
+source_receipt: code/data/receipts.json
+source_missions:
+  - "#230 HuggingFaceTB/SmolVLM-500M-Instruct + Qwen/Qwen3.5-2B (CPU, BF16)"
+  - "#231 openai/whisper-small (CPU, FP32)"
+  - "#233 Qwen/Qwen3.5-9B (NVIDIA A100-SXM4-80GB, BF16)"
+  - "#234 Qwen/Qwen2-Audio-7B-Instruct (NVIDIA A100-SXM4-80GB, BF16)"
+
+claims:
+  - id: C1
+    tier: numerical
+    statement: >
+      On HuggingFaceTB/SmolVLM-500M-Instruct, high-precision 160-bit MPFR numerical enclosures
+      summarized in code/data/receipts.json bound the recorded uncentered principal angles between
+      the 64-slot visual subspace and 8-slot text subspace on a single red-circle prompt across
+      all 33 sites (P through L31): the smallest angle narrows from 69.464 deg at P to 35.169 deg
+      at L0, reaches 26.604 deg at L26 (overall minimum 20.680 deg at L30), and widens to
+      41.069 deg at L31 (max recorded cosine-bound radius across all 33 sites is 8.26e-13,
+      attained at L1).
+    evidence: code/data/receipts.json#vlm.smolvlm_500m.angles_33_sites
+    caveat: >
+      Snapshot preserves summary extrema and radii rather than full dyadic Gram pencils, congruence
+      residual matrices, or all eight individual angle bounds. Upstream enclosure (certify.py)
+      builds exact dyadic integer Gram matrices in 160-bit MPFR, bounds congruence residuals of
+      float64 generalized eigenvectors (d, V) in row-sum norm (e, b), verifies strict PD of
+      diagonal blocks separately (lambda_min(G_vv) > r_v and lambda_min(G_tt) > r_t) and b < 1,
+      sets radius r = 2(e + b max|d|)/(1-b), and applies directed rounding to acos(d_k +/- r).
+      Note that the +1e-22 residual allowance is heuristic rather than interval-rounded over the
+      intermediate MPFR matrix products. Provides high-precision numerical bounds for the recorded
+      BF16 tensors only, conditional on the residual allowance (not neural inference arithmetic or
+      multi-image generalization).
+
+  - id: C2
+    tier: certified
+    statement: >
+      On SmolVLM-500M, upstream deterministic reversible C99 integer transport checks are summarized
+      by matching ARM64 and x86-64 counters with zero rewind XOR defect and 1024/1024 single-bit
+      mutations rejected per architecture on the synthetic witness fixture. On Whisper-small, the
+      snapshot records a Boolean equality flag between the ARM64 and x86-64 witness text outputs.
+    evidence:
+      - code/data/receipts.json#vlm.smolvlm_500m.transport_parity
+      - code/data/receipts.json#audio.whisper_small.transport_witness_arm_eq_x86
+    caveat: >
+      Verifies the standalone reversible integer transport fixture only, not cross-ISA
+      transformer floating-point equivalence. Whisper mutation counts reside in upstream logs
+      outside the compact JSON snapshot.
+
+  - id: C3
+    tier: numerical
+    statement: >
+      In Qwen/Qwen3.5-9B (24 Gated DeltaNet + 8 Full-Attention layers), centered rank-12 principal
+      angles over 16 scenes measure 48.05 deg (visual merger vs fixed L0 text) and 36.83 deg
+      (L0 visual vs the same fixed L0 text), re-widen non-monotonically to 65.42 deg at L15, and
+      settle at 40.17--41.10 deg across L23--L31.
+    evidence: code/data/receipts.json#vlm.qwen35_9b.modality_angles
+    caveat: >
+      Uses centered 16-scene features; the entry pair holds L0 text fixed rather than comparing
+      symmetric pre-L0 vs post-L0 modality pairs. Cross-model differences from SmolVLM's uncentered
+      single-image span estimator are not attributed solely to parameter scale.
+
+  - id: C4
+    tier: numerical
+    statement: >
+      In two-way causal patching on Qwen3.5-9B under conflict prompts (prior_vis_follow_rate = 0.0,
+      0/12 visual-over-caption logit preferences; ties not excluded by the aggregate), the 8
+      Full-Attention layers average 0.217 image and 0.197
+      text-prior normalized absolute margin displacement versus 0.150 and 0.101 across the 24 Gated
+      DeltaNet layers. Excluding terminal L31 (0.99996 image, 0.99999 text) gives 0.105 image and
+      0.082 text for FA (L3--L27), below the 24 GDN layers; additionally excluding GDN L29
+      (0.678/0.437) and L30 (0.893/0.623) lowers GDN (L0--L28) to 0.092 image and 0.062 text,
+      reversing the difference again.
+    evidence: code/data/receipts.json#vlm.qwen35_9b.hybrid_2way_patching
+    caveat: >
+      The estimator takes |m_patch - m_base| / (|m_donor - m_base| + 1e-4) and discards sign, so it
+      measures displacement magnitude rather than guaranteed directional recovery toward the donor.
+      Average displacement also depends strongly on which late-depth layers are included and does
+      not isolate layer-type-specific computation.
+
+  - id: C5
+    tier: numerical
+    statement: >
+      Across both VLMs (SmolVLM-500M and Qwen3.5-9B), linear dual-ridge probes and 4x TopK-64 SAEs
+      each achieve 100% held-out color and shape accuracy (12/12) at all tested sites. On SmolVLM,
+      seam P provides a shared pooled visual-token baseline (85.9 deg, identical in both branches);
+      at L15 and L26, mean vector angles between the linear probe contrast and local margin gradient
+      depend on position: 90.1 deg (three of four colors obtuse, up to 90.8 deg) and 75.6 deg at the
+      last prompt token, versus 84.7 deg and 85.1 deg when matched to image slots. On Qwen3.5-9B L27, the mean 25-direction finite-difference subspace angle is
+      41.7 deg (QR completion of [d_lin, 24 random vectors], eps = 0.02 ||h||). While the idealized
+      exact projected angle theta_proj obeys |cos theta_proj| >= |cos theta|, that inequality is
+      not guaranteed for the finite-difference estimate theta_hat; not directly comparable to
+      SmolVLM exact autograd angles. Not measured separately for SAE or Op6-F.
+    evidence:
+      - code/data/receipts.json#vlm.smolvlm_500m.race_last_token
+      - code/data/receipts.json#vlm.smolvlm_500m.race_image_matched
+      - code/data/receipts.json#vlm.qwen35_9b.probes_linear_vs_sae
+      - code/data/receipts.json#vlm.qwen35_9b.theta_obs_ctrl_deg_mean
+
+  - id: C6
+    tier: numerical
+    statement: >
+      On SmolVLM-500M L26 (last prompt token), Op6-F corrects 2/4 conflict errors (sealed in
+      l26_prior_transitions: wrong_to_right=2, right_to_wrong=0, unchanged_correct=8, unchanged_wrong=2)
+      with 0/12 clean-color argmax changes, 0/16 VQA flips, 0/16 text flips, and VQA control KL of 0.000936
+      nats (132.3x smaller than Linear 0.123819 and 143.5x smaller than SAE 0.134222). Recorded
+      4-color mean norms are 11.78 vs 134.72 for Linear/SAE (last token) and 15.99 vs 34.55 for
+      Linear/SAE (image-slot matched). On Qwen3.5-9B L27 at step norm 0.18 ||h|| (up to 0.32 ||h||
+      for 4-step Op6-F),
+      0/12 post-edit target-over-source logit preferences (z_target - z_source > 0) occur across
+      all four methods; 1-step Op6-F attains the lowest in-sample factual/arithmetic control KL
+      (0.000788 nats) with 0 flips in 128 control evaluations (4 edit directions x 32 unique
+      prompts reused from the top-16 SVD control basis).
+    evidence:
+      - code/data/receipts.json#vlm.smolvlm_500m.race_last_token
+      - code/data/receipts.json#vlm.smolvlm_500m.race_image_matched
+      - code/data/receipts.json#vlm.smolvlm_500m.l26_prior_transitions
+      - code/data/receipts.json#vlm.qwen35_9b.steering_L27
+    caveat: >
+      SmolVLM Op6-F uses oracle conflict labels and 4-color mean norms of 11.78 vs 134.72 for
+      Linear/SAE (two zero-norm no-op edits; active-edit mean 23.55, still 5.7x smaller).
+      On image-slot matched L26, Linear/SAE drop to 1/4 corrections (Linear KL 0.000499,
+      1.37x vs Op6-F 0.000366; SAE KL 0.000468, 1.28x vs Op6-F) while Op6-F flips 1/12 shapes.
+      Qwen3.5-9B control KL is in-sample relative to the 32-prompt SVD basis, and 0/12 post-edit
+      target-over-source preferences do not isolate margin stiffness from step budget, direction
+      quality, or finite-difference noise.
+
+  - id: C7
+    tier: numerical
+    statement: >
+      Across synthetic speech benchmarks, variance share drops sharply while linear ridge probes
+      retain 100% accuracy at every sampled site. In openai/whisper-small (241.7M params, 24
+      blocks E0--D11), speaker eta^2 falls 45.1x (80.50% to 1.78%) and tempo eta^2 falls 28.1x
+      from E0 (7.48% to 0.27%; 187.5x from its E6 peak 49.96%) while word eta^2 climbs to 89.84%.
+      In Qwen/Qwen2-Audio-7B-Instruct (12 sampled sites across 64 layers + projector), speaker
+      eta^2 falls 41.6x (59.87% E0 to 1.44% L24; 26.6x to 2.25% L31) and tempo eta^2 falls 244.2x
+      from projector to L24 and 254.2x from projector to L27 (87.5x from E0 31.72% to L24 0.36%),
+      while word eta^2 reaches 90.92% at L24.
+    evidence:
+      - code/data/receipts.json#audio.whisper_small.depth_profile
+      - code/data/receipts.json#audio.qwen2_audio_7b.depth_profile
+      - code/data/receipts.json#audio.qwen2_audio_7b.ratios
+    caveat: >
+      Uses multivariate trace ratio eta^2 = tr(S_B)/tr(S_T), computed on train (n=192, FP64) for
+      Whisper-small and train+test (n=128, FP32) for Qwen2-Audio-7B, across pooled encoder/projector
+      frames versus final decoder/LLM token readouts (cross-seam shifts therefore combine processing
+      and readout changes, and absolute nuisance amplitude was not measured). Synthetic eSpeak NG
+      profiles with onset-shift holdouts, not independent human speakers; Qwen2-Audio-7B covers 12
+      sampled sites, not all 64.
+
+  - id: C8
+    tier: numerical
+    statement: >
+      Linear subspace projection fails to remove recoverable signal in two ways: (1) on
+      Whisper-small restricted to 3 word coordinates orthogonal to the fitted speaker mean-contrast
+      span (train-only FP64 centroids: Q = QR(G_word^T), R = QR(G_spk^T), O = QR(Q - R R^T Q),
+      coordinates X Q vs X O; basis defects < 9.21e-17), linear speaker ridge is at chance (25.0%,
+      raw E6/E11/D9 = 34.4/25.0/25.0%)
+      while a 64-unit GELU MLP averages 68.3% across 10 seeds at D9 (range 62.5--76.6%; single-run
+      70.3%); (2a) on Qwen2-Audio-7B in full residual space after QR removal of the four-column
+      speaker ridge matrix (complement dimension d-4; exact centered contrast rank <= 3 before
+      numerical QR completion), fresh linear ridge classifiers still recover synthetic speaker
+      profile at 100.0% (E31, 32/32) and 96.9% (L27, 31/32); and (2b) on Qwen3.5-9B L27 in full
+      residual space after QR removal of the three-column shape ridge matrix (complement dimension
+      d-3; exact centered contrast rank <= 2 before numerical QR completion), fresh linear ridge
+      classifiers still recover shape at 100.0%.
+    evidence:
+      - code/data/receipts.json#audio.whisper_small.depth_profile
+      - code/data/receipts.json#audio.whisper_small.repeat_mlp_10seed
+      - code/data/receipts.json#audio.qwen2_audio_7b.decoder_leak_E31
+      - code/data/receipts.json#audio.qwen2_audio_7b.decoder_leak_L27
+      - code/data/receipts.json#vlm.qwen35_9b.decoder_leak_shape_L27
+    caveat: >
+      Does not attribute D9 chance linear accuracy causally to projection (D9 raw linear was
+      already 25.0%). Residual linear decodability does not uniquely prove physically distinct
+      stored copies; our single-pass ridge QR projection is neither full INLP nor LEACE.
+
+  - id: C9
+    tier: numerical
+    statement: >
+      In norm-matched blue-to-green steering on Whisper-small D9 (norm 10.928, theta = 76.4 deg),
+      local 4-step Fisher-weighted Op6-F raises free-running word flips from 2/16 (12.5%) for
+      Linear and SAE to 15/16 (93.75%) and lowers control sentence changes from 2/32 to 1/32,
+      while increasing teacher-forced control KL from 0.099 to 0.216 nats. At E11 (norm 14.169),
+      Op6-F lifts flips (5/16 to 15/16) while raising both control changes (3/32 to 5/32) and KL
+      (0.186 to 0.387 nats). On Qwen2-Audio-7B L27 (16 held-out blue/green utterances edited
+      bidirectionally, 8 each, at 0.18 ||h|| or up to 0.32 ||h|| for 4-step),
+      Linear and 1-step Op6-F meet the criterion on 1/16 (6.25%) while SAE and 4-step Op6-F meet it
+      on 2/16 (12.50%); SAE has lower in-sample collateral drift than 4-step Op6-F (10/128 vs
+      16/128 flips, KL 0.023 vs 0.083). Success on Qwen2-Audio-7B is post-edit target-over-source
+      preference (z_target - z_source > 0), which establishes neither a negative pre-edit margin nor
+      a full-vocabulary argmax flip (pre-edit counts are absent from the snapshot, so net
+      steering-induced effect is unidentified); the 32 control prompts are reused from the top-16
+      SVD basis, and the reported 53.3 deg Qwen2-Audio angle is a finite-difference subspace angle
+      distinct from the idealized projected angle (as in C5).
+    evidence:
+      - code/data/receipts.json#audio.whisper_small.steering_race
+      - code/data/receipts.json#audio.qwen2_audio_7b.steering_L27
+
+  - id: NC1
+    tier: not_claimed
+    statement: >
+      We do not claim deployable hallucination detection (all conflict edits use oracle labels),
+      cross-speaker human voice identification (audio benchmarks use eSpeak NG profiles with onset
+      shifts), or natural-image robustness (VLM scenes use stylized 2D geometric canvases).
+
+  - id: NC2
+    tier: not_claimed
+    statement: >
+      We do not claim pure parameter-scale laws for VLM modality-gap angles, general Pareto
+      dominance for Op6-F steering, isolated margin-stiffness causes for 0/12 target flips on
+      Qwen3.5-9B, or empirical proofs of worst-case NP/Sigma_2^p lower bounds.
+
+  - id: NC3
+    tier: not_claimed
+    statement: >
+      We do not claim formal verification of neural forward passes or statistical transfer across
+      datasets; C1 is a high-precision numerical enclosure with a heuristic +1e-22 residual
+      allowance on recorded SmolVLM tensors, and certified status (C2) covers standalone reversible
+      C99 integer transport checks only.

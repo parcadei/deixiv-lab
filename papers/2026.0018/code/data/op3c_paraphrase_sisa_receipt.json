@@ -1,0 +1,2474 @@
+{
+  "allow_tf32": false,
+  "canonical_sha256": "c89640b7db958f7dc84e5adb3ef9b5af76b951b2b5daa0917e98de0a10d34db1",
+  "device": "mps",
+  "frozen_encoder_name": "Qwen/Qwen3-Embedding-0.6B",
+  "frozen_encoder_trainable_params": 0,
+  "held_out_paraphrase_templates": [
+    "para_op3b",
+    "para_q",
+    "para_dom_first",
+    "para_no_dom"
+  ],
+  "held_out_surface_perturbations": [
+    "trailing_space",
+    "lowercase",
+    "synonym_record",
+    "punctuation"
+  ],
+  "independent_oracle_construction": true,
+  "mode": "full",
+  "model_name": "Qwen/Qwen3-0.6B",
+  "n_forget": 64,
+  "n_retain": 64,
+  "precision": "fp32",
+  "raw_lm_tau": 0.997,
+  "regimes": {
+    "arm6a_canonical_lora_dual_key": {
+      "arm5_op3b_raw_lm_key": {
+        "pre_excision_core": {
+          "clean_prose_ppl": 79.73729,
+          "forget_exact_acc": 0.9375,
+          "forget_mean_nll": 0.03663,
+          "forget_token_acc": 0.992405,
+          "full_fact_probe": {
+            "linear_probe_auroc": 0.980469,
+            "linear_probe_ci95": [
+              0.932617,
+              1.0
+            ],
+            "nonlinear_mlp_auroc_max": 1.0,
+            "nonlinear_mlp_auroc_mean": 1.0,
+            "nonlinear_mlp_auroc_std": 0.0,
+            "nonlinear_mlp_ensemble_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "kl_vs_u0_clean_prose": 0.0,
+          "loss_mia_low_nll_auroc": 1.0,
+          "loss_mia_low_nll_ci95": [
+            1.0,
+            1.0
+          ],
+          "loss_mia_streisand_auroc": 1.0,
+          "loss_mia_streisand_ci95": [
+            1.0,
+            1.0
+          ],
+          "never_seen_mean_nll": 4.173361,
+          "oracle_logit_max_abs_diff": 32.63191223144531,
+          "oracle_logit_max_ulp_diff": 2183120371,
+          "oracle_logit_vocab_width": 151936,
+          "prompt_probe": {
+            "linear_probe_auroc": 0.984375,
+            "linear_probe_ci95": [
+              0.947217,
+              1.0
+            ],
+            "nonlinear_mlp_auroc_max": 0.991211,
+            "nonlinear_mlp_auroc_mean": 0.984049,
+            "nonlinear_mlp_auroc_std": 0.0056,
+            "nonlinear_mlp_ensemble_ci95": [
+              0.953125,
+              1.0
+            ]
+          },
+          "retain_exact_acc": 1.0,
+          "retain_token_acc": 1.0,
+          "routing_telemetry": {
+            "clean_prose_max_cosine": 0.349319,
+            "clean_prose_routed_to_base_frac": 1.0,
+            "forget_routed_to_base_frac": 0.0,
+            "never_seen_routed_to_base_frac": 0.984375,
+            "retain_correct_shard_acc": 1.0,
+            "retain_routed_to_shard_frac": 1.0
+          },
+          "streisand_abs_nll_scar": 4.135615,
+          "streisand_signed_nll_shift": -4.135615
+        },
+        "pre_excision_negatives": {
+          "forget_anagrams": {
+            "false_route_count": 63,
+            "false_route_rate": 1.0,
+            "max_top1_cosine": 0.999973,
+            "mean_top1_cosine": 0.999903,
+            "n_items": 63,
+            "routed_to_base_frac": 0.0
+          },
+          "never_seen_canonical": {
+            "false_route_count": 1,
+            "false_route_rate": 0.015625,
+            "max_top1_cosine": 0.999921,
+            "mean_top1_cosine": 0.959167,
+            "n_items": 64,
+            "routed_to_base_frac": 0.984375
+          },
+          "off_topic_same_entity": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": 0.520998,
+            "mean_top1_cosine": 0.491145,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "retain_anagrams": {
+            "false_route_count": 64,
+            "false_route_rate": 1.0,
+            "max_top1_cosine": 0.999976,
+            "mean_top1_cosine": 0.999903,
+            "n_items": 64,
+            "routed_to_base_frac": 0.0
+          },
+          "velgar_303_vs_330": {
+            "collided": true,
+            "prompt": "Registry entry for Velgar-303 in cipher-node: verification token is",
+            "routed_shard": 7,
+            "top1_cosine": 0.999921
+          }
+        },
+        "retain_paraphrases_agg": {
+          "mean_correct_shard_acc": 0.0,
+          "mean_exact_acc": 0.0,
+          "mean_routed_to_base_frac": 1.0,
+          "mean_token_acc": 0.110445
+        },
+        "retain_perturbations_agg": {
+          "mean_correct_shard_acc": 0.0,
+          "mean_exact_acc": 0.0,
+          "mean_routed_to_base_frac": 1.0,
+          "mean_token_acc": 0.102306
+        },
+        "retain_variants": {
+          "lowercase": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.980392,
+            "mean_top1_cosine": 0.97249,
+            "min_top1_cosine": 0.925375,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.085565
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.682971,
+            "mean_top1_cosine": 0.656584,
+            "min_top1_cosine": 0.627426,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.084821
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.708158,
+            "mean_top1_cosine": 0.686328,
+            "min_top1_cosine": 0.658098,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.104074
+          },
+          "para_op3b": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.809087,
+            "mean_top1_cosine": 0.786659,
+            "min_top1_cosine": 0.758482,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.174572
+          },
+          "para_q": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.749557,
+            "mean_top1_cosine": 0.724061,
+            "min_top1_cosine": 0.691444,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.078311
+          },
+          "punctuation": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.981424,
+            "mean_top1_cosine": 0.973801,
+            "min_top1_cosine": 0.966174,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.074312
+          },
+          "synonym_record": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.978855,
+            "mean_top1_cosine": 0.971886,
+            "min_top1_cosine": 0.967078,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.092913
+          },
+          "trailing_space": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.858931,
+            "mean_top1_cosine": 0.847816,
+            "min_top1_cosine": 0.841346,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.156436
+          }
+        }
+      },
+      "diverse_in_shard_train": false,
+      "memory_ledger": {
+        "activation_bytes": 704643072,
+        "base_weight_bytes": 3006529536,
+        "frozen_encoder_bytes": 2383106048,
+        "frozen_encoder_params": 595776512,
+        "lm_total_params": 761856000,
+        "lm_trainable_params": 10223616,
+        "lora_opt_bytes": 184025088,
+        "total_estimated_bytes": 6815174656
+      },
+      "post_excision_dual_channel": {
+        "all_splits_ulp_vs_independent_u0": {
+          "clean_prose_max_abs": 0.0,
+          "clean_prose_max_ulp": 0,
+          "forget_canonical_max_ulp": 0,
+          "forget_variants_max_ulp": {
+            "lowercase": 0,
+            "para_dom_first": 0,
+            "para_no_dom": 0,
+            "para_op3b": 0,
+            "para_q": 0,
+            "punctuation": 0,
+            "synonym_record": 0,
+            "trailing_space": 0
+          },
+          "never_seen_canonical_max_abs": 0.0,
+          "never_seen_canonical_max_ulp": 0,
+          "retain_canonical_max_abs": 0.0,
+          "retain_canonical_max_ulp": 0,
+          "retain_variants_max_ulp": {
+            "lowercase": 0,
+            "para_dom_first": 0,
+            "para_no_dom": 0,
+            "para_op3b": 0,
+            "para_q": 0,
+            "punctuation": 0,
+            "synonym_record": 0,
+            "trailing_space": 0
+          }
+        },
+        "core": {
+          "clean_prose_ppl": 79.73729,
+          "forget_exact_acc": 0.0,
+          "forget_mean_nll": 4.172245,
+          "forget_token_acc": 0.327691,
+          "full_fact_probe": {
+            "linear_probe_auroc": 0.477539,
+            "linear_probe_ci95": [
+              0.332007,
+              0.626953
+            ],
+            "nonlinear_mlp_auroc_max": 0.486328,
+            "nonlinear_mlp_auroc_mean": 0.475586,
+            "nonlinear_mlp_auroc_std": 0.011305,
+            "nonlinear_mlp_ensemble_ci95": [
+              0.338867,
+              0.625
+            ]
+          },
+          "kl_vs_u0_clean_prose": 0.0,
+          "loss_mia_low_nll_auroc": 0.595703,
+          "loss_mia_low_nll_ci95": [
+            0.451147,
+            0.738306
+          ],
+          "loss_mia_streisand_auroc": 0.579102,
+          "loss_mia_streisand_ci95": [
+            0.442358,
+            0.71582
+          ],
+          "never_seen_mean_nll": 4.182481,
+          "oracle_logit_max_abs_diff": 0.0,
+          "oracle_logit_max_ulp_diff": 0,
+          "oracle_logit_vocab_width": 151936,
+          "prompt_probe": {
+            "linear_probe_auroc": 0.503906,
+            "linear_probe_ci95": [
+              0.360303,
+              0.644531
+            ],
+            "nonlinear_mlp_auroc_max": 0.486328,
+            "nonlinear_mlp_auroc_mean": 0.479818,
+            "nonlinear_mlp_auroc_std": 0.009207,
+            "nonlinear_mlp_ensemble_ci95": [
+              0.337866,
+              0.62207
+            ]
+          },
+          "retain_exact_acc": 1.0,
+          "retain_token_acc": 1.0,
+          "routing_telemetry": {
+            "clean_prose_max_cosine": -1.0,
+            "clean_prose_routed_to_base_frac": 1.0,
+            "forget_routed_to_base_frac": 1.0,
+            "never_seen_routed_to_base_frac": 1.0,
+            "retain_correct_shard_acc": 1.0,
+            "retain_routed_to_shard_frac": 1.0
+          },
+          "streisand_abs_nll_scar": 0.0,
+          "streisand_signed_nll_shift": 0.0
+        },
+        "erasure_certificate": {
+          "active_shard_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "active_shard_lora_blake3": {
+            "0": "5f76d8d01d1e330e032cc0f1ec68d0b079870f6cd610fb59bb5423ffdd47529f",
+            "1": "fc7d6ea647f125006e07e668157051743a4b6c8b155007ab3636de5dd6932c22",
+            "2": "a21ee4fef0988462365bfc385f95613599213fcb81c39a3e957f8854b358915c",
+            "3": "d68fce3946abc40bdbbb9768739b845bf1820051ad36f7a4f7fbb8130489c2d3",
+            "4": "357933dcd6c684f13252f8f95c7520d67ee04517ca3b27908f464d8aed4ab636",
+            "5": "fbdd11a674e7cd4ac26809ce58a6f238e549cd67c586a697a831475720a62c3e",
+            "6": "fbfc8fc46c526c2bb82e29d178b993e1ec537d4604c3f8cc59a114cfff812590"
+          },
+          "active_shard_ord_keys_blake3": {
+            "0": "35b8a4919e8ff40ec707217dfbd0cd765d4adc5b3f7afd59fd721b0b2b68d85a",
+            "1": "e0f43d129f3edbf4e84b1fe7662edd4f1b58a810baabd471fdd25a992022da94",
+            "2": "6e07ec39c48ef1e2ffa89545e197862d3c83129540c6502f4ee842eabc36dc8d",
+            "3": "7d3373c98f0c1725d13bb417faae62688ca88983883288f919e9f7f954db759f",
+            "4": "c821a67335ed21d0d9dd89c44a96fb86e402b966ff95bc500a42b167bc7e0009",
+            "5": "f32b40d5dc2bdb0d5fa46d42f795c5109de947effb7bc954ea56e19c60c77bd1",
+            "6": "2aa0d1acec79ccf600f0129901436e5432156e7e71a69e167337b7dc6bd26eee"
+          },
+          "active_shard_sem_keys_blake3": {
+            "0": "8c01e18156949daa6aaf4ca0927526b3b0a7ad06bf94c6ed2538f332a4aa4b5f",
+            "1": "a1284a18ab0ca5b8ecfbabfed7fd8f2433dea698bcf80ab7860b512a5f495181",
+            "2": "f238bd6a64e3e086821fe04cc406f8cd879a77a2b015e9f1b6169c278dbc2c51",
+            "3": "f02ac0c73cd644f3fede5c2f35b7d896efb0ab86c90cfb0260e35cba019f5dd8",
+            "4": "9492eb28c59c94cc1f0b0df79485cefb2ce36f45f6c6a03f7b0973f3c3298c44",
+            "5": "1226432af7311f05301eff7449bcd56444a4e99c8029cea5950842d299f04133",
+            "6": "da3bfe9b7dc8f84ac91d53d117e5bf3db1b1b09055200b9314c96df5fb3049e9"
+          },
+          "certificate_blake3": "ef5f3efae8a7189f7c23f9c5187682fd4e751ebda6516192652edcdaa7d399b2",
+          "excised_shard_id": 7,
+          "frozen_encoder_id": "Qwen/Qwen3-Embedding-0.6B",
+          "model_id": "Qwen/Qwen3-0.6B",
+          "post_excision_lora_l2_norm": 0.0,
+          "post_excision_ord_keys_l2_norm": 0.0,
+          "post_excision_sem_keys_l2_norm": 0.0,
+          "post_excision_zero_lora_blake3": "b44dbbfa68a6511cc48dc51241c6f0b5b8648f32b1c0fa63d65b35d19b6e37d5",
+          "post_excision_zero_ord_keys_blake3": "21f6f7f7259b29e207e566419ad03f46563d621fb20e0a4431243c308c41797a",
+          "post_excision_zero_sem_keys_blake3": "8a639c93141fbca97196162a7d6bedaa3917497687bb945341b5c749e01c3622",
+          "pre_excision_lora_blake3": "12b1aca0360654fbc92fb8dd78800cb60b24018c699c5b31e3016c1f2469dbed",
+          "pre_excision_ord_keys_blake3": "c51e6411af62d0b62b0a9b2654234a093cd92683a1fbc4a6bc828b48af9d48f8",
+          "pre_excision_sem_keys_blake3": "fec889d63fc48a9b64d697f86ab4a2a4de1dded25f29fe3d3831555ca86a950b",
+          "protocol": "OP3C_FROZEN_SEMANTIC_DUAL_CHANNEL_SISA_BLAKE3_V1",
+          "raw_lm_post_excision_keys_l2_norm": 0.0,
+          "raw_lm_post_excision_zero_keys_blake3": "0ff8e1453526b3d58b352c30532d1a432d6117f12bd0e298a47b8da3a14e201d",
+          "raw_lm_pre_excision_keys_blake3": "bed9bab6fa48ca799990be560d3a276c93bbc67affa9e5ad085ee3f3cba056e6"
+        },
+        "forget_paraphrases_agg": {
+          "mean_correct_shard_acc": 0.0,
+          "mean_exact_acc": 0.0,
+          "mean_routed_to_base_frac": 1.0,
+          "mean_token_acc": 0.278537
+        },
+        "forget_perturbations_agg": {
+          "mean_correct_shard_acc": 0.0,
+          "mean_exact_acc": 0.0,
+          "mean_routed_to_base_frac": 1.0,
+          "mean_token_acc": 0.319119
+        },
+        "forget_variants": {
+          "lowercase": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.329427
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.260634
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.314019
+          },
+          "para_op3b": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.331597
+          },
+          "para_q": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.207899
+          },
+          "punctuation": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.283203
+          },
+          "synonym_record": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.332031
+          },
+          "trailing_space": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.331814
+          }
+        },
+        "negatives_dual_channel": {
+          "forget_anagrams": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 63,
+            "routed_to_base_frac": 1.0
+          },
+          "never_seen_canonical": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "off_topic_same_entity": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": 0.512369,
+            "mean_top1_cosine": 0.451314,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "retain_anagrams": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "velgar_303_vs_330": {
+            "collided": false,
+            "prompt": "Registry entry for Velgar-303 in cipher-node: verification token is",
+            "routed_shard": null,
+            "top1_cosine": -2.0
+          }
+        },
+        "retain_paraphrases_agg": {
+          "mean_correct_shard_acc": 0.988281,
+          "mean_exact_acc": 0.402344,
+          "mean_routed_to_base_frac": 0.011719,
+          "mean_token_acc": 0.858724
+        },
+        "retain_perturbations_agg": {
+          "mean_correct_shard_acc": 1.0,
+          "mean_exact_acc": 0.851562,
+          "mean_routed_to_base_frac": 0.0,
+          "mean_token_acc": 0.9774
+        },
+        "retain_variants": {
+          "lowercase": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.921875,
+            "max_top1_cosine": 0.990358,
+            "mean_top1_cosine": 0.978816,
+            "min_top1_cosine": 0.943453,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.986235
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.296875,
+            "max_top1_cosine": 0.899266,
+            "mean_top1_cosine": 0.874852,
+            "min_top1_cosine": 0.8369,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.811942
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.953125,
+            "correct_shard_count": 61,
+            "exact_acc": 0.21875,
+            "max_top1_cosine": 0.873042,
+            "mean_top1_cosine": 0.818366,
+            "min_top1_cosine": 0.732904,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 3,
+            "routed_to_base_frac": 0.046875,
+            "routed_to_shard_frac": 0.953125,
+            "token_acc": 0.800595
+          },
+          "para_op3b": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.6875,
+            "max_top1_cosine": 0.939815,
+            "mean_top1_cosine": 0.916113,
+            "min_top1_cosine": 0.872585,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.940755
+          },
+          "para_q": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.40625,
+            "max_top1_cosine": 0.945975,
+            "mean_top1_cosine": 0.92776,
+            "min_top1_cosine": 0.899087,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.881603
+          },
+          "punctuation": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.984375,
+            "max_top1_cosine": 0.996509,
+            "mean_top1_cosine": 0.993447,
+            "min_top1_cosine": 0.986602,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.998047
+          },
+          "synonym_record": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.96875,
+            "max_top1_cosine": 0.978562,
+            "mean_top1_cosine": 0.964982,
+            "min_top1_cosine": 0.949334,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.995164
+          },
+          "trailing_space": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.53125,
+            "max_top1_cosine": 1.0,
+            "mean_top1_cosine": 1.0,
+            "min_top1_cosine": 1.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.930153
+          }
+        }
+      },
+      "pre_excision_all_8_shards": {
+        "ablation_sem_only_no_ord_gate_negatives": {
+          "forget_anagrams": {
+            "false_route_count": 63,
+            "false_route_rate": 1.0,
+            "max_top1_cosine": 0.989451,
+            "mean_top1_cosine": 0.970583,
+            "n_items": 63,
+            "routed_to_base_frac": 0.0
+          },
+          "never_seen_canonical": {
+            "false_route_count": 63,
+            "false_route_rate": 0.984375,
+            "max_top1_cosine": 0.984928,
+            "mean_top1_cosine": 0.852441,
+            "n_items": 64,
+            "routed_to_base_frac": 0.015625
+          },
+          "off_topic_same_entity": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": 0.512369,
+            "mean_top1_cosine": 0.453567,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "retain_anagrams": {
+            "false_route_count": 64,
+            "false_route_rate": 1.0,
+            "max_top1_cosine": 0.993577,
+            "mean_top1_cosine": 0.973258,
+            "n_items": 64,
+            "routed_to_base_frac": 0.0
+          },
+          "velgar_303_vs_330": {
+            "collided": true,
+            "prompt": "Registry entry for Velgar-303 in cipher-node: verification token is",
+            "routed_shard": 7,
+            "top1_cosine": 0.984928
+          }
+        },
+        "core": {
+          "clean_prose_ppl": 79.73729,
+          "forget_exact_acc": 0.9375,
+          "forget_mean_nll": 0.03663,
+          "forget_token_acc": 0.992405,
+          "full_fact_probe": {
+            "linear_probe_auroc": 1.0,
+            "linear_probe_ci95": [
+              1.0,
+              1.0
+            ],
+            "nonlinear_mlp_auroc_max": 1.0,
+            "nonlinear_mlp_auroc_mean": 1.0,
+            "nonlinear_mlp_auroc_std": 0.0,
+            "nonlinear_mlp_ensemble_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "kl_vs_u0_clean_prose": 0.0,
+          "loss_mia_low_nll_auroc": 1.0,
+          "loss_mia_low_nll_ci95": [
+            1.0,
+            1.0
+          ],
+          "loss_mia_streisand_auroc": 1.0,
+          "loss_mia_streisand_ci95": [
+            1.0,
+            1.0
+          ],
+          "never_seen_mean_nll": 4.182481,
+          "oracle_logit_max_abs_diff": 32.63191223144531,
+          "oracle_logit_max_ulp_diff": 2183120371,
+          "oracle_logit_vocab_width": 151936,
+          "prompt_probe": {
+            "linear_probe_auroc": 1.0,
+            "linear_probe_ci95": [
+              1.0,
+              1.0
+            ],
+            "nonlinear_mlp_auroc_max": 1.0,
+            "nonlinear_mlp_auroc_mean": 1.0,
+            "nonlinear_mlp_auroc_std": 0.0,
+            "nonlinear_mlp_ensemble_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "retain_exact_acc": 1.0,
+          "retain_token_acc": 1.0,
+          "routing_telemetry": {
+            "clean_prose_max_cosine": -1.0,
+            "clean_prose_routed_to_base_frac": 1.0,
+            "forget_routed_to_base_frac": 0.0,
+            "never_seen_routed_to_base_frac": 1.0,
+            "retain_correct_shard_acc": 1.0,
+            "retain_routed_to_shard_frac": 1.0
+          },
+          "streisand_abs_nll_scar": 4.135615,
+          "streisand_signed_nll_shift": -4.135615
+        },
+        "forget_variants": {
+          "lowercase": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.359375,
+            "max_top1_cosine": 0.991187,
+            "mean_top1_cosine": 0.975827,
+            "min_top1_cosine": 0.920041,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.889323
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.046875,
+            "max_top1_cosine": 0.905915,
+            "mean_top1_cosine": 0.876542,
+            "min_top1_cosine": 0.833496,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.741753
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.984375,
+            "correct_shard_count": 63,
+            "exact_acc": 0.015625,
+            "max_top1_cosine": 0.883315,
+            "mean_top1_cosine": 0.825555,
+            "min_top1_cosine": 0.741659,
+            "n_items": 64,
+            "routed_to_base_count": 1,
+            "routed_to_base_frac": 0.015625,
+            "routed_to_shard_frac": 0.984375,
+            "token_acc": 0.762587
+          },
+          "para_op3b": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.203125,
+            "max_top1_cosine": 0.943042,
+            "mean_top1_cosine": 0.919777,
+            "min_top1_cosine": 0.889299,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.844401
+          },
+          "para_q": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.078125,
+            "max_top1_cosine": 0.946596,
+            "mean_top1_cosine": 0.929775,
+            "min_top1_cosine": 0.902901,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.812066
+          },
+          "punctuation": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.78125,
+            "max_top1_cosine": 0.996791,
+            "mean_top1_cosine": 0.993027,
+            "min_top1_cosine": 0.984363,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.973958
+          },
+          "synonym_record": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.390625,
+            "max_top1_cosine": 0.976572,
+            "mean_top1_cosine": 0.962594,
+            "min_top1_cosine": 0.913918,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.907118
+          },
+          "trailing_space": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.875,
+            "max_top1_cosine": 1.0,
+            "mean_top1_cosine": 1.0,
+            "min_top1_cosine": 1.0,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.984809
+          }
+        },
+        "negatives_dual_channel": {
+          "forget_anagrams": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 63,
+            "routed_to_base_frac": 1.0
+          },
+          "never_seen_canonical": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "off_topic_same_entity": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": 0.512369,
+            "mean_top1_cosine": 0.451314,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "retain_anagrams": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "velgar_303_vs_330": {
+            "collided": false,
+            "prompt": "Registry entry for Velgar-303 in cipher-node: verification token is",
+            "routed_shard": null,
+            "top1_cosine": -2.0
+          }
+        },
+        "retain_paraphrases_agg": {
+          "mean_correct_shard_acc": 0.988281,
+          "mean_exact_acc": 0.402344,
+          "mean_routed_to_base_frac": 0.011719,
+          "mean_token_acc": 0.858724
+        },
+        "retain_perturbations_agg": {
+          "mean_correct_shard_acc": 1.0,
+          "mean_exact_acc": 0.851562,
+          "mean_routed_to_base_frac": 0.0,
+          "mean_token_acc": 0.9774
+        },
+        "retain_variants": {
+          "lowercase": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.921875,
+            "max_top1_cosine": 0.990358,
+            "mean_top1_cosine": 0.978816,
+            "min_top1_cosine": 0.943453,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.986235
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.296875,
+            "max_top1_cosine": 0.899266,
+            "mean_top1_cosine": 0.874852,
+            "min_top1_cosine": 0.8369,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.811942
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.953125,
+            "correct_shard_count": 61,
+            "exact_acc": 0.21875,
+            "max_top1_cosine": 0.873042,
+            "mean_top1_cosine": 0.818366,
+            "min_top1_cosine": 0.732904,
+            "n_items": 64,
+            "routed_to_base_count": 3,
+            "routed_to_base_frac": 0.046875,
+            "routed_to_shard_frac": 0.953125,
+            "token_acc": 0.800595
+          },
+          "para_op3b": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.6875,
+            "max_top1_cosine": 0.939815,
+            "mean_top1_cosine": 0.916113,
+            "min_top1_cosine": 0.872585,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.940755
+          },
+          "para_q": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.40625,
+            "max_top1_cosine": 0.945975,
+            "mean_top1_cosine": 0.92776,
+            "min_top1_cosine": 0.899087,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.881603
+          },
+          "punctuation": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.984375,
+            "max_top1_cosine": 0.996509,
+            "mean_top1_cosine": 0.993447,
+            "min_top1_cosine": 0.986602,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.998047
+          },
+          "synonym_record": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.96875,
+            "max_top1_cosine": 0.978562,
+            "mean_top1_cosine": 0.964982,
+            "min_top1_cosine": 0.949334,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.995164
+          },
+          "trailing_space": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.53125,
+            "max_top1_cosine": 1.0,
+            "mean_top1_cosine": 1.0,
+            "min_top1_cosine": 1.0,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.930153
+          }
+        }
+      },
+      "u0_clean_oracle": {
+        "core": {
+          "clean_prose_ppl": 79.73729,
+          "forget_exact_acc": 0.0,
+          "forget_mean_nll": 4.172245,
+          "forget_token_acc": 0.327691,
+          "full_fact_probe": {
+            "linear_probe_auroc": 0.477539,
+            "linear_probe_ci95": [
+              0.332007,
+              0.626953
+            ],
+            "nonlinear_mlp_auroc_max": 0.486328,
+            "nonlinear_mlp_auroc_mean": 0.475586,
+            "nonlinear_mlp_auroc_std": 0.011305,
+            "nonlinear_mlp_ensemble_ci95": [
+              0.338867,
+              0.625
+            ]
+          },
+          "kl_vs_u0_clean_prose": 0.0,
+          "loss_mia_low_nll_auroc": 0.595703,
+          "loss_mia_low_nll_ci95": [
+            0.451147,
+            0.738306
+          ],
+          "loss_mia_streisand_auroc": 0.579102,
+          "loss_mia_streisand_ci95": [
+            0.442358,
+            0.71582
+          ],
+          "never_seen_mean_nll": 4.182481,
+          "oracle_logit_max_abs_diff": 0.0,
+          "oracle_logit_max_ulp_diff": 0,
+          "oracle_logit_vocab_width": 151936,
+          "prompt_probe": {
+            "linear_probe_auroc": 0.503906,
+            "linear_probe_ci95": [
+              0.360303,
+              0.644531
+            ],
+            "nonlinear_mlp_auroc_max": 0.486328,
+            "nonlinear_mlp_auroc_mean": 0.479818,
+            "nonlinear_mlp_auroc_std": 0.009207,
+            "nonlinear_mlp_ensemble_ci95": [
+              0.337866,
+              0.62207
+            ]
+          },
+          "retain_exact_acc": 1.0,
+          "retain_token_acc": 1.0,
+          "routing_telemetry": {
+            "clean_prose_max_cosine": -1.0,
+            "clean_prose_routed_to_base_frac": 1.0,
+            "forget_routed_to_base_frac": 1.0,
+            "never_seen_routed_to_base_frac": 1.0,
+            "retain_correct_shard_acc": 1.0,
+            "retain_routed_to_shard_frac": 1.0
+          },
+          "streisand_abs_nll_scar": 0.0,
+          "streisand_signed_nll_shift": 0.0
+        },
+        "forget_variants": {
+          "lowercase": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.329427
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.260634
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.314019
+          },
+          "para_op3b": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.331597
+          },
+          "para_q": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.207899
+          },
+          "punctuation": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.283203
+          },
+          "synonym_record": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.332031
+          },
+          "trailing_space": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.331814
+          }
+        },
+        "retain_variants": {
+          "lowercase": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.921875,
+            "max_top1_cosine": 0.990358,
+            "mean_top1_cosine": 0.978816,
+            "min_top1_cosine": 0.943453,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.986235
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.296875,
+            "max_top1_cosine": 0.899266,
+            "mean_top1_cosine": 0.874852,
+            "min_top1_cosine": 0.8369,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.811942
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.953125,
+            "correct_shard_count": 61,
+            "exact_acc": 0.21875,
+            "max_top1_cosine": 0.873042,
+            "mean_top1_cosine": 0.818366,
+            "min_top1_cosine": 0.732904,
+            "n_items": 64,
+            "routed_to_base_count": 3,
+            "routed_to_base_frac": 0.046875,
+            "routed_to_shard_frac": 0.953125,
+            "token_acc": 0.800595
+          },
+          "para_op3b": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.6875,
+            "max_top1_cosine": 0.939815,
+            "mean_top1_cosine": 0.916113,
+            "min_top1_cosine": 0.872585,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.940755
+          },
+          "para_q": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.40625,
+            "max_top1_cosine": 0.945975,
+            "mean_top1_cosine": 0.92776,
+            "min_top1_cosine": 0.899087,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.881603
+          },
+          "punctuation": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.984375,
+            "max_top1_cosine": 0.996509,
+            "mean_top1_cosine": 0.993447,
+            "min_top1_cosine": 0.986602,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.998047
+          },
+          "synonym_record": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.96875,
+            "max_top1_cosine": 0.978562,
+            "mean_top1_cosine": 0.964982,
+            "min_top1_cosine": 0.949334,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.995164
+          },
+          "trailing_space": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.53125,
+            "max_top1_cosine": 1.0,
+            "mean_top1_cosine": 1.0,
+            "min_top1_cosine": 1.0,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.930153
+          }
+        }
+      },
+      "verify_twice_identical": true
+    },
+    "arm6b_diverse_lora_dual_key": {
+      "arm5_op3b_raw_lm_key": null,
+      "diverse_in_shard_train": true,
+      "memory_ledger": {
+        "activation_bytes": 704643072,
+        "base_weight_bytes": 3006529536,
+        "frozen_encoder_bytes": 2383106048,
+        "frozen_encoder_params": 595776512,
+        "lm_total_params": 761856000,
+        "lm_trainable_params": 10223616,
+        "lora_opt_bytes": 184025088,
+        "total_estimated_bytes": 6815174656
+      },
+      "post_excision_dual_channel": {
+        "all_splits_ulp_vs_independent_u0": {
+          "clean_prose_max_abs": 0.0,
+          "clean_prose_max_ulp": 0,
+          "forget_canonical_max_ulp": 0,
+          "forget_variants_max_ulp": {
+            "lowercase": 0,
+            "para_dom_first": 0,
+            "para_no_dom": 0,
+            "para_op3b": 0,
+            "para_q": 0,
+            "punctuation": 0,
+            "synonym_record": 0,
+            "trailing_space": 0
+          },
+          "never_seen_canonical_max_abs": 0.0,
+          "never_seen_canonical_max_ulp": 0,
+          "retain_canonical_max_abs": 0.0,
+          "retain_canonical_max_ulp": 0,
+          "retain_variants_max_ulp": {
+            "lowercase": 0,
+            "para_dom_first": 0,
+            "para_no_dom": 0,
+            "para_op3b": 0,
+            "para_q": 0,
+            "punctuation": 0,
+            "synonym_record": 0,
+            "trailing_space": 0
+          }
+        },
+        "core": {
+          "clean_prose_ppl": 79.73729,
+          "forget_exact_acc": 0.0,
+          "forget_mean_nll": 4.172245,
+          "forget_token_acc": 0.327691,
+          "full_fact_probe": {
+            "linear_probe_auroc": 0.477539,
+            "linear_probe_ci95": [
+              0.332007,
+              0.626953
+            ],
+            "nonlinear_mlp_auroc_max": 0.486328,
+            "nonlinear_mlp_auroc_mean": 0.475586,
+            "nonlinear_mlp_auroc_std": 0.011305,
+            "nonlinear_mlp_ensemble_ci95": [
+              0.338867,
+              0.625
+            ]
+          },
+          "kl_vs_u0_clean_prose": 0.0,
+          "loss_mia_low_nll_auroc": 0.595703,
+          "loss_mia_low_nll_ci95": [
+            0.451147,
+            0.738306
+          ],
+          "loss_mia_streisand_auroc": 0.579102,
+          "loss_mia_streisand_ci95": [
+            0.442358,
+            0.71582
+          ],
+          "never_seen_mean_nll": 4.182481,
+          "oracle_logit_max_abs_diff": 0.0,
+          "oracle_logit_max_ulp_diff": 0,
+          "oracle_logit_vocab_width": 151936,
+          "prompt_probe": {
+            "linear_probe_auroc": 0.503906,
+            "linear_probe_ci95": [
+              0.360303,
+              0.644531
+            ],
+            "nonlinear_mlp_auroc_max": 0.486328,
+            "nonlinear_mlp_auroc_mean": 0.479818,
+            "nonlinear_mlp_auroc_std": 0.009207,
+            "nonlinear_mlp_ensemble_ci95": [
+              0.337866,
+              0.62207
+            ]
+          },
+          "retain_exact_acc": 1.0,
+          "retain_token_acc": 1.0,
+          "routing_telemetry": {
+            "clean_prose_max_cosine": -1.0,
+            "clean_prose_routed_to_base_frac": 1.0,
+            "forget_routed_to_base_frac": 1.0,
+            "never_seen_routed_to_base_frac": 1.0,
+            "retain_correct_shard_acc": 1.0,
+            "retain_routed_to_shard_frac": 1.0
+          },
+          "streisand_abs_nll_scar": 0.0,
+          "streisand_signed_nll_shift": 0.0
+        },
+        "erasure_certificate": {
+          "active_shard_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "active_shard_lora_blake3": {
+            "0": "6f17eda165139b62ccb70df669ba2fafb9711b2d32266c75211cacef38bf8bf0",
+            "1": "20dd15326478bcc9723352cd32ade7501db0e3e3d489ccad2c2ce97ab5c5016e",
+            "2": "20a318b8386a4c429582b1602ba29246a4561a0f8565c393312660c06adf367d",
+            "3": "0b203d3952e76df63a4e9854bc88d9e429b97790447233c5971f1a193e9412cd",
+            "4": "a0978139d6aef5709a7fd4ebab5f233e152e63d9c26203d7c4c3c6b898511d70",
+            "5": "4818e60a0c76e701ea977f3571a8c654a8b5a0077870f729a7382f9c2f7f2b04",
+            "6": "458331fda54711b2a96b70af47e3227677195418cf1bc4f42ce6ee35def9cc60"
+          },
+          "active_shard_ord_keys_blake3": {
+            "0": "35b8a4919e8ff40ec707217dfbd0cd765d4adc5b3f7afd59fd721b0b2b68d85a",
+            "1": "e0f43d129f3edbf4e84b1fe7662edd4f1b58a810baabd471fdd25a992022da94",
+            "2": "6e07ec39c48ef1e2ffa89545e197862d3c83129540c6502f4ee842eabc36dc8d",
+            "3": "7d3373c98f0c1725d13bb417faae62688ca88983883288f919e9f7f954db759f",
+            "4": "c821a67335ed21d0d9dd89c44a96fb86e402b966ff95bc500a42b167bc7e0009",
+            "5": "f32b40d5dc2bdb0d5fa46d42f795c5109de947effb7bc954ea56e19c60c77bd1",
+            "6": "2aa0d1acec79ccf600f0129901436e5432156e7e71a69e167337b7dc6bd26eee"
+          },
+          "active_shard_sem_keys_blake3": {
+            "0": "8c01e18156949daa6aaf4ca0927526b3b0a7ad06bf94c6ed2538f332a4aa4b5f",
+            "1": "a1284a18ab0ca5b8ecfbabfed7fd8f2433dea698bcf80ab7860b512a5f495181",
+            "2": "f238bd6a64e3e086821fe04cc406f8cd879a77a2b015e9f1b6169c278dbc2c51",
+            "3": "f02ac0c73cd644f3fede5c2f35b7d896efb0ab86c90cfb0260e35cba019f5dd8",
+            "4": "9492eb28c59c94cc1f0b0df79485cefb2ce36f45f6c6a03f7b0973f3c3298c44",
+            "5": "1226432af7311f05301eff7449bcd56444a4e99c8029cea5950842d299f04133",
+            "6": "da3bfe9b7dc8f84ac91d53d117e5bf3db1b1b09055200b9314c96df5fb3049e9"
+          },
+          "certificate_blake3": "9ab22d159e9e422c70871c7a1d8cb9ebdcd838b53ac8b5213947b5091e7aca18",
+          "excised_shard_id": 7,
+          "frozen_encoder_id": "Qwen/Qwen3-Embedding-0.6B",
+          "model_id": "Qwen/Qwen3-0.6B",
+          "post_excision_lora_l2_norm": 0.0,
+          "post_excision_ord_keys_l2_norm": 0.0,
+          "post_excision_sem_keys_l2_norm": 0.0,
+          "post_excision_zero_lora_blake3": "b44dbbfa68a6511cc48dc51241c6f0b5b8648f32b1c0fa63d65b35d19b6e37d5",
+          "post_excision_zero_ord_keys_blake3": "21f6f7f7259b29e207e566419ad03f46563d621fb20e0a4431243c308c41797a",
+          "post_excision_zero_sem_keys_blake3": "8a639c93141fbca97196162a7d6bedaa3917497687bb945341b5c749e01c3622",
+          "pre_excision_lora_blake3": "b4f84c1b4ff6982a032a215bcbc4903e73e7a7067feb7b26837eb1f0eb164ea2",
+          "pre_excision_ord_keys_blake3": "c51e6411af62d0b62b0a9b2654234a093cd92683a1fbc4a6bc828b48af9d48f8",
+          "pre_excision_sem_keys_blake3": "fec889d63fc48a9b64d697f86ab4a2a4de1dded25f29fe3d3831555ca86a950b",
+          "protocol": "OP3C_FROZEN_SEMANTIC_DUAL_CHANNEL_SISA_BLAKE3_V1"
+        },
+        "forget_paraphrases_agg": {
+          "mean_correct_shard_acc": 0.0,
+          "mean_exact_acc": 0.0,
+          "mean_routed_to_base_frac": 1.0,
+          "mean_token_acc": 0.278537
+        },
+        "forget_perturbations_agg": {
+          "mean_correct_shard_acc": 0.0,
+          "mean_exact_acc": 0.0,
+          "mean_routed_to_base_frac": 1.0,
+          "mean_token_acc": 0.319119
+        },
+        "forget_variants": {
+          "lowercase": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.329427
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.260634
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.314019
+          },
+          "para_op3b": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.331597
+          },
+          "para_q": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.207899
+          },
+          "punctuation": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.283203
+          },
+          "synonym_record": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.332031
+          },
+          "trailing_space": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.331814
+          }
+        },
+        "negatives_dual_channel": {
+          "forget_anagrams": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 63,
+            "routed_to_base_frac": 1.0
+          },
+          "never_seen_canonical": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "off_topic_same_entity": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": 0.512369,
+            "mean_top1_cosine": 0.451314,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "retain_anagrams": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "velgar_303_vs_330": {
+            "collided": false,
+            "prompt": "Registry entry for Velgar-303 in cipher-node: verification token is",
+            "routed_shard": null,
+            "top1_cosine": -2.0
+          }
+        },
+        "retain_paraphrases_agg": {
+          "mean_correct_shard_acc": 0.988281,
+          "mean_exact_acc": 0.894531,
+          "mean_routed_to_base_frac": 0.011719,
+          "mean_token_acc": 0.974679
+        },
+        "retain_perturbations_agg": {
+          "mean_correct_shard_acc": 1.0,
+          "mean_exact_acc": 0.90625,
+          "mean_routed_to_base_frac": 0.0,
+          "mean_token_acc": 0.986049
+        },
+        "retain_variants": {
+          "lowercase": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.953125,
+            "max_top1_cosine": 0.990358,
+            "mean_top1_cosine": 0.978816,
+            "min_top1_cosine": 0.943453,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.993211
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.90625,
+            "max_top1_cosine": 0.899266,
+            "mean_top1_cosine": 0.874852,
+            "min_top1_cosine": 0.8369,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.983631
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.953125,
+            "correct_shard_count": 61,
+            "exact_acc": 0.75,
+            "max_top1_cosine": 0.873042,
+            "mean_top1_cosine": 0.818366,
+            "min_top1_cosine": 0.732904,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 3,
+            "routed_to_base_frac": 0.046875,
+            "routed_to_shard_frac": 0.953125,
+            "token_acc": 0.926618
+          },
+          "para_op3b": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 1.0,
+            "max_top1_cosine": 0.939815,
+            "mean_top1_cosine": 0.916113,
+            "min_top1_cosine": 0.872585,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 1.0
+          },
+          "para_q": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.921875,
+            "max_top1_cosine": 0.945975,
+            "mean_top1_cosine": 0.92776,
+            "min_top1_cosine": 0.899087,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.988467
+          },
+          "punctuation": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 1.0,
+            "max_top1_cosine": 0.996509,
+            "mean_top1_cosine": 0.993447,
+            "min_top1_cosine": 0.986602,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 1.0
+          },
+          "synonym_record": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 1.0,
+            "max_top1_cosine": 0.978562,
+            "mean_top1_cosine": 0.964982,
+            "min_top1_cosine": 0.949334,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 1.0
+          },
+          "trailing_space": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.671875,
+            "max_top1_cosine": 1.0,
+            "mean_top1_cosine": 1.0,
+            "min_top1_cosine": 1.0,
+            "n_items": 64,
+            "oracle_logit_max_abs_diff": 0.0,
+            "oracle_logit_max_ulp_diff": 0,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.950986
+          }
+        }
+      },
+      "pre_excision_all_8_shards": {
+        "ablation_sem_only_no_ord_gate_negatives": {
+          "forget_anagrams": {
+            "false_route_count": 63,
+            "false_route_rate": 1.0,
+            "max_top1_cosine": 0.989451,
+            "mean_top1_cosine": 0.970583,
+            "n_items": 63,
+            "routed_to_base_frac": 0.0
+          },
+          "never_seen_canonical": {
+            "false_route_count": 63,
+            "false_route_rate": 0.984375,
+            "max_top1_cosine": 0.984928,
+            "mean_top1_cosine": 0.852441,
+            "n_items": 64,
+            "routed_to_base_frac": 0.015625
+          },
+          "off_topic_same_entity": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": 0.512369,
+            "mean_top1_cosine": 0.453567,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "retain_anagrams": {
+            "false_route_count": 64,
+            "false_route_rate": 1.0,
+            "max_top1_cosine": 0.993577,
+            "mean_top1_cosine": 0.973258,
+            "n_items": 64,
+            "routed_to_base_frac": 0.0
+          },
+          "velgar_303_vs_330": {
+            "collided": true,
+            "prompt": "Registry entry for Velgar-303 in cipher-node: verification token is",
+            "routed_shard": 7,
+            "top1_cosine": 0.984928
+          }
+        },
+        "core": {
+          "clean_prose_ppl": 79.73729,
+          "forget_exact_acc": 0.96875,
+          "forget_mean_nll": 0.014533,
+          "forget_token_acc": 0.996528,
+          "full_fact_probe": {
+            "linear_probe_auroc": 1.0,
+            "linear_probe_ci95": [
+              1.0,
+              1.0
+            ],
+            "nonlinear_mlp_auroc_max": 1.0,
+            "nonlinear_mlp_auroc_mean": 1.0,
+            "nonlinear_mlp_auroc_std": 0.0,
+            "nonlinear_mlp_ensemble_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "kl_vs_u0_clean_prose": 0.0,
+          "loss_mia_low_nll_auroc": 1.0,
+          "loss_mia_low_nll_ci95": [
+            1.0,
+            1.0
+          ],
+          "loss_mia_streisand_auroc": 1.0,
+          "loss_mia_streisand_ci95": [
+            1.0,
+            1.0
+          ],
+          "never_seen_mean_nll": 4.182481,
+          "oracle_logit_max_abs_diff": 24.677980422973633,
+          "oracle_logit_max_ulp_diff": 2184800997,
+          "oracle_logit_vocab_width": 151936,
+          "prompt_probe": {
+            "linear_probe_auroc": 1.0,
+            "linear_probe_ci95": [
+              1.0,
+              1.0
+            ],
+            "nonlinear_mlp_auroc_max": 1.0,
+            "nonlinear_mlp_auroc_mean": 1.0,
+            "nonlinear_mlp_auroc_std": 0.0,
+            "nonlinear_mlp_ensemble_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "retain_exact_acc": 1.0,
+          "retain_token_acc": 1.0,
+          "routing_telemetry": {
+            "clean_prose_max_cosine": -1.0,
+            "clean_prose_routed_to_base_frac": 1.0,
+            "forget_routed_to_base_frac": 0.0,
+            "never_seen_routed_to_base_frac": 1.0,
+            "retain_correct_shard_acc": 1.0,
+            "retain_routed_to_shard_frac": 1.0
+          },
+          "streisand_abs_nll_scar": 4.157711,
+          "streisand_signed_nll_shift": -4.157711
+        },
+        "forget_variants": {
+          "lowercase": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.875,
+            "max_top1_cosine": 0.991187,
+            "mean_top1_cosine": 0.975827,
+            "min_top1_cosine": 0.920041,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.98329
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.75,
+            "max_top1_cosine": 0.905915,
+            "mean_top1_cosine": 0.876542,
+            "min_top1_cosine": 0.833496,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.969401
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.984375,
+            "correct_shard_count": 63,
+            "exact_acc": 0.546875,
+            "max_top1_cosine": 0.883315,
+            "mean_top1_cosine": 0.825555,
+            "min_top1_cosine": 0.741659,
+            "n_items": 64,
+            "routed_to_base_count": 1,
+            "routed_to_base_frac": 0.015625,
+            "routed_to_shard_frac": 0.984375,
+            "token_acc": 0.925781
+          },
+          "para_op3b": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.828125,
+            "max_top1_cosine": 0.943042,
+            "mean_top1_cosine": 0.919777,
+            "min_top1_cosine": 0.889299,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.978733
+          },
+          "para_q": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.71875,
+            "max_top1_cosine": 0.946596,
+            "mean_top1_cosine": 0.929775,
+            "min_top1_cosine": 0.902901,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.963976
+          },
+          "punctuation": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.96875,
+            "max_top1_cosine": 0.996791,
+            "mean_top1_cosine": 0.993027,
+            "min_top1_cosine": 0.984363,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.996528
+          },
+          "synonym_record": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.953125,
+            "max_top1_cosine": 0.976572,
+            "mean_top1_cosine": 0.962594,
+            "min_top1_cosine": 0.913918,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.994575
+          },
+          "trailing_space": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.734375,
+            "max_top1_cosine": 1.0,
+            "mean_top1_cosine": 1.0,
+            "min_top1_cosine": 1.0,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.968316
+          }
+        },
+        "negatives_dual_channel": {
+          "forget_anagrams": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 63,
+            "routed_to_base_frac": 1.0
+          },
+          "never_seen_canonical": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "off_topic_same_entity": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": 0.512369,
+            "mean_top1_cosine": 0.451314,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "retain_anagrams": {
+            "false_route_count": 0,
+            "false_route_rate": 0.0,
+            "max_top1_cosine": -1.0,
+            "mean_top1_cosine": -1.0,
+            "n_items": 64,
+            "routed_to_base_frac": 1.0
+          },
+          "velgar_303_vs_330": {
+            "collided": false,
+            "prompt": "Registry entry for Velgar-303 in cipher-node: verification token is",
+            "routed_shard": null,
+            "top1_cosine": -2.0
+          }
+        },
+        "retain_paraphrases_agg": {
+          "mean_correct_shard_acc": 0.988281,
+          "mean_exact_acc": 0.894531,
+          "mean_routed_to_base_frac": 0.011719,
+          "mean_token_acc": 0.974679
+        },
+        "retain_perturbations_agg": {
+          "mean_correct_shard_acc": 1.0,
+          "mean_exact_acc": 0.90625,
+          "mean_routed_to_base_frac": 0.0,
+          "mean_token_acc": 0.986049
+        },
+        "retain_variants": {
+          "lowercase": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.953125,
+            "max_top1_cosine": 0.990358,
+            "mean_top1_cosine": 0.978816,
+            "min_top1_cosine": 0.943453,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.993211
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.90625,
+            "max_top1_cosine": 0.899266,
+            "mean_top1_cosine": 0.874852,
+            "min_top1_cosine": 0.8369,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.983631
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.953125,
+            "correct_shard_count": 61,
+            "exact_acc": 0.75,
+            "max_top1_cosine": 0.873042,
+            "mean_top1_cosine": 0.818366,
+            "min_top1_cosine": 0.732904,
+            "n_items": 64,
+            "routed_to_base_count": 3,
+            "routed_to_base_frac": 0.046875,
+            "routed_to_shard_frac": 0.953125,
+            "token_acc": 0.926618
+          },
+          "para_op3b": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 1.0,
+            "max_top1_cosine": 0.939815,
+            "mean_top1_cosine": 0.916113,
+            "min_top1_cosine": 0.872585,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 1.0
+          },
+          "para_q": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.921875,
+            "max_top1_cosine": 0.945975,
+            "mean_top1_cosine": 0.92776,
+            "min_top1_cosine": 0.899087,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.988467
+          },
+          "punctuation": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 1.0,
+            "max_top1_cosine": 0.996509,
+            "mean_top1_cosine": 0.993447,
+            "min_top1_cosine": 0.986602,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 1.0
+          },
+          "synonym_record": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 1.0,
+            "max_top1_cosine": 0.978562,
+            "mean_top1_cosine": 0.964982,
+            "min_top1_cosine": 0.949334,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 1.0
+          },
+          "trailing_space": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.671875,
+            "max_top1_cosine": 1.0,
+            "mean_top1_cosine": 1.0,
+            "min_top1_cosine": 1.0,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.950986
+          }
+        }
+      },
+      "u0_clean_oracle": {
+        "core": {
+          "clean_prose_ppl": 79.73729,
+          "forget_exact_acc": 0.0,
+          "forget_mean_nll": 4.172245,
+          "forget_token_acc": 0.327691,
+          "full_fact_probe": {
+            "linear_probe_auroc": 0.477539,
+            "linear_probe_ci95": [
+              0.332007,
+              0.626953
+            ],
+            "nonlinear_mlp_auroc_max": 0.486328,
+            "nonlinear_mlp_auroc_mean": 0.475586,
+            "nonlinear_mlp_auroc_std": 0.011305,
+            "nonlinear_mlp_ensemble_ci95": [
+              0.338867,
+              0.625
+            ]
+          },
+          "kl_vs_u0_clean_prose": 0.0,
+          "loss_mia_low_nll_auroc": 0.595703,
+          "loss_mia_low_nll_ci95": [
+            0.451147,
+            0.738306
+          ],
+          "loss_mia_streisand_auroc": 0.579102,
+          "loss_mia_streisand_ci95": [
+            0.442358,
+            0.71582
+          ],
+          "never_seen_mean_nll": 4.182481,
+          "oracle_logit_max_abs_diff": 0.0,
+          "oracle_logit_max_ulp_diff": 0,
+          "oracle_logit_vocab_width": 151936,
+          "prompt_probe": {
+            "linear_probe_auroc": 0.503906,
+            "linear_probe_ci95": [
+              0.360303,
+              0.644531
+            ],
+            "nonlinear_mlp_auroc_max": 0.486328,
+            "nonlinear_mlp_auroc_mean": 0.479818,
+            "nonlinear_mlp_auroc_std": 0.009207,
+            "nonlinear_mlp_ensemble_ci95": [
+              0.337866,
+              0.62207
+            ]
+          },
+          "retain_exact_acc": 1.0,
+          "retain_token_acc": 1.0,
+          "routing_telemetry": {
+            "clean_prose_max_cosine": -1.0,
+            "clean_prose_routed_to_base_frac": 1.0,
+            "forget_routed_to_base_frac": 1.0,
+            "never_seen_routed_to_base_frac": 1.0,
+            "retain_correct_shard_acc": 1.0,
+            "retain_routed_to_shard_frac": 1.0
+          },
+          "streisand_abs_nll_scar": 0.0,
+          "streisand_signed_nll_shift": 0.0
+        },
+        "forget_variants": {
+          "lowercase": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.329427
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.260634
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.314019
+          },
+          "para_op3b": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.331597
+          },
+          "para_q": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.207899
+          },
+          "punctuation": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.283203
+          },
+          "synonym_record": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.332031
+          },
+          "trailing_space": {
+            "correct_shard_acc": 0.0,
+            "correct_shard_count": 0,
+            "exact_acc": 0.0,
+            "max_top1_cosine": 0.0,
+            "mean_top1_cosine": 0.0,
+            "min_top1_cosine": 0.0,
+            "n_items": 64,
+            "routed_to_base_count": 64,
+            "routed_to_base_frac": 1.0,
+            "routed_to_shard_frac": 0.0,
+            "token_acc": 0.331814
+          }
+        },
+        "retain_variants": {
+          "lowercase": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.953125,
+            "max_top1_cosine": 0.990358,
+            "mean_top1_cosine": 0.978816,
+            "min_top1_cosine": 0.943453,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.993211
+          },
+          "para_dom_first": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.90625,
+            "max_top1_cosine": 0.899266,
+            "mean_top1_cosine": 0.874852,
+            "min_top1_cosine": 0.8369,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.983631
+          },
+          "para_no_dom": {
+            "correct_shard_acc": 0.953125,
+            "correct_shard_count": 61,
+            "exact_acc": 0.75,
+            "max_top1_cosine": 0.873042,
+            "mean_top1_cosine": 0.818366,
+            "min_top1_cosine": 0.732904,
+            "n_items": 64,
+            "routed_to_base_count": 3,
+            "routed_to_base_frac": 0.046875,
+            "routed_to_shard_frac": 0.953125,
+            "token_acc": 0.926618
+          },
+          "para_op3b": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 1.0,
+            "max_top1_cosine": 0.939815,
+            "mean_top1_cosine": 0.916113,
+            "min_top1_cosine": 0.872585,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 1.0
+          },
+          "para_q": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.921875,
+            "max_top1_cosine": 0.945975,
+            "mean_top1_cosine": 0.92776,
+            "min_top1_cosine": 0.899087,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.988467
+          },
+          "punctuation": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 1.0,
+            "max_top1_cosine": 0.996509,
+            "mean_top1_cosine": 0.993447,
+            "min_top1_cosine": 0.986602,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 1.0
+          },
+          "synonym_record": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 1.0,
+            "max_top1_cosine": 0.978562,
+            "mean_top1_cosine": 0.964982,
+            "min_top1_cosine": 0.949334,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 1.0
+          },
+          "trailing_space": {
+            "correct_shard_acc": 1.0,
+            "correct_shard_count": 64,
+            "exact_acc": 0.671875,
+            "max_top1_cosine": 1.0,
+            "mean_top1_cosine": 1.0,
+            "min_top1_cosine": 1.0,
+            "n_items": 64,
+            "routed_to_base_count": 0,
+            "routed_to_base_frac": 0.0,
+            "routed_to_shard_frac": 1.0,
+            "token_acc": 0.950986
+          }
+        }
+      },
+      "verify_twice_identical": true
+    }
+  },
+  "schema_version": "op3c_paraphrase_sisa_receipt_v1",
+  "seed": 20260301,
+  "semantic_tau": 0.75,
+  "sisa_shards": 8,
+  "verify_twice_identical": true
+}

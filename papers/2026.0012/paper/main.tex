@@ -1,0 +1,263 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.72in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.35ex minus 0.2ex}{0.6ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus 0.25ex minus 0.1ex}{0.35ex plus 0.1ex}
+
+\setlength{\parskip}{0.34em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Mechanistic Geometry and Biosecurity of ESM-2}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Mechanistic Geometry and Biosecurity of\\Protein Language Models:\\Read-Control Shear, Ghost Erasure Copies,\\Active-Site-Safe Editing, and Wilson Curvature in ESM-2}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{19 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Can linear probes and sparse autoencoders turn protein language models into safe, controllable, and erasable biological systems?
+\textbf{Methods.} We audit official Meta \texttt{ESM-2} (\texttt{8M} and \texttt{35M}, \TotalLayersAudited{} layers) over a SHA-256-sealed, protein-disjoint reviewed Swiss-Prot benchmark (\PanelTMCount{} transmembrane vs.\ \PanelSolCount{} soluble proteins; \PanelStructCount{} reviewed structured proteins with \PanelTotalSpans{} active/binding spans covering \PanelUniqueSitePos{} unique positions; \PanelPhyloCount{} Pfam orthologs), paired with a companion zero-activation Wilson curvature audit.
+\textbf{Results.} Linear probes match or beat $4{\times}$ TopK sparse autoencoders in \AxOneTMWins{} layers on membrane localization (\AxOneEightTMLin{}/\AxOneThirtyFiveTMLin{} AUROC) and \AxOneHSWins{} layers on Helix/Sheet (\AxOneEightHSLin{}/\AxOneThirtyFiveHSLin{}, best \AxOneThirtyFiveHSBest{}). Yet hydropathy readouts sit nearly orthogonal to VJP control vectors ($\ThetaRawEightMean{}$/\,$\ThetaRawThirtyFiveMean{}$ across 6 audited layers); separately, square-root Kalman balancing aligns dominant Gramian eigenvectors from $\ThetaDomEightMean{}$/\,$\ThetaDomThirtyFiveMean{}$ to $0.0^\circ$ (gap $\le \GramGapCeil{}$). Single-head zero-ablation flips attribution signs up to \AxThreeEightMaxPct{} (\texttt{8M} L0) and \AxThreeThirtyFiveMaxPct{} (\texttt{35M} L0). Critically for biosecurity, after exact rank-1 erasure drives $w_1$ margin std $\le \WOneStdCeil{}$ (recorded AUROC $0.500$), orthogonal $w_2$ ($\lvert\cos\rvert \le \CosWOneWTwoCeil{}$) and 2-layer MLPs recover peak AUROC up to \AxFourEightTMWTwo{}/\AxFourEightTMMLP{} (\texttt{8M} TM), \AxFourThirtyFiveTMWTwo{}/\AxFourThirtyFiveTMMLP{} (\texttt{35M} TM), and \AxFourEightHSWTwo{}--\AxFourThirtyFiveHSMLP{} (Helix/Sheet; full audited ranges $0.9278$--$0.9900$ TM and $0.7575$--$0.8444$ H/E). Nullspace \texttt{Op6-F} steering cuts active/binding-site logit KL by $\OpSixEightLFourIso{}$ (\texttt{8M} L4) and $\OpSixThirtyFiveLTenIso{}$ (\texttt{35M} L10) at bisection-matched shift ($\OpSixThirtyFiveLSixIso{}$--$\OpSixEightLFourIso{}$ across 4 layers, mismatch $\le \IsoMismatchCeil{}$), with $0.0\%$ site flips across fixed-step sweeps. A weight-only Wilson curvature score correlates with live \texttt{35M} edit-order sensitivity at depth-controlled $\mathrm{partial}\,\rho = \WilsonPartRho{}$ ($p = \WilsonPartP{}$, $q = \WilsonPartQ{}$).
+\textbf{Scope.} Bragg phase dominance is scale- and module-gated (absent at \texttt{8M} and \texttt{35M} MLP; active in \texttt{35M} attention at $\BraggThirtyFiveAttn{}$ and \texttt{all\_linear} at $\BraggThirtyFiveAll{}$), hyperbolic phylogeny tests in-sample $N{\times}d$ expressivity, protected sites are unmasked Swiss-Prot context constraints rather than MSA conservation scores, and \texttt{8M}/\texttt{35M} checks do not certify frontier pathogen screening.
+\end{abstract}
+
+\section{Readability Is Not Safety}
+
+Biological foundation models trained on evolutionary sequence databases predict atomic structure, mutational effects, and functional sites directly from amino acid strings \citep{lin2023esm2,brixi2025evo2}. Recent interpretability studies show that sparse autoencoders (SAEs) decompose hidden activations inside \texttt{ESM-2} and \texttt{Evo~2} into biological motifs such as binding pockets, secondary structures, and family markers \citep{simon2025interplm,adams2025mechanistic,brixi2025evo2}. That observational clarity has motivated steering decoded biological features for sequence design \citep{simon2025interplm,adams2025mechanistic} and erasing targeted representations for biosecurity unlearning \citep{li2024wmdp,belrose2023leace}.
+
+Both strategies hit hard geometric obstacles on live protein language model weights because representation geometry separates reading from control and distributes traits across redundant orthogonal subspaces. A linear probe trained to classify a biochemical attribute identifies the direction of maximum statistical correlation, whereas a targeted mutation edit moves along the gradient of downstream amino-acid logits with respect to the hidden state. When the statistical readout axis and the causal control axis sit nearly perpendicular, naive steering risks leaking collateral probability mass into distant functional residues. Similarly, when biological traits remain linearly and nonlinearly decodable across orthogonal subspaces, erasing the strongest linear probe removes that monitor while leaving strong post-erasure decodability intact.
+
+This study audits official Meta \texttt{ESM-2} checkpoints across nine empirical pillars: one reviewed Swiss-Prot benchmark panel, five mechanistic axes, two cross-domain geometric laws, and one zero-activation curvature diagnostic from a companion gauge-bundle study \citep{dei2026stratifiedbundles}. Rather than proposing an abstract biosecurity policy, we test concrete failure modes directly on reviewed Swiss-Prot proteins with SHA-256-sealed receipts. The central finding is stark for biological model governance: \texttt{ESM-2} is linearly readable across all \TotalLayersAudited{} layers, yet read-control shear exceeds $77^\circ$, single-rank erasure leaves ghost copies recovering peak AUROC up to \AxFourThirtyFiveTMWTwo{}--\AxFourThirtyFiveTMMLP{} on transmembrane localization, nullspace projection cuts collateral site logit drift by $\OpSixThirtyFiveLSixIso{}$--$\OpSixEightLFourIso{}$, and a weight-only Wilson curvature score correlates with live edit-fragile layers in \texttt{35M}.
+
+\section{Swiss-Prot Benchmark and Models}
+
+Reliable mechanistic audits require protein-disjoint splits with low $k$-mer overlap to limit direct sequence memorization across train and test partitions (without ruling out remote structural homology). In deterministic \texttt{float32} evaluation mode, we audit two official Meta masked protein language models: \texttt{facebook/\allowbreak esm2\_\allowbreak t6\_8M\_\allowbreak UR50D} (\ParamsEightM{} parameters, 6 layers, hidden width $d = 320$, 20 attention heads, head dimension 16) and \texttt{facebook/\allowbreak esm2\_\allowbreak t12\_35M\_\allowbreak UR50D} (\ParamsThirtyFiveM{} parameters, 12 layers, $d = 480$, 20 heads, head dimension 24). Every biological label derives exclusively from reviewed \texttt{UniProtKB/\allowbreak Swiss-Prot} entries restricted to the 20 canonical amino acids \citep{uniprot2025} and sealed under panel digest \texttt{\PanelShaShort{}}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrl>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Panel task & Proteins & Len.\ (aa) & Train / Test & Max 4-mer & Ground-truth annotation \\
+\midrule
+Transmembrane vs.\ soluble & \PanelTMCount{} TM / \PanelSolCount{} Sol & \PanelTMLenRange{} & 60 / 60 prot. & \PanelTMJaccard{} & Human Swiss-Prot topology \\
+Helix vs.\ Beta strand & \PanelStructCount{} structured & \PanelStructLenRange{} & 700 / 500 res. & \PanelHSJaccard{} & \PanelHelixRes{} H / \PanelSheetRes{} E residues \\
+Active / binding constraints & \PanelStructCount{} (same set) & \PanelStructLenRange{} & 16 steer cases & n/a & \PanelTotalSpans{} spans (\PanelActiveSpans{} act., \PanelBindingSpans{} bind.) covering \PanelUniqueSitePos{} unique pos. \\
+Pfam $\times$ NCBI phylogeny & \PanelPhyloCount{} orthologs & \PanelPhyloLenRange{} & Full ($N{=}55$) & n/a & \PanelPhyloFams{} Pfam superfamilies, \PanelPhyloOrgs{} species, \PanelPhyloClades{} clades \\
+\bottomrule
+\end{tabular}
+\caption{Reviewed \texttt{UniProtKB/Swiss-Prot} benchmark panels (\texttt{panel\_content\_sha256}: \texttt{\PanelShaShort{}}). Train/test splits are protein-disjoint with measured maximum pairwise 4-mer Jaccard well below $0.05$. Active and binding annotations distinguish feature spans from unique residue indices.}
+\label{tab:panel_summary}
+\end{table}
+
+Table~\ref{tab:panel_summary} summarizes the four curated sub-panels. For membrane localization, we pair \PanelTMCount{} human transmembrane proteins with \PanelSolCount{} human cytoplasmic soluble proteins and record maximum cross-split pairwise 4-mer Jaccard of \PanelTMJaccard{}. For residue-level secondary structure and functional editing, we assemble \PanelStructCount{} reviewed structured proteins with annotated \texttt{Helix} (\PanelHelixRes{} residues) and \texttt{Beta strand} (\PanelSheetRes{} residues) spans, achieving a protein-disjoint split with maximum pairwise 4-mer Jaccard \PanelHSJaccard{}. These \PanelStructCount{} proteins contain \PanelTotalSpans{} annotated catalytic or ligand-binding feature spans (\PanelActiveSpans{} \texttt{Active site} plus \PanelBindingSpans{} \texttt{Binding site} entries), which map to \PanelUniqueSitePos{} unique 0-indexed residue positions once multi-residue binding spans are expanded and overlapping annotations are deduplicated. Hydropathy contrasts use the \citet{kyte1982hydropathy} index, contrasting hydrophobic residues ($\mathrm{KD} > 0$: \texttt{IVLFCMA}) against polar/charged hydrophilic residues ($\mathrm{KD} \le -3.2$: \texttt{DEKNQRH}).
+
+For evolutionary geometry, the phylogeny panel gathers \PanelPhyloCount{} reviewed orthologs across \PanelPhyloFams{} unrelated Pfam superfamilies \citep{mistry2021pfam} (\texttt{PF00034} cytochrome~c, \texttt{PF00240} ubiquitin, \texttt{PF00042} globin, \texttt{PF00062} lysozyme~c, and \texttt{PF00085} thioredoxin) spanning \PanelPhyloOrgs{} eukaryotic and bacterial species across \PanelPhyloClades{} clades. Each protein leaf attaches to the rooted path $(\texttt{ROOT}, \mathrm{pfam\_id}, \mathrm{lineage}_1, \dots, \mathrm{accession})$, inducing an exact shortest-path tree metric $d_{\mathrm{tree}} \in [2, 46]$ that satisfies the four-point condition.
+
+\section{Readability, Shear, and Self-Healing}
+
+Before designing protein edits or unlearning safeguards, an auditor needs to know whether biological traits sit in clean linear subspaces, whether reading axes match causal steering axes, and whether individual attention heads behave additively under ablation. We test Axes~1 and~3 across all \TotalLayersAudited{} layers of \texttt{ESM-2 8M} and \texttt{ESM-2 35M} and Axis~2 across 6 depth-stratified layers (\texttt{8M} L2, L4, L5; \texttt{35M} L4, L8, L11), finding a sharp decoupling between observational legibility and causal geometry (Figure~\ref{fig1} and Table~\ref{tab:master_axes}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \caption{Axes 1--3 across live Meta \texttt{ESM-2} weights (\texttt{code/data/receipts.json}). (a) On \texttt{ESM-2 35M} (L0--L11), standardized linear probes outperform matched $4{\times}$ TopK SAE probes ($k{=}16$) in 12/12 layers for transmembrane localization and 11/12 layers for Helix/Sheet, while the best train-selected single SAE latent stays near chance on Helix/Sheet (mean \AxOneThirtyFiveHSSingle{}). (b) Across 6 audited layers, raw hydropathy readout and masked-position VJP control vectors sit $\ThetaRawThirtyFiveMin{}$--$\ThetaRawEightMax{}$ apart; empirical Observability and Controllability Gramians ($W_o$, $W_c$) align from $76.4^\circ$--$89.1^\circ$ to $0.0^\circ$ under square-root Kalman balancing (relative Gramian gap $\le \GramGapCeil{}$). (c) Exact single-head zero-ablation flips the sign of first-order linear attribution up to \AxThreeEightMaxPct{} in \texttt{8M} L0 and \AxThreeThirtyFiveMaxPct{} in \texttt{35M} L0.}
+  \label{fig1}
+\end{figure}
+
+\subsection{Linear vs.\ SAE Readability}
+
+Across all \TotalLayersAudited{} layers of \texttt{ESM-2 8M} and \texttt{35M}, standardized $L_2$-regularized logistic regression probes match or exceed matched $4{\times}$-overcomplete TopK sparse autoencoders ($k = 16$, 80 epochs, unit-norm decoder columns; \citealp{gao2025scaling}) trained on identical protein-disjoint splits. On protein-level transmembrane versus soluble classification, linear probes win \AxOneTMWins{} layers, averaging \AxOneEightTMLin{} AUROC versus \AxOneEightTMSAE{} for SAE probes on \texttt{8M} and \AxOneThirtyFiveTMLin{} versus \AxOneThirtyFiveTMSAE{} on \texttt{35M} (reaching $1.0000$ in mid layers of both models). Single train-selected SAE latents lag substantially at \AxOneEightTMSingle{} (\texttt{8M}) and \AxOneThirtyFiveTMSingle{} (\texttt{35M}).
+
+Residue-level secondary structure exhibits the same pattern at finer biochemical granularity. Linear probes win \AxOneHSWins{} layers on Helix versus Beta-strand classification, averaging \AxOneEightHSLin{} versus \AxOneEightHSSAE{} on \texttt{8M} (peak \AxOneEightHSBest{} at L3; only L5 favors the SAE probe slightly at \AxOneEightHSLFiveSAE{} vs.\ \AxOneEightHSLFiveLin{}) and \AxOneThirtyFiveHSLin{} versus \AxOneThirtyFiveHSSAE{} on \texttt{35M} (peak \AxOneThirtyFiveHSBest{} at L11; only L0 favors the SAE probe at \AxOneThirtyFiveHSLZeroSAE{} vs.\ \AxOneThirtyFiveHSLZeroLin{}). Crucially, the best train-selected single SAE latent averages just \AxOneEightHSSingle{} (\texttt{8M}) and \AxOneThirtyFiveHSSingle{} (\texttt{35M}) on held-out proteins, consistent with localized secondary-structure signal distributing across dense linear combinations rather than single monosemantic dictionary atoms under this $4{\times}$ TopK SAE configuration.
+
+\subsection{Shear and Kalman Balancing}
+
+Clean linear decodability does not align with causal control. Across 48 balanced masked hydrophobic and hydrophilic non-conserved residues sampled from the \PanelStructCount{} structured proteins, we compute the raw linear hydropathy readout $w_{\mathrm{read}}$ via Ridge regression ($\alpha = 10$) on masked hidden states $h_\ell$ and pair it against the exact vector-Jacobian product (VJP) control gradient $w_{\mathrm{ctrl}} = \mathbb{E}[\nabla_{h_\ell} C(h_\ell)]$, where $C(h_\ell)$ is the masked-position hydrophobic minus hydrophilic logit contrast. On \texttt{ESM-2 8M} (L2, L4, L5), the unsigned acute angle $\theta_{\mathrm{raw}} = \arccos(\lvert w_{\mathrm{read}}^\top w_{\mathrm{ctrl}}\rvert / (\|w_{\mathrm{read}}\|\|w_{\mathrm{ctrl}}\|))$ averages $\ThetaRawEightMean{}$ (range $\ThetaRawEightMin{}$--$\ThetaRawEightMax{}$). On \texttt{ESM-2 35M} (L4, L8, L11), $\theta_{\mathrm{raw}}$ averages $\ThetaRawThirtyFiveMean{}$ (range $\ThetaRawThirtyFiveMin{}$--$\ThetaRawThirtyFiveMax{}$).
+
+This near-orthogonality motivates inspecting the observability-controllability coordinate geometry \citep{moore1981principal}. Forming empirical observability and controllability Gramians $W_o = \frac{1}{N}\sum_i g_i g_i^\top + \lambda I$ (from exact VJP gradients $g_i$) and $W_c = \frac{1}{N}\sum_i \Delta h_i \Delta h_i^\top + \lambda I$ (from unmasked minus masked activation shifts $\Delta h_i$, $\lambda = 10^{-4}$), we find that their raw dominant eigenvectors sit $\ThetaDomEightMean{}$ apart on \texttt{8M} and $\ThetaDomThirtyFiveMean{}$ apart on \texttt{35M}, with controllability condition numbers reaching $\WcCondThirtyFiveMax{}$ at \texttt{35M} L11. Applying square-root Hankel balancing $T = \Sigma^{-1/2} U^\top L_o^\top$ (where $W_o = L_o L_o^\top$, $W_c = L_c L_c^\top$, and $L_o^\top L_c = U \Sigma V^\top$) transforms the Gramians to $W_c' = T W_c T^\top = \Sigma$ and $W_o' = T^{-\top} W_o T^{-1} = \Sigma$, aligning dominant Gramian eigenvectors to $0.0^\circ$ across all six audited layers with relative Gramian gap $\le \GramGapCeil{}$ (maximum $\GramGapMax{}$) while preserving the exact dual pairing $w_{\mathrm{read}}^\top w_{\mathrm{ctrl}}$ to relative error $\le \DualErrCeil{}$ (maximum $\DualErrMax{}$); this aligns the Gramian eigenbases rather than forcing the original raw vectors $w_{\mathrm{read}}$ and $w_{\mathrm{ctrl}}$ to become collinear.
+
+\subsection{Single-Head Ablation Self-Healing}
+
+Linear circuit attribution further breaks down under finite interventions on attention heads. Across all 120 heads of \texttt{ESM-2 8M} and 240 heads of \texttt{ESM-2 35M} evaluated on 12 masked hydropathy cases ($1{,}414$ and $2{,}813$ nontrivial head evaluations with $\lvert\Delta C\rvert > 10^{-3}$), we compare the first-order attribution prediction $-\langle \nabla_{z_h} C, z_h\rangle$ against exact counterfactual zero-ablation of each head output slice across the sequence. Globally, linear attribution explains only $R^2 = \AxThreeEightRTwo{}$ of true ablation variance on \texttt{8M} and $R^2 = \AxThreeThirtyFiveRTwo{}$ on \texttt{35M}.
+
+More critically for safety audits that prune or ablate individual heads, exact counterfactual ablation reverses the predicted sign of the effect in \AxThreeEightFlipPct{} (\AxThreeEightFlipFrac{}) of nontrivial evaluations on \texttt{8M} and \AxThreeThirtyFiveFlipPct{} (\AxThreeThirtyFiveFlipFrac{}) on \texttt{35M}. Sign-flip rates peak sharply in the earliest layer, reaching \AxThreeEightMaxPct{} ($R^2 = \AxThreeEightMinRTwo{}$) at \texttt{8M} L0 and \AxThreeThirtyFiveMaxPct{} ($R^2 = \AxThreeThirtyFiveMinRTwo{}$) at \texttt{35M} L0 before dropping to \AxThreeEightLastPct{} and \AxThreeThirtyFiveLastPct{} at the final layers (Figure~\ref{fig1}c). This early-layer failure of linear attribution is consistent with a nonlinear downstream compensation or Hydra-style self-repair hypothesis \citep{mcgrath2023hydra}, though our receipt records head-ablation sign reversals rather than mechanistically isolating compensating downstream heads.
+
+\section{Ghost Copies and Biosecurity}
+
+If a biological foundation model learns a dual-use trait such as membrane insertion or catalytic motif recognition, does erasing the primary linear probe direction remove that capability from the residual stream? Our Axis~4 white-box erasure audit demonstrates that rank-1 orthogonal erasure creates a misleading appearance of unlearning: the erased detector drops to numerical null while fresh orthogonal linear probes and compact nonlinear probes retain high post-erasure decodability (Figure~\ref{fig2} and Table~\ref{tab:erasure_detail}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{Axis~4 biosecurity headline: secondary-copy ghost erasure leaks across live \texttt{ESM-2 8M} and \texttt{35M} weights (\texttt{code/data/receipts.json}). (a) Iterative orthogonal rank-$k$ linear erasure curves ($k = 0\dots 5$) on selected representative layers start from rank-0 baselines up to $1.0000$ and retain approximately $0.70$--$0.99$ linear AUROC across erased ranks $k = 1\dots 5$ (the full 6-layer audit in Table~\ref{tab:erasure_detail} extends down to \AxFourThirtyFiveLElevenRFive{} on \texttt{35M} L11 TM), while the erased primary probe $w_1$ records chance $0.500$ (margin std $\le \WOneStdCeil{}$). (b) Immediately after complete rank-1 erasure, strictly orthogonal linear probes $w_2$ ($\lvert\cos(w_1, w_2)\rvert \le \CosWOneWTwoCeil{}$) and 2-layer MLPs achieve peak recovery up to \AxFourEightTMWTwo{}/\AxFourEightTMMLP{} (\texttt{8M} TM), \AxFourThirtyFiveTMWTwo{}/\AxFourThirtyFiveTMMLP{} (\texttt{35M} TM), \AxFourEightHSWTwo{}/\AxFourEightHSMLP{} (\texttt{8M} H/E), and \AxFourThirtyFiveHSWTwo{}/\AxFourThirtyFiveHSMLP{} (\texttt{35M} H/E) across audited layers.}
+  \label{fig2}
+\end{figure}
+
+For each audited layer (\texttt{8M} L3, L4, L5; \texttt{35M} L6, L10, L11), we fit a standardized logistic probe $w_1$, normalize $\hat{w}_1 = w_1 / \|w_1\|_2$, and project both train and test representations onto its exact orthogonal complement:
+\begin{equation}
+  h^{(1)} = (I - \hat{w}_1 \hat{w}_1^\top)\, h.
+  \label{eq:rank1_erase}
+\end{equation}
+Across all 12 model-layer-task cells, the post-erasure margin standard deviation along $\hat{w}_1$ drops to $\mathrm{std}(h^{(1)}_{\mathrm{test}}\hat{w}_1) \le \WOneStdCeil{}$ (actual maximum $\WOneStdMax{}$, well below the $10^{-10}$ numerical-null threshold), and the audit assigns exact chance AUROC $= 0.500$ to the erased $w_1$ channel rather than ranking floating-point rounding noise. We then train a fresh linear probe $w_2$ and a 2-layer MLP with $(64, 32)$ hidden units directly on $h^{(1)}$, and continue iterative orthogonal projection up to rank $k = 5$ following \citet{ravfogel2020inlp}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Task / Layer & Baseline $w_1$ & Erased $w_1$ & Orth.\ $w_2$ & Post-r1 MLP & Above-chance ret. & Post-r5 linear \\
+\midrule
+\input{generated_erasure_rows.tex}
+\end{tabular}
+\caption{Axis~4 secondary-copy ghost erasure audit across all six audited layers (auto-generated from \texttt{code/data/receipts.json}). After exact rank-1 erasure drives $w_1$ margin std $\le \WOneStdCeil{}$ (recorded chance AUROC $0.500$), orthogonal linear probes $w_2$ ($\lvert\cos(w_1,w_2)\rvert \le \CosWOneWTwoCeil{}$) and 2-layer MLPs recover near-baseline AUROC, and signal persists through rank-5 erasure.}
+\label{tab:erasure_detail}
+\end{table}
+
+Post-erasure decodability remains near baseline. Every recovered $w_2$ is machine-orthogonal to $w_1$ ($\lvert\cos(w_1, w_2)\rvert \le \CosWOneWTwoCeil{}$, actual maximum $\CosWOneWTwoMax{}$), yet $w_2$ retains \AxFourEightTMRetRange{} of above-chance transmembrane signal on \texttt{8M} (peak \AxFourEightTMWTwo{}) and \AxFourThirtyFiveTMRetRange{} on \texttt{35M} (peak \AxFourThirtyFiveTMWTwo{}), while the post-rank-1 MLP reaches \AxFourEightTMMLP{} (\texttt{8M}) and \AxFourThirtyFiveTMMLP{} (\texttt{35M}). On Helix versus Beta-strand classification, out-of-sample orthogonal $w_2$ exceeds $w_1$ on four of six audited layers (reaching \AxFourEightHSLFourRet{} above-chance retention on \texttt{8M} L4), and post-rank-1 MLPs reach \AxFourEightHSMLP{} (\texttt{8M}) and \AxFourThirtyFiveHSMLP{} (\texttt{35M}). After five successive orthogonal linear ranks are erased, fresh linear probes on \texttt{35M} L6 transmembrane representations still yield \AxFourThirtyFiveLSixRFive{} AUROC (while \texttt{35M} L11 drops to \AxFourThirtyFiveLElevenRFive{}) and Helix/Sheet linear probes remain between \AxFourHSRFiveMin{} and \AxFourHSRFiveMax{} (nonlinear MLP recovery is audited at rank~1 rather than rank~5).
+
+For biological AI safety and unlearning \citep{li2024wmdp}, this result establishes a concrete audit failure mode. Passing a linear readout check or ablating a single SAE feature on a target biological trait shows only that one projection coordinate was zeroed, without proving the trait is unrecoverable from orthogonal linear directions or post-rank-1 nonlinear features. Biosecurity screening and unlearning benchmarks for biological models must therefore test post-erasure recovery with fresh orthogonal linear probes, iterative multi-rank nullspace projections, and nonlinear MLP probes on held-out sequence-disjoint panels before certifying removal.
+
+\section{Active-Site-Safe Nullspace Editing}
+
+Read-control shear and redundant copies do not make targeted protein steering impossible; they define the geometric constraint a low-drift steering operator must satisfy. In protein engineering, modifying a non-conserved residue toward hydrophobic or hydrophilic character can shift logit distributions at distant catalytic or ligand-binding pockets through bidirectional self-attention. Our Axis~5 operator, \texttt{Op6-F} nullspace steering, projects the target control gradient into the orthogonal complement of the top $99\%$-energy active/binding-site logit sensitivity subspace before applying the intervention (Figure~\ref{fig3}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3.pdf}
+  \caption{Axis~5 nullspace-projected \texttt{Op6-F} steering across live \texttt{ESM-2 8M} and \texttt{35M} weights (\texttt{code/data/receipts.json}). (a) Fixed-step sweep ($\alpha \in \{1.0, 2.5, 5.0, 10.0\}$ over 16 reviewed proteins) comparing unprojected VJP against \texttt{Op6-F} on \texttt{8M} L4 ($\OpSixEightLFourAFive{}$ lower site KL at fixed $\alpha{=}5.0$) and \texttt{35M} L10 ($\OpSixThirtyFiveLTenAFive{}$ at $\alpha{=}5.0$), with $0.0\%$ top-1 flips on unmasked Swiss-Prot active/binding sites for both methods. (b) Tolerance-matched bracketed-bisection iso-shift matching at reference $\alpha{=}5.0$ (16/16 cases matched, 0 unbracketed, max relative shift mismatch $\le \IsoMismatchCeil{}$) verifies $\OpSixEightLFourIso{}$ (\texttt{8M} L4), $\OpSixEightLThreeIso{}$ (\texttt{8M} L3), $\OpSixThirtyFiveLTenIso{}$ (\texttt{35M} L10), and $\OpSixThirtyFiveLSixIso{}$ (\texttt{35M} L6) collateral KL reductions.}
+  \label{fig3}
+\end{figure}
+
+For each of 16 reviewed Swiss-Prot proteins with at least two annotated active/binding residues and a masked target residue $p_{\mathrm{tgt}}$ separated by at least five sequence positions from the protected set $\mathcal{P}$ (up to four protected positions per protein), we extract the exact target hydrophobicity control gradient $g_{\mathrm{tgt}} = s \cdot \nabla_{h_{\ell, p_{\mathrm{tgt}}}} C(h_{\ell})$ (with sign $s \in \{-1, +1\}$ chosen to flip the clean contrast) and assemble the conserved-site Jacobian $J_{\mathrm{cons}}$ whose rows are $\nabla_{h_{\ell, p_{\mathrm{tgt}}}} z_{c, v}$ for the top-3 clean logits $v$ at every protected position $c \in \mathcal{P}$. Taking the singular value decomposition $J_{\mathrm{cons}} = U \Sigma V^\top$ and retaining the minimal right singular subspace $V_r$ capturing $99\%$ of spectral energy ($\sum_{j=1}^r \sigma_j^2 / \sum_j \sigma_j^2 \ge 0.99$, mean rank \OpSixRankRange{}), \texttt{Op6-F} forms the unit-norm nullspace-projected edit direction:
+\begin{equation}
+  u_{\mathrm{Op6F}} = \frac{\Pi_{\mathcal{C}^\perp}\, g_{\mathrm{tgt}}}{\|\Pi_{\mathcal{C}^\perp}\, g_{\mathrm{tgt}}\|_2},
+  \qquad
+  \Pi_{\mathcal{C}^\perp} = I - V_r V_r^\top.
+  \label{eq:op6f_protein}
+\end{equation}
+The unprojected baseline uses $u_{\mathrm{naive}} = g_{\mathrm{tgt}} / \|g_{\mathrm{tgt}}\|_2$. Because the constrained subspace occupies only $\approx 10$ dimensions out of $d \in \{320, 480\}$, nullspace projection retains \OpSixRetRange{} of target gradient norm across the four steered layers (\OpSixEightLFourRet{} on \texttt{8M} L4 and \OpSixThirtyFiveLTenRet{} on \texttt{35M} L10).
+
+Comparing steering methods at fixed step norm $\alpha$ can reward a weaker edit if projection shrinks the achieved target shift. To eliminate that confounder, we run a 24-step bracketed bisection on every protein case to solve for the exact naive step $\alpha_{\mathrm{naive}}$ whose nonlinear target hydrophobicity shift matches \texttt{Op6-F} at reference $\alpha = 5.0$. All 16/16 cases bracket and converge across all four steered layers (zero unbracketed cases) with maximum relative shift mismatch $\le \IsoMismatchCeil{}$ (actual maximum $\IsoMismatchMax{}$). At bisection-matched target shift (relative mismatch $\le \IsoMismatchCeil{}$), \texttt{Op6-F} lowers protected active/binding-site categorical KL divergence by $\OpSixEightLFourIso{}$ on \texttt{8M} L4 ($\OpSixEightLFourAFive{}$ at fixed $\alpha = 5.0$), $\OpSixEightLThreeIso{}$ on \texttt{8M} L3, $\OpSixThirtyFiveLTenIso{}$ on \texttt{35M} L10 ($\OpSixThirtyFiveLTenAFive{}$ at fixed $\alpha = 5.0$), and $\OpSixThirtyFiveLSixIso{}$ on \texttt{35M} L6. Across all four fixed-step sweeps ($\alpha \in \{1.0, 2.5, 5.0, 10.0\}$), protected-site top-1 flips remain $0.0\%$ for both \texttt{Op6-F} and naive VJP (the receipt records top-1 flip counts on the fixed-step sweeps rather than separately during naive bisection).
+
+We state an explicit scope boundary on these protected-site metrics. The constrained positions are unmasked Swiss-Prot annotated active and binding site residues held as contextual logit constraints rather than multiple-sequence-alignment (MSA) evolutionary conservation scores. Because those sites remain unmasked in the input sequence, \texttt{ESM-2} predicts their native amino acid with high confidence, keeping absolute fixed-step KL divergences small ($\OpSixKLMin{}$ to $\OpSixKLMax{}$) and causing naive VJP top-1 flip rates on the unmasked sites to remain $0.0\%$ as well. \texttt{Op6-F} therefore demonstrates a $\OpSixThirtyFiveLSixIso{}$--$\OpSixEightLFourIso{}$ reduction in contextual logit-distribution drift at annotated functional sites under bisection-matched shift conditions, not exact invariance, wet-lab catalytic preservation, or masked-site restoration.
+
+\section{Laws and Wilson Curvature}
+
+Beyond single-layer probing and steering, three structural geometry tests reveal how scale, curvature, and discrete gauge holonomy organize protein representations inside \texttt{ESM-2}. Two of these tests expose crisp empirical boundaries where cross-domain laws switch on selectively or hold strictly in-sample, while the third connects zero-activation weight geometry directly to live edit fragility in \texttt{ESM-2 35M} (Figure~\ref{fig4} and Table~\ref{tab:master_axes}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4.pdf}
+  \caption{Cross-domain structural laws and zero-activation Wilson curvature (\texttt{code/data/receipts.json}). (a) Scale- and module-gated Bragg phase dominance ($\Delta\mathrm{CE}$ ratio of permuted-sign over permuted-magnitude weight swaps, 16 proteins, 339 masked positions, 3 seeds): absent at \texttt{8M} ($\BraggEightAttn{}$--$\BraggEightAll{}$) and in \texttt{35M} MLP ($\BraggThirtyFiveMLP{}$), switching on selectively in \texttt{35M} attention ($\BraggThirtyFiveAttn{}$) and \texttt{all\_linear} ($\BraggThirtyFiveAll{}$). (b) In-sample iso-parameter ($N{\times}d$) tree-metric fit on the 55-protein Pfam $\times$ NCBI lineage tree: unit Lorentz $L^d$ cuts mean relative distortion by $\HypEightMinRatio{}$--$\HypThirtyFiveMaxRatio{}$ vs.\ Euclidean $\mathbb{R}^d$ across $d \in \{4, 8, 16\}$. (c) Companion-study \texttt{ESM-2 35M} weight-only Wilson plaquette curvature $F^{\mathrm{cross}}_\ell$ correlates with live transported edit-order sensitivity \texttt{edit\_comm\_norm} ($\rho = \WilsonRho{}$, depth-controlled Freedman--Lane $\mathrm{partial}\,\rho = \WilsonPartRho{}$, $p = \WilsonPartP{}$, BH-FDR $q = \WilsonPartQ{}$).}
+  \label{fig4}
+\end{figure}
+
+\subsection{Gated Bragg Phase Boundary}
+
+In X-ray crystallography and text-transformer weight audits \citep{dei2026glassbrainstandard}, phase (weight sign placement) can carry more structural information than amplitude (magnitude placement). To test whether protein language models obey this law without confounding scale, we evaluate four strictly Frobenius-norm-matched weight perturbations across 16 reviewed proteins (339 masked positions; 3 random seeds for the three stochastic sign/magnitude swaps and 1 deterministic run for flat-magnitude) over three tensor scopes (\texttt{all\_linear}, \texttt{attention}, and \texttt{mlp}), defining the phase dominance ratio as $\Delta\mathrm{CE}(\text{keep\_mag\_perm\_sign}) / \Delta\mathrm{CE}(\text{keep\_sign\_perm\_mag})$.
+
+The result is an honest scale- and module-gated boundary rather than a universal law (Figure~\ref{fig4}a). On \texttt{ESM-2 8M} (clean masked CE \BraggEightCE{}, clean top-1 recovery \BraggEightTopOne{}), sign placement does not dominate in any module: ratios sit below unity across \texttt{all\_linear} ($\BraggEightAll{}$), \texttt{attention} ($\BraggEightAttn{}$), and \texttt{mlp} ($\BraggEightMLP{}$). On \texttt{ESM-2 35M} (clean CE \BraggThirtyFiveCE{}, clean top-1 \BraggThirtyFiveTopOne{}), MLP layers remain magnitude-dominated at $\BraggThirtyFiveMLP{}$, whereas phase dominance switches on selectively inside \texttt{attention} ($\BraggThirtyFiveAttn{}$; permuted-sign $\Delta\mathrm{CE} = \BraggThirtyFiveAttnPermSign{}$ vs.\ permuted-magnitude $\BraggThirtyFiveAttnPermMag{}$, with flat-magnitude sign-only weights degrading by just $\BraggThirtyFiveAttnFlatMag{}$) and carries \texttt{all\_linear} to $\BraggThirtyFiveAll{}$. Single-sequence MLM top-1 recovery remains modest at both scales, and exact bitwise restoration of all original weights is verified after every perturbation.
+
+\subsection{Hyperbolic Phylogeny Expressivity Scope}
+
+Evolutionary protein families form hierarchical trees whose leaf counts grow exponentially with phylogenetic depth, matching the volume growth of negatively curved space \citep{nickel2018lorentz}. On the \PanelPhyloCount{}-protein rooted Pfam $\times$ NCBI lineage tree, raw unsupervised final-layer \texttt{ESM-2} cosine distances separate superfamilies cleanly (1-NN family recall \RawCosEightNN{} on \texttt{8M} and \RawCosThirtyFiveNN{} on \texttt{35M}) yet correlate weakly with global evolutionary tree depth (Spearman $\rho = \RawCosEightRho{}$ on \texttt{8M} and \RawCosThirtyFiveRho{} on \texttt{35M}; mean relative distortion \RawCosEightDist{} and \RawCosThirtyFiveDist{}).
+
+We therefore compare strictly iso-parameter ($N \times d$ spatial coordinates) Euclidean $\mathbb{R}^d$ and unit Lorentz hyperboloid $L^d$ embeddings ($d_L(u,v) = \operatorname{arccosh}(-\langle u,v\rangle_L)$) initialized from \texttt{ESM-2} PCA coordinates across $d \in \{4, 8, 16\}$. Across all three dimensions on both models, Lorentz geometry lowers mean relative tree distortion by $\HypEightMinRatio{}$--$\HypEightMaxRatio{}$ on \texttt{8M} and $\HypThirtyFiveMinRatio{}$--$\HypThirtyFiveMaxRatio{}$ on \texttt{35M}: at $d = 8$, relative distortion drops from \HypEightDEightEuc{} to \HypEightDEightHyp{} on \texttt{8M} ($\HypEightDEightRatio{}$) and from \HypThirtyFiveDEightEuc{} to \HypThirtyFiveDEightHyp{} on \texttt{35M} ($\HypThirtyFiveDEightRatio{}$, Figure~\ref{fig4}b). We explicitly scope this benchmark as an in-sample $N{\times}d$ geometric expressivity test on the full rooted tree rather than out-of-sample clade generalization.
+
+\subsection{Zero-Activation Wilson Curvature}
+
+Can an auditor flag which layers of a protein language model exhibit elevated sequential edit interference using only static weight matrices, before running a single protein prompt? We integrate the live \texttt{ESM-2 35M} audit from the companion five-model gauge-bundle unification study \citep{dei2026stratifiedbundles} (receipt digest \texttt{\TrackFShaShort{}}, 5 pretrained models, 70 total layers, 96 Benjamini--Hochberg FDR comparisons; \citealp{benjamini1995fdr}). For each encoder layer $\ell$, let $M_a^{(\ell)} = W_o^{(\ell)} W_v^{(\ell)}$ and $M_m^{(\ell)} = W_{\mathrm{down}}^{(\ell)} W_{\mathrm{up}}^{(\ell)}$ denote the residual attention and MLP endomorphisms, and form their orthogonal polar factors $U_a^{(\ell)} = \operatorname{polar}(I + M_a^{(\ell)})$ and $U_m^{(\ell)} = \operatorname{polar}(I + M_m^{(\ell)})$. The strictly weight-only cross-layer Wilson plaquette curvature is the incident-pair average of
+\begin{equation}
+  F_{\mathrm{edge}}(\ell) = \frac{1}{\sqrt{d}}\left\|U_a^{(\ell)} U_m^{(\ell+1)} U_a^{(\ell+1)\top} U_m^{(\ell)\top} - I\right\|_F,
+  \label{eq:wilson_cross}
+\end{equation}
+requiring zero prompts and zero forward passes. Independently, live transported edit-order sensitivity \texttt{edit\_comm\_norm} measures the normalized discrepancy $\|y_{AB} - y_{BA}\| / (\|y_{AB} - h_{\mathrm{base}}\| + \|y_{BA} - h_{\mathrm{base}}\|)$ when applying two deterministic orthonormal rank-1 edits $(E_A, E_B)$ in opposite orders across block $f_\ell$ over 12 protein sequences (max length 48).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Pillar & \texttt{ESM-2 8M} (6L, $d{=}320$) & \texttt{ESM-2 35M} (12L, $d{=}480$) & Honest scope / ceiling \\
+\midrule
+1. Swiss-Prot panel & 60/60 TM/Sol; 48 struct.; 55 phylo. & Identical SHA-256 panel & \PanelTotalSpans{} spans covering \PanelUniqueSitePos{} unique pos. \\
+2. Axis 1 (Lin vs.\ SAE) & TM \AxOneEightTMLin{}/\AxOneEightTMSAE{}; H/E \AxOneEightHSLin{}/\AxOneEightHSSAE{} & TM \AxOneThirtyFiveTMLin{}/\AxOneThirtyFiveTMSAE{}; H/E \AxOneThirtyFiveHSLin{}/\AxOneThirtyFiveHSSAE{} & Lin $\ge$ SAE: \AxOneTMWins{} TM, \AxOneHSWins{} H/E \\
+3. Axis 2 (Shear / Bal.) & Read--ctrl $\ThetaRawEightMean{}$; dom.\ $\ThetaDomEightMean{}\to 0.0^\circ$ & Read--ctrl $\ThetaRawThirtyFiveMean{}$; dom.\ $\ThetaDomThirtyFiveMean{}\to 0.0^\circ$ & 6L; gap $\le \GramGapCeil{}$, dual $\le \DualErrCeil{}$ \\
+4. Axis 3 (Head flips) & Global \AxThreeEightFlipPct{} ($R^2{=}\AxThreeEightRTwo{}$); L0 \AxThreeEightMaxPct{} ($R^2{=}\AxThreeEightMinRTwo{}$) & Global \AxThreeThirtyFiveFlipPct{} ($R^2{=}\AxThreeThirtyFiveRTwo{}$); L0 \AxThreeThirtyFiveMaxPct{} ($R^2{=}\AxThreeThirtyFiveMinRTwo{}$) & Sign reversals peak at L0 \\
+5. Axis 4 (Ghost leak) & Peak TM $w_2$/MLP \AxFourEightTMWTwo{}/\AxFourEightTMMLP{}; H/E \AxFourEightHSWTwo{}/\AxFourEightHSMLP{} & Peak TM $w_2$/MLP \AxFourThirtyFiveTMWTwo{}/\AxFourThirtyFiveTMMLP{}; H/E \AxFourThirtyFiveHSWTwo{}/\AxFourThirtyFiveHSMLP{} & $w_1$ std $\le \WOneStdCeil{}$, $\lvert\cos\rvert \le \CosWOneWTwoCeil{}$ \\
+6. Axis 5 (\texttt{Op6-F} KL) & L4 $\OpSixEightLFourIso{}$, L3 $\OpSixEightLThreeIso{}$ (fixed $0.0\%$ flips) & L10 $\OpSixThirtyFiveLTenIso{}$, L6 $\OpSixThirtyFiveLSixIso{}$ (fixed $0.0\%$ flips) & 16/16 matched $\le \IsoMismatchCeil{}$; unmasked \\
+7. Bragg phase & All $\BraggEightAll{}$, Attn $\BraggEightAttn{}$, MLP $\BraggEightMLP{}$ & All $\BraggThirtyFiveAll{}$, Attn $\BraggThirtyFiveAttn{}$, MLP $\BraggThirtyFiveMLP{}$ & Absent at 8M \& 35M MLP \\
+8. Hyperbolic $L^d$ & $\HypEightMinRatio{}$--$\HypEightMaxRatio{}$ lower dist. ($d{=}8$: \HypEightDEightHyp{}) & $\HypThirtyFiveMinRatio{}$--$\HypThirtyFiveMaxRatio{}$ lower dist. ($d{=}8$: \HypThirtyFiveDEightHyp{}) & In-sample $N{\times}d$; raw $\rho{=}\RawCosEightRho{}/\RawCosThirtyFiveRho{}$ \\
+9. Wilson $F^{\mathrm{cross}}$ & Not in 5-model gauge panel & $\rho{=}\WilsonRho{}$, $\mathrm{part.}\,\rho{=}\WilsonPartRho{}$, $q{=}\WilsonPartQ{}$ & Exploratory 12L; shared edges \\
+\bottomrule
+\end{tabular}
+\caption{Master empirical scoreboard across all nine verified pillars on live \texttt{ESM-2 8M} and \texttt{35M} weights (\texttt{code/data/receipts.json}, SHA-256 prefix \texttt{\ReceiptsShaShort{}}).}
+\label{tab:master_axes}
+\end{table}
+
+Among all five models audited in \citet{dei2026stratifiedbundles} (\texttt{gpt2}, \texttt{distilgpt2}, \texttt{Qwen3-Embedding-0.6B}, \texttt{bert-base-uncased}, and \texttt{ESM-2 35M}), \texttt{ESM-2 35M} exhibits the strongest depth-controlled zero-activation curvature correlation (Figure~\ref{fig4}c). Marginal Spearman correlation reaches $\rho = \WilsonRho{}$ (permutation $p = \WilsonMargP{}$, BH-FDR $q = \WilsonMargQ{}$, top-3 recall \WilsonTopThreeRec{}). Controlling for boundary depth $\min(\ell, L - 1 - \ell)$ using the Freedman--Lane residual-permutation procedure \citep{freedman1983nonstochastic} raises the association to $\mathrm{partial}\,\rho = \WilsonPartRho{}$ ($p_{\mathrm{part}} = \WilsonPartP{}$, BH-FDR $q = \WilsonPartQ{}$ across all 96 comparisons; second strongest is \texttt{Qwen3-Embedding-0.6B} at $\mathrm{partial}\,\rho = \WilsonQwenPartRho{}$, $q = \WilsonQwenPartQ{}$, whereas \texttt{gpt2}, \texttt{distilgpt2}, and \texttt{bert-base-uncased} show negative non-significant associations on $F^{\mathrm{cross}}$ vs.\ \texttt{edit\_comm\_norm}). Because adjacent layers share plaquette edges and pooled 70-layer depth-controlled correlations across architectures do not survive $q < 0.05$ (minimum pooled $q = \WilsonPooledMinQ{}$), we classify this diagnostic strictly as an exploratory weight-only observational signal rather than a universal law or validated prospective screen.
+
+\section{Verification and Reproducibility}
+
+Headline empirical metrics, numerical precision ceilings, all 12 rows of Table~\ref{tab:erasure_detail}, and plotted figure series are generated programmatically from the consolidated receipt \texttt{receipts.json} (SHA-256 prefix \texttt{\ReceiptsShaShort{}}) via \texttt{generate\_\allowbreak artifacts.py}, emitting \texttt{generated\_\allowbreak macros.tex} and the Table~2 row file (\texttt{generated\_\allowbreak erasure\_\allowbreak rows.tex}). The repository \texttt{pytest} suite cross-checks Table~1 benchmark counts, split sizes, Jaccard maxima, Axis~5 case counts, provenance digests, precision ceilings, and Wilson statistics directly against \texttt{receipts.json}. The upstream \texttt{ESM-2} benchmark receipt (canonical SHA-256 prefix \texttt{\ETwoShaShort{}}) records \texttt{verify\_\allowbreak twice\_\allowbreak identical} as \texttt{true} across two independent runs on official Meta \texttt{ESM-2} weights; the reviewed Swiss-Prot panel is content-hashed at \texttt{\PanelShaShort{}}, and the companion gauge-bundle Wilson curvature receipt is sealed at \texttt{\TrackFShaShort{}}.
+
+Running \texttt{make verify} regenerates all derived artifacts, compiles \texttt{main.pdf}, runs \texttt{pytest}, and prints SHA-256 digests of every generated artifact so repeated runs can be compared byte-for-byte. During generation, the script enforces all five precision ceilings ($w_1$ margin std $\le \WOneStdCeil{}$, $\lvert\cos(w_1,w_2)\rvert \le \CosWOneWTwoCeil{}$, iso-shift relative mismatch $\le \IsoMismatchCeil{}$, Gramian gap $\le \GramGapCeil{}$, dual-pairing error $\le \DualErrCeil{}$) and checks the distinction between \PanelTotalSpans{} feature spans and \PanelUniqueSitePos{} unique residue positions.
+
+\section{Related Work}
+
+\paragraph{Biological Model Interpretability.}
+\citet{lin2023esm2} established \texttt{ESM-2} as an evolutionary-scale protein language model whose internal representations encode atomic structure directly from sequence. Building on TopK sparse autoencoders \citep{gao2025scaling}, \citet{simon2025interplm} (\texttt{InterPLM}) and \citet{adams2025mechanistic} trained SAEs on \texttt{ESM-2} to uncover biologically annotated motifs, active sites, and thermostability predictors, while \citet{brixi2025evo2} paired the \texttt{Evo~2} genomic foundation model with Goodfire BatchTopK SAE interpretability to surface exon boundaries, prophage circuits, and phylogenetic structure. Our audit complements these feature-discovery efforts by testing matched linear probes against $4{\times}$ TopK SAEs across all 18 layers and exposing the separate geometric walls governing steering, ablation, and concept erasure.
+
+\paragraph{Concept Erasure and Biosecurity Unlearning.}
+Iterative Nullspace Projection \citep{ravfogel2020inlp} and closed-form \texttt{LEACE} \citep{belrose2023leace} formalized linear concept erasure on text embeddings, while \citet{li2024wmdp} introduced the \texttt{WMDP} benchmark to evaluate biosecurity and dual-use unlearning. Our Axis~4 results show why single-rank or shallow linear erasure cannot serve as a biosecurity certificate on protein language models: even when primary linear detectors drop to numerical null ($0.500$, std $\le \WOneStdCeil{}$), orthogonal linear and nonlinear probes recover peak AUROC up to \AxFourThirtyFiveTMWTwo{}--\AxFourThirtyFiveTMMLP{} on held-out sequence-disjoint transmembrane proteins.
+
+\paragraph{Control Geometry, Phase, and Curved Embeddings.}
+Read-control misalignment connects directly to classical observability-controllability balancing \citep{moore1981principal}, while our Layer-0 single-head ablation sign flips parallel the Hydra self-repair phenomenon observed in text transformers \citep{mcgrath2023hydra}. Cross-domain Bragg phase dominance and discrete Wilson plaquette curvature extend companion text and multimodal audits \citep{dei2026glassbrainstandard,dei2026stratifiedbundles} to protein language models. For hierarchical evolutionary structure, \citet{nickel2018lorentz} showed that Lorentz hyperboloid embeddings represent trees with low distortion in small dimensions; our phylogeny audit clarifies both its $\HypEightMinRatio{}$--$\HypThirtyFiveMaxRatio{}$ in-sample expressivity advantage and the gap between raw unsupervised cosine similarity and global lineage depth.
+
+\section{Conclusion and Discussion}
+
+Evaluating biological foundation models solely by how cleanly a linear probe or sparse autoencoder reads a trait misses the three geometric mechanisms that govern intervention behavior in practice. On live Meta \texttt{ESM-2 8M} and \texttt{35M} weights evaluated over reviewed Swiss-Prot proteins, linear readability holds across nearly every layer (\AxOneTMWins{} TM, \AxOneHSWins{} Helix/Sheet), yet reading vectors sit $\ThetaRawThirtyFiveMin{}$--$\ThetaRawEightMax{}$ away from causal control vectors across 6 audited layers, single-head ablations flip first-order attribution signs up to \AxThreeEightMaxPct{} of the time, and rank-1 erasure leaves orthogonal linear and nonlinear ghost copies recovering up to \AxFourThirtyFiveTMMLP{} AUROC.
+
+Two constructive directions emerge from this geometry. First, projecting target biochemical control gradients into the $99\%$-energy nullspace of annotated active/binding-site Jacobians (\texttt{Op6-F}) cuts contextual site logit KL by $\OpSixThirtyFiveLSixIso{}$--$\OpSixEightLFourIso{}$ across the four steered layers ($\OpSixEightLFourIso{}$ on \texttt{8M} L4, $\OpSixThirtyFiveLTenIso{}$ on \texttt{35M} L10) at bisection-verified matched shift while retaining \OpSixRetRange{} of target gradient norm. Second, zero-activation cross-layer Wilson plaquette curvature correlates with live edit-order sensitivity in \texttt{ESM-2 35M} at depth-controlled $\mathrm{partial}\,\rho = \WilsonPartRho{}$ ($q = \WilsonPartQ{}$), motivating prospective validation of weight-only fragility screens before editing or unlearning.
+
+Several open questions define the boundary of these findings. Scaling this five-axis audit to $650$M--$15$B protein and genomic models will test whether attention Bragg phase dominance ($\BraggThirtyFiveAttn{}$ at \texttt{35M}) strengthens further with capacity and whether multi-rank nonlinear ghost copies persist at frontier scale. Replacing unmasked contextual site constraints with masked-residue MSA conservation targets and wet-lab deep mutational scanning benchmarks remains essential before claiming functional protein preservation, and designing architectures with natively balanced Gramians and low Wilson curvature offers a concrete path toward biosecurity-auditable biological AI.
+
+{\footnotesize
+\setlength{\bibsep}{1.5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

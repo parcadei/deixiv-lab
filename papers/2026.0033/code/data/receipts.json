@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-20",
+  "lean_accounting": {
+    "all_declarations_total": 193,
+    "all_public_theorem_declarations_total": 181,
+    "custom_axiom_count": 0,
+    "imports": "Init only",
+    "modules": {
+      "AuditAxioms.lean": {
+        "sha256": "3601f0e2c76a5043e9bbb937f31fb34ca7894c6140d57884d03629b85ea67eef"
+      },
+      "AuditAxiomsV38G.lean": {
+        "sha256": "d0c6cee8458b174ce4a5dd8349a6651d8f1c2c8744b687fdbe1e01748a16562e"
+      },
+      "BioBuddyCrucibleProofs.lean": {
+        "axiom_free_theorems": 8,
+        "lines": 187,
+        "private_theorems": 0,
+        "propext_only_theorems": 7,
+        "public_theorems": 18,
+        "sha256": "68412638ce76d9b61d255528faf5c081fa453cb36f572fec6b2b07ea7ab4c21d",
+        "standard_axiom_theorems": 3
+      },
+      "ContinuousBioKineticsProofs.lean": {
+        "lines": 292,
+        "private_theorems": 0,
+        "public_theorems": 18,
+        "sha256": "e06f372f22a7d1800c20309df3679db4c00496724c681bb9e0f55131e3b8fc8e"
+      },
+      "MultiscaleVirtualCellSheaf.lean": {
+        "axiom_free_theorems": 16,
+        "lines": 936,
+        "private_theorems": 12,
+        "public_theorems": 65,
+        "sha256": "6a7df998bf1f44c2d83f186f5eea9955be48dc575c0be8c0891ab53d27e52f25",
+        "standard_axiom_theorems": 49
+      },
+      "RegulatedEcGemProofs.lean": {
+        "audited_public_theorems": 15,
+        "helper_public_lemmas": 10,
+        "lines": 466,
+        "private_theorems": 0,
+        "public_theorems": 25,
+        "sha256": "ce4b5ad9cb6ad7bba22f2a304df18e38687005e468e339be8b0baaddef286fb8"
+      },
+      "RepAlgebraBioWalkaroundProofs.lean": {
+        "axiom_free_theorems": 10,
+        "lines": 191,
+        "private_theorems": 0,
+        "propext_only_theorems": 3,
+        "public_theorems": 15,
+        "sha256": "594ed78ef571eed4454067a3eeaf6d1808af7ba6fe4e51fdcaf3214032949dcd",
+        "standard_axiom_theorems": 2
+      },
+      "WholeCellMetabolicGlassBrain.lean": {
+        "lines": 922,
+        "private_theorems": 0,
+        "public_theorems": 40,
+        "sha256": "e5c40de282b3198dc7f2678681072325bb8157fb6e0c7ff8ab25b57481f3110a"
+      }
+    },
+    "native_decide_count": 0,
+    "private_helpers_total": 12,
+    "public_theorems_total": 171,
+    "sorry_count": 0,
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "v3_8d_helper_public_lemmas": 10
+  },
+  "paper_id": "deixiv:2026.0033",
+  "sources": {
+    "v3_8": {
+      "canonical_sha256": "5cadd5bda1e95b55d5d82404e81c14cb9b3dec311fe9be13ed2388bea7c0635f",
+      "file_sha256": "855570333f253521ba8d92a01f456ea9755997533b9cefaa0a9647f0878a4462",
+      "path": "code/data/v3_8_bio_gsmm_fba_receipt.json",
+      "verify_twice_identical": true
+    },
+    "v3_8b": {
+      "canonical_sha256": "bcc2ef06ac93e200671effa4e6a6485251fcded3b24ae2494fe45ca77f8dc309",
+      "file_sha256": "5e9882be7acf1fe5c1cc8856c39435b1f379cf0719b2f2cac284ce8799673d70",
+      "path": "code/data/v3_8b_multiscale_virtual_cell_receipt.json",
+      "verify_twice_identical": true
+    },
+    "v3_8c": {
+      "canonical_sha256": "310c00bc33ddd892eb482286daae39278348f4f13540fd070cdc745fb5f40eaa",
+      "file_sha256": "35c79a77899c60062ed07d71d1a0e5c94848b64f401e8293c20d84b197c0d058",
+      "path": "code/data/v3_8c_wetlab_blind_validation_receipt.json",
+      "verify_twice_identical": true,
+      "wetlab_manifest_sha256": "fcd5403519a12174fb5a89d4b2869e87ecff6ed1b657ed8ec48c4e283e02d7f9"
+    },
+    "v3_8d": {
+      "canonical_sha256": "70f103cbd6523480858a39a8a9f1a6cde6e6f1aab2a96435c22403cf8bdfe5e5",
+      "file_sha256": "1af4ed1d92c80fef821729ed09d83373629395c6823e04d706f3535513f54fe0",
+      "manifest_sha256": "4db87275a25ac81fb8a3c425eefd88281d6009c71c121b39020b3c53c185ccca",
+      "path": "code/data/v3_8d_bio_kinetics_regulation_esm_receipt.json",
+      "verify_twice_identical": true
+    },
+    "v3_8e": {
+      "canonical_sha256": "4d01df179744d93fa540cc061677cf66345b1a461c753b43e708de213d612b3f",
+      "file_sha256": "f11553224618e78e2278903783a0578e29bd9e6d7fcbf72a1ffa3d8c279f5ee2",
+      "manifest_sha256": "e317fd6bf4f6ae48c97df6582d9d2da59a3db652f4570f3ffda93af182890b30",
+      "path": "code/data/v3_8e_continuous_bio_kinetics_receipt.json",
+      "verify_twice_identical": true
+    },
+    "v3_8f": {
+      "canonical_sha256": "5f1e6d3526afdbd8a5f7db5d706214cdfd9c2f815a00bee61b906c8b622d152d",
+      "esm2_650m_cache_sha256": "e5dda6d3d987edcff82a2e9fa5acc0a9a46581a0b323d877a9b0d7040a4ec3b0",
+      "file_sha256": "f2afefd7a7f60ab313c8e6aab63e2268cb2f9d221d92e3150c415ca0cf08db49",
+      "manifest_sha256": "d1352f7fa0d1e10f3dd7677a2ba23672591ef2cf2c430316e73f44b00869c25a",
+      "path": "code/data/v3_8f_bio_buddy_crucible_receipt.json",
+      "pre_registration_lock_file_sha256": "91a34cef7ff0baf0c84dd80a36e8ef02d1ce569f63c931fcf78b7c281e3b0dcf",
+      "pre_registration_lock_sha256": "91a34cef7ff0baf0c84dd80a36e8ef02d1ce569f63c931fcf78b7c281e3b0dcf",
+      "source_tree_sha256": "f76c1f326e0c45f5bb4cf937193d6f56aa86935598b45b294bfa7e1374268310",
+      "verify_twice_identical": true
+    },
+    "v3_8g": {
+      "canonical_sha256": "72550ba1e5b93b2d6119284efbf62768872994e51fb6d74a4dc8e83557a2936e",
+      "file_sha256": "d9b24e3b29373eeabf66538147339bf7a487d096ec5e322f142669a7b9707846",
+      "manifest_sha256": "b944ace27e075a40ad385e6225f68eb6962ecf10f86f22b572ae1d990c5e1497",
+      "path": "code/data/v3_8g_rep_algebra_bio_walkaround_receipt.json",
+      "source_tree_sha256": "d50cb1a798334d32ee7e3c19aafec88aabbc70cc0ee905dd0c737b491853d215",
+      "verify_twice_identical": true
+    }
+  },
+  "volume": 3
+}

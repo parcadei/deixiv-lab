@@ -1,0 +1,382 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.66in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+\newcommand{\us}{\_\allowbreak}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.05ex plus 0.25ex minus 0.12ex}{0.45ex plus 0.1ex}
+\titlespacing*{\subsection}{0pt}{0.9ex plus 0.2ex minus 0.1ex}{0.3ex plus 0.08ex}
+
+\setlength{\parskip}{0.23em}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Formal Nonlinear Certification at Depth}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Formal Nonlinear Certification at Depth:\\BF16 Scale Certificates and 64-Layer DeepZ Zonotope Chaining}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent How can machine-checked proofs certify live production-width bfloat16 (\texttt{BF16}) neural layers and 64-layer nonlinear Transformers without suffering exponential multiplicative bound blow-up?
+\textbf{Methods.} We split the problem across two explicitly separated trust tiers in \LeanVersion{} (\TotalThms{} public theorems, zero \texttt{Float} types, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms). First, an exact \texttt{BF16}-to-rational bridge links raw 16-bit patterns directly to weighted Schur operator bounds, scaled-integer Higham--Rump Cholesky sum-of-squares (SOS) positive definiteness, and block-diagonal zero-bleed theorems. Second, we chain 64 nonlinear layers across four complementary regimes: additive $O(L)$ residual caps, telescopic $O(1)$ integral quadratic constraint (IQC) Lyapunov bounds, $O(1)$ block-diagonal isolation and ray invariance, and signed-cancellation hybrid zonotope (\texttt{DeepZ}) enclosures, backed by two refinement-proved native Lean checkers.
+\textbf{Results.} Across \LayerCount{} live production-width \texttt{BF16} layers (\TotalParamsM{} parameters up to $4096\times 12288$), two-sided weighted Schur tightens unweighted bounds by $\MinTighten\times$ to $\MaxTighten\times$ in $\FluxTimeRunOne{}$\,s (run~1) at peak width; the compiled checker rejects $6/6$ executable one-ULP, \texttt{NaN}, \texttt{Inf}, subnormal, and Cholesky controls, and the pure Lean kernel rejects a seventh one-ULP tamper. At depth 64, telescopic IQC certifies energy gain $\IQCCertGain{}$ versus a naive spectral product of $\IQCSpecProd{}$, rejects $4/4$ tampers, and blocks a period-2 limit cycle at layer~0 that passes $100\%$ of norm-ratio audits. On live 32-layer \texttt{SmolLM2-360M} and 28-layer \texttt{Qwen3-Embedding-0.6B} checkpoints, host \texttt{DeepZ} enclosures yield $0/100$ escapes per setting with compiled integer hull checks and tighten bounds by $\SmolFiveOOM{}$--$\SmolFourOOM{}$ and $\QwenFiveOOM{}$ orders of magnitude.
+\textbf{Scope.} Arbitrary unconstrained Transformers still carry large global worst-case Lipschitz products; naive global Pre-RMSNorm with non-homogeneous \texttt{SiLU} drifts to $\cos=\BDNaiveCos{}$ empirically at 64 layers; the analytical ray-breaking theorem uses $\phi(u)=u^2$; and \texttt{float64} propagation, binary/CLI parsers, and the Lean compiler lie outside the kernel.
+\end{abstract}
+
+\section{Why Naive Proofs Break at Depth}
+
+Formal neural network verification faces two scaling walls at once. First, most proof-assistant formalizations model toy networks over exact real numbers or small matrices, leaving a wide gap between theorem statements and raw 16-bit \texttt{BF16} checkpoint bytes at production widths ($d \ge 4096$). Second, multiplying per-layer Lipschitz bounds across $L$ layers turns a modest per-layer factor of $1.25$ into $1.25^{64} > 10^{6}$ on structured stacks and into $10^{65}$ to $10^{162}$ on real pretrained language models. Bounds of that magnitude provide little actionable constraint for safety analysis.
+
+Two subtle mathematical traps sharpen that second wall. First, normalizing hidden states onto a unit-RMS sphere with RMSNorm \citep{zhang2019rmsnorm} appears contractive under local norm-ratio checks, yet an orthogonal sign flip preserves Euclidean length (length $2$ for unit RMS in $\mathbb{R}^4$) while oscillating forever in a period-2 limit cycle. Second, replacing the sharp Softmax Jacobian spectral constant $1/2$ with the common misremembered value $1/4$ makes an attention verification pipeline unsound.
+
+This paper addresses both walls with a single Lean~4.37.1 proof architecture pairing exact \texttt{BF16} bit semantics with four non-vacuous depth-64 certification regimes. Prior companion work introduces the \texttt{BlockDiag4} architecture motivation and training evidence \citep{companion2026stratified,companion2026blockdiag4}; we cite that design briefly and focus here on formal \texttt{BF16} scale certification, 64-layer nonlinear chaining, ray-invariance boundaries, and live \texttt{DeepZ} enclosures. We organize our contributions along four verified tracks:
+\begin{enumerate}\setlength{\itemsep}{1.2pt}
+  \item \textbf{Exact \texttt{BF16} Scale Certification (\S\ref{sec:bf16}):} We prove \OPSevenThms{} Lean theorems mapping 16-bit \texttt{BF16} words bijectively to structured records (and finite words losslessly to integer multiples of $2^{-133}$ modulo signed zero), weighted Schur bounds, scaled-integer Cholesky SOS positive definiteness, and block-diagonal zero-bleed guarantees, certifying \TotalParamsM{} live parameters with $6/6$ executable and $1/1$ kernel rejections.
+  \item \textbf{Sharp Nonlinear Primitives (\S\ref{sec:nonlinear}):} We formalize the sharp $1/2$-Lipschitz Softmax Jacobian bound for arbitrary dimension $n$ (refuting $1/4$ constructively), encode the \texttt{SiLU} incremental slope sector $[-1/10, 11/10]$, and prove a depth-64 period-2 limit-cycle counterexample that defeats norm-ratio audits while failing strict-SPD IQC.
+  \item \textbf{Four Depth-64 Chaining Regimes (\S\ref{sec:depth64}):} Across \OPTenThms{} Lean theorems, we separate unconstrained expansive models from four sound regimes: additive $O(L)$ caps, telescopic $O(1)$ IQC Lyapunov chaining, $O(1)$ 64-layer \texttt{BlockDiag4} isolation and ray invariance (with an explicit naive Pre-RMSNorm counterexample), and signed-cancellation \texttt{DeepZ} zonotopes.
+  \item \textbf{Live Verification and TCB Boundaries (\S\ref{sec:experiments}--\S\ref{sec:verify}):} Two refinement-proved native Lean binaries execute exact integer checks outside the kernel parser, achieving $0/400$ live escapes across four pretrained configurations with $\QwenFiveOOM{}$--$\SmolFourOOM{}$ orders of magnitude tighter bounds than naive products and byte-identical sealed receipts.
+\end{enumerate}
+
+\section{Two-Tier Verification Architecture}
+\label{sec:arch}
+
+Rather than pretending every byte of an empirical benchmark runs inside a proof kernel, we separate mathematical soundness from runtime parsing and floating-point search. Figure~\ref{fig:pipeline} lays out the exact trust boundary connecting all \TotalThms{} Lean~4.37.1 theorems across 11 \texttt{Init}/\texttt{Std}-only modules to two compiled native checkers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_pipeline.pdf}
+\caption{Two-tier certification architecture for \PaperID{}. Tier~1 contains \TotalThms{} public \LeanVersion{} theorems (\OPSevenThms{} for \texttt{BF16} scale and \OPTenThms{} for 64-layer nonlinear chaining) with zero \texttt{Float} types, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms. Tail-recursive refinement modules (\texttt{VerifiedExec.lean}, \texttt{VerifiedChain64.lean}) link Tier~1 directly to two compiled Lean native binaries in Tier~2. The dashed lower band marks every component outside the Lean kernel: compiler/runtime, binary and CLI parsers, \texttt{float64} propagation in \texttt{zonotope\_live\_models.py}, and cached model weights. Derived from \texttt{code/data/receipts.json}.}
+\label{fig:pipeline}
+\end{figure}
+
+Every finite IEEE-754 \texttt{BF16} value and every discrete matrix certificate stays strictly on integers and exact rationals inside Tier~1. Two refinement modules (\texttt{VerifiedExec.lean} and \texttt{VerifiedChain64.lean}) prove that tail-recursive \texttt{ByteArray}, \texttt{Array}, and \texttt{Int} loops accept an input only when the corresponding arbitrary-dimension mathematical predicate holds. Tier~2 compiles those exact verified checkers into native executables (\texttt{bf16\_cert\_checker} and \texttt{chain64\_checker}) so production-width weights and 64-layer dissipation matrices finish in seconds rather than hours.
+
+\section{Exact BF16 Scale Certification}
+\label{sec:bf16}
+
+Certifying real model weights requires reading the exact 16-bit patterns stored on disk without introducing floating-point rounding drift during the audit. We construct a lossless mapping from finite \texttt{BF16} bitstrings to exact scaled integers (modulo signed-zero equivalence), prove arbitrary-dimension spectral and positive-definiteness bounds over the rationals, and quantify the gap between pure-kernel \texttt{rfl} reduction and compiled Tier~2 execution.
+
+\subsection{Bit-Exact BF16 Mapping and Operator Bounds}
+
+A \texttt{BF16} word packs one sign bit, an 8-bit biased exponent $e \in \{0,\dots,255\}$, and a 7-bit mantissa $m \in \{0,\dots,127\}$ \citep{kalamkar2019bfloat16}. In \texttt{BF16Exact.lean} (22 public theorems), we prove a bijection between 16-bit natural numbers below $65536$ and structured \texttt{BF16} records (\texttt{ofRaw16\_toRaw16}, \texttt{toRaw16\_ofRaw16}). Any word with $e = 255$ (\texttt{NaN} or $\pm\infty$) fails closed via \texttt{isFinite\_iff\_not\_inf\_nan}. Every finite word maps losslessly to an exact integer multiple of $2^{-133}$, unifying $+0.0$ (\texttt{0x0000}) and $-0.0$ (\texttt{0x8000}) under \texttt{raw\_zero\_mask\_iff}.
+
+Scaling every weight globally to $2^{-133}$ would inflate integer bit widths unnecessarily for ordinary checkpoint weights. Because live weights concentrate in exponents $e \in [95, 126]$, we factor out a local exponent floor $2^{e_{\mathrm{base}}-1}$ (\texttt{local\us{}Abs\us{}Int\us{}scale\us{}exact}), compressing exact magnitudes into compact integers. Additional theorems prove IEEE-754 magnitude order preservation (\texttt{bf16\us{}abs\us{}monotone}), exact 1-ULP normal spacing (\texttt{bf16\us{}ulp\us{}normal\us{}exact}), exact Sterbenz cancellation (\texttt{bf16\us{}sterbenz\us{}exact}), and a $2^{-8}$ dyadic rounding error bound (\texttt{bf16\us{}dyadic\us{}round\us{}bound}).
+
+From those exact integers, \texttt{SchurScale.lean} (52 theorems) proves arbitrary $m \times n$ rational weighted Cauchy--Schwarz without square roots. Given positive row and column weights $(u_i, v_j)$, if $\sum_j |W_{ij}| v_j \le R u_i$ and $\sum_i |W_{ij}| u_i \le C v_j$, then
+\begin{equation}
+\label{eq:weighted_schur}
+\|W x\|_2^2 \le R \cdot C \cdot \|x\|_2^2.
+\end{equation}
+Hierarchical block composition (\texttt{block\_norm\_composition\_sound}) lifts exact tile norms on a $64 \times 64$ grid of $64 \times 64$ weight blocks directly into a full $4096 \times 4096$ spectral-norm bound, with zero floating-point operations.
+
+For symmetric integer matrix $G$, integer lower-triangular factor $L$, scale $S > 0$, symmetric perturbation $\Delta$, and row-$L_1$ budget $\varepsilon_i$ satisfying $\sum_j |\Delta_{ij}| \le \varepsilon_i$ (using Higham's rational $\gamma_k = k/(M-k)$ for $0 \le k < M$ \citep{higham2002accuracy}), the theorem \texttt{higham\us{}rump\us{}cholesky\us{}sos\us{}spd} proves strict positive definiteness whenever the integer residual $R = S^2 G - L L^\top$ satisfies
+\begin{equation}
+\label{eq:chol_sos}
+R_{ii} - \sum_{j \ne i} |R_{ij}| - S^2 \varepsilon_i \ge \mu > 0
+\quad \Longrightarrow \quad
+x^\top (G - \Delta) x \ge \frac{\mu}{S^2} \|x\|_2^2.
+\end{equation}
+Complementing spectral and SPD checks, \texttt{BlockDiagZeroBleed.lean} (9 theorems) links raw bitmask vanishing ($u \bmod 32768 = 0$, accepting both $+0.0$ and $-0.0$) directly to exact zero cross-fiber bleed, vanishing disjoint products, vanishing Lie commutators $[A,B]=0$, and block-diagonal spectral decoupling for \texttt{BlockDiag4} layers \citep{companion2026stratified}.
+
+\subsection{Kernel Scaling Versus Compiled Production Width}
+
+Table~\ref{tab:lean_modules} summarizes all 11 Lean~4.37.1 modules and their \TotalZeroAxWitnesses{} designated concrete benchmark witnesses. Every one of the \TotalThms{} public theorems passes \texttt{\#print axioms} with zero custom axioms; all \TotalZeroAxWitnesses{} designated \texttt{rfl} witnesses check with empty axiom list \texttt{[]} (the \texttt{BF16} receipt additionally lists two auxiliary \texttt{BF16Exact} equivalence lemmas with \texttt{[]}, giving 12 listed entries total).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Lean 4.37.1 Module & Track & Theorems & Core Guarantee / Zero-Axiom Witness \\
+\midrule
+\texttt{BF16Exact.lean} & BF16 scale & 22 & 16-bit bijection, local floor, Sterbenz, $2^{-8}$ round bound \\
+\texttt{SchurScale.lean} & BF16 scale & 52 & Weighted Schur, block-norm composition, checker soundness \\
+\texttt{CholeskySOS.lean} & BF16 scale & 9 & Gershgorin SOS, Higham $\gamma_k$, scaled-int strict SPD \\
+\texttt{BlockDiagZeroBleed.lean} & BF16 scale & 9 & Bitmask off-diagonal zero, $[A,B]=0$, spectral decoupling \\
+\texttt{VerifiedExec.lean} & BF16 scale & 21 & Tail-recursive \texttt{ByteArray}/\texttt{Array} refinement proofs \\
+\texttt{KernelWitnesses.lean} & BF16 scale & 10 & 5 concrete \texttt{rfl} \texttt{[]} witnesses (incl. $64\times 64$ master grid) \\
+\midrule
+\texttt{NonlinearBounds.lean} & 64L nonlin. & 69 & Softmax $1/2$, \texttt{SiLU} sector, $O(L)$ cap, period-2 cycle (2 \texttt{[]}) \\
+\texttt{ChainedIQC64.lean} & 64L nonlin. & 21 & Telescopic $O(1)$ IQC/CQLF chain, cycle refutation (1 \texttt{[]}) \\
+\texttt{BlockDiag64Nonlinear.lean} & 64L nonlin. & 14 & 64L zero bleed, ray invariance, $u^2$ counterexample (1 \texttt{[]}) \\
+\texttt{Zonotope64Cert.lean} & 64L nonlin. & 12 & Signed-cancellation \texttt{DeepZ} 64L chain soundness (1 \texttt{[]}) \\
+\texttt{VerifiedChain64.lean} & 64L nonlin. & 11 & Refinement for \texttt{execCheckIQCChain64} and \texttt{ZonotopeHull} \\
+\midrule
+\textbf{Total (11 modules)} & \textbf{Both} & \textbf{\TotalThms{}} & \textbf{\TotalZeroAxWitnesses{} designated \texttt{[]} witnesses; 0 \texttt{sorry}, 0 \texttt{Float}, 0 custom} \\
+\bottomrule
+\end{tabular}
+\caption{Complete inventory of \LeanVersion{} modules from \texttt{code/data/op7\_receipt.json} and \texttt{code/data/op10\_receipt.json}. All modules use \texttt{Init}/\texttt{Std} only and compile cleanly with warnings-as-errors.}
+\label{tab:lean_modules}
+\end{table}
+
+Figure~\ref{fig:bf16_scale} contrasts pure-kernel \texttt{rfl} evaluation against Tier~2 production-width certification. On arm64, monolithic element-by-element \texttt{rfl} proofs sustain roughly $0.59$k--$1.19$k entries/s on one core for $d = 16$ through $128$ ($d=128$ in $\KernOneTwentyEightSec{}$\,s). Tiling matrices into $64\times 64$ blocks across 12 parallel workers pushes throughput to $\KernPeakRateK{}$k entries/s, verifying $d=256$ in $\KernTwoFiftySixSec{}$\,s and $d=512$ ($262{,}144$ raw \texttt{BF16} weights) in $\KernFiveTwelveSec{}$\,s with zero axioms. For a full $4096\times 4096$ \texttt{Qwen3-VL-4B-Instruct} vision-merger layer, \texttt{KernelWitnesses.lean} verifies the $64\times 64$ master composition block proof in under $3$\,s inside the kernel (bound $\MasterCompBound{}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_bf16_scale.pdf}
+\caption{Empirical scaling of exact \texttt{BF16} spectral certification from \texttt{code/data/op7\_receipt.json}. (a) Pure-kernel \texttt{rfl} throughput (axiom set \texttt{[]}) for monolithic single-core checks ($d=16$--$128$) and 12-worker tiled $64\times 64$ checks ($d=256, 512$); bars show run~1 and white diamonds show run~2. (b) Unweighted versus two-sided weighted Schur spectral bounds across all \LayerCount{} live production-width \texttt{BF16} layers (\TotalParamsM{} total parameters) via Tier~2 \texttt{bf16\_cert\_checker}, labeled with exact tightening ratios.}
+\label{fig:bf16_scale}
+\end{figure}
+
+Switching to Tier~2 \texttt{bf16\_cert\_checker} removes pure-kernel reduction overhead while retaining \texttt{VerifiedExec.lean} soundness theorems. Table~\ref{tab:live_bf16} lists all \LayerCount{} live production-width \texttt{BF16} layers (\TotalParams{} parameters) spanning embedding, vision, audio, and diffusion models. Two-sided weighted Schur tightens unweighted bounds by $\MinTighten\times$ to $\MaxTighten\times$ across the suite at $\ThroughputMinM{}$--$\ThroughputMaxM{}$M params/s (run~1; $\ThroughputTwoMinM{}$--$\ThroughputTwoMaxM{}$M params/s in run~2), certifying the $4096\times 12288$ layer ($50.33$M weights) in $\FluxTimeRunOne{}$\,s (run~1) and $\FluxTimeRunTwo{}$\,s (run~2). Exact lossless \texttt{BF16} Higham--Rump Cholesky SOS verifies real Gram blocks of dimension $16, 32, 64,$ and $128$ in $0.010$--$0.293$\,s (run~1) using explicit positive integer ridge shifts ($3.90\times 10^{11}$, $1.27\times 10^{13}$, $1.05\times 10^{14}$, and $3.37\times 10^{15}$ in scaled units at $S=1024$), and full $4096\times 4096$ \texttt{BlockDiag4} zero-bleed scans all $\BlockDiagOffdiag{}$ off-diagonal entries in $\BlockDiagTime{}$\,s while accepting signed $-0.0$ (\texttt{0x8000}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model Checkpoint & Shape & Params & $e_{\mathrm{base}}$ & Unweighted & Weighted & Gain / Time (s) \\
+\midrule
+\texttt{Qwen3-Embedding-0.6B} & $1024\times 1024$ & 1,048,576 & 102 & 51.45 & 25.28 & $2.04\times$ / 0.10 \\
+\texttt{Qwen3.5-0.8B} & $3072\times 3072$ & 9,437,184 & 97 & 34.84 & 28.65 & $1.22\times$ / 0.80 \\
+\texttt{music-flamingo-2601-hf} & $3584\times 3584$ & 12,845,056 & 98 & 160.82 & 59.98 & $2.68\times$ / 1.10 \\
+\texttt{Qwen3-VL-4B-Instruct} & $4096\times 2560$ & 10,485,760 & 96 & 90.90 & 57.51 & $1.58\times$ / 0.88 \\
+\texttt{Qwen3-VL-4B-Instruct} & $4096\times 4096$ & 16,777,216 & 96 & 135.98 & 62.23 & $2.19\times$ / 1.40 \\
+\texttt{Qwen3-VL-4B-Instruct} & $2560\times 9728$ & 24,903,680 & 97 & 157.34 & 88.96 & $1.77\times$ / 2.07 \\
+\texttt{Qwen3.5-27B-4bit} (vision) & $4608\times 4608$ & 21,233,664 & 95 & 83.89 & 47.71 & $1.76\times$ / 1.70 \\
+\texttt{Qwen3.5-27B-4bit} (vision) & $5120\times 4608$ & 23,592,960 & 95 & 224.65 & 48.88 & $4.60\times$ / 1.93 \\
+\texttt{flux-3-image-klein-pup} & $4096\times 12288$ & 50,331,648 & 97 & 141.98 & 61.99 & $2.29\times$ / 4.12 \\
+\midrule
+\textbf{Total (\LayerCount{} live layers)} & -- & \textbf{\TotalParams{}} & -- & -- & -- & \textbf{$\MinTighten$--$\MaxTighten\times$} \\
+\bottomrule
+\end{tabular}
+\caption{Tier~2 \texttt{bf16\_cert\_checker} results across \LayerCount{} live production-width \texttt{BF16} layers (all \texttt{nonfinite\_count = 0}, \texttt{checker\_ok = true}; run~1 timings shown; run~2 totals $9.85$--$10.86$M params/s with $4096\times 12288$ in $\FluxTimeRunTwo{}$\,s). Derived from \texttt{code/data/op7\_receipt.json}.}
+\label{tab:live_bf16}
+\end{table}
+
+\section{Sharp Nonlinear Primitives and Counterexamples}
+\label{sec:nonlinear}
+
+Before chaining 64 Transformer layers, every scalar and vector nonlinearity inside a block must satisfy an exact, refutation-checked inequality. \texttt{NonlinearBounds.lean} (69 public theorems) proves tight bounds for Softmax and \texttt{SiLU} while locking in a formal counterexample that rules out naive norm-ratio contraction audits.
+
+\subsection{Exact \texorpdfstring{$1/2$}{1/2}-Lipschitz Softmax Bound}
+
+A widespread folklore error claims that the Softmax Jacobian satisfies a quadratic-form bound of $1/4$ in arbitrary dimension. That factor bounds each diagonal entry $p_i(1-p_i) \le 1/4$, not the full spectral norm, because off-diagonal entries $-p_i p_j$ push the largest eigenvalue to $1/2$ at $p=(1/2, 1/2)$ (extending the Lipschitz analysis of \citet{gao2017softmax} with a direct Lean proof here). For every discrete probability vector $p$ on $n$ elements ($p_i \ge 0$, $\sum_i p_i = 1$) and every vector $v \in \mathbb{Q}^n$, \texttt{softmax\us{}jacobian\us{}half\us{}lipschitz} proves
+\begin{equation}
+\label{eq:softmax_half}
+v^\top \bigl(\mathrm{diag}(p) - p p^\top\bigr) v
+= \sum_{i=1}^n p_i v_i^2 - \left(\sum_{i=1}^n p_i v_i\right)^2
+\le \frac{1}{2} \|v\|_2^2.
+\end{equation}
+The proof splits cleanly into two cases: either every entry satisfies $p_i \le 1/2$ (giving $\sum_i p_i v_i^2 \le \frac{1}{2}\|v\|_2^2$ directly), or a unique entry $j$ satisfies $p_j > 1/2$ (canceling the dominant $p_j(1-p_j)$ variance against cross-terms). At $p=(1/2, 1/2)$ and $v=(1,-1)$, the quadratic form equals $1$ and the Rayleigh quotient $v^\top J v / \|v\|_2^2$ equals $1/2$ since $\|v\|_2^2 = 2$ (\texttt{softmax\us{}half\us{}tight\us{}witness}), and \texttt{softmax\us{}quarter\us{}bound\us{}refuted} formally refutes $1/4$. Alongside this bound, \texttt{silu\us{}sector\us{}bounds} encodes the \texttt{SiLU} \citep{elfwing2018sigmoid} incremental slope sector $[-1/10, 11/10]$ (note that \texttt{SiLU} itself is unbounded above; a separate finite-grid witness checks the slope sector on sampled points with empty axiom list \texttt{[]}).
+
+\subsection{The Period-2 Limit-Cycle Counterexample}
+
+Practitioners often monitor per-layer activation norm ratios $\|h_{l+1}\|_2 / \|h_l\|_2$ as a proxy for deep network stability. That audit cannot detect non-converging oscillations induced by zero-homogeneous normalization. Consider unit-RMS sphere states paired with an orthogonal sign flip $W = -I$. On the initial vector $h_0 = (1,1,1,1)$ ($\|h_0\|_2^2 = 4$, Euclidean length $2$, mean-square $=1$), RMSNorm acts as the identity, so $h_{t+1} = -h_t$.
+
+In \texttt{NonlinearBounds.lean}, our norm-ratio invariance theorem proves $\|h_{t+1}\|_2^2 = \|h_t\|_2^2$ at every depth $t$, so $100\%$ of norm-ratio audits pass with ratio $1.0$. Yet the companion period-2 cycle and non-convergence theorems prove $h_{t+2} = h_t$ and $\|h_{t+1} - h_t\|_2^2 = 16 > 0$ at every step including depth~64, backed by a concrete zero-axiom \texttt{rfl} witness. In \texttt{ChainedIQC64.lean}, the strict-SPD refutation theorem proves that under the exact IQC formulation ($P = I, A = -I, B = 0, C = 0, \rho^2 \le 1, \mu > 0, h_0 \ne 0$), this oscillation cannot satisfy any strict-SPD margin (though non-strict nonexpansiveness allows period-2 orbits).
+
+\section{Four Depth-64 Certification Regimes}
+\label{sec:depth64}
+
+Real pretrained Transformers such as \texttt{SmolLM2-360M} (32 layers) and \texttt{Qwen3-Embedding-0.6B} (28 layers) have large global worst-case multiplicative Lipschitz products ($\log_{10} R = 162.701$ and $65.251$, respectively, at $r_0 = 10^{-4}$). No sound theorem can prove global $O(1)$ contraction on arbitrary unconstrained expansive weights. Non-vacuous certification at depths 28--64 therefore splits into four complementary regimes, each proved in Lean~4.37.1 over exact rationals.
+
+\subsection{Additive \texorpdfstring{$O(L)$}{O(L)} Caps and Telescopic \texorpdfstring{$O(1)$}{O(1)} IQC Chaining}
+
+The simplest escape from multiplicative growth bounds residual state norms directly. If layer $l$ adds a capped update $\|\Delta_l(h_l)\|_2 \le M_l$, then \texttt{residual\us{}64layer\us{}additive\us{}norm\us{}bound} proves by induction
+\begin{equation}
+\label{eq:additive_64}
+\|h_{64}\|_2 \le \|h_0\|_2 + \sum_{l=0}^{63} M_l.
+\end{equation}
+This bound grows linearly in depth $L$ rather than exponentially, bounding state magnitude whenever update norms stay capped (it does not by itself bound perturbation sensitivity).
+
+For perturbation differences $\Delta h_l$ on dissipative residual Lur'e stacks $x' = Ax + By$, $u = Cx$, with incremental sector-bounded activations $\Delta y \in [\alpha, \beta]\Delta u$, \texttt{ChainedIQC64.lean} (21 theorems) adapts integral quadratic constraints \citep{lessard2016analysis} and LipSDP \citep{fazlyab2019efficient} into integer-scaled dissipation matrices $M_l$. Whenever nonnegative multipliers $\Lambda_l \ge 0$, positive-definite Lyapunov metrics $P_l \succ 0$, and gains $0 \le \rho_l \le 1$ render $M_l \succeq 0$ via Cholesky SOS, \texttt{iqc\us{}64layer\us{}O1\us{}contractive\us{}bound} telescopes the per-layer inequality across all 64 layers:
+\begin{equation}
+\label{eq:iqc_64}
+(\Delta h_{64})^\top P_{64} (\Delta h_{64})
+\le \left(\prod_{l=0}^{63} \rho_l^2\right) (\Delta h_0)^\top P_0 (\Delta h_0)
+\le (\Delta h_0)^\top P_0 (\Delta h_0).
+\end{equation}
+Negative-feedback cross terms $A^\top P B$ cancel against $-(\alpha+\beta)/2 \, C^\top \Lambda$, turning an unsigned spectral amplitude product of $\IQCSpecProd{}$ into a certified quadratic energy gain of $\IQCCertGain{}$ (equivalently, metric-induced amplitude gain $\sqrt{1.0} = 1.0$, a $6.10$-order-of-magnitude reduction in amplitude).
+
+\subsection{64-Layer BlockDiag4 Isolation and Ray Invariance}
+
+Earlier companion work defines \texttt{BlockDiag4} matrices to decouple independent representation fibers inside one hidden state \citep{companion2026stratified,companion2026blockdiag4}. Here \texttt{BlockDiag64Nonlinear.lean} (14 theorems) extends that decoupling across 64 full nonlinear Transformer layers (Attention, residual adds, normalization, and activation $\phi$), establishing a sufficient homogeneity condition for shared normalization.
+
+Under \emph{fiber-local} per-block RMSNorm and head-partitioned attention, \texttt{blockdiag4\us{}64layer\us{}zero\us{}bleed} proves zero cross-fiber bleed after all 64 nonlinear layers regardless of activation $\phi$ or perturbation size on the other three fibers. Under \emph{global shared} RMSNorm with positive layer scale $g(z) > 0$ on recurrence $h_{l+1} = g(h_l + W_2 \phi(W_1 h_l))(h_l + W_2 \phi(W_1 h_l))$, scalar coupling across fibers alters magnitudes on protected fiber $c$. Theorem \texttt{blockdiag4\us{}global\us{}rmsnorm\us{}64layer\us{}ray\us{}invariance} proves that positive 1-homogeneity ($\phi(\lambda z) = \lambda \phi(z)$ for $\lambda > 0$) is \emph{sufficient} to keep fiber $c$ on the positive ray $h'_{64,c} = \lambda h_{64,c}$ ($\lambda > 0$), giving unit cosine squared for nonzero protected states via \texttt{ray\us{}equiv\us{}implies\us{}exact\us{}unit\us{}cosine\us{}sq}. This covers both \texttt{ReLU} and scale-equivariant \texttt{SiLU} ($\sigma_c \cdot W_2 \mathrm{SiLU}(W_1 (v_c / \sigma_c))$).
+
+Conversely, dropping positive 1-homogeneity can break ray invariance under shared normalization (even though degree-$k$ radial maps such as $F(x)=\|x\|x$ show homogeneity is not universally necessary for all ray-preserving maps). Theorem \texttt{naive\us{}global\us{}prermsnorm\us{}nonhom\us{}breaks\us{}ray\us{}invariance} proves constructively that pairing naive global Pre-RMSNorm with $\phi(u) = u^2$ on a 2D protected block under distinct global scales $g_1 = 1$ and $g_2 = 2$ sends $(1,2)$ to $(2,6)$ and $(5,18)$, strictly violating collinearity since $118^2 = 13924 < 40 \cdot 349 = 13960$. A concrete zero-axiom \texttt{rfl} witness (\texttt{blockdiag4\us{}64layer\us{}ray\us{}witness\us{}ok}) separately checks 64-layer ray invariance for the 1-homogeneous \texttt{ReLU} recurrence.
+
+\subsection{Signed-Cancellation Hybrid Zonotope (DeepZ) Chaining}
+
+When pretrained weights are neither \texttt{BlockDiag4} nor globally dissipative, local input tubes around a real prompt can still cancel across layers. Following \texttt{DeepZ} \citep{singh2018fast}, a hybrid zonotope $Z(c, G, \varepsilon) = \{c + G\xi + \delta : \|\xi\|_\infty \le 1,\, |\delta_i| \le \varepsilon_i\}$ tracks correlated linear directions in its signed generator matrix $G$ while absorbing nonlinear relaxation remainders into diagonal radii $\varepsilon$.
+
+In \texttt{Zonotope64Cert.lean} (12 theorems), \texttt{zonotope\_affine\_sound} propagates $G \mapsto WG$ exactly so opposing Jacobian terms across residual branches cancel before norms are taken. Residual addition (\texttt{zonotope\_add\_shared\_sound}) shares generator indices $\xi$ across skip and branch paths rather than adding separate norms. Sector relaxations, bilinear attention terms, and fresh-generator absorption compose inductively into \texttt{zonotope\_64layer\_chain\_sound}, capped by a zero-axiom 64-layer cancellation witness (\texttt{zonotope\_64layer\_cancellation\_witness\_ok}).
+
+\section{Live Experiments and Adversarial Controls}
+\label{sec:experiments}
+
+We evaluate every formal module against live weights, hostile tampers, and real pretrained language models. All computations run deterministically offline (\texttt{HF\_HUB\_OFFLINE=1}) and seal byte-identical receipts across repeated executions.
+
+\subsection{64-Layer IQC and 12/12 Rejections}
+
+In the \texttt{BF16} scale suite, Table~\ref{tab:controls} records all $6/6$ negative controls rejected by Tier~2 \texttt{bf16\_cert\_checker} plus $1/1$ rejected by pure Lean kernel definitional equality (\texttt{NC7}), alongside $4/4$ integer tampers and the period-2 limit cycle rejected by \texttt{chain64\_checker} (12 \texttt{BF16}/IQC controls; 4 additional \texttt{DeepZ} escape controls appear separately in Table~\ref{tab:deepz}). Applying a one-ULP increment (\texttt{0x3d03} to \texttt{0x3d04}, changing three bits) among $16.78$M weights triggers \texttt{ROW\_BOUND\_EXCEEDED}; injecting the smallest subnormal \texttt{0x0001} ($2^{-133}$) off-diagonal in a $4096\times 4096$ \texttt{BlockDiag4} matrix triggers \texttt{OFFDIAG\_NONZERO\_BLEED}, while $-0.0$ (\texttt{0x8000}) passes cleanly.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Track / Control ID & Injected Perturbation or Defect & Lean Verdict Code \\
+\midrule
+BF16 / \texttt{NC1} & $+1$ ULP (\texttt{0x3d03}$\to$\texttt{0x3d04}) in $4096\times 4096$ binding row & \texttt{ROW\_BOUND\_EXCEEDED} \\
+BF16 / \texttt{NC2} & Single quiet \texttt{NaN} (\texttt{0x7fc0}) at $(4095, 4095)$ & \texttt{NON\_FINITE\_BF16} \\
+BF16 / \texttt{NC3} & Single $+\infty$ (\texttt{0x7f80}) at $(2048, 2048)$ & \texttt{NON\_FINITE\_BF16} \\
+BF16 / \texttt{NC4} & Min subnormal (\texttt{0x0001} $= 2^{-133}$) off-diag in $4096\times 4096$ & \texttt{OFFDIAG\_NONZERO\_BLEED} \\
+BF16 / \texttt{NC5} & $+1$ integer unit on Cholesky factor $L_{12,12}$ ($16\times 16$) & \texttt{CHOLESKY\_MARGIN\_FAILED} \\
+BF16 / \texttt{NC6} & Under-margin Gram matrix removing Higham--Rump ridge & \texttt{CHOLESKY\_MARGIN\_FAILED} \\
+BF16 / \texttt{NC7} & $+1$ ULP (\texttt{0x3d00}$\to$\texttt{0x3d01}) in pure Lean kernel ($64\times 64$) & \texttt{KERNEL\_DEF\_EQ\_REJECTED} \\
+\midrule
+IQC / Limit cycle & $W=-I$, 64L unit-RMS sphere ($100\%$ norm-ratio pass) & \texttt{CHOLESKY\_SOS\_MARGIN\_FAILED} (L0) \\
+IQC / \texttt{NC\_IQC\_1} & $+1$ integer tamper on $M_{37}[0,0]$ & \texttt{DISSIP\_MATRIX\_MISMATCH} \\
+IQC / \texttt{NC\_IQC\_2} & Negative sector multiplier $\Lambda_{12}[0]=-1$ & \texttt{NEGATIVE\_SECTOR\_MULTIPLIER} \\
+IQC / \texttt{NC\_IQC\_3} & Expansive layer $A_{50} = 1.15 I$ & \texttt{CHOLESKY\_SOS\_MARGIN\_FAILED} \\
+IQC / \texttt{NC\_IQC\_4} & $+1$ Cholesky factor tamper at layer \IQCBindLayer{}, row 20 & \texttt{CHOLESKY\_SOS\_MARGIN\_FAILED} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the 12 fail-closed \texttt{BF16}/IQC negative controls across \texttt{bf16\_cert\_checker} (\texttt{NC1}--\texttt{NC6}), pure Lean kernel definitional equality (\texttt{NC7}), and \texttt{chain64\_checker} (limit cycle plus \texttt{NC\_IQC\_1}--\texttt{NC\_IQC\_4}; exact \texttt{NC\_IQC\_1}--\texttt{3} tamper parameters come from the companion implementation README while the sealed JSON payload records verdict codes). Four separate \texttt{DeepZ} escape controls appear in Table~\ref{tab:deepz}. Valid signed negative zero (\texttt{0x8000}) is accepted in the $4096\times 4096$ \texttt{BlockDiag4} check.}
+\label{tab:controls}
+\end{table}
+
+On the positive 64-layer heterogeneous \texttt{SiLU}-sector dissipative stack ($d=m=12$), \texttt{chain64\_checker} verifies a certified energy gain of $\IQCCertGain{}$ (all $\rho_l \le 1$, binding Gershgorin margin $\IQCMinMargin{}$ at layer \IQCBindLayer{}) against a naive spectral product of $\IQCSpecProd{}$. Across \IQCPairsTested{} live \texttt{SiLU} evaluation pairs, zero violations occur ($\max E_{64}/E_0 = 0.0$). By contrast, the 64-layer period-2 limit cycle passes $100\%$ of norm-ratio audits ($\min = \max = 1.0$) while holding step-1 residual $\FernStepRes{}$ and period-2 gap $0.0$, yet \texttt{chain64\_checker} rejects it immediately at layer~0.
+
+\subsection{64-Layer BlockDiag4 Bleed and Ray-Invariance Crucible}
+
+We test all five 64-layer nonlinear regimes in \texttt{float64} at width $64$ (four blocks of width $16$) after injecting a $5.0\sigma$ perturbation into fibers $1$--$3$ (Figure~\ref{fig:blockdiag4} and Table~\ref{tab:blockdiag4}). Per-block RMSNorm with \texttt{SiLU} preserves exact $0.0$ cross-fiber bleed and cosine $1.0$. Both global shared RMSNorm regimes with 1-homogeneous block maps (\texttt{ReLU} and scale-equivariant \texttt{SiLU}) retain exact ray invariance ($\cos = 1.0$, angular drift $0.0$). Conversely, naive global Pre-RMSNorm paired with standard non-homogeneous \texttt{SiLU} degrades to $\cos = \BDNaiveCos{}$ (drift $\BDNaiveDrift{}$, bleed $\BDNaiveBleed{}$), empirically confirming the homogeneity boundary alongside the unisolated dense control ($\cos = \BDDenseCos{}$, bleed $\BDDenseBleed{}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_blockdiag4_64l.pdf}
+\caption{Live 64-layer nonlinear \texttt{BlockDiag4} crucible (width 64, 4 blocks of 16, $5.0\sigma$ kick on fibers 1--3) from \texttt{code/data/op10\_receipt.json}. (a) Protected-fiber cosine across all five regimes; only per-block RMSNorm and positively 1-homogeneous global-RMSNorm maps maintain cosine $1.000$. (b) Recorded $L_2$ cross-fiber bleed across the three raw-state regimes; global-RMSNorm 1-homogeneous maps report ray-invariance cosine/drift rather than raw $L_2$ bleed because global rescaling changes protected-fiber magnitude.}
+\label{fig:blockdiag4}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+64-Layer Nonlinear Regime & Protected Cosine & Drift ($1-\cos$) & Cross-Fiber Bleed ($L_2$) \\
+\midrule
+Per-block RMSNorm + \texttt{BlockDiag4} + \texttt{SiLU} & 1.000000 & 0.000000 & 0.000000 \\
+Global RMSNorm + \texttt{BlockDiag4} + 1-hom \texttt{ReLU} & 1.000000 & $<10^{-12}$ & Not measured \\
+Global RMSNorm + \texttt{BlockDiag4} + scale-equiv. \texttt{SiLU} & 1.000000 & $<10^{-12}$ & Not measured \\
+Naive global Pre-RMSNorm + \texttt{SiLU} & \BDNaiveCos{} & \BDNaiveDrift{} & \BDNaiveBleed{} \\
+Negative control: unisolated dense 64L \texttt{SiLU} & \BDDenseCos{} & 0.695705 & \BDDenseBleed{} \\
+\bottomrule
+\end{tabular}
+\caption{Empirical numbers for the 64-layer \texttt{BlockDiag4} evaluation (width 64, 4 blocks of 16, $5.0\sigma$ perturbation on fibers 1--3; seed \texttt{20261042} from \texttt{blockdiag\_64\_live.py}). Global-RMSNorm 1-homogeneous rows omit raw $L_2$ bleed because shared rescaling alters protected-fiber magnitude. Our Lean counterexample proves ray breakdown analytically for $\phi(u)=u^2$; the naive Pre-RMSNorm \texttt{SiLU} drift above is empirical in \texttt{float64}. Derived from \texttt{code/data/op10\_receipt.json}.}
+\label{tab:blockdiag4}
+\end{table}
+
+\subsection{Live DeepZ Tightening on Pretrained Transformers}
+
+We propagate hybrid zonotopes in \texttt{float64} on the host through every nonlinear component (Pre-RMSNorm, optional Q/K RMSNorm, RoPE, causal grouped-query Softmax attention, Post-RMSNorm, and SwiGLU MLP \citep{shazeer2020glu}) of two pretrained checkpoints: 32-layer \texttt{SmolLM2-360M} ($d=960$) and 28-layer \texttt{Qwen3-Embedding-0.6B} ($d=1024$). Forward parity against HuggingFace \texttt{AutoModel} stays within $\SmolParity{}$ on \texttt{SmolLM2-360M} and $\QwenParity{}$ on \texttt{Qwen3-Embedding-0.6B} (reflecting HuggingFace's internal \texttt{float32} RMSNorm cast). For each model and perturbation radius $r_0 \in \{10^{-5}, 10^{-4}\}$, we evaluate $100$ perturbations around the probe prompt using $1$ to $16$ exact union tiles and outward-rounded integers ($Q = 10^9$); \texttt{chain64\_checker zonotope} checks each supplied worst empirical point against its supplied host-computed hull.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_deepz_live.pdf}
+\caption{Live nonlinear bound tightening versus naive multiplicative spectral products from \texttt{code/data/op10\_receipt.json}. (a) Base-10 logarithm of naive spectral amplitude product versus Lean-certified IQC metric-induced amplitude gain ($\sqrt{1.0}=1.0$, 64L \texttt{SiLU} stack) and host-computed \texttt{DeepZ} $\ell_2$ enclosure radius (with compiled integer hull checks) across four pretrained model configurations, annotated with like-for-like orders-of-magnitude tightening. (b) Tightness ratios $\max(\text{actual}/\text{bound})$ over 100 live perturbations per configuration; all four stay strictly below the $1.0$ escape wall with $0/100$ escapes.}
+\label{fig:deepz_live}
+\end{figure}
+
+Figure~\ref{fig:deepz_live} and Table~\ref{tab:deepz} report the results. On 32-layer \texttt{SmolLM2-360M}, preserving signed Jacobian cancellations shrinks the host-computed enclosure radius by $\SmolFiveOOMFull{}$ orders of magnitude at $r_0 = 10^{-5}$ and $\SmolFourOOMFull{}$ orders of magnitude at $r_0 = 10^{-4}$ ($\log_{10} R$ dropping from $162.701$ to $-3.174$). On 28-layer \texttt{Qwen3-Embedding-0.6B}, radii tighten by $\QwenFiveOOMFull{}$ and $\QwenFourOOMFull{}$ orders of magnitude ($\log_{10} R$ dropping from $65.251$ to $-2.814$). Every configuration yields $0/100$ live escapes with empirical ratios $\SmolFourRatio{}$ down to $\QwenFourRatio{}$. For all four settings, \texttt{chain64\_checker zonotope} accepts the worst empirical point (\texttt{OK}) and rejects a $1.05\times$ synthetic escape (\texttt{ZONOTOPE\_ESCAPE\_DETECTED}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model (Depth / $d$) & $r_0$ ($k$, Tiles) & Encl. Rad. & Lin. Rad. & Escapes & Max Ratio & OOMs & Lean (Pos/Neg) \\
+\midrule
+\texttt{SmolLM2-360M} (32L/960) & $10^{-5}$ (4, 1) & 0.000403 & 0.000347 & 0/100 & \SmolFiveRatio{} & \textbf{\SmolFiveOOMFull{}} & \texttt{OK}/\texttt{REJECT} \\
+\texttt{SmolLM2-360M} (32L/960) & $10^{-4}$ (1, 5) & 0.000669 & 0.000608 & 0/100 & \SmolFourRatio{} & \textbf{\SmolFourOOMFull{}} & \texttt{OK}/\texttt{REJECT} \\
+\texttt{Qwen3-Emb-0.6B} (28L/1024) & $10^{-5}$ (1, 2) & 0.000154 & 0.000112 & 0/100 & \QwenFiveRatio{} & \textbf{\QwenFiveOOMFull{}} & \texttt{OK}/\texttt{REJECT} \\
+\texttt{Qwen3-Emb-0.6B} (28L/1024) & $10^{-4}$ (1, 16) & 0.001536 & 0.001123 & 0/100 & \QwenFourRatio{} & \textbf{\QwenFourOOMFull{}} & \texttt{OK}/\texttt{REJECT} \\
+\bottomrule
+\end{tabular}
+\caption{Live host-computed \texttt{DeepZ} zonotope enclosures on pretrained Transformers (100 perturbations each around the probe prompt; $k$ denotes generator rank, Tiles denotes exact union tile count, radii are $\ell_2$ output bounds, and OOMs compare against the naive multiplicative spectral product). \texttt{REJECT} denotes \texttt{ZONOTOPE\_ESCAPE\_DETECTED} on the $1.05\times$ escape control; \texttt{chain64\_checker zonotope} runs at $Q=10^9$ outward-rounded integers. Derived from \texttt{code/data/op10\_receipt.json}.}
+\label{tab:deepz}
+\end{table}
+
+\section{Verification, Receipts, and TCB Boundary}
+\label{sec:verify}
+
+All formal claims and empirical metrics trace deterministically to two verify-twice sealed receipts inside \texttt{code/data/}: \texttt{op7\us{}receipt.json} (canonical payload SHA-256 prefix \texttt{\OPSevenSHA{}}) and \texttt{op10\us{}receipt.json} (canonical payload SHA-256 prefix \texttt{\OPTenSHA{}}), each recording \texttt{verify\us{}twice\us{}identical: true}. Both Lean~4.37.1 suites build cleanly under \texttt{-DwarningAsError=true} with zero \texttt{sorry}, zero \texttt{native\us{}decide}, zero \texttt{Float} types, and zero custom axioms. All \TotalZeroAxWitnesses{} designated concrete \texttt{rfl} witnesses check with the empty axiom list \texttt{[]}; two auxiliary \texttt{BF16Exact} lemmas also appear with \texttt{[]}, and the remaining theorems use only Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+Transparency about what lies \emph{outside} the Lean kernel matters as much as the theorems inside it. Table~\ref{tab:tcb} enumerates the exact trust boundary across both tracks. Note that the read-only upstream \texttt{op10\us{}receipt.json} contains two loose prose summary phrases inside \texttt{honest\us{}boundary} that group compiled execution under kernel checking and call \texttt{SiLU} ray breaking proved; this paper enforces the stricter, accurate boundary shown in Table~\ref{tab:tcb}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.23\textwidth}p{0.73\textwidth}@{}}
+\toprule
+Trust Layer & Exact Components Covered \\
+\midrule
+Inside Lean 4.37.1 kernel & All \TotalThms{} public theorems across 11 \texttt{Init}/\texttt{Std}-only modules; exact rational \texttt{BF16} record bijection (values modulo signed zero), Schur, Higham--Rump Cholesky SOS, Softmax $1/2$, period-2 cycle, four depth-64 theorems, and refinement theorems in \texttt{VerifiedExec.lean} and \texttt{VerifiedChain64.lean}; \TotalZeroAxWitnesses{} designated zero-axiom \texttt{rfl} witnesses (plus 2 auxiliary \texttt{[]} lemmas). \\
+\midrule
+Tier~2 compiled checkers & \texttt{bf16\_cert\_checker} and \texttt{chain64\_checker} binaries; exact integer arithmetic executes the verified loops, while the Lean compiler/runtime and little-endian \texttt{.bin}/CLI integer parsers sit outside the kernel. \\
+\midrule
+Empirical \texttt{float64} host & Forward evaluation, Higham-shifted Cholesky spectral-norm upper bounds, and zonotope propagation in \texttt{zonotope\_live\_models.py}; the \texttt{BlockDiag4} live \texttt{SiLU} drift test; cached HuggingFace checkpoints and tokenizers. \\
+\bottomrule
+\end{tabular}
+\caption{Explicit trusted computing base (TCB) boundary for \PaperID{}. No unproved host-side \texttt{float64} routine or parser is credited as kernel-checked.}
+\label{tab:tcb}
+\end{table}
+
+One deterministic build script (\texttt{generate\us{}artifacts.py} under \texttt{code/}) reads both sealed receipts, writes \texttt{generated\us{}macros.tex}, regenerates \texttt{deixiv/metadata.json} and \texttt{deixiv/citation.bib}, and renders all four vector figures directly from JSON data. Running \texttt{make verify} builds artifacts, PDF, and tests and prints SHA-256 digests; two separate clean invocations yield byte-identical PDF and receipt outputs.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Proof-Assistant Arithmetic and Neural Formalization.}
+Formal floating-point libraries such as Flocq \citep{boldo2011flocq} establish IEEE-754 correctness in Coq, while Lean~4 \citep{demoura2021lean4} pairs dependent types with compiled native code. Most recently, TorchLean \citep{george2026torchlean} embeds executable neural networks, affine bound propagation, and LiRPA-style checking directly inside Lean~4. Our work complements TorchLean by focusing specifically on raw disk-level 16-bit \texttt{BF16} weights at $4096\times 12288$ width, scaled-integer Higham--Rump Cholesky SOS certificates \citep{rump2006verification,higham2002accuracy}, and 64-layer dissipative and ray-invariance theorems decoupled from a full tensor framework.
+
+\paragraph{Zonotopes and Transformer Robustness Verification.}
+Abstract interpretation via \texttt{DeepZ} \citep{singh2018fast} introduced correlated zonotope propagation to preserve linear cancellations across ReLU layers. Later work extended linear relaxation perturbation analysis to Transformers \citep{shi2020robustness} and general computational graphs via \texttt{auto\_LiRPA} \citep{xu2020automatic}. Recent zonotopic quantization analysis \citep{debbas2026zonotopic} tightens feed-forward quantized ReLU bounds via constrained zonotopes. We carry signed-cancellation zonotope propagation to real 28--32 layer pretrained SwiGLU/RMSNorm Transformers with compiled Lean hull verification and report exact tightness ratios on 400 live perturbations.
+
+\paragraph{Control-Theoretic Stability and Architectural Isolation.}
+Integral quadratic constraints \citep{lessard2016analysis} and LipSDP \citep{fazlyab2019efficient} replace multiplicative Lipschitz chaining with semidefinite dissipation conditions using sector bounds. We lift those inequalities onto exact arbitrary-precision integers verified by Lean~4.37.1, rule out unit-RMS period-2 oscillations under the exact strict-SPD IQC formulation proved here, and establish positive 1-homogeneity as a sufficient condition for global shared RMSNorm ray invariance inside \texttt{BlockDiag4} architectures \citep{companion2026stratified,companion2026blockdiag4}.
+
+\section{Conclusion and Discussion}
+\label{sec:conclusion}
+
+We demonstrate that machine-checked Lean~4.37.1 proofs can scale both horizontally to $50.33$M-parameter \texttt{BF16} weight matrices and vertically to 64 nonlinear Transformer layers without collapsing into vacuous $10^{65}$--$10^{162}$ bounds. The key move is matching each architectural regime to the exact algebraic invariant it obeys: bit-exact local-floor integers and weighted Schur for raw weights, telescopic IQC dissipation for contractive Lur'e blocks, per-block or positively 1-homogeneous RMSNorm for \texttt{BlockDiag4} fibers, and signed-cancellation \texttt{DeepZ} zonotopes for local tubes on pretrained models.
+
+Three open engineering frontiers remain directly visible from our TCB boundary. First, eliminating the \texttt{float64} host gap in \texttt{zonotope\_live\_models.py} requires moving outward-rounded interval zonotope propagation into verified integer or interval arithmetic inside Lean or a proved C verifier. Second, expanding \texttt{DeepZ} from a single probe prompt at $r_0 \le 10^{-4}$ to multi-prompt distributions and larger perturbations will require adaptive generator-rank compression and tighter attention bilinear relaxations using the proved $1/2$-Lipschitz constant. Third, closing the remaining gap between pure-kernel \texttt{rfl} checking ($\sim \KernPeakRateK{}$k entries/s at $d=512$) and Tier~2 native binaries ($\ThroughputMinM{}$--$\ThroughputMaxM{}$M params/s in run~1; $\ThroughputTwoMinM{}$--$\ThroughputTwoMaxM{}$M in run~2) invites verified proof-producing extraction or Lean compiler certification. Finally, our naive Pre-RMSNorm counterexample highlights a practical architectural design choice: block-diagonal networks with shared normalization can guarantee directional isolation at depth by normalizing per fiber or using positively 1-homogeneous block maps.
+
+{\raggedright\footnotesize
+\setlength{\bibsep}{0.9pt plus 0.2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

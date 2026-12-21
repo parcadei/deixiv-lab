@@ -1,0 +1,145 @@
+{
+  "axioms_by_theorem": {
+    "collision_free_capacity_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lindemann_zero_iff_exact_lattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nilpotent_eps_pseudospectrum_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nilpotent_resolvent_amplification_exceeds_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nilpotent_resolvent_exact_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nilpotent_shift_transient_amplification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nonnormal_jordan_power_closed_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nonnormal_jordan_transient_exceeds_spectral_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normal_iff_self_commutator_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "normal_operator_norm_symmetry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "odd_elastic_cycle_work_iff_nonzero_curl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "odd_elastic_orientation_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "periodic_lift_winding_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pigeonhole_role_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pow2_symplectic_scale_invertible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "quantized_winding_gap_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rational_symplectic_pairing_invariance": [
+      "propext"
+    ],
+    "shared_slot_superposition_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "skew_closed_loop_work_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "spectral_order_deficit_eq_sq_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "spiked_spectrum_strictly_dominates_isotropic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "symmetric_closed_loop_work_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "symmetric_edge_work_exact_potential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "symmetric_skew_decomp_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "symmetric_skew_decomp_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "symplectic_conjugation_iter_invariant": [],
+    "symplectic_control_gramian_equalization": [
+      "propext"
+    ],
+    "symplectic_pairing_invariance": [
+      "propext"
+    ],
+    "winding_jump_forces_gap_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_query_exit_code": 0,
+  "lean_file": "NeuralMatterPhases.lean",
+  "lean_source_sha256": "09fb511f036dd7a264af6c252b7a39f063e68d6b764957987d161ff61516bc87",
+  "public_theorem_count": 29,
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "warning_as_error_exit_code": 0
+}

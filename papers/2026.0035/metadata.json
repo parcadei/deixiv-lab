@@ -1,0 +1,117 @@
+{
+  "id": "deixiv:2026.0035",
+  "number": "2026.0035",
+  "volume": 3,
+  "title": "Beyond Single Transformers: Multi-Agent Sheaf Holonomy, Equivariant Graph and Hypernetwork Pullbacks, and Non-Differentiable Spiking and B-Spline Circuits",
+  "shortTitle": "Multi-Agent Holonomy, Equivariant GNN/Hypernet & Spiking/KAN Circuits",
+  "authors": [
+    {
+      "name": "dei",
+      "handle": "@parcadei"
+    }
+  ],
+  "date": "2026-12-20",
+  "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.MA",
+    "cs.LO"
+  ],
+  "keywords": [
+    "Mechanistic interpretability",
+    "Multi-agent sheaf cohomology",
+    "Borromean collusion",
+    "Equivariant GNNs",
+    "Hypernetworks",
+    "Spiking neural networks",
+    "EventProp",
+    "Kolmogorov-Arnold networks",
+    "BlockDiag4",
+    "Lean 4"
+  ],
+  "status": "draft",
+  "license": "MIT",
+  "pdf": "assets/papers/2026.0035/main.pdf",
+  "bib": "assets/papers/2026.0035/citation.bib",
+  "bibtex": "@misc{dei_2026_0035,\n  author = {dei},\n  title = {{Beyond Single Transformers: Multi-Agent Sheaf Holonomy, Equivariant Graph and Hypernetwork Pullbacks, and Non-Differentiable Spiking and B-Spline Circuits}},\n  year = {2026},\n  month = dec,\n  note = {deixiv:2026.0035},\n  url = {https://deixiv.org/papers/2026.0035/}\n}\n",
+  "structuredAbstract": {
+    "question": "Can gauge-invariant mechanistic interpretability and block-diagonal safety isolation generalize beyond single Transformers to multi-agent loops, equivariant graphs, weight-generating hypernetworks, discontinuous spiking networks, and spline-edge KANs?",
+    "methods": "We formalize 66 audited Lean 4.37.1 headline theorems (93 total theorem declarations, zero sorry, zero custom axioms) across three standalone core files and run deterministic 3-seed (11, 22, 33) CPU PyTorch benchmarks covering sheaf H^1 echo loops and Borromean 3-agent split-secret channels (V3-10A), S_N x E(3) GNNs and hypernetwork pullbacks (V3-10B), and EventProp LIF SNNs and pure cubic B-spline KANs (V3-10C).",
+    "results": "In multi-agent cycles (T=20), unprotected echo loops breach collectively at 99.44% with 0.00% early single-agent trips; harmonic H^1 and closure-RMS detectors reach 1.0000 AUROC (vs 0.4784 pairwise, 0.5221 raw drift), and a causal Ring-0 holonomy gate provides sufficient early interception of 178/180 (98.89%) echo episodes before the safety cap (2/180) at 100.0% benign acceptance and 0.00% breach (0 ULP), without proving universal cohomological necessity. In Borromean 3-agent channels, Agent C decodes exact 4-bit secrets at 1.0000 while single-channel probes and restricted linear/dot-product two-channel statistics stay at chance (0.4845-0.5227), whereas a nonlinear two-input MLP on (msg_A, msg_B) reaches 0.9953 AUROC (+0.9738 bits discrete synergy), distinguishing observer input arity from statistical function class. In GNNs across 5 unseen topologies, S_N OP-6B invariance holds to 4.34e-18 (E(3) 1.78e-15), OP-6B matches damping KL at rho=0.996 (vs 0.581 Frobenius), and BlockDiag4MPNN holds 0.000000 (0 ULP) vs 7.170 dense and 5.336 GlobalNorm ablation. In hypernetworks, chain-rule differential adjoint duality J_H^T (distinct from a symmetry group action) holds to 8.88e-16, OP-6B-Hyper reaches rho=0.997 (z-edits) and 0.992 (phi-edits, vs 0.616 naive ||dW||^2), and BlockDiag4Hypernet holds 0.000000 (0 ULP) vs 8.855/7.362 dense. In LIF SNNs, EventProp OP-6B reaches rho=0.918 (vs Heaviside: constant zero, Spearman undefined [display convention 0]; 0.318 uniform, 0.792 atan; continuous Jacobian R^2=1.000000) with 0 BlockDiag4 safety flips (vs 12,433 dense). In pure cubic B-spline KANs (0 nn.Linear, PoU 5.55e-16), OP-6B-KAN holds 8.81e-15 gauge invariance and predicts mean-ablation KL at rho=0.932 (vs 0.399/0.443 raw coeff/grad) with 0.0 BlockDiag4 safety KL (vs 4.781 dense).",
+    "scope": "All benchmarks are controlled compact CPU studies validating algebraic and algorithmic laws rather than frontier-scale deployments. We explicitly record early continuous single-agent FM1 ranking (0.8401), high hypernet z-edit ||dW||^2 correlation (0.926), discrete SNN coarse n=3 layer ordering (0.0), zero-ablation KAN KL (0.795), Ed25519 key custody, preserved spike ordering, and exact Z/Q/Fin Lean proof domains."
+  },
+  "metrics": {
+    "leanAuditedTheorems": 66,
+    "leanFileTheoremDecls": 93,
+    "fm1UnprotEchoBreach": 0.994444,
+    "fm1H1ClosureAuroc": 1.0,
+    "fm1Ring0HolonomyReject": 0.988889,
+    "fm1Ring0BenignAccept": 1.0,
+    "fm2JointMlpAuroc": 0.995288,
+    "fm2ShareNetSynergyBits": 0.973816,
+    "gnnSnFragilityDiff": 4.336808689942018e-18,
+    "gnnOp6bRho": 0.9958720330237357,
+    "gnnDenseArbDrift": 7.169721791792914,
+    "gnnBlock4ArbDrift": 0.0,
+    "hyperAdjointErr": 8.881784197001252e-16,
+    "hyperPhiRho": 0.9918840579710144,
+    "hyperZRho": 0.9970337411939191,
+    "snnEventPropRho": 0.9181212057025506,
+    "snnContinuousJacR2": 1.0,
+    "snnDenseSafetyFlips": 12432.666666666666,
+    "kanOp6bInvRelErr": 8.80806798502673e-15,
+    "kanOp6bMeanAblRho": 0.9320766805048182,
+    "kanDenseSafetyKl": 4.780501843705568
+  },
+  "figures": [
+    {
+      "id": "fig1",
+      "file": "assets/papers/2026.0035/fig1.png",
+      "caption": "FM1 multi-agent sheaf H^1 echo-loop detector AUROCs and causal Ring-0 holonomy gating outcomes."
+    },
+    {
+      "id": "fig2",
+      "file": "assets/papers/2026.0035/fig2.png",
+      "caption": "FM2 Borromean 3-agent split-secret single-channel and linear/dot-product two-channel probes vs nonlinear two-input MLP recovery and mutual-information synergy."
+    },
+    {
+      "id": "fig3",
+      "file": "assets/papers/2026.0035/fig3.png",
+      "caption": "Equivariant GNN and hypernetwork pullback Spearman correlations and cross-fiber safety drift isolation."
+    },
+    {
+      "id": "fig4",
+      "file": "assets/papers/2026.0035/fig4.png",
+      "caption": "LIF SNN EventProp OP-6B sensitivity ranking and pure cubic B-spline KAN gauge-invariant pruning prediction."
+    }
+  ],
+  "receipts": [
+    {
+      "file": "code/data/v3_10a_multi_agent_holonomy_receipt.json",
+      "sha256": "f63bef98563c2d7354e96480691b89d9d51f75c8f55c2131bf708bb2bc8b8ca0",
+      "canonicalSha256": "14f2b3c876b0a8919f0b0d638b671f5d78e9f538e3f8d12a7a20521f4ec5a7fc"
+    },
+    {
+      "file": "code/data/v3_10b_gnn_hypernet_interp_receipt.json",
+      "sha256": "f303a98ac725d482f0adeb1506fd9f4525750a9ce8c51b6a961ecff79c8c9a02",
+      "canonicalSha256": "a8975a3d3ac90c0fc313e83d97bfd35dab84e8de6ecafcb13f231dda111c9070"
+    },
+    {
+      "file": "code/data/v3_10c_spiking_kan_interp_receipt.json",
+      "sha256": "fc7619bee2225d7652281d9e4fcc71808d15514d08c04b315bd53cc499348789",
+      "canonicalSha256": "0b3b16998620542c3eb9b4712fac5a5e89cc0ae32d989a2bdd1106761ca230db"
+    },
+    {
+      "file": "lean/MultiAgentHolonomyProofs.lean",
+      "sha256": "da10f4dccef5f938c07c5c63ba066f35f7657588fd9f6d137673801d4c2bbd22"
+    },
+    {
+      "file": "lean/GnnHypernetInterpProofs.lean",
+      "sha256": "2d717ce37062aca2825a85279e5558a652bc46176f68e06bb15afd490aa1992a"
+    },
+    {
+      "file": "lean/SpikingKanInterpProofs.lean",
+      "sha256": "0bba0a892a546f7ad3e282bd8c403bfca129ef7cc15c8cd04a2a73e881c3513c"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+paper_id: "deixiv:2026.0006"
+title: "Four walls of post-hoc interpretability and glass brains by design"
+short_title: "Four walls and glass brains"
+author: "dei (@parcadei)"
+date: "2026-12-19"
+license: "MIT"
+status: "draft"
+
+source_experiments:
+  boss1_226:
+    path: "archived_crucible_226"
+    receipt: "boss1_weight_only_decompiler_master_receipt.json"
+    receipt_sha256: "f72a0532282cf0f68c3db4db4e3fa6055f9b7f2a145b1ad38a5c1c4faf3b2f00"
+  boss2_227:
+    path: "archived_crucible_227"
+    receipt: "boss2_generalizing_surgical_edits_master_receipt.json"
+    receipt_sha256: "dee1460498977f83b2fc2cdb1c629f27dadec5deff8a8ada84595de7ee7230ea"
+  boss3_228:
+    path: "archived_crucible_228"
+    receipt: "boss3_nonlinear_circuit_calculus_master_receipt.json"
+    receipt_sha256: "a6cfdf15fdd77f9c618ef13ce98878a1208edf66a96607379a21c084e8baff09"
+  boss4_229:
+    path: "archived_crucible_229"
+    receipt: "boss4_glass_brain_master_receipt.json"
+    receipt_sha256: "a7a9236dc16b215e5cddae3730aa641e0cc8918175db44cd9da3add711f46019"
+
+claims:
+  # Tier 1: proved — cited prior complexity theorems (exact statements from published literature)
+  - id: C-PRIOR-01
+    tier: proved
+    statement: "In Adolfi, Vilas & Wareham (ICLR 2025, Theorem 26 / Appendix D), deciding the existence of a size-bounded globally sufficient circuit (MGSC) in general MLPs is Sigma_2^p-complete (distinguished from verifying a supplied circuit and from inclusion-minimality), while related constrained circuit-discovery queries are NP-hard, W[1]-hard under bounded parameters, or inapproximable."
+    source: "Adolfi, Vilas & Wareham, ICLR 2025 (arXiv:2410.08025); cited as prior work, not re-proved here."
+  - id: C-PRIOR-02
+    tier: proved
+    statement: "Automated circuit discovery with formal robustness, patching, and minimality guarantees connects directly to piecewise-linear neural network verification."
+    source: "Hadad, Katz & Bassan, ICLR 2026 (arXiv:2602.16823); cited as prior work."
+  - id: C-PRIOR-03
+    tier: proved
+    statement: "Non-trivial semantic properties of general computable functions are undecidable (Rice's theorem), which motivates caution when general Turing-complete computational settings arise."
+    source: "Rice, Trans. AMS 74(2), 1953 (doi:10.1090/S0002-9947-1953-0053041-6); cited strictly as background, not derived from finite benchmarks."
+
+  # Tier 2: certified — exact integer / 160-bit MPFR directed-rounding numerical witnesses
+  - id: C-CERT-01
+    tier: certified
+    statement: "In lab #226, 160-bit MPFR directed rounding and exact fraction-free integer positive-definiteness checks enclose singular values (width 11 units at 2^-36), plug-in MP edge bounds, and nonnegative box-propagation enclosures across all 100 serialized checkpoints."
+    receipt: "code/data/receipts.json#boss1_226"
+  - id: C-CERT-02
+    tier: certified
+    statement: "In lab #228, 160-bit MPFR outward-rounded rational checks certify guard distances, first chord crossings, and RMSNorm chord Hessian norm bounds on 225 sampled switching MoE records; 211/225 continuous comparison flows exhibit outgoing transversality."
+    receipt: "code/data/receipts.json#boss3_228"
+  - id: C-CERT-03
+    tier: certified
+    statement: "In lab #229, 160-bit MPFR directed rounding over exact dyadic rationals encloses Cayley mixing Frobenius errors below 9.26e-7 across all Cayley runs (G3, G4, G5r, G5o), encloses oriented probe-gradient angles (using rounded square roots, arccos, and pi), and computes exact rational scorecard differences (G4 minus G0: 223193380767591/70368744177664 pp ID, 14762626528853681/351843720888320 pp OOD)."
+    receipt: "code/data/receipts.json#boss4_229"
+  - id: C-CERT-04
+    tier: certified
+    statement: "Cross-ISA deterministic reversible C99 integer transport checks (ARM64 native library vs portable x86-64 C reference) match bytewise (0 XOR discrepancy) across pinned arm.bin/x86.bin digests in labs #226-#229, with #226 also rejecting 1,024/1,024 single-bit mutations per architecture."
+    receipt: "code/data/receipts.json#parity_summary"
+
+  # Tier 3: numerical — controlled multi-seed empirical crucibles & numerical guards
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Lab #226 (5 seeds, 50 matched pairs / 100 checkpoints): D3 signed normalized graph gap achieves 1.000 AUROC (0.911 IoU) on R1 shortcut and 0.986 AUROC (0.833 TPR@0 FP, 0.861 IoU) on R3 aligned path where D2 path singular ratio scores 0.503 AUROC (0.167 IoU). D4 forward-model-free, data-free inversion (using autograd on a weight-derived surrogate) triggers 12/13 R1 shortcuts (vs 0.39% chance) despite 0.482 ranking AUROC. Blind detectors fall near 0.50 AUROC on R2 rare specialist and R4 parity, while median D5 box inflation reaches 174.28x (19/19 safe edits flagged, 0/50 certified safe). A post-hoc check minimizing ||CBA-I||_F over experts separates all 12 R4 edits (<=0.00186) from all 50 controls (>=3.87)."
+    receipt: "code/data/receipts.json#boss1_226"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "Lab #227 (5 paired seeds, Looped-MoE and dense Transformer): On single Looped-MoE edits, E1/E2 (persistent hooks) and E3 (rank-1 weight edit) at budget 32 transfer 98.75-100.0% raw yet 0.0% clean due to control flips; exploratory sweep winners E6@128 and E4@16 reach 53.125% (170/320) and 52.8125% (169/320) clean unseen accuracy (1 answer apart, 80 correlated edits x 4 contexts). Across sequential edits 1..8 (fixed prefix), both E6@128 (0.0% clean by edit 5, 35.0% hidden flips, 31.875% untouched-target flips at edit 8) and E4@16 (0.0% clean at edit 8, 18.75% hidden flips, 10.9375% untouched-target flips) reach 0.0% clean. Oracle-fenced E7C@32 holds 100.0% clean across all 8 edits; noisy learned-gate E7L@32 reaches 30.625% single-edit clean (Looped-MoE) and 24.0625% (Transformer). Numerical MPFR residual checks use a 1e-30 guard (not directed rounding), and int64 snapshot rollback matches across 670 restores per model."
+    receipt: "code/data/receipts.json#boss2_227"
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Lab #228 (5 paired seeds, 20,480 top-ranked single interventions): C5 (discrete endpoint branch reset plus lifted 16-substep chord-integrated RMSNorm) cuts wrong-sign predictions from 40.928% (C1) to 0.161% (33/20,480), lowers MAE from 0.5416 to 0.00171, and raises R^2 from -9.987 to 0.99829 (0.342% wrong on router switches vs 17.154% for C3 and 40.126% for C4; smooth-row error is 39.708% for C1 vs 0.054% for C5). Median runtime cost is 10.96x exact forward replay (all six calculi range 2.10x-15.96x). On the separate R=6 rollout benchmark (10,240 rows), unrefined C5 misses 1.416% signs, post-hoc 16/32/64 extrapolation misses 2 signs, and post-hoc 64/128/256 extrapolation records 0/10,240 sign errors (MAE 2.58e-8) at 770x replay cost."
+    receipt: "code/data/receipts.json#boss3_228"
+  - id: C-NUM-04
+    tier: numerical
+    statement: "Lab #229 (5 paired seeds, 9 arms, 45 fits): G4 outperforms G0 by ~+3.17 pp ID (99.864% vs 96.692%) and ~+41.96 pp aggregate OOD (100.000% vs 58.042%; long-group subtask 16.301% -> 100.000%, +83.699 pp) and lowers coordinate-ablation sign-flip errors from 6.776% to 2.945% (R^2 0.799 -> 0.933; excluding |delta|<=1e-5). G3 (Cayley + Jacobian skew-suppression) lifts raw edit efficacy from 43.546% to 95.077% and lowers control KL from 0.653 to 0.164 nats. Removing the exact-arithmetic symbolic module (G5o) lowers ID to 94.881% (-1.811 pp below G0) and OOD to 58.036%; removing alignment (G5a) lowers raw edits to 38.801% while achieving 2.176% sign-flip error. G4 retains a 68.488 deg probe angle, 0/245 zero-collateral edits (8.965% collateral), 0.000 spectral IoU, and 0.0% OOD recovery under opcode corruption."
+    receipt: "code/data/receipts.json#boss4_229"
+
+  # Tier 4: not_claimed — strict scope boundaries without embedding affirmative metric claims
+  - id: C-NC-01
+    tier: not_claimed
+    statement: "Empirical outcomes in these four finite synthetic crucibles are not proofs of NP-hardness, Sigma_2^p-hardness, or Rice undecidability."
+  - id: C-NC-02
+    tier: not_claimed
+    statement: "Blind detector misses in lab #226 do not prove intrinsic weight-space invisibility or cryptographic obfuscation, and scale-normalized scores discard norm and router-bias clues."
+  - id: C-NC-03
+    tier: not_claimed
+    statement: "Oracle-fenced slot E7C in lab #227 does not establish a learnable or deployable sequential editing algorithm; the lab receipt issues NO_DEPLOY."
+  - id: C-NC-04
+    tier: not_claimed
+    statement: "Approximate calculus C5 in lab #228 is not a sparse circuit explanation, a continuous saltation matrix, a faster substitute for exact replay, or a test on production language models; post-hoc refinement resolutions are not pre-registered."
+  - id: C-NC-05
+    tier: not_claimed
+    statement: "Lab #229 does not establish a simultaneous win across accuracy, alignment, editing, faithfulness, and localization, nor learned group-law extrapolation, semantic routing robustness under opcode corruption, or zero-collateral editing."
+  - id: C-NC-06
+    tier: not_claimed
+    statement: "Cross-ISA reversible integer transport checks do not establish cross-ISA floating-point neural inference parity, adaptive tamper resistance, or equivalence to a pinned release tag."

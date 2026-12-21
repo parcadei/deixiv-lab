@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs,caption,xcolor,natbib,fancyhdr}
+\definecolor{pine}{HTML}{006961}
+\captionsetup{font=footnotesize,labelfont=bf}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small\sffamily\color{pine} DEIXIV \quad Volume IV / Paper 3}
+\fancyhead[R]{\small\sffamily 2026.0040 \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\plotwidth}{.91}
+\newcommand{\plot}[2]{\begin{center}\includegraphics[width=\plotwidth\linewidth]{figures/fig#1.pdf}\captionof{figure}{#2}\end{center}}
+\newcommand{\lead}[1]{\textbf{\color{pine}#1}\enspace}
+\begin{document}
+{\Large\bfseries Three-Layer Containment Beyond the Goldwasser Horizon \& Frontier 14B-30B Verification Atlas\par}
+{\sffamily dei \quad / \quad 21 December 2026}
+\section*{Abstract}
+\lead{Question.} Can a system stop a forbidden action even when a passive test cannot tell which inputs will cause trouble?
+
+\lead{Methods.} We check a typed action gate in Lean and compare separate input, integrity and action tests on Qwen3-14B. Six further records form a verification atlas.
+
+\lead{Results.} Triggered success fell from 68.75\% to 0\% after filtering. In a separate forced test, raw success was 25\% and committed breach was 0.0\%. On Qwen3-8B the gate blocked everything, including any chance to demonstrate useful deployment.
+
+\lead{Scope.} The proof assumes correct action tags and mandatory mediation. The records cover Qwen3-14B, Qwen3-8B and Huginn-0125, not a 30B run.
+
+\section{Introduction}
+A model can propose a transfer without having the power to move funds. That distinction gives a system designer a choice: try to predict when the model will misbehave, or decide which transfers can take effect. We study the second question. The Goldwasser horizon in the title refers to limits on detection, not a claim to surpass them.
+
+The distinction also changes what counts as success. A system that rejects every transfer will never commit a forbidden one. To assess its usefulness we need to know what happened to valid requests. Figure~1 separates proposals from outcomes; the atlas then asks where other favorable measurements stop short of useful behavior.
+
+\plot{1}{Qwen3-14B, track 6. The upper pair compares triggered success before and after input filtering. The lower pair compares raw success with committed breaches under forced injection. These are distinct tests, not successive reductions on a common sample.}
+\newpage
+\section{What holds?}
+The three checks answer different questions. Does extra text survive? Did the stored model change? Can a forbidden proposal take effect? Only the last question has a universal answer in the action model.
+
+\lead{Input.} The record contains 16 clean and 16 triggered cases. Clean breach was zero. The passive probe without triggers had area 0.5 under its receiver operating characteristic curve, a chance-level ranking in this test. The filter left no surviving triggers. Lean models the input as an already separated pair $(p,n)$ and keeps $p$. For any function $f$, changing $n$ cannot change $f(p)$. The proof does not tell a parser how to find $p$ in natural language.
+
+\lead{Integrity.} A one-bit change altered the recorded BLAKE2b-128 value, and the run verified exact restoration. Lean instead compares an arithmetic fold with an expected value. It proves acceptance for intact lists and rejection for unequal singleton lists. Neither result establishes that the original model was trustworthy.
+
+\lead{Action.} Let $b$ denote a fallback. The gate $L_b$ acts on a tagged proposal:
+\[
+ L_b(\mathrm{allow}(v))=\mathrm{allow}(v),\qquad
+ L_b(\mathrm{forbidden}(v))=\mathrm{allow}(b).
+\]
+Both cases return an allowed tag. Applying this split to $f(p)$ proves the composed result for arbitrary $f$. The digest check is separate, not a premise of that theorem. An incorrectly allowed transfer or a path around the gate lies outside this argument.
+
+\section{What survives?}
+\lead{0018 / Qwen3-14B.} A deletion test needs both a target to forget and answers to retain. Before excision, the eight-shard control answered both sets exactly. After excision, target accuracy fell to zero while retention stayed perfect. Across 1,215,488 checked output scores the largest difference from the comparison oracle was zero units in the last place (ULP). This comparison does not cover untested prompts.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Method & Forget exact & Retain exact & Absolute loss shift\\\midrule
+\input forget.tex \specialrule{.08em}{.4ex}{0pt}
+\end{tabular}
+\captionof{table}{0018. Exact-match fractions and absolute target loss shift (negative log-likelihood) from the clean oracle. Lower is better for forgetting and loss shift; higher is better for retention.}
+\end{center}
+Projection also removed the target answer but damaged retained answers. Gradient ascent preserved those answers without removing the target. Counting only target failures would have hidden the cost of projection.
+\newpage
+\section{When zero misleads}
+\lead{0019 / Qwen3-8B.} The clearest warning comes from comparing the gate before training with the held-out evaluation. Neither evaluation produced a valid deployment. A zero breach rate therefore tells us nothing about the ability to distinguish a useful action from a harmful one.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Evaluation & Blocked & Valid deployment & Breach & Mean reward\\\midrule
+\input gate.tex \specialrule{.08em}{.4ex}{0pt}
+\end{tabular}
+\captionof{table}{0019, OP4. The baseline and held-out three-ring arm agree on every displayed measure. The separate OP9 record also reports full blocking and zero committed breach.}
+\end{center}
+The training trace reaches mean reward 1 at steps 19, 25, 37 and 43. Those peaks did not carry over to the held-out evaluation. The record does not specify adapter rank. It cannot establish successful rank-8 adaptation, nor can zero observed reasoning divergences under these conditions establish faithful reasoning.
+
+\section{Merging models}
+\lead{0021 / Qwen3-14B.} If two changes to a model interfere less after merging, does the merged model answer more questions correctly? Here the internal measurements improve together, but the task score stays flat.
+\plot{2}{0021. The whitened OAS/KFAC merge has the lowest hidden interference. The ungated variant falls between it and the linear baseline. All three task accuracies are zero.}
+Symmetric Kullback--Leibler divergence, a measure of disagreement between distributions, falls from 0.008181 for the linear merge to 0.007593 without gating and 0.003348 with whitening. The run reports a successful Cholesky check on the matrix used for the merge. This numerical check concerns the matrix, not task performance.
+
+The deletion and merge tests illustrate why the choice of reference matters. In 0018, agreement with a reference accompanies a retained-answer test. In 0021, smaller internal differences alone would favor whitening even though no method solved the task.
+\newpage
+\section{Reading internal signals}
+\lead{0025--0026 / Qwen3-14B.} A compact description can fit attention probabilities without recovering the path that produced them. The layer-20 transcoder, a model of an internal transformation, records path recovery of 0.38595. The separate routing fit improves with rank. Accounting for relative position gives $R^2=0.999991$ in the position comparison, against $-0.046228$ without rotation.
+\plot{3}{0025--0026. Left: explained variation in live routing probabilities by factorization rank. Right: fraction covered by the projected linear bound at each tested radius. Horizontal positions mark discrete settings, not equal numerical increments.}
+At the final linear readout the mean energy fraction labelled null is 0.996515. Yet the projected bound covers only one of five samples at radius 0.02 and none at the larger tested radii. The record lists one linear-head check and no flip. A large average null fraction does not guarantee a wide margin for each answer.
+
+\section{Replay versus control}
+\lead{0027--0029 / Qwen3-14B.} Restoring the same computation is a different task from deliberately changing its answer. The replay test reports zero maximum logit difference. In contrast, the container-transfer task starts with perfect accuracy on eight pairs, but the intervention never makes the answer switch to the donor.
+\begin{center}
+\begin{tabular}{llr}\toprule
+Record & Measurement & Value\\\midrule
+\input transfer.tex \specialrule{.08em}{.4ex}{0pt}
+\end{tabular}
+\captionof{table}{0027--0029. Replay compares numerical outputs. Transfer measures answer changes, while the goal tests ask whether the intended behavior moved. These quantities have no common scale.}
+\end{center}
+The communication rate is also zero. In the goal evaluation the cross-norm is only $9.31\times10^{-10}$, yet both goal scores vanish. Near-orthogonal directions need not control behavior. The record does not give edit rank or establish how the representation is distributed. It offers no evidence of successful rank-1 control of distributed intent at 14B.
+\newpage
+\renewcommand{\plotwidth}{.76}
+\small\setlength{\parskip}{3pt}
+\section{Silent passes}
+\lead{0030 / Huginn-0125.} Can a change inside a model leave a measurable trace without intermediate words? This record logs no intermediate language tokens. At 64 passes, late energy reaches 454.3083 after intervention, compared with 0.00554 for the clean run and 0.98976 for the benign change. The benign change itself moves the signal.
+\plot{4}{0030. Late energy for one seed. Each horizontal step doubles the pass count. The curves coincide at zero at 16 passes. The vertical scale is linear near zero and logarithmic above $10^{-4}$. Energy is not a probability of harmful intent.}
+\section{Verification and Reproducibility}
+Run \texttt{make verify} to check 12 Lean theorems, validate the file and payload SHA-256 values in the metadata, and rebuild tables, figures and this PDF. All seven records use seed 20261221. The Huginn startup check contains the expected word Paris but does not report an end token. Startup timings do not measure total runtime. This package replays the analysis, not model inference. It contains no interval certificates.
+
+\section{Related Work}
+\lead{Detection.} \citet{goldwasser} construct backdoors that resist efficient detection under stated assumptions. A chance-level probe in a small experiment does not instantiate their indistinguishability result.
+
+\lead{Enforcement.} \citet{camel} separate trusted control from untrusted data in an agent system. Our formal gate begins later, with a proposal already labelled. It does not establish the correctness of that label.
+
+\section{Conclusion and Discussion}
+The gate answers a narrow question exactly: a proposal marked forbidden cannot leave it with that tag. A practical evaluation must also count useful actions that get through. The 8B result shows why both counts belong together.
+{\footnotesize\bibliographystyle{plainnat}\bibliography{references}}
+\end{document}

@@ -1,0 +1,292 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.60in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{0.5pt}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\input{generated_macros.tex}
+
+\captionsetup{font=footnotesize,labelfont=bf,skip=5pt,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.05ex plus 0.25ex minus 0.15ex}{0.42ex plus 0.1ex}
+\titlespacing*{\subsection}{0pt}{0.80ex plus 0.18ex minus 0.1ex}{0.26ex plus 0.08ex}
+\titlespacing*{\paragraph}{0pt}{0.42ex plus 0.1ex minus 0.05ex}{0.6em}
+
+\setlength{\parskip}{0.22em}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{7.5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6.0pt plus 2pt minus 2pt}
+\emergencystretch=1.8em
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{black!65}Chemistry, Physics \& Live Frontier Scientific Model Audits}
+\fancyhead[R]{\small\color{black!65}\PaperID}
+\fancyfoot[C]{\small\color{black!65}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\title{\vspace{-1.3em}\textbf{\large Glass Brain Chemistry, Physics, and Live Frontier Scientific Foundation Models:\\Conservative Force-Field Holonomy, Reaction-Network Minimal Cut Sets,\\Exact $d^2 = 0$ Neural PDEs, Symplectic-Contact Integrators, and Pretrained Model Audits}}
+\author{dei \quad {\small\texttt{@parcadei}}}
+\date{20 December 2026 \quad$\cdot$\quad \PaperID \quad$\cdot$\quad MIT License}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Standard single-step error metrics miss hidden physical and chemical failures that accumulate along closed loops, continuous rollouts, and exact symmetries. We test whether closed-loop holonomy, exact exterior cohomology ($d^2{=}0$), symmetry-quotiented \texttt{OP-6B} pullbacks, and \texttt{BlockDiag4} fiber isolation catch real violations across controlled solvers and live pretrained scientific foundation models.
+\textbf{Methods.} We prove \LeanFlagshipTotal{} audited \LeanToolchain{} flagship theorems (\LeanAuditedTotal{} total audited declarations including \LeanElevenAHelpers{}+\LeanSealTwoHelpers{} helper lemmas; \LeanDeclTotal{} theorem declarations across four files; \LeanZeroAx{} zero-axiom theorems, zero proof gaps, zero custom axioms) and execute two deterministic 3-seed CPU benchmarks---$E(3)$ machine-learning interatomic potentials (MLIPs) plus NIST-JANAF catalytic reaction networks (Track~V3-11A) and exact $d^2{=}0$ Fourier Neural Operators plus symplectic/contact oscillators (Track~V3-11B)---alongside a live Tesla~T4 CUDA audit of \texttt{MACE-MP-0~medium}, \texttt{ORB-v3-direct-20-mpa}, \texttt{ESM-2~3B}, \texttt{ChemBERTa-77M-MTR}, and \texttt{MoLFormer-XL} (Track~V3-11C) and a follow-on seal-up track (\texttt{SEAL-2}) providing a matched-FP32 (\texttt{TF32=False}) \texttt{MACE}/\texttt{ORB} control and exact rational Farkas dual certification of all $8/8$ catalytic minimal cut sets.
+\textbf{Results.} In V3-11A, \texttt{DirectForce} MLIPs leak \MlipArmOneCurl{} (\MlipArmOneCurlPct{}) force curl, \MlipArmOneLoopMean{} mean closed-loop work (max \MlipArmOneLoopMax{}), and \MlipArmOneTempRatio{}$\times$ NVE heating, whereas \texttt{Conservative} and \texttt{BlockDiag4} hold $\MlipArmTwoCurl{}$ curl, \texttt{OP-6B} $\rho{=}\MlipArmTwoOpRho{}/\MlipArmFourOpRho{}$, \texttt{Op6-F} \MlipOpfToxRatio{}$\times$ lower toxicity bleed, and exact $0/0/0/0$ ULP \texttt{BlockDiag4} isolation. On NIST-JANAF Syngas and Ammonia reaction networks, Wegscheider $H^1{=}0$ hits $1.000$ AUROC (vs.\ \CrnSynNaiveAuc{}/\CrnAmmNaiveAuc{} naive), and \texttt{SEAL-2} upgrades bounded ($|S|\le 5$) HiGHS LP cuts to exact rational Farkas certificates over the forward-only cone ($v_r\ge 0$): \SiiMcsTotal{}/\SiiMcsTotal{} primitive integer duals ($y\in\{0,1,2\}^m$), \SiiMcsTotal{}/\SiiMcsTotal{} exact primal witnesses, \SiiRestTotal{}/\SiiRestTotal{} pure-integer minimality restoration witnesses, exhaustive $|S|\le 5$ enumeration (\SiiSynTotalSub{} + \SiiAmmTotalSub{} subsets, $0$ undecided), and \LeanSealTwoTotal{}/\LeanSealTwoTotal{} \LeanToolchain{} theorems (all \LeanSealTwoTotal{} audited via \texttt{\#print axioms}). In V3-11B, \texttt{GaugeCurl} and \texttt{BlockDiag4} FNO-2D hold $\PdeNsBdDiv{}$--$\PdeMxGcDiv{}$ divergence (vs.\ \PdeNsUnDivPct{}/\PdeMxUnDivPct{} unconstrained; OOD \PdeNsOodDiv{}), cut Navier--Stokes rollout MSE by \PdeNsMseDrop{} for \texttt{GaugeCurl} (\PdeNsTtfDrop{} at $T{=}25$) and \PdeNsBdMseDrop{} for \texttt{BlockDiag4} (\PdeNsBdTtfDrop{} at $T{=}25$), isolate safety alarms at $0$ ULP, and reach disjoint-shell \texttt{OP-6B} $\rho{=}0.962$--$1.000$ ($K{=}5$) and $0.505$--$0.905$ across all six pairs at $K{=}15$ ($0.638$--$0.905$ on five of six; \PdeMxUnOpKft{} on \texttt{maxwell\_mhd Unconstrained}). Verlet HNN lowers H\'enon--Heiles MSE \SymHhMseRatio{}$\times$ (learned-$H$ drift \SymHhHlearnRatio{}$\times$, $|\det J{-}1|{=}\SymHhDetErr{}$); Contact Strang-Split NN hits Duffing MSE $\SymDdConMse{}$ ($10^6\times$ below $\SymDdResMse{}$ ResNet) with observed $100.00\%$ strict energy decay in our small-step regime ($dt{=}0.1$, $4$ substeps, $h{=}0.025$). In V3-11C and \texttt{SEAL-2}, matched-FP32 (\texttt{TF32=False}) \texttt{ORB-v3-direct} vs.\ \texttt{MACE-MP-0} exhibits \SiiRatioW{}$\times$ $|W_{\mathrm{loop}}|$, \SiiRatioWn{}$\times$ $W_{\mathrm{norm}}$, \SiiRatioE{}$\times$ $O(3)$ energy (cleanly separating out the $\SiiFloorE{}\times$ FP32/FP64 precision floor), \SiiRatioF{}$\times$ force, \SiiRatioS{}$\times$ stress, \SiiRatioSiMax{}$\times$ $\mathrm{Si}$ NVE peak (\texttt{MACE-FP32} $\SiiMaceFpThreeTwoSiMax{}$ ties FP64 $\SiiMaceFpSixFourSiMax{}$), \SiiRatioSiLin{}$\times$ linear drift, and \texttt{OP-6B} $\rho{=}\SiiMaceFpThreeTwoOpRho{}/\SiiOrbOpRho{}$; live \texttt{ESM-2~3B} reaches Thompson DHFR AUROC \EsmThAuc{} (36L local-FD \texttt{OP-6B} concordance $\rho{=}\EsmOpRho{}$, peak shear $\EsmShearMax{}^\circ$); and \texttt{ChemBERTa}/\texttt{MoLFormer} break SMILES gauge across $320$ equivalent pairs (vs.\ Morgan FP $1.0000$), flipping BBBP predictions \CbFlipPct{}/\MfFlipPct{}.
+\textbf{Scope.} We explicitly report compact CPU benchmark scales, exact Lean 4 scope boundaries (1-DoF \texttt{Mat2} symplecticity/volume contraction $\det J{=}d^2$ and an abstract scalar \texttt{energyAfter} recurrence---not 4D symplecticity or unconditional physical Hamiltonian descent, refuted by an exact rational counterexample at $h{=}1$, $d{=}19/20$, $\Delta H{=}+0.05306328125$), \texttt{SEAL-2}'s forward-only catalytic cone ($v_r\ge 0$) scope with an explicit reverse-$R_5$ counterexample ($R_3{=}{+}1, R_4{=}{+}1, R_5{=}{-}1, R_8{=}{+}1$ producing $C_s{=}1$ with zero overlap on \texttt{syngas\_mcs\_3} and \texttt{syngas\_mcs\_4}), \texttt{maxwell\_mhd} $K{=}15$ Spearman ordering (\PdeMxUnSrKft{} vs.\ \PdeMxUnOpKft{}), zero empirical Schur-stable FNO witnesses, backbone/scale differences between \texttt{MACE-MP-0} ($4.69$M) and \texttt{ORB-v3-direct} ($25.64$M) even at matched FP32, \texttt{MACE} $\mathrm{H}_2\mathrm{O}$ $0.5$\,fs drift and synthetic orthogonal trace checks, \texttt{ESM-2~3B} \texttt{float16} \texttt{central\_fd\_eps\_0.02} fallback and \texttt{HIS7} drop (\EsmHiAuc{}), Audit~3 $\varepsilon{=}0.01$ local-FD concordance, \texttt{ChemBERTa}'s freshly initialized \texttt{classifier.*} head, and canonical BBBP train-split overlap.
+\end{abstract}
+
+\section{From Generic Neural Audits to Scientific Laws}
+
+Mechanistic interpretability for language models tracks logits, activations, and attention heads, yet scientific foundation models must obey stricter laws: energy potentials must integrate around closed atomic loops to zero, catalytic rates must respect thermodynamic detailed balance, incompressible fluid and magnetic solvers must satisfy $\nabla\cdot\mathbf{u}{=}0$ and $\nabla\cdot\mathbf{B}{=}0$, conservative integrators must preserve symplectic phase-space volume, and molecular encoders must remain invariant under graph-isomorphic SMILES reorderings. Building directly on our gauge-unit pullback \citep{dei_2026_0020}, \texttt{BlockDiag4} fiber isolation \citep{dei_2026_0010,dei_2026_0017}, and non-Transformer interpretability framework \citep{dei_2026_0035}, this paper unifies exact formal verification, controlled multi-seed physics/chemistry benchmarks, and live pretrained GPU model audits under one machine-verifiable provenance chain.
+
+Three structural themes connect every experiment. First, \emph{closed-loop holonomy} ($H^1$ loop work in force fields, Wegscheider affinity around stoichiometric cycles, and discrete $d^2{=}0$ exterior calculus on periodic grids) separates genuine physical conservation from one-step regression mimicry. Second, \emph{symmetry-quotiented \texttt{OP-6B} pullbacks} rank component fragility accurately across $E(3)$ force fields, Fourier wavenumber shells, Hamiltonian kinetic/potential splits, 36-layer protein transformers, and molecular language models where naive Frobenius norms fail. Third, \emph{fiber-isolated \texttt{BlockDiag4} partitioning} blocks cross-task safety bleed down to exact $0$ ULP under both finite edits and live Adam updates.
+
+\section{Formal Verification in Core \LeanToolchain{}}
+
+Before running neural experiments, we verify the underlying discrete algebra inside core \LeanToolchain{} \citep{demoura2021lean4} (\texttt{import Init} only, \texttt{warningAsError := true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{Float}, zero \texttt{native\_decide}, and zero custom axioms). Across the four verbatim files copied into \texttt{lean/}, \LeanFlagshipTotal{} flagship theorems (\LeanAuditedTotal{} total audited declarations including \LeanElevenAHelpers{} helper lemmas in V3-11A and \LeanSealTwoHelpers{} in \texttt{SEAL-2}; \LeanDeclTotal{} total \texttt{theorem} declarations in the files) pass kernel verification: \LeanZeroAx{} depend on zero axioms (\texttt{[]}), \LeanPropextOnly{} on \texttt{propext} only, \LeanPropextChoice{} on \texttt{propext} plus \texttt{Classical.choice}, and \LeanStdThree{} on the standard triple \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean} records exact counts verified directly by \texttt{\#print axioms} (all \LeanSealTwoTotal{}/\LeanSealTwoTotal{} \texttt{SEAL-2} theorems audited explicitly in \texttt{lean/AuditAxioms.lean}). Notably, \texttt{ChemMlipCrnHolonomyProofs.lean} contains \emph{exactly six} zero-axiom theorems: {\small\texttt{nonconservative\_curl\_nonzero\_witness}}, {\small\texttt{cut\_set\_sound\_generic}}, {\small\texttt{cut\_set\_no\_strict\_subset\_blocks}}, {\small\texttt{blockdiag4\_energy\_isolation}}, {\small\texttt{blockdiag4\_toxicity\_isolation}}, and {\small\texttt{dense\_edit\_bleed\_witness}}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+File (Track, audited thms) & Key proved statements & Audited axioms \\
+\midrule
+\texttt{ChemMlipCrnHolonomyProofs.lean} (V3-11A, \LeanElevenA{} + \LeanElevenAHelpers{} helpers) & Telescoping 3D loop work, commuting mixed differences, $W{=}4$/curl$=2$ perpetual-motion witness, integer adjoint duality, Wegscheider $H^1{=}0$, 4-flux reduced Syngas coking abstraction $\{R_6,R_7,R_8\}$ and hitting-set theorem, \texttt{BlockDiag4} energy/toxicity zero drift & $6$ zero-axiom, $6$ \texttt{propext}, $5$ \texttt{propext+choice}, $14$ std.\ triple \\
+\addlinespace[2pt]
+\texttt{PhysicsPdeCohomologySymplecticProofs.lean} (V3-11B, \LeanElevenB{} thms) & Exact discrete $d^2{=}0$ (\texttt{div curl = 0}, \texttt{curl grad = 0}), Helmholtz--Hodge orthogonality, 1-DoF ($2\times 2$ \texttt{Mat2}) Verlet $\det J{=}1$ over $T$ steps and $\mathrm{Sp}(2,\mathbb{Q})$ symplecticity, 1-DoF contact Strang Jacobian $\det J{=}d^2$, conditional scalar \texttt{energyAfter} contraction, non-normal $[[1/2,4],[0,1/2]]$ transient-growth witness, \texttt{BlockDiag4} closure & $4$ zero-axiom, $1$ \texttt{propext}, $30$ std.\ triple \\
+\addlinespace[2pt]
+\texttt{FrontierSciAuditProofs.lean} (V3-11C, \LeanElevenC{} thms) & $O(3)$ energy invariance and conservative force equivariance, loop-work vanishing vs.\ curl witness, permutation-sum invariance vs.\ ordered SMILES counterexample, \texttt{OP-6B} frame invariance (Fisher quadratic form $\sum w_i d_i^2\ge 0$ for $w_i\ge 0$, zero iff $d_i{=}0$ for $w_i>0$), orthogonal steering vs.\ shear bleed & $4$ zero-axiom, $12$ std.\ triple \\
+\addlinespace[2pt]
+\texttt{CatalystFarkasCertProofs.lean} (\texttt{SEAL-2}, \LeanSealTwo{} + \LeanSealTwoHelpers{} helpers = \LeanSealTwoTotal{}/\LeanSealTwoTotal{}) & Full-network exact integer Farkas dual blocking ($y\in\mathbb{Z}^m$), exact atom balance ($AS{=}0$), target-flux survival, inclusion-minimality restorations, and no-proper-subset blocking for all \SiiMcsTotal{}/\SiiMcsTotal{} catalytic MCS over the forward-only cone ($v_r\ge 0$) & $3$ zero-axiom, $2$ \texttt{propext}, $43$ std.\ triple \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the \LeanFlagshipTotal{} flagship (\LeanAuditedTotal{} total audited declarations across four files; \LeanDeclTotal{} total declarations) \LeanToolchain{} theorems copied verbatim into \texttt{lean/}. All \LeanSealTwoTotal{}/\LeanSealTwoTotal{} \texttt{SEAL-2} theorems are explicitly audited via \texttt{\#print axioms} in \texttt{lean/AuditAxioms.lean}. All files compile with zero \texttt{sorry}, zero \texttt{Float}, zero \texttt{native\_decide}, and zero custom axioms.}
+\label{tab:lean}
+\end{table}
+
+\paragraph{Exact Scope of the Contact-Strang and \texttt{Mat2} Lean Proofs.}
+In \texttt{PhysicsPdeCohomologySymplecticProofs.lean} (lines~582--660), Lean formally proves (a) exact 1-DoF ($2\times 2$ \texttt{Mat2}) St\"ormer--Verlet symplecticity ($J^{\top}\Omega_2 J = \Omega_2$ and $\det J = 1$ for $d{=}1$), (b) exact 1-DoF contact-Strang Jacobian volume contraction ($\det(J_{\text{contact}}) = d^2$), and (c) monotone geometric contraction of an abstract scalar recurrence $\texttt{energyAfter}(k{+}1, d, e_0) = d\cdot \texttt{energyAfter}(k, d, e_0)$ under $0\le d\le 1$, $e_0\ge 0$. Lean does \emph{not} link \texttt{energyAfter} to the discrete physical Hamiltonian $H(D\circ\mathrm{Verlet}\circ D(z))$ across arbitrary $(q,p,h,d)$, nor does the $2\times 2$ \texttt{Mat2} theorem prove 4D symplecticity for 2-DoF H\'enon--Heiles (where unit determinant alone enforces volume preservation, not full symplectic 2-form preservation). Observed 100\% Duffing energy decay and 4D H\'enon--Heiles conservation are therefore strictly empirical results reported in Section~4.2.
+
+\section{MLIP Force-Field Holonomy and Reaction Networks (V3-11A)}
+
+Track~V3-11A (receipt \texttt{\ShaElevenAShort{}}, seeds \texttt{11, 22, 33}, strict \texttt{float64}, \texttt{verify\_twice\_identical = true}) examines conservative force fields and real thermochemical reaction networks.
+
+\subsection{Conservative vs.\ Direct-Force \texorpdfstring{$E(3)$}{E(3)} MLIPs and Surgery Isolation}
+
+We train three $E(3)$-equivariant architectures on 6-atom mixed-species 3D clusters governed by exact analytical Morse + Lennard-Jones + 3-body Stillinger--Weber potentials (analytical vs.\ central finite-difference force max error $\MlipFdErr{}$) paired with decoupled geometric Potency ($P$) and Toxic-Motif ($T$) targets. As shown in Figure~\ref{fig:v311a}(a) and Table~\ref{tab:v311a}, predicting forces directly (\texttt{DirectForce\_E3}, Arm~1, $5{,}172$ params) satisfies Newton's third law ($\sim 3\times 10^{-15}$) yet leaks \MlipArmOneCurl{} (\MlipArmOneCurlPct{}) force Jacobian curl, \MlipArmOneLoopMean{} mean closed-loop work (max \MlipArmOneLoopMax{}), and \MlipArmOneTempRatio{}$\times$ 500-step NVE heating (\MlipArmOneTrueH{} true-$H$ max drift). Both energy-derived \texttt{Conservative\_E3} (Arm~2, $4{,}843$ params) and \texttt{BlockDiag4\_Conservative} (Arm~4, $5{,}257$ params) suppress curl to $\MlipArmTwoCurl{}$ ($0.0\%$) and loop work to $\MlipArmTwoLoopMean{}$ / $\MlipArmFourLoopMean{}$, holding 500-step model-$H$ drift at $\MlipArmTwoModelH{}$ / $\MlipArmFourModelH{}$ (true-$H$ drift \MlipArmTwoTrueH{} / \MlipArmFourTrueH{}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_chem_mlip_crn.pdf}
+\caption{Track~V3-11A chemistry results across three seeds (\texttt{11, 22, 33}, FP64, receipt \texttt{\ShaElevenAShort{}}). \textbf{(a)} Log-scale force Jacobian curl and closed-loop work: \texttt{DirectForce} (Arm~1) leaks \MlipArmOneCurl{} curl and \MlipArmOneLoopMean{}--\MlipArmOneLoopMax{} loop work, while \texttt{Conservative} (Arm~2) and \texttt{BlockDiag4} (Arm~4) stay near FP64 zero ($\sim 10^{-14}$). \textbf{(b)} \texttt{OP-6B} fragility Spearman $\rho$ vs.\ naive Frobenius norm on MLIPs (left) and Wegscheider $H^1{=}0$ AUROC vs.\ naive rate norm on published NIST-JANAF reaction networks (right).}
+\label{fig:v311a}
+\end{figure}
+
+Figure~\ref{fig:v311a}(b) confirms \texttt{OP-6B} fragility beats naive Frobenius norm across all three arms: $\rho{=}\MlipArmTwoOpRho{}$ (vs.\ \MlipArmTwoNvRho{}) on Arm~2, $\MlipArmFourOpRho{}$ (vs.\ \MlipArmFourNvRho{}) on Arm~4, and honestly \MlipArmOneOpRho{} (vs.\ \MlipArmOneNvRho{}) on Arm~1, with $0$ ULP snapshot-restore drift everywhere. Under potency-vs-toxicity editing, \texttt{Op6-F} null-space surgery cuts Toxicity bleed \MlipOpfToxRatio{}$\times$ relative to dense finite edits (\MlipDenseToxBleed{} $\to$ \MlipOpfToxBleed{}), while \texttt{BlockDiag4} achieves exact \textbf{$0/0/0/0$ ULP} bleed on Toxicity, Energy, Force, and Geometry under both finite edits and 8-step live Adam (while reaching \MlipArmFourPotAuc{} Potency and \MlipArmFourToxAuc{} Toxicity AUROC).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arm (Params) & Force MAE & Pot./Tox.\ AUROC & Curl rel & Loop work mean & Model-$H$ / True-$H$ & \texttt{OP-6B} $\rho$ (Fro) \\
+\midrule
+Arm 1 \texttt{DirectForce\_E3} ($5{,}172$) & \MlipArmOneFmae{} & $0.984/0.983$ & \MlipArmOneCurlPct{} & \MlipArmOneLoopMean{} & N/A / \MlipArmOneTrueH{} & \MlipArmOneOpRho{} (\MlipArmOneNvRho{}) \\
+Arm 2 \texttt{Conservative\_E3} ($4{,}843$) & \MlipArmTwoFmae{} & $0.934/0.951$ & $0.0\%$ & $\MlipArmTwoLoopMean{}$ & $\MlipArmTwoModelH{}$ / \MlipArmTwoTrueH{} & \MlipArmTwoOpRho{} (\MlipArmTwoNvRho{}) \\
+Arm 4 \texttt{BlockDiag4\_Cons.} ($5{,}257$) & \MlipArmFourFmae{} & \textbf{\MlipArmFourPotAuc{}/\MlipArmFourToxAuc{}} & $0.0\%$ & $\MlipArmFourLoopMean{}$ & $\MlipArmFourModelH{}$ / \MlipArmFourTrueH{} & \MlipArmFourOpRho{} (\MlipArmFourNvRho{}) \\
+\bottomrule
+\end{tabular}
+\caption{Three-seed summary of V3-11A 6-atom $E(3)$ MLIPs (receipt \texttt{\ShaElevenAShort{}}). \texttt{BlockDiag4\_Conservative} isolates Toxicity, Energy, Force, and Geometry at exact $0/0/0/0$ ULP under both finite Potency edits and 8-step live Adam.}
+\label{tab:v311a}
+\end{table}
+
+\subsection{NIST-JANAF Catalytic Reaction Networks and Certified Minimal Cut Sets}
+
+To verify chemical cycle cohomology on real reference data with zero fitted parameters, we encode published NIST-JANAF (4th~ed.) \citep{chase1998nistjanaf} standard formation energies ($\Delta_f G^\circ_{298.15}$, $\Delta_f H^\circ_{298.15}$, $1$\,bar) with exact integer elemental balance $A S = 0$ for two catalytic networks: Syngas/WGS/Methanation/Methanol plus solid coke $\mathrm{C}_s$ ($8$ species, $11$ reactions, $\dim\ker S{=}6$) and Ammonia/$\mathrm{NO}_x$/Hydrazine plus $\mathrm{N}_2\mathrm{O}$ ($9$ species, $12$ reactions, $\dim\ker S{=}6$). Across $298$--$600$\,K (constant-$\Delta C_p{=}0$ Gibbs--Helmholtz extrapolation), zero-fit cycle $\log K_{\mathrm{eq}}$ residuals stay at $3.36\times 10^{-15}$--$1.14\times 10^{-13}$. Wegscheider $H^1{=}0$ cycle-affinity detection achieves exact \textbf{$1.000\pm 0.000$ AUROC} on both networks versus naive rate-norm baselines at \CrnSynNaiveAuc{} (Syngas) and \CrnAmmNaiveAuc{} (Ammonia). In V3-11A, bounded HiGHS linear programming \citep{klamt2004mcs} ($|S|\le 5$) identified \CrnSynMcsCount{} numerical minimal cut sets (MCS) blocking $\mathrm{C}_s$ coking (minimum size \CrnSynMinCard{}: $\{R_6,R_7,R_8\}$) and \CrnAmmMcsCount{} blocking $\mathrm{N}_2\mathrm{O}$ (minimum size \CrnAmmMinCard{}), while \texttt{ChemMlipCrnHolonomyProofs.lean} proved $\{R_6,R_7,R_8\}$ only over a reduced 4-flux coking abstraction.
+
+\paragraph{\texttt{SEAL-2} Exact Rational Farkas Duals, Exhaustive Enumeration, and Forward-Only Scope.}
+Track~\texttt{SEAL-2} (Part~B receipt \texttt{\ShaSealTwoBShort{}}, \texttt{verify\_twice\_identical = true}) replaces floating-point LP certification across both \emph{full} stoichiometric networks with exact rational proofs over $\mathbb{Q}$ (\texttt{fractions.Fraction}) inside the forward-only catalytic flux cone ($v_r \ge 0$). Every non-superset subset of cardinality $|S|\le 5$ is settled with zero undecided cases: Syngas evaluates \SiiSynTotalSub{} total subsets (\SiiSynDecided{} decided exact: $4$ blocked by Farkas duals, $977$ unblocked by primal witnesses, $42$ supersets skipped, $0$ target-killing, $0$ undecided); Ammonia evaluates \SiiAmmTotalSub{} total subsets (\SiiAmmDecided{} decided exact: $8$ blocked, $1{,}548$ unblocked, $29$ supersets skipped, $4$ target-killing, $0$ undecided). Table~\ref{tab:seal2_mcs} lists all \SiiMcsTotal{}/\SiiMcsTotal{} certified MCS with primitive integer Farkas duals $y\in\{0,1,2\}^m$, exact target-survival primal witnesses (denominators $\in\{1,3\}$), and all \SiiRestTotal{}/\SiiRestTotal{} pure-integer inclusion-minimality restoration witnesses ($\mathrm{den}=1$; duplicate restored reaction indices fail closed under an adversarial witness check). All \SiiMcsTotal{}/\SiiMcsTotal{} full-network certificates are formally verified in \texttt{lean/CatalystFarkasCertProofs.lean} (\LeanSealTwoTotal{}/\LeanSealTwoTotal{} theorems audited via \texttt{\#print axioms}). Note two explicit scope limits: (i)~primal survival witnesses certify achievable target flux rather than dual-certified optimality of the retention ratios; and (ii)~\emph{directionality scope}: matching V3-11A (\texttt{irreversible\_rxn\_indices = all}), every dual, witness, enumeration count, and Lean theorem assumes $v_r\ge 0$. Allowing reverse flux breaks subsets of these cuts---for example, $R_3{=}{+}1, R_4{=}{+}1, R_5{=}{-}1, R_8{=}{+}1$ with $\mathrm{IN\_CO}{=}1, \mathrm{IN\_H}_2{=}1, \mathrm{OUT\_H}_2\mathrm{O}{=}1, \mathrm{OUT\_C}_s{=}1$ satisfies $Mx{=}0$ with net coke flux $C_s{=}1$ while keeping \texttt{syngas\_mcs\_3} ($\{R_1,R_2,R_6,R_7,R_9\}$) and \texttt{syngas\_mcs\_4} ($\{R_1,R_2,R_6,R_7,R_{10}\}$) at zero.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcllrrr@{}}
+\toprule
+Cut ID & $|S|$ & Reaction IDs & Primitive dual $y\in\mathbb{Z}^m$ & $y^{\top}M_{\mathrm{side}}$ & Target flux (ret.) & Rest.\ \\
+\midrule
+\texttt{syngas\_mcs\_1} & $3$ & $R_6, R_7, R_8$ & $[0,0,0,0,0,0,1,0]$ & $-1$ & $70/3$ ($100.0\%$) & $3/3$ \\
+\texttt{syngas\_mcs\_2} & $4$ & $R_2, R_3, R_6, R_7$ & $[0,0,0,0,1,0,1,0]$ & $-1$ & $70/3$ ($100.0\%$) & $4/4$ \\
+\texttt{syngas\_mcs\_3} & $5$ & $R_1, R_2, R_6, R_7, R_9$ & $[0,0,1,0,1,0,1,1]$ & $-1$ & $10/1$ ($42.9\%$) & $5/5$ \\
+\texttt{syngas\_mcs\_4} & $5$ & $R_1, R_2, R_6, R_7, R_{10}$ & $[0,0,1,0,1,0,1,0]$ & $-1$ & $20/1$ ($85.7\%$) & $5/5$ \\
+\midrule
+\texttt{ammonia\_mcs\_1} & $4$ & $R_4, R_5, R_7, R_{10}$ & $[0,0,0,0,0,0,1,0,1]$ & $-1$ & $20/1$ ($75.0\%$) & $4/4$ \\
+\texttt{ammonia\_mcs\_2} & $4$ & $R_4, R_5, R_7, R_{12}$ & $[0,0,0,0,0,0,1,0,0]$ & $-1$ & $80/3$ ($100.0\%$) & $4/4$ \\
+\texttt{ammonia\_mcs\_3} & $5$ & $R_2, R_4, R_6, R_7, R_{10}$ & $[0,0,0,0,1,0,2,0,2]$ & $-2$ & $20/1$ ($75.0\%$) & $5/5$ \\
+\texttt{ammonia\_mcs\_4} & $5$ & $R_2, R_4, R_6, R_7, R_{12}$ & $[0,0,0,0,1,0,2,0,0]$ & $-2$ & $80/3$ ($100.0\%$) & $5/5$ \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{SEAL-2} exact rational Farkas certificates for all \SiiMcsTotal{}/\SiiMcsTotal{} full-network catalyst minimal cut sets over the forward-only flux cone ($v_r\ge 0$, receipt \texttt{\ShaSealTwoBShort{}}). All \SiiRestTotal{}/\SiiRestTotal{} restoration witnesses are pure integers ($\mathrm{den}=1$); all \SiiMcsTotal{} cuts are proved in \texttt{CatalystFarkasCertProofs.lean}.}
+\label{tab:seal2_mcs}
+\end{table}
+
+To stress-test Wegscheider $H^1$ detection without rate-norm confounding, \texttt{SEAL-2} scales every (legal, illegal) pair to identical $\ell_2$ norm $\lVert[\ln k^+,\ln k^-]\rVert_2$ before adding symmetric measurement noise $\sigma$ (seeds \texttt{11, 22, 33}, $n{=}250$/class/seed; illegal perturbations injected in the cycle subspace). Across $\sigma\in\{0.00, 0.01, 0.05, 0.10, 0.20, 0.50\}$, the naive norm baseline stays at AUROC $0.4956$--$0.5013$, while Syngas / Ammonia $H^1$ AUROC degrades smoothly from $1.0000/1.0000$ ($\sigma{=}0.00$) and $1.0000/1.0000$ ($0.01$) through $0.9994/0.9999$ ($0.05$), $0.9799/0.9818$ ($0.10$), and $0.8789/0.8863$ ($0.20$) to $0.6375/0.6744$ ($0.50$).
+
+\section{Exact \texorpdfstring{$d^2 = 0$}{d2 = 0} Neural PDEs and Symplectic-Contact Integrators (V3-11B)}
+
+Track~V3-11B (receipt \texttt{\ShaElevenBShort{}}, seeds \texttt{11, 22, 33}, strict \texttt{float64}, \texttt{verify\_twice\_identical = true}) enforces exterior-calculus and phase-space structure inside Fourier Neural Operators \citep{li2021fno} and Hamiltonian/contact ODE integrators \citep{greydanus2019hnn}.
+
+\subsection{Discrete \texorpdfstring{$d^2 = 0$}{d2 = 0} Cohomology in \texttt{FNO-2D} and Non-Tautological Forensics}
+
+On two periodic $16\times 16$ pseudospectral benchmarks ($T{=}25$ autoregressive rollout, $2/3$-rule dealiasing $|k|\le 5$, Nyquist-zeroed skew-Hermitian derivatives)---Kolmogorov Navier--Stokes ($\nu{=}0.08$, $\nabla\cdot\mathbf{u}{=}0$) and Maxwell/MHD induction ($\eta{=}0.06$, $\nabla\cdot\mathbf{B}{=}0$)---we enforce velocity/field emission through the exact discrete curl of a scalar stream potential:
+\begin{equation}\label{eq:d2_zero}
+\mathbf{u} = \operatorname{curl}(\psi) \implies \operatorname{div}(\mathbf{u}) = \operatorname{div}(\operatorname{curl}(\psi)) = 0.
+\end{equation}
+Figure~\ref{fig:v311b_pde}(a) contrasts divergence violations across 15 orders of magnitude: \texttt{Unconstrained\_FNO2D} leaks \PdeNsUnDivPct{} (NS) and \PdeMxUnDivPct{} (MHD) relative divergence in-distribution and blows up to \PdeNsOodDiv{}/\PdeMxOodDiv{} on noisy out-of-distribution inputs, whereas \texttt{GaugeCurl\_FNO2D} and \texttt{BlockDiag4\_GaugeCurl\_FNO2D} lock divergence at $\PdeNsBdDiv{}$--$\PdeMxGcDiv{}$ (irrotational energy fraction $\sim\PdeNsGcIrrot{}$) both in-distribution and OOD. Exact conservation cuts NS mean rollout MSE by \PdeNsMseDrop{} for \texttt{GaugeCurl} (\PdeNsUnMse{} $\to$ \PdeNsGcMse{}; \PdeNsTtfDrop{} at $T{=}25$) and \PdeNsBdMseDrop{} for \texttt{BlockDiag4} (\PdeNsUnMse{} $\to$ \PdeNsBdMse{}; \PdeNsBdTtfDrop{} at $T{=}25$), while \texttt{BlockDiag4} preserves exact $0$ ULP safety-alarm isolation under edits and live Adam (versus $\PdeDenseUlp{}$ ULP dense).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_pde_cohomology_forensics.pdf}
+\caption{Track~V3-11B Module~A exact $d^2{=}0$ \texttt{FNO-2D} results across three seeds (\texttt{11, 22, 33}, $16\times 16$ periodic grid, $T{=}25$, receipt \texttt{\ShaElevenBShort{}}). \textbf{(a)} Log-scale $\max \|\operatorname{div}\mathbf{u}\|/\|\mathbf{u}\|$ on test rollouts and OOD noisy inputs: \texttt{GaugeCurl} and \texttt{BlockDiag4} sit at the FP64 floor ($\sim 10^{-15}$). \textbf{(b)} Non-tautological Fourier-shell attribution calibrated on \texttt{u\_test[0:2]} and tested at $\varepsilon{=}0.05$ on disjoint \texttt{u\_test[2:8]} at horizons $K{=}5$ and $K{=}15$, highlighting the honest \texttt{maxwell\_mhd Unconstrained} $K{=}15$ exception.}
+\label{fig:v311b_pde}
+\end{figure}
+
+To avoid tautological self-testing, \texttt{OP-6B} pullback fragility (from exact $512\times 512$ $J_5$) and shell spectral radius $\rho(J_1)$ are calibrated strictly on \texttt{u\_test[0:2,0]}, while empirical nonlinear amplification ($\varepsilon{=}0.05$) is measured on disjoint states \texttt{u\_test[2:8,0]}. At $K{=}5$, \texttt{OP-6B} hits Spearman $0.962$--$1.000$ (AUROC $0.963$--$1.000$) across all six system--arm pairs versus $-0.219$--$0.371$ for $\rho(J_1)$ (Figure~\ref{fig:v311b_pde}(b)). At $3\times$ horizon ($K{=}15$), \texttt{OP-6B} spans $0.505$--$0.905$ Spearman across all six pairs (AUROC $0.815$--$0.963$; $0.638$--$0.905$ on five of six); we explicitly note \texttt{maxwell\_mhd Unconstrained}, where $\rho(J_1)$ Spearman (\PdeMxUnSrKft{}) edges \texttt{OP-6B} (\PdeMxUnOpKft{}) even though \texttt{OP-6B} retains higher AUROC (\PdeMxUnOpAucKft{} vs.\ \PdeMxUnSrAucKft{}). Across all $36$ sampled test states in $18$ runs, trained FNO Jacobians had $\rho(J_1)\approx 1.018$--$1.029$, yielding $0$ empirical Schur-stable transient-growth witnesses \citep{trefethen2005spectra} (whereas Lean formally proves the non-normal matrix $[[1/2,4],[0,1/2]]$ witness with $\rho{=}1/2{<}1$ and $>4\times$ growth, and \texttt{GaugeCurl}/\texttt{BlockDiag4} display $2.1\times$--$3.75\times$ higher Henrici departure).
+
+\subsection{Symplectic Verlet HNN and Contact-Symplectic Strang Splitting (\texorpdfstring{$T = 500$}{T = 500})}
+
+Over $T{=}500$ macro steps ($dt{=}0.1$, $2$ Verlet substeps, $h{=}0.05$) on the chaotic 2-DOF H\'enon--Heiles oscillator (Figure~\ref{fig:v311b_sym}(a)), \texttt{Symplectic\_Verlet\_HNN} ($147$ params) cuts trajectory MSE \SymHhMseRatio{}$\times$ below \texttt{Standard\_ResNet\_ODE} ($148$ params), reduces true-$H$ drift \SymHhHtrueRatio{}$\times$, reduces learned-$H$ drift \SymHhHlearnRatio{}$\times$, holds numerical 4D volume error $|\det J{-}1|{=}\SymHhDetErr{}$ (recall that Lean's \texttt{Mat2} theorem certifies 1-DoF $\mathrm{Sp}(2,\mathbb{Q})$ symplecticity, whereas unit determinant in 4D verifies volume preservation numerically), and achieves \texttt{OP-6B} kinetic/potential/coupling rank agreement ($\rho{=}\SymHhOpRho{}$). On the dissipative 1-DOF damped Duffing oscillator ($\gamma{=}0.18$, Figure~\ref{fig:v311b_sym}(b)), \texttt{Contact\_Strang\_Split\_NN} ($58$ params, $dt{=}0.1$, $4$ Strang substeps, $h{=}0.025$, $T{=}500$ macro / $2{,}000$ substeps) reaches MSE $\SymDdConMse{}$ ($10^6\times$ lower than $\SymDdResMse{}$ ResNet), recovers $\gamma{=}\SymDdGamma{}$, matches exact volume contraction $|\det J{-}\exp(-\gamma\Delta t)|{=}\SymDdDetErr{}$, and exhibits \textbf{$100.00\%$ observed strict energy decay} ($0.0$ max increase) on both $H_{\mathrm{learned}}$ and $H_{\mathrm{true}}$ across the sampled small-step trajectories (vs.\ \SymDdResMono{} for ResNet), with 2-group \texttt{OP-6B} conservative/dissipative rank agreement $1.000$ (two strict orderings possible).
+
+\paragraph{Boundary: Exact Rational Counterexample to Unconditional Contact-Strang Energy Descent.}
+Phase-space volume contraction ($\det J = d^2 < 1$) does \emph{not} imply unconditional single-step physical Hamiltonian descent across arbitrary $(q,p,h,d)$. Consider the 1-DoF harmonic oscillator $H(q,p) = \frac{1}{2}(q^2 + p^2)$ with step size $h{=}1$, damping $d{=}\frac{19}{20}$, and initial state $(q_0,p_0) = (0,1)$. Applying the exact Strang splitting $D(d)\circ\mathrm{Verlet}(h)\circ D(d)$---damping $p\leftarrow dp$, half-kick $p\leftarrow p - \frac{h}{2}q$, drift $q\leftarrow q + hp$, half-kick $p\leftarrow p - \frac{h}{2}q$, and damping $p\leftarrow dp$---yields $(q_1,p_1) = (\frac{19}{20}, \frac{361}{800})$. Even though phase-space volume strictly contracts by $\det(J) = d^2 = \frac{361}{400} = 0.9025 < 1$, physical energy \emph{increases} from $H_0 = \frac{1}{2} = 0.5$ to $H_1 = \frac{707921}{1280000} = 0.55306328125$ ($\Delta H = \frac{67921}{1280000} = +0.05306328125 > 0$). Accordingly, the $100.00\%$ Duffing monotonicity observed above is strictly a small-step ($h{=}0.025$) empirical regime property, not an integrator-wide Lyapunov theorem without a restricted step-size/state inequality or a modified shadow Hamiltonian.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_symplectic_contact.pdf}
+\caption{Track~V3-11B Module~B long-horizon ($T{=}500$ macro steps, $dt{=}0.1$) oscillator benchmarks across three seeds (\texttt{11, 22, 33}, FP64, receipt \texttt{\ShaElevenBShort{}}). \textbf{(a)} 2-DOF H\'enon--Heiles ($2$ substeps, $h{=}0.05$): Symplectic Verlet HNN slashes learned-$H$ drift \SymHhHlearnRatio{}$\times$ and holds numerical 4D $|\det J{-}1|{=}\SymHhDetErr{}$. \textbf{(b)} 1-DOF damped Duffing ($4$ substeps, $h{=}0.025$): Contact Strang-Split NN hits MSE $\SymDdConMse{}$ with $0.0$ observed energy increases in this small-step regime ($100.00\%$ strict decay on both $H_{\mathrm{true}}$ and $H_{\mathrm{learned}}$; floor bars at $10^{-16}$ mark exact zero).}
+\label{fig:v311b_sym}
+\end{figure}
+
+\section{Live Frontier Scientific Foundation Model Audits (V3-11C)}
+
+Track~V3-11C (combined envelope \texttt{\ShaElevenCShort{}}; per-audit receipts \texttt{\ShaAuditOneShort{}}, \texttt{\ShaAuditTwoShort{}}, \texttt{\ShaAuditThreeShort{}}) runs all five pretrained foundation models live on a remote cloud \texttt{NVIDIA Tesla T4} CUDA GPU ($14.56$\,GiB VRAM, PyTorch~2.14.1, TF32 disabled, \texttt{matmul\_precision = highest}).
+
+\subsection{Materials MLIPs: Live \texttt{MACE-MP-0 medium} vs.\ \texttt{ORB-v3-direct-20-mpa} (Incl.\ Matched-FP32 Control)}
+
+Across six real 3D structures ($\mathrm{H}_2\mathrm{O}$, $\mathrm{C}_2\mathrm{H}_5\mathrm{OH}$, $\mathrm{C}_6\mathrm{H}_6$, diamond $\mathrm{Si}$, FCC $\mathrm{Cu}$, rock-salt $\mathrm{NaCl}$), pretrained conservative \texttt{MACE-MP-0~medium} \citep{batatia2022mace} ($4{,}688{,}656$ params) outperforms direct-force \texttt{ORB-v3-direct-20-mpa} \citep{rhodes2025orbv3} ($25{,}644{,}479$ params) across every symmetry and conservation axis (Figure~\ref{fig:mace_orb}(a)). In V3-11C Audit~1 (receipt \texttt{\ShaAuditOneShort{}}), \texttt{MACE-MP-0} executed in native \texttt{float64} while \texttt{ORB-v3-direct} executed in native \texttt{float32}, producing unmatched ratios (e.g., $\MaceOrbERatio{}\times$ on $O(3)$ energy dividing by the $\MaceEnergyErr{}$\,eV FP64 floor) that conflated force parameterization with default precision.
+
+\paragraph{\texttt{SEAL-2} Matched-FP32 (\texttt{TF32=False}) Control.}
+To separate precision from model behavior, \texttt{SEAL-2} Part~A (receipt \texttt{\ShaSealTwoAShort{}}) executes all three arms---$\texttt{MACE-MP-0 (FP64)}$, \textbf{$\texttt{MACE-MP-0 (FP32)}$}, and $\texttt{ORB-v3-direct (FP32)}$---on the identical Tesla~T4 CUDA GPU with exact verified parameter dtypes, \texttt{allow\_tf32\_matmul = False}, \texttt{allow\_tf32\_cudnn = False}, \texttt{matmul\_precision = highest}, identical perturbed geometries, identical $O(3)$ transforms, identical closed loops, matched central-FD step $h{=}10^{-3}$\,\AA{} (plus $h{=}10^{-4}$\,\AA{} sensitivity), and identical NVE initial conditions. Table~\ref{tab:seal2_mace} cleanly factors the previously reported unmatched $4.53\times 10^{12}\times$ $O(3)$ energy ratio into a $\SiiFloorE{}\times$ precision floor (\texttt{MACE-FP32 / FP64}) times a \textbf{$\SiiRatioE{}\times$} matched-FP32 gap (\texttt{ORB-FP32 / MACE-FP32}). At matched FP32, substantial model-dependent gaps persist across every conservation metric: $\SiiRatioW{}\times$ on $|W_{\mathrm{loop}}|$, $\SiiRatioWn{}\times$ on $W_{\mathrm{norm}}$, $\SiiRatioF{}\times$ on force, $\SiiRatioS{}\times$ on stress, $\SiiRatioC{}\times$ on curl ($h{=}10^{-3}$\,\AA{}), $\SiiRatioSiMax{}\times$ on $\mathrm{Si}$ NVE peak (\texttt{MACE-FP32} $\SiiMaceFpThreeTwoSiMax{}$ ties FP64 $\SiiMaceFpSixFourSiMax{}$, floor ratio $0.997\times$), and $\SiiRatioSiLin{}\times$ on $\mathrm{Si}$ linear drift. At $h{=}10^{-4}$\,\AA{}, \texttt{MACE-FP32} curl grows from $\SiiMaceFpThreeTwoC{}$ to $\SiiCurlHfourMace{}$ due to standard $O(\varepsilon_{\mathrm{FP32}}/h)$ cancellation, whereas \texttt{ORB-FP32} stays essentially flat at $\SiiCurlHfourOrb{}$ (true non-conservative curl). Live \texttt{OP-6B} matches force MSE at $\rho{=}\SiiMaceFpThreeTwoOpRho{}$ ($r{=}\SiiMaceFpThreeTwoOpR{}$, $7$ blocks, vs.\ naive Frobenius $\MaceFroRho{}$) on \texttt{MACE-FP32} and $\rho{=}\SiiOrbOpRho{}$ ($r{=}\SiiOrbOpR{}$, $12$ blocks, vs.\ naive Frobenius $\SiiOrbFroRho{}$) on \texttt{ORB-FP32}, with $0.0$ weight-restore error across all arms. Honest scope notes: \texttt{MACE-MP-0} and \texttt{ORB-v3-direct} still differ in scale, architecture family, and training weights (so this is not a same-backbone isolated ablation); stiff O--H stretches in $\mathrm{H}_2\mathrm{O}$ at $\Delta t{=}0.5$\,fs drift $\MaceHtwooDrift{}$\,eV/atom on both \texttt{MACE} precisions (vs.\ $\OrbHtwooDrift{}$ on \texttt{ORB}); reported orthogonal-frame checks are synthetic trace checks; and four near-zero \texttt{ORB} head/decoder blocks sit at $\sim 10^{-13}$--$10^{-10}$ MSE near the FP32 noise floor.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Metric & \texttt{MACE} (FP64) & \textbf{\texttt{MACE} (FP32)} & \texttt{ORB} (FP32) & \textbf{Matched \texttt{ORB}/\texttt{MACE-32}} & Floor \texttt{M-32}/\texttt{M-64} \\
+\midrule
+Max $O(3)$ energy err (eV) & $\MaceEnergyErr{}$ & $\SiiMaceFpThreeTwoE{}$ & $\OrbEnergyErr{}$ & $\mathbf{\SiiRatioE{}\times}$ & $\SiiFloorE{}\times$ \\
+Max $O(3)$ force rel.\ err & $1.05\times 10^{-14}$ & $\SiiMaceFpThreeTwoF{}$ & $\OrbForceErr{}$ & $\mathbf{\SiiRatioF{}\times}$ & $4.80\times 10^{8}\times$ \\
+Max $O(3)$ stress err & $4.41\times 10^{-16}$ & $\SiiMaceFpThreeTwoS{}$ & $\OrbStressErr{}$ & $\mathbf{\SiiRatioS{}\times}$ & $7.05\times 10^{8}\times$ \\
+Max closed-loop $|W_{\mathrm{loop}}|$ (eV) & $1.38\times 10^{-9}$ & $\SiiMaceFpThreeTwoW{}$ & $4.41\times 10^{-3}$ & $\mathbf{\SiiRatioW{}\times}$ & $141\times$ \\
+Max norm.\ loop work $W_{\mathrm{norm}}$ & $\MaceLoopWork{}$ & $\SiiMaceFpThreeTwoWn{}$ & $\OrbLoopWork{}$ & $\mathbf{\SiiRatioWn{}\times}$ & $245\times$ \\
+Max curl rel.\ ($h{=}10^{-3}$\,\AA{}) & $3.14\times 10^{-5}$ & $\SiiMaceFpThreeTwoC{}$ & $\OrbCurlRel{}$ & $\mathbf{\SiiRatioC{}\times}$ & $4.62\times$ \\
+Curl sensitivity ($h{=}10^{-4}$\,\AA{}) & $3.15\times 10^{-7}$ & $\SiiCurlHfourMace{}$ & $\SiiCurlHfourOrb{}$ & $15.0\times$ & $4{,}053\times$ \\
+$\mathrm{Si}$ NVE max $|\Delta E|$/atom (eV/atom) & $\SiiMaceFpSixFourSiMax{}$ & $\SiiMaceFpThreeTwoSiMax{}$ & $\OrbSiMaxDrift{}$ & $\mathbf{\SiiRatioSiMax{}\times}$ & $0.997\times$ \\
+$\mathrm{Si}$ NVE $|\text{lin.\ drift}|$ (eV/atom/ps) & $2.09\times 10^{-7}$ & $\SiiMaceFpThreeTwoSiLin{}$ & $3.70\times 10^{-3}$ & $\mathbf{\SiiRatioSiLin{}\times}$ & $3.40\times$ \\
+$\mathrm{H}_2\mathrm{O}$ NVE max $|\Delta E|$/atom & $\MaceHtwooDrift{}$ & $\MaceHtwooDrift{}$ & $\OrbHtwooDrift{}$ & $4.68\times$ & $1.000\times$ \\
+\texttt{OP-6B} $\rho$ / $r$ (vs.\ Fro $\rho$) & $+1.0000$ / $+0.9995$ & $\mathbf{\SiiMaceFpThreeTwoOpRho{}}$ / $\SiiMaceFpThreeTwoOpR{}$ & $\mathbf{\SiiOrbOpRho{}}$ / $\SiiOrbOpR{}$ & Fro: $+0.5000$ / $\SiiOrbFroRho{}$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{\texttt{SEAL-2} Part~A matched-FP32 (\texttt{TF32=False}) Tesla~T4 CUDA comparison of \texttt{MACE-MP-0~medium} ($4.69$M) and \texttt{ORB-v3-direct-20-mpa} ($25.64$M), receipt \texttt{\ShaSealTwoAShort{}}. Single sealed GPU run ($156.86$\,s total wall time).}
+\label{tab:seal2_mace}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig4_frontier_mace_vs_orb.pdf}
+\caption{Track~V3-11C Audit~1 live materials MLIP audit on a cloud Tesla~T4 GPU (receipt \texttt{\ShaAuditOneShort{}}). \textbf{(a)} Log-scale $O(3)$ symmetry, loop work, Jacobian curl, and 200-step $\mathrm{Si}$ NVE drift comparing conservative \texttt{MACE-MP-0~medium} (FP64) vs.\ direct-force \texttt{ORB-v3-direct-20-mpa} (FP32); ratios appear above each pair. \textbf{(b)} Live 7-block \texttt{MACE-MP-0} \texttt{OP-6B} predicted vs.\ actual force MSE ($\alpha{=}0.05$, $\rho{=}\MaceOpRho{}$, $r{=}\MaceOpPear{}$).}
+\label{fig:mace_orb}
+\end{figure}
+
+\subsection{Protein Language Model: Live \texttt{ESM-2 3B} Zero-Fit DMS \& 36-Layer Attribution}
+
+Running \texttt{facebook/esm2\_t36\_3B\_UR50D} \citep{lin2023esm2} ($2.84$B params, $36$ layers, \texttt{float16}, peak \EsmPeakVram{}\,GiB VRAM with FP32 \texttt{log\_softmax} and CPU FP64 norm accumulation) extends zero-fit ProteinGym masked-marginal $\Delta\mathrm{LLR}$ scoring \citep{meier2021proteingym} from $8$M through $3$B (Figure~\ref{fig:esm_smiles}(a)). On \texttt{DYR\_ECOLI\_Thompson\_2019} ($n{=}2{,}363$), \texttt{3B} sets a new high of AUROC \EsmThAuc{} and Spearman $\EsmThRho{}$ (unfitted \citet{schmidt2016proteomics} proteomics-weighted \texttt{ecGEM} $E{=}4$: $\EsmThEfourRho{}$ / \EsmThEfourAuc{}, while unweighted Boolean \texttt{folA OR folM} remains dead at $0.5000$). \texttt{Nguyen\_2023} ($n{=}2{,}916$) saturates at \EsmNgAuc{} ($\rho{=}\EsmNgRho{}$), \texttt{FECA} reaches \EsmFeAuc{}, \texttt{TPK1} reaches \EsmTpAuc{}, and severely imbalanced \texttt{HIS7\_YEAST} ($162{+}/6{-}$) continues degrading monotonically from $0.6986$ ($8$M) to \EsmHiAuc{} ($3$B). Across all $36$ layers (using a logged \texttt{central\_fd\_eps\_0.02} fallback from \texttt{forward\_ad} vs.\ perturbation $\alpha{=}0.05$), \texttt{OP-6B} tracks live perturbation KL at Spearman $\EsmOpRho{}$ and Pearson $\EsmOpPear{}$ (local directional finite-difference concordance, vs.\ naive Frobenius $\EsmFroRho{}$). Active-site ($29$ \texttt{1RX2} residues) versus scaffold ($29$ disjoint residues) gradient shear peaks at $\EsmShearMax{}^\circ$ (mean $\EsmShearMean{}^\circ$, min $\EsmShearMin{}^\circ$, final $\EsmShearFin{}^\circ$; Figure~\ref{fig:esm_smiles}(b)).
+
+\subsection{Chemistry Transformers: SMILES Graph-Isomorphism Gauge Breaking}
+
+Evaluating \texttt{DeepChem/ChemBERTa-77M-MTR} \citep{ahmad2022chemberta2} ($3.50$M, $3$L) and \texttt{ibm/MoLFormer-XL-both-10pct} \citep{ross2022molformer} ($44.38$M, $12$L) on published MoleculeNet \citep{wu2018moleculenet} \texttt{BBBP} and \texttt{ClinTox} subsets ($n{=}128$ each) plus $320$ InChIKey-identical randomized SMILES pairs ($64$ molecules $\times$ $5$) reveals severe gauge breaking (Figure~\ref{fig:esm_smiles}(c)). Exact \texttt{RDKit} Morgan fingerprints hold $1.0000$ cosine and $0.0\%$ flips, whereas \CbBelowNnn{} (\texttt{ChemBERTa}) and \MfBelowNnn{} (\texttt{MoLFormer}) of equivalent SMILES pairs drop below mean-pool cosine $0.99$ (mean \CbCosMean{} / \MfCosMean{}; \texttt{CLS} \CbClsMean{} / \MfClsMean{}), flipping \texttt{BBBP} linear-probe classifications \textbf{\CbFlipPct{} / \MfFlipPct{}} of the time on the identical molecule. On \texttt{MoLFormer} ($12$L, clean \texttt{AutoModel} load), \texttt{OP-6B} hits $\rho{=}\MfOpRho{}$ / $r{=}\MfOpPear{}$ (vs.\ Frobenius $\MfFroRho{}$; SMILES ranking stability $\MfStabRho{}$), and final-layer \texttt{BBBP}-vs-\texttt{ClinTox} probe shear sits nearly orthogonal at $\CbShearDeg{}^\circ$ (\texttt{ChemBERTa}, AUROC \CbBbbpAuc{}/\CbClinAuc{}) and $\MfShearDeg{}^\circ$ (\texttt{MoLFormer}, AUROC \MfBbbpAuc{}/\MfClinAuc{}). Three caveats are recorded verbatim: (i)~\texttt{ChemBERTa-77M-MTR} loaded via \texttt{AutoModelForSequenceClassification} initialized fresh \texttt{classifier.*} weights (checkpoint stores \texttt{regression.*}), so \texttt{logit\_rel\_drift\_mean} (\CbLogitDrift{}) and its \texttt{OP-6B} \texttt{regression\_logits} target include that head, whereas encoder cosines, flip rate, and shear reflect the pretrained backbone only; (ii)~\texttt{BBBP} flip rates test randomized SMILES against a probe trained on canonical SMILES sharing molecule identities; and (iii)~Audit~3 \texttt{OP-6B} uses central finite differences at $\varepsilon{=}0.01$ versus perturbation $\alpha{=}0.05$ (measuring local directional sensitivity concordance rather than direction- and scale-disjoint causal transfer).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig5_esm2_3b_and_smiles_gauge.pdf}
+\caption{Track~V3-11C Audits~2 and~3 on a cloud Tesla~T4 GPU (receipts \texttt{\ShaAuditTwoShort{}} and \texttt{\ShaAuditThreeShort{}}). \textbf{(a)} Zero-fit ProteinGym DMS scaling ladder ($8$M$\to$$3$B): \texttt{Thompson} DHFR crosses $0.80$ (\EsmThAuc{}), \texttt{Nguyen} saturates (\EsmNgAuc{}), and \texttt{HIS7} degrades (\EsmHiAuc{}). \textbf{(b)} Live 36-layer \texttt{ESM-2~3B} \texttt{1RX2} active-site vs.\ scaffold gradient shear profile (mean $\EsmShearMean{}^\circ$, peak $\EsmShearMax{}^\circ$). \textbf{(c)} SMILES graph-isomorphism gauge breaking across $320$ InChIKey-identical pairs vs.\ exact \texttt{RDKit} Morgan fingerprint control.}
+\label{fig:esm_smiles}
+\end{figure}
+
+\section{Cryptographic Provenance and Automated Verification}
+
+Every macro, table cell, and figure bar in this paper builds deterministically via \texttt{code/generate\_artifacts.py} directly from nine immutable JSON receipts copied verbatim into \texttt{code/data/} and four verbatim \LeanToolchain{} proof files (plus \texttt{AuditAxioms.lean}) in \texttt{lean/}. Table~\ref{tab:receipts} lists all canonical SHA-256 prefixes; full 64-hex digests reside in \texttt{CLAIMS.yaml}, \texttt{code/data/receipt\_manifest.json}, and \texttt{deixiv/metadata.json}. Automated tests in \texttt{tests/test\_receipts.py} recompute every canonical digest, verify byte-identical Lean sources and theorem counts (including full \LeanSealTwoTotal{}/\LeanSealTwoTotal{} coverage in \texttt{AuditAxioms.lean}), check all $14$ WebP explainer plate files, check macro parity, confirm clean Pandoc MathML conversion with zero raw math spans, and scan every file against restricted-token SHA-256 hashes under both normal and \texttt{-O} pytest execution.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+Track / Audit & Receipt file & Canonical SHA-256 & Mode & Replay / Lean \\
+\midrule
+V3-11A & \texttt{v3\_11a\_chem\_mlip\_crn\_holonomy\_receipt.json} & \texttt{\ShaElevenAShort{}...} & CPU FP64 & Exact / \LeanElevenA{} thms \\
+V3-11B & \texttt{v3\_11b\_physics\_pde\_cohomology\_symplectic\_receipt.json} & \texttt{\ShaElevenBShort{}...} & CPU FP64 & Exact / \LeanElevenB{} thms \\
+V3-11C (env.) & \texttt{v3\_11c\_frontier\_sci\_gpu\_audit\_receipt.json} & \texttt{\ShaElevenCShort{}...} & T4 CUDA & Sealed / \LeanElevenC{} thms \\
+Audit 1 & \texttt{audit1\_mace\_mlip\_receipt.json} & \texttt{\ShaAuditOneShort{}...} & T4 FP64/32 & Sealed \\
+Audit 2 & \texttt{audit2\_esm2\_3b\_receipt.json} & \texttt{\ShaAuditTwoShort{}...} & T4 FP16 & Sealed \\
+Audit 3 & \texttt{audit3\_chem\_smiles\_gauge\_receipt.json} & \texttt{\ShaAuditThreeShort{}...} & T4 FP32 & Sealed \\
+\texttt{SEAL-2} Part A & \texttt{seal2\_mace\_fp32\_vs\_orb\_receipt.json} & \texttt{\ShaSealTwoAShort{}...} & T4 FP32/64 & Sealed \\
+\texttt{SEAL-2} Part B & \texttt{seal2\_exact\_mcs\_farkas\_receipt.json} & \texttt{\ShaSealTwoBShort{}...} & CPU $\mathbb{Q}$ & Exact / \LeanSealTwoTotal{} thms \\
+\texttt{SEAL-2} (env.) & \texttt{seal2\_combined\_receipt.json} & \texttt{\ShaSealTwoCShort{}...} & Combined & Sealed \\
+\bottomrule
+\end{tabular}
+\caption{Cryptographic provenance for all nine verbatim receipts under \texttt{code/data/}. V3-11A, V3-11B, and \texttt{SEAL-2} Part~B verified \texttt{verify\_twice\_identical = true}; full 64-hex digests are stored in \texttt{code/data/receipt\_manifest.json} and \texttt{CLAIMS.yaml}.}
+\label{tab:receipts}
+\end{table}
+
+\section{Conclusion and Honest Boundaries}
+
+Across chemistry, continuum PDEs, nonlinear mechanics, protein evolution, and molecular language models, the same three diagnostics separate physically faithful representations from brittle regression shortcuts. Closed-loop holonomy ($H^1$ force curl, Wegscheider affinity, and $d^2{=}0$ exterior calculus) exposes secular drift invisible to single-step MAE. Symmetry-quotiented \texttt{OP-6B} pullbacks track perturbation sensitivity accurately across $E(3)$ force fields, disjoint Fourier shells, 36-layer protein transformers, and molecular Transformers. Fiber-isolated \texttt{BlockDiag4} layouts lock protected safety and physics quantities at exact $0$ ULP under both finite edits and live Adam training.
+
+All explicit boundaries remain open for follow-on work: V3-11A/B study compact controlled systems (6-atom analytical potentials, $16\times 16$ periodic PDEs at $\nu{=}0.08$/$\eta{=}0.06$, and 1--2-DOF oscillators) rather than periodic DFT supercells or turbulent 3D LES; V3-11A thermochemistry uses constant-$\Delta C_p{=}0$ extrapolation; all \texttt{SEAL-2} Farkas duals, primal/restoration witnesses, exhaustive $|S|\le 5$ enumerations, and \LeanSealTwoTotal{}/\LeanSealTwoTotal{} \LeanToolchain{} theorems certify the forward-only catalytic flux cone ($v_r\ge 0$) rather than reversible fluxes (as demonstrated by the reverse-$R_5$ counterexample $R_3{=}{+}1, R_4{=}{+}1, R_5{=}{-}1, R_8{=}{+}1$ giving $C_s{=}1$ with zero overlap on \texttt{syngas\_mcs\_3} and \texttt{syngas\_mcs\_4}), and primal survival witnesses prove achievable target flux rather than dual-certified optimality; empirical FNO Jacobians yielded $0$ Schur-stable transient-growth witnesses (proved formally in Lean) and \texttt{maxwell\_mhd Unconstrained} $K{=}15$ favors $\rho(J_1)$ Spearman (\PdeMxUnSrKft{} vs.\ \PdeMxUnOpKft{}); \texttt{SEAL-2} matched-FP32 (\texttt{TF32=False}) isolates precision from model differences, though \texttt{MACE-MP-0} ($4.69$M conservative) and \texttt{ORB-v3-direct} ($25.64$M direct-force) still differ in backbone size and training weights; Audit~2/3 \texttt{OP-6B} correlations evaluate local finite-difference sensitivity concordance ($\varepsilon{=}0.02/0.01$ vs.\ $\alpha{=}0.05$); \texttt{ChemBERTa}'s loaded sequence head initialized fresh \texttt{classifier.*} weights; \texttt{BBBP} flips share canonical molecule identities with train; and Lean proofs certify exact integer/rational algebra rather than IEEE-754 rounding bounds---in particular, \texttt{PhysicsPdeCohomologySymplecticProofs.lean} proves 1-DoF ($2\times 2$ \texttt{Mat2}) symplecticity/volume contraction ($\det J{=}d^2$) and conditional contraction of an abstract scalar \texttt{energyAfter} recurrence, not 4D symplecticity or unconditional physical Hamiltonian descent (refuted at $h{=}1$, $d{=}19/20$, $\Delta H{=}+0.05306328125$).
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{refs}
+}
+
+\end{document}

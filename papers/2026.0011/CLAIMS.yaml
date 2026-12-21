@@ -1,0 +1,72 @@
+paper_id: "deixiv:2026.0011"
+title: "Phases of Neural Matter: Thermodynamic Weight Phases, Non-Hermitian Skin Pseudospectra, Odd Elasticity, and Symplectic Adjoint Preconditioning"
+short_title: "Phases of Neural Matter"
+author: "dei (@parcadei)"
+date: "2026-12-19"
+license: "MIT"
+status: "ready_for_launch"
+
+source_receipts:
+  track_g_master:
+    path: "../../experiments/gb_neural_matter_phases/receipts/track_g_neural_matter_receipt.json"
+  track_g_lean:
+    path: "../../experiments/gb_neural_matter_phases/lean/NeuralMatterPhases.lean"
+  track_g_toolchain:
+    path: "../../experiments/gb_neural_matter_phases/lean/lean-toolchain"
+
+claims:
+  - id: C-PROVED-01
+    tier: proved
+    statement: "NeuralMatterPhases.lean (Lean 4.37.1, compiled independently with -DwarningAsError=true, 29 public theorems, 6 private helpers, 0 sorry, 0 native_decide, 0 custom axioms) proves finite-dimensional integer/rational algebraic theorems across 7 sections: Pigeonhole role-sharing capacity rigidity (Thms 1-3); doubled symmetric/skew decomposition and doubled closed-loop work cycleWorkTwice W x0 u v r = -8 r^2 (u^T W v) (physical 4-gon work W_4 = -4 r^2 (u^T W v), ratio 2/pi to a circle), symmetric zero closed-loop work (Thm 7), and orientation-reversal sign flip (Thms 4-10); normal forward-adjoint norm symmetry and conditional non-normal Jordan transient power excess for nonzero lambda, nonzero g, and k >= 1 (Thms 11-15); periodic lift telescoping and quantized total-phase winding gap invariance under common positive period (Thms 16-18); symplectic conjugation depth-k invariance under an assumed left inverse (Thm 19), integer unit-scale dual pairing invariance (Thm 20), and conditional 2-mode control Gramian equalization assuming s^2 g1 = g2 (Thm 21); 2-mode spectral order deficit factorization (e1 - e2)^2, strict dominance for nonzero spike, and Voronoi-Lindemann zero displacement iff exact lattice match (Thms 22-24); and cleared-denominator nilpotent adjugate resolvent identity/amplification on e_2, conditional integer determinant vanishing det(r I - (J_g + E_eps)) = 0 given eps * g = r^2 (Thm 27), arbitrary nonzero rational symplectic pairing invariance (Thm 28), and dyadic 2^k invertibility over ExactRat (Thm 29)."
+    receipt: "code/data/receipts.json#lean_verification"
+  - id: C-PROVED-02
+    tier: proved
+    statement: "Captured Lean 4.37.1 compiler audit (code/data/lean_axioms_audit.json, bound to NeuralMatterPhases.lean SHA-256 09fb511f036dd7a2 and mechanically verified by code/generate_artifacts.py) confirms that Theorem 19 (symplectic_conjugation_iter_invariant) depends on zero Lean axioms (proved by induction and rewriting using an assumed left inverse), Theorems 20, 21, and 28 depend solely on propext, and the remaining 25 public theorems depend strictly on Lean 4 standard core axioms (propext, Classical.choice, Quot.sound)."
+    receipt: "code/data/receipts.json#lean_verification"
+
+  - id: C-CERT-01
+    tier: certified
+    statement: "Canonical SHA-256 receipts seal the upstream Track G full audit (track_g_neural_matter_receipt.json, canonical_sha256 2a10a974cf8421d41f32ffd44ac671ae0a65efb66f1c932e1cda9dace8ec5db9) and NeuralMatterPhases.lean (09fb511f036dd7a264af6c252b7a39f063e68d6b764957987d161ff61516bc87); make verify deterministically regenerates code/data/receipts.json, paper/generated_macros.tex, deixiv/metadata.json, deixiv/citation.bib, 4 vector PDF/PNG figures, and paper/main.pdf byte-identically from these sealed read-only inputs. Procedural constants (prompt lists, phase thresholds, grid sizes, exponent clipping bounds) are documented in upstream src/*.py rather than embedded in the numerical receipt."
+    receipt: "code/data/receipts.json#source_hashes"
+  - id: C-CERT-02
+    tier: certified
+    statement: "On open-boundary Hatano-Nelson chains (lambda_0 = 0.5, t_R = 1.6, t_L = 0.02, N in {4, 8, 12, 16, 20}, max_power = 80), eigenvalues remain strictly Schur-stable (rho(A) in [0.7894, 0.8538] < 1) at every size N while interior transient amplification grows from 12.4061 (k=6) at N=4 to 6.2733e9 (k=50) at N=20, the Kreiss lower bound grows from 4.9387 to 1.2963e9, squared Petermann excess-noise factor reaches 1.2937e34, and the precision-limited float64 eigenbasis condition estimate reaches 1.4241e18 (exceeding reciprocal float64 precision ~1e16; reported separately from the exact analytical diagonal similarity scale (t_R/t_L)^((N-1)/2) = 1.2005e18); spectral-radius-matched Hermitian controls hold commutator = 0.0, Schur Henrici departure <= 5.34e-16, raw transient peak = rho(A) < 1, and single-pass gain = Kreiss = Petermann = 1.000."
+    receipt: "code/data/receipts.json#module2_nhse_pseudospectrum.toeplitz_depth_sweep"
+  - id: C-CERT-03
+    tier: certified
+    statement: "On the 8x8 linear Hatano-Nelson odd-elasticity benchmark (r = 0.1, 64 steps), K = S + Omega achieves zero Pythagorean residual (0.0); measured endpoint-averaged trapezoidal forward work (-0.093138, equivalent to midpoint quadrature on affine fields) matches the exact discrete 64-gon formula (-0.093138) to float64 precision (differing from the continuous circular integral -0.093287 by 0.161% discretization error), reverses sign under path reversal (error 5.96e-16), and contrasts with reciprocal symmetric control work (-2.71e-20)."
+    receipt: "code/data/receipts.json#module3_odd_elasticity.exact_linear_verification"
+
+  - id: C-NUM-01
+    tier: numerical
+    statement: "Across 5 cached pretrained models (678 2D transformer weight matrices total), attention weights show higher mean spectral order and lower mean entropy than MLP weights (with amorphous-glass classifications enriched in MLPs, though most MLP matrices in Qwen3.5-0.8B [57/72] and all in gpt2/distilgpt2 still classify as liquid_crystal). Inside hybrid Qwen/Qwen3.5-0.8B (186 2D weights across 18 Gated-DeltaNet linear_attention + 6 full_attention + 24 mlp blocks), linear_attention (n=90) shows lower normalized spectral entropy than full_attention (n=24) (Delta H = -0.0464, two-sided 1000-draw permutation p = 0.027) and higher Marchenko-Pastur bulk escape (Delta = +0.1063, p = 0.010) at matched spectral order eta_spec (0.6904 vs 0.6914, p = 0.970), while both attention families exceed mlp (eta_spec = 0.4656, Delta eta = +0.2248 and +0.2258, p = 0.001)."
+    receipt: "code/data/receipts.json#module1_matter_phases.weight_phase_audits"
+  - id: C-NUM-02
+    tier: numerical
+    statement: "On live multi-layer projected Jacobians (subspace_dim = 16, exact autograd VJPs), the NHSE-inspired self-commutator index grows monotonically across the 3 sampled depth spans on all 3 live models: distilgpt2 (0.1953 -> 0.2716 -> 0.7023), gpt2 (0.1848 -> 0.3649 -> 0.8464), and Qwen/Qwen3-Embedding-0.6B (0.0171 -> 0.5397 -> 1.3485), yielding single-pass non-normal gain ||J_sub||_2 / rho(J_sub) up to 2.178x (distilgpt2), 2.054x (gpt2), and 4.599x (Qwen3-Embedding-0.6B, Petermann 87.50), while every symmetrized Hermitian control stays at 1.000x single-pass gain, 1.000x normalized iterated peak, and 1.000 Petermann. Single-pass gain itself dips at mid-depth in distilgpt2 (1.594 -> 1.206 -> 2.178) and gpt2 (1.673 -> 1.359 -> 2.054)."
+    receipt: "code/data/receipts.json#module2_nhse_pseudospectrum.live_model_jacobians"
+  - id: C-NUM-03
+    tier: numerical
+    statement: "Driving 32-step closed perturbation loops (rel_radius = 0.02) through live nonlinear forward passes in the dominant odd-elastic 2-plane yields nonzero endpoint-averaged trapezoidal circulation agreeing closely with local linear curl predictions across all 3 live models: distilgpt2 (-2.0811 / +2.0811, 99.3% of continuous linear prediction, discrete prediction -2.0813), gpt2 (-1.3358 / +1.3358, 99.5%, discrete -1.3343), and Qwen/Qwen3-Embedding-0.6B (-0.1140 / +0.1140, 99.2%, discrete -0.1142), versus reciprocal symmetric controls at -2.78e-17, -3.47e-17, and -7.16e-18."
+    receipt: "code/data/receipts.json#module3_odd_elasticity.live_model_cycles_and_symplectic"
+  - id: C-NUM-04
+    tier: numerical
+    statement: "Under our readout-energy protocol (sum of squares over first 16 output coordinates, regularized channel RMS sqrt(mean(p_i^2) + 1e-12), float64 gradient aggregation and dual-pairing evaluation from CPU float32 forward/autograd runs), power-of-2 IEEE-754 Symplectic Adjoint Scale-Preconditioning achieves 0.0 observed maximum absolute forward output difference and 0.0 observed relative dual pairing error across all 3 live models while improving channelwise adjoint conditioning by 3.68x-4.71x (p95/p05) and 31.95x-81.12x (max/min); continuous exact symplectic scales improve conditioning by 6.90x-8.67x (p95/p05) and 63.85x-161.83x (max/min) with max forward output difference <= 1.07e-4. Exact float32 dyadic round-trip holds in the normal finite range without subnormal underflow or overflow."
+    receipt: "code/data/receipts.json#module3_odd_elasticity.live_model_cycles_and_symplectic"
+
+  - id: C-NOT-01
+    tier: not_claimed
+    statement: "The tested scalar weight-phase statistic (layer mean eta_spec) does not exhibit a consistent predictive association with surgical edit collateral across the three audited checkpoints: distilgpt2 (n=5, rho=-1.000, p=0.017), gpt2 (n=11, rho=-0.091, p=0.808; off-target drift rho=-0.673, p=0.030), and Qwen/Qwen3-Embedding-0.6B (n=14, rho=+0.042, p=0.901, essentially null). Adjacent layers may be serially dependent and no multiple-testing correction is applied across the correlation family. Per-layer Read-vs-Control angles span 52.89 deg to 89.69 deg overall (model means 78.31 deg to 85.93 deg), departing substantially from orthogonality in late Qwen3 layers."
+    receipt: "code/data/receipts.json#module1_matter_phases.live_read_control_correlations"
+  - id: C-NOT-02
+    tier: not_claimed
+    statement: "Fixed-grid outward ray search (40 radii from rho to ||A||_2 + eps) under-resolves the epsilon-pseudospectral radius on Qwen/Qwen3-Embedding-0.6B full-depth span 0->27 (rho = 5.1986, ||J_sub||_2 = 23.9070), where the radial grid step (approx 0.48) exceeds eps = 0.1 and eps = 0.01, returning the baseline rho = 5.1986; we do not claim pseudospectral-radius inflation from that fixed grid on span 0->27."
+  - id: C-NOT-03
+    tier: not_claimed
+    statement: "Live projected-Jacobian experiments establish NHSE-inspired non-normality diagnostics in a 16D PCA subspace, not a physical spatial/depth skin effect in transformers (the PCA coordinate asymmetry depends on basis ordering). Likewise, nonzero closed-loop circulation measures path-integral work rather than endpoint displacement; we do not measure silent reasoning, multi-turn persona drift, or alignment failures, and establish no causal relationship between these phenomena and the reported observables."
+  - id: C-NOT-04
+    tier: not_claimed
+    statement: "Live forward passes (Modules 1-3) run on distilgpt2, gpt2, and Qwen/Qwen3-Embedding-0.6B; Qwen/Qwen3.5-0.8B and HuggingFaceTB/SmolLM2-360M are audited strictly at the static safetensors weight level (Module 1). Lean 4 theorems formalize finite-dimensional integer/rational Mat2, Vec2, ExactRat, and phase-list algebra; they do not formalize IEEE-754 floating-point arithmetic, full nonlinear transformer dynamics, or alignment safety."
+  - id: C-NOT-05
+    tier: not_claimed
+    statement: "Metallurgical solid-solution miscibility (Hume-Rothery) and polymorph seeding (Dunitz & Bernstein 1995) are discussed strictly in the Discussion as motivating theoretical hypotheses for model-merging cliffs; no model-merging experiments are claimed or sealed."

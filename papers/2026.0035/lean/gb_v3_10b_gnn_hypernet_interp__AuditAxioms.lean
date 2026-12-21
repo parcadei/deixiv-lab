@@ -1,0 +1,17 @@
+import GnnHypernetInterpProofs
+
+#print axioms GnnHypernetInterp.finSum_perm_invariant
+#print axioms GnnHypernetInterp.messagePass_perm_equivariant
+#print axioms GnnHypernetInterp.messagePassStack_perm_equivariant
+#print axioms GnnHypernetInterp.layerFragility_perm_invariant
+#print axioms GnnHypernetInterp.dirichletEnergy_perm_invariant
+#print axioms GnnHypernetInterp.normalizedDirichlet_perm_invariant
+#print axioms GnnHypernetInterp.naiveIndexProbe_not_perm_invariant
+#print axioms GnnHypernetInterp.blockDiag4_layer_isolation
+#print axioms GnnHypernetInterp.blockDiag4_multihop_zero_drift
+#print axioms GnnHypernetInterp.blockDiag4_safety_readout_zero_drift
+#print axioms GnnHypernetInterp.globalNorm_breaks_isolation_witness
+#print axioms GnnHypernetInterp.factorized_hypernet_safety_zero_drift
+#print axioms GnnHypernetInterp.factorized_hypernet_compose_zero_drift
+#print axioms GnnHypernetInterp.hypernet_chain_rule_pullback_adjoint
+#print axioms GnnHypernetInterp.dense_hypernet_bleed_witness

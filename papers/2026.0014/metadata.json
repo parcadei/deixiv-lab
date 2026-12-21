@@ -1,0 +1,40 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-19",
+  "deixiv_id": "deixiv:2026.0014",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0014",
+  "license": "MIT",
+  "metrics": {
+    "chronos_ghost_mlp_auroc": 0.734694,
+    "chronos_ghost_w2_auroc": 0.401361,
+    "chronos_nhse_spearman_p": 0.002254,
+    "chronos_nhse_spearman_rho": 0.553366,
+    "e3_force_mse": 0.400421,
+    "e3_internal_ghost_mlp_auroc": 0.969375,
+    "e3_internal_theta_raw_deg": 52.747258,
+    "e3_max_odd_elastic_work": 4.264e-16,
+    "fno_per_mode_phase_dominance_ratio": 60.0832,
+    "mlp_force_mse": 0.587925,
+    "mlp_max_odd_elastic_work": 0.4316
+  },
+  "receipts_sha256": "55f6cc1cbb0908b2b40b57def0fae31f7593f8124160ead4d96694dd7f9317e6",
+  "short_title": "Equivariant Physics, PDE & Dynamical Forecasters",
+  "tags": [
+    "mechanistic-interpretability",
+    "equivariant-potentials",
+    "fourier-neural-operator",
+    "bragg-phase-dominance",
+    "non-hermitian-dynamics",
+    "time-series-forecasting"
+  ],
+  "title": "Do Physical Symmetries Make Glass Brains? Equivariant Potentials, Complex Bragg Phase Dominance, and Non-Hermitian Forecast Instability",
+  "upstream_receipt_sha256": "836bfed398b01681ffbabb7cb39d3632ca6d2f264a9b9cfb0f5f25fd2ca79473"
+}

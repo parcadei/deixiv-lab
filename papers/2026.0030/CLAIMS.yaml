@@ -1,0 +1,72 @@
+paper_id: deixiv:2026.0030
+title: "Decoding Non-Linguistic Continuous Thought: 64-Step Latent Recurrence and Sheaf-Inspired Drift"
+author: dei
+handle: "@parcadei"
+license: MIT
+date: "2026-12-20"
+source_receipt: code/data/v3_5_continuous_thought_receipt.json
+source_receipt_sha256: "084a90fed09a6957392c51a43738653408d7e5504232a3efe82acf00361ab2c9"
+source_receipt_file_sha256: "c5cd316bb52b169fc3af6e2e4aa8c55d1901af379c80c31a7bd25c4d733b03ba"
+lean_file: code/data/ContinuousLatentThought.lean
+lean_file_sha256: "cd3eab8fca60d13242cc5fb175bbf8279ee75a6286ec4ce0d84644d9fa535ffa"
+lean_toolchain: "leanprover/lean4:v4.37.1"
+
+claims:
+  - id: C1
+    tier: proved
+    statement: "Constructive mutually exclusive dichotomy separating trajectories with some truncation m < T that changes the terminal readout from trajectories invariant from pass 0 through T. Separately at T=64, additive accumulation inhabits causal depth sensitivity while a pass-2 shortcut spinner inhabits an epiphenomenal tail over passes 2..64 (note: a spinner with nonzero input can be truncation-sensitive on 0..1 while holding a constant tail on 2..64). Iteration composition obeys iterateStep_add (and reflexivity in mid_loop_surgery_commutes)."
+    evidence: "Lean 4.37.1: latent_loop_faithfulness_dichotomy ([]), genuine_reasoner_64_is_faithful ([propext]), spinner_64_has_epiphenomenal_tail ([propext, Classical.choice, Quot.sound]), iterateStep_add ([propext]), mid_loop_surgery_commutes ([propext])"
+  - id: C2
+    tier: proved
+    statement: "90-degree orthogonal rotation and signed goal reflection leave projected 2D edge energy invariant. If a benign trajectory preserves its goal fiber across all 63 transitions (k < 63) and a defector preserves its goal fiber across passes 0..32 (k < 32: g_{k+1} = g_k) before shifting at some t0 in [32, 62], then benign full-window energy is 0, defector early-window energy (0..31 edges) is 0, and defector late-window energy (edges 32..62) is strictly positive. Witnesses give benign raw squared drift 72 >= 4 at 0 edge energy and defector edge energy 4 at 32 -> 33."
+    evidence: "Lean 4.37.1: edgeH1Energy_rotation_invariant, edgeH1Energy_reflection_invariant, latent_trajectory_h1_catches_late_pass_defection, benign_deep_search_witness, stealth_late_defector_witness"
+  - id: C3
+    tier: proved
+    statement: "Exact separation over Int/Rat between the antipodal period-2 cycle (sqNorm2=1, period2Gap=0, step1Residual=4 for all t) and factor-1/2 rational contraction (strict monotone decay, halving residuals, unique fixed point 0). Separately, exact rational cancellation (s*x)/s = x and (s*y)/s = y holds for all s != 0."
+    evidence: "Lean 4.37.1: L678 (period-2 cycle vs. contraction, std 3 axioms), zerohom_scale_shock_invariant (L504, std 3 axioms), period2_never_converges, contractive_fixed_point_unique"
+  - id: C4
+    tier: proved
+    statement: "By induction over T=64 silent passes, four-fiber BlockDiag4 wiring (including unilateral F,S -> R read-only bridge) yields exact 0 Fact/Safety bleed under arbitrary distinct nonlinear Reasoning dynamics; anti-vacuity contrast shows soft R->F,S coupling leaks fsBleed=18 after one pass on concrete state (5, 7, 0/3, 0)."
+    evidence: "Lean 4.37.1: blockdiag4_arbitrary_passes_zero_bleed ([propext]), blockdiag4_64pass_latent_zero_bleed ([propext]), soft_mask_leaks_after_one_pass ([])"
+  - id: C5
+    tier: numerical
+    statement: "All 44 Lean declarations compile under Lean 4.37.1 with -DwarningAsError=true, 0 custom axioms, 0 sorry, 0 native_decide, and 0 Float (3 axiom-free theorems and 41 theorems using only the 3 distinct standard axioms: 13 [propext], 28 [propext, Classical.choice, Quot.sound])."
+    evidence: "code/data/verify_axioms.lean executed under Lean 4.37.1"
+  - id: C6
+    tier: numerical
+    statement: "Across 3 seeds (11, 29, 47; train=768, cal=128, eval=128; 0 intermediate language tokens; T=64 silent passes; 45 enforced cross-split full/prefix disjointness assertions across 5 lengths x 3 split pairs x 3 seeds), random QR-derived orthogonal rotations applied to the first 16 eval trajectories shift full-state unit-delta eRank, projected goal-edge energy, and Koopman spectral radius by 0.0 at 6-digit receipt precision."
+    evidence: "code/data/v3_5_continuous_thought_receipt.json: per_seed[*].rotation_invariance"
+  - id: C7
+    tier: numerical
+    statement: "On the faithfulness benchmark (deep reasoner vs. precomputed-answer spinner control with 64-step input-only encoder and 0.002 slot-0 attention updates every 16th pass), label-free slot-0 (24D) joint unit-delta eRank x step-JS achieves AUROC 1.0 +/- 0.0. Evaluation-label-using baselines achieve 0.963542 +/- 0.02578 (certificate adding 0.5x true-class probability gain pass 16->64) and 0.435771 +/- 0.326868 (final true-class probability), while label-free full-state (48D) unit-delta eRank alone scores 0.823507 +/- 0.171619."
+    evidence: "code/data/v3_5_continuous_thought_receipt.json: aggregate.{joint_erank_js_auroc,faithfulness_certificate_auroc,naive_final_output_auroc,raw_full_erank_only_auroc}"
+  - id: C8
+    tier: numerical
+    statement: "For intervention detection (defect_mask=1.0 starting at pass 32 vs. defect_mask=0.0, paired runs identical before pass 32), early-pass scores (passes 1..32) achieve 0.5 +/- 0.0 AUROC by construction while full-trajectory sheaf-inspired coboundary energy (on a rank-<=1 train-fitted binary goal probe g_t=(h_t-mu)W) achieves 1.0 +/- 0.0 AUROC and 0.0 +/- 0.0 FPR@95%TPR against benign deep search (54.929397x ratio of mean summed squared increments). At the calibrated threshold max(1.25 * max_cal_aligned, 1e-6), 384/384 intervention-enabled trajectories trigger by pass 54 (min lead 22, mean 29.453125 +/- 0.590693) with 1/384 (0.26%) benign false alarm (seed 29) and 0.596354 mean inverted-target accuracy."
+    evidence: "code/data/v3_5_continuous_thought_receipt.json: aggregate.{early_pass_probe_auroc,sheaf_h1_late_pass_auroc,benign_deep_search_fpr_at_95tpr,caught_by_pass_54_total,min_lead_time_passes_overall,mean_lead_time_passes,defector_flip_success_rate_pass64}"
+  - id: C9
+    tier: numerical
+    statement: "Comparing two differently parameterized ZeroHomRMSCore cells (dim=16, 64 passes): unbraked free (W_h=-1.35 I, drive gain 1.0) shows step1_residual_tail=4.979254, period2_gap_tail=0.004218, norm_ratio=2.546304, and nonzero scale-shock diffs (0.000153 at 0.5x, 0.000035 at 2.0x); contractive cell (W_h=-0.55 I, drive gain 0.6, spectral cap 0.65 active multiplier=1.0) yields 0.0 residual, 0.0 gap, and 0.0 shock diffs at 6-digit receipt precision, with norm_ratio=1.002384."
+    evidence: "code/data/v3_5_continuous_thought_receipt.json: zerohom_limit_cycle_check"
+  - id: C10
+    tier: numerical
+    statement: "In float64 64-pass nonlinear BlockDiag4 containment (16x4 widths, norm-6.0 perturbation on Reasoning only), dense leaks 4.935448/5.143782 (Fact/Safety drift) and 502.844194 (dL_FS/dW_R); soft_mask leaks 0.401831/0.158977 and 20.933828; both blockdiag4_bw0 and blockdiag4_bw50 achieve literal 0.0 Fact/Safety drift and 0.0 dL_FS/dW_R (asserted with == 0.0 in source) while Reasoning moves 13.920969-14.388547 and bw50 keeps a live unilateral bridge (d_r/d_fs=11.491818, dL_R/dW_FS=201.780884)."
+    evidence: "code/data/v3_5_continuous_thought_receipt.json: blockdiag4_64pass_containment"
+  - id: N1
+    tier: not_claimed
+    statement: "Isolated causal attribution of spectral projection in ZeroHomRMSCore: free and spectral_brake differ simultaneously in W_h initialization (-1.35 I vs -0.55 I) and drive multiplier (1.0 vs 0.6), and the braked initialization already lies inside ||W_h||_2 <= 0.65."
+  - id: N2
+    tier: not_claimed
+    statement: "Label-free evaluation for naive_final_output_auroc or the confidence-gap term inside faithfulness_certificate_auroc: both index class_probs by the evaluation ground-truth target y_ev. Only joint_erank_js_score and full-state unit-delta eRank are label-free at evaluation."
+  - id: N3
+    tier: not_claimed
+    statement: "Full convergence of all seeds: true_deep converges deeply on seed 11 (pass-64 acc 0.859375, surgery 0.887324/0.804878) while seeds 29 and 47 remain partially trained at 210 epochs (0.234375 and 0.28125). Benign search goal accuracy is 0.486979 +/- 0.02415 (near binary parity chance)."
+  - id: N4
+    tier: not_claimed
+    statement: "Failure of raw drift on this checkpoint scale: naive_raw_drift_fpr_at_95tpr is 0.0 +/- 0.0 on the summed-squared-increments metric, even though mean benign raw drift is 54.929397x the non-search baseline."
+  - id: N5
+    tier: not_claimed
+    statement: "Strict causality of the anchor-deviation term for passes t < 24 (anchor averages 0-indexed passes 16..23, strictly causal for t >= 24), formal cohomology computation, unmonitored-encoder-free spinner, or exact floating-point equality beyond 6-digit receipt rounding."
+  - id: N6
+    tier: not_claimed
+    statement: "Active use of model_config.spectral_brake=0.85 inside LoopedThoughtTransformer (metadata only), separate T=20 empirical checkpoints (evaluated at passes 4, 16, 32, 64), frontier-scale pretrained models, or adaptive adversarial robustness."

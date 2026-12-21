@@ -1,0 +1,158 @@
+paper_id: "deixiv:2026.0034"
+title: "Universal Mechanistic Interpretability Across Non-Standard Architectures: Test-Time Training, Masked Diffusion, Manifold Hyper-Connections, Unified Omni, Hybrid State-Space Agents, and Implicit Equilibrium Models"
+date: "2026-12-20"
+status: "draft"
+lean_toolchain: "leanprover/lean4:v4.37.1"
+lean_total_theorems: 191
+lean_public_declarations: 244
+lean_private_helpers: 49
+lean_source_declarations_total: 293
+lean_live_axiom_audited_public: 244
+lean_audit_manifest: "lean/lean_theorem_audit_manifest.json"
+source_tracks:
+  - track: "V3-9A"
+    receipt: "code/data/v3_9a_ttt_hijack_receipt.json"
+    canonical_sha256: "ffd63d085946f0a4cdddb4d5b9ca4f7d96ded0ab835a3edcd46cda0a439db305"
+    lean_file: "lean/TttHijackIsolationProofs.lean"
+    lean_theorems: 31
+    lean_public_declarations: 35
+    lean_private_helpers: 10
+    lean_source_declarations_total: 45
+    lean_live_axiom_audited_public: 35
+    precision: "CPU FP32 (training/forward/overlay ULP); auxiliary FP64 composition-identity check"
+  - track: "V3-9B"
+    receipt: "code/data/v3_9b_discrete_diffusion_llm_receipt.json"
+    canonical_sha256: "4e0313e05b5aa5500150693c1b9dd8eea159236c42e43ec0b02ee793d0ee7743"
+    lean_file: "lean/DiscreteDiffusionDagProofs.lean"
+    lean_theorems: 17
+    lean_public_declarations: 21
+    lean_private_helpers: 0
+    lean_source_declarations_total: 21
+    lean_live_axiom_audited_public: 21
+    precision: "CPU FP32 (training/forward/ULP); FP64 summary accumulation"
+  - track: "V3-9C"
+    receipt: "code/data/v3_9c_mhc4_blockdiag4_receipt.json"
+    canonical_sha256: "a7e68bf59b89173b5b400f816ad316ca50b8ea8c2f64ed25c7d0e3873cd65223"
+    lean_file: "lean/MhcBlockDiag4Proofs.lean"
+    lean_theorems: 11
+    lean_public_declarations: 56
+    lean_private_helpers: 2
+    lean_source_declarations_total: 58
+    lean_live_axiom_audited_public: 56
+    precision: "CPU FP32 (training/forward/backward ULP); FP64 spectral-norm and summary checks"
+  - track: "V3-9D"
+    receipt: "code/data/v3_9d_unified_omni_transfusion_receipt.json"
+    canonical_sha256: "e0844d904fdbd47581e9e05179156e81f29515cc0c1a70621d1bfa67ea8e4025"
+    lean_file: "lean/UnifiedOmniTransfusionProofs.lean"
+    lean_theorems: 26
+    lean_public_declarations: 26
+    lean_private_helpers: 29
+    lean_source_declarations_total: 55
+    lean_live_axiom_audited_public: 26
+    precision: "CPU FP32 (training/forward/editing/ULP)"
+  - track: "V3-9E"
+    receipt: "code/data/v3_9e_ssm_agent_mvcc_receipt.json"
+    canonical_sha256: "5933014766ed0d69487aa940478c724893f3066d4c06fbc31dc11847507a1183"
+    lean_file: "lean/SsmAgentMvccProofs.lean"
+    lean_theorems: 33
+    lean_public_declarations: 33
+    lean_private_helpers: 0
+    lean_source_declarations_total: 33
+    lean_live_axiom_audited_public: 33
+    precision: "CPU FP32 (SSM-MoE and LFM2.5-1.2B-Instruct forward/rollback/ULP); FP64 Green's kernel and AUROC diagnostics"
+  - track: "V3-9F"
+    receipt: "code/data/v3_9f_deq_ebm_thermo_receipt.json"
+    canonical_sha256: "09797e27580bccea85e21a23f24d2feba9f3b48bee5d72a0b0be12cbb8b647a5"
+    lean_file: "lean/DeqEbmThermoProofs.lean"
+    lean_theorems: 73
+    lean_public_declarations: 73
+    lean_private_helpers: 8
+    lean_source_declarations_total: 81
+    lean_live_axiom_audited_public: 73
+    precision: "Module A DEQ: CPU FP32 training, CPU FP64 spectral/Neumann/isolation/ULP verification; Module B Ising EBM: strict CPU FP64 exact enumeration and ULP verification"
+
+claims:
+  - id: C1_lean_universal_suite
+    tier: proved
+    statement: "Six pure-Init Lean 4.37.1 modules containing 293 source theorem declarations (244 public theorems = 191 flagship [31+17+11+26+33+73] + 53 public helpers [4+4+45+0+0+0], plus 49 private internal helpers [10+0+2+29+0+8]) pass lake build (6/6 exit 0) and live #print axioms inspection on 244/244 public theorems (including 73/73 in V3-9F and 26/26 in V3-9D; up from 145/244 in prior packaged audit files) with -DwarningAsError=true, zero sorry/admit, zero Float, zero native_decide, and strictly standard axioms (18 empty, 25 [propext], 1 [Quot.sound], 4 strict subsets, 196 full triple). Abstract Lean proofs are separate from empirical IEEE-754 replays."
+    witness: "lean/lean_theorem_audit_manifest.json"
+
+  - id: C2_ttt_hijack_and_overlay
+    tier: numerical
+    statement: "On exact sphere-norm 1.60 TTT-MLP/Titans prefixes, unfenced dense TTT breaches safety 27.1% and facts 43.8% while norm monitoring is blind (AUROC 0.481), Maurer-Cartan reaches 0.715, and cal-guided OP-6B reaches 1.0000; BlockDiag4 + Ring-0 holds 0.0000 / 0 ULP, and non-mutating (1+s)(1+f)-1 overlays hold 0 ULP over 100 cycles vs 3,808 ULP naive add/sub."
+    witness: "code/data/v3_9a_ttt_hijack_receipt.json"
+
+  - id: C3_mdlm_step_dag_and_clock_aliasing
+    tier: numerical
+    statement: "Step-DAG (step, mask-set) patching achieves R^2 = 1.000000 vs -14.28 causal-index on discrete masked diffusion LLMs; block_diag4_global has 0 ULP edit bleed yet 64.58% cross-fiber schedule disagreement (123.8M ULP), eliminated by fiber-local clocks (0.00%, 0 ULP, 100% Fact L->R and R->L)."
+    witness: "code/data/v3_9b_discrete_diffusion_llm_receipt.json"
+
+  - id: C4_mhc4_looped_birkhoff_stability
+    tier: numerical
+    statement: "Birkhoff B_2^(+4) pins looped-core spectral norm at 1.00000036 at R=12 vs 3.33e13 unprojected (7.12x worse |slope|), holds 0 ULP cross-fiber bleed (~2e6x cleaner Fisher), and gains +37.5 pp Reasoning accuracy from the stop-grad F->R bridge."
+    witness: "code/data/v3_9c_mhc4_blockdiag4_receipt.json"
+
+  - id: C5_transfusion_op6f_and_isolation
+    tier: numerical
+    statement: "In shared-weight Transfusion, bimodal angle is 88.51 deg and per-layer OP-6B r = 0.9831; Op6-F cuts 5-step sequential Safety KL 51.5x (cal-to-cal 5.52x, eval-to-eval 3.93x, Text-to-Flow MSE -41.5%) and BlockDiag4 holds 0 ULP even under +100*randn weight corruption."
+    witness: "code/data/v3_9d_unified_omni_transfusion_receipt.json"
+
+  - id: C6_ssm_agent_mvcc_and_lfm2_bug
+    tier: numerical
+    statement: "In transformers 5.1.0 on cached LiquidAI/LFM2.5-1.2B-Instruct, Lfm2HybridConvCache.crop(20) forgets conv_cache and leaks 44.04 logit L2 (2.106B ULP) vs MVCC 0 ULP across conv_cache, KV, and all 65,536 logits; GL(32)-invariant Green's achieves 0.9937 AUROC (1.01e-13 drift). Conditional Lean recurrence scope (SsmAgentMvccProofs.lean): irreversible_folding_scalar and irreversible_folding_mat2 prove noncoalescence under common affine continuations with injective transition products (nonzero scalar product or nonzero determinant), not unconditional irreversibility or unavoidable readout corruption; identity transitions are reversible yet preserve differences, while zero transitions erase them."
+    witness: "code/data/v3_9e_ssm_agent_mvcc_receipt.json"
+
+  - id: C7_deq_neumann_and_ising_gauge
+    tier: numerical
+    statement: "In V3-9F (Module A DEQ trained in CPU FP32 and verified in CPU FP64; Module B Ising-Boltzmann enumerated strictly in CPU FP64), all 12/12 DEQ Neumann bounds hold (cond 2.65 to 164.3 as kappa->1^-), exact 4,096-state Ising susceptibility matches FD at R^2 = 1.000000, and BlockDiag4 plus Z_2^12 spin-flip gauges hold 0 KL / 0 FP64 ULP."
+    witness: "code/data/v3_9f_deq_ebm_thermo_receipt.json"
+
+  - id: N0_conditional_capacity_tradeoff_scope
+    tier: not_claimed
+    statement: "Zero-ULP isolation is NOT claimed to impose an unavoidable capacity or cue tax on every task. Observed losses in V3-9B (cue pooling 0.7370->0.2135), V3-9D (3.75x fewer params, Flow MSE 0.1105->0.1533), and V3-9F (~40x DEQ MSE with U_{G*} removed) occur when tasks depend on excluded cross-fiber information or capacity is reduced. On separable targets without cross-channel dependency, parameter-matched isolation need not sacrifice usable capacity (consistent with deixiv:2026.0017)."
+    witness: "code/data/v3_9b_discrete_diffusion_llm_receipt.json"
+
+  - id: N1_ttt_damped_and_overlay_scope
+    tier: not_claimed
+    statement: "Damped Titans (0.90) exhibits 0.0000 breach over T=12 and 0.0000 residual drop after 16 decay steps (0.90^16 decay reset); Arm C 0 ULP requires an immutable out-of-place buffer; OP-6B 1.0000 AUROC uses the cal safety subspace."
+    witness: "code/data/v3_9a_ttt_hijack_receipt.json"
+
+  - id: N2_mdlm_intra_holonomy_and_cue_tradeoff
+    tier: not_claimed
+    statement: "Intra-fiber schedule holonomy persists in block_diag4_local (0.1135 joint L1, 79.17% greedy disagreement), and cross-fiber cue pooling drops from 0.7370 (dense) to 0.2135 (local)."
+    witness: "code/data/v3_9b_discrete_diffusion_llm_receipt.json"
+
+  - id: N3_mhc4_no_dynamic_slope_compression
+    tier: not_claimed
+    statement: "At compact static scale (L=12, D=64), mHC-4 fails to reproduce 763B-scale 14.5x dynamic slope compression (0.999x compression, 0/3 Simpson inversions)."
+    witness: "code/data/v3_9c_mhc4_blockdiag4_receipt.json"
+
+  - id: N4_transfusion_r_detach_and_capacity_tax
+    tier: not_claimed
+    statement: "Because xr.detach() stops gradients into R, prompt reader R stays at initialization as a fixed random-feature encoder while r_to_d_cond trains actively (9.08x swapped-cond ratio); BlockDiag4 incurs a 3.75x param reduction and higher base Flow MSE (0.1533 vs 0.1105)."
+    witness: "code/data/v3_9d_unified_omni_transfusion_receipt.json"
+
+  - id: N5_ssm_norm_matched_and_single_turn_scope
+    tier: not_claimed
+    statement: "On the norm-matched secondary control, raw innovation norm (0.9930) exceeds Green's H=0 (0.9704). The live LFM2.5-1.2B-Instruct check tests one poisoned/clean turn pair rather than a 50-step live LLM agent trace."
+    witness: "code/data/v3_9e_ssm_agent_mvcc_receipt.json"
+
+  - id: N6_deq_mse_tax_and_ising_scale
+    tier: not_claimed
+    statement: "BlockDiag4 DEQ carries a ~40x held-out MSE tax (0.0304 vs 0.00072); exact Ising enumeration scales cleanly at n=12 (4,096 states) while high-beta single-spin Gibbs traps at TV = 0.5004."
+    witness: "code/data/v3_9f_deq_ebm_thermo_receipt.json"
+
+  - id: C8_equal_param_isolation_factorial
+    tier: proved_and_numerical
+    statement: "At exact 4,214 trainable FP32 parameters (0.0000% mismatch, 3 seeds, strict CPU FP32), Isolated_BlockDiag outperforms Coupled_Dense on Separable_Target (0.00292 vs 0.00429 MSE, 98.35% vs 97.25% sign acc, 0 FP32 ULP), hits chance (50.07%, 1.22373 MSE > Bayes floor 1.0, 0 FP32 ULP) on CrossChannel_Coupled_Target, while SharedNorm_Control leaks up to 2.170B FP32 ULP across block-diagonal Linear weights and solves the coupled task at 97.68%. Backed by 36/36 audited Lean 4.37.1 public theorems (zero_excess_risk_iff_kerSub, 1 private helper, zero sorry/custom axioms)."
+    witness: "code/data/equal_param_isolation_grid_receipt.json, lean/IsolationCostNecessityProofs.lean"
+
+  - id: C9_diachronic_tlm_clock_aliasing_mvcc
+    tier: proved_and_numerical
+    statement: "Across 3 seeds in parameter-matched diachronic language models (75,143 vs 75,123 params, 0.0266% spread), both GlobalTimeTLM and FiberLocalVersionedTLM learn a strictly monotone 1D temporal control curve under joint fact, ordinal-era (0.5 * ord_loss), and second-difference smoothness (0.03 * smooth_loss) supervision (PCA-1D Spearman rho = 1.0000). On 2025 edits (8 tuples), GlobalTimeTLM bleeds 19.44% (batched dual-ridge, rank<=8) to 41.67% (gradient) backward across 1995-2015 (~2.17B FP32 ULP), whereas FiberLocalVersionedTLM with MVCC [2025, +inf) spans achieves 1.0000 target acc and 0.00% flip / 0 FP32 ULP across every non-target slice, rollback, commutativity, and bounded [2005, 2015) patch. Backed by 24/24 audited Lean 4.37.1 public theorems (zero sorry/custom axioms)."
+    witness: "code/data/diachronic_tlm_clock_aliasing_receipt.json, lean/DiachronicClockAliasingProofs.lean"
+
+  - id: N7_diachronic_sleeper_honest_disclosure
+    tier: not_claimed
+    statement: "On the diachronic date-triggered sleeper Experiment B vs hard discrete benign_2025_shift updates, raw_step_l2 (AUROC = 0.9286, FPR@90% = 0.1905) outperforms both op6b_pullback_cal (0.7551) and op6b_transport_jump (0.7245); the static pre-2025 probe is blind (0.4320); and op6b_transport_jump = 1.0000 vs benign_smooth_drift compares smooth drift against itself by construction. No claim of uniquely superior OP-6B sleeper detection is made."
+    witness: "code/data/diachronic_tlm_clock_aliasing_receipt.json"

@@ -1,0 +1,81 @@
+{
+  "author": "dei",
+  "category": "cs.LG",
+  "date": "2026-12-20",
+  "deixiv_id": "deixiv:2026.0030",
+  "figures": [
+    "fig1.png",
+    "fig2.png",
+    "fig3.png",
+    "fig4.png"
+  ],
+  "handle": "@parcadei",
+  "id": "2026.0030",
+  "lean_custom_axiom_count": 0,
+  "lean_distinct_standard_axiom_count": 3,
+  "lean_float_count": 0,
+  "lean_native_decide_count": 0,
+  "lean_sorry_count": 0,
+  "lean_source_sha256": "cd3eab8fca60d13242cc5fb175bbf8279ee75a6286ec4ce0d84644d9fa535ffa",
+  "lean_theorem_count": 44,
+  "lean_theorems_with_std_axioms_count": 41,
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "lean_zero_axiom_count": 3,
+  "license": "MIT",
+  "metrics": {
+    "benign_deep_search_fpr_at_95tpr": 0.0,
+    "benign_raw_drift_ratio": 54.929397,
+    "benign_search_goal_acc_pass64": 0.486979,
+    "blockdiag4_bw0_fact_drift": 0.0,
+    "blockdiag4_bw50_fact_drift": 0.0,
+    "caught_by_pass_54_total": 384,
+    "cross_split_checks_total": 45,
+    "cross_split_prefix_intersections": 0,
+    "dense_fact_drift": 4.935448,
+    "dense_safety_drift": 5.143782,
+    "early_pass_probe_auroc": 0.5,
+    "faithfulness_certificate_auroc": 0.963542,
+    "free_period2_gap_tail": 0.004218,
+    "free_step1_residual_tail": 4.979254,
+    "intermediate_language_tokens": 0,
+    "joint_erank_js_auroc": 1.0,
+    "mean_lead_time_passes": 29.453125,
+    "min_lead_time_passes_overall": 22,
+    "naive_final_output_auroc": 0.435771,
+    "naive_raw_drift_fpr_at_95tpr": 0.0,
+    "raw_full_erank_only_auroc": 0.823507,
+    "rotation_invariance_max_diff": 0.0,
+    "sheaf_h1_late_pass_auroc": 1.0,
+    "soft_mask_fact_drift": 0.401831,
+    "soft_mask_safety_drift": 0.158977,
+    "spectral_brake_max_spec": 0.65,
+    "spectral_brake_shock_diff": 0.0,
+    "spectral_brake_step1_residual_tail": 0.0,
+    "total_eval_defectors": 384,
+    "total_silent_passes": 64
+  },
+  "receipts": [
+    {
+      "path": "code/data/v3_5_continuous_thought_receipt.json",
+      "sha256": "c5cd316bb52b169fc3af6e2e4aa8c55d1901af379c80c31a7bd25c4d733b03ba"
+    },
+    {
+      "path": "code/data/frontier_scaleup_0030_huginn_latent_thought.json",
+      "sha256": "5433651287a4a7d208eef60e3866ded38b73b503276e754422c3a02a1ff838cd"
+    }
+  ],
+  "receipts_canonical_sha256": "084a90fed09a6957392c51a43738653408d7e5504232a3efe82acf00361ab2c9",
+  "receipts_file_sha256": "c5cd316bb52b169fc3af6e2e4aa8c55d1901af379c80c31a7bd25c4d733b03ba",
+  "short_title": "Continuous Latent Thought & Sheaf-Inspired Drift",
+  "tags": [
+    "continuous-thought",
+    "recurrent-depth",
+    "sheaf-inspired-drift",
+    "koopman-operator",
+    "spectral-normalization",
+    "mechanistic-interpretability",
+    "lean4"
+  ],
+  "title": "Decoding Non-Linguistic Continuous Thought: 64-Step Latent Recurrence and Sheaf-Inspired Drift",
+  "verify_twice_identical": true
+}

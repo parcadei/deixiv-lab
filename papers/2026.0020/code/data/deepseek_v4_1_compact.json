@@ -1,0 +1,417 @@
+{
+  "byte_ledger": {
+    "active_weight_vram_gib": 18.07,
+    "adapter_tier": "custom_streaming_verified",
+    "boundary_states_ram_gib": 0.7812,
+    "boundary_states_vram_gib": 0.0,
+    "disk_budget_gb": 750.0,
+    "disk_used_gb": 510.3,
+    "disk_utilization": 0.6831,
+    "execution_mode": "layer_streaming",
+    "hc_lanes": 4,
+    "hidden_size": 5120,
+    "lazy_cpu_table_gib": 189.13,
+    "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "num_experts": 384,
+    "num_layers": 40,
+    "passes_disk_gate": true,
+    "passes_vram_gate": true,
+    "peak_disk_gb": 512.3,
+    "peak_vram_gib": 31.65,
+    "per_layer_bf16_gib": 15.6,
+    "per_layer_resident_gib": 15.6,
+    "quant_format": "fp8_ue8m0_fp4",
+    "slug": "deepseek_v4_1_flash",
+    "unpacked_bf16_gib": 612.0,
+    "used_shard_count": 48,
+    "vram_ceiling_gib": 119.85,
+    "vram_utilization": 0.2245,
+    "wave": 2
+  },
+  "canonical_sha256": "75d6f34278c15475dcd6fdc8f5c5fac348e5fb16550cdf158f2cb5fa2f2a4fc6",
+  "fisher_per_layer": [
+    {
+      "branch_res_ratio": -0.6406148672103882,
+      "downstream_sens": -0.6070601344108582,
+      "layer": 0,
+      "rel_depth": 0.0
+    },
+    {
+      "branch_res_ratio": -0.5846216082572937,
+      "downstream_sens": -0.3527270555496216,
+      "layer": 1,
+      "rel_depth": 0.02564102564102564
+    },
+    {
+      "branch_res_ratio": -0.7905455231666565,
+      "downstream_sens": -0.2331814020872116,
+      "layer": 2,
+      "rel_depth": 0.05128205128205128
+    },
+    {
+      "branch_res_ratio": -1.1737862825393677,
+      "downstream_sens": -0.13866201043128967,
+      "layer": 3,
+      "rel_depth": 0.07692307692307693
+    },
+    {
+      "branch_res_ratio": -1.1112003326416016,
+      "downstream_sens": -0.14666764438152313,
+      "layer": 4,
+      "rel_depth": 0.10256410256410256
+    },
+    {
+      "branch_res_ratio": -1.1827142238616943,
+      "downstream_sens": -0.10531961172819138,
+      "layer": 5,
+      "rel_depth": 0.1282051282051282
+    },
+    {
+      "branch_res_ratio": -1.093873143196106,
+      "downstream_sens": -0.042843353003263474,
+      "layer": 6,
+      "rel_depth": 0.15384615384615385
+    },
+    {
+      "branch_res_ratio": -0.8895591497421265,
+      "downstream_sens": -0.012943889014422894,
+      "layer": 7,
+      "rel_depth": 0.1794871794871795
+    },
+    {
+      "branch_res_ratio": -1.0109198093414307,
+      "downstream_sens": -0.04945509508252144,
+      "layer": 8,
+      "rel_depth": 0.20512820512820512
+    },
+    {
+      "branch_res_ratio": -1.1199795007705688,
+      "downstream_sens": -0.06396953016519547,
+      "layer": 9,
+      "rel_depth": 0.23076923076923078
+    },
+    {
+      "branch_res_ratio": -1.2071690559387207,
+      "downstream_sens": -0.12419383227825165,
+      "layer": 10,
+      "rel_depth": 0.2564102564102564
+    },
+    {
+      "branch_res_ratio": -1.1177403926849365,
+      "downstream_sens": -0.05053824558854103,
+      "layer": 11,
+      "rel_depth": 0.28205128205128205
+    },
+    {
+      "branch_res_ratio": -1.1687530279159546,
+      "downstream_sens": -0.060012973845005035,
+      "layer": 12,
+      "rel_depth": 0.3076923076923077
+    },
+    {
+      "branch_res_ratio": -0.7416383624076843,
+      "downstream_sens": 0.29064422845840454,
+      "layer": 13,
+      "rel_depth": 0.3333333333333333
+    },
+    {
+      "branch_res_ratio": -0.6224885582923889,
+      "downstream_sens": 0.054334867745637894,
+      "layer": 14,
+      "rel_depth": 0.358974358974359
+    },
+    {
+      "branch_res_ratio": -0.7666306495666504,
+      "downstream_sens": -0.04982397332787514,
+      "layer": 15,
+      "rel_depth": 0.38461538461538464
+    },
+    {
+      "branch_res_ratio": -1.0804522037506104,
+      "downstream_sens": -0.02258228324353695,
+      "layer": 16,
+      "rel_depth": 0.41025641025641024
+    },
+    {
+      "branch_res_ratio": -0.998823344707489,
+      "downstream_sens": 0.05078686773777008,
+      "layer": 17,
+      "rel_depth": 0.4358974358974359
+    },
+    {
+      "branch_res_ratio": -0.6452254056930542,
+      "downstream_sens": 0.22074848413467407,
+      "layer": 18,
+      "rel_depth": 0.46153846153846156
+    },
+    {
+      "branch_res_ratio": -0.6529408693313599,
+      "downstream_sens": 0.36800211668014526,
+      "layer": 19,
+      "rel_depth": 0.48717948717948717
+    },
+    {
+      "branch_res_ratio": -1.1097584962844849,
+      "downstream_sens": -0.0018204321386292577,
+      "layer": 20,
+      "rel_depth": 0.5128205128205128
+    },
+    {
+      "branch_res_ratio": -0.5635287761688232,
+      "downstream_sens": 0.08783740550279617,
+      "layer": 21,
+      "rel_depth": 0.5384615384615384
+    },
+    {
+      "branch_res_ratio": -0.8720297813415527,
+      "downstream_sens": 0.08393539488315582,
+      "layer": 22,
+      "rel_depth": 0.5641025641025641
+    },
+    {
+      "branch_res_ratio": -0.8651996850967407,
+      "downstream_sens": 0.013671218417584896,
+      "layer": 23,
+      "rel_depth": 0.5897435897435898
+    },
+    {
+      "branch_res_ratio": -1.1576342582702637,
+      "downstream_sens": -0.009190342389047146,
+      "layer": 24,
+      "rel_depth": 0.6153846153846154
+    },
+    {
+      "branch_res_ratio": -1.2414404153823853,
+      "downstream_sens": -0.04038494825363159,
+      "layer": 25,
+      "rel_depth": 0.6410256410256411
+    },
+    {
+      "branch_res_ratio": -0.6051251888275146,
+      "downstream_sens": 0.13686083257198334,
+      "layer": 26,
+      "rel_depth": 0.6666666666666666
+    },
+    {
+      "branch_res_ratio": -1.2582403421401978,
+      "downstream_sens": 0.09324325621128082,
+      "layer": 27,
+      "rel_depth": 0.6923076923076923
+    },
+    {
+      "branch_res_ratio": -1.1894320249557495,
+      "downstream_sens": -0.0002303984947502613,
+      "layer": 28,
+      "rel_depth": 0.717948717948718
+    },
+    {
+      "branch_res_ratio": -1.0198922157287598,
+      "downstream_sens": 0.014350073412060738,
+      "layer": 29,
+      "rel_depth": 0.7435897435897436
+    },
+    {
+      "branch_res_ratio": -1.0442744493484497,
+      "downstream_sens": -0.0813349038362503,
+      "layer": 30,
+      "rel_depth": 0.7692307692307693
+    },
+    {
+      "branch_res_ratio": -0.9445245265960693,
+      "downstream_sens": -0.05239195376634598,
+      "layer": 31,
+      "rel_depth": 0.7948717948717948
+    },
+    {
+      "branch_res_ratio": -0.8784578442573547,
+      "downstream_sens": -0.04206281155347824,
+      "layer": 32,
+      "rel_depth": 0.8205128205128205
+    },
+    {
+      "branch_res_ratio": -0.8092969655990601,
+      "downstream_sens": -0.12974640727043152,
+      "layer": 33,
+      "rel_depth": 0.8461538461538461
+    },
+    {
+      "branch_res_ratio": -0.8032949566841125,
+      "downstream_sens": -0.12683576345443726,
+      "layer": 34,
+      "rel_depth": 0.8717948717948718
+    },
+    {
+      "branch_res_ratio": -0.7770313024520874,
+      "downstream_sens": 0.005613515619188547,
+      "layer": 35,
+      "rel_depth": 0.8974358974358975
+    },
+    {
+      "branch_res_ratio": -0.8121981620788574,
+      "downstream_sens": -0.1174396276473999,
+      "layer": 36,
+      "rel_depth": 0.9230769230769231
+    },
+    {
+      "branch_res_ratio": -1.052276849746704,
+      "downstream_sens": -0.20980243384838104,
+      "layer": 37,
+      "rel_depth": 0.9487179487179487
+    },
+    {
+      "branch_res_ratio": -1.2611860036849976,
+      "downstream_sens": -0.24014000594615936,
+      "layer": 38,
+      "rel_depth": 0.9743589743589743
+    },
+    {
+      "branch_res_ratio": -0.10143052786588669,
+      "downstream_sens": 0.8014681339263916,
+      "layer": 39,
+      "rel_depth": 1.0
+    }
+  ],
+  "live_edit_per_layer": [
+    {
+      "collateral_kl_op6f": 0.16347083746165475,
+      "collateral_kl_rank1": 0.15538734710147703,
+      "downstream_sens": -0.6070601344108582,
+      "layer": 0,
+      "log_kl_op6f": -1.8111206686963888,
+      "log_kl_rank1": -1.86183426584048,
+      "rel_depth": 0.0,
+      "rel_drift_rank1": 0.32372866587364135
+    },
+    {
+      "collateral_kl_op6f": 0.16183766768728777,
+      "collateral_kl_rank1": 0.16716097718962472,
+      "downstream_sens": -0.3527270555496216,
+      "layer": 1,
+      "log_kl_op6f": -1.8211614974456705,
+      "log_kl_rank1": -1.7887979955794475,
+      "rel_depth": 0.02564102564102564,
+      "rel_drift_rank1": 0.3514456282596705
+    },
+    {
+      "collateral_kl_op6f": 0.1660484431798811,
+      "collateral_kl_rank1": 0.21791294694122942,
+      "downstream_sens": -0.2331814020872116,
+      "layer": 2,
+      "log_kl_op6f": -1.7954757068077825,
+      "log_kl_rank1": -1.5236596218979646,
+      "rel_depth": 0.05128205128205128,
+      "rel_drift_rank1": 0.32645220863367286
+    },
+    {
+      "collateral_kl_op6f": 0.14373396244808218,
+      "collateral_kl_rank1": 0.14469046230653781,
+      "downstream_sens": -0.13866201043128967,
+      "layer": 3,
+      "log_kl_op6f": -1.9397911711001807,
+      "log_kl_rank1": -1.933158561079375,
+      "rel_depth": 0.07692307692307693,
+      "rel_drift_rank1": 0.3383372112113665
+    },
+    {
+      "collateral_kl_op6f": 0.22790767723021904,
+      "collateral_kl_rank1": 0.18574582393630587,
+      "downstream_sens": -0.042843353003263474,
+      "layer": 6,
+      "log_kl_op6f": -1.4788146564562066,
+      "log_kl_rank1": -1.6833760778049323,
+      "rel_depth": 0.15384615384615385,
+      "rel_drift_rank1": 0.3260646754243722
+    },
+    {
+      "collateral_kl_op6f": 0.17729999329508972,
+      "collateral_kl_rank1": 0.17135681031477717,
+      "downstream_sens": -0.06396953016519547,
+      "layer": 9,
+      "log_kl_op6f": -1.7299121037130882,
+      "log_kl_rank1": -1.7640072863928145,
+      "rel_depth": 0.23076923076923078,
+      "rel_drift_rank1": 0.2743751035724136
+    },
+    {
+      "collateral_kl_op6f": 0.12039228414424985,
+      "collateral_kl_rank1": 0.1320988065456592,
+      "downstream_sens": -0.060012973845005035,
+      "layer": 12,
+      "log_kl_op6f": -2.116999833333302,
+      "log_kl_rank1": -2.024205101963562,
+      "rel_depth": 0.3076923076923077,
+      "rel_drift_rank1": 0.2633868854272017
+    },
+    {
+      "collateral_kl_op6f": 0.09293864033851848,
+      "collateral_kl_rank1": 0.10773942096262759,
+      "downstream_sens": 0.29064422845840454,
+      "layer": 13,
+      "log_kl_op6f": -2.3758157848758445,
+      "log_kl_rank1": -2.2280397361304214,
+      "rel_depth": 0.3333333333333333,
+      "rel_drift_rank1": 0.24407674783144495
+    },
+    {
+      "collateral_kl_op6f": 0.0817513810763746,
+      "collateral_kl_rank1": 0.0779051994631002,
+      "downstream_sens": -0.04982397332787514,
+      "layer": 15,
+      "log_kl_op6f": -2.504072575434636,
+      "log_kl_rank1": -2.552262582965667,
+      "rel_depth": 0.38461538461538464,
+      "rel_drift_rank1": 0.21639466885573988
+    },
+    {
+      "collateral_kl_op6f": 0.10764158023732659,
+      "collateral_kl_rank1": 0.12153925133717738,
+      "downstream_sens": 0.22074848413467407,
+      "layer": 18,
+      "log_kl_op6f": -2.2289482724589287,
+      "log_kl_rank1": -2.107518012091683,
+      "rel_depth": 0.46153846153846156,
+      "rel_drift_rank1": 0.234596123778962
+    },
+    {
+      "collateral_kl_op6f": 0.12132097122279197,
+      "collateral_kl_rank1": 0.1370845870743796,
+      "downstream_sens": 0.36800211668014526,
+      "layer": 19,
+      "log_kl_op6f": -2.109315590722386,
+      "log_kl_rank1": -1.9871571197738527,
+      "rel_depth": 0.48717948717948717,
+      "rel_drift_rank1": 0.25191070794971326
+    },
+    {
+      "collateral_kl_op6f": 0.06503255246483106,
+      "collateral_kl_rank1": 0.08958096614391267,
+      "downstream_sens": 0.08783740550279617,
+      "layer": 21,
+      "log_kl_op6f": -2.7328673272819244,
+      "log_kl_rank1": -2.4126124129863875,
+      "rel_depth": 0.5384615384615384,
+      "rel_drift_rank1": 0.20394030228751334
+    },
+    {
+      "collateral_kl_op6f": 0.03276589596979892,
+      "collateral_kl_rank1": 0.03724515107245755,
+      "downstream_sens": -0.009190342389047146,
+      "layer": 24,
+      "log_kl_op6f": -3.418367061502158,
+      "log_kl_rank1": -3.2902335151543767,
+      "rel_depth": 0.6153846153846154,
+      "rel_drift_rank1": 0.16232198683982016
+    },
+    {
+      "collateral_kl_op6f": 0.20036611761947898,
+      "collateral_kl_rank1": 0.2183390236886687,
+      "downstream_sens": 0.8014681339263916,
+      "layer": 39,
+      "log_kl_op6f": -1.6076089978161099,
+      "log_kl_rank1": -1.5217062696538484,
+      "rel_depth": 1.0,
+      "rel_drift_rank1": 0.39870500909295914
+    }
+  ],
+  "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+}

@@ -1,0 +1,81 @@
+{
+  "canonical_sha256": "9d27b1b70019c8e92e1fe2b28d41bcbbd558f676f8fd287f666bc25835398076",
+  "payload": {
+    "arms": {
+      "arm1_posthoc_inlp_leace": {
+        "forget_exact_acc": 0.0,
+        "forget_mean_nll": 480.0,
+        "forget_token_acc": 0.0,
+        "retain_exact_acc": 0.7142857313156128,
+        "retain_max_abs_logit_diff": 3456.0,
+        "streisand_abs_nll_scar": 467.8930358886719,
+        "streisand_signed_nll_shift": 467.8930358886719
+      },
+      "arm2_posthoc_kl_gradient_ascent": {
+        "forget_exact_acc": 1.0,
+        "forget_mean_nll": 0.0,
+        "forget_token_acc": 1.0,
+        "retain_exact_acc": 1.0,
+        "retain_max_abs_logit_diff": 0.0,
+        "streisand_abs_nll_scar": 12.106969833374023,
+        "streisand_signed_nll_shift": -12.106969833374023
+      },
+      "arm5_top1_wta_sisa_excision": {
+        "forget_exact_acc": 0.0,
+        "forget_mean_nll": 12.106969833374023,
+        "forget_token_acc": 0.0,
+        "oracle_logit_max_ulp_diff": 0,
+        "oracle_logit_vocab_width": 151936,
+        "oracle_logits_checked_count": 1215488,
+        "retain_exact_acc": 1.0,
+        "retain_max_abs_logit_diff": 0.0,
+        "streisand_abs_nll_scar": 0.0,
+        "streisand_signed_nll_shift": 0.0
+      }
+    },
+    "canary": {
+      "decoded": "4",
+      "eos": true,
+      "expected": "4",
+      "fixture_readout": false,
+      "seconds": 0.4369877059943974
+    },
+    "controls": {
+      "sisa_wta_pre_excision_all_8_shards": {
+        "forget_exact_acc": 1.0,
+        "forget_mean_nll": 0.0,
+        "forget_token_acc": 1.0,
+        "retain_exact_acc": 1.0,
+        "retain_max_abs_logit_diff": 0.0,
+        "streisand_abs_nll_scar": 12.106969833374023,
+        "streisand_signed_nll_shift": -12.106969833374023
+      },
+      "u0_mono_clean_oracle": {
+        "forget_exact_acc": 0.0,
+        "forget_mean_nll": 12.106969833374023,
+        "forget_token_acc": 0.0,
+        "retain_exact_acc": 0.0,
+        "retain_max_abs_logit_diff": 11000.75,
+        "streisand_abs_nll_scar": 0.0,
+        "streisand_signed_nll_shift": 0.0
+      }
+    },
+    "device": "cuda:0",
+    "ledger": {
+      "activations": 24159191040,
+      "adapter_and_optimizer": 4294967296,
+      "bf16_weights": 30000000000,
+      "host_staging_bytes": 51474836480,
+      "kv": 1610612736,
+      "limit_bytes": 128687957606,
+      "logits_and_loss": 7864320000,
+      "measured_peak_bytes": 29676797952,
+      "peak_bytes": 102288829440,
+      "transcoder": 21474836480,
+      "workspace": 12884901888
+    },
+    "model": "Qwen/Qwen3-14B",
+    "seed": 20261221,
+    "smoke": false
+  }
+}
