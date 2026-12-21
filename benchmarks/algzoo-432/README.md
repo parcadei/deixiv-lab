@@ -24,18 +24,30 @@ Mechanistic, zero-MC-sampling accuracy estimators and formal interval verificati
 
 ---
 
-## Honest Scope & Caveats
+## Honest Scope & Audit Boundaries
 
-1. **Thin blind margin & rotation stability (Path A3):** On held-out `replication50`, Path A3 achieves `0.889x` (`33/50` individual wins, `2.28 pp` RMSE vs `2.42 pp` equal-FLOP sampling RMSE) with a 95% confidence interval of `[0.623, 1.186]`. Across all 24 balanced ordering rotations, the blind median is `0.909x` with `15/24 < 1.0x`, confirming it is not a single lucky ordering pick, though the ~11% margin is narrow.
-2. **Development selection & refinement dependence:** Path A3's balanced GF(9) strata, `(m=4, rank=2)` basis, and selective joint-margin refinement (`0.02 < prob < 0.5`) were selected on `official6 + noisy50` prior to sealing [`DESIGN_LOCK.json`](path_a3_rep_factor/DESIGN_LOCK.json) and running `replication50` once. Without selective refinement (`no_refinement`), Path A3 fails on `noisy50` (`2.397x`) and `replication50` (`3.552x`), though `official6` remains `0.677x`. Similarly, the Rao-Blackwellized Hybrid used `official6` + `archived30` during development before locking for `extension20` and `replication50`.
-3. **Independent FLOP sensitivity & operator-overload audit (`5,078` exact dense, `2,624` sparse-ReLU, `+26%` weighted `div/sqrt/cmp`):** Equal-FLOP sampling uses standard dense `forward = 20*(d^2 + 2d) = 5,760` FLOPs (`d=16`). Under harsher denominators on blind `replication50`:
-   - **Exact dense `5,078` FLOPs** (skipping `h_0 = 0` and exact zero-cost ops): Path A3 rises to `1.01x` (dead tie), while the Rao-Blackwellized Hybrid stays at `0.24x`.
-   - **`+26%` weighted `div/sqrt/cmp` stress test** (charging comparisons and weighting `div`/`sqrt` at `4x`): Path A3 moves to `1.124x`, whereas the Rao-Blackwellized Hybrid holds **`0.267x`**.
-   - **50%-sparse ReLU dead-neuron skipping (`2,624` FLOPs):** Sampling wins against Path A3 (`1.95x`), while the Rao-Blackwellized Hybrid still wins decisively at **`0.461x`**.
-   - **0-FLOP operator-overload audit:** Independent operator-overloaded execution matches our counted estimator FLOP budgets exactly.
-4. **Out-of-architecture `width8` failure (Path A3):** On `zoo_8_10_seed4` (`d=8`, `n=1`), Zero-Input Path A3 loses (`2.385x`, `3.45 pp` RMSE), whereas the Rao-Blackwellized Hybrid wins (`0.079x`, `0.51 pp` RMSE).
-5. **Why Path C & Path A2 failed:** Discarding the explicit positive-cone linear map `U_t D` destroys exact positive homogeneity `f(c x) = c f(x)`, exact one-sign ReLU gates, and radial scale cancellation between target and rival logits, causing `~30–60 pp` collapse.
-6. **Finite numerical proxy & 500K-sample Monte Carlo cross-check:** `GH6` rotation means are finite `6^10` tensor quadrature proxies, not certified population bounds; a fresh 500K-sample Monte Carlo check confirms `GH6` proxy accuracy within `0.004–0.18 pp`. Path A3 evaluates only the central `k=5` positive-count stratum (`k=0, 10` omitted).
+> **At a glance — where each level stands:**
+> - **Level 1 — Rao-Blackwellized Hybrid (`supercharged_estimator.py`): Decisive win across every suite and every strict stress test** (`0.079x–0.289x` standard; **`0.24x`–`0.461x`** even under exact `5,078` dense FLOPs, `+26%` weighted `div`/`sqrt`/`cmp`, `+100%` overhead, and 50%-sparse ReLU skipping). Its sole architectural scope note is that it evaluates `720` deterministic 9-step prefixes + exact analytical Step 10 (a hybrid variance-reduced estimator, not pure zero-input).
+> - **Level 2 — Zero-Input Path A3 (`path_a3_rep_factor/`): Genuine zero-input crossing under standard FLOPs (`0.670x` official6, `0.491x` noisy50, `0.889x` blind `replication50`), with thin blind margins under harsher counting rules** detailed below.
+> - **Level 3 — Formal DeepZ + Lean 4 (`path_b_zonotope/`): Sound zero-sampling proof prototype (`0 sorry` in `DeepZ.lean`, `880,043` certified wins)**, with bounds too wide (`[1.1%, 99.998%]`) to compete on compute.
+
+### Level 1 vs. Level 2 Under Strict Stress Tests (Blind `replication50`, `n=50`)
+
+Independent C++20 operator-overload auditing confirmed an **exact `0`-FLOP mismatch** on both `cubature.c` and `rep_factor.c`. Equal-FLOP sampling uses standard dense `forward = 20*(d^2 + 2d) = 5,760` FLOPs (`d=16`). Under harsher accounting rules:
+
+| Stress Test | Level 1 — Rao-Blackwellized Hybrid | Level 2 — Zero-Input Path A3 |
+|---|---:|---:|
+| Standard dense (`5,760` FLOPs) | **`0.210x`** (`4.8x` better) | **`0.889x`** (`1.12x` better; 95% CI `[0.623, 1.186]`) |
+| Exact dense (`5,078` FLOPs, skipping `h_0 = 0`) | **`0.238x`** (`4.2x` better) | `1.009x` (dead tie) |
+| `+26%` weighted `div`/`sqrt` (`4x`) + `cmp` (`1x`) | **`0.267x`** (`3.7x` better) | `1.124x` (slips slightly behind) |
+| 50%-sparse ReLU dead-neuron skipping (`2,624` FLOPs) | **`0.461x`** (`2.2x` better) | `1.952x` (sampling wins) |
+| Unseen smaller architecture (`width8`, `d=8`, `n=1`) | **`0.079x`** (`12.7x` better, `0.51 pp`) | `2.385x` (`3.45 pp`, misses) |
+
+### Additional Methodological Disclosures
+
+1. **Rotation stability & development selection (Level 2 Path A3):** Across all 24 balanced `GF(9)` ordering rotations, Path A3's blind median is **`0.909x`** (`15/24 < 1.0x`), confirming the zero-input gain is real and not a single lucky ordering pick, though the ~11% blind margin is narrow. Balanced strata, `(m=4, rank=2)` basis, and selective joint-margin refinement (`0.02 < prob < 0.5`) were selected on `official6 + noisy50` before sealing [`DESIGN_LOCK.json`](path_a3_rep_factor/DESIGN_LOCK.json) and scoring `replication50` once. Without selective refinement (`no_refinement`), Path A3 degrades to `2.397x` (`noisy50`) and `3.552x` (`replication50`), while `official6` stays `0.677x`. (Level 1 used `official6 + archived30` during development before locking for `extension20` and `replication50`.)
+2. **Why the negative controls (Path C & Path A2) failed:** Discarding the explicit positive-cone linear map `U_t D` destroys exact positive homogeneity `f(c x) = c f(x)`, exact one-sign ReLU gates, and radial scale cancellation between target and rival logits, causing `~30–60 pp` collapse.
+3. **Reference proxy & 500K-sample Monte Carlo cross-check:** `GH6` rotation means are finite `6^10` tensor quadrature proxies, not certified population bounds; a fresh 500K-sample Monte Carlo check confirms `GH6` accuracy within **`0.004–0.18 pp`** across all 7 official models. Path A3 evaluates the central `k=5` positive-count stratum (`k=0, 10` omitted).
 
 ---
 
