@@ -1,0 +1,5476 @@
+{
+  "method": "Signed order-gap cone projection + Gaussian residual Price/Plackett closure + sequential Gaussian margin truncation",
+  "reproduce": "python3 -B orderstat_closure.py (C99 clang -std=c99 -O3 -march=native)",
+  "versions": {
+    "numpy": "2.3.4",
+    "scipy": "1.17.1",
+    "torch": "2.10.0"
+  },
+  "source_sha256": {
+    "orderstat_closure.py": "66f72e3b5d9937320f1372c4aeeb3d69aa683ceaf82eedede617a6e529cdb8c2",
+    "closure.c": "3d2acbcdf7a92cf4c71b0439408f163e6c0c64448518a22e8a7476d429a94200",
+    "gh6_references.json": "bfe403a6b6a87caf3d9f0d4ce30fe2fff411afc9c55809ffe8eb063161eb173e",
+    "SUPERCHARGED_RECEIPT.json": "a773f1180a5308e8a0c6c1d3f8fe947de1395864a4bb77c7de5d829dad7668b2"
+  },
+  "prefix_input_evaluations": 0,
+  "inputs": "No RNN point evaluations, input samples, simplex or mean-prefix passes. Only integer order/sign labels, analytic moment tables and weights. RNG solely for model generation.",
+  "protocol": "6 official + width8; 50 iid Gaussian perturbations of example per default_rng seed 2026/2027. Float64 ih,hh,oh order, cycle sigmas .005/.01/.02/.03/.05 ten times. All 107 weight digests and GH6 triples verified against SUPERCHARGED.",
+  "selection": "Exploratory on official6 and noisy50: considered scale choices, margin transforms and discrete rank designs. No regression or label correction. Fixed 90-cell method and diagnostics before scoring replication50 (2027); no selection on it. Width8 out of architecture, n=1.",
+  "reference": "Arithmetic mean of existing GH6 rotations 7,11,13 per model. These are finite numerical proxies without certified error bars, not population truth.",
+  "basis": "For k positives and an ordered permutation, D consists of ascending spacings from zero of k positive and 10-k negative magnitudes. D has 10 continuous coordinates. Compute E[D] and Cholesky of E[DD^T] from half-normal one/two-rank densities by universal 80-point Gauss-Legendre on [0,10] and [0,x].",
+  "strata": "Integrate all 90 ordered top pairs equally. Assign one of 90 permuted Binomial(10,1/2) midpoint quantiles per pair; cyclic zigzag tail-rank assignment. Approximate sign-count and remaining rank sum, not within-cone point cubature. Omits k=0,10 in primary; counts and lower ranks coupled to positions.",
+  "recurrence": "Start U=R=0. Each step maps U to W_hh U + W_ih times signed gap incidence and R to W_hh R W_hh^T. For row z=gD+r and S=|g|D, a=E[zS]/E[S^2], b^2=E[(z-aS)^2]. Approximate z/S as Gaussian under S^2 tilt. Set h row coefficients to Phi(t)g + phi(t)b |g|/||S||_2, t=a||S||_2/b. One-sign rows exact at zero residual. Model remaining error as centered and independent of D.",
+  "residual": "Use exact univariate Gaussian ReLU formula. R'ij=p_i p_j R_ij + b_i b_j integral_0^rho (rho-u) phi2(t_i,t_j;u)du. rho from centered-on-scale residuals z-aS in raw L2. 8-node endpoint-smoothed Legendre, not exact numerical integration. Cross-row Gaussian coupling under different tilts is approximate.",
+  "readout": "For each target-minus-rival margin gD+r use mean g E[D]. Approximate covariance by Gram of (g-lambda |g|)D plus mapped R. lambda=(sqrt(P)-sqrt(N))/(sqrt(P)+sqrt(N)), P,N expected positive/negative coefficient sums on D. This heuristic suppresses radial spread; not a true centered covariance. Multiply conditional Gaussian positive-tail masses, updating remaining moments after each most restrictive margin; not an exact 9D orthant integral. Strict ties lose.",
+  "accounting": "Source-level model-dependent FP64: +,-,*,/,neg,abs,sqrt=1; FMA=2. Comparisons, min/max, indexing, memory and integer work free. Phi plus derivative 51 interior, 0 outside +/-9; Price 3+13q per pair plus 19 per exp below cutoff 40. Dynamic skips charged as executed. Universal tables/rank labels, generating weights, validation, scoring and independent diagnostic runs excluded from primary. Each diagnostic reports its own full cost.",
+  "criterion": "forward=20*(d^2+2d); N_eq=flops/forward. MSE_ratio=mean((estimate-p)^2)/mean(p*(1-p)/N_eq); lower is better, threshold 1.",
+  "diagnostic_definitions": {
+    "all_counts990": "Exact binomial weights; one tail permutation per count/pair.",
+    "price32": "Only increase Price quadrature 8 to 32.",
+    "shared_scale": "Replace gate scale |g|D by sum(D), keep exact one-sign shortcuts at zero variance.",
+    "raw_margin": "Use ordinary centered moment covariance for final Gaussian margins."
+  },
+  "summaries": {
+    "official6": {
+      "n": 6,
+      "mean_flops": 12954888.5,
+      "mean_N_eq": 2249.1125868055556,
+      "bias": 0.00013004460054270398,
+      "RMSE": 0.009191180147585265,
+      "MSE_mech": 8.44777925053655e-05,
+      "sampling_RMSE": 0.005727337149938658,
+      "MSE_equal_FLOP_sampling": 3.280239082906746e-05,
+      "MSE_ratio": 2.575354733914897,
+      "RMSE_gap": 0.0034638429976466076,
+      "individual_wins": 4,
+      "max_abs_change_from_primary": 0.0
+    },
+    "noisy50": {
+      "n": 50,
+      "mean_flops": 14045362.12,
+      "mean_N_eq": 2438.430923611111,
+      "bias": 0.005430557964790186,
+      "RMSE": 0.020482565594683477,
+      "MSE_mech": 0.00041953549334051136,
+      "sampling_RMSE": 0.009013824461391652,
+      "MSE_equal_FLOP_sampling": 8.124903142078253e-05,
+      "MSE_ratio": 5.163575319043117,
+      "RMSE_gap": 0.011468741133291825,
+      "individual_wins": 16,
+      "max_abs_change_from_primary": 0.0
+    },
+    "replication50": {
+      "n": 50,
+      "mean_flops": 13908289.32,
+      "mean_N_eq": 2414.6335625,
+      "bias": 0.005421336470952305,
+      "RMSE": 0.020947963167562464,
+      "MSE_mech": 0.0004388171608695536,
+      "sampling_RMSE": 0.009140110534035992,
+      "MSE_equal_FLOP_sampling": 8.354162057439572e-05,
+      "MSE_ratio": 5.252677142871281,
+      "RMSE_gap": 0.011807852633526471,
+      "individual_wins": 17,
+      "max_abs_change_from_primary": 0.0
+    },
+    "width8": {
+      "n": 1,
+      "mean_flops": 4539442.0,
+      "mean_N_eq": 2837.15125,
+      "bias": -0.05097197451638602,
+      "RMSE": 0.05097197451638602,
+      "MSE_mech": 0.002598142186099106,
+      "sampling_RMSE": 0.00928508342818904,
+      "MSE_equal_FLOP_sampling": 8.621277426843074e-05,
+      "MSE_ratio": 30.136394613744496,
+      "RMSE_gap": 0.04168689108819698,
+      "individual_wins": 0,
+      "max_abs_change_from_primary": 0.0
+    }
+  },
+  "diagnostics": {
+    "all_counts990": {
+      "official6": {
+        "n": 6,
+        "mean_flops": 143774758.5,
+        "mean_N_eq": 24960.895572916666,
+        "bias": -0.0004044811532323278,
+        "RMSE": 0.007125619500568288,
+        "MSE_mech": 5.077445326687906e-05,
+        "sampling_RMSE": 0.0017202696168451285,
+        "MSE_equal_FLOP_sampling": 2.9593275546404852e-06,
+        "MSE_ratio": 17.15742929073879,
+        "RMSE_gap": 0.005405349883723159,
+        "individual_wins": 2,
+        "max_abs_change_from_primary": 0.011035890601906573
+      },
+      "noisy50": {
+        "n": 50,
+        "mean_flops": 153727767.78,
+        "mean_N_eq": 26688.848572916668,
+        "bias": 0.0076808271616960536,
+        "RMSE": 0.01927405106782055,
+        "MSE_mech": 0.00037148904456495456,
+        "sampling_RMSE": 0.002719602474411358,
+        "MSE_equal_FLOP_sampling": 7.396237618824382e-06,
+        "MSE_ratio": 50.22675902400254,
+        "RMSE_gap": 0.016554448593409193,
+        "individual_wins": 1,
+        "max_abs_change_from_primary": 0.02573483429174578
+      },
+      "replication50": {
+        "n": 50,
+        "mean_flops": 152381172.56,
+        "mean_N_eq": 26455.064680555555,
+        "bias": 0.009681090307548844,
+        "RMSE": 0.01784271805872248,
+        "MSE_mech": 0.0003183625877230613,
+        "sampling_RMSE": 0.0027578812089331032,
+        "MSE_equal_FLOP_sampling": 7.605908762586315e-06,
+        "MSE_ratio": 41.85727145309658,
+        "RMSE_gap": 0.015084836849789375,
+        "individual_wins": 5,
+        "max_abs_change_from_primary": 0.034101785840450205
+      },
+      "width8": {
+        "n": 1,
+        "mean_flops": 47130688.0,
+        "mean_N_eq": 29456.68,
+        "bias": -0.04362974081640314,
+        "RMSE": 0.04362974081640314,
+        "MSE_mech": 0.001903554283706514,
+        "sampling_RMSE": 0.002881609692913354,
+        "MSE_equal_FLOP_sampling": 8.303674422292196e-06,
+        "MSE_ratio": 229.24240365159275,
+        "RMSE_gap": 0.04074813112348979,
+        "individual_wins": 0,
+        "max_abs_change_from_primary": 0.007342233699982881
+      }
+    },
+    "price32": {
+      "official6": {
+        "n": 6,
+        "mean_flops": 14995192.5,
+        "mean_N_eq": 2603.33203125,
+        "bias": 0.00013004835619741714,
+        "RMSE": 0.009191178799251888,
+        "MSE_mech": 8.447776771981738e-05,
+        "sampling_RMSE": 0.005319476615646499,
+        "MSE_equal_FLOP_sampling": 2.8296831464409928e-05,
+        "MSE_ratio": 2.985414385567108,
+        "RMSE_gap": 0.003871702183605389,
+        "individual_wins": 4,
+        "max_abs_change_from_primary": 9.964642888604658e-09
+      },
+      "noisy50": {
+        "n": 50,
+        "mean_flops": 20033576.4,
+        "mean_N_eq": 3478.0514583333334,
+        "bias": 0.005430556846368839,
+        "RMSE": 0.020482567017270477,
+        "MSE_mech": 0.00041953555161697645,
+        "sampling_RMSE": 0.007779040423802221,
+        "MSE_equal_FLOP_sampling": 6.051346991514903e-05,
+        "MSE_ratio": 6.93292835802082,
+        "RMSE_gap": 0.012703526593468257,
+        "individual_wins": 14,
+        "max_abs_change_from_primary": 3.153952871093324e-08
+      },
+      "replication50": {
+        "n": 50,
+        "mean_flops": 19632896.56,
+        "mean_N_eq": 3408.488986111111,
+        "bias": 0.0054213347879518295,
+        "RMSE": 0.020947961424230013,
+        "MSE_mech": 0.00043881708783102873,
+        "sampling_RMSE": 0.007875987555352484,
+        "MSE_equal_FLOP_sampling": 6.20311799720672e-05,
+        "MSE_ratio": 7.074137361704698,
+        "RMSE_gap": 0.01307197386887753,
+        "individual_wins": 13,
+        "max_abs_change_from_primary": 6.412041220205111e-08
+      },
+      "width8": {
+        "n": 1,
+        "mean_flops": 7163142.0,
+        "mean_N_eq": 4476.96375,
+        "bias": -0.05097197449127483,
+        "RMSE": 0.05097197449127483,
+        "MSE_mech": 0.002598142183539172,
+        "sampling_RMSE": 0.007391545690033239,
+        "MSE_equal_FLOP_sampling": 5.463494768784896e-05,
+        "MSE_ratio": 47.554583531101464,
+        "RMSE_gap": 0.04358042880124159,
+        "individual_wins": 0,
+        "max_abs_change_from_primary": 2.5111190904425484e-11
+      }
+    },
+    "shared_scale": {
+      "official6": {
+        "n": 6,
+        "mean_flops": 43661430.833333336,
+        "mean_N_eq": 7580.109519675926,
+        "bias": -0.30257334774350747,
+        "RMSE": 0.34832813534108475,
+        "MSE_mech": 0.12133248987019707,
+        "sampling_RMSE": 0.003135720282994877,
+        "MSE_equal_FLOP_sampling": 9.83274169318547e-06,
+        "MSE_ratio": 12339.639711504464,
+        "RMSE_gap": 0.3451924150580899,
+        "individual_wins": 0,
+        "max_abs_change_from_primary": 0.6369180527387422
+      },
+      "noisy50": {
+        "n": 50,
+        "mean_flops": 44050205.86,
+        "mean_N_eq": 7647.605184027777,
+        "bias": -0.11739147965699552,
+        "RMSE": 0.15825536656440403,
+        "MSE_mech": 0.025044761046433894,
+        "sampling_RMSE": 0.005044970479627281,
+        "MSE_equal_FLOP_sampling": 2.5451727140310716e-05,
+        "MSE_ratio": 984.0102759379239,
+        "RMSE_gap": 0.15321039608477674,
+        "individual_wins": 2,
+        "max_abs_change_from_primary": 0.34685607210050307
+      },
+      "replication50": {
+        "n": 50,
+        "mean_flops": 44057830.5,
+        "mean_N_eq": 7648.92890625,
+        "bias": -0.1164506083451959,
+        "RMSE": 0.15784146016925096,
+        "MSE_mech": 0.024913926548361238,
+        "sampling_RMSE": 0.0051035671283011135,
+        "MSE_equal_FLOP_sampling": 2.604639743307567e-05,
+        "MSE_ratio": 956.5210164812913,
+        "RMSE_gap": 0.15273789304094984,
+        "individual_wins": 1,
+        "max_abs_change_from_primary": 0.3504684642641587
+      },
+      "width8": {
+        "n": 1,
+        "mean_flops": 11691540.0,
+        "mean_N_eq": 7307.2125,
+        "bias": -0.050047549868805496,
+        "RMSE": 0.050047549868805496,
+        "MSE_mech": 0.0025047572478705733,
+        "sampling_RMSE": 0.005785637057419318,
+        "MSE_equal_FLOP_sampling": 3.347359616018367e-05,
+        "MSE_ratio": 74.82785046113283,
+        "RMSE_gap": 0.04426191281138618,
+        "individual_wins": 0,
+        "max_abs_change_from_primary": 0.000924424647580524
+      }
+    },
+    "raw_margin": {
+      "official6": {
+        "n": 6,
+        "mean_flops": 12958169.833333334,
+        "mean_N_eq": 2249.682262731482,
+        "bias": -0.11772045029216423,
+        "RMSE": 0.11840396214704069,
+        "MSE_mech": 0.014019498252117844,
+        "sampling_RMSE": 0.005726827356361954,
+        "MSE_equal_FLOP_sampling": 3.2796551569575646e-05,
+        "MSE_ratio": 427.4686691488413,
+        "RMSE_gap": 0.11267713479067873,
+        "individual_wins": 0,
+        "max_abs_change_from_primary": 0.12249040298899083
+      },
+      "noisy50": {
+        "n": 50,
+        "mean_flops": 14049859.26,
+        "mean_N_eq": 2439.2116770833336,
+        "bias": -0.027609258238414744,
+        "RMSE": 0.039827032227904124,
+        "MSE_mech": 0.0015861924960825138,
+        "sampling_RMSE": 0.009012418204520064,
+        "MSE_equal_FLOP_sampling": 8.122368189316463e-05,
+        "MSE_ratio": 19.52869482288268,
+        "RMSE_gap": 0.030814614023384063,
+        "individual_wins": 7,
+        "max_abs_change_from_primary": 0.0940301597428731
+      },
+      "replication50": {
+        "n": 50,
+        "mean_flops": 13911169.92,
+        "mean_N_eq": 2415.1336666666666,
+        "bias": -0.027931498309874233,
+        "RMSE": 0.03990555171345505,
+        "MSE_mech": 0.0015924530575552353,
+        "sampling_RMSE": 0.00913910149928332,
+        "MSE_equal_FLOP_sampling": 8.352317621420262e-05,
+        "MSE_ratio": 19.066002153357385,
+        "RMSE_gap": 0.03076645021417173,
+        "individual_wins": 10,
+        "max_abs_change_from_primary": 0.09286911358848793
+      },
+      "width8": {
+        "n": 1,
+        "mean_flops": 4534786.0,
+        "mean_N_eq": 2834.24125,
+        "bias": -0.05031769444412326,
+        "RMSE": 0.05031769444412326,
+        "MSE_mech": 0.002531870374172153,
+        "sampling_RMSE": 0.009289848841309532,
+        "MSE_equal_FLOP_sampling": 8.630129149438005e-05,
+        "MSE_ratio": 29.337572246378596,
+        "RMSE_gap": 0.04102784560281373,
+        "individual_wins": 0,
+        "max_abs_change_from_primary": 0.0006542800722627584
+      }
+    }
+  },
+  "checks": {
+    "fixed_class": 0.1,
+    "strict_tie": 0.0,
+    "positive_scaling_delta": 0.0,
+    "logit_translation_delta": 0.0,
+    "positive_count_histogram": [
+      0,
+      1,
+      4,
+      10,
+      19,
+      22,
+      19,
+      10,
+      4,
+      1,
+      0
+    ],
+    "example_all_counts_8_rotations": {
+      "estimate": 0.9531971106107943,
+      "flops": 1088023087
+    }
+  },
+  "outcome": {
+    "beats_all": false,
+    "interpretation": "Compare price32 shifts to RMSE, raw_margin and shared_scale to primary, and all_counts990 to sampling. These interventions measure sensitivity, not an irreducible lower bound. No population dominance claim."
+  },
+  "cases": [
+    {
+      "suite": "official6",
+      "name": "example_2nd_argmax",
+      "weights_sha256": "f8d3dc132faf534307ece33a56b9b3d8238975e4d7e59936ab2c5304c7fd2622",
+      "estimate": 0.952780551703227,
+      "ledger": {
+        "coefficient_map": 2636320,
+        "residual_map": 5555680,
+        "projection": 2056276,
+        "normal": 136731,
+        "price": 673783,
+        "margin": 1160353,
+        "aggregation": 180
+      },
+      "flops": 12219323,
+      "forward": 5760,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.9555406286425876,
+          "flops": 136076515
+        },
+        "price32": {
+          "estimate": 0.9527805572695283,
+          "flops": 14212952
+        },
+        "shared_scale": {
+          "estimate": 0.5583795623459583,
+          "flops": 44044407
+        },
+        "raw_margin": {
+          "estimate": 0.8423870409010773,
+          "flops": 12228775
+        }
+      },
+      "reference": 0.9539835490482423,
+      "rotated_GH6": [
+        0.9550561899994179,
+        0.9525293726405781,
+        0.954365084504731
+      ],
+      "N_eq": 2121.4102430555554,
+      "error": -0.0012029973450153886,
+      "sq_error": 1.4472026121140738e-06,
+      "sampling_mse": 2.0693280489837116e-05,
+      "MSE_ratio": 0.06993587183167134
+    },
+    {
+      "suite": "official6",
+      "name": "zoo_16_10_seed0",
+      "weights_sha256": "e91e0818438c27f7128023f4b9652404921645b703995eb2576dd599ac565e4b",
+      "estimate": 0.8963869164919165,
+      "ledger": {
+        "coefficient_map": 3005984,
+        "residual_map": 7102608,
+        "projection": 1605205,
+        "normal": 144789,
+        "price": 787702,
+        "margin": 1165971,
+        "aggregation": 180
+      },
+      "flops": 13812439,
+      "forward": 5760,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8942817964866131,
+          "flops": 152749218
+        },
+        "price32": {
+          "estimate": 0.8963869197549515,
+          "flops": 16139008
+        },
+        "shared_scale": {
+          "estimate": 0.7632248016940877,
+          "flops": 42153227
+        },
+        "raw_margin": {
+          "estimate": 0.775432858753021,
+          "flops": 13808929
+        }
+      },
+      "reference": 0.9090361276319775,
+      "rotated_GH6": [
+        0.9075126013610958,
+        0.9093856710191556,
+        0.9102101105156812
+      ],
+      "N_eq": 2397.9928819444444,
+      "error": -0.012649211140061012,
+      "sq_error": 0.0001600025424658436,
+      "sampling_mse": 3.448277387078263e-05,
+      "MSE_ratio": 4.640071679425254
+    },
+    {
+      "suite": "official6",
+      "name": "zoo_16_10_seed1",
+      "weights_sha256": "a5e1eed5d90f0ed00ac40280e83a052b4e4b9f84c6c6eb423b764446fc916a25",
+      "estimate": 0.8971904766625914,
+      "ledger": {
+        "coefficient_map": 2784544,
+        "residual_map": 6276512,
+        "projection": 1792767,
+        "normal": 133518,
+        "price": 723796,
+        "margin": 1164052,
+        "aggregation": 180
+      },
+      "flops": 12875369,
+      "forward": 5760,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8861545860606849,
+          "flops": 141539261
+        },
+        "price32": {
+          "estimate": 0.8971904768153223,
+          "flops": 15015523
+        },
+        "shared_scale": {
+          "estimate": 0.5762894600168446,
+          "flops": 43744462
+        },
+        "raw_margin": {
+          "estimate": 0.7859800609655877,
+          "flops": 12876889
+        }
+      },
+      "reference": 0.8796616061963984,
+      "rotated_GH6": [
+        0.8794113918133136,
+        0.8801046406238529,
+        0.8794687861520291
+      ],
+      "N_eq": 2235.3071180555557,
+      "error": 0.017528870466193003,
+      "sq_error": 0.0003072612998205733,
+      "sampling_mse": 4.735683250203828e-05,
+      "MSE_ratio": 6.488214764096575
+    },
+    {
+      "suite": "official6",
+      "name": "zoo_16_10_seed2",
+      "weights_sha256": "ca5362c9dd6cca257a52a0d2de40110154fe4ce49a39e4dad1c1482395cb6b58",
+      "estimate": 0.950461649565731,
+      "ledger": {
+        "coefficient_map": 2694624,
+        "residual_map": 5920768,
+        "projection": 2109032,
+        "normal": 128928,
+        "price": 640584,
+        "margin": 1160299,
+        "aggregation": 180
+      },
+      "flops": 12654415,
+      "forward": 5760,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.9532445381294439,
+          "flops": 140503854
+        },
+        "price32": {
+          "estimate": 0.9504616501598957,
+          "flops": 14548746
+        },
+        "shared_scale": {
+          "estimate": 0.31354359682698874,
+          "flops": 44534993
+        },
+        "raw_margin": {
+          "estimate": 0.8290440632454107,
+          "flops": 12664380
+        }
+      },
+      "reference": 0.9469032184066078,
+      "rotated_GH6": [
+        0.9469634785089389,
+        0.945925543501924,
+        0.9478206332089608
+      ],
+      "N_eq": 2196.9470486111113,
+      "error": 0.003558431159123132,
+      "sq_error": 1.2662432314218398e-05,
+      "sampling_mse": 2.2885173044839985e-05,
+      "MSE_ratio": 0.553302886956909
+    },
+    {
+      "suite": "official6",
+      "name": "zoo_16_10_seed3",
+      "weights_sha256": "4a4ffc6ef06409ab3197264191227dfd54b380e5c64a461a23fe56c6c1ffefaa",
+      "estimate": 0.9299561149106753,
+      "ledger": {
+        "coefficient_map": 2870944,
+        "residual_map": 6290144,
+        "projection": 1798222,
+        "normal": 117249,
+        "price": 536435,
+        "margin": 1163561,
+        "aggregation": 180
+      },
+      "flops": 12776735,
+      "forward": 5760,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.9307492746504394,
+          "flops": 143423992
+        },
+        "price32": {
+          "estimate": 0.9299561248753182,
+          "flops": 14362476
+        },
+        "shared_scale": {
+          "estimate": 0.7538146072387751,
+          "flops": 44301811
+        },
+        "raw_margin": {
+          "estimate": 0.8074657119216845,
+          "flops": 12779919
+        }
+      },
+      "reference": 0.931656947929695,
+      "rotated_GH6": [
+        0.9321620472538005,
+        0.931259288709421,
+        0.9315495078258634
+      ],
+      "N_eq": 2218.183159722222,
+      "error": -0.0017008330190196874,
+      "sq_error": 2.8928329585876244e-06,
+      "sampling_mse": 2.8704698719286153e-05,
+      "MSE_ratio": 0.10077907407695534
+    },
+    {
+      "suite": "official6",
+      "name": "zoo_16_10_seed4",
+      "weights_sha256": "46b37a938383ab12349268da0a918a888eb647a56d07023e1edd007f20137e0d",
+      "estimate": 0.8835102253657293,
+      "ledger": {
+        "coefficient_map": 2912416,
+        "residual_map": 6741056,
+        "projection": 1667054,
+        "normal": 127245,
+        "price": 778287,
+        "margin": 1164812,
+        "aggregation": 180
+      },
+      "flops": 13391050,
+      "forward": 5760,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8871079562074514,
+          "flops": 148355711
+        },
+        "price32": {
+          "estimate": 0.8835102283587828,
+          "flops": 15692450
+        },
+        "shared_scale": {
+          "estimate": 0.7288135525129151,
+          "flops": 43189685
+        },
+        "raw_margin": {
+          "estimate": 0.7628732295568477,
+          "flops": 13390127
+        }
+      },
+      "reference": 0.8882642178836931,
+      "rotated_GH6": [
+        0.8888861016657141,
+        0.8874440828936412,
+        0.8884624690917238
+      ],
+      "N_eq": 2324.8350694444443,
+      "error": -0.004753992517963823,
+      "sq_error": 2.260044486085601e-05,
+      "sampling_mse": 4.269158634762061e-05,
+      "MSE_ratio": 0.5293887342772783
+    },
+    {
+      "suite": "width8",
+      "name": "zoo_8_10_seed4",
+      "weights_sha256": "07b9154c4d0d3dac726cdbd654db6f12570aa2049d2aa6d83d4fa437a5c4c1f6",
+      "estimate": 0.37553435420265296,
+      "ledger": {
+        "coefficient_map": 797616,
+        "residual_map": 983696,
+        "projection": 1052528,
+        "normal": 164883,
+        "price": 887076,
+        "margin": 653463,
+        "aggregation": 180
+      },
+      "flops": 4539442,
+      "forward": 1600,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.38287658790263585,
+          "flops": 47130688
+        },
+        "price32": {
+          "estimate": 0.37553435422776416,
+          "flops": 7163142
+        },
+        "shared_scale": {
+          "estimate": 0.3764587788502335,
+          "flops": 11691540
+        },
+        "raw_margin": {
+          "estimate": 0.3761886342749157,
+          "flops": 4534786
+        }
+      },
+      "reference": 0.426506328719039,
+      "rotated_GH6": [
+        0.42710013330825697,
+        0.42495270166497096,
+        0.42746615118388903
+      ],
+      "N_eq": 2837.15125,
+      "error": -0.05097197451638602,
+      "sq_error": 0.002598142186099106,
+      "sampling_mse": 8.621277426843074e-05,
+      "MSE_ratio": 30.136394613744496
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise0",
+      "weights_sha256": "d00379cd9464be28557a48cecece35185c498f8b8bacbc8ad74c0cb53c3a97d4",
+      "estimate": 0.69429679566352,
+      "ledger": {
+        "coefficient_map": 2656608,
+        "residual_map": 5524992,
+        "projection": 1952289,
+        "normal": 141066,
+        "price": 690604,
+        "margin": 1162764,
+        "aggregation": 180
+      },
+      "flops": 12128503,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.7015944449953914,
+          "flops": 132807100
+        },
+        "price32": {
+          "estimate": 0.694296792935624,
+          "flops": 14169446
+        },
+        "shared_scale": {
+          "estimate": 0.4905032027292238,
+          "flops": 44052303
+        },
+        "raw_margin": {
+          "estimate": 0.6295870662528492,
+          "flops": 12131770
+        }
+      },
+      "reference": 0.688147787873945,
+      "rotated_GH6": [
+        0.6848969288097803,
+        0.6913171363177099,
+        0.6882292984943451
+      ],
+      "N_eq": 2105.6428819444445,
+      "error": 0.006149007789574945,
+      "sq_error": 3.781029679625335e-05,
+      "sampling_mse": 0.00010191681208542323,
+      "MSE_ratio": 0.37099175320124844
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise1",
+      "weights_sha256": "980311b5aadb50228d3b778e60f3af1a592441bbdf6e6ec60aa89ec1de3b9600",
+      "estimate": 0.6281114225336618,
+      "ledger": {
+        "coefficient_map": 2665056,
+        "residual_map": 5693968,
+        "projection": 2004210,
+        "normal": 156060,
+        "price": 925759,
+        "margin": 1158824,
+        "aggregation": 180
+      },
+      "flops": 12604057,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.6366466164767869,
+          "flops": 143008647
+        },
+        "price32": {
+          "estimate": 0.6281114252945974,
+          "flops": 15343460
+        },
+        "shared_scale": {
+          "estimate": 0.4420966445586283,
+          "flops": 44047957
+        },
+        "raw_margin": {
+          "estimate": 0.5806560200253069,
+          "flops": 12614222
+        }
+      },
+      "reference": 0.5985086484635164,
+      "rotated_GH6": [
+        0.6007550032829181,
+        0.5966377721206642,
+        0.5981331699869668
+      ],
+      "N_eq": 2188.2043402777776,
+      "error": 0.029602774070145443,
+      "sq_error": 0.0008763242326480754,
+      "sampling_mse": 0.00010981426266040008,
+      "MSE_ratio": 7.980058431554585
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise2",
+      "weights_sha256": "8ee30ec4e941de364853bb3776734b18479fc08ec0ee8680d39a06dff2122f86",
+      "estimate": 0.5301322593467915,
+      "ledger": {
+        "coefficient_map": 2677472,
+        "residual_map": 5732832,
+        "projection": 2223138,
+        "normal": 185487,
+        "price": 1313361,
+        "margin": 1163337,
+        "aggregation": 180
+      },
+      "flops": 13295807,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.5349539921784509,
+          "flops": 148247539
+        },
+        "price32": {
+          "estimate": 0.530132259736022,
+          "flops": 17181722
+        },
+        "shared_scale": {
+          "estimate": 0.37863630692422845,
+          "flops": 44010489
+        },
+        "raw_margin": {
+          "estimate": 0.5018826654784788,
+          "flops": 13297022
+        }
+      },
+      "reference": 0.5137855378508367,
+      "rotated_GH6": [
+        0.5159592654650215,
+        0.5159176477163413,
+        0.5094797003711474
+      ],
+      "N_eq": 2308.299826388889,
+      "error": 0.01634672149595484,
+      "sq_error": 0.0002672153036663121,
+      "sampling_mse": 0.00010822249176224502,
+      "MSE_ratio": 2.469129099830374
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise3",
+      "weights_sha256": "9573f2412286b951890d4c57ddf26b9081cc16e1491d192824f8369456fd6adf",
+      "estimate": 0.4181228708575952,
+      "ledger": {
+        "coefficient_map": 2650976,
+        "residual_map": 5736032,
+        "projection": 2421917,
+        "normal": 213792,
+        "price": 1870915,
+        "margin": 1159499,
+        "aggregation": 180
+      },
+      "flops": 14053311,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.39910247662859727,
+          "flops": 153155897
+        },
+        "price32": {
+          "estimate": 0.4181228735962332,
+          "flops": 19589160
+        },
+        "shared_scale": {
+          "estimate": 0.35138288017929814,
+          "flops": 44037667
+        },
+        "raw_margin": {
+          "estimate": 0.4003862273479119,
+          "flops": 14059180
+        }
+      },
+      "reference": 0.38445095678571617,
+      "rotated_GH6": [
+        0.3843154691158052,
+        0.38105315238783277,
+        0.3879842488535105
+      ],
+      "N_eq": 2439.8109375,
+      "error": 0.03367191407187903,
+      "sq_error": 0.0011337977972640048,
+      "sampling_mse": 9.699457239697024e-05,
+      "MSE_ratio": 11.689291155629865
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise4",
+      "weights_sha256": "16cd70f20fd964c5ef580af717a7f015c2426fa0a488c7e7613da24705c29689",
+      "estimate": 0.2406050487844059,
+      "ledger": {
+        "coefficient_map": 2726880,
+        "residual_map": 5975824,
+        "projection": 2964609,
+        "normal": 328287,
+        "price": 5691585,
+        "margin": 1162648,
+        "aggregation": 180
+      },
+      "flops": 18850013,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2407185475219269,
+          "flops": 204561093
+        },
+        "price32": {
+          "estimate": 0.2406050474173763,
+          "flops": 35705231
+        },
+        "shared_scale": {
+          "estimate": 0.22363433111583303,
+          "flops": 44342222
+        },
+        "raw_margin": {
+          "estimate": 0.23238918775004713,
+          "flops": 18847327
+        }
+      },
+      "reference": 0.2551105497472074,
+      "rotated_GH6": [
+        0.25413818168737673,
+        0.25485933667948524,
+        0.2563341308747602
+      ],
+      "N_eq": 3272.571701388889,
+      "error": -0.014505500962801537,
+      "sq_error": 0.00021040955818183633,
+      "sampling_mse": 5.806722495162936e-05,
+      "MSE_ratio": 3.6235511229804738
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise5",
+      "weights_sha256": "7d305c2561d98a848b3bb7a9580549334ed336372b338c58f7d63cfaa86ad861",
+      "estimate": 0.8884594694636871,
+      "ledger": {
+        "coefficient_map": 2620640,
+        "residual_map": 5496304,
+        "projection": 1949193,
+        "normal": 135864,
+        "price": 612958,
+        "margin": 1163733,
+        "aggregation": 180
+      },
+      "flops": 11978872,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8910561466085226,
+          "flops": 133401178
+        },
+        "price32": {
+          "estimate": 0.8884594617935575,
+          "flops": 13792301
+        },
+        "shared_scale": {
+          "estimate": 0.5442839876100637,
+          "flops": 44017252
+        },
+        "raw_margin": {
+          "estimate": 0.7946846554785882,
+          "flops": 11980201
+        }
+      },
+      "reference": 0.8761033625599436,
+      "rotated_GH6": [
+        0.8750616449033733,
+        0.8760562718533687,
+        0.8771921709230888
+      ],
+      "N_eq": 2079.6652777777776,
+      "error": 0.012356106903743558,
+      "sq_error": 0.00015267337781673922,
+      "sampling_mse": 5.219410153690238e-05,
+      "MSE_ratio": 2.9251078823302623
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise6",
+      "weights_sha256": "ea339b7cc95bae19af3c5160cd52531ef2a6b8a4354c7bd3ee8fc53eefb16838",
+      "estimate": 0.45016366730009183,
+      "ledger": {
+        "coefficient_map": 2616992,
+        "residual_map": 5380864,
+        "projection": 1981911,
+        "normal": 151572,
+        "price": 873170,
+        "margin": 1159689,
+        "aggregation": 180
+      },
+      "flops": 12164378,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.47361039831727686,
+          "flops": 135221004
+        },
+        "price32": {
+          "estimate": 0.4501636673439827,
+          "flops": 14746330
+        },
+        "shared_scale": {
+          "estimate": 0.34283690601050426,
+          "flops": 43989228
+        },
+        "raw_margin": {
+          "estimate": 0.4222056135104862,
+          "flops": 12171026
+        }
+      },
+      "reference": 0.45360801117697047,
+      "rotated_GH6": [
+        0.4564867586637646,
+        0.45438338647932597,
+        0.44995388838782086
+      ],
+      "N_eq": 2111.8711805555554,
+      "error": -0.0034443438768786416,
+      "sq_error": 1.1863504742191392e-05,
+      "sampling_mse": 0.00011735932837903696,
+      "MSE_ratio": 0.10108701972011697
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise7",
+      "weights_sha256": "7d3a6ba4175954d57020dde180e71058c415eccf172e9f78e09e5a4be2854d9d",
+      "estimate": 0.4792820075700919,
+      "ledger": {
+        "coefficient_map": 2671584,
+        "residual_map": 5739904,
+        "projection": 2302407,
+        "normal": 195789,
+        "price": 1760787,
+        "margin": 1154381,
+        "aggregation": 180
+      },
+      "flops": 13825032,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.47489462829389967,
+          "flops": 150630124
+        },
+        "price32": {
+          "estimate": 0.4792820098379414,
+          "flops": 19037682
+        },
+        "shared_scale": {
+          "estimate": 0.36260857743300423,
+          "flops": 44025542
+        },
+        "raw_margin": {
+          "estimate": 0.4468481797359658,
+          "flops": 13841884
+        }
+      },
+      "reference": 0.46886060554651876,
+      "rotated_GH6": [
+        0.4669345954051241,
+        0.46891434441387,
+        0.47073287682056214
+      ],
+      "N_eq": 2400.179166666667,
+      "error": 0.010421402023573112,
+      "sq_error": 0.00010860562013693376,
+      "sampling_mse": 0.00010375489528930466,
+      "MSE_ratio": 1.0467517685223777
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise8",
+      "weights_sha256": "84f675005e16a3c6819b9ff0220d115f257aa8fb863d81e7816d6b0beac4cb39",
+      "estimate": 0.2155544715624825,
+      "ledger": {
+        "coefficient_map": 2739232,
+        "residual_map": 6005424,
+        "projection": 2482594,
+        "normal": 223635,
+        "price": 2340345,
+        "margin": 1157688,
+        "aggregation": 180
+      },
+      "flops": 14949098,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2339620806701959,
+          "flops": 161121052
+        },
+        "price32": {
+          "estimate": 0.21555447160315425,
+          "flops": 21872496
+        },
+        "shared_scale": {
+          "estimate": 0.19396692278217126,
+          "flops": 43932464
+        },
+        "raw_margin": {
+          "estimate": 0.21152794456933996,
+          "flops": 14957084
+        }
+      },
+      "reference": 0.24146107739263148,
+      "rotated_GH6": [
+        0.2400831405469946,
+        0.24219542441593686,
+        0.242104667214963
+      ],
+      "N_eq": 2595.329513888889,
+      "error": -0.025906605830148977,
+      "sq_error": 0.0006711522256387089,
+      "sampling_mse": 7.057201196104552e-05,
+      "MSE_ratio": 9.51017559211962
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise9",
+      "weights_sha256": "7eaf0667ce665751e9a84adde77c030985d182ebf4b6ad91e4ada3c85be8eea8",
+      "estimate": 0.1676259516130727,
+      "ledger": {
+        "coefficient_map": 2611872,
+        "residual_map": 5481136,
+        "projection": 2500123,
+        "normal": 261375,
+        "price": 3536060,
+        "margin": 1161439,
+        "aggregation": 180
+      },
+      "flops": 15552185,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.1700439194366068,
+          "flops": 166099998
+        },
+        "price32": {
+          "estimate": 0.1676259497515199,
+          "flops": 26023141
+        },
+        "shared_scale": {
+          "estimate": 0.16209463125473367,
+          "flops": 44103607
+        },
+        "raw_margin": {
+          "estimate": 0.1693148077156726,
+          "flops": 15552595
+        }
+      },
+      "reference": 0.1840344729598051,
+      "rotated_GH6": [
+        0.18535645080055801,
+        0.18583492786105021,
+        0.18091204021780707
+      ],
+      "N_eq": 2700.0321180555557,
+      "error": -0.016408521346732402,
+      "sq_error": 0.00026923957278617293,
+      "sampling_mse": 5.561629608700902e-05,
+      "MSE_ratio": 4.841019480422799
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise10",
+      "weights_sha256": "fefb9dae1d56d09e40ae490fbd96d8c3f9f2cb9851ac87e4dae363300b7766b8",
+      "estimate": 0.7221139925807564,
+      "ledger": {
+        "coefficient_map": 2670496,
+        "residual_map": 5520928,
+        "projection": 1879409,
+        "normal": 140607,
+        "price": 736090,
+        "margin": 1161155,
+        "aggregation": 180
+      },
+      "flops": 12108865,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.7391015615637966,
+          "flops": 134431466
+        },
+        "price32": {
+          "estimate": 0.7221139954785343,
+          "flops": 14286190
+        },
+        "shared_scale": {
+          "estimate": 0.53180403671112,
+          "flops": 44055716
+        },
+        "raw_margin": {
+          "estimate": 0.6526607264211534,
+          "flops": 12115067
+        }
+      },
+      "reference": 0.7103391321947731,
+      "rotated_GH6": [
+        0.7069118268599621,
+        0.7120188470155571,
+        0.7120867227087997
+      ],
+      "N_eq": 2102.2335069444443,
+      "error": 0.011774860385983299,
+      "sq_error": 0.00013864733710939876,
+      "sampling_mse": 9.787563978400013e-05,
+      "MSE_ratio": 1.4165663429161424
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise11",
+      "weights_sha256": "2fd697ab09d0d90303642afd61c812f305de8c89535f1df9c7cd50f0f38cdb09",
+      "estimate": 0.7433080176504401,
+      "ledger": {
+        "coefficient_map": 2652064,
+        "residual_map": 5636736,
+        "projection": 2205223,
+        "normal": 157437,
+        "price": 865645,
+        "margin": 1164943,
+        "aggregation": 180
+      },
+      "flops": 12682228,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.7424830663730533,
+          "flops": 139151371
+        },
+        "price32": {
+          "estimate": 0.7433080125548025,
+          "flops": 15242589
+        },
+        "shared_scale": {
+          "estimate": 0.4947173955211923,
+          "flops": 44119482
+        },
+        "raw_margin": {
+          "estimate": 0.6859699204044393,
+          "flops": 12679797
+        }
+      },
+      "reference": 0.7505675328120655,
+      "rotated_GH6": [
+        0.7456776753827757,
+        0.7537698023635124,
+        0.7522551206899083
+      ],
+      "N_eq": 2201.7756944444445,
+      "error": -0.007259515161625374,
+      "sq_error": 5.2700560381868676e-05,
+      "sampling_mse": 8.502951139521645e-05,
+      "MSE_ratio": 0.619791405561734
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise12",
+      "weights_sha256": "80c6244ead7410f4e007edbc10d8ac36fd03023bfb17a1f9e609c923a3a7d76b",
+      "estimate": 0.3362265198279838,
+      "ledger": {
+        "coefficient_map": 2616864,
+        "residual_map": 5492416,
+        "projection": 2158605,
+        "normal": 194718,
+        "price": 1627432,
+        "margin": 1159388,
+        "aggregation": 180
+      },
+      "flops": 13249603,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.35256979532431737,
+          "flops": 144997962
+        },
+        "price32": {
+          "estimate": 0.33622651967138384,
+          "flops": 18065841
+        },
+        "shared_scale": {
+          "estimate": 0.27653205405972797,
+          "flops": 44055056
+        },
+        "raw_margin": {
+          "estimate": 0.32027548579202664,
+          "flops": 13255889
+        }
+      },
+      "reference": 0.3265660264162919,
+      "rotated_GH6": [
+        0.324990420463857,
+        0.3277217403830808,
+        0.3269859184019378
+      ],
+      "N_eq": 2300.278298611111,
+      "error": 0.009660493411691895,
+      "sq_error": 9.332513295734252e-05,
+      "sampling_mse": 9.560610859118737e-05,
+      "MSE_ratio": 0.976141946707628
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise13",
+      "weights_sha256": "91f00216b6f40306ad4cfb810217e2bd9ad921640e2fa17fadc13b1230752c37",
+      "estimate": 0.1953346263348325,
+      "ledger": {
+        "coefficient_map": 2700704,
+        "residual_map": 5888976,
+        "projection": 2220098,
+        "normal": 211446,
+        "price": 2393351,
+        "margin": 1148581,
+        "aggregation": 180
+      },
+      "flops": 14563336,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.17130126173431742,
+          "flops": 157500502
+        },
+        "price32": {
+          "estimate": 0.19533462278859012,
+          "flops": 21648529
+        },
+        "shared_scale": {
+          "estimate": 0.16996963595374853,
+          "flops": 43797961
+        },
+        "raw_margin": {
+          "estimate": 0.19147879819274446,
+          "flops": 14589201
+        }
+      },
+      "reference": 0.18431722070004705,
+      "rotated_GH6": [
+        0.18187633703521996,
+        0.18501024463704274,
+        0.18606508042787845
+      ],
+      "N_eq": 2528.3569444444443,
+      "error": 0.011017405634785454,
+      "sq_error": 0.00012138322692140228,
+      "sampling_mse": 5.946327443354418e-05,
+      "MSE_ratio": 2.0413142074283095
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise14",
+      "weights_sha256": "162f8e44bec696dc9a92a423d786e5b47053ba5097b626d98b0e5dd836fd0863",
+      "estimate": 0.22756080896583478,
+      "ledger": {
+        "coefficient_map": 2824288,
+        "residual_map": 6341264,
+        "projection": 2254368,
+        "normal": 200889,
+        "price": 2014452,
+        "margin": 1146810,
+        "aggregation": 180
+      },
+      "flops": 14782251,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.21799670114453934,
+          "flops": 165552551
+        },
+        "price32": {
+          "estimate": 0.2275608100740129,
+          "flops": 20744860
+        },
+        "shared_scale": {
+          "estimate": 0.21262228370720493,
+          "flops": 44182967
+        },
+        "raw_margin": {
+          "estimate": 0.219949734952942,
+          "flops": 14812437
+        }
+      },
+      "reference": 0.2147902570817508,
+      "rotated_GH6": [
+        0.21306059075207767,
+        0.21469530360128042,
+        0.21661487689189438
+      ],
+      "N_eq": 2566.3630208333334,
+      "error": 0.012770551884083964,
+      "sq_error": 0.0001630869954240805,
+      "sampling_mse": 6.571767173053385e-05,
+      "MSE_ratio": 2.4816307566828595
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise15",
+      "weights_sha256": "e68374d59ccf94e8f7a9fe40b8fb9025b3bf825b77ba5a936fc6a221aea9770d",
+      "estimate": 0.792952875180188,
+      "ledger": {
+        "coefficient_map": 2613664,
+        "residual_map": 5484576,
+        "projection": 2248505,
+        "normal": 158202,
+        "price": 981313,
+        "margin": 1161457,
+        "aggregation": 180
+      },
+      "flops": 12647897,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.7998363364682649,
+          "flops": 141820942
+        },
+        "price32": {
+          "estimate": 0.7929528803489994,
+          "flops": 15551370
+        },
+        "shared_scale": {
+          "estimate": 0.4980457866749273,
+          "flops": 44076893
+        },
+        "raw_margin": {
+          "estimate": 0.7299583792037027,
+          "flops": 12652420
+        }
+      },
+      "reference": 0.7783372611864315,
+      "rotated_GH6": [
+        0.7803432331390034,
+        0.7774466119129385,
+        0.7772219385073523
+      ],
+      "N_eq": 2195.815451388889,
+      "error": 0.014615613993756438,
+      "sq_error": 0.000213616172414489,
+      "sampling_mse": 7.85714341003062e-05,
+      "MSE_ratio": 2.718751093963506
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise16",
+      "weights_sha256": "e127ef6fe0763eccf4646d05162efcc8be466665c91e3e4ee7fe05e088eaf002",
+      "estimate": 0.6293107689551186,
+      "ledger": {
+        "coefficient_map": 2623328,
+        "residual_map": 5537184,
+        "projection": 2037243,
+        "normal": 153306,
+        "price": 839529,
+        "margin": 1163673,
+        "aggregation": 180
+      },
+      "flops": 12354443,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.6097701818058523,
+          "flops": 138031512
+        },
+        "price32": {
+          "estimate": 0.6293107667830959,
+          "flops": 14838449
+        },
+        "shared_scale": {
+          "estimate": 0.4149201206698285,
+          "flops": 44041298
+        },
+        "raw_margin": {
+          "estimate": 0.5782957099245097,
+          "flops": 12353690
+        }
+      },
+      "reference": 0.5858428200545099,
+      "rotated_GH6": [
+        0.5850924316577422,
+        0.5847593828939698,
+        0.5876766456118178
+      ],
+      "N_eq": 2144.868576388889,
+      "error": 0.04346794890060868,
+      "sq_error": 0.001889462581625927,
+      "sampling_mse": 0.00011312162102425118,
+      "MSE_ratio": 16.70293056727733
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise17",
+      "weights_sha256": "ce32d4d6871b1669be919c48dd646b9c5e34a485c7028a565dd87dcd7bd24c08",
+      "estimate": 0.38199243442659003,
+      "ledger": {
+        "coefficient_map": 2750240,
+        "residual_map": 6026064,
+        "projection": 2279512,
+        "normal": 207672,
+        "price": 1935446,
+        "margin": 1155034,
+        "aggregation": 180
+      },
+      "flops": 14354148,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.38395859973416113,
+          "flops": 156497662
+        },
+        "price32": {
+          "estimate": 0.38199242282702367,
+          "flops": 20082060
+        },
+        "shared_scale": {
+          "estimate": 0.3392344366880774,
+          "flops": 44039449
+        },
+        "raw_margin": {
+          "estimate": 0.3611203074234865,
+          "flops": 14369633
+        }
+      },
+      "reference": 0.3796439535468188,
+      "rotated_GH6": [
+        0.3779685157407177,
+        0.38039519658652143,
+        0.38056814831321717
+      ],
+      "N_eq": 2492.039583333333,
+      "error": 0.002348480879771242,
+      "sq_error": 5.515362442651107e-06,
+      "sampling_mse": 9.450669389734868e-05,
+      "MSE_ratio": 0.05835948984356373
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise18",
+      "weights_sha256": "26fe3477b6469069327a7426d6d7dc46ebfcd5df703c4d226895ab336d6d3881",
+      "estimate": 0.22746568041182763,
+      "ledger": {
+        "coefficient_map": 2624672,
+        "residual_map": 5571552,
+        "projection": 2602263,
+        "normal": 245871,
+        "price": 2785742,
+        "margin": 1161059,
+        "aggregation": 180
+      },
+      "flops": 14991339,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2313531639165473,
+          "flops": 163990702
+        },
+        "price32": {
+          "estimate": 0.2274656806777614,
+          "flops": 23232038
+        },
+        "shared_scale": {
+          "estimate": 0.21202146122017423,
+          "flops": 43994350
+        },
+        "raw_margin": {
+          "estimate": 0.21758188987135152,
+          "flops": 14992078
+        }
+      },
+      "reference": 0.24348269035459336,
+      "rotated_GH6": [
+        0.24655654616774375,
+        0.24321579114275318,
+        0.24067573375328316
+      ],
+      "N_eq": 2602.663020833333,
+      "error": -0.016017009942765725,
+      "sq_error": 0.0002565446075066561,
+      "sampling_mse": 7.077323048655945e-05,
+      "MSE_ratio": 3.624881975048129
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise19",
+      "weights_sha256": "b86e6ac9ea4492dc27e050f9a4552230d155aa83bc11b015bac449272a0e328f",
+      "estimate": 0.07038998395037882,
+      "ledger": {
+        "coefficient_map": 2533664,
+        "residual_map": 5376208,
+        "projection": 2420691,
+        "normal": 255153,
+        "price": 3606703,
+        "margin": 1152367,
+        "aggregation": 180
+      },
+      "flops": 15344966,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.08028913997837626,
+          "flops": 159582189
+        },
+        "price32": {
+          "estimate": 0.0703899820410086,
+          "flops": 26026582
+        },
+        "shared_scale": {
+          "estimate": 0.07780267523217375,
+          "flops": 43961280
+        },
+        "raw_margin": {
+          "estimate": 0.06991995340968893,
+          "flops": 15362761
+        }
+      },
+      "reference": 0.07884454024417938,
+      "rotated_GH6": [
+        0.07779240774295525,
+        0.08073280153663102,
+        0.07800841145295184
+      ],
+      "N_eq": 2664.056597222222,
+      "error": -0.008454556293800555,
+      "sq_error": 7.147952212504258e-05,
+      "sampling_mse": 2.7262213120243662e-05,
+      "MSE_ratio": 2.6219266135794816
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise20",
+      "weights_sha256": "230efcecb35648ddbfd5b6fddcf16faa2f3e5c5f952001d0f7fc60add20d207b",
+      "estimate": 0.7370381759432594,
+      "ledger": {
+        "coefficient_map": 2627040,
+        "residual_map": 5542032,
+        "projection": 2186219,
+        "normal": 158916,
+        "price": 904137,
+        "margin": 1163729,
+        "aggregation": 180
+      },
+      "flops": 12582253,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.7391885315679343,
+          "flops": 140781053
+        },
+        "price32": {
+          "estimate": 0.7370381836465546,
+          "flops": 15258279
+        },
+        "shared_scale": {
+          "estimate": 0.49670559033932593,
+          "flops": 44034378
+        },
+        "raw_margin": {
+          "estimate": 0.6683881020634634,
+          "flops": 12582311
+        }
+      },
+      "reference": 0.7198711847937624,
+      "rotated_GH6": [
+        0.7222921029203043,
+        0.7180580408998238,
+        0.7192634105611591
+      ],
+      "N_eq": 2184.418923611111,
+      "error": 0.017166991149496935,
+      "sq_error": 0.0002947055851269061,
+      "sampling_mse": 9.231592892631789e-05,
+      "MSE_ratio": 3.1923589845705376
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise21",
+      "weights_sha256": "a8398480d1d754296544d67f75949037d6fb430c6a25edd942ca7bec093bf4fa",
+      "estimate": 0.7633122437610175,
+      "ledger": {
+        "coefficient_map": 2640352,
+        "residual_map": 5580704,
+        "projection": 2366105,
+        "normal": 172533,
+        "price": 1109085,
+        "margin": 1165148,
+        "aggregation": 180
+      },
+      "flops": 13034107,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.7530011191994942,
+          "flops": 145161474
+        },
+        "price32": {
+          "estimate": 0.7633122722600568,
+          "flops": 16316495
+        },
+        "shared_scale": {
+          "estimate": 0.5538324515067603,
+          "flops": 44054856
+        },
+        "raw_margin": {
+          "estimate": 0.6950962713549533,
+          "flops": 13031216
+        }
+      },
+      "reference": 0.7165366955224671,
+      "rotated_GH6": [
+        0.7198256647501718,
+        0.717189943669311,
+        0.7125944781479185
+      ],
+      "N_eq": 2262.865798611111,
+      "error": 0.046775548238550346,
+      "sq_error": 0.0021879519130169503,
+      "sampling_mse": 8.975868547612289e-05,
+      "MSE_ratio": 24.375935336073713
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise22",
+      "weights_sha256": "bc062dc2f18b90905763c6f91996d296ecb4185de16bb2b2c0301e084d9cac4f",
+      "estimate": 0.48100680662456674,
+      "ledger": {
+        "coefficient_map": 2658208,
+        "residual_map": 5632080,
+        "projection": 2354008,
+        "normal": 208692,
+        "price": 1983267,
+        "margin": 1163525,
+        "aggregation": 180
+      },
+      "flops": 13999960,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.4714888872768015,
+          "flops": 151267024
+        },
+        "price32": {
+          "estimate": 0.48100677508503803,
+          "flops": 19868914
+        },
+        "shared_scale": {
+          "estimate": 0.3703220973614609,
+          "flops": 43983675
+        },
+        "raw_margin": {
+          "estimate": 0.4584058624756653,
+          "flops": 13998998
+        }
+      },
+      "reference": 0.4753220731992434,
+      "rotated_GH6": [
+        0.4751556027238397,
+        0.4773029705232892,
+        0.47350764635060144
+      ],
+      "N_eq": 2430.5486111111113,
+      "error": 0.0056847334253233295,
+      "sq_error": 3.231619411698831e-05,
+      "sampling_mse": 0.00010260687599035877,
+      "MSE_ratio": 0.3149515449629792
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise23",
+      "weights_sha256": "8ca42c1b75592010d84351d5ff5876e24ec73e695c30dd99916887100d0ac41d",
+      "estimate": 0.29954970685282395,
+      "ledger": {
+        "coefficient_map": 2708000,
+        "residual_map": 5805376,
+        "projection": 2530921,
+        "normal": 247095,
+        "price": 2818810,
+        "margin": 1158189,
+        "aggregation": 180
+      },
+      "flops": 15268571,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2986178020486326,
+          "flops": 164507086
+        },
+        "price32": {
+          "estimate": 0.2995497055474748,
+          "flops": 23613009
+        },
+        "shared_scale": {
+          "estimate": 0.25856220521817797,
+          "flops": 44173582
+        },
+        "raw_margin": {
+          "estimate": 0.28654241632775207,
+          "flops": 15276566
+        }
+      },
+      "reference": 0.2785365884072037,
+      "rotated_GH6": [
+        0.2808507946096241,
+        0.2773196761953673,
+        0.27743929441661963
+      ],
+      "N_eq": 2650.793576388889,
+      "error": 0.02101311844562026,
+      "sq_error": 0.0004415511468096664,
+      "sampling_mse": 7.580898004115217e-05,
+      "MSE_ratio": 5.8245229861947045
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise24",
+      "weights_sha256": "e435d89189ab2f41da884c9f45e87b1f1154afb3796196fe4164376590c60fb9",
+      "estimate": 0.2385369759095383,
+      "ledger": {
+        "coefficient_map": 2741984,
+        "residual_map": 6084336,
+        "projection": 2828699,
+        "normal": 303705,
+        "price": 4525498,
+        "margin": 1160108,
+        "aggregation": 180
+      },
+      "flops": 17644510,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.24475061738086143,
+          "flops": 187777924
+        },
+        "price32": {
+          "estimate": 0.2385369842318779,
+          "flops": 31046231
+        },
+        "shared_scale": {
+          "estimate": 0.22027039655345387,
+          "flops": 44241615
+        },
+        "raw_margin": {
+          "estimate": 0.23439876428797377,
+          "flops": 17647475
+        }
+      },
+      "reference": 0.23583054026359715,
+      "rotated_GH6": [
+        0.23813755781524318,
+        0.23509611449255644,
+        0.23425794848299183
+      ],
+      "N_eq": 3063.2829861111113,
+      "error": 0.002706435645941141,
+      "sq_error": 7.324793905620841e-06,
+      "sampling_mse": 5.883050875797874e-05,
+      "MSE_ratio": 0.12450672381151955
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise25",
+      "weights_sha256": "d0380d99ec485dc527ce9cd75ae796ccab45029df2d8bc1e8bfb7e5cb18aa6a8",
+      "estimate": 0.8048703425694121,
+      "ledger": {
+        "coefficient_map": 2646944,
+        "residual_map": 5623568,
+        "projection": 2154750,
+        "normal": 147645,
+        "price": 803005,
+        "margin": 1162181,
+        "aggregation": 180
+      },
+      "flops": 12538273,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8175350274196009,
+          "flops": 137677703
+        },
+        "price32": {
+          "estimate": 0.8048703496657185,
+          "flops": 14912360
+        },
+        "shared_scale": {
+          "estimate": 0.5423970687654762,
+          "flops": 44058676
+        },
+        "raw_margin": {
+          "estimate": 0.7246540103490365,
+          "flops": 12542837
+        }
+      },
+      "reference": 0.8017324782686238,
+      "rotated_GH6": [
+        0.8016392882120177,
+        0.8010595903563785,
+        0.8024985562374755
+      ],
+      "N_eq": 2176.7835069444445,
+      "error": 0.003137864300788329,
+      "sq_error": 9.846192370161828e-06,
+      "sampling_mse": 7.302403341938374e-05,
+      "MSE_ratio": 0.1348349565082805
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise26",
+      "weights_sha256": "5ea7da67c1d89795c601c5df288f65e11d1585ab2a820a3974c9c24a184b8134",
+      "estimate": 0.5521203712048528,
+      "ledger": {
+        "coefficient_map": 2628512,
+        "residual_map": 5564064,
+        "projection": 2113972,
+        "normal": 154632,
+        "price": 850138,
+        "margin": 1159773,
+        "aggregation": 180
+      },
+      "flops": 12471271,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.5647401429654255,
+          "flops": 138429556
+        },
+        "price32": {
+          "estimate": 0.5521203720669062,
+          "flops": 14986980
+        },
+        "shared_scale": {
+          "estimate": 0.40643636039056225,
+          "flops": 44131436
+        },
+        "raw_margin": {
+          "estimate": 0.5082059073276649,
+          "flops": 12478549
+        }
+      },
+      "reference": 0.5525084703863817,
+      "rotated_GH6": [
+        0.5566946527689738,
+        0.5502968379595273,
+        0.5505339204306439
+      ],
+      "N_eq": 2165.1512152777777,
+      "error": -0.00038809918152893363,
+      "sq_error": 1.506209747034282e-07,
+      "sampling_mse": 0.00011419195980081348,
+      "MSE_ratio": 0.0013190155853893594
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise27",
+      "weights_sha256": "2c3bdda20a36ca58328095372d1de8759e83db654ef1cea3e02630fb4500dc91",
+      "estimate": 0.3912317193837822,
+      "ledger": {
+        "coefficient_map": 2680096,
+        "residual_map": 5619568,
+        "projection": 2072931,
+        "normal": 157641,
+        "price": 1065312,
+        "margin": 1163083,
+        "aggregation": 180
+      },
+      "flops": 12758811,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.3911312500785006,
+          "flops": 138273703
+        },
+        "price32": {
+          "estimate": 0.39123171852858313,
+          "flops": 15909398
+        },
+        "shared_scale": {
+          "estimate": 0.35502909250415393,
+          "flops": 44022964
+        },
+        "raw_margin": {
+          "estimate": 0.37802184765551544,
+          "flops": 12757628
+        }
+      },
+      "reference": 0.4062499654646523,
+      "rotated_GH6": [
+        0.405189207990699,
+        0.4048395708714359,
+        0.408721117531822
+      ],
+      "N_eq": 2215.071354166667,
+      "error": -0.015018246080870101,
+      "sq_error": 0.00022554771534557015,
+      "sampling_mse": 0.00010889533222976793,
+      "MSE_ratio": 2.07123400725448
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise28",
+      "weights_sha256": "05f5ea30a3dd7e8e44fd4d4ed8592f97389e6958f3249f12fc260684eac2219f",
+      "estimate": 0.3939023521632202,
+      "ledger": {
+        "coefficient_map": 2729888,
+        "residual_map": 5896240,
+        "projection": 2540662,
+        "normal": 252909,
+        "price": 2918075,
+        "margin": 1164531,
+        "aggregation": 180
+      },
+      "flops": 15502485,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.39026916174541293,
+          "flops": 169478516
+        },
+        "price32": {
+          "estimate": 0.39390234996181267,
+          "flops": 24138693
+        },
+        "shared_scale": {
+          "estimate": 0.32946609024876183,
+          "flops": 44107192
+        },
+        "raw_margin": {
+          "estimate": 0.3810577070923737,
+          "flops": 15499242
+        }
+      },
+      "reference": 0.3740107987381305,
+      "rotated_GH6": [
+        0.37639227268450764,
+        0.37195339262730126,
+        0.37368673090258253
+      ],
+      "N_eq": 2691.4036458333335,
+      "error": 0.019891553425089747,
+      "sq_error": 0.00039567389766319966,
+      "sampling_mse": 8.699056402329573e-05,
+      "MSE_ratio": 4.548469159910721
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise29",
+      "weights_sha256": "c6b8d4dea2a3c3313a2094cc04d6ebfc62c118592c7dbd2b42f463b6e4b6698d",
+      "estimate": 0.22609657205154132,
+      "ledger": {
+        "coefficient_map": 2727392,
+        "residual_map": 5886592,
+        "projection": 2543654,
+        "normal": 266934,
+        "price": 3740627,
+        "margin": 1154038,
+        "aggregation": 180
+      },
+      "flops": 16319417,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.22864264280624289,
+          "flops": 173619755
+        },
+        "price32": {
+          "estimate": 0.2260965723624552,
+          "flops": 27396374
+        },
+        "shared_scale": {
+          "estimate": 0.217645477742571,
+          "flops": 44006502
+        },
+        "raw_margin": {
+          "estimate": 0.21807782314171162,
+          "flops": 16335541
+        }
+      },
+      "reference": 0.23875492267615664,
+      "rotated_GH6": [
+        0.2381575230542223,
+        0.23762482789526612,
+        0.24048241707898146
+      ],
+      "N_eq": 2833.2321180555555,
+      "error": -0.012658350624615317,
+      "sq_error": 0.00016023384053569898,
+      "sampling_mse": 6.414970676627605e-05,
+      "MSE_ratio": 2.4978109583493064
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise30",
+      "weights_sha256": "2d28b6b4e3920616726d80b5a3f8018e99e7216d1a1d3028a2d2a17c79d0241f",
+      "estimate": 0.824751035705707,
+      "ledger": {
+        "coefficient_map": 2624160,
+        "residual_map": 5497248,
+        "projection": 2114338,
+        "normal": 148665,
+        "price": 786886,
+        "margin": 1162182,
+        "aggregation": 180
+      },
+      "flops": 12333659,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8101480161521942,
+          "flops": 140096755
+        },
+        "price32": {
+          "estimate": 0.8247510360457196,
+          "flops": 14661717
+        },
+        "shared_scale": {
+          "estimate": 0.5243936383332188,
+          "flops": 44045052
+        },
+        "raw_margin": {
+          "estimate": 0.7500164526388052,
+          "flops": 12337457
+        }
+      },
+      "reference": 0.8192749847448444,
+      "rotated_GH6": [
+        0.8176064975949395,
+        0.8210006446986955,
+        0.8192178119408983
+      ],
+      "N_eq": 2141.2602430555557,
+      "error": 0.005476050960862566,
+      "sq_error": 2.9987134125963834e-05,
+      "sampling_mse": 6.914782292174554e-05,
+      "MSE_ratio": 0.4336670752440061
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise31",
+      "weights_sha256": "c045fa640c0ef669d602e402ddfed3322d47ebde40ebb3666cb9dd74b183599a",
+      "estimate": 0.6903753902316527,
+      "ledger": {
+        "coefficient_map": 2654368,
+        "residual_map": 5507760,
+        "projection": 1905056,
+        "normal": 139638,
+        "price": 683155,
+        "margin": 1161798,
+        "aggregation": 180
+      },
+      "flops": 12051955,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.6894587825278986,
+          "flops": 132153993
+        },
+        "price32": {
+          "estimate": 0.6903753923828453,
+          "flops": 14072884
+        },
+        "shared_scale": {
+          "estimate": 0.4870615653742049,
+          "flops": 44062441
+        },
+        "raw_margin": {
+          "estimate": 0.6286500435157386,
+          "flops": 12055780
+        }
+      },
+      "reference": 0.6592623882698746,
+      "rotated_GH6": [
+        0.655347327570018,
+        0.6624021583837929,
+        0.6600376788558129
+      ],
+      "N_eq": 2092.3532986111113,
+      "error": 0.03111300196177813,
+      "sq_error": 0.0009680188910736098,
+      "sampling_mse": 0.00010736021102730934,
+      "MSE_ratio": 9.016551679722143
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise32",
+      "weights_sha256": "590e2a2f76215e34d2461e1f100eb6b1a49fb18ebb83ee5a038a2bbef28d28ba",
+      "estimate": 0.41188277315149663,
+      "ledger": {
+        "coefficient_map": 2570912,
+        "residual_map": 5403360,
+        "projection": 2216279,
+        "normal": 179418,
+        "price": 1193444,
+        "margin": 1162087,
+        "aggregation": 180
+      },
+      "flops": 12725680,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.4037276810740053,
+          "flops": 142347142
+        },
+        "price32": {
+          "estimate": 0.4118827664319237,
+          "flops": 16257559
+        },
+        "shared_scale": {
+          "estimate": 0.31397415039402626,
+          "flops": 43977446
+        },
+        "raw_margin": {
+          "estimate": 0.3948562887690726,
+          "flops": 12726258
+        }
+      },
+      "reference": 0.3572956748099374,
+      "rotated_GH6": [
+        0.35948584685454676,
+        0.35528211246033137,
+        0.357119065114934
+      ],
+      "N_eq": 2209.3194444444443,
+      "error": 0.054587098341559226,
+      "sq_error": 0.002979751305351058,
+      "sampling_mse": 0.00010393946251163015,
+      "MSE_ratio": 28.668142333501514
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise33",
+      "weights_sha256": "a6a61ecdc4442062c2296f302cf6afeda10844e557faeb9a575c549f352bede5",
+      "estimate": 0.2963979759443043,
+      "ledger": {
+        "coefficient_map": 2632800,
+        "residual_map": 5674560,
+        "projection": 2867657,
+        "normal": 290190,
+        "price": 4237914,
+        "margin": 1164241,
+        "aggregation": 180
+      },
+      "flops": 16867542,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2910103021453618,
+          "flops": 177654932
+        },
+        "price32": {
+          "estimate": 0.2963979635410974,
+          "flops": 29407974
+        },
+        "shared_scale": {
+          "estimate": 0.2557133541310423,
+          "flops": 44224026
+        },
+        "raw_margin": {
+          "estimate": 0.28722234606129865,
+          "flops": 16862957
+        }
+      },
+      "reference": 0.3108139362855033,
+      "rotated_GH6": [
+        0.30705972053196023,
+        0.31112164547520704,
+        0.3142604428493427
+      ],
+      "N_eq": 2928.3927083333333,
+      "error": -0.014415960341199019,
+      "sq_error": 0.00020781991255902293,
+      "sampling_mse": 7.314887538363294e-05,
+      "MSE_ratio": 2.841054103280481
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise34",
+      "weights_sha256": "93fc8400f6e59d85e337674b47551b793c6d681695dbeb2811c433892e03bfeb",
+      "estimate": 0.3237477369188868,
+      "ledger": {
+        "coefficient_map": 2682528,
+        "residual_map": 5836416,
+        "projection": 2196620,
+        "normal": 216444,
+        "price": 1963963,
+        "margin": 1163896,
+        "aggregation": 180
+      },
+      "flops": 14060047,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.3494825712106326,
+          "flops": 156262125
+        },
+        "price32": {
+          "estimate": 0.3237477363341087,
+          "flops": 19873293
+        },
+        "shared_scale": {
+          "estimate": 0.30261677221354694,
+          "flops": 44086136
+        },
+        "raw_margin": {
+          "estimate": 0.3170593735972968,
+          "flops": 14057745
+        }
+      },
+      "reference": 0.3540611415932833,
+      "rotated_GH6": [
+        0.3538789255842128,
+        0.35361960159742667,
+        0.35468489759821037
+      ],
+      "N_eq": 2440.9803819444446,
+      "error": -0.03031340467439647,
+      "sq_error": 0.0009189025029537218,
+      "sampling_mse": 9.36926209233866e-05,
+      "MSE_ratio": 9.807629393835803
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise35",
+      "weights_sha256": "c809d2ea7e09b12e48f6ab9324d6e3ab0ef50010b62d393c29a95aae01d31bcf",
+      "estimate": 0.8756294784698615,
+      "ledger": {
+        "coefficient_map": 2634720,
+        "residual_map": 5434784,
+        "projection": 1854153,
+        "normal": 138006,
+        "price": 657332,
+        "margin": 1162597,
+        "aggregation": 180
+      },
+      "flops": 11881772,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8850507375811507,
+          "flops": 131875843
+        },
+        "price32": {
+          "estimate": 0.8756294776244535,
+          "flops": 13824369
+        },
+        "shared_scale": {
+          "estimate": 0.5370810246061537,
+          "flops": 44036871
+        },
+        "raw_margin": {
+          "estimate": 0.7850347009797937,
+          "flops": 11885512
+        }
+      },
+      "reference": 0.8706648015252983,
+      "rotated_GH6": [
+        0.8688788050526655,
+        0.8708557517009019,
+        0.8722598478223279
+      ],
+      "N_eq": 2062.807638888889,
+      "error": 0.004964676944563151,
+      "sq_error": 2.4648017163876906e-05,
+      "sampling_mse": 5.458948415125424e-05,
+      "MSE_ratio": 0.45151584681736906
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise36",
+      "weights_sha256": "9cb5f2960f11ec88259149276250f49927f41261d47cc779b74d52037de4651c",
+      "estimate": 0.7880441224342091,
+      "ledger": {
+        "coefficient_map": 2664864,
+        "residual_map": 5706400,
+        "projection": 2393289,
+        "normal": 164424,
+        "price": 990798,
+        "margin": 1164470,
+        "aggregation": 180
+      },
+      "flops": 13084425,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.7750820554155202,
+          "flops": 147571792
+        },
+        "price32": {
+          "estimate": 0.7880441236831505,
+          "flops": 16014089
+        },
+        "shared_scale": {
+          "estimate": 0.5230212473078941,
+          "flops": 44028412
+        },
+        "raw_margin": {
+          "estimate": 0.7212156166482363,
+          "flops": 13082773
+        }
+      },
+      "reference": 0.7534352262426619,
+      "rotated_GH6": [
+        0.7529423528992667,
+        0.7539873245229178,
+        0.7533760013058011
+      ],
+      "N_eq": 2271.6015625,
+      "error": 0.03460889619154717,
+      "sq_error": 0.001197775695597288,
+      "sampling_mse": 8.177956432415985e-05,
+      "MSE_ratio": 14.646393698669208
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise37",
+      "weights_sha256": "28e6e303dd614e83ae0a74311e5b9a0a5d6d97ee0dc60b9257d01a34c67afa8e",
+      "estimate": 0.35429002211924016,
+      "ledger": {
+        "coefficient_map": 2662752,
+        "residual_map": 5715856,
+        "projection": 2275010,
+        "normal": 181611,
+        "price": 1324592,
+        "margin": 1160298,
+        "aggregation": 180
+      },
+      "flops": 13320299,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.3738009610295773,
+          "flops": 150464221
+        },
+        "price32": {
+          "estimate": 0.35429002306927054,
+          "flops": 17238300
+        },
+        "shared_scale": {
+          "estimate": 0.2785113068655044,
+          "flops": 43955268
+        },
+        "raw_margin": {
+          "estimate": 0.34182394064245786,
+          "flops": 13325420
+        }
+      },
+      "reference": 0.3610558144646984,
+      "rotated_GH6": [
+        0.36522239287198865,
+        0.359598254998156,
+        0.35834679552395043
+      ],
+      "N_eq": 2312.5519097222223,
+      "error": -0.006765792345458266,
+      "sq_error": 4.5775946061861665e-05,
+      "sampling_mse": 9.975755023533378e-05,
+      "MSE_ratio": 0.4588719946898614
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise38",
+      "weights_sha256": "bafa4321b17f0756b4677f2a748528b148553642bb45fa73fcf5f2ad015d2bc1",
+      "estimate": 0.21514108802663393,
+      "ledger": {
+        "coefficient_map": 2634208,
+        "residual_map": 5636144,
+        "projection": 2770385,
+        "normal": 260202,
+        "price": 3361747,
+        "margin": 1154508,
+        "aggregation": 180
+      },
+      "flops": 15817374,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.22829968480579915,
+          "flops": 175817431
+        },
+        "price32": {
+          "estimate": 0.21514108683611255,
+          "flops": 25771595
+        },
+        "shared_scale": {
+          "estimate": 0.20077054455319207,
+          "flops": 44057028
+        },
+        "raw_margin": {
+          "estimate": 0.20859373731718414,
+          "flops": 15830019
+        }
+      },
+      "reference": 0.2229489706790259,
+      "rotated_GH6": [
+        0.22404772292673972,
+        0.2244321884011331,
+        0.22036700070920487
+      ],
+      "N_eq": 2746.071875,
+      "error": -0.007807882652391962,
+      "sq_error": 6.096303151352334e-05,
+      "sampling_mse": 6.308747004380165e-05,
+      "MSE_ratio": 0.9663255076039138
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise39",
+      "weights_sha256": "ae4afb9ef2a250b90e1ceef3649f4929fa260f55b986422c0df1239c0713e4c5",
+      "estimate": 0.22668958296358183,
+      "ledger": {
+        "coefficient_map": 2827232,
+        "residual_map": 6332432,
+        "projection": 2503295,
+        "normal": 258468,
+        "price": 3468106,
+        "margin": 1156896,
+        "aggregation": 180
+      },
+      "flops": 16546609,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.22623811483968884,
+          "flops": 171565261
+        },
+        "price32": {
+          "estimate": 0.22668957897318684,
+          "flops": 26809965
+        },
+        "shared_scale": {
+          "estimate": 0.21262042776096532,
+          "flops": 43892105
+        },
+        "raw_margin": {
+          "estimate": 0.22983333228708241,
+          "flops": 16556611
+        }
+      },
+      "reference": 0.2511394503669444,
+      "rotated_GH6": [
+        0.254095546729946,
+        0.24918794121775067,
+        0.2501348631531366
+      ],
+      "N_eq": 2872.675173611111,
+      "error": -0.02444986740336258,
+      "sq_error": 0.0005977960160420121,
+      "sampling_mse": 6.54680447563172e-05,
+      "MSE_ratio": 9.131111495189858
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise40",
+      "weights_sha256": "b916c67a085a401872dace617d6d9f7a14ea7d4b89aaf0ac10db8e3a42d2ce7d",
+      "estimate": 0.8955293353566186,
+      "ledger": {
+        "coefficient_map": 2652448,
+        "residual_map": 5513824,
+        "projection": 2136076,
+        "normal": 143106,
+        "price": 703574,
+        "margin": 1163206,
+        "aggregation": 180
+      },
+      "flops": 12312414,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8966672809218997,
+          "flops": 135428852
+        },
+        "price32": {
+          "estimate": 0.8955293333563505,
+          "flops": 14392752
+        },
+        "shared_scale": {
+          "estimate": 0.5486732632561155,
+          "flops": 44032763
+        },
+        "raw_margin": {
+          "estimate": 0.8014991756137455,
+          "flops": 12314627
+        }
+      },
+      "reference": 0.8764821727885789,
+      "rotated_GH6": [
+        0.8746395291919641,
+        0.8771459242349278,
+        0.8776610649388447
+      ],
+      "N_eq": 2137.571875,
+      "error": 0.019047162568039733,
+      "sq_error": 0.00036279440189333393,
+      "sampling_mse": 5.064679922044288e-05,
+      "MSE_ratio": 7.163224675151771
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise41",
+      "weights_sha256": "1515f7171de95e43e6903a926922fdd4995ecfdb290847eae7aebcf596ce81a6",
+      "estimate": 0.8040908826827335,
+      "ledger": {
+        "coefficient_map": 2626528,
+        "residual_map": 5537936,
+        "projection": 2051742,
+        "normal": 149175,
+        "price": 780925,
+        "margin": 1163644,
+        "aggregation": 180
+      },
+      "flops": 12310130,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8127342822332247,
+          "flops": 136124297
+        },
+        "price32": {
+          "estimate": 0.8040908868100393,
+          "flops": 14619185
+        },
+        "shared_scale": {
+          "estimate": 0.4969359272458623,
+          "flops": 44002376
+        },
+        "raw_margin": {
+          "estimate": 0.7372941599001205,
+          "flops": 12310375
+        }
+      },
+      "reference": 0.8331529442247413,
+      "rotated_GH6": [
+        0.83258513369723,
+        0.8339996565316615,
+        0.8328740424453325
+      ],
+      "N_eq": 2137.175347222222,
+      "error": -0.029062061542007744,
+      "sq_error": 0.0008446034210714456,
+      "sampling_mse": 6.504338351790483e-05,
+      "MSE_ratio": 12.985231938909623
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise42",
+      "weights_sha256": "8be11705585e40df43526c1534806f0d4d7d64db7108b1f3099a173e4550d056",
+      "estimate": 0.3148079218390932,
+      "ledger": {
+        "coefficient_map": 2590176,
+        "residual_map": 5377600,
+        "projection": 2594260,
+        "normal": 262140,
+        "price": 3730413,
+        "margin": 1163339,
+        "aggregation": 180
+      },
+      "flops": 15718108,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2930867515923078,
+          "flops": 172272966
+        },
+        "price32": {
+          "estimate": 0.31480790710786255,
+          "flops": 26764797
+        },
+        "shared_scale": {
+          "estimate": 0.2817439741600691,
+          "flops": 44052501
+        },
+        "raw_margin": {
+          "estimate": 0.29916010835415907,
+          "flops": 15714833
+        }
+      },
+      "reference": 0.3118880476099855,
+      "rotated_GH6": [
+        0.3096529270901188,
+        0.3135991605387569,
+        0.3124120552010808
+      ],
+      "N_eq": 2728.8381944444445,
+      "error": 0.0029198742291076663,
+      "sq_error": 8.525665513807089e-06,
+      "sampling_mse": 7.864661737912588e-05,
+      "MSE_ratio": 0.10840473243379367
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise43",
+      "weights_sha256": "30c67dbdc05f394db2e0e465042cbb84b96ebe6f82674fbaa39f59f49ed92801",
+      "estimate": 0.3741596341271833,
+      "ledger": {
+        "coefficient_map": 2671520,
+        "residual_map": 5707392,
+        "projection": 2476199,
+        "normal": 226491,
+        "price": 2359158,
+        "margin": 1162894,
+        "aggregation": 180
+      },
+      "flops": 14603834,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.3786240528265577,
+          "flops": 154414410
+        },
+        "price32": {
+          "estimate": 0.3741596279993245,
+          "flops": 21583816
+        },
+        "shared_scale": {
+          "estimate": 0.332812564539713,
+          "flops": 44028242
+        },
+        "raw_margin": {
+          "estimate": 0.35646206417576287,
+          "flops": 14602432
+        }
+      },
+      "reference": 0.3720583389928946,
+      "rotated_GH6": [
+        0.3735783567352873,
+        0.3722284040699882,
+        0.3703682561734083
+      ],
+      "N_eq": 2535.3878472222223,
+      "error": 0.0021012951342886943,
+      "sq_error": 4.415441241385342e-06,
+      "sampling_mse": 9.214800474598377e-05,
+      "MSE_ratio": 0.047916840452020604
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise44",
+      "weights_sha256": "7f9f4e759faf798fa668917e53eca3c30e084be253d59a2fe0fc0affabefc3d4",
+      "estimate": 0.18048745278524728,
+      "ledger": {
+        "coefficient_map": 2721184,
+        "residual_map": 5850912,
+        "projection": 3058122,
+        "normal": 338079,
+        "price": 6285314,
+        "margin": 1167424,
+        "aggregation": 180
+      },
+      "flops": 19421215,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.18287268921010244,
+          "flops": 208580997
+        },
+        "price32": {
+          "estimate": 0.18048745266740157,
+          "flops": 38039148
+        },
+        "shared_scale": {
+          "estimate": 0.1712637134045868,
+          "flops": 44254665
+        },
+        "raw_margin": {
+          "estimate": 0.17763170914786305,
+          "flops": 19409724
+        }
+      },
+      "reference": 0.18743066402273953,
+      "rotated_GH6": [
+        0.1864090370255474,
+        0.18786685424736901,
+        0.18801610079530212
+      ],
+      "N_eq": 3371.738715277778,
+      "error": -0.006943211237492253,
+      "sq_error": 4.82081822884387e-05,
+      "sampling_mse": 4.5169695242588605e-05,
+      "MSE_ratio": 1.0672682653609147
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise45",
+      "weights_sha256": "e5c15c1fa4d3ae592c34a3f9d81741dd718c8b24cf7354f1851009e2fb4dfcc1",
+      "estimate": 0.7990922980821658,
+      "ledger": {
+        "coefficient_map": 2638112,
+        "residual_map": 5567568,
+        "projection": 2059550,
+        "normal": 146829,
+        "price": 786325,
+        "margin": 1162888,
+        "aggregation": 180
+      },
+      "flops": 12361452,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8192844735036318,
+          "flops": 138046351
+        },
+        "price32": {
+          "estimate": 0.799092301488303,
+          "flops": 14687882
+        },
+        "shared_scale": {
+          "estimate": 0.5039283800533525,
+          "flops": 44040746
+        },
+        "raw_margin": {
+          "estimate": 0.721839605814567,
+          "flops": 12363932
+        }
+      },
+      "reference": 0.7970898874724203,
+      "rotated_GH6": [
+        0.7944879224081737,
+        0.7978660638512526,
+        0.7989156761578345
+      ],
+      "N_eq": 2146.085416666667,
+      "error": 0.0020024106097454863,
+      "sq_error": 4.00964825002129e-06,
+      "sampling_mse": 7.536400811708511e-05,
+      "MSE_ratio": 0.05320375534952869
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise46",
+      "weights_sha256": "69a01fc8efe3a2605a4e87af3827dec606b87335998379c7c18be3329fae6b86",
+      "estimate": 0.6743708801904078,
+      "ledger": {
+        "coefficient_map": 2635552,
+        "residual_map": 5605264,
+        "projection": 2139184,
+        "normal": 152949,
+        "price": 845978,
+        "margin": 1160876,
+        "aggregation": 180
+      },
+      "flops": 12539983,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.6935492408943246,
+          "flops": 140213103
+        },
+        "price32": {
+          "estimate": 0.6743708771812427,
+          "flops": 15043311
+        },
+        "shared_scale": {
+          "estimate": 0.48444836733101904,
+          "flops": 44041303
+        },
+        "raw_margin": {
+          "estimate": 0.6276837382309405,
+          "flops": 12545648
+        }
+      },
+      "reference": 0.6606329472368367,
+      "rotated_GH6": [
+        0.6621505646033952,
+        0.6612260777287694,
+        0.6585221993783457
+      ],
+      "N_eq": 2177.0803819444445,
+      "error": 0.013737932953571064,
+      "sq_error": 0.00018873080183681376,
+      "sampling_mse": 0.00010298060564110524,
+      "MSE_ratio": 1.832682966485496
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise47",
+      "weights_sha256": "33f85902eb571068d3dd73151affe0bfd7ab0136108a8783da76104c6536d444",
+      "estimate": 0.3839355729715333,
+      "ledger": {
+        "coefficient_map": 2663968,
+        "residual_map": 5768080,
+        "projection": 2273003,
+        "normal": 202470,
+        "price": 1848414,
+        "margin": 1159571,
+        "aggregation": 180
+      },
+      "flops": 13915686,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.37314564904289593,
+          "flops": 153269374
+        },
+        "price32": {
+          "estimate": 0.383935574025078,
+          "flops": 19386045
+        },
+        "shared_scale": {
+          "estimate": 0.3184945319398225,
+          "flops": 44078868
+        },
+        "raw_margin": {
+          "estimate": 0.3632904650222331,
+          "flops": 13921891
+        }
+      },
+      "reference": 0.3444866730452379,
+      "rotated_GH6": [
+        0.3471414309736204,
+        0.34251842315084513,
+        0.3438001650112481
+      ],
+      "N_eq": 2415.9177083333334,
+      "error": 0.03944889992629541,
+      "sq_error": 0.00155621570539487,
+      "sampling_mse": 9.346990767133556e-05,
+      "MSE_ratio": 16.649376726324885
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise48",
+      "weights_sha256": "0672fbbdeca0ec1e1e3c1a776ee36753c9953445f1d572b0a30c9eeb0c2e10f4",
+      "estimate": 0.26913783753816084,
+      "ledger": {
+        "coefficient_map": 2715616,
+        "residual_map": 5869664,
+        "projection": 2782299,
+        "normal": 278256,
+        "price": 4097896,
+        "margin": 1161665,
+        "aggregation": 180
+      },
+      "flops": 16905576,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.26756731396775596,
+          "flops": 181389149
+        },
+        "price32": {
+          "estimate": 0.2691378290420197,
+          "flops": 29035787
+        },
+        "shared_scale": {
+          "estimate": 0.2459778484629772,
+          "flops": 44033287
+        },
+        "raw_margin": {
+          "estimate": 0.2619314208641462,
+          "flops": 16906117
+        }
+      },
+      "reference": 0.2840654991278164,
+      "rotated_GH6": [
+        0.28197439589823803,
+        0.2862601078711553,
+        0.283961993614056
+      ],
+      "N_eq": 2934.9958333333334,
+      "error": -0.014927661589655583,
+      "sq_error": 0.00022283508053527864,
+      "sampling_mse": 6.929219081790212e-05,
+      "MSE_ratio": 3.2158758137822896
+    },
+    {
+      "suite": "noisy50",
+      "name": "noise49",
+      "weights_sha256": "0ea0d5261942300cb064d91bca979e28e152b4785628c1d169cd2cd17a2f117e",
+      "estimate": 0.13343025044509546,
+      "ledger": {
+        "coefficient_map": 2654304,
+        "residual_map": 5498144,
+        "projection": 2410043,
+        "normal": 239496,
+        "price": 2930282,
+        "margin": 1157907,
+        "aggregation": 180
+      },
+      "flops": 14890356,
+      "forward": 5760,
+      "weight_seed": 2026,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.1407407886381546,
+          "flops": 164055110
+        },
+        "price32": {
+          "estimate": 0.1334302449949217,
+          "flops": 23568142
+        },
+        "shared_scale": {
+          "estimate": 0.13114062073805852,
+          "flops": 43882698
+        },
+        "raw_margin": {
+          "estimate": 0.13003513614962586,
+          "flops": 14897205
+        }
+      },
+      "reference": 0.147742587015575,
+      "rotated_GH6": [
+        0.1479354197829099,
+        0.14754803016927961,
+        0.1477443110945355
+      ],
+      "N_eq": 2585.13125,
+      "error": -0.014312336570479534,
+      "sq_error": 0.00020484297810668584,
+      "sampling_mse": 4.870728130245621e-05,
+      "MSE_ratio": 4.2055925239324745
+    },
+    {
+      "suite": "replication50",
+      "name": "noise0",
+      "weights_sha256": "1f9635dc8749634e5378c6b6f827751877e42d48b9ab1a83f28448bfcb0ef9e2",
+      "estimate": 0.7969744019125959,
+      "ledger": {
+        "coefficient_map": 2657056,
+        "residual_map": 5621312,
+        "projection": 2119342,
+        "normal": 156825,
+        "price": 962842,
+        "margin": 1162979,
+        "aggregation": 180
+      },
+      "flops": 12680536,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.802525219724185,
+          "flops": 142481574
+        },
+        "price32": {
+          "estimate": 0.7969743828912683,
+          "flops": 15528470
+        },
+        "shared_scale": {
+          "estimate": 0.5388894603798748,
+          "flops": 44075383
+        },
+        "raw_margin": {
+          "estimate": 0.7337925419487966,
+          "flops": 12684047
+        }
+      },
+      "reference": 0.7778755310577457,
+      "rotated_GH6": [
+        0.7759994764849486,
+        0.779073300565208,
+        0.7785538161230805
+      ],
+      "N_eq": 2201.4819444444443,
+      "error": 0.01909887085485029,
+      "sq_error": 0.0003647668679302499,
+      "sampling_mse": 7.84858534385932e-05,
+      "MSE_ratio": 4.647549232749836
+    },
+    {
+      "suite": "replication50",
+      "name": "noise1",
+      "weights_sha256": "589adc545cc33bd86cfec9410638fc5280cc2f384b44d53d3398f00dad2d4b62",
+      "estimate": 0.5932892916028878,
+      "ledger": {
+        "coefficient_map": 2636640,
+        "residual_map": 5597696,
+        "projection": 2093861,
+        "normal": 168147,
+        "price": 1041364,
+        "margin": 1165060,
+        "aggregation": 180
+      },
+      "flops": 12702948,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.6014734698469834,
+          "flops": 137943816
+        },
+        "price32": {
+          "estimate": 0.5932892904762237,
+          "flops": 15785713
+        },
+        "shared_scale": {
+          "estimate": 0.42003485973234267,
+          "flops": 44064608
+        },
+        "raw_margin": {
+          "estimate": 0.5569695867073121,
+          "flops": 12698717
+        }
+      },
+      "reference": 0.5528575585638685,
+      "rotated_GH6": [
+        0.5516113790937459,
+        0.5521546770192862,
+        0.5548066195785737
+      ],
+      "N_eq": 2205.3729166666667,
+      "error": 0.04043173303901926,
+      "sq_error": 0.0016347250365385214,
+      "sampling_mse": 0.00011209264276098454,
+      "MSE_ratio": 14.583696095240168
+    },
+    {
+      "suite": "replication50",
+      "name": "noise2",
+      "weights_sha256": "4b5e3b978b70fea88159d74129de415772fae3fa3e946de05e164fb5f31aa6f5",
+      "estimate": 0.5218791280295707,
+      "ledger": {
+        "coefficient_map": 2645024,
+        "residual_map": 5525136,
+        "projection": 2268844,
+        "normal": 186660,
+        "price": 1426181,
+        "margin": 1166303,
+        "aggregation": 180
+      },
+      "flops": 13218328,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.5321401338215619,
+          "flops": 143983560
+        },
+        "price32": {
+          "estimate": 0.5218791297472517,
+          "flops": 17436406
+        },
+        "shared_scale": {
+          "estimate": 0.35331039587804025,
+          "flops": 43968293
+        },
+        "raw_margin": {
+          "estimate": 0.5036407255953326,
+          "flops": 13211171
+        }
+      },
+      "reference": 0.5152155958618233,
+      "rotated_GH6": [
+        0.5154617171176208,
+        0.5159268279983049,
+        0.5142582424695441
+      ],
+      "N_eq": 2294.848611111111,
+      "error": 0.006663532167747399,
+      "sq_error": 4.440266095060435e-05,
+      "sampling_mse": 0.00010883876366974714,
+      "MSE_ratio": 0.40796734043522154
+    },
+    {
+      "suite": "replication50",
+      "name": "noise3",
+      "weights_sha256": "7bcb0fd310b58aea9e4467df5f57a6d7e7f6a82ce2843a88a75f400537bbcb63",
+      "estimate": 0.382488954245652,
+      "ledger": {
+        "coefficient_map": 2698656,
+        "residual_map": 5957424,
+        "projection": 2646577,
+        "normal": 250614,
+        "price": 3061545,
+        "margin": 1162989,
+        "aggregation": 180
+      },
+      "flops": 15777985,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.3746242549890978,
+          "flops": 166284331
+        },
+        "price32": {
+          "estimate": 0.3824889548809892,
+          "flops": 24834651
+        },
+        "shared_scale": {
+          "estimate": 0.3352919669002382,
+          "flops": 43996342
+        },
+        "raw_margin": {
+          "estimate": 0.37180140180016935,
+          "flops": 15775978
+        }
+      },
+      "reference": 0.4119009394845779,
+      "rotated_GH6": [
+        0.41016137480294595,
+        0.4119416822955303,
+        0.4135997613552575
+      ],
+      "N_eq": 2739.2335069444443,
+      "error": -0.02941198523892591,
+      "sq_error": 0.0008650648756947956,
+      "sampling_mse": 8.843297036276103e-05,
+      "MSE_ratio": 9.782153332023244
+    },
+    {
+      "suite": "replication50",
+      "name": "noise4",
+      "weights_sha256": "73811d2726d171dbbe8918593e8b073c5e0e38b56c2013c0430a23049bd6cf4c",
+      "estimate": 0.26188080376566525,
+      "ledger": {
+        "coefficient_map": 2767840,
+        "residual_map": 6187312,
+        "projection": 2698666,
+        "normal": 271167,
+        "price": 3966552,
+        "margin": 1157143,
+        "aggregation": 180
+      },
+      "flops": 17048860,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2397047991628233,
+          "flops": 185084574
+        },
+        "price32": {
+          "estimate": 0.26188080930796676,
+          "flops": 28796812
+        },
+        "shared_scale": {
+          "estimate": 0.24910539344118535,
+          "flops": 44181533
+        },
+        "raw_margin": {
+          "estimate": 0.25441678842886717,
+          "flops": 17057442
+        }
+      },
+      "reference": 0.2560228225454942,
+      "rotated_GH6": [
+        0.2577499832886202,
+        0.25434948674959484,
+        0.25596899759826747
+      ],
+      "N_eq": 2959.871527777778,
+      "error": 0.00585798122017106,
+      "sq_error": 3.431594397587682e-05,
+      "sampling_mse": 6.435250148317693e-05,
+      "MSE_ratio": 0.5332495735981252
+    },
+    {
+      "suite": "replication50",
+      "name": "noise5",
+      "weights_sha256": "6fa1c71e1f9f862c4a7d855106a628c6538ec91a15577b9a9f22a77c3609281d",
+      "estimate": 0.892852460847066,
+      "ledger": {
+        "coefficient_map": 2625888,
+        "residual_map": 5461360,
+        "projection": 2122594,
+        "normal": 140148,
+        "price": 679575,
+        "margin": 1163063,
+        "aggregation": 180
+      },
+      "flops": 12192808,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.9041596693006262,
+          "flops": 134252060
+        },
+        "price32": {
+          "estimate": 0.8928524701738942,
+          "flops": 14203554
+        },
+        "shared_scale": {
+          "estimate": 0.5470315008473168,
+          "flops": 44011218
+        },
+        "raw_margin": {
+          "estimate": 0.8010519075597624,
+          "flops": 12196337
+        }
+      },
+      "reference": 0.8901534811066624,
+      "rotated_GH6": [
+        0.8902700854227937,
+        0.8901369427745212,
+        0.8900534151226722
+      ],
+      "N_eq": 2116.8069444444445,
+      "error": 0.002698979740403673,
+      "sq_error": 7.284491639109478e-06,
+      "sampling_mse": 4.619233767962513e-05,
+      "MSE_ratio": 0.15769913377479006
+    },
+    {
+      "suite": "replication50",
+      "name": "noise6",
+      "weights_sha256": "e51c6c972ce936d577d80fd1c762e01949cecbb54a10f757106c65660dca71a2",
+      "estimate": 0.650303257284242,
+      "ledger": {
+        "coefficient_map": 2652640,
+        "residual_map": 5592720,
+        "projection": 2074231,
+        "normal": 161211,
+        "price": 1045123,
+        "margin": 1162158,
+        "aggregation": 180
+      },
+      "flops": 12688263,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.6493537079007543,
+          "flops": 138979090
+        },
+        "price32": {
+          "estimate": 0.6503032604580608,
+          "flops": 15780462
+        },
+        "shared_scale": {
+          "estimate": 0.45607672603125404,
+          "flops": 44005152
+        },
+        "raw_margin": {
+          "estimate": 0.5980729966023407,
+          "flops": 12692544
+        }
+      },
+      "reference": 0.6255951880972698,
+      "rotated_GH6": [
+        0.6225606318449843,
+        0.6255226228042413,
+        0.6287023096425836
+      ],
+      "N_eq": 2202.8234375,
+      "error": 0.024708069186972215,
+      "sq_error": 0.0006104886829482058,
+      "sampling_mse": 0.00010632983322196535,
+      "MSE_ratio": 5.741461868691172
+    },
+    {
+      "suite": "replication50",
+      "name": "noise7",
+      "weights_sha256": "6cf7d3ca8ede827758bede815b4d054292055f5334f2057942cac7db25df971e",
+      "estimate": 0.602878564201948,
+      "ledger": {
+        "coefficient_map": 2695776,
+        "residual_map": 5713568,
+        "projection": 2230861,
+        "normal": 198441,
+        "price": 1735570,
+        "margin": 1163650,
+        "aggregation": 180
+      },
+      "flops": 13738046,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.5687767783614978,
+          "flops": 154205220
+        },
+        "price32": {
+          "estimate": 0.6028785697037878,
+          "flops": 18873851
+        },
+        "shared_scale": {
+          "estimate": 0.46414270811413333,
+          "flops": 44110670
+        },
+        "raw_margin": {
+          "estimate": 0.5687353766259912,
+          "flops": 13737520
+        }
+      },
+      "reference": 0.5843450817232885,
+      "rotated_GH6": [
+        0.582148195280202,
+        0.5853767245911412,
+        0.5855103252985222
+      ],
+      "N_eq": 2385.0774305555556,
+      "error": 0.01853348247865949,
+      "sq_error": 0.00034348997278677837,
+      "sampling_mse": 0.00010183564863657966,
+      "MSE_ratio": 3.372983600395076
+    },
+    {
+      "suite": "replication50",
+      "name": "noise8",
+      "weights_sha256": "cb8a18e4a30102297c5f946b675b765ee532ed9194a1fec93ced47cc9b6bb977",
+      "estimate": 0.39042716710544834,
+      "ledger": {
+        "coefficient_map": 2791200,
+        "residual_map": 6141472,
+        "projection": 2178685,
+        "normal": 202062,
+        "price": 1894962,
+        "margin": 1157681,
+        "aggregation": 180
+      },
+      "flops": 14366242,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.3879446657893953,
+          "flops": 162954380
+        },
+        "price32": {
+          "estimate": 0.390427167422418,
+          "flops": 19974850
+        },
+        "shared_scale": {
+          "estimate": 0.34676439392978636,
+          "flops": 44013209
+        },
+        "raw_margin": {
+          "estimate": 0.3746703463122205,
+          "flops": 14375969
+        }
+      },
+      "reference": 0.378155170386478,
+      "rotated_GH6": [
+        0.376315887887046,
+        0.3804841266211107,
+        0.37766549665127724
+      ],
+      "N_eq": 2494.139236111111,
+      "error": 0.012271996718970335,
+      "sq_error": 0.00015060190347041867,
+      "sampling_mse": 9.42825621327806e-05,
+      "MSE_ratio": 1.5973463179577372
+    },
+    {
+      "suite": "replication50",
+      "name": "noise9",
+      "weights_sha256": "8118ea4da9cf7b33f7de00b9911525eedc245e10f9059b78c3ad9a186342a865",
+      "estimate": 0.19454555100377421,
+      "ledger": {
+        "coefficient_map": 2715232,
+        "residual_map": 5911024,
+        "projection": 2286332,
+        "normal": 252858,
+        "price": 3072532,
+        "margin": 1159676,
+        "aggregation": 180
+      },
+      "flops": 15397834,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.22668790028350522,
+          "flops": 167427607
+        },
+        "price32": {
+          "estimate": 0.19454554586070139,
+          "flops": 24494663
+        },
+        "shared_scale": {
+          "estimate": 0.1913637834848999,
+          "flops": 44019140
+        },
+        "raw_margin": {
+          "estimate": 0.19241506052597301,
+          "flops": 15401639
+        }
+      },
+      "reference": 0.2380789697019722,
+      "rotated_GH6": [
+        0.23944526200960298,
+        0.23992751196079276,
+        0.23486413513552087
+      ],
+      "N_eq": 2673.2350694444444,
+      "error": -0.04353341869819799,
+      "sq_error": 0.0018951585435526145,
+      "sampling_mse": 6.785687347926267e-05,
+      "MSE_ratio": 27.928763091800604
+    },
+    {
+      "suite": "replication50",
+      "name": "noise10",
+      "weights_sha256": "70b5cab6cbfc8498b01d4bd761a605a0b68556154ce192eb65c5000820928d15",
+      "estimate": 0.8235492030231206,
+      "ledger": {
+        "coefficient_map": 2610400,
+        "residual_map": 5377792,
+        "projection": 2082813,
+        "normal": 138822,
+        "price": 710794,
+        "margin": 1160478,
+        "aggregation": 180
+      },
+      "flops": 12081279,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8370902138284857,
+          "flops": 134573944
+        },
+        "price32": {
+          "estimate": 0.8235492152288043,
+          "flops": 14184379
+        },
+        "shared_scale": {
+          "estimate": 0.5262988569818616,
+          "flops": 44013648
+        },
+        "raw_margin": {
+          "estimate": 0.7382969184498457,
+          "flops": 12089178
+        }
+      },
+      "reference": 0.8273767518326264,
+      "rotated_GH6": [
+        0.8279652460535439,
+        0.8268964003599629,
+        0.8272686090843722
+      ],
+      "N_eq": 2097.444270833333,
+      "error": -0.003827548809505754,
+      "sq_error": 1.4650129889148916e-05,
+      "sampling_mse": 6.809452072010168e-05,
+      "MSE_ratio": 0.2151440341193878
+    },
+    {
+      "suite": "replication50",
+      "name": "noise11",
+      "weights_sha256": "dfad96730ef43d93d041c791c124afcca5d983c63acd52b150e347ffa0b54bca",
+      "estimate": 0.6792390098259602,
+      "ledger": {
+        "coefficient_map": 2628640,
+        "residual_map": 5452096,
+        "projection": 1850962,
+        "normal": 145656,
+        "price": 815783,
+        "margin": 1159317,
+        "aggregation": 180
+      },
+      "flops": 12052634,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.6826584341364316,
+          "flops": 134720826
+        },
+        "price32": {
+          "estimate": 0.6792390096650762,
+          "flops": 14464278
+        },
+        "shared_scale": {
+          "estimate": 0.47375294093555426,
+          "flops": 44028615
+        },
+        "raw_margin": {
+          "estimate": 0.6304209774854709,
+          "flops": 12060980
+        }
+      },
+      "reference": 0.660095373639563,
+      "rotated_GH6": [
+        0.6574634516574998,
+        0.6625954159297918,
+        0.6602272533313978
+      ],
+      "N_eq": 2092.4711805555557,
+      "error": 0.01914363618639714,
+      "sq_error": 0.00036647880643713403,
+      "sampling_mse": 0.00010722703061536939,
+      "MSE_ratio": 3.417783783938942
+    },
+    {
+      "suite": "replication50",
+      "name": "noise12",
+      "weights_sha256": "397e6d366e4b8938466f476ddcf30bad75925c62b472621c4414ae5fdb5f77e7",
+      "estimate": 0.41500438972093884,
+      "ledger": {
+        "coefficient_map": 2652896,
+        "residual_map": 5705120,
+        "projection": 2209448,
+        "normal": 208590,
+        "price": 1788267,
+        "margin": 1164237,
+        "aggregation": 180
+      },
+      "flops": 13728738,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.4175638952907539,
+          "flops": 152340030
+        },
+        "price32": {
+          "estimate": 0.41500439053710575,
+          "flops": 19022244
+        },
+        "shared_scale": {
+          "estimate": 0.32300325732649304,
+          "flops": 44058758
+        },
+        "raw_margin": {
+          "estimate": 0.39751135391931336,
+          "flops": 13724871
+        }
+      },
+      "reference": 0.4091191251524098,
+      "rotated_GH6": [
+        0.4097558649148838,
+        0.40809139594566557,
+        0.40951011459668
+      ],
+      "N_eq": 2383.461458333333,
+      "error": 0.005885264568529058,
+      "sq_error": 3.463633904158352e-05,
+      "sampling_mse": 0.00010142419787898605,
+      "MSE_ratio": 0.3414997581041731
+    },
+    {
+      "suite": "replication50",
+      "name": "noise13",
+      "weights_sha256": "d86fc8c2cdd6e360d0819001398cc8fee72b4f7eecb1a452b49690c8e115adf5",
+      "estimate": 0.22261782140962505,
+      "ledger": {
+        "coefficient_map": 2635424,
+        "residual_map": 5618320,
+        "projection": 2774595,
+        "normal": 279990,
+        "price": 4382643,
+        "margin": 1161961,
+        "aggregation": 180
+      },
+      "flops": 16853113,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.25153639403936795,
+          "flops": 181822805
+        },
+        "price32": {
+          "estimate": 0.22261780054731545,
+          "flops": 29831195
+        },
+        "shared_scale": {
+          "estimate": 0.21272781613262132,
+          "flops": 44176761
+        },
+        "raw_margin": {
+          "estimate": 0.21348880990059085,
+          "flops": 16852440
+        }
+      },
+      "reference": 0.2385113754358664,
+      "rotated_GH6": [
+        0.2409958569947144,
+        0.23945130998431557,
+        0.23508695932856924
+      ],
+      "N_eq": 2925.887673611111,
+      "error": -0.015893554026241347,
+      "sq_error": 0.00025260505958505253,
+      "sampling_mse": 6.207473405819398e-05,
+      "MSE_ratio": 4.069369984706494
+    },
+    {
+      "suite": "replication50",
+      "name": "noise14",
+      "weights_sha256": "4421bba5e6cbdec2e69ecc6b53b003612f65c4cc880f4131bd831307968ceb9e",
+      "estimate": 0.2642731918758005,
+      "ledger": {
+        "coefficient_map": 2714400,
+        "residual_map": 5792656,
+        "projection": 2727132,
+        "normal": 286212,
+        "price": 4395563,
+        "margin": 1162315,
+        "aggregation": 180
+      },
+      "flops": 17078458,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2580829129226705,
+          "flops": 196420878
+        },
+        "price32": {
+          "estimate": 0.2642731831705849,
+          "flops": 30096915
+        },
+        "shared_scale": {
+          "estimate": 0.25427967218445585,
+          "flops": 44233490
+        },
+        "raw_margin": {
+          "estimate": 0.25793217104314253,
+          "flops": 17076768
+        }
+      },
+      "reference": 0.25714175742802153,
+      "rotated_GH6": [
+        0.2573378137203809,
+        0.2588409847461557,
+        0.25524647381752813
+      ],
+      "N_eq": 2965.0100694444445,
+      "error": 0.007131434447778973,
+      "sq_error": 5.085735728296858e-05,
+      "sampling_mse": 6.442469655782369e-05,
+      "MSE_ratio": 0.7894077892524044
+    },
+    {
+      "suite": "replication50",
+      "name": "noise15",
+      "weights_sha256": "6feff8597e2bdfe6fefaff527d51c8cbb9fefcbad755b4968a9840af6e7ec328",
+      "estimate": 0.8100479951426713,
+      "ledger": {
+        "coefficient_map": 2647712,
+        "residual_map": 5605248,
+        "projection": 2069905,
+        "normal": 138669,
+        "price": 686502,
+        "margin": 1160901,
+        "aggregation": 180
+      },
+      "flops": 12309117,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8108358405699632,
+          "flops": 136248947
+        },
+        "price32": {
+          "estimate": 0.8100479972143952,
+          "flops": 14339491
+        },
+        "shared_scale": {
+          "estimate": 0.5456184232881209,
+          "flops": 44043024
+        },
+        "raw_margin": {
+          "estimate": 0.7319888256209429,
+          "flops": 12317154
+        }
+      },
+      "reference": 0.7890012872887616,
+      "rotated_GH6": [
+        0.7860520835829959,
+        0.7905092339626236,
+        0.7904425443206655
+      ],
+      "N_eq": 2136.999479166667,
+      "error": 0.02104670785390972,
+      "sq_error": 0.00044296391148782504,
+      "sampling_mse": 7.790280604577295e-05,
+      "MSE_ratio": 5.686109833162557
+    },
+    {
+      "suite": "replication50",
+      "name": "noise16",
+      "weights_sha256": "7f35b4bb8ac3bfce66741a8af616f250caec6b6c9b31d06febf857f3d6facd04",
+      "estimate": 0.5815078103487935,
+      "ledger": {
+        "coefficient_map": 2692128,
+        "residual_map": 5693952,
+        "projection": 2172219,
+        "normal": 161670,
+        "price": 1125116,
+        "margin": 1159942,
+        "aggregation": 180
+      },
+      "flops": 13005207,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.5983867080185836,
+          "flops": 140191534
+        },
+        "price32": {
+          "estimate": 0.5815078227479219,
+          "flops": 16330804
+        },
+        "shared_scale": {
+          "estimate": 0.45366352674915145,
+          "flops": 44141045
+        },
+        "raw_margin": {
+          "estimate": 0.5424626022971568,
+          "flops": 13012775
+        }
+      },
+      "reference": 0.5915549322935973,
+      "rotated_GH6": [
+        0.5913716905833056,
+        0.5904087655780735,
+        0.5928843407194129
+      ],
+      "N_eq": 2257.8484375,
+      "error": -0.010047121944803838,
+      "sq_error": 0.00010094465937375887,
+      "sampling_mse": 0.00010701236201675509,
+      "MSE_ratio": 0.9432990494869538
+    },
+    {
+      "suite": "replication50",
+      "name": "noise17",
+      "weights_sha256": "7b1edc245d1deeffda22105d91af8db5e94ca6d173c6e853ae51da50bed68e60",
+      "estimate": 0.4744698391511215,
+      "ledger": {
+        "coefficient_map": 2696544,
+        "residual_map": 5657936,
+        "projection": 2119307,
+        "normal": 166260,
+        "price": 1154372,
+        "margin": 1162342,
+        "aggregation": 180
+      },
+      "flops": 12956941,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.48793477654300665,
+          "flops": 139658090
+        },
+        "price32": {
+          "estimate": 0.4744698362189437,
+          "flops": 16370955
+        },
+        "shared_scale": {
+          "estimate": 0.39508422445826347,
+          "flops": 44051518
+        },
+        "raw_margin": {
+          "estimate": 0.4545538333362012,
+          "flops": 12957060
+        }
+      },
+      "reference": 0.47794535514772535,
+      "rotated_GH6": [
+        0.47879011048128023,
+        0.477821870480628,
+        0.47722408448126774
+      ],
+      "N_eq": 2249.468923611111,
+      "error": -0.0034755159966038396,
+      "sq_error": 1.207921144264918e-05,
+      "sampling_mse": 0.00011092111121050367,
+      "MSE_ratio": 0.10889912038228246
+    },
+    {
+      "suite": "replication50",
+      "name": "noise18",
+      "weights_sha256": "5800ffa97acce610d14bd4e78fd3d3dfe85ba1d6396cec920282eea463e8b1b1",
+      "estimate": 0.26768080334583993,
+      "ledger": {
+        "coefficient_map": 2623904,
+        "residual_map": 5612256,
+        "projection": 2513599,
+        "normal": 233835,
+        "price": 2769575,
+        "margin": 1158493,
+        "aggregation": 180
+      },
+      "flops": 14911842,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2738141292443739,
+          "flops": 160375083
+        },
+        "price32": {
+          "estimate": 0.2676808023010329,
+          "flops": 23113035
+        },
+        "shared_scale": {
+          "estimate": 0.24384119691226394,
+          "flops": 43953163
+        },
+        "raw_margin": {
+          "estimate": 0.25137663672253713,
+          "flops": 14918105
+        }
+      },
+      "reference": 0.26838783331704785,
+      "rotated_GH6": [
+        0.26480020375908064,
+        0.26858071785507154,
+        0.2717825783369914
+      ],
+      "N_eq": 2588.8614583333333,
+      "error": -0.0007070299712079176,
+      "sq_error": 4.998913801862687e-07,
+      "sampling_mse": 7.584639325228282e-05,
+      "MSE_ratio": 0.006590839178384043
+    },
+    {
+      "suite": "replication50",
+      "name": "noise19",
+      "weights_sha256": "bbd93270e04de91737a881bfa00663a68be2a2e88e919dcd6ad127e414f50ae7",
+      "estimate": 0.16152540241720278,
+      "ledger": {
+        "coefficient_map": 2660896,
+        "residual_map": 5707376,
+        "projection": 2863783,
+        "normal": 313548,
+        "price": 5351008,
+        "margin": 1163837,
+        "aggregation": 180
+      },
+      "flops": 18060628,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.1849206478669345,
+          "flops": 189090899
+        },
+        "price32": {
+          "estimate": 0.16152539686990594,
+          "flops": 33910010
+        },
+        "shared_scale": {
+          "estimate": 0.1584361531603678,
+          "flops": 44196335
+        },
+        "raw_margin": {
+          "estimate": 0.15776541902227256,
+          "flops": 18056753
+        }
+      },
+      "reference": 0.19434157128136695,
+      "rotated_GH6": [
+        0.19552779471311874,
+        0.19495037342380084,
+        0.19254654570718122
+      ],
+      "N_eq": 3135.5256944444445,
+      "error": -0.032816168864164164,
+      "sq_error": 0.0010769009389213376,
+      "sampling_mse": 4.99351433256228e-05,
+      "MSE_ratio": 21.565992749814665
+    },
+    {
+      "suite": "replication50",
+      "name": "noise20",
+      "weights_sha256": "8d677306c07d4facdfcf626e81d1d7a5e81b53798d24a9ea1935a66b52dad44f",
+      "estimate": 0.8757184526126798,
+      "ledger": {
+        "coefficient_map": 2647456,
+        "residual_map": 5478672,
+        "projection": 1885749,
+        "normal": 135150,
+        "price": 641558,
+        "margin": 1161724,
+        "aggregation": 180
+      },
+      "flops": 11950489,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8682954256973339,
+          "flops": 133244901
+        },
+        "price32": {
+          "estimate": 0.8757184471147285,
+          "flops": 13847686
+        },
+        "shared_scale": {
+          "estimate": 0.5445495870096173,
+          "flops": 44062729
+        },
+        "raw_margin": {
+          "estimate": 0.7828493390241918,
+          "flops": 11956377
+        }
+      },
+      "reference": 0.8466697226225525,
+      "rotated_GH6": [
+        0.84548947598268,
+        0.8473873958581308,
+        0.8471322960268466
+      ],
+      "N_eq": 2074.737673611111,
+      "error": 0.02904872999012731,
+      "sq_error": 0.0008438287140393217,
+      "sampling_mse": 6.257181573748008e-05,
+      "MSE_ratio": 13.485763583713206
+    },
+    {
+      "suite": "replication50",
+      "name": "noise21",
+      "weights_sha256": "50468a020b26e52cef0449cced6885c812dffc85835a89892597c4444110d0b3",
+      "estimate": 0.5164239603216195,
+      "ledger": {
+        "coefficient_map": 2656032,
+        "residual_map": 5632080,
+        "projection": 2056561,
+        "normal": 160140,
+        "price": 1000046,
+        "margin": 1158240,
+        "aggregation": 180
+      },
+      "flops": 12663279,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.5450346695150285,
+          "flops": 143360211
+        },
+        "price32": {
+          "estimate": 0.5164239327433151,
+          "flops": 15623270
+        },
+        "shared_scale": {
+          "estimate": 0.39448146411137736,
+          "flops": 44095355
+        },
+        "raw_margin": {
+          "estimate": 0.4733206355972104,
+          "flops": 12673773
+        }
+      },
+      "reference": 0.521421837935791,
+      "rotated_GH6": [
+        0.5252437137982598,
+        0.5200734078624655,
+        0.5189483921466477
+      ],
+      "N_eq": 2198.4859375,
+      "error": -0.004997877614171475,
+      "sq_error": 2.4978780646236358e-05,
+      "sampling_mse": 0.00011350589085105427,
+      "MSE_ratio": 0.22006594070975788
+    },
+    {
+      "suite": "replication50",
+      "name": "noise22",
+      "weights_sha256": "ee65fca4c4e255a1a8d409d9652155dce4eb884402c8eaf1014c361f98e92316",
+      "estimate": 0.4335854951505154,
+      "ledger": {
+        "coefficient_map": 2674656,
+        "residual_map": 5725232,
+        "projection": 2478057,
+        "normal": 209049,
+        "price": 1965506,
+        "margin": 1160874,
+        "aggregation": 180
+      },
+      "flops": 14213554,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.42253310140180006,
+          "flops": 154598972
+        },
+        "price32": {
+          "estimate": 0.4335855000437331,
+          "flops": 20028101
+        },
+        "shared_scale": {
+          "estimate": 0.3643366399284104,
+          "flops": 44059972
+        },
+        "raw_margin": {
+          "estimate": 0.4042414929612591,
+          "flops": 14215294
+        }
+      },
+      "reference": 0.4157757805961113,
+      "rotated_GH6": [
+        0.41545410028077706,
+        0.4153226425357871,
+        0.4165505989717698
+      ],
+      "N_eq": 2467.630902777778,
+      "error": 0.01780971455440411,
+      "sq_error": 0.0003171859325093536,
+      "sampling_mse": 9.843703958820154e-05,
+      "MSE_ratio": 3.2222213694790027
+    },
+    {
+      "suite": "replication50",
+      "name": "noise23",
+      "weights_sha256": "d205d9a3e992ab79ecb1f909b88eda00cb3186eddba9d7070587601443f42aa8",
+      "estimate": 0.18539928166083897,
+      "ledger": {
+        "coefficient_map": 2657888,
+        "residual_map": 5698416,
+        "projection": 2114859,
+        "normal": 203439,
+        "price": 2120432,
+        "margin": 1160903,
+        "aggregation": 180
+      },
+      "flops": 13956117,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.1833396517976199,
+          "flops": 147647615
+        },
+        "price32": {
+          "estimate": 0.18539926278912794,
+          "flops": 20232136
+        },
+        "shared_scale": {
+          "estimate": 0.18775224104125454,
+          "flops": 43878476
+        },
+        "raw_margin": {
+          "estimate": 0.18581490145563606,
+          "flops": 13957063
+        }
+      },
+      "reference": 0.17163739320039764,
+      "rotated_GH6": [
+        0.17279033163816696,
+        0.17104247182140048,
+        0.1710793761416255
+      ],
+      "N_eq": 2422.936979166667,
+      "error": 0.013761888460441324,
+      "sq_error": 0.00018938957399762806,
+      "sampling_mse": 5.8680023326347405e-05,
+      "MSE_ratio": 3.227496569732819
+    },
+    {
+      "suite": "replication50",
+      "name": "noise24",
+      "weights_sha256": "99f461f04cd2dfacd41a6071848d4b353969176be7d0e32019621c3ed6f642e4",
+      "estimate": 0.29860223488744253,
+      "ledger": {
+        "coefficient_map": 2686624,
+        "residual_map": 5738544,
+        "projection": 2527847,
+        "normal": 242862,
+        "price": 3119417,
+        "margin": 1162231,
+        "aggregation": 180
+      },
+      "flops": 15477705,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.28179489998323615,
+          "flops": 173163712
+        },
+        "price32": {
+          "estimate": 0.2986022300519483,
+          "flops": 24708663
+        },
+        "shared_scale": {
+          "estimate": 0.28578156738151206,
+          "flops": 43916555
+        },
+        "raw_margin": {
+          "estimate": 0.2958605040115769,
+          "flops": 15476201
+        }
+      },
+      "reference": 0.29119315958289754,
+      "rotated_GH6": [
+        0.29167045207497627,
+        0.2930328151170503,
+        0.288876211556666
+      ],
+      "N_eq": 2687.1015625,
+      "error": 0.0074090753045449875,
+      "sq_error": 5.48943968684184e-05,
+      "sampling_mse": 7.681127735380367e-05,
+      "MSE_ratio": 0.7146658506350181
+    },
+    {
+      "suite": "replication50",
+      "name": "noise25",
+      "weights_sha256": "8ad05fa94a43770422b5a84b5bcd5f04f99eb0bc8ab2be9c3091f489b0850ebe",
+      "estimate": 0.8387898206068158,
+      "ledger": {
+        "coefficient_map": 2605856,
+        "residual_map": 5469792,
+        "projection": 2146084,
+        "normal": 158151,
+        "price": 926117,
+        "margin": 1162320,
+        "aggregation": 180
+      },
+      "flops": 12468500,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8518823053061415,
+          "flops": 138146241
+        },
+        "price32": {
+          "estimate": 0.8387897979969745,
+          "flops": 15209649
+        },
+        "shared_scale": {
+          "estimate": 0.5316653397258154,
+          "flops": 44055392
+        },
+        "raw_margin": {
+          "estimate": 0.7626730885190766,
+          "flops": 12471497
+        }
+      },
+      "reference": 0.8260341957217351,
+      "rotated_GH6": [
+        0.8292533671296787,
+        0.8233705075717982,
+        0.8254787124637282
+      ],
+      "N_eq": 2164.6701388888887,
+      "error": 0.012755624885080752,
+      "sq_error": 0.00016270596620889135,
+      "sampling_mse": 6.638503513234699e-05,
+      "MSE_ratio": 2.450943437546073
+    },
+    {
+      "suite": "replication50",
+      "name": "noise26",
+      "weights_sha256": "e2f58a3d22e50f9e915ee927642d4a32017eedcd7cf98eb411d0cef23e917560",
+      "estimate": 0.5993312704179147,
+      "ledger": {
+        "coefficient_map": 2619232,
+        "residual_map": 5557808,
+        "projection": 2412084,
+        "normal": 188445,
+        "price": 1570378,
+        "margin": 1164215,
+        "aggregation": 180
+      },
+      "flops": 13512342,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.6119844773012147,
+          "flops": 152410893
+        },
+        "price32": {
+          "estimate": 0.5993312508881566,
+          "flops": 18158071
+        },
+        "shared_scale": {
+          "estimate": 0.4200925688666886,
+          "flops": 44190256
+        },
+        "raw_margin": {
+          "estimate": 0.5594423022146875,
+          "flops": 13510588
+        }
+      },
+      "reference": 0.6011381521894238,
+      "rotated_GH6": [
+        0.6016260456496426,
+        0.6003637813206445,
+        0.6014246295979842
+      ],
+      "N_eq": 2345.8927083333333,
+      "error": -0.0018068817715091168,
+      "sq_error": 3.264821736211924e-06,
+      "sampling_mse": 0.00010220888334746438,
+      "MSE_ratio": 0.03194264166954054
+    },
+    {
+      "suite": "replication50",
+      "name": "noise27",
+      "weights_sha256": "c51c0a526f6cd679e6cb96d59621ebfe2d6609f02efe51e035f15f03ce6b7e47",
+      "estimate": 0.3947172822330762,
+      "ledger": {
+        "coefficient_map": 2645600,
+        "residual_map": 5528272,
+        "projection": 2220464,
+        "normal": 199614,
+        "price": 1637219,
+        "margin": 1165431,
+        "aggregation": 180
+      },
+      "flops": 13396780,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.4235212166288033,
+          "flops": 147572811
+        },
+        "price32": {
+          "estimate": 0.3947172797044297,
+          "flops": 18241722
+        },
+        "shared_scale": {
+          "estimate": 0.3078105172795414,
+          "flops": 43989940
+        },
+        "raw_margin": {
+          "estimate": 0.3748725722369473,
+          "flops": 13391821
+        }
+      },
+      "reference": 0.4134048803994115,
+      "rotated_GH6": [
+        0.41486379895567177,
+        0.41314362291731394,
+        0.41220721932524873
+      ],
+      "N_eq": 2325.8298611111113,
+      "error": -0.01868759816633525,
+      "sq_error": 0.0003492263252264166,
+      "sampling_mse": 0.00010426441302353492,
+      "MSE_ratio": 3.3494297344539605
+    },
+    {
+      "suite": "replication50",
+      "name": "noise28",
+      "weights_sha256": "41b8c12607892b7989d5d7636f1e8163c08af8452d9abaf982294cd4e7be6ffd",
+      "estimate": 0.4184935336332429,
+      "ledger": {
+        "coefficient_map": 2691040,
+        "residual_map": 5723120,
+        "projection": 2327784,
+        "normal": 215016,
+        "price": 2202555,
+        "margin": 1158747,
+        "aggregation": 180
+      },
+      "flops": 14318442,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.39530795506554917,
+          "flops": 160728723
+        },
+        "price32": {
+          "estimate": 0.41849352493422504,
+          "flops": 20834295
+        },
+        "shared_scale": {
+          "estimate": 0.34153584865131426,
+          "flops": 43990673
+        },
+        "raw_margin": {
+          "estimate": 0.3975541763303178,
+          "flops": 14324757
+        }
+      },
+      "reference": 0.36562515049660255,
+      "rotated_GH6": [
+        0.36744497751288785,
+        0.36590178004673635,
+        0.36352869393018333
+      ],
+      "N_eq": 2485.840625,
+      "error": 0.05286838313664033,
+      "sq_error": 0.0027950659354825957,
+      "sampling_mse": 9.330582077076613e-05,
+      "MSE_ratio": 29.955965366292823
+    },
+    {
+      "suite": "replication50",
+      "name": "noise29",
+      "weights_sha256": "bd8207a3816019a8cd22250a14d33becb792ed6db6a8e6800902b45b0aca7329",
+      "estimate": 0.13853529240624307,
+      "ledger": {
+        "coefficient_map": 2649632,
+        "residual_map": 5612960,
+        "projection": 2509939,
+        "normal": 263874,
+        "price": 3763197,
+        "margin": 1158723,
+        "aggregation": 180
+      },
+      "flops": 15958505,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.14047338632966577,
+          "flops": 161829687
+        },
+        "price32": {
+          "estimate": 0.138535284549494,
+          "flops": 27096951
+        },
+        "shared_scale": {
+          "estimate": 0.15072993962707076,
+          "flops": 44042864
+        },
+        "raw_margin": {
+          "estimate": 0.1356916412104725,
+          "flops": 15964385
+        }
+      },
+      "reference": 0.14634528572841501,
+      "rotated_GH6": [
+        0.1466821846288411,
+        0.14764549692303264,
+        0.14470817563337135
+      ],
+      "N_eq": 2770.573784722222,
+      "error": -0.007809993322171943,
+      "sq_error": 6.0995995692370345e-05,
+      "sampling_mse": 4.509114457170427e-05,
+      "MSE_ratio": 1.3527267110147108
+    },
+    {
+      "suite": "replication50",
+      "name": "noise30",
+      "weights_sha256": "51694fa455c9e76c6473387a78f65ab7710b48cf1fe63ba16c8ea34047f61311",
+      "estimate": 0.8039154426440853,
+      "ledger": {
+        "coefficient_map": 2641504,
+        "residual_map": 5569248,
+        "projection": 1893155,
+        "normal": 134538,
+        "price": 617692,
+        "margin": 1161868,
+        "aggregation": 180
+      },
+      "flops": 12018185,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8092777661192705,
+          "flops": 133959543
+        },
+        "price32": {
+          "estimate": 0.8039154371658933,
+          "flops": 13843966
+        },
+        "shared_scale": {
+          "estimate": 0.5376870343769735,
+          "flops": 44013304
+        },
+        "raw_margin": {
+          "estimate": 0.7228682777518869,
+          "flops": 12023113
+        }
+      },
+      "reference": 0.787162590927735,
+      "rotated_GH6": [
+        0.7843983767523062,
+        0.7893909550552639,
+        0.7876984409756347
+      ],
+      "N_eq": 2086.4904513888887,
+      "error": 0.016752851716350325,
+      "sq_error": 0.00028065804063002206,
+      "sampling_mse": 8.029638777409577e-05,
+      "MSE_ratio": 3.4952760442925492
+    },
+    {
+      "suite": "replication50",
+      "name": "noise31",
+      "weights_sha256": "e50ac5cd36bebea4fcfeac61831af6f63470dfc9d39587abe5a86153ebd59031",
+      "estimate": 0.729042196507705,
+      "ledger": {
+        "coefficient_map": 2650208,
+        "residual_map": 5579072,
+        "projection": 2041098,
+        "normal": 154581,
+        "price": 863516,
+        "margin": 1164350,
+        "aggregation": 180
+      },
+      "flops": 12453005,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.7025621616392709,
+          "flops": 136871542
+        },
+        "price32": {
+          "estimate": 0.729042196374608,
+          "flops": 15006880
+        },
+        "shared_scale": {
+          "estimate": 0.5087277439983257,
+          "flops": 44031092
+        },
+        "raw_margin": {
+          "estimate": 0.6794556369070393,
+          "flops": 12450096
+        }
+      },
+      "reference": 0.6817084767259715,
+      "rotated_GH6": [
+        0.6800259993780335,
+        0.6856325422704249,
+        0.679466888529456
+      ],
+      "N_eq": 2161.980034722222,
+      "error": 0.04733371978173351,
+      "sq_error": 0.0022404810283756698,
+      "sampling_mse": 0.00010036264257815202,
+      "MSE_ratio": 22.32385448231911
+    },
+    {
+      "suite": "replication50",
+      "name": "noise32",
+      "weights_sha256": "4303078fc2233b3bdb6f9f1e58f54f6e03c5d3c937beff7598ae02e9a7875511",
+      "estimate": 0.2880841945547029,
+      "ledger": {
+        "coefficient_map": 2649504,
+        "residual_map": 5672048,
+        "projection": 2482976,
+        "normal": 213741,
+        "price": 1984287,
+        "margin": 1161694,
+        "aggregation": 180
+      },
+      "flops": 14164430,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.32094761251865606,
+          "flops": 160885837
+        },
+        "price32": {
+          "estimate": 0.2880842242483078,
+          "flops": 20037560
+        },
+        "shared_scale": {
+          "estimate": 0.26830414226027055,
+          "flops": 44150044
+        },
+        "raw_margin": {
+          "estimate": 0.27095776113271997,
+          "flops": 14166268
+        }
+      },
+      "reference": 0.32634457491942254,
+      "rotated_GH6": [
+        0.3292268943589396,
+        0.3232068503505314,
+        0.32659998004879653
+      ],
+      "N_eq": 2459.1024305555557,
+      "error": -0.038260380364719626,
+      "sq_error": 0.0014638567056530231,
+      "sampling_mse": 8.94000146591768e-05,
+      "MSE_ratio": 16.37423339619956
+    },
+    {
+      "suite": "replication50",
+      "name": "noise33",
+      "weights_sha256": "fd1b4fa1d643f6ab69467bb815cfe7dc6dcc1670aa286b32c5aa85f822893ef7",
+      "estimate": 0.2528599018636666,
+      "ledger": {
+        "coefficient_map": 2647200,
+        "residual_map": 5550416,
+        "projection": 2127540,
+        "normal": 177735,
+        "price": 1505983,
+        "margin": 1150436,
+        "aggregation": 180
+      },
+      "flops": 13159490,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2537933370944337,
+          "flops": 148207054
+        },
+        "price32": {
+          "estimate": 0.25285989942656617,
+          "flops": 17618369
+        },
+        "shared_scale": {
+          "estimate": 0.21535673524548063,
+          "flops": 43995455
+        },
+        "raw_margin": {
+          "estimate": 0.24062011862800703,
+          "flops": 13182582
+        }
+      },
+      "reference": 0.22184024056325324,
+      "rotated_GH6": [
+        0.2243942118307213,
+        0.22205585519668541,
+        0.21907065466235304
+      ],
+      "N_eq": 2284.6336805555557,
+      "error": 0.031019661300413337,
+      "sq_error": 0.0009622193871923608,
+      "sampling_mse": 7.5560099502741e-05,
+      "MSE_ratio": 12.734490736839959
+    },
+    {
+      "suite": "replication50",
+      "name": "noise34",
+      "weights_sha256": "9f5f30f5f9c499a9bb3f451d3da97059e1143b78d895cc5b818b3d98d30911f2",
+      "estimate": 0.21426430188434034,
+      "ledger": {
+        "coefficient_map": 2752864,
+        "residual_map": 6005184,
+        "projection": 2997945,
+        "normal": 328185,
+        "price": 5489591,
+        "margin": 1165062,
+        "aggregation": 180
+      },
+      "flops": 18739011,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.19945366816189783,
+          "flops": 203844831
+        },
+        "price32": {
+          "estimate": 0.2142643028387309,
+          "flops": 35000166
+        },
+        "shared_scale": {
+          "estimate": 0.20886747365119224,
+          "flops": 44277402
+        },
+        "raw_margin": {
+          "estimate": 0.21165238244114493,
+          "flops": 18732687
+        }
+      },
+      "reference": 0.1969184016000912,
+      "rotated_GH6": [
+        0.19712099094662539,
+        0.1969250650434757,
+        0.19670914881017243
+      ],
+      "N_eq": 3253.3005208333334,
+      "error": 0.01734590028424915,
+      "sq_error": 0.0003008802566711147,
+      "sampling_mse": 4.860957163307139e-05,
+      "MSE_ratio": 6.18973273293385
+    },
+    {
+      "suite": "replication50",
+      "name": "noise35",
+      "weights_sha256": "416247a1294ae3be4df93805340b4069b126ab0134c65ca0188f1fc4b4826ce4",
+      "estimate": 0.855653118219417,
+      "ledger": {
+        "coefficient_map": 2654560,
+        "residual_map": 5597664,
+        "projection": 2087704,
+        "normal": 142800,
+        "price": 722425,
+        "margin": 1162828,
+        "aggregation": 180
+      },
+      "flops": 12368161,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8671454415307847,
+          "flops": 137249114
+        },
+        "price32": {
+          "estimate": 0.8556531186335906,
+          "flops": 14506527
+        },
+        "shared_scale": {
+          "estimate": 0.5594741267482032,
+          "flops": 44039975
+        },
+        "raw_margin": {
+          "estimate": 0.7656951151764381,
+          "flops": 12371976
+        }
+      },
+      "reference": 0.8402043133848727,
+      "rotated_GH6": [
+        0.8389056438964445,
+        0.8417965831315076,
+        0.839910713126666
+      ],
+      "N_eq": 2147.250173611111,
+      "error": 0.01544880483454436,
+      "sq_error": 0.0002386655708158412,
+      "sampling_mse": 6.25269597387134e-05,
+      "MSE_ratio": 3.8170026467490636
+    },
+    {
+      "suite": "replication50",
+      "name": "noise36",
+      "weights_sha256": "8d72e4b371c3deddb0b05a61d2cdecdbefe8cd956a6bb689dc9a14e9f080f9fe",
+      "estimate": 0.6119811558745514,
+      "ledger": {
+        "coefficient_map": 2623776,
+        "residual_map": 5517744,
+        "projection": 2110778,
+        "normal": 149634,
+        "price": 774536,
+        "margin": 1160109,
+        "aggregation": 180
+      },
+      "flops": 12336757,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.608913685554295,
+          "flops": 137382363
+        },
+        "price32": {
+          "estimate": 0.6119811538832133,
+          "flops": 14627290
+        },
+        "shared_scale": {
+          "estimate": 0.43645830141948766,
+          "flops": 44085905
+        },
+        "raw_margin": {
+          "estimate": 0.5550083658329538,
+          "flops": 12343444
+        }
+      },
+      "reference": 0.5956848841165528,
+      "rotated_GH6": [
+        0.5923074664823931,
+        0.5991754459966144,
+        0.595571739870651
+      ],
+      "N_eq": 2141.7980902777776,
+      "error": 0.016296271757998526,
+      "sq_error": 0.00026556847321054035,
+      "sampling_mse": 0.00011244963007711239,
+      "MSE_ratio": 2.361666045752455
+    },
+    {
+      "suite": "replication50",
+      "name": "noise37",
+      "weights_sha256": "c4b2cb2fdc7db299b0492990d724e20e15026ea17edeed7f86af858031966ce2",
+      "estimate": 0.2871282502851764,
+      "ledger": {
+        "coefficient_map": 2638368,
+        "residual_map": 5554176,
+        "projection": 2069825,
+        "normal": 167229,
+        "price": 1166970,
+        "margin": 1156594,
+        "aggregation": 180
+      },
+      "flops": 12753342,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.28472816837917414,
+          "flops": 140297875
+        },
+        "price32": {
+          "estimate": 0.2871282000927406,
+          "flops": 16206066
+        },
+        "shared_scale": {
+          "estimate": 0.26161310002633037,
+          "flops": 44027579
+        },
+        "raw_margin": {
+          "estimate": 0.27134511825313246,
+          "flops": 12764462
+        }
+      },
+      "reference": 0.2781683899824157,
+      "rotated_GH6": [
+        0.275157863970507,
+        0.27971129486447155,
+        0.2796360111122686
+      ],
+      "N_eq": 2214.121875,
+      "error": 0.008959860302760692,
+      "sq_error": 8.027909664498692e-05,
+      "sampling_mse": 9.068639764782887e-05,
+      "MSE_ratio": 0.8852385663916477
+    },
+    {
+      "suite": "replication50",
+      "name": "noise38",
+      "weights_sha256": "8e46ea70f11f4805e61fabff2a7eb2c05ecdd9cb8190016158010a5223679f8c",
+      "estimate": 0.4325340399997938,
+      "ledger": {
+        "coefficient_map": 2661728,
+        "residual_map": 5680368,
+        "projection": 2449357,
+        "normal": 232152,
+        "price": 2506170,
+        "margin": 1161177,
+        "aggregation": 180
+      },
+      "flops": 14691132,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.43364094404134657,
+          "flops": 159882569
+        },
+        "price32": {
+          "estimate": 0.43253404621892577,
+          "flops": 22109526
+        },
+        "shared_scale": {
+          "estimate": 0.35353343322894004,
+          "flops": 43986964
+        },
+        "raw_margin": {
+          "estimate": 0.414810412234817,
+          "flops": 14694405
+        }
+      },
+      "reference": 0.4313838079048902,
+      "rotated_GH6": [
+        0.42977896067050864,
+        0.4309322709538846,
+        0.4334401920902774
+      ],
+      "N_eq": 2550.54375,
+      "error": 0.0011502320949035583,
+      "sq_error": 1.3230338721462283e-06,
+      "sampling_mse": 9.617236253342724e-05,
+      "MSE_ratio": 0.013756903098708561
+    },
+    {
+      "suite": "replication50",
+      "name": "noise39",
+      "weights_sha256": "f87d20f7984b46d703dec7596d18ca77cc210161c087346cdd7dc3851a010746",
+      "estimate": 0.2105684418843196,
+      "ledger": {
+        "coefficient_map": 2754400,
+        "residual_map": 6066496,
+        "projection": 2164883,
+        "normal": 213741,
+        "price": 2127665,
+        "margin": 1164151,
+        "aggregation": 180
+      },
+      "flops": 14491516,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.21377125226431268,
+          "flops": 158653043
+        },
+        "price32": {
+          "estimate": 0.21056844895181728,
+          "flops": 20789172
+        },
+        "shared_scale": {
+          "estimate": 0.20195036200105104,
+          "flops": 44040399
+        },
+        "raw_margin": {
+          "estimate": 0.2124357095356056,
+          "flops": 14487531
+        }
+      },
+      "reference": 0.21650753975426607,
+      "rotated_GH6": [
+        0.2162469011029114,
+        0.21877887236631471,
+        0.2144968457935721
+      ],
+      "N_eq": 2515.8881944444443,
+      "error": -0.0059390978699464525,
+      "sq_error": 3.527288350880249e-05,
+      "sampling_mse": 6.742430977592743e-05,
+      "MSE_ratio": 0.5231478620400503
+    },
+    {
+      "suite": "replication50",
+      "name": "noise40",
+      "weights_sha256": "b6707e0b27876bdcf296bab155637de34aadb5e59ae74af0ec6b6bfc92a22f75",
+      "estimate": 0.7236601187560155,
+      "ledger": {
+        "coefficient_map": 2608096,
+        "residual_map": 5440000,
+        "projection": 2178305,
+        "normal": 157641,
+        "price": 956877,
+        "margin": 1160986,
+        "aggregation": 180
+      },
+      "flops": 12502085,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.7458998155182407,
+          "flops": 140559614
+        },
+        "price32": {
+          "estimate": 0.7236601828764277,
+          "flops": 15333097
+        },
+        "shared_scale": {
+          "estimate": 0.47401841765462865,
+          "flops": 44083744
+        },
+        "raw_margin": {
+          "estimate": 0.6601789008632803,
+          "flops": 12507997
+        }
+      },
+      "reference": 0.7135469897469471,
+      "rotated_GH6": [
+        0.7151200442978376,
+        0.7141804117219487,
+        0.7113405132210548
+      ],
+      "N_eq": 2170.5008680555557,
+      "error": 0.010113129009068467,
+      "sq_error": 0.00010227537835406214,
+      "sampling_mse": 9.41707447245239e-05,
+      "MSE_ratio": 1.0860631786787562
+    },
+    {
+      "suite": "replication50",
+      "name": "noise41",
+      "weights_sha256": "e74289684ec3d6e514f8ade90a62f95c022a2a03f533b639267d1ca7d5f84da8",
+      "estimate": 0.6514324583363518,
+      "ledger": {
+        "coefficient_map": 2621024,
+        "residual_map": 5485520,
+        "projection": 2150278,
+        "normal": 161517,
+        "price": 913564,
+        "margin": 1163558,
+        "aggregation": 180
+      },
+      "flops": 12495641,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.6513214478360921,
+          "flops": 135985497
+        },
+        "price32": {
+          "estimate": 0.6514324558637684,
+          "flops": 15197497
+        },
+        "shared_scale": {
+          "estimate": 0.4389224256114183,
+          "flops": 44044180
+        },
+        "raw_margin": {
+          "estimate": 0.6035342516160627,
+          "flops": 12495207
+        }
+      },
+      "reference": 0.6542321773835,
+      "rotated_GH6": [
+        0.6548636674147928,
+        0.6550067018482794,
+        0.6528261628874279
+      ],
+      "N_eq": 2169.3821180555556,
+      "error": -0.0027997190471482636,
+      "sq_error": 7.83842674296478e-06,
+      "sampling_mse": 0.00010427505305625992,
+      "MSE_ratio": 0.07517068093684579
+    },
+    {
+      "suite": "replication50",
+      "name": "noise42",
+      "weights_sha256": "a643c188d2e514af0c4c0fa55994a13e32aea77c9f48d1cee3db22371017257a",
+      "estimate": 0.26136791062677933,
+      "ledger": {
+        "coefficient_map": 2635616,
+        "residual_map": 5506176,
+        "projection": 2680991,
+        "normal": 259182,
+        "price": 3402227,
+        "margin": 1163446,
+        "aggregation": 180
+      },
+      "flops": 15647818,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.28427787697165496,
+          "flops": 165345912
+        },
+        "price32": {
+          "estimate": 0.2613679104293577,
+          "flops": 25714000
+        },
+        "shared_scale": {
+          "estimate": 0.23881155558948006,
+          "flops": 44143976
+        },
+        "raw_margin": {
+          "estimate": 0.24777810013731635,
+          "flops": 15644895
+        }
+      },
+      "reference": 0.28568273663234106,
+      "rotated_GH6": [
+        0.28696316373328984,
+        0.2859873879261284,
+        0.28409765823760497
+      ],
+      "N_eq": 2716.6350694444445,
+      "error": -0.02431482600556173,
+      "sq_error": 0.0005912107636807409,
+      "sampling_mse": 7.511796962273983e-05,
+      "MSE_ratio": 7.870430559424608
+    },
+    {
+      "suite": "replication50",
+      "name": "noise43",
+      "weights_sha256": "f56833f10c1843ed4e8cde9b66e14787eddfcccebdf56df39f241c208cb381c3",
+      "estimate": 0.2835565816492767,
+      "ledger": {
+        "coefficient_map": 2719648,
+        "residual_map": 5938688,
+        "projection": 2206081,
+        "normal": 204102,
+        "price": 2025195,
+        "margin": 1158047,
+        "aggregation": 180
+      },
+      "flops": 14251941,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2693204781039012,
+          "flops": 151828487
+        },
+        "price32": {
+          "estimate": 0.28355658102041326,
+          "flops": 20244645
+        },
+        "shared_scale": {
+          "estimate": 0.2699546310759188,
+          "flops": 44060865
+        },
+        "raw_margin": {
+          "estimate": 0.2690681686619284,
+          "flops": 14259364
+        }
+      },
+      "reference": 0.2597407691337774,
+      "rotated_GH6": [
+        0.2608102047458313,
+        0.26047351771242616,
+        0.25793858494307476
+      ],
+      "N_eq": 2474.2953125,
+      "error": 0.0238158125154993,
+      "sq_error": 0.0005671929257734132,
+      "sampling_mse": 7.770919704378301e-05,
+      "MSE_ratio": 7.29891631043163
+    },
+    {
+      "suite": "replication50",
+      "name": "noise44",
+      "weights_sha256": "4dc625cad106ab01975394bb60f43398af1ed03d2485305468929c2f85e07947",
+      "estimate": 0.31706253485454033,
+      "ledger": {
+        "coefficient_map": 2743776,
+        "residual_map": 5943392,
+        "projection": 2161372,
+        "normal": 220422,
+        "price": 2187591,
+        "margin": 1160137,
+        "aggregation": 180
+      },
+      "flops": 14416870,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.34058452994034405,
+          "flops": 160476769
+        },
+        "price32": {
+          "estimate": 0.3170625351261032,
+          "flops": 20894551
+        },
+        "shared_scale": {
+          "estimate": 0.2999142323909402,
+          "flops": 43913818
+        },
+        "raw_margin": {
+          "estimate": 0.31083453185265675,
+          "flops": 14421183
+        }
+      },
+      "reference": 0.3459915233230386,
+      "rotated_GH6": [
+        0.34799387708111323,
+        0.34492490308918244,
+        0.3450557897988202
+      ],
+      "N_eq": 2502.9288194444443,
+      "error": -0.028928988468498285,
+      "sq_error": 0.0008368863738105068,
+      "sampling_mse": 9.040664175254802e-05,
+      "MSE_ratio": 9.256912518674769
+    },
+    {
+      "suite": "replication50",
+      "name": "noise45",
+      "weights_sha256": "5666fd8f74d51c973ca96eb4f8e26d8f23455eb20b9cca860a84bc7be5e7883d",
+      "estimate": 0.8666491400791788,
+      "ledger": {
+        "coefficient_map": 2628064,
+        "residual_map": 5552608,
+        "projection": 1913993,
+        "normal": 136374,
+        "price": 645027,
+        "margin": 1161424,
+        "aggregation": 180
+      },
+      "flops": 12037670,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.005,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8694312412007421,
+          "flops": 134371982
+        },
+        "price32": {
+          "estimate": 0.8666491477739843,
+          "flops": 13944672
+        },
+        "shared_scale": {
+          "estimate": 0.5161806758150201,
+          "flops": 44028555
+        },
+        "raw_margin": {
+          "estimate": 0.7904747291940513,
+          "flops": 12044113
+        }
+      },
+      "reference": 0.8543110897698062,
+      "rotated_GH6": [
+        0.8554173264500109,
+        0.8532396762898987,
+        0.8542762665695088
+      ],
+      "N_eq": 2089.8732638888887,
+      "error": 0.012338050309372628,
+      "sq_error": 0.00015222748543661,
+      "sampling_mse": 5.9555597852152646e-05,
+      "MSE_ratio": 2.556056708800342
+    },
+    {
+      "suite": "replication50",
+      "name": "noise46",
+      "weights_sha256": "04f316ea7f8432966fb47bb785eff3b2a1548988f90fb1e97b87da260c50812d",
+      "estimate": 0.7967775660554446,
+      "ledger": {
+        "coefficient_map": 2644832,
+        "residual_map": 5525056,
+        "projection": 2275249,
+        "normal": 158559,
+        "price": 911129,
+        "margin": 1164163,
+        "aggregation": 180
+      },
+      "flops": 12679168,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.01,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.8080123469166459,
+          "flops": 140611413
+        },
+        "price32": {
+          "estimate": 0.7967775572280602,
+          "flops": 15374985
+        },
+        "shared_scale": {
+          "estimate": 0.5105673728319587,
+          "flops": 44146580
+        },
+        "raw_margin": {
+          "estimate": 0.7250741375027306,
+          "flops": 12679302
+        }
+      },
+      "reference": 0.7916860783434192,
+      "rotated_GH6": [
+        0.7881921623815392,
+        0.7923941532693366,
+        0.7944719193793818
+      ],
+      "N_eq": 2201.2444444444445,
+      "error": 0.005091487712025389,
+      "sq_error": 2.5923247121705527e-05,
+      "sampling_mse": 7.49209076333453e-05,
+      "MSE_ratio": 0.3460081830371177
+    },
+    {
+      "suite": "replication50",
+      "name": "noise47",
+      "weights_sha256": "19890d13b6d3fa8484639f2e84bd6cbe65f501a6670cfe31daf68f62cb90b6b2",
+      "estimate": 0.3720508002566845,
+      "ledger": {
+        "coefficient_map": 2619488,
+        "residual_map": 5501840,
+        "projection": 2198288,
+        "normal": 186558,
+        "price": 1450625,
+        "margin": 1161078,
+        "aggregation": 180
+      },
+      "flops": 13118057,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.02,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.3811194522453792,
+          "flops": 145148421
+        },
+        "price32": {
+          "estimate": 0.37205079844483757,
+          "flops": 17412281
+        },
+        "shared_scale": {
+          "estimate": 0.3082635077973274,
+          "flops": 44039070
+        },
+        "raw_margin": {
+          "estimate": 0.35386483443165007,
+          "flops": 13121327
+        }
+      },
+      "reference": 0.36125439596289094,
+      "rotated_GH6": [
+        0.3604040550220662,
+        0.3627942457598823,
+        0.3605648871067243
+      ],
+      "N_eq": 2277.440451388889,
+      "error": 0.010796404293793582,
+      "sq_error": 0.0001165623456750445,
+      "sampling_mse": 0.00010131973251799225,
+      "MSE_ratio": 1.1504407165143817
+    },
+    {
+      "suite": "replication50",
+      "name": "noise48",
+      "weights_sha256": "f303bbd5c1e3206ace657275e873a6529586a060634ed907adfccf35777593bc",
+      "estimate": 0.4402243656274993,
+      "ledger": {
+        "coefficient_map": 2773664,
+        "residual_map": 6039072,
+        "projection": 2329922,
+        "normal": 221595,
+        "price": 2174581,
+        "margin": 1160814,
+        "aggregation": 180
+      },
+      "flops": 14699828,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.03,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.4279382139345896,
+          "flops": 157721955
+        },
+        "price32": {
+          "estimate": 0.44022435724336695,
+          "flops": 21135554
+        },
+        "shared_scale": {
+          "estimate": 0.3878265623373573,
+          "flops": 44113354
+        },
+        "raw_margin": {
+          "estimate": 0.41477431395850195,
+          "flops": 14702954
+        }
+      },
+      "reference": 0.4188957846093239,
+      "rotated_GH6": [
+        0.4168365985163118,
+        0.418082166373707,
+        0.4217685889379528
+      ],
+      "N_eq": 2552.0534722222224,
+      "error": 0.021328581018175363,
+      "sq_error": 0.00045490836824887043,
+      "sampling_mse": 9.53828393077912e-05,
+      "MSE_ratio": 4.769289439800855
+    },
+    {
+      "suite": "replication50",
+      "name": "noise49",
+      "weights_sha256": "9e55c91686c839327d786922db3af4311faf39daaee909537240f64c8a708a62",
+      "estimate": 0.22255571558419868,
+      "ledger": {
+        "coefficient_map": 2632992,
+        "residual_map": 5720512,
+        "projection": 2584633,
+        "normal": 260049,
+        "price": 3265661,
+        "margin": 1160812,
+        "aggregation": 180
+      },
+      "flops": 15624839,
+      "forward": 5760,
+      "weight_seed": 2027,
+      "sigma": 0.05,
+      "diagnostics": {
+        "all_counts990": {
+          "estimate": 0.2348665169254417,
+          "flops": 158031793
+        },
+        "price32": {
+          "estimate": 0.22255572150352346,
+          "flops": 25294742
+        },
+        "shared_scale": {
+          "estimate": 0.20091786037549847,
+          "flops": 44045147
+        },
+        "raw_margin": {
+          "estimate": 0.21664236711517523,
+          "flops": 15626386
+        }
+      },
+      "reference": 0.2331470575824061,
+      "rotated_GH6": [
+        0.2334235154309673,
+        0.23327100364305786,
+        0.2327466536731931
+      ],
+      "N_eq": 2712.6456597222223,
+      "error": -0.01059134199820741,
+      "sq_error": 0.00011217652532299213,
+      "sampling_mse": 6.590964303881125e-05,
+      "MSE_ratio": 1.7019744023941439
+    }
+  ]
+}

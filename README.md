@@ -5,6 +5,10 @@ Independent research archive by `dei` (`@parcadei`) — **40 papers (Volumes I�
 - **Archive, Plain-English Explainers & Films:** https://deixiv.org
 - **Python SDK (`v0.4.0`):** [`sdk/`](sdk/) (`pip install glassbrain-ai`)
 
+## Benchmarks
+
+- **ARC AlgZoo-432 (`M_{16,10}` 2nd-argmax RNN):** [`benchmarks/algzoo-432/`](benchmarks/algzoo-432/) — standalone C99 + Python mechanistic accuracy estimators (`0.289x` / `0.210x` Rao-Blackwellized Hybrid; `0.670x` / `0.889x` Zero-Input Path A3) and Lean 4.37.1 `DeepZ` proof (`0 sorry`).
+
 ## Papers Index (`papers/2026.0001` – `papers/2026.0040`)
 
 | ID | Vol | Title | Lean 4 | Receipts | Folder |
